@@ -11541,6 +11541,381 @@
         },
     });
 
+    Object.assign(DIAGRAMS, {
+      // ===== 설비 다루기: 서브팹과 유틸리티 기초 =====
+      'fld-subfab-layers': {
+        title: '팹의 단면: 위는 클린룸, 아래는 서브팹, 옆은 유틸리티 건물',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '팹은 위아래로 층이 나뉜다. 웨이퍼를 처리하는 장비는 위층 클린룸에 서 있고, 장비를 돕는 펌프, 칠러, 스크러버는 바로 아래 서브팹에 있다. 전기, 물, 질소 같은 것은 옆 유틸리티 건물에서 만들어 보낸다.' },
+          { id: 'top', label: '클린룸', focus: ['top'], desc: '웨이퍼가 있는 곳이다. 공기를 가장 깨끗하게 지키려고 소음, 열, 진동이 큰 설비는 이곳에 두지 않는다. 장비의 몸체와 FOUP를 다루는 작업자만 이 층에 있다.' },
+          { id: 'sub', label: '서브팹', focus: ['sub'], desc: '장비 바로 아래층이다. 배관과 케이블이 장비 아래로 내려와 펌프, 칠러, 스크러버, 가스 캐비닛에 연결된다. 장비마다 짝이 되는 설비가 가까이 있어 배관이 짧을수록 응답이 빠르다.' },
+          { id: 'cub', label: '유틸리티 건물', focus: ['cub'], desc: '팹 옆의 별도 건물(CUB)이다. 전력 변압기, 냉각수 설비, 초순수 설비, 질소 설비가 있어 팹 전체가 쓸 양을 한꺼번에 만든다. 여기서 만든 것이 서브팹을 거쳐 각 장비에 나뉜다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          // 클린룸 층
+          let top = fdRect(10, 22, 312, 98, { rx: 6, fill: 'rgba(52,211,153,.07)', c: C.op, so: .8, sw: 1.4 }) + fdTx(22, 38, '클린룸', { a: 'start', s: 10.5, w: 800, c: C.op });
+          [34, 126, 218].forEach((x) => { top += fdCab(x, 52, 62, 60, {}); });
+          top += fdMan(106, 112, fdAc, .85) + fdMan(198, 112, fdAc, .85);
+                o += pvdG(f, ['top'], top);
+          // 바닥 슬래브
+          o += `<rect x="10" y="120" width="312" height="8" style="fill:rgba(148,163,184,.42)"/>`;
+          // 서브팹 층
+          let sub = fdRect(10, 128, 312, 112, { rx: 4, fill: 'rgba(96,165,250,.06)', c: C.eq, so: .8, sw: 1.4 }) + fdTx(316, 144, '서브팹', { a: 'end', s: 10.5, w: 800, c: C.eq });
+          // 펌프
+          sub += fdRect(30, 172, 48, 38, { rx: 4, fill: 'rgba(52,211,153,.22)', c: C.op, so: .95 }) + `<circle cx="54" cy="191" r="10" style="fill:none;stroke:${C.op};stroke-width:1.6"/>` + pvdL('M54 191 L61 186', { c: C.op, sw: 1.8 }) + fdTx(54, 223, '펌프', { s: 9, w: 700 });
+          // 칠러
+          sub += fdRect(104, 164, 58, 46, { rx: 4, fill: 'rgba(96,165,250,.24)', c: C.eq, so: .95 }) + pvdL('M114 186 H152 M114 176 H152 M114 196 H152', { c: C.eq, sw: 1.1, so: .6 }) + fdTx(133, 223, '칠러', { s: 9, w: 700 });
+          // 스크러버
+          sub += fdRect(184, 148, 40, 62, { rx: 5, fill: 'rgba(167,139,250,.24)', c: '#a78bfa', so: .95 }) + `<path d="M204 186 C196 176 206 170 204 160 C214 170 214 178 204 186 Z" style="fill:#fb923c;fill-opacity:.8"/>` + fdTx(204, 223, '스크러버', { s: 9, w: 700 });
+          // 가스 캐비닛
+          sub += fdRect(246, 158, 56, 52, { rx: 4, fill: 'rgba(251,191,36,.18)', c: C.pr, so: .95 }) + fdRect(254, 170, 12, 30, { rx: 5, fill: 'rgba(251,191,36,.4)', c: C.pr, so: .9, sw: 1 }) + fdRect(274, 170, 12, 30, { rx: 5, fill: 'rgba(251,191,36,.4)', c: C.pr, so: .9, sw: 1 }) + fdTx(274, 223, '가스 캐비닛', { s: 9, w: 700 });
+          o += pvdG(f, ['sub'], sub);
+          // 장비와 서브팹 설비를 잇는 배관
+          o += pvdG(f, ['sub', 'top'], pvdL('M54 128 V172', { c: C.op, sw: 3, so: .85 }) + pvdL('M133 112 V164', { c: C.eq, sw: 3, so: .85 }) + pvdL('M213 112 V148', { c: '#a78bfa', sw: 3, so: .85 }) + pvdL('M250 112 V158', { c: C.pr, sw: 3, so: .85 }));
+          // 유틸리티 건물
+          let cub = fdRect(344, 50, 88, 190, { rx: 6, fill: 'rgba(148,163,184,.1)', so: .85, sw: 1.5 }) + fdTx(388, 42, '유틸리티 건물', { s: 10, w: 800 });
+          cub += fdRect(354, 62, 68, 34, { rx: 4, fill: 'rgba(251,191,36,.2)', c: C.pr, so: .9 }) + `<path d="M391 68 L383 82 H390 L387 92 L398 76 H391 Z" style="fill:${C.pr}"/>` + fdTx(388, 108, '전력', { s: 9, w: 700 });
+          cub += fdRect(354, 118, 68, 34, { rx: 4, fill: 'rgba(96,165,250,.2)', c: C.eq, so: .9 }) + `<path d="M388 124 C380 136 380 146 388 146 C396 146 396 136 388 124 Z" style="fill:${C.eq};fill-opacity:.8"/>` + fdTx(388, 164, '냉각수 · 초순수', { s: 8.5, w: 700 });
+          cub += fdRect(354, 174, 68, 34, { rx: 4, fill: 'rgba(52,211,153,.2)', c: C.op, so: .9 }) + fdTx(388, 196, 'N₂', { s: 12, w: 800, c: C.op }) + fdTx(388, 220, '질소 · 압축공기', { s: 8.5, w: 700 });
+          o += pvdG(f, ['cub'], cub);
+          o += pvdG(f, ['cub', 'sub'], pvdL('M344 150 H322', { c: C.eq, sw: 3, so: .85 }) + pvdL('M344 168 H322', { c: C.op, sw: 3, so: .85 }) + pvdL('M344 132 H322', { c: C.pr, sw: 3, so: .85 }) + fdArr(324, 150, 'l', C.eq) + fdArr(324, 168, 'l', C.op) + fdArr(324, 132, 'l', C.pr));
+          return dgSvg('팹의 층 구조: ' + s.label, o, '0 0 440 250');
+        }
+      },
+      'fld-utility-map': {
+        title: '장비 한 대에 연결되는 유틸리티',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '장비 한 대는 전기, 물, 가스, 배기가 연결되어야 비로소 돌아간다. 하나라도 끊기면 장비가 멈추거나 공정이 흔들린다. 그래서 알람이 뜨면 장비 안만이 아니라 이 연결선도 함께 본다.' },
+          { id: 'elec', label: '전기', focus: ['elec'], desc: '장비 본체와 펌프, 칠러에 전원이 들어간다. 전압이 순간적으로 떨어지면 장비가 스스로 멈출 수 있어서 중요한 장비에는 비상 전원이 붙는다. 정비할 때는 이 선을 끊고 잠근다.' },
+          { id: 'water', label: '물', focus: ['water'], desc: '냉각수는 챔버와 전원부의 열을 식히고, 초순수는 세정 장비에서 웨이퍼를 씻는 데 쓴다. 온도와 유량이 정해진 범위 안에 있어야 한다. 부족하면 장비가 열을 견디지 못해 정지한다.' },
+          { id: 'gas', label: '가스', focus: ['gas'], desc: '공정 가스는 반응을 만들고, 질소는 퍼지와 보호에, 압축공기는 밸브와 문 같은 공기압 부품을 움직이는 데 쓴다. 각각의 압력이 정해진 범위에 있어야 장비가 시작한다.' },
+          { id: 'exh', label: '배기와 진공', focus: ['exh'], desc: '챔버의 가스는 진공 펌프가 뽑아내고, 처리 설비를 거쳐 덕트로 나간다. 장비 몸체의 열과 냄새를 빼는 배기도 따로 있다. 배기 압력이 떨어지면 안전을 위해 장비가 멈춘다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          o += fdCab(168, 84, 108, 136, {}) + fdTx(222, 150, '장비', { s: 12, w: 800 }) + fdRect(186, 104, 72, 36, { rx: 5, fill: 'rgba(52,211,153,.14)', c: C.op, so: .8 }) + fdTx(222, 126, '챔버', { s: 9.5, w: 700, c: C.op });
+          // 전기 (왼쪽 위)
+          o += pvdG(f, ['elec'], pvdL('M32 100 H168', { c: C.pr, sw: 3.2, so: .95 }) + fdArr(166, 100, 'r', C.pr) + `<path d="M42 82 L34 96 H41 L38 108 L49 92 H42 Z" style="fill:${C.pr}"/>` + fdTx(96, 90, '전원', { s: 10, w: 800, c: C.pr }) + fdTx(100, 118, '비상 전원이 붙는 장비도 있다', { s: 8.5, op: .8 }));
+          // 물 (왼쪽 아래)
+          o += pvdG(f, ['water'], pvdL('M32 156 H168', { c: C.eq, sw: 3.2, so: .95 }) + fdArr(166, 156, 'r', C.eq) + pvdL('M168 176 H32', { c: '#fb7185', sw: 3.2, so: .95 }) + fdArr(34, 176, 'l', '#fb7185') + fdTx(100, 148, '냉각수 공급', { s: 10, w: 800, c: C.eq }) + fdTx(100, 192, '냉각수 회수 (더워진 물)', { s: 9, w: 700, c: '#fb7185' }) + fdTx(100, 208, '초순수는 세정 장비에만', { s: 8.5, op: .8 }));
+          // 가스 (오른쪽)
+          o += pvdG(f, ['gas'], pvdL('M276 96 H408', { c: C.op, sw: 3.2, so: .95 }) + fdArr(278, 96, 'l', C.op) + pvdL('M276 124 H408', { c: '#2dd4bf', sw: 3.2, so: .95 }) + fdArr(278, 124, 'l', '#2dd4bf') + pvdL('M276 152 H408', { c: '#94a3b8', sw: 3.2, so: .95 }) + fdArr(278, 152, 'l', '#94a3b8') + fdTx(346, 88, '공정 가스', { s: 10, w: 800, c: C.op }) + fdTx(346, 116, '질소 (N₂)', { s: 10, w: 800, c: '#2dd4bf' }) + fdTx(346, 144, '압축공기 (CDA)', { s: 10, w: 800, c: '#94a3b8' }));
+          // 배기와 진공 (위와 아래)
+          o += pvdG(f, ['exh'], pvdL('M222 84 V30', { c: '#a78bfa', sw: 3.2, so: .95 }) + fdArr(222, 32, 'u', '#a78bfa') + fdTx(222, 22, '장비 배기 (열 · 냄새)', { s: 9.5, w: 800, c: '#a78bfa' }) + pvdL('M222 220 V250 H300', { c: '#a78bfa', sw: 3.2, so: .95 }) + fdRect(300, 236, 64, 30, { rx: 5, fill: 'rgba(167,139,250,.2)', c: '#a78bfa', so: .9 }) + fdTx(332, 255, '펌프', { s: 9.5, w: 800 }) + pvdL('M364 251 H410', { c: '#a78bfa', sw: 3.2, so: .95 }) + fdArr(410, 251, 'r', '#a78bfa') + fdTx(386, 240, '처리 설비로', { s: 8.5, op: .85 }));
+          return dgSvg('유틸리티 연결: ' + s.label, o, '0 0 440 280');
+        }
+      },
+      'fld-gas-path': {
+        title: '공정 가스가 장비까지 오는 길',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 경로', desc: '공정 가스는 실린더에서 나와 가스 캐비닛, 밸브 박스, 장비의 유량 조절기를 거쳐 챔버에 들어간다. 각 단계마다 압력을 낮추고 나누고 정밀하게 조절한다. 독성 가스일수록 배관을 이중으로 감싸고 감지기를 붙인다.' },
+          { id: 'store', label: '보관', focus: ['store'], desc: '가스 캐비닛은 실린더를 환기가 되는 닫힌 함에 보관한다. 실린더 교체는 훈련받은 담당자가 하고, 그동안 라인의 가스를 질소로 쓸어낸다. 누설이 나면 캐비닛의 배기가 가스를 안전하게 끌어간다.' },
+          { id: 'split', label: '분배', focus: ['split'], desc: '밸브 박스(VMB)는 한 가스 라인을 여러 장비로 나누는 곳이다. 장비마다 개별 밸브가 있어서 한 장비만 가스를 끊고 정비할 수 있다. 위험한 가스 배관은 바깥관이 한 겹 더 감싸는 이중 배관이다.' },
+          { id: 'tool', label: '장비 안', focus: ['tool'], desc: '장비로 들어온 가스는 유량 조절기(MFC)가 레시피가 정한 양으로 맞춘 뒤 챔버로 보낸다. MFC는 다음 글에서 자세히 본다. 여기서는 가스가 장비 안으로 들어오기까지의 길을 먼저 기억한다.' },
+          { id: 'watch', label: '감지와 차단', focus: ['watch'], desc: '캐비닛과 밸브 박스, 장비 근처에는 가스 감지기가 있다. 감지기가 기준을 넘는 가스를 느끼면 경보를 울리고 자동 차단 밸브가 해당 라인을 닫는다. 감지기와 밸브가 서로 이어져 있어 사람이 가기 전에 먼저 막는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          // 가스 캐비닛
+          let st = fdRect(16, 78, 108, 152, { rx: 6, fill: 'rgba(251,191,36,.07)', c: C.pr, so: .9, sw: 1.6 }) + fdTx(70, 248, '가스 캐비닛', { s: 10.5, w: 800 });
+          [30, 74].forEach((x) => { st += fdRect(x, 112, 24, 96, { rx: 10, fill: 'rgba(251,191,36,.32)', c: C.pr, so: .95 }) + fdRect(x + 7, 102, 10, 10, { rx: 2, fill: 'rgba(148,163,184,.4)', so: .8 }); });
+          st += pvdL('M42 102 V92 H128 M86 102 V92', { c: C.pr, sw: 2.4, so: .9 });
+          o += pvdG(f, ['store'], st);
+          // 캐비닛에서 밸브 박스까지: 이중 배관
+          o += pvdG(f, ['split', 'store'], pvdL('M124 92 H196', { c: C.pr, sw: 9, so: .22 }) + pvdL('M124 92 H196', { c: C.pr, sw: 3, so: .95 }) + fdTx(160, 80, '이중 배관', { s: 8.5, w: 700, op: .85 }));
+          // 자동 차단 밸브
+          o += pvdG(f, ['watch', 'split'], `<polygon points="150,84 158,92 150,100 142,92" style="fill:rgba(239,68,68,.45);stroke:#ef4444;stroke-width:1.4"/>` + fdTx(150, 114, '자동 차단', { s: 8.5, w: 800, c: '#ef4444' }));
+          // 밸브 박스
+          let vm = fdRect(196, 66, 84, 64, { rx: 5, fill: 'rgba(148,163,184,.12)', so: .85 }) + fdTx(238, 62, '밸브 박스 (VMB)', { s: 9.5, w: 800 });
+          [82, 98, 114].forEach((y) => { vm += pvdL(`M196 92 V${y} H280`, { c: C.pr, sw: 2, so: .85 }) + `<polygon points="226,${y - 4} 234,${y} 226,${y + 4} 218,${y}" style="fill:rgba(251,191,36,.5);stroke:${C.pr};stroke-width:1"/>`; });
+          o += pvdG(f, ['split'], vm + fdTx(238, 146, '장비마다 개별 밸브', { s: 8.5, op: .85 }));
+          o += pvdG(f, ['split', 'tool'], pvdL('M280 98 H330', { c: C.pr, sw: 3, so: .95 }) + fdArr(330, 98, 'r', C.pr));
+          // 장비
+          let tl = fdCab(330, 60, 100, 178, {}) + fdRect(340, 82, 34, 22, { rx: 3, fill: 'rgba(96,165,250,.22)', c: C.eq, so: .95 }) + fdTx(357, 97, 'MFC', { s: 9, w: 800, c: C.eq }) + pvdL('M374 93 H388', { c: C.pr, sw: 2.6, so: .95 }) + fdRect(388, 74, 36, 52, { rx: 6, fill: 'rgba(52,211,153,.2)', c: C.op, so: .95 }) + fdTx(406, 104, '챔버', { s: 9, w: 800, c: C.op }) + fdTx(380, 254, '장비', { s: 10.5, w: 800 });
+          o += pvdG(f, ['tool'], tl);
+          // 감지기
+          let dt = '';
+          [[66, 66], [296, 146], [344, 52]].forEach((p) => { dt += `<circle cx="${p[0]}" cy="${p[1]}" r="8" style="fill:rgba(239,68,68,.22);stroke:#ef4444;stroke-width:1.6"/>` + pvdL(`M${p[0] - 3} ${p[1]} H${p[0] + 3} M${p[0]} ${p[1] - 3} V${p[1] + 3}`, { c: '#ef4444', sw: 1.4, so: 1 }); });
+          dt += fdTx(66, 54, '가스 감지기', { s: 8.5, w: 800, c: '#ef4444' }) + pvdL('M72 62 L136 90', { c: '#ef4444', sw: 1.2, so: .6, dash: '3 3' }) + pvdL('M289 143 L156 100', { c: '#ef4444', sw: 1.2, so: .6, dash: '3 3' });
+          o += pvdG(f, ['watch'], dt);
+          return dgSvg('가스 경로: ' + s.label, o, '0 0 440 262');
+        }
+      },
+      'fld-chiller-loop': {
+        title: '냉각수 순환: 칠러가 장비의 열을 가져간다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순환', desc: '칠러가 일정한 온도의 찬 물을 장비에 보내고, 장비의 열을 먹어 더워진 물을 다시 받아 식힌다. 이 물은 닫힌 고리를 돌기 때문에 온도, 유량, 압력이 항상 정해진 범위를 지켜야 한다.' },
+          { id: 'cold', label: '찬 물', focus: ['cold'], desc: '칠러에서 나온 찬 물이 배관을 타고 장비로 간다. 온도를 일정하게 지키는 것이 칠러의 일이다. 정전척이나 챔버 벽의 온도가 공정 결과에 영향을 주기 때문이다.' },
+          { id: 'hot', label: '더워진 물', focus: ['hot'], desc: '장비에서 열을 받아 따뜻해진 물이 칠러로 돌아온다. 돌아오는 물의 온도가 평소보다 높다면 장비가 더 많은 열을 내고 있다는 뜻일 수 있다.' },
+          { id: 'hx', label: '열을 넘기기', focus: ['hx'], desc: '칠러는 받은 열을 건물의 시설 냉각수에 넘겨 식힌다. 시설 냉각수가 부족하거나 더우면 칠러가 아무리 일해도 온도를 못 지킨다. 그래서 같은 건물의 여러 장비가 동시에 온도 알람을 낸다.' },
+          { id: 'watch', label: '감시', focus: ['watch'], desc: '배관에는 온도(T), 유량(F), 압력(P) 센서가 달려 있다. 유량이 모자라거나 온도가 벗어나면 인터락이 걸려 장비가 스스로 멈춘다. 냉각 없이 계속 돌리면 부품이 상하기 때문이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          // 칠러
+          let ch = fdRect(24, 70, 104, 120, { rx: 6, fill: 'rgba(96,165,250,.14)', c: C.eq, so: .95, sw: 1.8 }) + fdTx(76, 62, '칠러', { s: 11, w: 800, c: C.eq });
+          ch += pvdL('M42 110 H110 M42 126 H110 M42 142 H110 M42 158 H110', { c: C.eq, sw: 1.2, so: .5 }) + fdRect(48, 168, 56, 14, { rx: 3, fill: 'rgba(52,211,153,.25)', c: C.op, so: .9 }) + fdTx(76, 179, '온도 설정', { s: 8, w: 700 });
+          o += pvdG(f, ['cold', 'hot', 'hx', 'watch'], ch);
+          // 장비
+          let tl = fdCab(312, 66, 108, 128, {}) + fdRect(328, 92, 72, 44, { rx: 5, fill: 'rgba(52,211,153,.14)', c: C.op, so: .85 }) + fdTx(364, 118, '챔버', { s: 10, w: 800, c: C.op }) + fdTx(366, 212, '장비', { s: 11, w: 800 });
+          tl += `<path d="M360 86 C354 78 366 74 360 66" style="fill:none;stroke:#fb7185;stroke-width:1.8;stroke-linecap:round"/><path d="M374 86 C368 78 380 74 374 66" style="fill:none;stroke:#fb7185;stroke-width:1.8;stroke-linecap:round"/>`;
+          o += pvdG(f, ['cold', 'hot', 'watch'], tl);
+          // 공급 (파랑) 과 회수 (붉은색)
+          o += pvdG(f, ['cold', 'watch'], pvdL('M128 100 H312', { c: C.eq, sw: 4, so: .95 }) + fdFlow('M128 100 H312', C.eq, 2) + fdArr(310, 100, 'r', C.eq) + fdTx(220, 90, '찬 물', { s: 10, w: 800, c: C.eq }));
+          o += pvdG(f, ['hot', 'watch'], pvdL('M312 160 H128', { c: '#fb7185', sw: 4, so: .95 }) + fdFlow('M312 160 H128', '#fb7185', 2) + fdArr(130, 160, 'l', '#fb7185') + fdTx(220, 180, '더워진 물', { s: 10, w: 800, c: '#fb7185' }));
+          // 센서
+          let sn = '';
+          [['T', 170, 100], ['F', 220, 100], ['P', 270, 100]].forEach((p) => { sn += `<circle cx="${p[1]}" cy="${p[2]}" r="9" style="fill:var(--tbl-bg);stroke:${fdAc};stroke-width:1.8"/>` + fdTx(p[1], p[2] + 3.6, p[0], { s: 10, w: 800, c: fdAc }); });
+          sn += fdTx(220, 124, '온도 · 유량 · 압력 감시', { s: 9, w: 800, c: fdAc }) + fdRect(176, 206, 88, 28, { rx: 6, fill: 'rgba(239,68,68,.14)', c: '#ef4444', so: .9 }) + fdTx(220, 224, '범위를 벗어나면 정지', { s: 9, w: 800, c: '#ef4444' }) + pvdL('M220 134 V206', { c: '#ef4444', sw: 1.2, so: .6, dash: '3 3' });
+          o += pvdG(f, ['watch'], sn);
+          // 시설 냉각수
+          let hx = fdRect(24, 216, 104, 44, { rx: 6, fill: 'rgba(148,163,184,.12)', so: .8 }) + fdTx(76, 244, '시설 냉각수', { s: 9.5, w: 800 }) + pvdL('M50 216 V190', { c: C.eq, sw: 3, so: .9 }) + pvdL('M102 190 V216', { c: '#fb7185', sw: 3, so: .9 }) + fdArr(50, 192, 'u', C.eq) + fdArr(102, 214, 'd', '#fb7185') + fdTx(76, 206, '열을 넘긴다', { s: 8.5, op: .85 });
+          o += pvdG(f, ['hx'], hx);
+          return dgSvg('냉각수 순환: ' + s.label, o, '0 0 440 272');
+        }
+      },
+      'fld-exhaust': {
+        title: '쓰고 난 가스의 길: 챔버에서 펌프, 스크러버, 덕트까지',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 경로', desc: '공정에 쓰고 남은 가스는 진공 펌프가 챔버에서 뽑아내고, 스크러버가 독성과 가연성을 없앤 뒤, 종류별 덕트를 따라 건물 밖의 중앙 처리 설비로 간다. 어느 한 곳이 막혀도 위험해서 단계마다 압력을 감시한다.' },
+          { id: 'pump', label: '펌프', focus: ['pump'], desc: '진공 펌프는 챔버의 가스를 뽑아 서브팹으로 내보낸다. 펌프를 지난 가스에는 아직 반응성이 남아 있다. 펌프가 멈추면 챔버의 압력이 올라가므로 장비도 함께 멈춘다.' },
+          { id: 'scrub', label: '스크러버', focus: ['scrub'], desc: '스크러버는 장비 옆에서 배기 가스를 태우거나 물로 씻거나 흡착해 해로운 성분을 걷어 낸다. 가스 종류에 맞는 방식을 쓴다. 스크러버가 멈추면 해당 가스를 쓰는 레시피는 시작되지 않게 막는 경우가 많다.' },
+          { id: 'duct', label: '덕트', focus: ['duct'], desc: '처리된 가스는 건물의 덕트를 따라 중앙 처리 설비로 간다. 산, 알칼리, 유기 용제 배기는 서로 섞이면 반응하므로 덕트를 따로 쓴다. 덕트 속 압력이 일정해야 모든 장비가 같은 힘으로 배기된다.' },
+          { id: 'fail', label: '막히면', focus: ['fail'], desc: '배기 압력이 떨어지거나 덕트가 막히면 가스가 거꾸로 밀려 나올 수 있다. 그래서 배기 압력 센서가 이상을 알리면 장비가 인터락으로 멈추고 가스 공급을 끊는다. 이 알람은 장비 문제가 아닐 때가 많다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          // 장비와 챔버
+          let tl = fdCab(20, 22, 100, 98, {}) + fdRect(38, 44, 64, 40, { rx: 5, fill: 'rgba(52,211,153,.16)', c: C.op, so: .9 }) + fdTx(70, 69, '챔버', { s: 10, w: 800, c: C.op }) + fdTx(70, 138, '장비', { s: 10.5, w: 800 });
+          o += pvdG(f, ['pump'], tl);
+          // 서브팹 바닥
+          o += `<rect x="10" y="150" width="420" height="6" style="fill:rgba(148,163,184,.4)"/>`;
+          o += pvdG(f, ['pump'], pvdL('M70 120 V190 H154', { c: C.op, sw: 3.2, so: .95 }) + fdFlow('M70 120 V190 H154', C.op, 2) + fdRect(154, 168, 64, 44, { rx: 5, fill: 'rgba(52,211,153,.22)', c: C.op, so: .95 }) + `<circle cx="186" cy="190" r="11" style="fill:none;stroke:${C.op};stroke-width:1.6"/>` + pvdL('M186 190 L194 184', { c: C.op, sw: 1.8 }) + fdTx(186, 226, '진공 펌프', { s: 9.5, w: 800 }));
+          // 스크러버
+          let sc = pvdL('M218 190 H262', { c: C.op, sw: 3.2, so: .95 }) + fdArr(262, 190, 'r', C.op) + fdRect(262, 154, 56, 76, { rx: 6, fill: 'rgba(167,139,250,.22)', c: '#a78bfa', so: .95 }) + `<path d="M290 214 C276 198 296 190 290 172 C306 188 306 202 290 214 Z" style="fill:#fb923c;fill-opacity:.85"/>` + fdTx(290, 246, '스크러버', { s: 9.5, w: 800 }) + fdTx(290, 146, '태우기 · 씻기 · 흡착', { s: 8, op: .85 });
+          o += pvdG(f, ['scrub'], sc);
+          // 덕트
+          let du = pvdL('M318 190 H336 V52', { c: '#a78bfa', sw: 3.2, so: .95 }) + fdFlow('M318 190 H336 V52', '#a78bfa', 2);
+          [[52, '산 배기', '#fb7185'], [78, '알칼리 배기', '#34d399'], [104, '유기 배기', '#fbbf24']].forEach((d) => { du += pvdL(`M336 ${d[0]} H430`, { c: d[2], sw: 5, so: .9 }) + fdTx(386, d[0] - 8, d[1], { s: 9, w: 800, c: d[2] }); });
+          du += fdArr(430, 52, 'r', '#fb7185') + fdArr(430, 78, 'r', '#34d399') + fdArr(430, 104, 'r', '#fbbf24') + fdTx(390, 126, '중앙 처리 설비로', { s: 8.5, op: .85 });
+          o += pvdG(f, ['duct'], du);
+          // 이상
+          let fl = fdRect(150, 20, 150, 44, { rx: 8, fill: 'rgba(239,68,68,.14)', c: '#ef4444', so: .95, sw: 1.6 }) + fdTx(225, 38, '배기 압력 저하', { s: 10, w: 800, c: '#ef4444' }) + fdTx(225, 54, '인터락: 가스 차단 · 장비 정지', { s: 8.5, w: 700, c: '#ef4444' }) + pvdL('M300 42 H336', { c: '#ef4444', sw: 1.4, so: .7, dash: '3 3' });
+          o += pvdG(f, ['fail'], fl);
+          return dgSvg('배기 경로: ' + s.label, o, '0 0 440 256');
+        }
+      },
+      'fld-power-dip': {
+        title: '순간 전압 강하: 아주 짧은 흔들림에도 장비가 멈춘다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 보기', desc: '전기는 늘 같은 전압이 아니다. 번개나 인근 설비의 기동으로 전압이 아주 짧게 떨어지는 일이 있고, 장비마다 버티는 한계가 정해져 있다. 한계 아래로 내려가면 장비는 스스로를 지키려고 멈춘다.' },
+          { id: 'norm', label: '평소', focus: ['norm'], desc: '평소 전압은 허용 범위 안에서 일정하다. 장비는 전원 이상을 의식하지 않고 돌아간다.' },
+          { id: 'dip', label: '순간 강하', focus: ['dip'], desc: '전압이 눈 깜짝할 사이에 떨어진다. 사람 눈에는 불이 깜빡이는 정도인데, 허용 범위 아래로 내려가면 장비는 전원 이상으로 보고 정지한다. 여러 장비가 같은 시각에 멈추는 것이 특징이다.' },
+          { id: 'ride', label: '버티기', focus: ['ride'], desc: 'UPS나 전원 보강 장치가 있으면 짧은 흔들림 동안 대신 전력을 보내 장비가 모르고 지나가게 한다. 중요한 장비일수록 이런 보강이 붙어 있다. 모든 장비에 있는 것은 아니다.' },
+          { id: 'back', label: '멈춘 뒤', focus: ['back'], desc: '멈춘 장비는 로트 상태와 챔버 상태를 확인하고 정해진 절차로 복귀해야 한다. 바로 시작 버튼을 누르지 않는다. 같은 시각에 멈춘 장비가 여럿이면 장비 문제가 아니라 전원 문제일 가능성이 높다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const X0 = 50, X1 = 420, Y0 = 36, Y1 = 196;
+          let ax = pvdL(`M${X0} ${Y0} V${Y1} H${X1}`, { sw: 1.6, so: .7 }) + fdTx(X0 + 4, Y0 - 8, '전압', { a: 'start', s: 9.5, w: 700, op: .9 }) + fdTx(X1, Y1 + 16, '시간 →', { a: 'end', s: 9.5, w: 700, op: .9 });
+          ax += fdRect(X0, 80, X1 - X0, 40, { rx: 0, fill: 'rgba(52,211,153,.09)', c: fdC.op, so: .5, sw: 1, dash: '4 3' }) + fdTx(X0 + 6, 76, '허용 범위', { a: 'start', s: 9, w: 800, c: fdC.op });
+          o += ax;
+          o += pvdG(f, ['norm', 'dip', 'ride', 'back'], pvdL(`M${X0} 100 H190 L198 100`, { c: fdC.eq, sw: 3, so: .95 }) + pvdL('M268 100 H410', { c: fdC.eq, sw: 3, so: .95 }));
+          o += pvdG(f, ['dip', 'back'], pvdL('M198 100 L206 168 H252 L268 100', { c: '#ef4444', sw: 3, so: 1 }) + fdTx(230, 188, '순간 강하', { s: 10, w: 800, c: '#ef4444' }) + `<polygon points="214,128 222,142 206,142" style="fill:#ef4444"/>`);
+          o += pvdG(f, ['ride'], pvdL('M198 100 H268', { c: fdC.op, sw: 3, so: 1, dash: '6 4' }) + fdTx(233, 92, 'UPS가 대신 공급', { s: 9.5, w: 800, c: fdC.op }));
+          o += pvdG(f, ['dip', 'back'], fdRect(272, 124, 142, 38, { rx: 8, fill: 'rgba(239,68,68,.12)', c: '#ef4444', so: .9, sw: 1.5 }) + fdTx(343, 140, '허용 범위 밑으로', { s: 9.5, w: 800, c: '#ef4444' }) + fdTx(343, 154, '장비가 스스로 정지', { s: 9.5, w: 800, c: '#ef4444' }));
+          o += pvdG(f, ['back'], fdRect(272, 166, 142, 28, { rx: 8, fill: 'rgba(251,146,60,.14)', c: fdAc, so: .9, sw: 1.5 }) + fdTx(343, 184, '확인 후 절차대로 복귀', { s: 9.5, w: 800, c: fdAc }));
+          return dgSvg('전원 흔들림: ' + s.label, o, '0 0 440 222');
+        }
+      },
+    });
+
+    Object.assign(DIAGRAMS, {
+      // ===== 설비 다루기: 정비 후 복귀 (시운전과 시즈닝) =====
+      'fld-return-gate': {
+        title: '정비를 마친 장비가 생산으로 돌아오는 여섯 계단',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 계단', desc: '정비가 끝났다고 바로 생산에 쓰지 않는다. 닫고 확인하고, 움직여 보고, 벽을 길들이고, 시험 웨이퍼로 결과를 확인한 뒤 승인을 받는 여섯 계단을 오른다. 한 계단이라도 통과하지 못하면 앞 계단으로 돌아간다.' },
+          { id: 'a', label: '닫고 확인', focus: ['a'], desc: '첫 두 계단은 기본이다. 열었던 곳이 모두 제자리에 닫혔는지, 공구와 잠금이 정리됐는지 보고, 펌프다운과 누설 점검으로 챔버가 새지 않는지 확인한다.' },
+          { id: 'b', label: '시운전', focus: ['b'], desc: '웨이퍼 없이 장비를 움직여 본다. 반송 로봇, 문, 가스, RF, 인터락이 정해진 대로 동작하는지 하나씩 확인한다. 웨이퍼를 걸기 전에 기계가 제 할 일을 하는지 보는 단계다.' },
+          { id: 'c', label: '길들이고 확인', focus: ['c'], desc: '시즈닝으로 챔버 벽을 평소 상태에 가깝게 만들고, 시험 웨이퍼로 두께, 균일도, 파티클을 잰다. 정비 직후 챔버는 평소와 달라서 이 두 계단이 있어야 결과를 믿을 수 있다.' },
+          { id: 'd', label: '생산 허가', focus: ['d'], desc: '시험 결과가 기준 안에 들어오면 정해진 사람이 생산 복귀를 승인한다. 승인 뒤에도 첫 로트는 평소보다 눈여겨 본다. 허가는 복귀의 끝이 아니라 감시 시작이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          const st = [
+            { g: 'a', c: C.eq, t: '마무리 확인', d: '조립 · 공구' },
+            { g: 'a', c: C.eq, t: '펌프다운', d: '새는 곳 확인' },
+            { g: 'b', c: '#a78bfa', t: '시운전', d: '웨이퍼 없이' },
+            { g: 'c', c: C.op, t: '시즈닝', d: '벽을 길들임' },
+            { g: 'c', c: C.op, t: '시험 웨이퍼', d: '결과 측정' },
+            { g: 'd', c: fdAc, t: '생산 허가', d: '승인 후 투입' },
+          ];
+          st.forEach((p, i) => {
+            const x = 12 + i * 70, y = 190 - i * 28, h = 250 - y;
+            o += pvdG(f, [p.g], fdRect(x, y, 66, h, { rx: 5, fill: 'rgba(148,163,184,.1)', c: p.c, so: .9, sw: 1.5 }) + pvdNum(x + 14, y + 16, i + 1, p.c) + fdTx(x + 33, y + 38, p.t, { s: 9.5, w: 800 }) + fdTx(x + 33, y + 52, p.d, { s: 8, op: .85 }));
+          });
+          o += pvdG(f, ['a', 'b', 'c', 'd'], pvdL('M30 176 L102 148 L172 120 L242 92 L312 64 L382 36', { c: fdAc, sw: 1.6, so: .55, dash: '5 4' }));
+          o += pvdG(f, ['d'], pvdL('M404 26 V8 M404 8 L428 14 L404 20', { c: fdAc, sw: 2, so: 1 }) + fdTx(400, 38, '생산', { s: 9, w: 800, c: fdAc, a: 'end' }));
+          o += pvdG(f, ['a', 'b', 'c'], fdTx(220, 272, '통과하지 못하면 앞 계단으로 돌아간다', { s: 9, w: 700, op: .8 }));
+          return dgSvg('복귀 계단: ' + s.label, o, '0 0 440 280');
+        }
+      },
+      'fld-warmup': {
+        title: '펌프다운과 온도 안정화: 둘 다 가라앉아야 다음으로 간다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 곡선', desc: '정비 뒤에는 압력이 목표까지 내려가고, 히터가 설정 온도에 닿아 안정되기까지 시간이 걸린다. 두 곡선이 모두 가라앉아야 다음 단계로 간다. 하나라도 흔들리고 있으면 서두르지 않는다.' },
+          { id: 'pump', label: '압력', focus: ['pump'], desc: '펌프다운으로 압력이 목표까지 내려간다. 처음엔 빠르게 내려가다가 벽에서 나오는 수분 때문에 완만해진다. 정비 직후는 평소보다 오래 걸린다. 곡선의 모양이 평소와 같은지 본다.' },
+          { id: 'heat', label: '온도', focus: ['heat'], desc: '히터와 냉각수가 챔버와 부품을 설정 온도로 데운다. 설정 온도를 넘었다가 내려와 안정되는 것이 보통이다. 온도가 덜 안정되면 같은 레시피도 결과가 달라진다.' },
+          { id: 'ready', label: '둘 다 안정', focus: ['ready'], desc: '압력이 목표에 닿고 온도가 설정값 근처에서 움직이지 않으면 다음 단계로 간다. 이 시점에서 시운전이나 시즈닝을 시작한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          o += pvdL('M50 36 V196 H424', { sw: 1.6, so: .7 }) + fdTx(424, 212, '시간 →', { a: 'end', s: 9.5, w: 700, op: .9 });
+          o += pvdG(f, ['ready'], fdRect(330, 40, 88, 156, { rx: 4, fill: 'rgba(52,211,153,.12)', c: C.op, so: .6, sw: 1.2, dash: '4 3' }) + fdTx(374, 54, '둘 다 안정', { s: 9.5, w: 800, c: C.op }));
+          o += pvdG(f, ['pump', 'ready'], pvdL('M50 160 H418', { c: C.eq, sw: 1.1, so: .5, dash: '4 3' }) + fdTx(58, 152, '목표 압력', { a: 'start', s: 8.5, w: 700, c: C.eq }) + pvdL('M50 52 C72 112 112 146 170 157 S300 164 418 165', { c: C.eq, sw: 3, so: 1 }) + fdTx(100, 82, '압력 (내려간다)', { a: 'start', s: 10, w: 800, c: C.eq }));
+          o += pvdG(f, ['heat', 'ready'], pvdL('M50 92 H418', { c: fdAc, sw: 1.1, so: .5, dash: '4 3' }) + fdTx(322, 84, '설정 온도', { a: 'end', s: 8.5, w: 700, c: fdAc }) + pvdL('M50 184 C100 182 142 138 196 100 C222 82 246 80 262 88 C282 98 300 94 330 92 H418', { c: fdAc, sw: 3, so: 1 }) + fdTx(236, 124, '온도 (올라간다)', { a: 'start', s: 10, w: 800, c: fdAc }));
+          return dgSvg('안정화: ' + s.label, o, '0 0 440 224');
+        }
+      },
+      'fld-dryrun': {
+        title: '시운전: 웨이퍼 없이 장비를 움직여 보는 여덟 곳',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 점검', desc: '시운전은 웨이퍼 없이 장비를 돌려 보는 단계다. 장비 위에서 본 모습에서 번호 순서대로 반송, 가스와 냉각, RF와 온도, 안전 장치를 확인한다. 웨이퍼를 걸기 전에 기계 쪽 문제를 먼저 걸러 낸다.' },
+          { id: 'move', label: '반송', focus: ['move'], desc: '로드포트의 문이 열리고 닫히는지, 로봇이 정해진 위치로 움직이는지, 로드락이 대기와 진공을 오가는 동작이 매끄러운지 본다. 정비 때 건드린 로봇은 위치가 어긋났는지 특히 확인한다.' },
+          { id: 'gas', label: '가스와 냉각', focus: ['gas'], desc: '웨이퍼 없이 가스를 흘려 유량이 레시피대로 나오는지, 냉각수 유량과 온도가 정상인지 확인한다. 가스 라인을 열었다면 새는 곳이 없는지도 함께 본다.' },
+          { id: 'rf', label: 'RF와 온도', focus: ['rf'], desc: 'RF를 켜서 반사 전력이 기준 안인지, 히터가 설정 온도에 닿는지 본다. 반사 전력이 크면 매칭이나 연결이 정비 중에 틀어진 것일 수 있다.' },
+          { id: 'safe', label: '안전', focus: ['safe'], desc: '문 열림 같은 인터락이 실제로 동작하는지, 알람 기록에 정비 이전과 다른 알람이 남지 않았는지 확인한다. 인터락 시험은 정해진 절차로만 한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          o += fdTx(16, 20, '장비를 위에서 본 모습', { a: 'start', s: 9, w: 700, op: .8 });
+          // 로드포트와 대기 반송부
+          o += pvdG(f, ['move'], fdRect(14, 94, 28, 80, { rx: 4, fill: 'rgba(96,165,250,.22)', c: C.eq, so: .95 }) + fdTx(28, 190, '로드포트', { s: 8.5, w: 700 }) + fdRect(48, 78, 58, 112, { rx: 4, fill: 'rgba(148,163,184,.1)', so: .8 }) + fdTx(77, 206, '대기 반송부', { s: 8.5, w: 700 }) + pvdL('M62 140 L84 120', { c: '#a78bfa', sw: 2.4, so: .95 }) + `<circle cx="62" cy="140" r="3.6" style="fill:#a78bfa"/>`);
+          // 로드락
+          o += pvdG(f, ['move'], fdRect(112, 112, 34, 44, { rx: 4, fill: 'rgba(251,191,36,.2)', c: C.pr, so: .95 }) + fdTx(129, 170, '로드락', { s: 8.5, w: 700 }));
+          // 진공 반송부
+          o += pvdG(f, ['move'], `<polygon points="190,100 226,100 246,118 246,152 226,170 190,170 170,152 170,118" style="fill:rgba(148,163,184,.12);stroke:currentColor;stroke-width:1.3;stroke-opacity:.8"/>` + fdTx(208, 190, '진공 반송부', { s: 8.5, w: 700 }) + pvdL('M208 135 L236 122', { c: '#a78bfa', sw: 2.6, so: .95 }) + `<circle cx="208" cy="135" r="4" style="fill:#a78bfa"/>`);
+          // 챔버
+          o += pvdG(f, ['gas', 'rf'], fdRect(262, 40, 84, 62, { rx: 6, fill: 'rgba(52,211,153,.16)', c: C.op, so: .95 }) + fdTx(304, 74, '챔버 A', { s: 10, w: 800, c: C.op }) + fdRect(262, 168, 84, 62, { rx: 6, fill: 'rgba(52,211,153,.16)', c: C.op, so: .95 }) + fdTx(304, 202, '챔버 B', { s: 10, w: 800, c: C.op }));
+          // 번호 (반송)
+          o += pvdG(f, ['move'], pvdNum(28, 82, 1, C.eq) + fdTx(28, 70, '문 · 매핑', { s: 8, w: 700 }) + pvdNum(208, 92, 2, '#a78bfa') + fdTx(208, 80, '로봇 위치', { s: 8, w: 700 }) + pvdNum(129, 104, 3, C.pr) + fdTx(129, 92, '사이클', { s: 8, w: 700 }));
+          // 가스
+          o += pvdG(f, ['gas'], pvdNum(366, 54, 4, C.op) + fdTx(380, 58, '가스 유량', { a: 'start', s: 8.5, w: 700 }) + pvdNum(366, 182, 5, C.op) + fdTx(380, 186, '냉각수', { a: 'start', s: 8.5, w: 700 }));
+          // RF 와 온도
+          o += pvdG(f, ['rf'], pvdNum(366, 80, 6, fdAc) + fdTx(380, 84, 'RF 반사', { a: 'start', s: 8.5, w: 700 }) + pvdNum(366, 208, 7, fdAc) + fdTx(380, 212, '히터 온도', { a: 'start', s: 8.5, w: 700 }));
+          // 안전
+          o += pvdG(f, ['safe'], pvdNum(262, 132, 8, '#ef4444') + fdTx(276, 136, '인터락 · 알람 기록', { a: 'start', s: 8.5, w: 700, c: '#ef4444' }) + pvdL('M246 135 H254', { c: '#ef4444', sw: 1.4, so: .8 }));
+          o += pvdG(f, ['gas', 'rf'], pvdL('M246 126 L262 80 M246 144 L262 190', { sw: 1.4, so: .35, dash: '3 3' }));
+          return dgSvg('시운전: ' + s.label, o, '0 0 440 240');
+        }
+      },
+      'fld-season-curve': {
+        title: '시즈닝: 더미 웨이퍼를 돌릴수록 결과가 제자리를 찾는다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 곡선', desc: '정비 직후 챔버로 더미 웨이퍼를 차례로 돌리면 결과가 처음엔 목표에서 크게 벗어나 있다가 점차 모인다. 벽이 공정 조건에 길들여지기 때문이다. 이 곡선이 평평해져 허용 범위 안에 자리 잡으면 시즈닝이 끝난 것이다.' },
+          { id: 'first', label: '처음', focus: ['first'], desc: '첫 몇 장은 값이 목표에서 멀다. 닦아 낸 벽은 평소와 달라서 가스와 반응하는 방식이 다르기 때문이다. 이 웨이퍼를 제품으로 돌리면 통째로 불량이 될 수 있다.' },
+          { id: 'mid', label: '길들이는 중', focus: ['mid'], desc: '장수가 늘수록 벽에 얇은 막이 입혀져 값이 목표 쪽으로 다가온다. 변화가 점점 줄어드는지 곡선의 기울기를 본다.' },
+          { id: 'done', label: '종료 판정', focus: ['done'], desc: '정해진 장수를 채웠다고 끝나지 않는다. 값이 허용 범위 안에 연속으로 들어오고 더 이상 한쪽으로 움직이지 않을 때 끝난다. 장수는 기준이고 판정은 곡선의 모양이다.' },
+          { id: 'over', label: '더 돌리면', focus: ['over'], desc: '수렴한 뒤에도 더미를 계속 돌리면 결과는 그대로인데 웨이퍼와 시간만 쓴다. 필요한 만큼만 돌리고 시험 웨이퍼로 넘어간다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          const X0 = 54, Y0 = 36, Y1 = 196, dev = [-18, -12, -8, -5, -3.6, -1.5, -0.8, -0.3, 0.2, -0.2, 0.1, 0];
+          const px = (i) => X0 + 22 + i * 28, py = (d) => 100 - d * 3.4;
+          o += pvdL(`M${X0} ${Y0} V${Y1} H424`, { sw: 1.6, so: .7 }) + fdTx(424, Y1 + 30, '더미 웨이퍼 번호 →', { a: 'end', s: 9.5, w: 700, op: .9 }) + fdTx(X0 + 4, Y0 - 6, '결과 값', { a: 'start', s: 9.5, w: 700, op: .9 });
+          o += fdRect(X0, 90, 370, 20, { rx: 0, fill: 'rgba(52,211,153,.1)', c: C.op, so: .5, sw: 1, dash: '4 3' }) + fdTx(X0 + 6, 86, '허용 범위', { a: 'start', s: 8.5, w: 800, c: C.op }) + pvdL(`M${X0} 100 H424`, { c: C.op, sw: 1, so: .5, dash: '2 3' }) + fdTx(424, 125, '목표', { a: 'end', s: 8.5, w: 700, c: C.op });
+          o += pvdG(f, ['first', 'mid', 'done', 'over'], pvdL(dev.map((d, i) => (i ? 'L' : 'M') + px(i) + ' ' + py(d)).join(' '), { c: fdAc, sw: 2.2, so: .7 }));
+          const grp = (i) => (i < 3 ? 'first' : i < 7 ? 'mid' : i === 7 ? 'done' : 'over');
+          dev.forEach((d, i) => { const g = grp(i), col = g === 'done' ? C.op : g === 'over' ? '#94a3b8' : fdAc; o += pvdG(f, [g], `<circle cx="${px(i)}" cy="${py(d)}" r="${g === 'done' ? 6.5 : 4.8}" style="fill:${col};stroke:var(--tbl-bg);stroke-width:1.4"/>` + (i % 2 === 0 || g === 'done' ? fdTx(px(i), Y1 + 14, '' + (i + 1), { s: 8.5, op: .75 }) : '')); });
+          o += pvdG(f, ['first'], fdRect(66, 164, 96, 24, { rx: 6, fill: 'rgba(239,68,68,.12)', c: '#ef4444', so: .9 }) + fdTx(114, 180, '목표에서 크게 벗어남', { s: 8.5, w: 800, c: '#ef4444' }));
+          o += pvdG(f, ['done'], pvdL(`M${px(5)} 50 V${py(-1.5) - 8}`, { c: C.op, sw: 1.2, so: .6, dash: '3 3' }) + pvdL(`M${px(7)} 50 V${py(-0.3) - 10}`, { c: C.op, sw: 1.2, so: .6, dash: '3 3' }) + pvdL(`M${px(5)} 54 H${px(7)}`, { c: C.op, sw: 1.4, so: .9 }) + fdTx(px(6), 46, '연속 세 장이 범위 안', { s: 9, w: 800, c: C.op }));
+          o += pvdG(f, ['over'], fdRect(px(8) - 16, 140, 4 * 28 + 6, 36, { rx: 6, fill: 'rgba(148,163,184,.14)', so: .8 }) + fdTx(px(10) - 6, 156, '값은 그대로', { s: 8.5, w: 800 }) + fdTx(px(10) - 6, 169, '웨이퍼만 쓴다', { s: 8.5, w: 800 }));
+          return dgSvg('시즈닝: ' + s.label, o, '0 0 440 236');
+        }
+      },
+      'fld-qual-wafers': {
+        title: '시험 웨이퍼: 네 가지를 재서 모두 합격해야 한다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 판정', desc: '시험 웨이퍼로 두께(또는 속도), 균일도, 파티클, 반복성을 잰다. 네 가지가 모두 정해진 기준 안에 있어야 합격이다. 기준값은 공정과 장비마다 다르므로 그림의 위치는 예시이다.' },
+          { id: 'thick', label: '두께 · 속도', focus: ['thick'], desc: '막의 두께나 식각 속도가 목표 근처의 허용 범위 안인지 본다. 목표와 같은 레시피를 돌린 결과이므로 여기서 벗어나면 챔버나 조건이 평소와 다르다는 뜻이다.' },
+          { id: 'uni', label: '균일도', focus: ['uni'], desc: '웨이퍼 한 장 안에서 중앙과 가장자리의 차이가 얼마나 작은지 본다. 가장자리가 두껍거나 얇으면 포커스링, 정전척, 가스 분포를 의심한다.' },
+          { id: 'par', label: '파티클', focus: ['par'], desc: '웨이퍼 위에 떨어진 입자 수를 센다. 적을수록 좋고 한도 이하여야 한다. 열린 동안 들어온 오염이나 덜 닦인 부품, 덜 된 시즈닝이 흔한 원인이다.' },
+          { id: 'run', label: '반복성', focus: ['run'], desc: '한 장이 합격했다고 끝이 아니다. 연속해서 여러 장을 돌려도 같은 결과가 나와야 한다. 한 번만 맞고 흔들리는 장비는 아직 안정되지 않은 것이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          const rows = [
+            { g: 'thick', t: '두께 · 속도', d: '목표 근처 허용 범위', dots: [250], one: false },
+            { g: 'uni', t: '균일도', d: '중앙과 가장자리의 차이', dots: [236], one: false },
+            { g: 'par', t: '파티클 수', d: '한도 이하', dots: [182], one: true },
+            { g: 'run', t: '반복성', d: '연속 세 장', dots: [236, 252, 264], one: false },
+          ];
+          rows.forEach((r, i) => {
+            const y = 20 + i * 58;
+            let sc = fdTx(16, y + 18, r.t, { a: 'start', s: 10.5, w: 800 }) + fdTx(16, y + 33, r.d, { a: 'start', s: 8.5, op: .8 });
+            sc += pvdL(`M144 ${y + 24} H366`, { sw: 2.4, so: .35 });
+            if (r.one) sc += fdRect(144, y + 14, 120, 20, { rx: 4, fill: 'rgba(52,211,153,.16)', c: C.op, so: .7, sw: 1.2, dash: '4 3' }) + fdTx(144, y + 10, '한도', { a: 'start', s: 8, w: 700, c: C.op });
+            else sc += fdRect(212, y + 14, 76, 20, { rx: 4, fill: 'rgba(52,211,153,.16)', c: C.op, so: .7, sw: 1.2, dash: '4 3' }) + fdTx(250, y + 10, '허용 범위', { s: 8, w: 700, c: C.op });
+            r.dots.forEach((x) => { sc += `<circle cx="${x}" cy="${y + 24}" r="6" style="fill:${fdAc};stroke:var(--tbl-bg);stroke-width:1.4"/>`; });
+            sc += fdRect(376, y + 10, 52, 28, { rx: 14, fill: 'rgba(52,211,153,.22)', c: C.op, so: .95, sw: 1.5 }) + fdTx(402, y + 28, '합격', { s: 10, w: 800, c: C.op });
+            o += pvdG(f, [r.g], sc);
+          });
+          return dgSvg('시험 웨이퍼: ' + s.label, o, '0 0 440 256');
+        }
+      },
+      'fld-fail-tree': {
+        title: '시험 웨이퍼가 불합격일 때: 모양을 보고 먼저 의심할 곳을 좁힌다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 보기', desc: '불합격 결과는 숫자만이 아니라 모양이 단서가 된다. 전체가 어긋났는지, 가장자리만 다른지, 입자가 많은지, 들쭉날쭉한지에 따라 먼저 의심할 곳이 달라진다. 원인을 확정하는 것은 엔지니어의 일이고, 오퍼레이터는 모양과 숫자를 정확히 남긴다.' },
+          { id: 'level', label: '전체가 어긋남', focus: ['level'], desc: '웨이퍼 전체가 목표보다 일률적으로 낮거나 높다면 레시피 조건이 평소와 다르게 들어갔거나 시즈닝이 덜 된 경우를 먼저 본다. 가스 유량, 압력, RF 설정과 시즈닝 장수를 확인한다.' },
+          { id: 'edge', label: '가장자리', focus: ['edge'], desc: '가장자리 쪽만 다르다면 가장자리를 다루는 부품과 조립 위치를 의심한다. 포커스링이나 정전척의 상태, 정비 뒤 조립이 맞는지, 온도 분포가 평소와 같은지 본다.' },
+          { id: 'part', label: '파티클', focus: ['part'], desc: '입자가 많다면 정비 중에 들어온 오염, 덜 닦인 부품이나 라이너, 시즈닝이 덜 된 벽, 반송 쪽 이상을 의심한다. 입자가 어디에 몰렸는지도 단서가 된다.' },
+          { id: 'drift', label: '들쭉날쭉', focus: ['drift'], desc: '장마다 값이 크게 흔들린다면 장비가 아직 안정되지 않은 것이다. 유량 조절기나 센서, 냉각수 온도처럼 값을 일정하게 지켜야 하는 부분을 먼저 본다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          const wafer = (cx, cy, inner) => `<circle cx="${cx}" cy="${cy}" r="24" style="fill:rgba(148,163,184,.16);stroke:currentColor;stroke-width:1.4;stroke-opacity:.8"/>` + inner;
+          const rows = [
+            { g: 'level', y: 40, t: '전체가 낮거나 높다', a: '가스 유량 · 압력 · RF 설정', b: '시즈닝이 덜 됐나', w: `<circle cx="46" cy="40" r="24" style="fill:rgba(251,146,60,.38)"/>` },
+            { g: 'edge', y: 104, t: '가장자리만 다르다', a: '포커스링 · 정전척 상태', b: '조립 위치 · 온도 분포', w: `<circle cx="46" cy="104" r="21" style="fill:none;stroke:#ef4444;stroke-width:5;stroke-opacity:.75"/>` },
+            { g: 'part', y: 168, t: '파티클이 많다', a: '열린 동안의 오염 · 라이너', b: '시즈닝 · 반송 쪽 이상', w: [[36, 160], [52, 164], [44, 176], [58, 154], [34, 172], [56, 176]].map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" style="fill:#ef4444"/>`).join('') },
+            { g: 'drift', y: 232, t: '장마다 들쭉날쭉하다', a: '유량 조절기 · 센서', b: '냉각수 온도 변동', w: [[30, 12], [42, 26], [54, 8]].map((p) => `<rect x="${p[0]}" y="${232 + 12 - p[1]}" width="8" height="${p[1]}" rx="1.5" style="fill:${C.eq};fill-opacity:.8"/>`).join('') },
+          ];
+          rows.forEach((r) => {
+            let sc = wafer(46, r.y, r.w) + fdTx(88, r.y - 4, r.t, { a: 'start', s: 10.5, w: 800 }) + pvdL(`M176 ${r.y - 8} H212`, { c: fdAc, sw: 2, so: .8 }) + fdArr(214, r.y - 8, 'r', fdAc) + fdRect(224, r.y - 24, 202, 44, { rx: 8, fill: 'rgba(251,146,60,.08)', c: fdAc, so: .75, sw: 1.3 }) + fdTx(236, r.y - 6, '먼저 의심할 곳', { a: 'start', s: 8, w: 800, c: fdAc }) + fdTx(236, r.y + 7, r.a, { a: 'start', s: 9, w: 700 }) + fdTx(236, r.y + 18, r.b, { a: 'start', s: 9, w: 700 });
+            o += pvdG(f, [r.g], sc);
+          });
+          return dgSvg('불합격 읽기: ' + s.label, o, '0 0 440 272');
+        }
+      },
+    });
+
     function dgRender(fig, sid) {
       const D = DIAGRAMS[fig.dataset.dg]; if (!D) return;
       const s = D.states.find(x => x.id === sid) || D.states[0];
