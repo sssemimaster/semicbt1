@@ -11916,6 +11916,178 @@
       },
     });
 
+    // ===== 현장 직무 > "설비 에러 코드와 로그 읽기" 글용 그림 =====
+    Object.assign(DIAGRAMS, {
+      // ---------- 1. 알람 한 줄의 네 칸 ----------
+      'fld-code-anatomy': {
+        title: '알람 한 줄의 네 칸: 시각 · 위치 · 등급 · 코드와 메시지',
+        wide: true,
+        states: [
+          { id: 'all', label: '한 줄 전체', desc: '알람 목록의 한 줄은 네 칸으로 나뉜다. 시각, 위치, 등급, 코드와 메시지다. 한 칸씩 끊어 읽으면 낯선 코드도 무엇을 알려 주는지 보인다. 칸을 눌러 각각이 알려 주는 것을 확인한다.' },
+          { id: 'time', label: '시각', focus: ['time'], desc: '언제 일어났는지다. 원인을 찾을 때 모든 기록을 이 시각 기준으로 맞춘다. 화면이 넘어가기 전에 시각을 적어 두면 같은 줄을 다시 찾을 수 있다.' },
+          { id: 'loc', label: '위치', focus: ['loc'], desc: '어느 챔버나 모듈에서 났는지다. 같은 코드도 위치가 다르면 다른 사건이다. 다른 챔버에는 같은 일이 없었는지 함께 본다.' },
+          { id: 'lvl', label: '등급', focus: ['lvl'], desc: '얼마나 무거운 사건인지다. 정보, 경고, 오류, 치명으로 나뉘며 등급에 따라 장비가 하는 일과 사람이 할 일이 달라진다.' },
+          { id: 'code', label: '코드와 메시지', focus: ['code'], desc: '무엇이 어긋났는지다. 코드 앞부분은 진공, 가스, RF 같은 계통을 알려 주고, 메시지의 숫자는 얼마나 벗어났는지를 보여 준다. 숫자가 보고할 때 가장 쓸모 있는 사실이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const segs = [['time', 14, 82, '#60a5fa'], ['loc', 96, 48, fdC.op], ['lvl', 144, 34, '#ef4444'], ['code', 178, 248, fdAc]];
+          o += fdTx(14, 22, '알람 한 줄의 예', { a: 'start', s: 9, w: 700, op: .8 });
+          segs.forEach(([g, x, w, c]) => { o += pvdG(f, [g], fdRect(x, 34, w, 40, { rx: 5, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.6 })); });
+          o += pvdG(f, ['time'], fdTx(55, 59, '14:32:07', { s: 10.5, w: 800 }));
+          o += pvdG(f, ['loc'], fdTx(120, 59, 'PM2', { s: 10.5, w: 800 }));
+          o += pvdG(f, ['lvl'], fdTx(161, 59, 'E', { s: 11, w: 800, c: '#ef4444' }));
+          o += pvdG(f, ['code'], fdTx(188, 56, 'VAC-214', { a: 'start', s: 10.5, w: 800, c: fdAc }) + fdTxM(246, 56, '챔버 압력 편차 초과', { a: 'start', s: 10, w: 700 }) + fdTx(420, 69, '(목표 5.0 · 현재 7.8 mTorr)', { a: 'end', s: 8.5, w: 700, c: fdAc }));
+          const cards = [['time', 14, 96, '#60a5fa', '1', '시각', '언제', '모든 기록의 기준'], ['loc', 116, 96, fdC.op, '2', '위치', '어디서', '챔버 · 모듈 단위'], ['lvl', 218, 96, '#ef4444', '3', '등급', '얼마나 무거운가', '네 단계로 나뉜다'], ['code', 320, 106, fdAc, '4', '코드 · 메시지', '무엇이 어긋났나', '계통과 숫자를 읽는다']];
+          cards.forEach(([g, x, w, c, n, t, a, b]) => {
+            const sx = { time: 55, loc: 120, lvl: 161, code: 300 }[g];
+            o += pvdG(f, [g], pvdL(`M${sx} 76 V112`, { c, sw: 1.3, so: .7 }) + fdRect(x, 112, w, 108, { rx: 7, c, so: .85, sw: 1.4 }) + pvdNum(x + 14, 128, n, c) + fdTx(x + 28, 132, t, { a: 'start', s: 10.5, w: 800 }) + fdTxM(x + 10, 158, a, { a: 'start', s: 9.5, w: 800 }) + fdTxM(x + 10, 176, b, { a: 'start', s: 8.5, op: .85 }));
+          });
+          o += fdTxM(220, 244, '네 칸을 끊어 읽으면 낯선 코드도 단서가 된다', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('알람 한 줄: ' + s.label, o, '0 0 440 256');
+        }
+      },
+      // ---------- 2. 등급 ----------
+      'fld-code-level': {
+        title: '알람 등급 네 단계: 장비가 하는 일과 사람이 할 일',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 등급', desc: '등급은 네 단계다. 위로 갈수록 무겁고, 장비가 스스로 하는 일과 사람이 해야 할 일이 달라진다. 경고가 쌓이면 오류로 올라가는 일이 흔해서 낮은 단계에서 알아채는 것이 가장 싸다.' },
+          { id: 'info', label: '정보', focus: ['info'], desc: '사건이 있었다는 기록이다. 문이 열렸다 닫혔다, 레시피가 시작됐다 같은 것으로 행동을 요구하지 않는다. 나중에 앞뒤 순서를 맞출 때 쓰인다.' },
+          { id: 'warn', label: '경고', focus: ['warn'], desc: '값이 한계에 다가간다는 신호다. 장비는 계속 돌지만 지켜보라는 뜻이다. 사람은 값과 시각을 기록하고 지켜본다. 이 단계에서 알아채면 가장 싸게 막는다.' },
+          { id: 'err', label: '오류', focus: ['err'], desc: '조건이 어긋나 장비가 멈추거나 로트가 보류된 상태다. 사람은 정해진 절차대로 확인하고 알린다. 해제와 재가동은 정해진 사람이 한다.' },
+          { id: 'fault', label: '치명', focus: ['fault'], desc: '사람이나 장비가 위험해질 수 있는 상태다. 장비가 안전하게 멈추고, 사람은 안전 절차를 다른 모든 것보다 먼저 따른다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const cols = [['info', '정보', '#94a3b8', 36, '기록만 남김', '필요할 때 참고'], ['warn', '경고', fdC.pr, 66, '계속 운전', '값과 시각을 기록'], ['err', '오류', fdAc, 98, '멈춤 · 보류', '확인하고 알림'], ['fault', '치명', '#ef4444', 130, '안전 정지', '안전 절차가 먼저']];
+          o += fdTx(8, 196, '장비', { a: 'start', s: 9, w: 800, op: .85 }) + fdTx(8, 224, '사람', { a: 'start', s: 9, w: 800, op: .85 });
+          cols.forEach(([g, t, c, h, a, b], i) => {
+            const x = 44 + i * 98, y = 170 - h;
+            o += pvdG(f, [g], fdRect(x, y, 90, h, { rx: 5, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.7 }) + fdTx(x + 45, y + 20, t, { s: 12, w: 800, c }) + fdTxM(x + 45, 196, a, { s: 9, w: 700 }) + fdTxM(x + 45, 224, b, { s: 9, w: 700 }));
+          });
+          o += pvdL('M40 176 H436', { sw: 1.3, so: .6 }) + pvdL('M40 206 H436', { sw: .8, so: .3, dash: '3 3' });
+          o += pvdG(f, ['warn', 'err'], pvdL('M168 28 C190 14 232 14 256 28', { c: fdAc, sw: 1.8, so: .85 }) + fdArr(258, 29, 'd', fdAc) + fdTx(212, 12, '쌓이면 올라간다', { s: 9, w: 800, c: fdAc }));
+          o += fdTxM(240, 248, '낮은 등급 여러 개가 쌓인 것도 하나의 패턴이다', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('알람 등급: ' + s.label, o, '0 0 440 260');
+        }
+      },
+      // ---------- 3. 시간순 ----------
+      'fld-log-timeline': {
+        title: '같은 사건이 남긴 여섯 줄: 먼저 뜬 줄이 원인에 가깝다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '한 사건이 여러 줄을 남긴다. 화면에는 마지막에 뜬 오류와 로트 보류가 가장 크게 보이지만, 사건의 시작은 맨 위의 가스 쪽 경고다. 위에서 아래로 시간순으로 읽는다.' },
+          { id: 'first', label: '먼저 뜬 줄', focus: ['first'], desc: '가장 먼저 뜬 줄이 첫 실마리다. 알람 앞의 정상이었던 마지막 순간까지 거슬러 올라가 같은 위치에서 먼저 뜬 줄을 찾는다.' },
+          { id: 'mid', label: '이어지는 변화', focus: ['mid'], desc: '첫 줄 뒤로 값이 변하고 다른 경고가 따라 붙는다. 첫 줄의 결과로 이어지는지 순서를 따라 확인한다. 센서 트렌드에서 값의 모양도 함께 본다.' },
+          { id: 'last', label: '결과로 남은 줄', focus: ['last'], desc: '장비가 멈추고 로트가 보류되는 줄은 화면에 크게 남지만 대개 결과다. 여기서 시작하면 원인과 결과의 순서가 뒤집힌다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const rows = [['first', '14:29', '가스 유량 편차 경고', 'GAS-118', fdC.op], ['mid', '14:30', '압력이 오르기 시작 (센서 트렌드)', '', fdC.pr], ['mid', '14:31', 'RF 반사 전력 증가 경고', 'RF-052', fdC.pr], ['last', '14:32', '압력 편차 오류', 'VAC-214', fdAc], ['last', '14:32', 'RF 출력 정지', 'RF-009', fdAc], ['last', '14:32', '로트 보류', '', fdAc]];
+          const bands = [['first', 0, 0, fdC.op, '원인에 가깝다'], ['mid', 1, 2, fdC.pr, '변화가 이어진다'], ['last', 3, 5, fdAc, '결과로 남는다']];
+          bands.forEach(([g, a, b, c, t]) => {
+            const y = 30 + a * 34, h = (b - a + 1) * 34 - 4;
+            o += pvdG(f, [g], fdRect(8, y, 424, h, { rx: 7, fill: c.replace('#', '') ? 'rgba(148,163,184,.08)' : '', c, so: .55, sw: 1.2, dash: '4 3' }) + fdTx(426, y + 12, t, { a: 'end', s: 8.5, w: 800, c }));
+          });
+          o += pvdG(f, ['first', 'mid', 'last'], pvdL('M70 44 V216', { sw: 1.6, so: .5 }));
+          rows.forEach(([g, tm, tx, cd, c], i) => {
+            const y = 46 + i * 34;
+            o += pvdG(f, [g], fdTx(16, y + 4, tm, { a: 'start', s: 10, w: 800 }) + `<circle cx="70" cy="${y}" r="5.4" style="fill:${c}"/>` + fdTxM(86, y + 4, tx, { a: 'start', s: 10.5, w: 700 }) + (cd ? fdTx(300, y + 4, cd, { a: 'start', s: 9, w: 800, c }) : ''));
+          });
+          o += fdTxM(220, 250, '화면에 크게 남는 것은 마지막 줄이지만 실마리는 첫 줄에 있다', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('로그 시간순: ' + s.label, o, '0 0 440 262');
+        }
+      },
+      // ---------- 4. 반복 패턴 ----------
+      'fld-log-pattern': {
+        title: '같은 코드가 반복될 때: 어느 단계에 몰려 있는가',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '같은 코드가 여러 번 뜰 때는 언제, 어느 단계에서 떴는지를 모아 센다. 한 단계에 몰려 있으면 그 단계의 일이 단서가 되고, 고르게 퍼져 있으면 특정 동작보다 측정이나 상시 조건을 먼저 의심한다.' },
+          { id: 'spike', label: '몰린 단계', focus: ['spike'], desc: '레시피 8단계 중 한 단계에서만 아홉 번 뜬 경우다. "코드가 자주 뜬다"가 "이 단계에서만 뜬다"로 바뀌면 엔지니어가 확인할 곳이 크게 좁혀진다.' },
+          { id: 'rest', label: '나머지 단계', focus: ['rest'], desc: '다른 단계에는 거의 뜨지 않는다. 같은 챔버, 같은 레시피에서 단계에 따라 차이가 난다는 사실 자체가 단서다.' },
+          { id: 'flat', label: '고르게 퍼지면', focus: ['flat'], desc: '단계와 상관없이 고르게 뜬다면 특정 동작보다 센서나 상시 조건을 먼저 의심한다. 모양이 후보를 가르는 단서가 된다. 어느 쪽이든 단정하지 않고 사실로 전한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const names = ['대기', '진공', '가스', '공정', '배기', '퍼지', '반송', '종료'], cnt = [0, 1, 9, 1, 0, 0, 1, 0];
+          o += pvdL('M44 40 V190 H400', { sw: 1.5, so: .7 }) + fdTx(8, 34, '횟수', { a: 'start', s: 8.5, w: 700, op: .85 }) + fdTx(400, 224, '레시피 단계 →', { a: 'end', s: 9, w: 700, op: .85 });
+          [0, 5, 10].forEach((v) => { o += fdTx(38, 193 - v * 14 + 0, String(v), { a: 'end', s: 8, op: .8 }) + (v ? pvdL(`M44 ${190 - v * 14} H400`, { sw: .7, so: .22, dash: '3 3' }) : ''); });
+          cnt.forEach((v, i) => {
+            const x = 56 + i * 42, h = Math.max(v * 14, 2), g = i === 2 ? 'spike' : 'rest';
+            o += pvdG(f, [g], fdRect(x, 190 - h, 28, h, { rx: 3, fill: i === 2 ? 'rgba(251,146,60,.5)' : 'rgba(96,165,250,.3)', c: i === 2 ? fdAc : fdC.eq, so: .9, sw: 1.3 }) + fdTx(x + 14, 205, names[i], { s: 8.5, w: 700 }) + (v ? fdTx(x + 14, 190 - h - 5, String(v), { s: 9, w: 800, c: i === 2 ? fdAc : undefined }) : ''));
+          });
+          o += pvdG(f, ['spike'], fdTx(122, 64, '이 단계에서만', { a: 'end', s: 10, w: 800, c: fdAc }) + fdTx(122, 78, '아홉 번 뜬다', { a: 'end', s: 10, w: 800, c: fdAc }) + pvdL('M126 70 L132 80', { c: fdAc, sw: 1.4, so: .8 }));
+          // 오른쪽 위 작은 비교 그림
+          o += pvdG(f, ['flat'], fdRect(232, 34, 196, 112, { rx: 7, c: fdC.pr, so: .6, sw: 1.2, dash: '4 3' }) + fdTx(240, 52, '고르게 퍼져 있다면', { a: 'start', s: 9.5, w: 800, c: fdC.pr }));
+          for (let i = 0; i < 8; i++) { const x = 244 + i * 22; o += pvdG(f, ['flat'], fdRect(x, 96 - 14, 16, 14, { rx: 2, fill: 'rgba(251,191,36,.28)', c: fdC.pr, so: .8, sw: 1 })); }
+          o += pvdG(f, ['flat'], pvdL('M240 96 H424', { sw: 1, so: .5 }) + fdTxM(240, 114, '단계와 상관이 없다', { a: 'start', s: 9, w: 700 }) + fdTxM(240, 130, '측정 · 상시 조건부터 의심', { a: 'start', s: 9, w: 700 }));
+          o += fdTxM(220, 246, '몰려 있는 곳이 후보를 좁히는 단서이고, 결론은 아니다', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('반복 패턴: ' + s.label, o, '0 0 440 256');
+        }
+      },
+      // ---------- 5. 좁히기 ----------
+      'fld-log-narrow': {
+        title: '후보를 좁히는 네 걸음: 코드에서 두세 개의 후보로',
+        wide: true,
+        states: [
+          { id: 'all', label: '네 걸음', desc: '코드에서 시작해 위치와 시각, 직전 이벤트, 최근 작업을 차례로 거치며 후보를 줄인다. 걸음마다 후보가 줄어 마지막에는 두세 개가 남는다. 후보를 확인하고 정하는 일은 엔지니어의 몫이다.' },
+          { id: 'code', label: '코드', focus: ['s1'], desc: '계통과 등급, 메시지의 값을 읽는다. 압력 편차 오류라면 진공 계통의 문제라는 사실까지만 얻는다. 이 단계에서 원인을 정하지 않는다.' },
+          { id: 'where', label: '위치와 시각', focus: ['s2'], desc: '어느 챔버에서, 언제, 어떤 로트와 단계였는지를 적는다. 다른 챔버에는 같은 일이 없었는지 본다. 한 챔버에서만 난 일이라면 공통 설비보다 그 챔버가 후보다.' },
+          { id: 'prev', label: '직전 이벤트', focus: ['s3'], desc: '같은 위치에서 먼저 뜬 줄을 찾는다. 문이 열렸는지, 밸브가 동작했는지, 다른 경고가 먼저 있었는지 본다. 먼저 있었던 일이 후보를 크게 가른다.' },
+          { id: 'recent', label: '최근 작업', focus: ['s4'], desc: '작업과 정비 기록에서 며칠 안에 열었거나 바꾼 곳, 임시로 바꾼 설정이 있는지 본다. 정비 직후의 문제와 갑자기 난 문제는 의심하는 곳이 다르다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const st = [['s1', '코드가 말하는 것', '계통 · 등급 · 값', '후보: 많다', '#60a5fa', 240], ['s2', '위치와 시각', '어느 챔버 · 언제 · 단계', '후보: 여러 개', fdC.op, 204], ['s3', '직전 이벤트', '먼저 뜬 줄 · 동작', '후보: 몇 개', fdC.pr, 168], ['s4', '최근에 만진 것', '정비 · 임시 변경', '후보: 두세 개', fdAc, 132]];
+          st.forEach(([g, t, a, b, c, w], i) => {
+            const y = 14 + i * 52, x = 136 - w / 2;
+            o += pvdG(f, [g], fdRect(x, y, w, 40, { rx: 7, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.6 }) + pvdNum(x + 16, y + 20, i + 1, c) + fdTxM(136 + 8, y + 24, t, { s: 10.5, w: 800 }) + fdTxM(278, y + 17, a, { a: 'start', s: 9.5, w: 700 }) + fdTx(278, y + 32, b, { a: 'start', s: 9, w: 800, c }));
+            if (i < 3) o += pvdG(f, [g], pvdL(`M136 ${y + 40} V${y + 52}`, { c, sw: 1.4, so: .7 }) + fdArr(136, y + 52, 'd', c));
+          });
+          o += pvdG(f, ['s4'], fdRect(40, 224, 192, 34, { rx: 8, fill: 'rgba(251,146,60,.14)', c: fdAc, so: .95, sw: 1.6 }) + fdTx(136, 238, '원인 후보 두세 개', { s: 10.5, w: 800, c: fdAc }) + fdTx(136, 251, '사실을 모아 엔지니어에게', { s: 8.5, w: 700 }));
+          o += pvdG(f, ['s4'], pvdL('M136 206 V224', { c: fdAc, sw: 1.4, so: .7 }) + fdArr(136, 224, 'd', fdAc));
+          return dgSvg('후보 좁히기: ' + s.label, o, '0 0 440 268');
+        }
+      },
+      // ---------- 6. 한 줄로 옮기기 ----------
+      'fld-log-report': {
+        title: '로그 원문을 한 줄의 사실로: 여섯 칸',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '로그 원문을 통째로 전하면 받는 사람이 같은 읽기를 처음부터 다시 해야 한다. 읽은 결과를 여섯 칸에 모아 한 줄로 옮기면 받은 사람이 바로 판단한다.' },
+          { id: 'raw', label: '로그 원문', focus: ['raw'], desc: '여러 줄의 시각, 위치, 등급, 코드가 섞여 있다. 이대로 전하면 받는 사람이 앞서 한 거슬러 읽기를 반복해야 한다. 원문은 붙이지 않고 어느 기록의 몇 시를 보면 되는지만 적는다.' },
+          { id: 'facts', label: '여섯 칸', focus: ['facts'], desc: '시각, 위치, 코드와 등급, 직전 이벤트, 현재 상태, 한 일의 여섯 가지를 한 줄에 담는다. 받는 사람이 이 줄만 보고도 다음 행동을 정할 수 있어야 한다.' },
+          { id: 'guess', label: '추정은 따로', focus: ['guess'], desc: '추정이 있다면 사실과 섞지 않고 괄호로 구분한다. 받는 사람이 확인된 것과 아닌 것을 한눈에 가를 수 있어야 한다. 이 한 줄은 그대로 일지와 인수인계에도 쓰인다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const lines = [['14:29:03', 'PM2', 'W', 'GAS-118'], ['14:30:20', 'PM2', 'I', 'STEP 4 START'], ['14:31:15', 'PM2', 'W', 'RF-052'], ['14:32:07', 'PM2', 'E', 'VAC-214'], ['14:32:10', 'PM2', 'I', 'LOT HOLD']];
+          o += pvdG(f, ['raw'], fdTx(14, 24, '로그 원문', { a: 'start', s: 10, w: 800 }) + fdRect(12, 34, 164, 164, { rx: 7, fill: 'rgba(148,163,184,.08)', c: '#94a3b8', so: .9, sw: 1.4 }));
+          lines.forEach((l, i) => {
+            const y = 58 + i * 30, c = l[2] === 'E' ? fdAc : l[2] === 'W' ? fdC.pr : '#94a3b8';
+            o += pvdG(f, ['raw'], fdTx(20, y, l[0], { a: 'start', s: 8.5, w: 700 }) + fdTx(70, y, l[1], { a: 'start', s: 8.5, w: 700 }) + fdTx(98, y, l[2], { a: 'start', s: 8.5, w: 800, c }) + fdTx(112, y, l[3], { a: 'start', s: 8.5, w: 700, c }));
+          });
+          o += pvdG(f, ['raw', 'facts'], pvdL('M180 116 H210', { c: fdAc, sw: 2, so: .85 }) + fdArr(212, 116, 'r', fdAc));
+          const rows = [['시각', '14:32'], ['위치', 'PM2'], ['코드 · 등급', 'VAC-214 오류'], ['직전 이벤트', '14:29 가스 경고'], ['현재 상태', '장비 정지 · 알람 유지'], ['한 일', '엔지니어 호출']];
+          o += pvdG(f, ['facts'], fdTx(222, 24, '한 줄로 옮기면', { a: 'start', s: 10, w: 800 }) + fdRect(220, 34, 212, 164, { rx: 7, fill: 'rgba(52,211,153,.07)', c: fdC.op, so: .95, sw: 1.5 }));
+          rows.forEach(([a, b], i) => {
+            const y = 54 + i * 25;
+            o += pvdG(f, ['facts'], pvdNum(236, y - 3, i + 1, fdC.op) + fdTxM(250, y, a, { a: 'start', s: 9, w: 800 }) + fdTxM(424, y, b, { a: 'end', s: 8.5, w: 700, op: .95 }));
+          });
+          o += pvdG(f, ['guess'], fdRect(12, 214, 420, 40, { rx: 8, fill: 'rgba(251,191,36,.1)', c: fdC.pr, so: .9, sw: 1.4, dash: '4 3' }) + fdTxM(222, 231, '추정은 사실과 섞지 않고 괄호로 따로 적는다', { s: 10, w: 800, c: fdC.pr }) + fdTxM(222, 246, '(가스 쪽 원인으로 보임, 확인 안 함)', { s: 9, w: 700 }));
+          return dgSvg('한 줄 보고: ' + s.label, o, '0 0 440 266');
+        }
+      },
+    });
+
     function dgRender(fig, sid) {
       const D = DIAGRAMS[fig.dataset.dg]; if (!D) return;
       const s = D.states.find(x => x.id === sid) || D.states[0];
@@ -19415,12 +19587,14 @@
     }
     // ===== 🎮 직무 체험(현장·설계): 화면을 처음 열 때만 jx.js 를 불러온다 =====
     // 체험 4가지(알람 콘솔·SPC 운영실·파형 디버거·타이밍 ECO)는 #view-jx-run 한 화면을 함께 쓴다.
-    const JX_FIELD = ['alarm'], JX_QUALITY = ['spc', 'wmap'], JX_DESIGN = ['wave', 'eco'];
+    const JX_FIELD = ['alarm', 'vac', 'log'], JX_QUALITY = ['spc', 'wmap'], JX_DESIGN = ['wave', 'eco'];
     // 탭마다 1개(알람 콘솔·파형 디버거)는 무료 맛보기로 jx.js 에 들어 있고, 나머지는 토큰(10)으로 해금한 뒤 서버에서 코드를 받는다
-    const JX_PAID = { spc: 'jx-spc', wmap: 'jx-wmap', eco: 'jx-eco' };
+    const JX_PAID = { spc: 'jx-spc', wmap: 'jx-wmap', eco: 'jx-eco', vac: 'jx-vac', log: 'jx-log' };
     const JX_META = {
       'jx-spc': { t: 'SPC 관리도 운영실', d: '관리도가 실시간으로 자라요. 이상한 점을 잡아 장비를 멈춰요.' },
       'jx-wmap': { t: '웨이퍼 맵 읽기', d: '불량 모양을 읽고 의심할 공정을 골라요.' },
+      'jx-vac': { t: '진공 누설 찾기', d: '압력이 오르는 모양을 보고 새는 곳을 좁혀요.' },
+      'jx-log': { t: '인수인계 일지 쓰기', d: '다음 교대가 알아야 할 것만 골라 남겨요.' },
       'jx-eco': { t: '타이밍 ECO 작업대', d: '타이밍 위반을 셀 크기, 문턱 전압, 버퍼, 클록 지연으로 고쳐요.' }
     };
     let jxLoading = null; const jxPaidLoads = {};
@@ -19465,7 +19639,9 @@
     // 연결은 아래 표 한 곳에서 관리한다. 새 체험이나 이론을 만들면 여기에 한 줄만 적으면 양쪽 버튼이 함께 생긴다.
     //   글 중간에 특정 장면과 이어 주고 싶으면 본문에 {{try:lab:장비|버튼 글자|설명}} 또는 {{try:jx:체험|버튼 글자|설명}} 한 줄을 쓴다.
     const EXP_JX = {
-      alarm: { t: '알람 대응 콘솔', tag: '현장 직무 체험', d: '알람을 읽고 지금 할 행동을 골라요', view: 'field', main: 'TH-56e74739', th: ['TH-56e74739', 'TH-9d9a8089', 'TH-c7188c38', 'TH-23d511ae'] },
+      alarm: { t: '알람 대응 콘솔', tag: '현장 직무 체험', d: '알람을 읽고 지금 할 행동을 골라요', view: 'field', main: 'TH-56e74739', th: ['TH-56e74739', 'TH-9d9a8089', 'TH-c7188c38', 'TH-23d511ae', 'TH-846bfcd1'] },
+      vac: { t: '진공 누설 찾기', tag: '현장 직무 체험', d: '압력이 오르는 모양을 보고 새는 곳을 좁혀요', view: 'field', main: 'TH-490a07dd', th: ['TH-490a07dd', 'TH-86dd9980', 'TH-60b7bf7f'] },
+      log: { t: '인수인계 일지 쓰기', tag: '현장 직무 체험', d: '다음 교대가 알아야 할 것만 골라 남겨요', view: 'field', main: 'TH-2ea0a402', th: ['TH-2ea0a402', 'TH-cdb69a83', 'TH-846bfcd1'] },
       wmap: { t: '웨이퍼 맵 읽기', tag: '분석·품질 직무 체험', d: '불량 모양을 읽고 의심할 공정을 골라요', view: 'quality', main: 'TH-5a3e7f53', th: ['TH-5a3e7f53', 'TH-a7912602', 'TH-72d11656', 'TH-cc0d3a71'] },
       spc: { t: 'SPC 관리도 운영실', tag: '분석·품질 직무 체험', d: '관리도에서 이상한 점을 잡아 장비를 멈춰요', view: 'quality', main: 'TH-d9bed0e1', th: ['TH-d9bed0e1', 'TH-72d11656', 'TH-a7912602', 'TH-c7188c38'] },
       wave: { t: '파형 디버거', tag: '설계 직무 체험', d: '파형에서 원인이 시작된 사이클을 찾아요', view: 'design', main: 'TH-37c9d0c1', th: ['TH-37c9d0c1', 'TH-4b96e006', 'TH-0d974c8b', 'TH-71944c8d'] },
