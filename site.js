@@ -11243,7 +11243,302 @@
           if (id === 'top') o += ixR(X0 + 8, 16, 138, 154, IXC.sys, { fo: .06, rx: 6, dash: 1 });
           return dgSvg('불량 파레토: ' + s.label, o + ixQ(s.q, 214), '0 0 400 226');
         }
-      }
+      },
+      // ===== 현장 직무 무료글 보강용 도식 (청정도 비교, 정전기 전압, LOTO, 반송 경로, FOUP, 도킹, SOP, 변경 관리, 절차와 현실) =====
+      'fld-iso': {
+        title: '청정도 등급: 공기 1 m³당 허용되는 입자 수',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 비교', desc: '공기 1 m³ 안에 든 0.5 µm 이상 입자 수의 상한을 등급별로 놓았다. 눈금은 로그라서 한 단계 내려갈 때마다 입자 수가 10분의 1이 된다. 실외 공기와 공정 구역은 수천 배 차이가 난다.' },
+          { id: 'out', label: '실외 공기', focus: ['out'], desc: '도시의 바깥 공기는 대략 ISO 9 수준이어서 1 m³에 0.5 µm 이상 입자가 수천만 개 들어 있다. 클린룸은 이 공기를 여러 겹의 필터로 걸러 만든 공간이다.' },
+          { id: 'mid', label: 'ISO 8 · 7', focus: ['mid'], desc: '사람이 많이 지나다니는 복도나 가운실 같은 곳에 쓰는 정도의 등급이다. 어느 구역이 몇 등급인지는 회사와 공장마다 다르므로 사업장의 구역 표지를 따른다.' },
+          { id: 'proc', label: 'ISO 6 · 5', focus: ['proc'], desc: '웨이퍼가 공기에 드러나는 공정 구역에 가까운 등급이다. 가장 엄격한 ISO 5는 1 m³에 약 3,500개 이하로, 실외의 1만분의 1 수준이다. FOUP와 장비 안쪽은 방 전체보다 더 깨끗한 작은 구역으로 따로 관리하는 경우가 많다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          const bars = [['out', '실외 공기', '3,500만', 182, '#94a3b8'], ['mid', 'ISO 8', '350만', 142, '#fbbf24'], ['mid', 'ISO 7', '35만', 102, '#fbbf24'], ['proc', 'ISO 6', '3.5만', 62, '#34d399'], ['proc', 'ISO 5', '3,500', 22, '#34d399']];
+          let o = fdDefs() + fdTx(220, 22, '공기 1 m³당 0.5 µm 이상 입자 수의 상한', { s: 11, w: 800, c: fdAc });
+          o += pvdL('M36 240 H420', { so: .5 });
+          bars.forEach(([k, nm, cnt, h, c], i) => {
+            const x = 44 + i * 76;
+            o += pvdG(f, [k], fdRect(x, 240 - h, 56, h, { rx: 4, fill: c + '33', c, so: .95, sw: 1.6 }) + fdTx(x + 28, 240 - h - 7, cnt, { s: 11, w: 800, c }) + fdTx(x + 28, 258, nm, { s: 10.5, w: 800 }));
+            if (i < 4) o += fdTx(x + 66, 240 - (h + bars[i + 1][3]) / 2 - 3, '÷10', { s: 9, w: 700, op: .6 });
+          });
+          o += fdTx(220, 288, '눈금은 로그: 한 단계 내려갈 때마다 입자 수가 10분의 1', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('청정도 등급: ' + s.label, o, '0 0 440 300');
+        }
+      },
+      'fld-esd-v': {
+        title: '정전기 전압: 사람이 느끼는 전압과 소자가 견디는 전압',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 비교', desc: '네 가지 전압을 로그 눈금에 놓았다. 한 칸 올라갈 때마다 10배다. 소자가 손상되는 전압은 사람이 느끼는 전압보다 훨씬 아래에 있다. 숫자는 예시이며 소자, 습도, 바닥 재질에 따라 크게 달라진다.' },
+          { id: 'dmg', label: '소자 손상', focus: ['dmg'], desc: '정전기에 민감한 소자는 100 V 안팎에서도 손상될 수 있고, 더 약한 것은 그보다 낮은 전압에서도 망가진다. 얇은 게이트 산화막이 작은 전압에도 절연을 잃기 때문이다.' },
+          { id: 'feel', label: '사람이 느낌', focus: ['feel'], desc: '사람은 약 3,000 V를 넘어야 손끝이 따끔하다고 느낀다. 이 전압은 소자가 손상되는 전압의 약 30배다. 아무것도 느끼지 못한 방전도 소자에는 충분히 클 수 있다.' },
+          { id: 'walk', label: '걷기', focus: ['walk'], desc: '걷거나 의자에서 일어나기만 해도 몸에는 전하가 쌓인다. 습한 날은 천 V대, 건조한 날은 1만 V를 넘기도 한다. 그래서 클린룸은 습도를 일정하게 관리하고 접지띠와 접지 바닥을 쓴다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          const bars = [['dmg', '소자 손상', '약 100 V', 55, '#f87171'], ['walk', '걷기 · 습한 날', '약 1,500 V', 120, '#fbbf24'], ['feel', '사람이 느낌', '약 3,000 V', 136, '#60a5fa'], ['walk', '걷기 · 건조한 날', '1만 V 이상', 165, '#fbbf24']];
+          let o = fdDefs() + fdTx(220, 22, '정전기 전압 비교 (로그 눈금, 예시)', { s: 11, w: 800, c: fdAc });
+          o += pvdL('M36 230 H420', { so: .5 });
+          o += pvdG(f, ['dmg', 'feel'], pvdL('M36 175 H420', { c: '#f87161', sw: 1.4, so: .8, dash: '5 4' }) + fdTx(420, 169, '소자가 손상되는 선', { a: 'end', s: 9, w: 700, c: '#f87171' }));
+          bars.forEach(([k, nm, v, h, c], i) => {
+            const x = 52 + i * 92;
+            o += pvdG(f, [k], fdRect(x, 230 - h, 62, h, { rx: 4, fill: c + '33', c, so: .95, sw: 1.6 }) + fdTx(x + 31, 230 - h - 7, v, { s: 10.5, w: 800, c }) + fdTx(x + 31, 247, nm, { s: 10, w: 800 }));
+          });
+          o += pvdG(f, ['dmg', 'feel'], fdTx(220, 276, '사람이 느낄 때는 이미 소자가 손상되는 전압의 약 30배', { s: 10, w: 800, c: fdAc }));
+          return dgSvg('정전기 전압: ' + s.label, o, '0 0 440 290');
+        }
+      },
+      'fld-loto': {
+        title: 'LOTO: 정비 전에 에너지를 끊고 잠그는 여섯 걸음',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순서', desc: 'LOTO(Lock-Out/Tag-Out)는 정비하는 사람이 일하는 동안 아무도 장비를 켜지 못하도록 에너지를 끊고 자물쇠와 표지를 거는 절차다. 여섯 걸음을 순서대로 지킨다. 이 순서는 개념이며 실제 절차는 사업장 기준을 따른다.' },
+          { id: 'stop', label: '알리고 멈추기', focus: ['1', '2'], desc: '정비를 시작한다는 것을 관련자에게 알리고, 장비를 정해진 방법으로 정지시킨다. 로트가 안에 있으면 어떻게 처리할지도 이때 정한다.' },
+          { id: 'cut', label: '끊고 잠그기', focus: ['3', '4'], desc: '전원, 가스, 냉각수, 압축 공기 같은 에너지원을 차단하고 자물쇠와 표지를 건다. 열쇠는 정비하는 사람이 직접 갖는다. 표지가 걸린 장비는 누구도 켜지 않는다.' },
+          { id: 'chk', label: '남은 것 빼고 확인', focus: ['5', '6'], desc: '끊어도 배관 속 압력, 남은 가스, 콘덴서의 전하가 남아 있을 수 있다. 이를 빼낸 뒤 정말 꺼졌는지 확인하고 나서야 정비를 시작한다. 작업이 끝나면 잠근 사람이 직접 푼다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          const st = [['1', '알리고 준비', '관련자에게 알리고 어떤 에너지가 있는지 확인', '#60a5fa'], ['2', '정지', '정해진 방법으로 장비를 멈춘다', '#60a5fa'], ['3', '차단', '전원 · 가스 · 냉각수 · 공기 밸브를 닫는다', '#fbbf24'], ['4', '잠금 · 표지', '자물쇠와 표지를 걸고 열쇠는 내가 갖는다', '#fbbf24'], ['5', '남은 에너지 빼기', '배관 압력 · 잔류 가스 · 전하를 뺀다', '#34d399'], ['6', '정지 확인', '켜 보려는 시도로 정말 꺼졌는지 확인', '#34d399']];
+          let o = fdDefs();
+          st.forEach(([k, t, d, c], i) => {
+            const y = 10 + i * 48;
+            let g = fdRect(52, y, 376, 40, { rx: 7, fill: c + '1f', c, so: .9, sw: 1.5 }) + `<circle cx="30" cy="${y + 20}" r="13" style="fill:${c}"/>` + `<text class="dg-t dg-lb" x="30" y="${y + 25}" text-anchor="middle" style="fill:#0b1220;font-size:13px;font-weight:800">${k}</text>` + fdTx(66, y + 17, t, { a: 'start', s: 11, w: 800 }) + fdTx(66, y + 32, d, { a: 'start', s: 9.5, op: .9 });
+            if (k === '4') g += `<path d="M402 ${y + 20} v-4 a7 7 0 0 1 14 0 v4" style="fill:none;stroke:#fbbf24;stroke-width:2.2"/>` + fdRect(398, y + 20, 22, 14, { rx: 3, fill: '#fbbf24', c: '#92400e', so: .9, sw: 1.2 });
+            o += pvdG(f, [k], g);
+            if (i < 5) o += pvdG(f, [k, st[i + 1][0]], fdArr(30, y + 46, 'd', c));
+          });
+          return dgSvg('LOTO: ' + s.label, o, '0 0 440 300');
+        }
+      },
+      'fld-amhs': {
+        title: '웨이퍼가 장비 앞까지 오는 길: 스토커, 천장 반송, 로드포트',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 경로', desc: '웨이퍼는 FOUP에 담긴 채 사람 손을 거의 거치지 않고 장비 앞까지 온다. 스토커에서 꺼내 천장 반송 차량이 옮기고, 장비 앞 로드포트에 내려놓는다. 이 반송 설비 전체를 AMHS라 부른다.' },
+          { id: 'stk', label: '스토커', focus: ['stk'], desc: '스토커는 FOUP를 선반에 쌓아 보관하는 자동 창고다. 다음 공정을 기다리는 로트가 여기서 순서를 기다린다. 필요한 FOUP를 로봇이 꺼내 반송 설비에 넘긴다.' },
+          { id: 'oht', label: '천장 반송', focus: ['oht'], desc: 'OHT(Overhead Hoist Transport)는 천장 레일을 달리며 FOUP를 들어 옮기는 차량이다. 바닥을 비워 두어 사람과 부딪힐 일이 없고, 장비 앞에 와서 FOUP를 로드포트 위로 내려놓는다.' },
+          { id: 'lp', label: '로드포트', focus: ['lp'], desc: '로드포트는 장비 앞에 붙은 FOUP 받침이다. 내려놓은 FOUP를 고정하고 문을 열어 장비 안과 연결한다. 로트가 올려졌는지는 MES와 장비 화면에서 확인한다.' },
+          { id: 'eq', label: '장비 안', focus: ['eq'], desc: '장비 안에서는 로봇이 웨이퍼를 한 장씩 꺼내 챔버로 옮긴다. 처리가 끝나면 같은 길로 FOUP에 돌려놓는다. 웨이퍼가 사람 손이 닿지 않는 닫힌 길로만 움직인다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdG(f, ['oht'], pvdL('M14 40 H426', { sw: 4, so: .55 }) + fdTx(226, 26, '천장 레일 (OHT)', { s: 10, w: 800, c: fdAc }) + fdRect(176, 44, 60, 22, { rx: 4, fill: 'rgba(251,146,60,.28)', c: fdAc, so: .95 }) + pvdL('M206 66 V92', { so: .7 }) + fdRect(190, 92, 32, 28, { rx: 3, fill: 'rgba(96,165,250,.22)', c: '#60a5fa', so: .95 }) + fdTx(206, 134, 'FOUP', { s: 9, w: 700 }));
+          // 스토커
+          let st = fdRect(20, 76, 92, 150, { rx: 5, fill: 'rgba(148,163,184,.1)', so: .75 });
+          for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) st += fdRect(28 + c * 28, 86 + r * 34, 22, 26, { rx: 2, fill: ((r + c) % 3 === 0 ? 'rgba(96,165,250,.28)' : 'rgba(148,163,184,.12)'), c: '#60a5fa', so: .5, sw: 1 });
+          o += pvdG(f, ['stk'], st + fdTx(66, 244, '스토커', { s: 10.5, w: 800 }) + fdTx(66, 258, 'FOUP 보관 창고', { s: 9, op: .85 }));
+          // 경로
+          o += pvdG(f, ['oht', 'stk', 'lp'], pvdL('M66 76 V50 M66 40 H286 M286 40 V168', { c: fdAc, sw: 2, so: .85, dash: '6 4' }) + fdArr(286, 166, 'd', fdAc));
+          // 장비
+          o += pvdG(f, ['eq'], fdCab(322, 100, 104, 150) + fdRect(334, 124, 50, 54, { rx: 4, fill: 'rgba(148,163,184,.14)', so: .7 }) + pvdL('M346 160 L360 142 L376 150', { c: '#a78bfa', sw: 2.4, so: .95 }) + `<circle cx="346" cy="160" r="4" style="fill:#a78bfa"/>` + fdTx(359, 192, '로봇', { s: 9, w: 700 }) + fdRect(392, 130, 24, 24, { rx: 3, fill: 'rgba(52,211,153,.25)', c: '#34d399', so: .9 }) + fdRect(392, 162, 24, 24, { rx: 3, fill: 'rgba(52,211,153,.25)', c: '#34d399', so: .9 }) + fdTx(404, 210, '챔버', { s: 9, w: 700 }) + fdTx(374, 268, '장비', { s: 10.5, w: 800 }));
+          // 로드포트
+          o += pvdG(f, ['lp'], fdRect(256, 206, 70, 8, { rx: 2, fill: 'rgba(148,163,184,.3)', so: .8 }) + fdRect(268, 172, 36, 34, { rx: 3, fill: 'rgba(96,165,250,.22)', c: '#60a5fa', so: .95 }) + fdTx(286, 230, '로드포트', { s: 10.5, w: 800 }) + fdTx(286, 244, 'FOUP 받침', { s: 9, op: .85 }));
+          return dgSvg('반송 경로: ' + s.label, o, '0 0 440 280');
+        }
+      },
+      'fld-foup': {
+        title: 'FOUP 구조: 25장을 담는 밀폐 용기',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 구조', desc: 'FOUP(Front Opening Unified Pod)는 300 mm 웨이퍼를 보통 25장 담는 밀폐 용기다. 웨이퍼를 옆으로 눕혀 슬롯에 꽂고, 앞면의 문이 장비 쪽에서 열린다. 클린룸 안에서도 웨이퍼를 한 번 더 먼지에서 지킨다.' },
+          { id: 'slot', label: '슬롯', focus: ['slot'], desc: '안쪽 벽의 슬롯이 웨이퍼를 한 장씩 가장자리로 받쳐 층층이 놓는다. 웨이퍼끼리 닿지 않게 간격이 일정하다. 로봇 팔이 그 틈에 들어가 한 장씩 꺼낸다.' },
+          { id: 'door', label: '앞면 문', focus: ['door'], desc: 'FOUP의 문은 앞면에 있고 장비의 로드포트가 열어 준다. 평소에는 걸쇠와 패킹으로 닫혀 있어 먼지와 습기가 못 들어온다. 사람이 손으로 열지 않는다.' },
+          { id: 'top', label: '위쪽 손잡이', focus: ['top'], desc: '위쪽의 버섯 모양 손잡이를 천장 반송 차량이 잡고 들어 올린다. 사람이 옮길 때는 옆의 손잡이를 잡는다. 손잡이가 아닌 앞면 문이나 걸쇠 쪽을 잡고 들면 안 된다.' },
+          { id: 'base', label: '바닥 홈 · 태그', focus: ['base'], desc: '바닥의 세 군데 홈이 로드포트의 핀에 끼워져 위치가 정확히 맞는다. 옆면의 RFID 태그에는 FOUP 번호가 담겨 있어 어느 로트가 들어 있는지 MES가 읽는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          let body = fdRect(110, 70, 220, 160, { rx: 10, fill: 'rgba(148,163,184,.08)', so: .85, sw: 1.8 });
+          let wf = ''; for (let i = 0; i < 13; i++) wf += `<rect x="124" y="${84 + i * 11}" width="170" height="3.4" rx="1.4" style="fill:#60a5fa;fill-opacity:.7"/>` + pvdL(`M118 ${86 + i * 11} h8 M298 ${86 + i * 11} h8`, { so: .35, sw: 1 });
+          o += pvdG(f, ['slot'], body + wf + fdTx(210, 252, '슬롯 25칸 (일부만 그림)', { s: 9.5, w: 700, op: .85 }));
+          if (f && !f.includes('slot')) o += body;
+          o += pvdG(f, ['door'], fdRect(306, 74, 22, 152, { rx: 6, fill: 'rgba(251,146,60,.2)', c: fdAc, so: .95, sw: 1.8 }) + `<circle cx="317" cy="104" r="5" style="fill:${fdAc}"/><circle cx="317" cy="196" r="5" style="fill:${fdAc}"/>` + fdTx(360, 150, '앞면 문', { a: 'start', s: 10.5, w: 800, c: fdAc }) + fdTx(360, 164, '걸쇠 · 패킹', { a: 'start', s: 9, op: .85 }) + pvdL('M330 150 H356', { c: fdAc, so: .7, sw: 1.2 }));
+          o += pvdG(f, ['top'], fdRect(214, 56, 12, 16, { fill: 'rgba(251,191,36,.3)', c: '#fbbf24', so: .95, rx: 2 }) + fdRect(188, 44, 64, 12, { rx: 5, fill: 'rgba(251,191,36,.3)', c: '#fbbf24', so: .95, sw: 1.6 }) + fdTx(270, 52, '위쪽 손잡이', { a: 'start', s: 10.5, w: 800, c: '#fbbf24' }) + fdTx(270, 66, '천장 반송이 잡는 곳', { a: 'start', s: 9, op: .85 }));
+          o += pvdG(f, ['base'], [150, 220, 290].map((x) => `<path d="M${x - 8} 230 L${x} 242 L${x + 8} 230 Z" style="fill:#a78bfa;fill-opacity:.7;stroke:#a78bfa"/>`).join('') + fdRect(104, 138, 8, 28, { rx: 2, fill: 'rgba(52,211,153,.3)', c: '#34d399', so: .95 }) + fdTx(100, 150, 'RFID', { a: 'end', s: 10, w: 800, c: '#34d399' }) + fdTx(100, 164, '태그', { a: 'end', s: 9, op: .85 }) + fdTx(220, 266, '바닥 홈 세 곳', { s: 10, w: 800, c: '#a78bfa' }));
+          return dgSvg('FOUP: ' + s.label, o, '0 0 440 280');
+        }
+      },
+      'fld-dock': {
+        title: '로드포트 도킹: 놓기부터 웨이퍼 반출까지',
+        wide: true,
+        states: [
+          { id: 's1', label: '1 놓기', desc: '반송 차량이나 사람이 FOUP를 로드포트 위에 내려놓는다. 바닥 홈이 받침의 핀에 맞게 조심스럽게 놓는다. 아직 FOUP는 닫혀 있고 장비와 떨어져 있다.' },
+          { id: 's2', label: '2 도킹', desc: '로드포트가 FOUP를 장비 쪽 입구로 밀어 붙이고 바닥에서 고정한다. 이때부터 FOUP의 문과 장비 입구가 정확히 마주 본다. 로트 정보가 맞는지 MES가 확인한다.' },
+          { id: 's3', label: '3 문 열기', desc: '로드포트가 FOUP 문의 걸쇠를 풀고 문을 떼어 장비 안쪽 아래로 내린다. 장비 안의 깨끗한 공기와 FOUP 안이 닫힌 채로 이어진다. 사람이 문을 만지지 않는다.' },
+          { id: 's4', label: '4 매핑', desc: '센서가 FOUP 앞을 위아래로 훑으며 슬롯마다 웨이퍼가 있는지 확인한다. 빈 슬롯, 두 장이 겹친 슬롯, 비스듬히 꽂힌 웨이퍼가 있으면 장비가 알려 주고 멈춘다.' },
+          { id: 's5', label: '5 반출', desc: '매핑이 정상이면 로봇 팔이 슬롯 사이로 들어가 웨이퍼를 한 장씩 꺼내 챔버로 옮긴다. 처리가 끝나면 같은 슬롯으로 돌려놓고, 반대 순서로 문을 닫고 FOUP를 풀어 준다.' },
+        ],
+        svg(s) {
+          const n = +s.id[1];
+          let o = fdDefs();
+          ['놓기', '도킹', '문 열기', '매핑', '반출'].forEach((t, i) => {
+            const on = i + 1 === n;
+            o += fdRect(10 + i * 85, 10, 78, 24, { rx: 12, fill: on ? 'rgba(251,146,60,.3)' : 'rgba(148,163,184,.08)', c: on ? fdAc : 'currentColor', so: on ? .95 : .35, sw: on ? 1.8 : 1 }) + fdTx(49 + i * 85, 26, (i + 1) + ' ' + t, { s: 10, w: on ? 800 : 600, op: on ? 1 : .6 });
+          });
+          // 장비 벽과 입구
+          o += fdRect(310, 54, 120, 190, { rx: 6, fill: 'rgba(148,163,184,.1)', so: .8 }) + fdRect(310, 100, 12, 112, { rx: 2, fill: 'rgba(15,23,42,.35)', so: .5, sw: 1 }) + fdTx(372, 262, '장비', { s: 10.5, w: 800 }) + fdRect(130, 232, 190, 8, { rx: 2, fill: 'rgba(148,163,184,.3)', so: .8 }) + fdTx(200, 256, '로드포트', { s: 10, w: 700, op: .85 });
+          const fx = n === 1 ? 150 : 214;
+          let fo = fdRect(fx, 108, 96, 124, { rx: 8, fill: 'rgba(148,163,184,.08)', so: .85, sw: 1.7 });
+          const sl = [0, 1, 2, 3, 4, 5, 6, 7];
+          sl.forEach((i) => {
+            const y = 120 + i * 13, empty = n === 4 && i === 2, tilt = n === 4 && i === 5;
+            if (empty) return;
+            fo += tilt ? `<path d="M${fx + 12} ${y + 5} L${fx + 78} ${y - 3}" style="stroke:#ef4444;stroke-width:3.2;stroke-linecap:round"/>` : `<rect x="${fx + 12}" y="${y}" width="66" height="3.4" rx="1.4" style="fill:#60a5fa;fill-opacity:.7"/>`;
+          });
+          if (n < 3) fo += fdRect(fx + 86, 112, 8, 116, { rx: 3, fill: 'rgba(251,146,60,.25)', c: fdAc, so: .9, sw: 1.4 });
+          o += fo;
+          if (n >= 2) o += `<path d="M${fx + 8} 232 l-10 0 M${fx + 88} 232 l10 0" style="stroke:#a78bfa;stroke-width:3;stroke-linecap:round"/>`;
+          if (n >= 3) o += fdRect(312, 150, 8, 66, { rx: 3, fill: 'rgba(251,146,60,.25)', c: fdAc, so: .9, sw: 1.4 });
+          if (n === 3) o += pvdL('M316 118 V146', { c: fdAc, sw: 1.8, so: .8 }) + fdArr(316, 148, 'd', fdAc) + fdTx(372, 186, '문은 장비 안쪽으로', { s: 9, w: 700, c: fdAc });
+          if (n === 4) o += pvdL('M300 112 V226', { c: '#fbbf24', sw: 2.2, so: .9 }) + fdArr(300, 228, 'd', '#fbbf24') + fdTx(150, 88, '빈 슬롯', { s: 9.5, w: 800, c: '#fbbf24' }) + pvdL('M180 92 L208 144', { c: '#fbbf24', so: .6, sw: 1 }) + fdTx(150, 102, '비스듬함', { s: 9.5, w: 800, c: '#ef4444' }) + pvdL('M180 106 L220 186', { c: '#ef4444', so: .6, sw: 1 }) + fdTx(372, 120, '매핑 센서', { s: 9.5, w: 800, c: '#fbbf24' });
+          if (n === 5) o += pvdL('M372 214 L350 186 L318 176 L250 176', { c: '#a78bfa', sw: 3, so: .95 }) + `<circle cx="372" cy="214" r="5" style="fill:#a78bfa"/>` + fdTx(372, 130, '로봇 팔이 한 장씩', { s: 9.5, w: 800, c: '#a78bfa' });
+          return dgSvg('도킹: ' + s.label, o, '0 0 440 272');
+        }
+      },
+      'fld-sop': {
+        title: '작업 표준서(SOP) 한 장의 구성과 읽는 순서',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 구성', desc: 'SOP는 같은 일을 누가 해도 같은 결과가 나오도록 순서와 기준을 적은 문서다. 회사마다 양식은 다르지만 목적, 안전, 준비물, 절차, 판정, 이상 시 연락, 개정 이력이 들어 있는 경우가 많다.' },
+          { id: 'safe', label: '안전 · 주의', focus: ['safe'], desc: '절차보다 먼저 읽는 칸이다. 이 작업이 어떤 위험을 갖고 있는지, 어떤 보호구가 필요한지 적혀 있다. 급해도 건너뛰지 않는다.' },
+          { id: 'steps', label: '절차', focus: ['prep', 'steps'], desc: '준비물을 갖춘 뒤 번호 순서대로 따른다. 순서에는 이유가 있어서 앞뒤를 바꾸거나 한 단계를 건너뛰지 않는다. 헷갈리면 멈추고 확인한다.' },
+          { id: 'judge', label: '판정 · 연락', focus: ['judge'], desc: '결과가 합격인지 판단하는 기준과, 기준을 벗어났을 때 누구에게 알릴지가 적혀 있다. 판단하기 어려운 값은 혼자 정하지 않고 이 칸의 기준과 연락처를 따른다.' },
+          { id: 'rev', label: '개정 이력', focus: ['rev'], desc: '문서 번호, 개정 번호, 시행일, 승인자가 적힌 칸이다. 같은 문서라도 개정되면 내용이 달라진다. 반드시 최신 개정본으로 일한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs() + fdRect(14, 10, 240, 290, { rx: 6, fill: 'rgba(148,163,184,.07)', so: .7, sw: 1.5 });
+          const bands = [['head', 30, 30, '목적 · 적용 범위', '#94a3b8'], ['safe', 66, 38, '안전 · 주의', '#f87171'], ['prep', 110, 28, '준비물', '#60a5fa'], ['steps', 144, 70, '절차 1 · 2 · 3 …', '#60a5fa'], ['judge', 220, 36, '판정 기준 · 이상 시 연락', '#fbbf24'], ['rev', 262, 30, '개정 이력 · 승인', '#a78bfa']];
+          bands.forEach(([k, y, h, t, c]) => {
+            let g = fdRect(24, y, 220, h, { rx: 4, fill: c + '26', c, so: .9, sw: 1.4 }) + fdTx(36, k === 'steps' ? y + 17 : y + h / 2 + 4, t, { a: 'start', s: 10.5, w: 800 });
+            if (k === 'steps') for (let i = 0; i < 3; i++) g += fdTx(40, y + 35 + i * 13, (i + 1) + '. ' + ['준비 상태 확인', '순서대로 진행', '결과 기록'][i], { a: 'start', s: 9, op: .85 });
+            o += pvdG(f, [k], g);
+          });
+          o += fdTx(350, 30, '읽는 순서', { s: 11, w: 800, c: fdAc });
+          [['safe', '1', '안전 · 주의', '#f87171'], ['prep', '2', '준비물', '#60a5fa'], ['steps', '3', '절차', '#60a5fa'], ['judge', '4', '판정 · 연락', '#fbbf24'], ['rev', '5', '최신본인가?', '#a78bfa']].forEach(([k, n, t, c], i) => {
+            const y = 56 + i * 44;
+            o += pvdG(f, [k], `<circle cx="296" cy="${y}" r="12" style="fill:${c}"/><text class="dg-t dg-lb" x="296" y="${y + 4.5}" text-anchor="middle" style="fill:#0b1220;font-size:12px;font-weight:800">${n}</text>` + fdTx(318, y + 4, t, { a: 'start', s: 11, w: 800 }) + (i < 4 ? fdArr(296, y + 34, 'd', c) : ''));
+          });
+          return dgSvg('SOP: ' + s.label, o, '0 0 440 310');
+        }
+      },
+      'fld-moc': {
+        title: '변경 관리: 바꾸기 전에 거치는 일곱 걸음',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순서', desc: '절차, 레시피, 장비 설정을 바꿀 때는 요청부터 기록까지 정해진 순서를 거친다. 작은 변경이 다른 곳에 퍼지는 것을 막기 위해서다. 단계의 이름과 승인 범위는 회사마다 다르다.' },
+          { id: 'ask', label: '요청 · 검토', focus: ['1', '2'], desc: '왜 바꾸려는지, 무엇을 바꾸는지를 적어 요청한다. 공정, 설비, 품질, 안전 담당이 바꾸었을 때 다른 곳에 미치는 영향을 함께 검토한다.' },
+          { id: 'ok', label: '승인', focus: ['3'], desc: '검토를 거쳐 정해진 사람이 승인해야만 바꿀 수 있다. 승인 전에는 현장에서 먼저 바꾸지 않는다. 급하다고 말로만 승인받은 변경은 변경이 아니다.' },
+          { id: 'try', label: '시험', focus: ['4'], desc: '모든 로트에 바로 적용하지 않고 시험 로트나 일부 장비에서 먼저 해 본다. 결과가 기준 안인지 확인한 뒤에야 넓힌다.' },
+          { id: 'live', label: '교육 · 적용 · 기록', focus: ['5', '6', '7'], desc: '바뀐 내용을 작업자가 알아야 하므로 교육하고 서명을 받는다. 그다음 정식으로 적용하고, 문서를 개정해 기록으로 남긴다. 이 기록이 나중에 원인을 추적하는 근거가 된다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          const st = [['1', '변경 요청', '#94a3b8'], ['2', '영향 검토', '#60a5fa'], ['3', '승인', '#fbbf24'], ['4', '시험 적용', '#34d399'], ['5', '교육', '#a78bfa'], ['6', '정식 적용', '#a78bfa'], ['7', '기록 · 문서 개정', '#a78bfa']];
+          let o = fdDefs();
+          st.forEach(([k, t, c], i) => {
+            const row = i < 4 ? 0 : 1, col = i < 4 ? i : i - 4, x = 12 + col * 106, y = row ? 164 : 50;
+            let g = fdRect(x, y, 96, 62, { rx: 8, fill: c + '26', c, so: .95, sw: 1.7 }) + `<circle cx="${x + 14}" cy="${y + 14}" r="9" style="fill:${c}"/><text class="dg-t dg-lb" x="${x + 14}" y="${y + 18}" text-anchor="middle" style="fill:#0b1220;font-size:11px;font-weight:800">${k}</text>` + fdTx(x + 48, y + 46, t, { s: 10.5, w: 800 });
+            o += pvdG(f, [k], g);
+            if (i !== 3 && i < 6) o += pvdG(f, [k, st[i + 1][0]], pvdL(`M${x + 98} ${y + 31} H${x + 106}`, { c, sw: 2, so: .9 }) + fdArr(x + 108, y + 31, 'r', c));
+          });
+          o += pvdG(f, ['4', '5'], pvdL('M396 112 V138 H60 V160', { c: '#34d399', sw: 2, so: .8, dash: '5 4' }) + fdArr(60, 162, 'd', '#34d399'));
+          o += fdTx(220, 22, '승인 전에는 현장에서 먼저 바꾸지 않는다', { s: 11, w: 800, c: fdAc });
+          o += fdTx(220, 262, '변경 사실을 모르는 사람이 없도록 교육과 기록으로 끝낸다', { s: 10, w: 700, op: .85 });
+          return dgSvg('변경 관리: ' + s.label, o, '0 0 440 280');
+        }
+      },
+      'fld-gap': {
+        title: '절차가 현실과 다를 때: 먼저 묻는 세 가지',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '절차대로 하기 어렵거나 현장과 맞지 않다고 느낄 때는 순서대로 묻는다. 먼저 안전, 그다음 일시적인 예외인지 반복되는 문제인지다. 어느 쪽이든 임의로 고쳐서 하는 길은 없다.' },
+          { id: 'danger', label: '위험한가', focus: ['q1', 'a1'], desc: '사람이나 장비가 위험해질 것 같으면 작업을 멈추고 즉시 알린다. 절차를 끝까지 맞추려고 하지 않는다. 멈추는 것이 항상 허용된다.' },
+          { id: 'once', label: '이번 한 번', focus: ['q2', 'a2'], desc: '이번 한 번만 절차와 다르게 해야 한다면 담당자에게 임시 승인을 받고, 승인 내용과 한 일을 기록한 뒤에 한다. 말로만 받은 승인은 기록에 남지 않는다.' },
+          { id: 'keep', label: '계속 생기는 일', focus: ['q2', 'a3'], desc: '같은 불일치가 반복된다면 절차가 현장과 맞지 않는 것이다. 개선을 제안해 변경 관리 절차로 문서를 고치게 한다. 현장에서 조용히 다르게 하는 습관이 가장 위험하다.' },
+          { id: 'never', label: '하면 안 되는 것', focus: ['no'], desc: '내가 낫다고 판단해 절차를 임의로 바꿔 하면 같은 일을 하는 사람마다 결과가 달라진다. 문제가 생겨도 무엇이 원인인지 추적할 수 없다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdG(f, ['q1'], fdRect(100, 10, 240, 40, { rx: 8, fill: 'rgba(148,163,184,.12)', so: .8, sw: 1.5 }) + fdTx(220, 27, '절차대로 하기 어렵다', { s: 11, w: 800 }) + fdTx(220, 41, '현장과 맞지 않는 것 같다', { s: 9.5, op: .85 }));
+          o += pvdG(f, ['q1', 'a1'], pvdL('M220 50 V64', { so: .7 }) + fdArr(220, 66, 'd') + fdRect(110, 68, 220, 34, { rx: 17, fill: 'rgba(239,68,68,.16)', c: '#ef4444', so: .9, sw: 1.5 }) + fdTx(220, 89, '사람 · 장비가 위험한가?', { s: 10.5, w: 800 }));
+          o += pvdG(f, ['a1'], pvdL('M110 85 H64 V120', { c: '#ef4444', so: .9, sw: 2 }) + fdArr(64, 122, 'd', '#ef4444') + fdTx(80, 80, '예', { s: 10, w: 800, c: '#ef4444' }) + fdRect(10, 124, 108, 56, { rx: 8, fill: 'rgba(239,68,68,.2)', c: '#ef4444', so: .95, sw: 1.7 }) + fdTx(64, 146, '멈추고', { s: 11, w: 800 }) + fdTx(64, 162, '즉시 알린다', { s: 11, w: 800 }));
+          o += pvdG(f, ['q2'], pvdL('M330 85 H376 V116', { so: .7 }) + fdArr(376, 118, 'd') + fdTx(352, 80, '아니오', { s: 10, w: 800, op: .8 }) + fdRect(246, 120, 184, 36, { rx: 18, fill: 'rgba(251,191,36,.16)', c: '#fbbf24', so: .9, sw: 1.5 }) + fdTx(338, 142, '이번 한 번인가, 계속인가?', { s: 10.5, w: 800 }));
+          o += pvdG(f, ['a2'], pvdL('M290 156 V176 H246 V196', { c: '#34d399', so: .9, sw: 2 }) + fdArr(246, 198, 'd', '#34d399') + fdTx(262, 172, '이번 한 번', { a: 'end', s: 9.5, w: 800, c: '#34d399' }) + fdRect(150, 200, 150, 64, { rx: 8, fill: 'rgba(52,211,153,.18)', c: '#34d399', so: .95, sw: 1.7 }) + fdTx(225, 222, '임시 승인을 받고', { s: 10.5, w: 800 }) + fdTx(225, 238, '기록한 뒤 한다', { s: 10.5, w: 800 }) + fdTx(225, 254, '(말로만은 안 됨)', { s: 9, op: .85 }));
+          o += pvdG(f, ['a3'], pvdL('M386 156 V196 H380', { c: '#a78bfa', so: .9, sw: 2 }) + fdArr(380, 198, 'd', '#a78bfa') + fdTx(396, 172, '계속', { a: 'start', s: 9.5, w: 800, c: '#a78bfa' }) + fdRect(316, 200, 114, 64, { rx: 8, fill: 'rgba(167,139,250,.18)', c: '#a78bfa', so: .95, sw: 1.7 }) + fdTx(373, 222, '개선 · 개정을', { s: 10.5, w: 800 }) + fdTx(373, 238, '제안한다', { s: 10.5, w: 800 }) + fdTx(373, 254, '(변경 관리로)', { s: 9, op: .85 }));
+          o += pvdG(f, ['no'], fdRect(10, 218, 128, 46, { rx: 8, fill: 'rgba(239,68,68,.12)', c: '#ef4444', so: .9, sw: 1.5, dash: '5 4' }) + fdTx(74, 238, '임의로 바꿔서', { s: 10, w: 800, c: '#ef4444' }) + fdTx(74, 252, '하는 길은 없다', { s: 10, w: 800, c: '#ef4444' }));
+          return dgSvg('절차와 현실: ' + s.label, o, '0 0 440 276');
+        }
+      },
+        // ---------- 품질 통계 기초 글용 도식 ----------
+        'qa-meansd': {
+          title: '평균은 분포의 위치, 산포는 분포의 폭',
+          states: [
+            { id: 'base', label: '기준', q: '평균 100, 산포(σ) 2: 가운데에 좁게', desc: '평균은 분포의 가운데가 어디인지, 산포는 값이 평균에서 얼마나 흩어지는지를 말한다. 이 그림이 비교의 기준이다. 숫자는 예시이다.' },
+            { id: 'mean', label: '평균 이동', q: '평균이 100에서 104로 옮겨 갔다', desc: '폭은 그대로인데 분포 전체가 오른쪽으로 옮겨 갔다. 공정 조건이 한쪽으로 쏠렸다는 신호다. 조건을 되돌리면 해결되는 경우가 많다.' },
+            { id: 'sd', label: '산포 증가', q: '산포가 2에서 4로 두 배가 되었다', desc: '평균은 같지만 분포가 넓게 퍼졌다. 어떤 값은 아주 낮고 어떤 값은 아주 높다. 평균만 보면 변화를 놓친다. 변동의 원인을 찾아야 한다.' },
+            { id: 'both', label: '둘 다', q: '평균도 옮겨 가고 산포도 커졌다', desc: '평균과 산포가 함께 나빠졌다. 가장 나쁜 경우다. 그래서 숫자 하나가 아니라 평균과 산포를 늘 짝으로 본다.' }
+          ],
+          svg(s) {
+            const P = { base: [100, 2], mean: [104, 2], sd: [100, 4], both: [104, 4] }[s.id], X = (v) => 40 + (v - 88) * (320 / 24), Y0 = 172;
+            const g = (v, m, sg) => Math.exp(-Math.pow((v - m) / sg, 2) / 2) * 130 * (2 / sg);
+            const path = (m, sg) => { let d = `M${X(88)} ${Y0}`; for (let v = 88; v <= 112.01; v += .4) d += `L${X(v).toFixed(1)} ${(Y0 - g(v, m, sg)).toFixed(1)}`; return d + `L${X(112)} ${Y0}Z`; };
+            let o = '';
+            if (s.id !== 'base') o += `<path d="${path(100, 2)}" style="fill:none;stroke:currentColor;stroke-opacity:.4;stroke-width:1.6;stroke-dasharray:5 4"/>` + ixT(X(95.4), 128, '기준', 9.5, { a: 'end', op: .6 });
+            o += `<path d="${path(P[0], P[1])}" style="fill:${IXC.mem};fill-opacity:.3;stroke:${IXC.mem};stroke-width:2.4"/>`;
+            o += `<path d="M40 ${Y0} H360" style="stroke:currentColor;opacity:.5"/><path d="M${X(P[0])} ${Y0} V${Y0 - g(P[0], P[0], P[1]) - 6}" style="stroke:${IXC.fab};stroke-width:2;stroke-dasharray:4 3"/>`;
+            o += ixT(X(P[0]), Y0 + 16, '평균 ' + P[0], 10.5, { w: 700, fill: IXC.fab });
+            const hy = Y0 - g(P[0] + P[1], P[0], P[1]);
+            o += `<path d="M${X(P[0])} ${hy} H${X(P[0] + P[1])}" style="stroke:${IXC.sys};stroke-width:2.4"/>` + ixT(X(P[0] + P[1]) + 4, hy + 4, 'σ ' + P[1], 10.5, { a: 'start', w: 800, fill: IXC.sys });
+            return dgSvg('평균과 산포: ' + s.label, o + ixQ(s.q, 214), '0 0 400 226');
+          }
+        },
+        'qa-bell': {
+          title: '종 모양(정규분포): 평균에서 몇 σ 안에 얼마나 들어오나',
+          states: [
+            { id: 'one', label: '±1σ', q: '평균 ±1σ 안에 약 68%', desc: '평균에서 σ 하나 거리 안에 값의 약 3분의 2가 들어온다. 평균 100, σ 2라면 98에서 102 사이다. 숫자는 예시이다.' },
+            { id: 'two', label: '±2σ', q: '평균 ±2σ 안에 약 95%', desc: 'σ 두 개 거리 안에는 약 95%가 들어온다. 평균 100, σ 2라면 96에서 104 사이다. 20번 중 한 번쯤은 이 밖으로 나간다.' },
+            { id: 'three', label: '±3σ', q: '평균 ±3σ 안에 약 99.7%', desc: 'σ 세 개 거리 안에는 약 99.7%가 들어온다. 이 밖으로 나가는 값은 약 370번에 한 번이다. 관리도의 관리 한계가 바로 이 ±3σ 선이다.' },
+            { id: 'spec', label: '규격과 비교', q: '규격은 ±5σ 거리: Cpk = 5σ ÷ 3σ ≈ 1.67', desc: '규격 90에서 110은 평균에서 ±10, 곧 σ 2의 5배 거리다. ±3σ 선보다 한참 바깥이라 여유가 있다. 규격까지의 거리를 3σ로 나눈 값이 Cpk다.' }
+          ],
+          svg(s) {
+            const X = (v) => 40 + (v - 88) * (320 / 24), Y0 = 172, g = (v) => Math.exp(-Math.pow((v - 100) / 2, 2) / 2) * 130;
+            const k = { one: 1, two: 2, three: 3, spec: 3 }[s.id];
+            let d = `M${X(100 - 2 * k)} ${Y0}`; for (let v = 100 - 2 * k; v <= 100 + 2 * k + .01; v += .25) d += `L${X(v).toFixed(1)} ${(Y0 - g(v)).toFixed(1)}`; d += `L${X(100 + 2 * k)} ${Y0}Z`;
+            let all = `M${X(88)} ${Y0}`; for (let v = 88; v <= 112.01; v += .4) all += `L${X(v).toFixed(1)} ${(Y0 - g(v)).toFixed(1)}`;
+            let o = `<path d="${d}" style="fill:${IXC.mem};fill-opacity:.4"/><path d="${all}" style="fill:none;stroke:${IXC.mem};stroke-width:2.4"/><path d="M40 ${Y0} H360" style="stroke:currentColor;opacity:.5"/>`;
+            [-3, -2, -1, 0, 1, 2, 3].forEach((i) => { o += `<path d="M${X(100 + 2 * i)} ${Y0} v5" style="stroke:currentColor;opacity:.6"/>` + ixT(X(100 + 2 * i), Y0 + 17, i === 0 ? '평균' : (i > 0 ? '+' : '−') + Math.abs(i) + 'σ', 9.5, { op: .75 }); });
+            if (s.id === 'spec') { o += `<path d="M${X(90)} 30 V${Y0} M${X(110)} 30 V${Y0}" style="stroke:#ef4444;stroke-width:1.8;stroke-dasharray:5 4"/>` + ixT(X(90), 24, '규격 하한 90', 10, { w: 700, fill: '#ef4444' }) + ixT(X(110), 24, '규격 상한 110', 10, { w: 700, fill: '#ef4444' }); }
+            else o += ixT(352, 60, ['', '약 68%', '약 95%', '약 99.7%'][k], 20, { a: 'end', w: 800, fill: IXC.mem });
+            return dgSvg('종 모양: ' + s.label, o + ixQ(s.q, 214), '0 0 400 226');
+          }
+        },
+        'qa-hist': {
+          title: '값을 많이 모을수록 종 모양이 드러난다',
+          states: [
+            { id: 'n5', label: '5개', q: '5개만 모으면 모양을 알 수 없다', desc: '값 다섯 개로는 막대가 듬성듬성해서 어떤 모양인지, 평균이 어디인지 가늠하기 어렵다. 우연히 한쪽으로 몰려 보일 수도 있다.' },
+            { id: 'n25', label: '25개', q: '25개를 모으면 가운데가 높아진다', desc: '값이 늘자 가운데가 높고 양옆이 낮은 모양이 어렴풋이 보인다. 아직 들쭉날쭉하다. 점선은 이 공정의 실제 분포이다.' },
+            { id: 'n100', label: '100개', q: '100개를 모으면 종 모양이 뚜렷하다', desc: '막대가 점선에 가깝게 쌓였다. 표본이 많을수록 평균과 산포를 더 믿을 수 있다. 몇 개만 재서 판단할 때는 이 흔들림을 염두에 둔다.' }
+          ],
+          svg(s) {
+            const C = { n5: [0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0], n25: [0, 0, 1, 3, 4, 4, 6, 4, 2, 1, 0, 0], n100: [0, 2, 4, 9, 16, 18, 21, 14, 8, 5, 2, 1] }[s.id], N = { n5: 5, n25: 25, n100: 100 }[s.id];
+            const X = (i) => 40 + i * (320 / 12), Y0 = 172, K = 600, bw = 320 / 12;
+            let o = '';
+            C.forEach((c, i) => { if (c) o += `<rect x="${X(i) + 1.5}" y="${Y0 - c / N * K}" width="${bw - 3}" height="${c / N * K}" rx="2" style="fill:${IXC.mem};fill-opacity:.55;stroke:${IXC.mem};stroke-width:1.4"/>`; });
+            let d = ''; for (let v = 94; v <= 106.01; v += .25) { const y = Y0 - Math.exp(-Math.pow((v + 0 - 100) / 2, 2) / 2) / (2 * Math.sqrt(2 * Math.PI)) * K; d += (d ? 'L' : 'M') + (40 + (v - 94) * (320 / 12)).toFixed(1) + ' ' + y.toFixed(1); }
+            o += `<path d="${d}" style="fill:none;stroke:${IXC.fab};stroke-width:2;stroke-dasharray:5 4"/><path d="M40 ${Y0} H360" style="stroke:currentColor;opacity:.5"/>`;
+            [94, 97, 100, 103, 106].forEach((v) => { o += ixT(40 + (v - 94) * (320 / 12), Y0 + 15, '' + v, 9.5, { op: .75 }); });
+            o += ixT(340, 40, 'n = ' + N, 13, { a: 'end', w: 800, fill: IXC.mem });
+            return dgSvg('표본 크기: ' + s.label, o + ixQ(s.q, 214), '0 0 400 226');
+          }
+        },
     });
 
     function dgRender(fig, sid) {
