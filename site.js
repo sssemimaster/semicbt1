@@ -12088,6 +12088,360 @@
       },
     });
 
+    // ===== 분석·품질 직무 > "측정을 믿는 법 (Gauge R&R)" · "Excursion 대응" 글용 그림 (fd* · pvd* 도우미를 같이 쓴다) =====
+    const qaOk = '#34d399', qaMid = '#fbbf24', qaBad = '#fb923c', qaBl = '#60a5fa';
+    Object.assign(DIAGRAMS, {
+      // ---------- Gauge R&R 1. 흔들림 쪼개기 ----------
+      'qa-grr-split': {
+        title: '측정값의 흔들림: 부품 변동과 측정 변동',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '재서 얻은 값의 퍼짐은 두 가지가 섞인 결과다. 웨이퍼끼리 실제로 다른 부분(부품 변동)과 같은 것을 재도 값이 달라지는 부분(측정 변동)이다. 측정 변동은 다시 반복성과 재현성으로 나뉜다.' },
+          { id: 'part', label: '부품 변동', focus: ['part'], desc: '웨이퍼마다 선폭이 실제로 다른 부분이다. 우리가 알고 싶은 쪽이고, 공정이 만든 진짜 차이다.' },
+          { id: 'meas', label: '측정 변동', focus: ['meas'], desc: '같은 웨이퍼를 다시 재도 값이 달라지는 부분이다. 우리가 줄이고 싶은 쪽이다. 이것이 크면 부품 사이의 진짜 차이가 가려진다.' },
+          { id: 'rr', label: '반복성과 재현성', focus: ['rr'], desc: '반복성은 같은 사람이 같은 도구로 다시 쟀을 때의 흔들림이고, 재현성은 사람이나 장비를 바꿨을 때 생기는 차이다. 둘을 합쳐 Gauge R&R이라 부른다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, A = ['part', 'meas', 'rr'];
+          let o = fdDefs();
+          o += pvdG(f, A, fdRect(20, 12, 400, 34, { rx: 8, fill: 'rgba(148,163,184,.12)', c: '#94a3b8', so: .9, sw: 1.5 }) + fdTxM(220, 27, '전체 흔들림', { s: 11, w: 800 }) + fdTxM(220, 40, '재서 얻은 값이 퍼진 정도', { s: 9, w: 700, op: .9 }));
+          o += pvdG(f, A, pvdL('M150 46 V70 M356 46 V70', { sw: 1.4, so: .55 }) + fdArr(150, 72, 'd') + fdArr(356, 72, 'd'));
+          o += pvdG(f, ['part'], fdRect(20, 74, 260, 52, { rx: 8, fill: 'rgba(52,211,153,.1)', c: qaOk, so: .95, sw: 1.6 }) + fdTxM(150, 93, '부품 변동', { s: 11, w: 800, c: qaOk }) + fdTxM(150, 107, '웨이퍼끼리 실제로 다른 부분', { s: 9.5, w: 700 }) + fdTxM(150, 119, '표준편차 1.0 (예시)', { s: 8.5, w: 700, op: .85 }));
+          o += pvdG(f, ['meas', 'rr'], fdRect(292, 74, 128, 52, { rx: 8, fill: 'rgba(251,146,60,.1)', c: qaBad, so: .95, sw: 1.6 }) + fdTxM(356, 93, '측정 변동', { s: 11, w: 800, c: qaBad }) + fdTxM(356, 107, '다시 재면 달라지는 부분', { s: 9.5, w: 700 }) + fdTxM(356, 119, '표준편차 0.3 (예시)', { s: 8.5, w: 700, op: .85 }));
+          o += pvdG(f, ['part'], pvdL('M112 126 V156', { c: qaOk, sw: 1.4, so: .7 }) + fdArr(112, 158, 'd', qaOk) + fdRect(24, 160, 176, 40, { rx: 8, fill: 'rgba(52,211,153,.07)', c: qaOk, so: .8, sw: 1.3, dash: '4 3' }) + fdTxM(112, 177, '우리가 알고 싶은 쪽', { s: 10, w: 800, c: qaOk }) + fdTxM(112, 191, '공정이 만든 진짜 차이', { s: 9, w: 700 }));
+          o += pvdG(f, ['meas', 'rr'], pvdL('M356 126 V140 M262 140 H372 M262 140 V158 M372 140 V158', { c: qaBad, sw: 1.4, so: .65 }) + fdArr(262, 160, 'd', qaBad) + fdArr(372, 160, 'd', qaBad));
+          o += pvdG(f, ['rr'], fdRect(214, 162, 96, 42, { rx: 8, fill: 'rgba(251,146,60,.12)', c: qaBad, so: .95, sw: 1.5 }) + fdTxM(262, 179, '반복성', { s: 10.5, w: 800, c: qaBad }) + fdTxM(262, 192, '같은 사람 · 같은 도구', { s: 8.5, w: 700 }) + fdTxM(262, 202, '다시 쟀을 때', { s: 8.5, w: 700, op: .85 }));
+          o += pvdG(f, ['rr'], fdRect(318, 162, 102, 42, { rx: 8, fill: 'rgba(251,146,60,.12)', c: qaBad, so: .95, sw: 1.5 }) + fdTxM(369, 179, '재현성', { s: 10.5, w: 800, c: qaBad }) + fdTxM(369, 192, '사람 · 장비를 바꿨을 때', { s: 8.5, w: 700 }) + fdTxM(369, 202, '생기는 차이', { s: 8.5, w: 700, op: .85 }));
+          o += pvdG(f, A, fdTxM(220, 232, '전체 = √(부품² + 측정²) ≒ 1.04: 값이 아니라 제곱이 더해진다', { s: 9.5, w: 700, op: .85 }));
+          return dgSvg('흔들림 쪼개기: ' + s.label, o, '0 0 440 244');
+        }
+      },
+      // ---------- Gauge R&R 2. 정밀도와 정확도 ----------
+      'qa-grr-target': {
+        title: '과녁으로 보는 정밀도와 정확도',
+        wide: true,
+        states: [
+          { id: 'all', label: '네 경우', desc: '정밀도는 값이 얼마나 모여 있는지, 정확도는 값의 평균이 참값에 얼마나 가까운지다. 모여 있어도 한쪽으로 치우칠 수 있고, 평균이 맞아도 흩어질 수 있다.' },
+          { id: 'good', label: '모이고 맞음', focus: ['t0'], desc: '값이 모여 있고 가운데에 맞는다. 좋은 측정이다.' },
+          { id: 'bias', label: '모였지만 치우침', focus: ['t1'], desc: '값은 가지런히 모이지만 참값에서 한쪽으로 벗어나 있다. 흩어짐은 작아서 Gauge R&R은 좋게 나오지만, 치우침이 있어 표준 시료로 교정해야 한다.' },
+          { id: 'spread', label: '맞지만 흩어짐', focus: ['t2'], desc: '평균은 참값 근처인데 값이 넓게 흩어진다. 정밀도가 문제이고 Gauge R&R이 잡아내는 쪽이다.' },
+          { id: 'both', label: '흩어지고 치우침', focus: ['t3'], desc: '흩어지면서 한쪽으로도 치우쳤다. 정밀도와 정확도를 모두 고쳐야 한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const T4 = [
+            ['t0', qaOk, '모이고 맞음', '좋은 측정', [[-4, -3], [3, -5], [5, 3], [-5, 5], [0, 1]]],
+            ['t1', qaBl, '모였지만 치우침', '교정으로 바로잡음', [[18, -20], [24, -16], [21, -12], [16, -14], [23, -22]]],
+            ['t2', qaMid, '맞지만 흩어짐', 'Gauge R&R이 본다', [[-24, -8], [20, -18], [14, 22], [-14, 20], [2, -26]]],
+            ['t3', qaBad, '흩어지고 치우침', '둘 다 고친다', [[14, -28], [30, -6], [22, 16], [2, -12], [26, -24]]]];
+          T4.forEach(([g, c, t, sub, dots], i) => {
+            const cx = 56 + i * 109, cy = 80;
+            let m = [40, 26, 12].map(r => `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:currentColor;stroke-width:1.1;stroke-opacity:.35"/>`).join('') + `<circle cx="${cx}" cy="${cy}" r="2.4" style="fill:currentColor;fill-opacity:.55"/>`;
+            m += dots.map(([dx, dy]) => `<circle cx="${cx + dx}" cy="${cy + dy}" r="4" style="fill:${c};fill-opacity:.9;stroke:#0b1220;stroke-width:.6"/>`).join('');
+            m += fdTxM(cx, 140, t, { s: 10.5, w: 800, c }) + fdTxM(cx, 154, sub, { s: 9, w: 700, op: .9 });
+            o += pvdG(f, [g], m);
+          });
+          o += fdTxM(220, 186, 'Gauge R&R은 흩어짐을, 표준 시료 교정은 치우침을 본다', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('정밀도와 정확도: ' + s.label, o, '0 0 440 198');
+        }
+      },
+      // ---------- Gauge R&R 3. 시험 설계 ----------
+      'qa-grr-design': {
+        title: 'Gauge R&R 시험의 틀: 부품 × 측정자 × 반복',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 틀', desc: '부품, 측정자, 반복의 세 축으로 표를 짠다. 평소의 측정 방법 그대로, 순서를 섞어 잰다. 예를 들어 부품 10개 × 측정자 3 × 반복 3이면 90번을 잰다.' },
+          { id: 'parts', label: '부품', focus: ['parts'], desc: '보통 열 개 안팎이다. 가장 중요한 것은 폭이다. 공정이 실제로 만드는 값의 범위를 낮은 쪽부터 높은 쪽까지 고르게 덮도록 고른다.' },
+          { id: 'ops', label: '측정자', focus: ['ops'], desc: '두세 명 또는 두세 대의 장비다. 평소 이 측정을 하는 사람과 장비를 그대로 쓴다. 숙련된 사람만 골라서 시험하지 않는다.' },
+          { id: 'reps', label: '반복', focus: ['reps'], desc: '같은 부품을 같은 사람이 같은 방법으로 두세 번 다시 잰다. 이 안에서 생기는 차이가 반복성이다.' },
+          { id: 'order', label: '순서', focus: ['order'], desc: '번호순으로 재면 앞의 값을 기억해 맞추게 된다. 부품 번호를 가리고 무작위 순서로 잰다. 시험 중에는 장비를 건드리지 않는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, A = ['parts', 'ops', 'reps', 'order'];
+          let o = fdDefs();
+          const cols = [['A', 82, qaBl], ['B', 154, qaOk], ['C', 226, qaMid]], rows = ['부품 1', '부품 2', '부품 3', '⋮', '부품 10'];
+          cols.forEach(([n, x, c]) => { o += pvdG(f, ['ops'], fdRect(x, 14, 66, 22, { rx: 6, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.4 }) + fdTxM(x + 33, 29, '측정자 ' + n, { s: 9.5, w: 800, c })); });
+          rows.forEach((r, i) => {
+            const y = 44 + i * 34;
+            o += pvdG(f, ['parts'], fdRect(8, y, 64, 30, { rx: 6, fill: 'rgba(52,211,153,.08)', c: qaOk, so: .9, sw: 1.3 }) + fdTxM(40, y + 19, r, { s: 9.5, w: 800 }));
+            cols.forEach(([n, x, c]) => {
+              o += pvdG(f, A, fdRect(x, y, 66, 30, { rx: 6, fill: 'rgba(148,163,184,.06)', c: '#94a3b8', so: .6, sw: 1.1 }));
+              if (r !== '⋮') o += pvdG(f, ['reps'], [0, 1, 2].map(k => `<circle cx="${x + 16 + k * 17}" cy="${y + 15}" r="4.2" style="fill:${c};fill-opacity:.85"/>`).join(''));
+              else o += pvdG(f, A, fdTxM(x + 33, y + 20, '⋮', { s: 11, w: 800, op: .6 }));
+            });
+          });
+          o += pvdG(f, ['order'], fdRect(306, 14, 126, 192, { rx: 8, fill: 'rgba(251,191,36,.08)', c: qaMid, so: .95, sw: 1.5, dash: '4 3' }) + fdTxM(369, 32, '측정 순서는 섞는다', { s: 10, w: 800, c: qaMid }));
+          [['1', '부품 7 · 측정자 B'], ['2', '부품 2 · 측정자 A'], ['3', '부품 9 · 측정자 C'], ['4', '부품 2 · 측정자 C'], ['5', '부품 5 · 측정자 A']].forEach(([n, t], i) => {
+            const y = 56 + i * 28;
+            o += pvdG(f, ['order'], pvdNum(322, y, n, qaMid) + fdTxM(336, y + 3.5, t, { a: 'start', s: 9, w: 700 }));
+          });
+          o += pvdG(f, ['order'], fdTxM(369, 196, '⋮', { s: 11, w: 800, op: .6 }));
+          o += pvdG(f, A, fdTxM(220, 238, '예: 부품 10 × 측정자 3 × 반복 3 = 90번 측정', { s: 10, w: 800 }) + fdTxM(220, 252, '평소 방법 그대로, 부품은 값의 범위를 폭넓게 덮도록 고른다', { s: 9, w: 700, op: .85 }));
+          return dgSvg('시험의 틀: ' + s.label, o, '0 0 440 262');
+        }
+      },
+      // ---------- Gauge R&R 4. 판정 숫자 ----------
+      'qa-grr-judge': {
+        title: '판정 숫자 읽기: %GRR과 ndc',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '%GRR은 측정 흔들림이 전체 흔들림에서 차지하는 비율이고, ndc는 이 측정으로 부품을 몇 단계로 나눠 알아볼 수 있는지다. 표준편차 기준으로 10% 이하는 좋음, 30% 초과는 부적합이다.' },
+          { id: 'ok', label: '10% 이하', focus: ['ok'], desc: '측정을 믿고 쓴다. 측정 흔들림이 전체의 작은 부분이라 부품 사이의 차이가 또렷하게 보인다.' },
+          { id: 'mid', label: '10~30%', focus: ['mid'], desc: '조건부다. 용도, 비용, 개선 가능성을 보고 쓸지 정한다. 예시의 29%가 여기에 든다. 이 구간에서는 ndc도 함께 본다.' },
+          { id: 'bad', label: '30% 초과', focus: ['bad'], desc: '이 측정으로는 판단하지 않는다. 측정 방법이나 장비를 개선하는 것이 먼저다.' },
+          { id: 'num', label: '숫자 읽기', focus: ['num'], desc: '예시는 부품 변동 1.0, 측정 변동 0.3이다. %GRR은 0.3 ÷ 1.04 ≒ 29%이고 ndc는 1.41 × (1.0 ÷ 0.3) ≒ 4.7을 버려 4다. 분산의 비로 읽으면 8%라서, 어느 기준인지 함께 적는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdG(f, ['ok', 'mid', 'bad'], fdTxM(20, 24, '%GRR (표준편차 기준)', { a: 'start', s: 9.5, w: 800 }));
+          o += pvdG(f, ['ok'], fdRect(20, 62, 80, 30, { rx: 6, fill: 'rgba(52,211,153,.2)', c: qaOk, so: .95, sw: 1.5 }) + fdTxM(60, 81, '좋음', { s: 10.5, w: 800, c: qaOk }));
+          o += pvdG(f, ['mid'], fdRect(100, 62, 160, 30, { rx: 6, fill: 'rgba(251,191,36,.2)', c: qaMid, so: .95, sw: 1.5 }) + fdTxM(180, 81, '조건부', { s: 10.5, w: 800, c: qaMid }));
+          o += pvdG(f, ['bad'], fdRect(260, 62, 160, 30, { rx: 6, fill: 'rgba(251,146,60,.2)', c: qaBad, so: .95, sw: 1.5 }) + fdTxM(340, 81, '부적합', { s: 10.5, w: 800, c: qaBad }));
+          [['0%', 20], ['10%', 100], ['30%', 260], ['50%+', 420]].forEach(([t, x]) => { o += pvdG(f, ['ok', 'mid', 'bad'], pvdL(`M${x} 92 V98`, { sw: 1.2, so: .6 }) + fdTx(x, 110, t, { s: 8.5, w: 700, op: .85 })); });
+          o += pvdG(f, ['mid', 'num'], `<polygon points="252,60 246,48 258,48" style="fill:${qaBad}"/>` + fdTxM(252, 40, '예시 29%', { s: 10, w: 800, c: qaBad }));
+          o += pvdG(f, ['num'], fdRect(10, 128, 134, 70, { rx: 8, fill: 'rgba(96,165,250,.08)', c: qaBl, so: .9, sw: 1.4 }) + fdTxM(77, 144, '%GRR', { s: 10.5, w: 800, c: qaBl }) + fdTxM(77, 160, '측정 ÷ 전체', { s: 9, w: 700 }) + fdTxM(77, 175, '0.3 ÷ 1.04 ≒ 29%', { s: 9.5, w: 800 }) + fdTxM(77, 190, '30% 직전: 조건부', { s: 8.5, w: 700, op: .85 }), 'transform="translate(0 14)"');
+          o += pvdG(f, ['num'], fdRect(153, 128, 134, 70, { rx: 8, fill: 'rgba(96,165,250,.08)', c: qaBl, so: .9, sw: 1.4 }) + fdTxM(220, 144, 'ndc', { s: 10.5, w: 800, c: qaBl }) + fdTxM(220, 160, '구분 가능한 단계 수', { s: 9, w: 700 }) + fdTxM(220, 175, '1.41 × (1.0 ÷ 0.3) ≒ 4', { s: 9.5, w: 800 }) + fdTxM(220, 190, '기준 5 이상: 부족', { s: 8.5, w: 700, op: .85 }), 'transform="translate(0 14)"');
+          o += pvdG(f, ['num'], fdRect(296, 128, 134, 70, { rx: 8, fill: 'rgba(251,146,60,.08)', c: qaBad, so: .9, sw: 1.4, dash: '4 3' }) + fdTxM(363, 144, '읽는 기준 주의', { s: 10.5, w: 800, c: qaBad }) + fdTxM(363, 160, '분산의 비로 읽으면', { s: 9, w: 700 }) + fdTxM(363, 175, '0.09 ÷ 1.09 ≒ 8%', { s: 9.5, w: 800 }) + fdTxM(363, 190, '어느 기준인지 적는다', { s: 8.5, w: 700, op: .85 }), 'transform="translate(0 14)"');
+          o += pvdG(f, ['ok', 'mid', 'bad'], fdTxM(220, 132, '측정이 전체 흔들림에서 차지하는 몫이 작을수록 좋다', { s: 9.5, w: 700, op: .85 }));
+          return dgSvg('판정 숫자: ' + s.label, o, '0 0 440 222');
+        }
+      },
+      // ---------- Gauge R&R 5. 점으로 읽기 ----------
+      'qa-grr-read': {
+        title: '점 그림으로 읽는 반복성과 재현성',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 모양', desc: '부품마다 측정값을 점으로 찍고 측정자별로 색을 달리한다. 점이 모이고 겹치면 좋은 측정이고, 같은 부품의 점이 넓게 퍼지면 반복성, 측정자마다 위치가 어긋나면 재현성 문제다.' },
+          { id: 'good', label: '좋은 측정', focus: ['p0'], desc: '같은 부품의 점이 가까이 모이고 측정자끼리 겹친다. 부품 사이의 차이가 또렷하다.' },
+          { id: 'rep', label: '반복성 문제', focus: ['p1'], desc: '한 측정자 안에서도 같은 부품의 값이 크게 달라진다. 장비의 잔 흔들림, 지점을 잡는 방식, 포커스와 조건 변동을 의심한다.' },
+          { id: 'rpd', label: '재현성 문제', focus: ['p2'], desc: '각자는 가지런한데 측정자끼리 어긋난다. 장비 사이의 교정 차이, 사람마다 다른 방법, 교정 시점 차이를 의심한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const oc = [qaBl, qaOk, qaMid], base = [124, 92, 60], nz = [[[1, -2], [-1, 2], [2, -1]], [[-2, 1], [1, -1], [0, 2]], [[2, -1], [-2, 0], [1, -2]]];
+          const P = [['p0', '좋은 측정', '점이 모이고 겹친다', '→ 좋음', qaOk, 1.4, [0, 0, 0]], ['p1', '반복성 문제', '같은 부품이 넓게 흩어진다', '→ 반복성', qaBad, 6.2, [1, 0, -1]], ['p2', '재현성 문제', '측정자끼리 어긋난다', '→ 재현성', qaMid, 1.2, [-11, 0, 11]]];
+          P.forEach(([g, t, t2, v, c, amp, off], i) => {
+            const px = 8 + i * 144;
+            let m = fdRect(px, 30, 136, 118, { rx: 8, fill: 'rgba(148,163,184,.06)', c, so: .85, sw: 1.4 }) + fdTxM(px + 68, 22, t, { s: 10, w: 800, c });
+            for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) for (let r = 0; r < 2; r++) {
+              const x = px + 26 + j * 42 + (k - 1) * 9 + (r ? 2.4 : -2.4), y = base[j] - 18 + off[k] + nz[j][k][r] * amp;
+              m += `<circle cx="${x}" cy="${y}" r="3.2" style="fill:${oc[k]};fill-opacity:.92;stroke:#0b1220;stroke-width:.5"/>`;
+            }
+            m += fdTxM(px + 68, 166, t2, { s: 8.5, w: 700 }) + fdTxM(px + 68, 180, v, { s: 10, w: 800, c });
+            o += pvdG(f, [g], m);
+          });
+          o += pvdG(f, ['p0', 'p1', 'p2'], fdTxM(8, 204, '가로: 부품 세 개, 세로: 측정값', { a: 'start', s: 8.5, w: 700, op: .85 }) + [['A', qaBl, 272], ['B', qaOk, 332], ['C', qaMid, 392]].map(([n, c, x]) => `<circle cx="${x}" cy="200.5" r="3.6" style="fill:${c}"/>` + fdTxM(x + 7, 204, '측정자 ' + n, { a: 'start', s: 8.5, w: 700 })).join(''));
+          return dgSvg('점 그림 읽기: ' + s.label, o, '0 0 440 214');
+        }
+      },
+      // ---------- Gauge R&R 6. 관리도와 Cpk로 번지는 영향 ----------
+      'qa-grr-link': {
+        title: '측정 흔들림이 관리도와 Cpk에 미치는 영향',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '같은 공정에 같은 작은 이상이 생겨도 측정이 흔들리면 관리도의 점이 더 퍼지고 한계가 넓어져 이상이 한계 안에 숨는다. Cpk도 실제보다 낮게 나온다.' },
+          { id: 'small', label: '측정이 안정적', focus: ['l'], desc: '점이 좁게 모이고 한계가 좁다. 마지막 세 점에 생긴 작은 쏠림이 한계 밖으로 드러난다. Cpk는 공정의 실제 능력에 가깝다.' },
+          { id: 'large', label: '측정이 흔들림', focus: ['r'], desc: '점이 더 퍼지고 한계도 넓어진다. 같은 쏠림이 한계 안에 남아 놓치기 쉽고, 측정이 튀는 날에는 공정이 멀쩡해도 점이 밖으로 나가는 헛된 경보가 늘어난다.' },
+          { id: 'cpk', label: 'Cpk', focus: ['k'], desc: '부품 변동 1.0, 규격 ±4.5이면 Cpk는 1.50이다. 측정 변동 0.5가 더해지면 전체 표준편차가 약 1.12가 되어 Cpk가 1.34로 낮아 보인다. 공정은 그대로다. 공정 중심이 규격 가운데에 있다고 본 예시다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const mk = (g, px, title, c, ucl, lcl, ys, lim, cp, cc, note) => {
+            let m = fdTxM(px + 100, 22, title, { s: 10, w: 800, c }) + fdRect(px, 30, 200, 100, { rx: 8, fill: 'rgba(148,163,184,.05)', c: '#94a3b8', so: .7, sw: 1.1 });
+            m += pvdL(`M${px + 6} 80 H${px + 194}`, { sw: 1, so: .5, dash: '3 3' }) + pvdL(`M${px + 6} ${ucl} H${px + 194}`, { c: qaBad, sw: 1.2, so: .75, dash: '5 3' }) + pvdL(`M${px + 6} ${lcl} H${px + 194}`, { c: qaBad, sw: 1.2, so: .75, dash: '5 3' });
+            m += fdTx(px + 192, ucl - 3, '한계', { a: 'end', s: 7.5, w: 700, c: qaBad });
+            const pts = ys.map((y, i) => [px + 14 + i * 15.6, y]);
+            m += pvdL('M' + pts.map(p => p.join(' ')).join(' L'), { c: '#94a3b8', sw: 1.2, so: .6 });
+            pts.forEach(([x, y]) => { const out = y < ucl || y > lcl; m += `<circle cx="${x}" cy="${y}" r="3.2" style="fill:${out ? qaBad : qaBl};stroke:#0b1220;stroke-width:.5"/>`; });
+            m += fdTxM(px + 100, 146, note, { s: 8.5, w: 700 });
+            const k = pvdG(f, [g, 'k'], fdRect(px + 20, 160, 160, 38, { rx: 8, fill: cc, c, so: .95, sw: 1.5 }) + fdTxM(px + 100, 176, cp, { s: 11, w: 800, c }) + fdTxM(px + 100, 190, g === 'l' ? '실제 능력에 가깝다' : '공정은 그대로인데 낮아 보인다', { s: 8.5, w: 700 }));
+            return pvdG(f, [g], m) + k;
+          };
+          o += mk('l', 10, '측정 흔들림 작음', qaOk, 62, 98, [84, 80, 86, 82, 78, 85, 81, 83, 79, 56, 54, 57], 0, 'Cpk 1.50', 'rgba(52,211,153,.1)', '작은 쏠림이 한계 밖으로 드러난다');
+          o += mk('r', 230, '측정 흔들림 큼', qaBad, 50, 110, [88, 68, 96, 72, 90, 100, 66, 92, 74, 60, 56, 64], 0, 'Cpk 1.34', 'rgba(251,146,60,.1)', '같은 쏠림이 한계 안에 숨는다');
+          o += pvdG(f, ['l', 'r', 'k'], fdTxM(220, 220, '같은 공정이라도 측정이 흔들리면 이상은 숨고 능력은 낮아 보인다', { s: 9.5, w: 700, op: .85 }));
+          return dgSvg('측정과 관리도: ' + s.label, o, '0 0 440 232');
+        }
+      },
+      // ---------- Excursion 1. 다섯 칸 흐름 ----------
+      'qa-exc-flow': {
+        title: 'Excursion 대응의 다섯 칸',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '감지에서 시작해 Hold, 영향 범위, 처분을 지나 원인과 재발 방지로 이어진다. 원인을 몰라도 앞의 네 칸은 진행하고, 원인은 그 뒤에 파고든다.' },
+          { id: 's1', label: '감지', focus: ['s1'], desc: '관리도의 한계 이탈, 쏠림 규칙, 장비 알람처럼 평소와 다른 신호를 잡는다. 이때 시각과 값을 그대로 적는 것이 이후 모든 판단의 출발점이다.' },
+          { id: 's2', label: 'Hold', focus: ['s2'], desc: '의심되는 로트와 장비, 대기 로트를 이유와 시각을 적어 잡는다. 불량 판정이 아니라 확인이 끝날 때까지의 임시 정지다. 거는 것은 빠르게, 푸는 것은 근거를 보고 한다.' },
+          { id: 's3', label: '영향 범위', focus: ['s3'], desc: '마지막 정상 확인부터 감지까지의 로트, 같은 장비와 자재, 앞 공정까지 어디까지 퍼졌는지 좁힌다. 이분법으로 적은 측정으로 경계를 찾는다.' },
+          { id: 's4', label: '처분', focus: ['s4'], desc: '영향 받은 로트마다 통과, 재작업, 선별, 하향 사용, 폐기 중에서 정한다. 근거와 승인이 함께 남아야 한다.' },
+          { id: 's5', label: '재발 방지', focus: ['s5'], desc: '원인을 찾고 규칙을 고치고 감시를 보강한다. 이 칸은 로트 처리가 끝난 뒤에도 이어진다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const B = [['s1', '감지', ['평소와', '다른가?'], '시각 · 값', '#60a5fa'], ['s2', 'Hold', ['더 진행해도', '되나?'], '잡은 로트 · 장비', qaMid], ['s3', '영향 범위', ['어디까지', '퍼졌나?'], '의심 로트 목록', qaOk], ['s4', '처분', ['이 로트를', '어떻게 하나?'], '로트별 결정 · 승인', qaBad], ['s5', '재발 방지책', ['왜 났고', '다시 안 나게?'], '보고서 · 규칙', '#a78bfa']];
+          B.forEach(([g, t, q, r, c], i) => {
+            const x = 8 + i * 86.4;
+            let m = fdRect(x, 30, 78, 46, { rx: 8, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.6 }) + pvdNum(x + 12, 40, i + 1, c) + fdTxM(x + 39, 62, t, { s: 10.5, w: 800 });
+            m += fdTxM(x + 39, 96, q[0], { s: 9, w: 700 }) + fdTxM(x + 39, 108, q[1], { s: 9, w: 700 });
+            m += fdRect(x, 120, 78, 26, { rx: 6, fill: 'rgba(148,163,184,.06)', c, so: .6, sw: 1.1, dash: '3 3' }) + fdTxM(x + 39, 137, r, { s: 8.5, w: 700, op: .95 });
+            o += pvdG(f, [g], m);
+            if (i < 4) o += pvdG(f, [g, B[i + 1][0]], pvdL(`M${x + 78} 53 H${x + 82}`, { c, sw: 1.4, so: .8 }) + fdArr(x + 86, 53, 'r', c));
+          });
+          o += pvdG(f, ['s1', 's2', 's3', 's4'], pvdL('M8 156 V162 H346 V156', { c: qaOk, sw: 1.4, so: .8 }) + fdTxM(177, 178, '원인을 몰라도 진행한다', { s: 9.5, w: 800, c: qaOk }));
+          o += pvdG(f, ['s5'], pvdL('M354 156 V162 H432 V156', { c: '#a78bfa', sw: 1.4, so: .8 }) + fdTxM(393, 178, '원인이 나온 뒤', { s: 9.5, w: 800, c: '#a78bfa' }));
+          return dgSvg('Excursion 대응 흐름: ' + s.label, o, '0 0 440 192');
+        }
+      },
+      // ---------- Excursion 2. 잡는 비용과 놓치는 비용 ----------
+      'qa-exc-cost': {
+        title: '일찍 잡을수록 손실이 작은 이유',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '웨이퍼는 공정을 지날수록 쌓인 가치가 커지고, 되돌리거나 가려낼 길은 줄어든다. 그래서 의심되면 먼저 잡는 것이 원칙이다.' },
+          { id: 'early', label: '앞에서 잡으면', focus: ['early'], desc: '앞 공정에서 잡으면 쌓인 가치가 작고 재작업이나 선별 같은 선택지가 남아 있다. 문제가 없어 풀어도 몇 시간의 지연이 남을 뿐이다.' },
+          { id: 'late', label: '뒤에서 놓치면', focus: ['late'], desc: '뒤 공정으로 넘어간 뒤에는 투입한 비용이 크고, 한 번 하면 되돌릴 수 없는 공정을 지나 폐기 말고 길이 없는 경우가 많다. 손실이 몇 배가 된다.' },
+          { id: 'path', label: '남은 선택지', focus: ['path'], desc: '앞쪽에서는 되돌리거나 가려낼 수 있고, 중간에서는 가려내는 정도만 가능하며, 뒤쪽에서는 폐기뿐인 경우가 많다. 구간의 구분은 공정과 회사 규정에 따라 달라진다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdG(f, ['early', 'late', 'path'], pvdL('M40 30 V170 H424', { sw: 1.5, so: .7 }) + fdTx(8, 24, '쌓인 가치 ↑', { a: 'start', s: 8.5, w: 700, op: .85 }) + fdTx(424, 198, '공정 진행 →', { a: 'end', s: 8.5, w: 700, op: .85 }));
+          const H = [18, 28, 42, 62, 90, 126], C = [qaOk, qaOk, qaMid, qaMid, qaBad, qaBad], G = [['early', 'path'], ['early', 'path'], ['path'], ['path'], ['late', 'path'], ['late', 'path']];
+          H.forEach((h, i) => { const x = 52 + i * 62; o += pvdG(f, G[i], fdRect(x, 170 - h, 40, h, { rx: 3, fill: C[i] === qaOk ? 'rgba(52,211,153,.35)' : C[i] === qaMid ? 'rgba(251,191,36,.35)' : 'rgba(251,146,60,.4)', c: C[i], so: .95, sw: 1.3 })); });
+          [[0, '앞 공정'], [2, '중간 공정'], [4, '뒤 공정'], [5, '출하 뒤']].forEach(([i, t]) => { o += pvdG(f, G[i], fdTxM(72 + i * 62, 184, t, { s: 8.5, w: 700 })); });
+          o += pvdG(f, ['early'], fdTxM(128, 98, '여기서 잡으면', { s: 9.5, w: 800, c: qaOk }) + fdTxM(128, 110, '몇 시간 지연뿐', { s: 9, w: 700 }) + pvdL('M128 116 V138', { c: qaOk, sw: 1.4, so: .8 }) + fdArr(128, 140, 'd', qaOk));
+          o += pvdG(f, ['late'], fdTxM(330, 24, '여기서 놓치면', { s: 9.5, w: 800, c: qaBad }) + fdTxM(330, 36, '손실이 몇 배', { s: 9, w: 700 }) + pvdL('M382 30 V38', { c: qaBad, sw: 1.4, so: .8 }) + fdArr(382, 42, 'd', qaBad));
+          [[0, 1, qaOk, '되돌릴 길이 많다'], [2, 3, qaMid, '가려내기 위주'], [4, 5, qaBad, '대부분 폐기뿐']].forEach(([a, b, c, t]) => {
+            const x = 52 + a * 62, w = (b - a) * 62 + 40;
+            o += pvdG(f, ['path'], fdRect(x, 208, w, 20, { rx: 6, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.4 }) + fdTxM(x + w / 2, 222, t, { s: 9, w: 800, c }));
+          });
+          return dgSvg('잡는 시점과 손실: ' + s.label, o, '0 0 440 238');
+        }
+      },
+      // ---------- Excursion 3. 영향 범위 ----------
+      'qa-exc-scope': {
+        title: '영향 범위: 마지막 정상 확인부터 감지까지',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '이상은 시작된 순간이 아니라 감지된 순간에 알려진다. 그래서 마지막 정상 확인 이전은 영향권 밖, 그 뒤부터 감지까지는 전부 의심, 감지 이후는 보류로 나눈다.' },
+          { id: 'ok', label: '정상 확인 이전', focus: ['ok'], desc: '이미 측정이나 검사로 정상이 확인된 로트다. 영향권 밖이다.' },
+          { id: 'sus', label: '전부 의심', focus: ['sus'], desc: '이상이 언제 시작되었는지 모르니 마지막 정상 확인과 감지 사이의 로트는 모두 의심한다. 이 구간이 길수록 의심 로트가 많아진다.' },
+          { id: 'hold', label: '감지 이후', focus: ['hold'], desc: '처리 중이거나 대기 중인 로트는 이 장비에서 더 진행하지 않고 보류한다.' },
+          { id: 'side', label: '같은 조건 확인', focus: ['side'], desc: '시간만 보지 않는다. 같은 약액이나 가스, 같은 부품을 쓴 다른 장비의 로트, 같은 레시피와 앞 공정의 로트도 범위에 들 수 있다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, A = ['ok', 'sus', 'hold', 'side'];
+          let o = fdDefs();
+          o += pvdG(f, A, pvdL('M24 20 H404', { sw: 1.4, so: .6 }) + fdArr(412, 20, 'r') + fdTx(24, 14, '시간', { a: 'start', s: 8.5, w: 700, op: .85 }));
+          for (let i = 0; i < 14; i++) {
+            const x = 24 + i * 28, g = i < 3 ? 'ok' : i < 12 ? 'sus' : 'hold', c = i < 3 ? qaOk : i < 12 ? qaMid : qaBad;
+            o += pvdG(f, [g], fdRect(x, 66, 26, 34, { rx: 5, fill: i < 3 ? 'rgba(52,211,153,.22)' : i < 12 ? 'rgba(251,191,36,.2)' : 'rgba(251,146,60,.25)', c, so: .95, sw: 1.3 }) + fdTx(x + 13, 87, String(i + 1), { s: 9, w: 800 }));
+          }
+          o += pvdG(f, ['ok', 'sus'], pvdL('M107 46 V106', { c: qaOk, sw: 1.6, so: .9, dash: '4 3' }) + fdTxM(107, 42, '마지막 정상 확인', { s: 9, w: 800, c: qaOk }));
+          o += pvdG(f, ['sus', 'hold'], pvdL('M359 46 V106', { c: qaBad, sw: 1.6, so: .9, dash: '4 3' }) + fdTxM(359, 42, '이상 감지', { s: 9, w: 800, c: qaBad }));
+          o += pvdG(f, ['ok'], pvdL('M24 108 V112 H104 V108', { c: qaOk, sw: 1.3, so: .8 }) + fdTxM(64, 126, '영향권 밖', { s: 9.5, w: 800, c: qaOk }));
+          o += pvdG(f, ['sus'], pvdL('M110 108 V112 H356 V108', { c: qaMid, sw: 1.3, so: .8 }) + fdTxM(233, 126, '전부 의심: 측정으로 확인', { s: 9.5, w: 800, c: qaMid }));
+          o += pvdG(f, ['hold'], pvdL('M362 108 V112 H414 V108', { c: qaBad, sw: 1.3, so: .8 }) + fdTxM(388, 126, '보류', { s: 9.5, w: 800, c: qaBad }));
+          o += pvdG(f, ['side'], fdTxM(24, 156, '같은 자재 · 레시피를 쓴 다른 장비', { a: 'start', s: 9.5, w: 800, c: qaBl }));
+          for (let i = 0; i < 5; i++) { const x = 108 + i * 28; o += pvdG(f, ['side'], fdRect(x, 164, 26, 30, { rx: 5, fill: 'rgba(96,165,250,.08)', c: qaBl, so: .85, sw: 1.2, dash: '3 3' }) + fdTx(x + 13, 183, '?', { s: 10, w: 800, c: qaBl })); }
+          o += pvdG(f, ['side'], fdTxM(262, 183, '함께 확인한다', { a: 'start', s: 9, w: 700 }));
+          o += pvdG(f, A, fdTxM(220, 220, '마지막 정상 확인이 가까울수록 의심할 로트가 줄어든다', { s: 9.5, w: 700, op: .85 }));
+          return dgSvg('영향 범위: ' + s.label, o, '0 0 440 230');
+        }
+      },
+      // ---------- Excursion 4. 이분법 ----------
+      'qa-exc-bisect': {
+        title: '이분법으로 이상의 시작을 찾는다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '의심 구간 열두 개 로트를 모두 재지 않고, 가운데를 재서 정상이면 뒤쪽 절반으로, 이상이면 앞쪽 절반으로 좁혀 간다. 이 예에서는 세 번의 측정으로 9번부터 이상임을 알아냈다.' },
+          { id: 's1', label: '첫 번째', focus: ['r1'], desc: '열두 개의 가운데인 6번을 잰다. 정상이다. 이상은 6번보다 뒤에서 시작되었으니 7번부터 12번까지로 좁힌다.' },
+          { id: 's2', label: '두 번째', focus: ['r2'], desc: '남은 7번부터 12번의 가운데인 9번을 잰다. 이상이다. 시작은 9번이거나 그 앞이니 7번부터 9번까지로 좁힌다.' },
+          { id: 's3', label: '세 번째', focus: ['r3'], desc: '8번을 잰다. 정상이다. 따라서 이상은 9번부터 시작되었다. 7번은 8번이 정상이므로 정상으로 본다.' },
+          { id: 'done', label: '결과', focus: ['r4'], desc: '1번부터 8번은 정상으로 해제하고 9번부터 12번은 처분 대상으로 모은다. 단, 이상이 한 번 시작되면 계속된다는 전제가 있어서, 나왔다 들어갔다 하는 이상이면 사이 로트를 더 확인한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const R = [['r1', '첫 번째', '6번 재기', 1, 12, 6, '정상'], ['r2', '두 번째', '9번 재기', 7, 12, 9, '이상'], ['r3', '세 번째', '8번 재기', 7, 9, 8, '정상'], ['r4', '결과', '경계 확인', 0, 0, 0, '']];
+          R.forEach(([g, t, sub, a, b, m, res], ri) => {
+            const y = 14 + ri * 46;
+            let q = fdTxM(8, y + 12, t, { a: 'start', s: 10, w: 800 }) + fdTxM(8, y + 25, sub, { a: 'start', s: 8.5, w: 700, op: .85 });
+            for (let i = 1; i <= 12; i++) {
+              const x = 104 + (i - 1) * 26;
+              if (ri < 3) {
+                const inR = i >= a && i <= b, isM = i === m, c = isM ? (res === '정상' ? qaOk : qaBad) : qaMid;
+                q += fdRect(x, y, 24, 28, { rx: 5, fill: isM ? (res === '정상' ? 'rgba(52,211,153,.4)' : 'rgba(251,146,60,.45)') : inR ? 'rgba(251,191,36,.18)' : 'none', c: isM ? c : inR ? qaMid : '#94a3b8', so: inR ? .95 : .35, sw: isM ? 2 : 1.2, dash: inR ? '' : '3 3' }) + fdTx(x + 12, y + 18, isM ? '◆' : String(i), { s: isM ? 10 : 8.5, w: 800, op: inR ? 1 : .45 });
+              } else {
+                const bad = i >= 9;
+                q += fdRect(x, y, 24, 28, { rx: 5, fill: bad ? 'rgba(251,146,60,.35)' : 'rgba(52,211,153,.3)', c: bad ? qaBad : qaOk, so: .95, sw: 1.3 }) + fdTx(x + 12, y + 18, String(i), { s: 8.5, w: 800 });
+              }
+            }
+            if (ri < 3) q += fdTxM(104 + (m - 1) * 26 + 12, y + 40, m + '번 → ' + res, { s: 8.5, w: 800, c: res === '정상' ? qaOk : qaBad });
+            else q += fdTxM(104 + 4 * 26, y + 40, '1~8번 해제', { s: 8.5, w: 800, c: qaOk }) + fdTxM(104 + 10 * 26, y + 40, '9번부터 처분 대상', { s: 8.5, w: 800, c: qaBad });
+            o += pvdG(f, [g], q);
+          });
+          return dgSvg('이분법: ' + s.label, o, '0 0 440 204');
+        }
+      },
+      // ---------- Excursion 5. 처분 ----------
+      'qa-exc-dispo': {
+        title: '처분을 정하는 질문 순서',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '규격 안인지, 되돌릴 수 있는지, 일부는 괜찮은지, 쓸 곳이 있는지를 차례로 물어 통과, 재작업, 선별, 하향 사용, 폐기로 나눈다. 처분과 해제는 정해진 승인 절차를 따른다.' },
+          { id: 'pass', label: '통과', focus: ['q1'], desc: '측정 결과가 규격 안이고 근거가 충분하면 그대로 진행한다. 이상이 감지되었다고 모두 불량인 것은 아니다. 근거가 약하면 뒤 공정에서 문제가 돌아온다.' },
+          { id: 'rework', label: '재작업', focus: ['q2'], desc: '규격을 벗어났지만 되돌릴 수 있는 공정이면 다시 처리한다. 감광막을 벗겨 다시 입히는 포토가 흔한 예다. 어떤 공정이 가능한지는 회사 규정에 정해져 있고, 재작업 자체가 새 불량을 만들 수 있다.' },
+          { id: 'sort', label: '선별', focus: ['q3'], desc: '되돌릴 수 없지만 로트 안에서 일부만 영향 받았다면 웨이퍼나 칩 단위로 재서 좋은 것만 살린다. 측정 비용과 시간이 든다.' },
+          { id: 'down', label: '하향 사용', focus: ['q4'], desc: '규격 밖이지만 쓸 수 있는 낮은 등급이나 다른 용도가 있으면 그쪽으로 돌린다. 고객 합의가 필요한 경우가 많다.' },
+          { id: 'scrap', label: '폐기', focus: ['q5'], desc: '되돌릴 수 없고 쓸 곳도 없을 때의 마지막 선택이다. 비용이 가장 크기 때문에 앞의 질문을 모두 거친 뒤에 정한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const Q = [['q1', '규격 안인가?', '통과', '그대로 진행', qaOk], ['q2', '되돌릴 수 있나?', '재작업', '다시 처리', qaBl], ['q3', '일부는 괜찮은가?', '선별', '좋은 것만 진행', qaMid], ['q4', '쓸 곳이 있나?', '하향 사용', '낮은 등급 · 다른 용도', '#a78bfa']];
+          Q.forEach(([g, q, t, sub, c], i) => {
+            const y = 14 + i * 56;
+            o += pvdG(f, [g], fdRect(14, y, 170, 34, { rx: 8, fill: 'rgba(148,163,184,.1)', c: '#94a3b8', so: .9, sw: 1.4 }) + pvdNum(30, y + 17, i + 1, c) + fdTxM(112, y + 21, q, { s: 10.5, w: 800 }));
+            o += pvdG(f, [g], pvdL(`M184 ${y + 17} H258`, { c, sw: 1.5, so: .85 }) + fdArr(262, y + 17, 'r', c) + fdTxM(222, y + 12, '예', { s: 9, w: 800, c }) + fdRect(264, y, 162, 34, { rx: 8, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + fdTxM(345, y + 15, t, { s: 10.5, w: 800, c }) + fdTxM(345, y + 28, sub, { s: 8.5, w: 700, op: .9 }));
+            if (i > 0) o += pvdG(f, [g], pvdL(`M99 ${y - 22} V${y - 8}`, { sw: 1.4, so: .65 }) + fdArr(99, y - 2, 'd') + fdTxM(108, y - 10, '아니오', { a: 'start', s: 8.5, w: 700, op: .9 }));
+          });
+          o += pvdG(f, ['q5'], pvdL('M99 216 V232', { c: qaBad, sw: 1.4, so: .8 }) + fdArr(99, 238, 'd', qaBad) + fdTxM(108, 230, '아니오', { a: 'start', s: 8.5, w: 700, op: .9 }) + fdRect(14, 238, 170, 34, { rx: 8, fill: 'rgba(251,146,60,.14)', c: qaBad, so: .95, sw: 1.7 }) + fdTxM(99, 253, '폐기', { s: 10.5, w: 800, c: qaBad }) + fdTxM(99, 266, '되돌릴 수 없고 쓸 곳도 없다', { s: 8.5, w: 700 }));
+          o += pvdG(f, ['q1', 'q2', 'q3', 'q4', 'q5'], fdRect(264, 238, 162, 34, { rx: 8, fill: 'rgba(251,191,36,.08)', c: qaMid, so: .8, sw: 1.3, dash: '4 3' }) + fdTxM(345, 253, '처분과 해제는 승인 절차를 따른다', { s: 9, w: 800, c: qaMid }) + fdTxM(345, 266, '근거와 승인자를 함께 남긴다', { s: 8.5, w: 700 }));
+          return dgSvg('처분 질문 순서: ' + s.label, o, '0 0 440 284');
+        }
+      },
+      // ---------- Excursion 6. 재발 방지 고리 ----------
+      'qa-exc-loop': {
+        title: '처분 뒤의 고리: 원인, 규칙, 감시',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '처분이 끝나면 원인을 찾고, 규칙을 고치고, 감시를 보강한다. 고친 규칙과 감시가 다음 번 감지를 더 빠르게 만들어 범위가 작아진다.' },
+          { id: 'cause', label: '원인 찾기', focus: ['a'], desc: '5-Why 같은 방법으로 근본 원인까지 내려간다. 이 일은 로트 처리가 끝난 뒤에도 이어질 수 있다.' },
+          { id: 'rule', label: '규칙 고치기', focus: ['b'], desc: '부품을 바꾼 뒤의 확인, 조건을 바꿀 때의 절차처럼 같은 일이 나지 않도록 OCAP과 작업 지침을 바꾼다.' },
+          { id: 'watch', label: '감시 보강', focus: ['c'], desc: '감지가 늦었다면 관리도 규칙, 측정 주기, 알람 조건을 고친다. 마지막 정상 확인이 가까워지면 다음 번 영향 범위도 줄어든다.' },
+          { id: 'fast', label: '더 빨리 감지', focus: ['d'], desc: '고리를 한 바퀴 돌 때마다 같은 일이 더 빨리 잡히고 영향 로트가 줄어든다. 같은 일이 계속 나는 현장과 줄어드는 현장의 차이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, A = ['a', 'b', 'c', 'd'];
+          let o = fdDefs();
+          o += pvdG(f, A, fdRect(20, 4, 170, 22, { rx: 11, fill: 'rgba(148,163,184,.12)', c: '#94a3b8', so: .9, sw: 1.3 }) + fdTxM(105, 19, '처분 끝', { s: 10, w: 800 }) + pvdL('M105 26 V36', { sw: 1.4, so: .7 }) + fdArr(105, 40, 'd'));
+          const N = [['a', 20, 44, '원인 찾기', '5-Why로 근본 원인까지', qaBl], ['b', 250, 44, '규칙 고치기', 'OCAP · 작업 지침 개정', qaOk], ['c', 250, 144, '감시 보강', '관리도 규칙 · 측정 주기', qaMid], ['d', 20, 144, '더 빨리 감지', '마지막 정상 확인이 가까워진다', qaBad]];
+          N.forEach(([g, x, y, t, sub, c], i) => { o += pvdG(f, [g], fdRect(x, y, 170, 54, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + pvdNum(x + 16, y + 16, i + 1, c) + fdTxM(x + 98, y + 24, t, { s: 11, w: 800, c }) + fdTxM(x + 85, y + 43, sub, { s: 8.5, w: 700 })); });
+          o += pvdG(f, ['a', 'b'], pvdL('M190 71 H244', { c: qaBl, sw: 1.6, so: .85 }) + fdArr(248, 71, 'r', qaBl));
+          o += pvdG(f, ['b', 'c'], pvdL('M335 98 V138', { c: qaOk, sw: 1.6, so: .85 }) + fdArr(335, 142, 'd', qaOk));
+          o += pvdG(f, ['c', 'd'], pvdL('M250 171 H196', { c: qaMid, sw: 1.6, so: .85 }) + fdArr(192, 171, 'l', qaMid));
+          o += pvdG(f, ['d', 'a'], pvdL('M105 144 V104', { c: qaBad, sw: 1.6, so: .85 }) + fdArr(105, 100, 'u', qaBad));
+          o += pvdG(f, A, fdTxM(220, 224, '한 바퀴를 돌 때마다 대응이 빨라지고 범위가 작아진다', { s: 9.5, w: 700, op: .85 }));
+          return dgSvg('재발 방지 고리: ' + s.label, o, '0 0 440 236');
+        }
+      },
+    });
+
     function dgRender(fig, sid) {
       const D = DIAGRAMS[fig.dataset.dg]; if (!D) return;
       const s = D.states.find(x => x.id === sid) || D.states[0];
@@ -19642,8 +19996,8 @@
       alarm: { t: '알람 대응 콘솔', tag: '현장 직무 체험', d: '알람을 읽고 지금 할 행동을 골라요', view: 'field', main: 'TH-56e74739', th: ['TH-56e74739', 'TH-9d9a8089', 'TH-c7188c38', 'TH-23d511ae', 'TH-846bfcd1'] },
       vac: { t: '진공 누설 찾기', tag: '현장 직무 체험', d: '압력이 오르는 모양을 보고 새는 곳을 좁혀요', view: 'field', main: 'TH-490a07dd', th: ['TH-490a07dd', 'TH-86dd9980', 'TH-60b7bf7f'] },
       log: { t: '인수인계 일지 쓰기', tag: '현장 직무 체험', d: '다음 교대가 알아야 할 것만 골라 남겨요', view: 'field', main: 'TH-2ea0a402', th: ['TH-2ea0a402', 'TH-cdb69a83', 'TH-846bfcd1'] },
-      wmap: { t: '웨이퍼 맵 읽기', tag: '분석·품질 직무 체험', d: '불량 모양을 읽고 의심할 공정을 골라요', view: 'quality', main: 'TH-5a3e7f53', th: ['TH-5a3e7f53', 'TH-a7912602', 'TH-72d11656', 'TH-cc0d3a71'] },
-      spc: { t: 'SPC 관리도 운영실', tag: '분석·품질 직무 체험', d: '관리도에서 이상한 점을 잡아 장비를 멈춰요', view: 'quality', main: 'TH-d9bed0e1', th: ['TH-d9bed0e1', 'TH-72d11656', 'TH-a7912602', 'TH-c7188c38'] },
+      wmap: { t: '웨이퍼 맵 읽기', tag: '분석·품질 직무 체험', d: '불량 모양을 읽고 의심할 공정을 골라요', view: 'quality', main: 'TH-5a3e7f53', th: ['TH-5a3e7f53', 'TH-a7912602', 'TH-72d11656', 'TH-cc0d3a71', 'TH-7d4000b6'] },
+      spc: { t: 'SPC 관리도 운영실', tag: '분석·품질 직무 체험', d: '관리도에서 이상한 점을 잡아 장비를 멈춰요', view: 'quality', main: 'TH-d9bed0e1', th: ['TH-d9bed0e1', 'TH-72d11656', 'TH-a7912602', 'TH-c7188c38', 'TH-1886d83d', 'TH-7d4000b6'] },
       wave: { t: '파형 디버거', tag: '설계 직무 체험', d: '파형에서 원인이 시작된 사이클을 찾아요', view: 'design', main: 'TH-37c9d0c1', th: ['TH-37c9d0c1', 'TH-4b96e006', 'TH-0d974c8b', 'TH-71944c8d'] },
       eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 고쳐요', view: 'design', main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
     };
@@ -19751,7 +20105,12 @@
     }
     function labStop() { Object.keys(LABS).forEach((k) => { if (window[LABS[k].g]) window[LABS[k].g].stop(); }); }
     function labGuide() { const gb = document.getElementById('labGuideBtn'); if (gb && gb.dataset.id) openTheory(gb.dataset.id); }
-    function labLearn() { returnCtx = { view: 'view-lab', label: RETURN_LABEL['view-lab'] }; navTo('view-learning', { level: 'subject', category: '반도체 8대 공정', subject: LABS[labKind].sub }); }
+    // 장비 체험을 마친 뒤 나오는 '이론 보기' 버튼: 그 장비의 심화 이론(장비 사용 가이드)으로 바로 간다. 가이드가 없는 장비만 옛 방식(기초 공정 목록)으로 간다.
+    function labLearn() {
+      const gt = allTheories.find(x => x.category === ADV_CAT && x.lab === labKind);
+      if (gt) { openTheory(gt.id); return; }
+      returnCtx = { view: 'view-lab', label: RETURN_LABEL['view-lab'] }; navTo('view-learning', { level: 'subject', category: '반도체 8대 공정', subject: LABS[labKind].sub });
+    }
     // 팝업(#labXs.lab-pop): 머리글을 끌면 화면 어디로든 옮기고(살짝 누르면 접기), 크기는 고정이에요
     (function () {
       let d = null, moved = false;
