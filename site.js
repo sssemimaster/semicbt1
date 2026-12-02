@@ -12442,6 +12442,229 @@
       },
     });
 
+    // ===== 분석·품질 직무 > "공통점 분석: 어느 장비가 범인인가" 글용 그림 =====
+    Object.assign(DIAGRAMS, {
+      // ---------- 공통점 1. 이력 ----------
+      'qa-com-hist': {
+        title: '로트가 지나온 길의 이력',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '시스템은 로트가 단계를 지날 때마다 어느 장비의 어느 챔버를 지났는지 기록한다. 불량 로트와 정상 로트의 길을 나란히 놓으면 다른 곳이 보인다.' },
+          { id: 'path', label: '한 로트의 길', focus: ['path'], desc: '불량 로트 하나가 포토, 식각, 증착, CMP, 세정을 지나온 길이다. 단계마다 장비 이름과 챔버 번호가 붙는다.' },
+          { id: 'rec', label: '단계의 기록', focus: ['rec'], desc: '한 단계에는 장비와 챔버뿐 아니라 레시피, 들어간 시각과 나온 시각, 쓴 자재의 묶음 번호가 함께 남는다. 정비 날짜와 맞춰 보거나 같은 자재를 쓴 로트를 찾을 때 쓴다.' },
+          { id: 'cmp', label: '정상 로트와 견주기', focus: ['cmp'], desc: '정상 로트의 길을 나란히 놓으면 대부분 같은데 식각 단계의 챔버만 다르다. 이렇게 길이 갈라지는 곳이 공통점 분석의 단서다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const S = [['포토', '스캐너 S1'], ['식각', 'E · 챔버 2'], ['증착', 'D · 챔버 1'], ['CMP', '3호기'], ['세정', 'W1 벤치']];
+          const bx = (i) => 6 + i * 88;
+          let a = fdTxM(8, 14, '불량 로트 L-07의 길', { a: 'start', s: 10, w: 800 });
+          S.forEach(([n, d], i) => {
+            const hot = i === 1;
+            a += fdRect(bx(i), 22, 76, 44, { rx: 8, fill: hot ? 'rgba(251,146,60,.14)' : 'rgba(148,163,184,.1)', c: hot ? qaBad : '#94a3b8', so: hot ? .95 : .6, sw: hot ? 1.8 : 1.2 }) + fdTxM(bx(i) + 38, 38, n, { s: 10, w: 800, c: hot ? qaBad : undefined }) + fdTxM(bx(i) + 38, 55, d, { s: 8.5, w: 700, op: .9 });
+            if (i < 4) a += pvdL(`M${bx(i) + 76} 44 H${bx(i + 1)}`, { sw: 1.3, so: .6 }) + fdArr(bx(i + 1), 44, 'r');
+          });
+          o += pvdG(f, ['path'], a);
+          let r = pvdL('M126 66 V82', { c: qaBad, sw: 1.4, so: .75 }) + fdArr(126, 84, 'd', qaBad);
+          r += fdRect(34, 86, 316, 70, { rx: 8, fill: 'rgba(251,146,60,.07)', c: qaBad, so: .8, sw: 1.4, dash: '4 3' });
+          r += fdTxM(46, 102, '식각 단계의 기록', { a: 'start', s: 9.5, w: 800, c: qaBad });
+          [['장비 · 챔버', 'E · 챔버 2'], ['레시피', 'R-21'], ['시각', '14:20 ~ 15:05'], ['자재 묶음', '약액 B-88']].forEach(([k, v], i) => {
+            const x = i % 2 ? 196 : 46, y = 118 + Math.floor(i / 2) * 22;
+            r += fdTxM(x, y, k, { a: 'start', s: 8.5, w: 700, op: .75 }) + fdTxM(x, y + 11, v, { a: 'start', s: 9.5, w: 800 });
+          });
+          o += pvdG(f, ['rec'], r);
+          let c = fdTxM(8, 176, '정상 로트 L-12의 길', { a: 'start', s: 10, w: 800 });
+          S.forEach(([n, d], i) => {
+            const hot = i === 1, dd = hot ? 'E · 챔버 1' : d;
+            c += fdRect(bx(i), 184, 76, 40, { rx: 8, fill: hot ? 'rgba(52,211,153,.14)' : 'none', c: hot ? qaOk : '#94a3b8', so: hot ? .95 : .4, sw: hot ? 1.8 : 1.1, dash: hot ? '' : '3 3' }) + fdTxM(bx(i) + 38, 200, n, { s: 10, w: 800, c: hot ? qaOk : undefined, op: hot ? 1 : .6 }) + fdTxM(bx(i) + 38, 215, dd, { s: 8.5, w: 700, c: hot ? qaOk : undefined, op: hot ? 1 : .6 });
+          });
+          c += fdTxM(220, 240, '길은 같은데 식각 챔버만 다르다', { s: 9.5, w: 800 });
+          o += pvdG(f, ['cmp'], c);
+          return dgSvg('이력: ' + s.label, o, '0 0 440 248');
+        }
+      },
+      // ---------- 공통점 2. 격자 ----------
+      'qa-com-matrix': {
+        title: '불량 로트와 정상 로트의 격자',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '가로는 장비와 챔버, 세로는 로트이고, 로트가 그 장비를 지났으면 칸을 칠한다. 불량 로트 줄에서는 거의 다 칠해졌는데 정상 로트 줄에서는 듬성듬성한 열이 의심 대상이다.' },
+          { id: 'bad', label: '불량 로트', focus: ['bad'], desc: '불량 로트 다섯 개 중 네 개가 식각 E의 챔버 2를 지났다. 한 개는 챔버 1을 지났으므로 예외도 있다.' },
+          { id: 'good', label: '정상 로트', focus: ['good'], desc: '정상 로트 다섯 개 중 챔버 2를 지난 것은 한 개뿐이다. 나머지는 챔버 1을 지났다.' },
+          { id: 'key', label: '겹치는 열', focus: ['key', 'bad', 'good'], desc: '불량 쪽은 거의 다 칠해지고 정상 쪽은 듬성듬성한 열이 챔버 2다. 불량과 정상을 가르는 열이므로 가장 먼저 의심한다.' },
+          { id: 'all2', label: '모두 지나는 열', focus: ['full', 'bad', 'good'], desc: '노광 스캐너 열은 모든 줄이 칠해져 있다. 모든 로트가 지나는 장비는 불량과 정상을 가르지 못하므로 후보에서 힘이 없다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const C = ['식각 E-1', '식각 E-2', 'CMP 3', '세정 W1', '스캐너'], X = (i) => 80 + i * 70;
+          const B = [[0, 1, 1, 1, 1], [0, 1, 0, 1, 1], [0, 1, 1, 0, 1], [0, 1, 1, 1, 1], [1, 0, 0, 1, 1]];
+          const G = [[1, 0, 0, 1, 1], [1, 0, 1, 0, 1], [0, 1, 0, 1, 1], [1, 0, 0, 0, 1], [1, 0, 1, 1, 1]];
+          let h = '';
+          C.forEach((c, i) => { h += fdTxM(X(i) + 31, 32, c, { s: 9, w: 800 }); });
+          o += pvdG(f, ['bad', 'good', 'key', 'full'], h);
+          const rows = (data, y0, nm, col, grp) => {
+            let q = '';
+            data.forEach((row, ri) => {
+              const y = y0 + ri * 25;
+              q += fdTxM(10, y + 15, nm + (ri + 1), { a: 'start', s: 9, w: 800, c: col });
+              row.forEach((v, ci) => { q += fdRect(X(ci), y, 62, 21, { rx: 4, fill: v ? (col === qaBad ? 'rgba(251,146,60,.4)' : 'rgba(52,211,153,.35)') : 'none', c: v ? col : '#94a3b8', so: v ? .9 : .3, sw: 1.1, dash: v ? '' : '3 3' }); });
+            });
+            return pvdG(f, [grp], q);
+          };
+          o += fdTxM(10, 52, '불량 로트', { a: 'start', s: 9.5, w: 800, c: qaBad }) ;
+          o += rows(B, 58, '불량', qaBad, 'bad');
+          o += fdTxM(10, 200, '정상 로트', { a: 'start', s: 9.5, w: 800, c: qaOk });
+          o += rows(G, 206, '정상', qaOk, 'good');
+          o += pvdG(f, ['key'], fdRect(X(1) - 4, 38, 70, 296, { rx: 8, fill: 'none', c: qaMid, so: 1, sw: 2.2 }));
+          o += pvdG(f, ['full'], fdRect(X(4) - 4, 38, 70, 296, { rx: 8, fill: 'none', c: qaBl, so: 1, sw: 2.2 }));
+          o += fdTxM(X(1) + 31, 350, '불량 4/5 대 정상 1/5', { s: 9, w: 800, c: qaMid });
+          o += fdTxM(X(4) + 31, 350, '5/5 대 5/5', { s: 9, w: 800, c: qaBl });
+          return dgSvg('격자: ' + s.label, o, '0 0 440 362');
+        }
+      },
+      // ---------- 공통점 3. 비율 ----------
+      'qa-com-rate': {
+        title: '불량 로트와 정상 로트가 지난 비율',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '장비마다 불량 로트 중 그 장비를 지난 비율과 정상 로트 중 지난 비율을 나란히 놓는다. 불량 쪽만 높은 것이 아니라 두 막대의 차이가 큰 것이 단서다.' },
+          { id: 'e2', label: '식각 챔버 2', focus: ['e2'], desc: '불량 로트의 83%가 지났고 정상 로트는 32%만 지났다. 차이가 51%p로 가장 크다. 가장 먼저 의심한다.' },
+          { id: 'c3', label: 'CMP 3호기', focus: ['c3'], desc: '불량 67%, 정상 36%로 차이가 31%p다. 차이는 있지만 챔버 2와 같이 다녔을 수 있어 따로 떼어 확인해야 한다.' },
+          { id: 'w1', label: '세정 W1', focus: ['w1'], desc: '불량 50%, 정상 46%로 거의 같다. 이 장비는 불량을 설명하기 어렵다.' },
+          { id: 'sc', label: '모두 지나는 장비', focus: ['sc'], desc: '노광 스캐너는 불량도 정상도 100%가 지난다. 모든 로트가 지나므로 구별할 정보가 없다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += fdRect(8, 8, 10, 10, { rx: 2, fill: 'rgba(251,146,60,.5)', c: qaBad, so: .9, sw: 1 }) + fdTxM(24, 17, '불량 로트 중 지난 비율', { a: 'start', s: 9, w: 700 }) + fdRect(176, 8, 10, 10, { rx: 2, fill: 'rgba(96,165,250,.5)', c: qaBl, so: .9, sw: 1 }) + fdTxM(192, 17, '정상 로트 중 지난 비율', { a: 'start', s: 9, w: 700 });
+          const R = [['e2', '식각 E-2', 83, 32, 51, qaBad], ['c3', 'CMP 3호기', 67, 36, 31, qaMid], ['w1', '세정 W1', 50, 46, 4, qaOk], ['sc', '노광 스캐너', 100, 100, 0, qaBl]];
+          R.forEach(([g, nm, b, gd, gap, col], i) => {
+            const y = 32 + i * 52, W = 2.2;
+            let q = fdTxM(8, y + 22, nm, { a: 'start', s: 10, w: 800 });
+            q += fdRect(104, y + 2, b * W, 18, { rx: 4, fill: 'rgba(251,146,60,.4)', c: qaBad, so: .9, sw: 1.2 }) + fdTxM(104 + b * W + 5, y + 15, b + '%', { a: 'start', s: 9, w: 800 });
+            q += fdRect(104, y + 24, gd * W, 18, { rx: 4, fill: 'rgba(96,165,250,.4)', c: qaBl, so: .9, sw: 1.2 }) + fdTxM(104 + gd * W + 5, y + 37, gd + '%', { a: 'start', s: 9, w: 800 });
+            q += fdTxM(436, y + 26, '차이 ' + gap + '%p', { a: 'end', s: 9.5, w: 800, c: col });
+            o += pvdG(f, [g], q);
+          });
+          return dgSvg('비율: ' + s.label, o, '0 0 440 246');
+        }
+      },
+      // ---------- 공통점 4. 우연 ----------
+      'qa-com-chance': {
+        title: '우연히 겹쳐 보이는 두 가지 경우',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '개수가 적을 때와 후보가 많을 때는 아무 원인이 없어도 한 장비에 몰려 보일 수 있다. 그래서 가장 튀는 장비도 한 번 더 확인한다.' },
+          { id: 'few', label: '적은 개수', focus: ['few'], desc: '불량 로트가 세 개뿐이고 모두 같은 장비를 지났다. 그 장비를 전체의 60%가 지난다면, 세 로트가 모두 거기를 지날 확률이 0.6을 세 번 곱한 약 22%다. 다섯 번에 한 번은 원인 없이도 생긴다.' },
+          { id: 'many', label: '많은 후보', focus: ['many'], desc: '장비와 챔버 후보가 백 개이면, 원인이 하나도 없어도 열 번에 한 번쯤 나올 차이는 열 개 정도 저절로 나온다. 가장 튀어나온 열이라도 우연과 구별해야 한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          let a = fdTxM(110, 20, '불량 로트가 세 개뿐일 때', { s: 10.5, w: 800 });
+          ['L1', 'L2', 'L3'].forEach((n, i) => { const x = 20 + i * 62; a += fdRect(x, 34, 52, 30, { rx: 6, fill: 'rgba(251,146,60,.2)', c: qaBad, so: .9, sw: 1.4 }) + fdTxM(x + 26, 48, n, { s: 10, w: 800 }) + fdTxM(x + 26, 59, '장비 X', { s: 8, w: 700, op: .85 }); });
+          a += fdTxM(110, 84, '장비 X는 전체 로트의 60%가 지난다', { s: 9, w: 700 });
+          a += fdTxM(110, 106, '0.6 × 0.6 × 0.6 ≒ 22%', { s: 12, w: 800, c: qaMid });
+          for (let i = 0; i < 5; i++) a += fdRect(34 + i * 38, 122, 30, 22, { rx: 5, fill: i === 0 ? 'rgba(251,191,36,.5)' : 'none', c: qaMid, so: i === 0 ? 1 : .45, sw: 1.3, dash: i === 0 ? '' : '3 3' });
+          a += fdTxM(110, 164, '다섯 번에 한 번은 원인 없이도', { s: 9.5, w: 800 }) + fdTxM(110, 178, '모두 같은 장비에 몰린다', { s: 9.5, w: 800 });
+          o += pvdG(f, ['few'], a);
+          let b = fdTxM(330, 20, '후보가 백 개일 때', { s: 10.5, w: 800 });
+          const HOT = new Set([3, 17, 24, 38, 46, 52, 67, 71, 83, 96]);
+          for (let i = 0; i < 100; i++) { const x = 258 + (i % 10) * 14, y = 32 + Math.floor(i / 10) * 14, hot = HOT.has(i); b += fdRect(x, y, 11, 11, { rx: 3, fill: hot ? 'rgba(251,146,60,.6)' : 'rgba(148,163,184,.15)', c: hot ? qaBad : '#94a3b8', so: hot ? .95 : .3, sw: 1 }); }
+          b += fdTxM(330, 184, '원인이 없어도 열 개쯤 수상해 보인다', { s: 9.5, w: 800 });
+          o += pvdG(f, ['many'], b);
+          o += pvdL('M220 24 V176', { sw: 1.2, so: .25, dash: '3 3' });
+          o += fdTxM(220, 214, '그래서 가장 튀는 열도 우연 확률과 다른 근거로 한 번 더 확인한다', { s: 9.5, w: 800 });
+          return dgSvg('우연: ' + s.label, o, '0 0 440 226');
+        }
+      },
+      // ---------- 공통점 5. 동행 떼어 내기 ----------
+      'qa-com-split': {
+        title: '같이 다니는 장비 떼어 내기',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '식각 챔버 2와 CMP 3호기가 늘 같이 다녀서 둘 다 의심스러워 보인다. 한쪽을 고정하고 다른 쪽을 비교하면 누가 진짜인지 가려진다.' },
+          { id: 'r1', label: '챔버 2를 지난 줄', focus: ['r1'], desc: '챔버 2를 지난 로트만 보면 CMP 3호기를 지났든 안 지났든 불량 비율이 거의 같다(54%와 50%). CMP 3호기는 차이를 만들지 못한다.' },
+          { id: 'r2', label: '지나지 않은 줄', focus: ['r2'], desc: '챔버 2를 지나지 않은 로트는 불량이 드물다(20%와 6%). 로트 수가 5개와 16개라 이 차이는 우연일 수 있다.' },
+          { id: 'mg', label: '겉보기와 고정 뒤', focus: ['mg'], desc: 'CMP 3호기만 따로 보면 44% 대 18%로 차이가 커 보였다. 챔버 2를 고정하자 54% 대 50%로 차이가 사라졌다. CMP 3호기는 챔버 2와 같이 다니며 따라온 장비였다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const X = [126, 284], col = (p) => p >= 50 ? qaBad : p >= 15 ? qaMid : qaOk, fl = (p) => p >= 50 ? 'rgba(251,146,60,.28)' : p >= 15 ? 'rgba(251,191,36,.22)' : 'rgba(52,211,153,.22)';
+          o += fdTxM(X[0] + 75, 20, 'CMP 3호기를 지남', { s: 10, w: 800 }) + fdTxM(X[1] + 75, 20, 'CMP 3호기를 안 지남', { s: 10, w: 800 });
+          const D = [['r1', '챔버 2를', '지남', [[7, 13, 54], [3, 6, 50]]], ['r2', '챔버 2를', '안 지남', [[1, 5, 20], [1, 16, 6]]]];
+          D.forEach(([g, l1, l2, cells], ri) => {
+            const y = 32 + ri * 68;
+            let q = fdTxM(8, y + 26, l1, { a: 'start', s: 10, w: 800 }) + fdTxM(8, y + 40, l2, { a: 'start', s: 10, w: 800 });
+            cells.forEach(([b, n, p], ci) => { q += fdRect(X[ci], y, 150, 58, { rx: 8, fill: fl(p), c: col(p), so: .95, sw: 1.6 }) + fdTxM(X[ci] + 75, y + 24, p + '%', { s: 15, w: 800, c: col(p) }) + fdTxM(X[ci] + 75, y + 42, '불량 ' + b + ' / 로트 ' + n, { s: 9, w: 700 }); });
+            o += pvdG(f, [g], q);
+          });
+          let m = fdTxM(8, 176, 'CMP 3호기만 따로 보면: 44% 대 18%, 차이가 커 보인다', { a: 'start', s: 9.5, w: 700 }) + fdTxM(8, 196, '챔버 2를 고정해 보면: 54% 대 50%, 차이가 사라진다', { a: 'start', s: 9.5, w: 800, c: qaOk }) + fdTxM(8, 214, '→ CMP 3호기는 챔버 2와 같이 다닌 장비', { a: 'start', s: 9.5, w: 800 });
+          o += pvdG(f, ['mg'], m);
+          return dgSvg('동행: ' + s.label, o, '0 0 440 226');
+        }
+      },
+      // ---------- 공통점 6. 시간 ----------
+      'qa-com-time': {
+        title: '시간 순서로 본 챔버의 불량',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '챔버 2에서 처리한 로트를 시간순으로 늘어놓으면 정비 날을 경계로 불량이 갈린다. 다른 챔버는 불량이 드문드문 흩어진다.' },
+          { id: 'c2', label: '챔버 2', focus: ['c2'], desc: '챔버 2에서 처리한 19개 로트다. 앞의 10개 중 불량은 1개뿐이고 뒤의 9개는 모두 불량이다.' },
+          { id: 'pm', label: '경계의 사건', focus: ['pm'], desc: '불량이 시작된 경계에서 장비 일지를 확인하니 정비(PM) 날짜와 맞았다. 정비, 부품 교체, 레시피 변경, 자재 교환이 후보가 된다.' },
+          { id: 'oth', label: '다른 챔버', focus: ['oth'], desc: '같은 기간에 다른 챔버로 처리한 21개 로트 중 불량은 2개이고 시간에 상관없이 흩어져 있다. 바뀐 것은 챔버 2에만 해당하는 일이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          let a = fdTxM(8, 22, '식각 E의 챔버 2 (19개 로트)', { a: 'start', s: 10, w: 800 });
+          for (let i = 0; i < 19; i++) { const bad = i === 3 || i >= 10, x = 24 + i * 21 + (i >= 10 ? 14 : 0); a += `<circle cx="${x}" cy="62" r="7.5" style="fill:${bad ? 'rgba(251,146,60,.65)' : 'rgba(52,211,153,.5)'};stroke:${bad ? qaBad : qaOk};stroke-width:1.4"/>`; }
+          a += fdTxM(120, 90, '앞 10개: 불량 1개', { s: 9.5, w: 800, c: qaOk }) + fdTxM(330, 90, '뒤 9개: 불량 9개', { s: 9.5, w: 800, c: qaBad });
+          o += pvdG(f, ['c2'], a);
+          o += pvdG(f, ['pm'], pvdL('M233 36 V102', { c: qaMid, sw: 2, so: .95, dash: '4 3' }) + fdTxM(233, 116, '정비(PM) 날', { s: 9.5, w: 800, c: qaMid }));
+          let b = fdTxM(8, 152, '다른 챔버 (21개 로트)', { a: 'start', s: 10, w: 800 });
+          for (let i = 0; i < 21; i++) { const bad = i === 5 || i === 14, x = 24 + i * 19.6; b += `<circle cx="${x}" cy="184" r="6.5" style="fill:${bad ? 'rgba(251,146,60,.65)' : 'rgba(52,211,153,.5)'};stroke:${bad ? qaBad : qaOk};stroke-width:1.4"/>`; }
+          b += fdTxM(220, 210, '불량 2개, 시간과 상관없이 흩어짐', { s: 9.5, w: 800 });
+          o += pvdG(f, ['oth'], b);
+          o += pvdL('M20 230 H410', { sw: 1.2, so: .5 }) + fdArr(412, 230, 'r') + fdTxM(220, 244, '처리한 시간 순서', { s: 8.5, w: 700, op: .8 });
+          return dgSvg('시간: ' + s.label, o, '0 0 440 252');
+        }
+      },
+      // ---------- 공통점 7. 확인 ----------
+      'qa-com-verify': {
+        title: '의심을 원인으로 확정하는 다섯 걸음',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '이력이 가리킨 곳은 의심일 뿐이다. 이유를 맞춰 보고, 같은 로트를 갈라 처리해 증거를 만들고, 고친 뒤 다시 비교해야 원인이 확정된다. 그래도 불량이 남으면 다음 후보로 돌아간다.' },
+          { id: 'v1', label: '의심', focus: ['v1'], desc: '격자와 시간 축으로 후보를 하나로 좁힌다. 이 단계의 결과는 아직 가설이다.' },
+          { id: 'v2', label: '이유 맞추기', focus: ['v2'], desc: '이 장비가 이 불량을 만들 수 있는 물리적인 이유가 있는지 따진다. 이유가 설명되지 않으면 숫자가 높아도 의심을 거둔다.' },
+          { id: 'v3', label: '갈라 처리', focus: ['v3'], desc: '같은 로트의 웨이퍼를 둘로 나눠 한쪽만 후보 장비로 보낸다. 장비 말고는 거의 같은 조건이라 차이가 나면 장비가 원인이라는 증거다.' },
+          { id: 'v4', label: '고치기', focus: ['v4'], desc: '원인으로 확인된 부분을 고친다. 예를 들어 정비 절차를 바로잡고 챔버를 다시 안정시킨다.' },
+          { id: 'v5', label: '다시 비교', focus: ['v5'], desc: '고친 뒤 처리한 로트의 이력을 같은 방식으로 다시 비교한다. 불량이 사라졌으면 확정이고, 남아 있으면 다른 원인이 더 있다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const V = [['v1', '의심', qaMid], ['v2', '이유 맞추기', qaMid], ['v3', '갈라 처리', qaBl], ['v4', '고치기', qaOk], ['v5', '다시 비교', qaOk]];
+          V.forEach(([g, t1, col], i) => {
+            const x = 6 + i * 88;
+            let q = fdRect(x, 30, 76, 62, { rx: 9, fill: 'rgba(148,163,184,.1)', c: col, so: .95, sw: 1.7 });
+            q += `<circle cx="${x + 14}" cy="44" r="9" style="fill:${col};fill-opacity:.25;stroke:${col};stroke-width:1.4"/>` + fdTxM(x + 14, 48, String(i + 1), { s: 10, w: 800 });
+            q += fdTxM(x + 38, 76, t1, { s: 10, w: 800 });
+            q += fdRect(x, 104, 76, 46, { rx: 7, fill: 'none', c: '#94a3b8', so: .5, sw: 1.1, dash: '3 3' });
+            const cap = [['후보를', '하나로 좁힘'], ['만들 수 있는', '이유가 있나'], ['반씩 나눠', '보내 봄'], ['원인 부분을', '바로잡음'], ['불량이', '사라졌나']][i];
+            q += fdTxM(x + 38, 124, cap[0], { s: 9, w: 700 }) + fdTxM(x + 38, 138, cap[1], { s: 9, w: 700 });
+            if (i < 4) q += pvdL(`M${x + 76} 61 H${x + 88}`, { sw: 1.3, so: .6 }) + fdArr(x + 88, 61, 'r');
+            o += pvdG(f, [g], q);
+          });
+          o += pvdG(f, ['v5', 'v1'], pvdL('M358 150 V176 H44 V94', { c: qaBad, sw: 1.3, so: .7, dash: '4 3' }) + fdArr(44, 94, 'u', qaBad) + fdTxM(200, 192, '불량이 남으면 다음 후보로', { s: 9.5, w: 800, c: qaBad }));
+          return dgSvg('확인: ' + s.label, o, '0 0 440 204');
+        }
+      },
+    });
     function dgRender(fig, sid) {
       const D = DIAGRAMS[fig.dataset.dg]; if (!D) return;
       const s = D.states.find(x => x.id === sid) || D.states[0];
@@ -19996,7 +20219,7 @@
       alarm: { t: '알람 대응 콘솔', tag: '현장 직무 체험', d: '알람을 읽고 지금 할 행동을 골라요', view: 'field', main: 'TH-56e74739', th: ['TH-56e74739', 'TH-9d9a8089', 'TH-c7188c38', 'TH-23d511ae', 'TH-846bfcd1'] },
       vac: { t: '진공 누설 찾기', tag: '현장 직무 체험', d: '압력이 오르는 모양을 보고 새는 곳을 좁혀요', view: 'field', main: 'TH-490a07dd', th: ['TH-490a07dd', 'TH-86dd9980', 'TH-60b7bf7f'] },
       log: { t: '인수인계 일지 쓰기', tag: '현장 직무 체험', d: '다음 교대가 알아야 할 것만 골라 남겨요', view: 'field', main: 'TH-2ea0a402', th: ['TH-2ea0a402', 'TH-cdb69a83', 'TH-846bfcd1'] },
-      wmap: { t: '웨이퍼 맵 읽기', tag: '분석·품질 직무 체험', d: '불량 모양을 읽고 의심할 공정을 골라요', view: 'quality', main: 'TH-5a3e7f53', th: ['TH-5a3e7f53', 'TH-a7912602', 'TH-72d11656', 'TH-cc0d3a71', 'TH-7d4000b6'] },
+      wmap: { t: '웨이퍼 맵 읽기', tag: '분석·품질 직무 체험', d: '불량 모양을 읽고 의심할 공정을 골라요', view: 'quality', main: 'TH-5a3e7f53', th: ['TH-5a3e7f53', 'TH-a7912602', 'TH-72d11656', 'TH-cc0d3a71', 'TH-7d4000b6', 'TH-09e5f6b8'] },
       spc: { t: 'SPC 관리도 운영실', tag: '분석·품질 직무 체험', d: '관리도에서 이상한 점을 잡아 장비를 멈춰요', view: 'quality', main: 'TH-d9bed0e1', th: ['TH-d9bed0e1', 'TH-72d11656', 'TH-a7912602', 'TH-c7188c38', 'TH-1886d83d', 'TH-7d4000b6'] },
       wave: { t: '파형 디버거', tag: '설계 직무 체험', d: '파형에서 원인이 시작된 사이클을 찾아요', view: 'design', main: 'TH-37c9d0c1', th: ['TH-37c9d0c1', 'TH-4b96e006', 'TH-0d974c8b', 'TH-71944c8d'] },
       eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 고쳐요', view: 'design', main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
