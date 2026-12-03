@@ -1501,10 +1501,13 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   .lab-v2 #labMission .lab-mission:not(.full):not(.open):not(:has(.lab-msel)) { display:flex; align-items:center; }
   .lab-v2 #labMission .lab-mission:not(.full):not(.open):not(:has(.lab-msel)) > b { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; cursor:pointer; }
   .lab-v2 #labMission .lab-mission > b { cursor:pointer; }
-  /* 장비 화면 높이는 단계가 바뀌어도 그대로 둬요(위아래로 들썩이지 않게) */
-  .lab-v2.lab-hascam .lab-stage { flex:0 0 min(270px,34vh); min-height:0; }
-  .lab-v2.lab-hascam .lab-side, .lab-v2.lab-hascam.lab-res .lab-side { flex:1 1 0; min-height:0; max-height:none; }
+  .lab-v2.lab-hascam .lab-stage { flex:1 1 300px; min-height:min(300px,40vh); }
+  .lab-v2.lab-hascam .lab-side { flex:0 1 auto; min-height:min(180px,26vh); max-height:46%; }
+  .lab-v2.lab-hascam.lab-wiz .lab-stage { flex:1 1 230px; min-height:min(230px,32vh); }
+  .lab-v2.lab-hascam.lab-wiz .lab-side { max-height:58%; }
   .lab-v2.lab-wiz .lab-strip { display:none; }
+  .lab-v2.lab-hascam.lab-res .lab-stage { flex:0 0 min(230px,30vh); min-height:0; }
+  .lab-v2.lab-hascam.lab-res .lab-side { flex:1 1 0; max-height:none; }
   .lab-stage.cam #labTags, .lab-stage.cam .lab-miniwrap { display:none; }
   .lab-stage.cam .lab-partinfo { top:2.4rem; max-width:calc(100% - .9rem); }
   .lab-stage.cam .lab-cap { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; line-height:1.35; padding:.25rem .55rem; }
