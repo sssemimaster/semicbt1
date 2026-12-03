@@ -1423,6 +1423,830 @@
 "d": "An open standard that unifies how chiplets connect to each other.",
 "e": "The idea is that chiplets from different companies can be joined using the same specification.",
 "u": "Chiplet-based design"
+},
+{
+"k": "기초 이론|반도체 물리|유효 질량",
+"_h": "db28d844",
+"t": "Effective mass",
+"d": "A value that expresses, as a mass, how electrons or holes in a crystal respond to a force.",
+"e": "An apparent mass that folds in the influence of the surrounding atoms. The smaller it is, the more easily the carrier accelerates.",
+"u": "Explaining mobility, comparing channel materials"
+},
+{
+"k": "기초 이론|반도체 물리|일함수",
+"_h": "8265adb0",
+"t": "Work function",
+"d": "The minimum energy needed to pull one electron out of a material into vacuum.",
+"e": "The height of the barrier an electron has to clear to leave the material.",
+"u": "Choosing gate metals, tuning threshold voltage, metal-semiconductor contacts"
+},
+{
+"k": "기초 이론|반도체 물리|반전층",
+"_h": "f6ff343e",
+"t": "Inversion layer",
+"d": "A thin layer of opposite-type carriers gathered at the substrate surface by the gate voltage.",
+"e": "Electrons collect at a p-type surface so it behaves like n-type. This layer is the MOSFET channel.",
+"u": "MOS capacitors, explaining MOSFET operation"
+},
+{
+"k": "기초 이론|업계·제조 환경|OSAT",
+"_h": "f2d98092",
+"t": "OSAT",
+"d": "A back-end company that does packaging and testing under contract.",
+"e": "If a foundry manufactures for others, an OSAT packages and tests for others.",
+"u": "Industry structure, back-end job descriptions"
+},
+{
+"k": "8대 공정|1. 웨이퍼 제조|SOI",
+"_h": "2d4268c3",
+"t": "SOI",
+"d": "A wafer with an insulating layer beneath a thin silicon layer.",
+"e": "The insulator under the devices cuts leakage into the substrate and parasitic capacitance.",
+"u": "Low-power and RF chips, silicon photonics"
+},
+{
+"k": "8대 공정|1. 웨이퍼 제조|노치",
+"_h": "592478b5",
+"t": "Notch",
+"d": "A small groove cut into the wafer edge to indicate its crystal orientation.",
+"e": "A reference mark so tools can always place the wafer in the same direction.",
+"u": "Wafer alignment, tool loading"
+},
+{
+"k": "8대 공정|2. 산화|LOCOS",
+"_h": "996ff86c",
+"t": "LOCOS",
+"d": "A method that isolates devices by growing thick oxide on silicon everywhere except where a nitride mask covers it.",
+"e": "Oxide walls are grown only where needed. Because they spread sideways, fine processes use STI instead.",
+"u": "Isolation in early or large-feature devices"
+},
+{
+"k": "8대 공정|2. 산화|버즈빅",
+"_h": "66e47785",
+"t": "Bird's beak",
+"d": "The tapered oxide that creeps under the edge of the nitride mask during LOCOS oxidation.",
+"e": "Its cross-section looks like a bird's beak. It eats into the area available for devices.",
+"u": "Explaining the limits of LOCOS"
+},
+{
+"k": "8대 공정|3. 포토|HMDS",
+"_h": "d7ff12fb",
+"t": "HMDS",
+"d": "A chemical that treats the wafer surface so photoresist adheres well.",
+"e": "It turns a water-loving surface into a water-repelling one so the resist does not lift.",
+"u": "Surface priming before resist coating"
+},
+{
+"k": "8대 공정|3. 포토|PEB",
+"_h": "9160f6cb",
+"t": "PEB",
+"d": "The step of heating the wafer after exposure and before development.",
+"e": "It completes the reaction inside the resist and smooths the ripples on line sidewalls.",
+"u": "Between exposure and development"
+},
+{
+"k": "8대 공정|3. 포토|BARC",
+"_h": "47f13bb5",
+"t": "BARC",
+"d": "A film under the photoresist that reduces light reflection.",
+"e": "It absorbs light bouncing back from below so the pattern is not distorted.",
+"u": "Fine-line lithography"
+},
+{
+"k": "8대 공정|3. 포토|펠리클",
+"_h": "f76db402",
+"t": "Pellicle",
+"d": "A thin membrane over the mask that keeps dust off the circuit pattern.",
+"e": "Dust that lands on it sits out of focus, so it does not print on the wafer.",
+"u": "Reticle protection, EUV masks"
+},
+{
+"k": "8대 공정|4. 식각|애싱",
+"_h": "dbbee8db",
+"t": "Ashing",
+"d": "A process that burns off leftover photoresist, typically with oxygen plasma, after etching or implantation.",
+"e": "Resist is mostly carbon-based, so it turns into gas when it reacts with oxygen.",
+"u": "Resist removal after etching"
+},
+{
+"k": "8대 공정|4. 식각|ICP",
+"_h": "f33f2233",
+"t": "ICP",
+"d": "A way of generating plasma with the electric field induced by RF current in a coil.",
+"e": "It makes it easier to control plasma density and ion energy separately.",
+"u": "High-density plasma etching"
+},
+{
+"k": "8대 공정|4. 식각|CCP",
+"_h": "dfc2b9b4",
+"t": "CCP",
+"d": "A way of generating plasma by applying RF voltage across two facing electrodes.",
+"e": "Simple in structure and good for uniform plasma over a wide area, with relatively high ion energy.",
+"u": "Dielectric etching, PECVD"
+},
+{
+"k": "8대 공정|4. 식각|EPD",
+"_h": "54558a56",
+"t": "EPD",
+"d": "A method for detecting the moment the target film has been fully etched.",
+"e": "A change in the colors of the plasma light signals that the layer below has been reached.",
+"u": "Controlling when dry etching stops"
+},
+{
+"k": "8대 공정|4. 식각|로딩 효과",
+"_h": "497ca791",
+"t": "Loading effect",
+"d": "A change in etch rate depending on the exposed area or pattern density.",
+"e": "As with more mouths to feed, more area to etch leaves less reactant for each spot.",
+"u": "Etch uniformity analysis"
+},
+{
+"k": "8대 공정|4. 식각|ARDE",
+"_h": "3674e90e",
+"t": "ARDE",
+"d": "The slowing of etch rate as a hole gets narrower and deeper.",
+"e": "Ions and radicals struggle to reach the bottom, and byproducts struggle to get out.",
+"u": "Deep hole etching, channel hole process"
+},
+{
+"k": "8대 공정|4. 식각|스페이서",
+"_h": "66972dab",
+"t": "Spacer",
+"d": "A thin film left only on the sidewalls of a gate or pattern.",
+"e": "Deposit a film everywhere, etch straight down, and only the sidewall portions remain.",
+"u": "LDD formation, SADP patterning"
+},
+{
+"k": "8대 공정|5. 박막 증착|LPCVD",
+"_h": "55816cef",
+"t": "LPCVD",
+"d": "A CVD method that deposits films by thermal reaction at reduced pressure.",
+"e": "Low pressure lets gas spread well, coating many wafers evenly, but the temperature is high.",
+"u": "Polysilicon and nitride deposition"
+},
+{
+"k": "8대 공정|5. 박막 증착|MOCVD",
+"_h": "b6f8397b",
+"t": "MOCVD",
+"d": "A CVD method using precursors in which a metal is bonded to organic groups.",
+"e": "Hard-to-handle metals are supplied in a form that is easy to vaporize.",
+"u": "Growing compound semiconductors such as GaN, LEDs"
+},
+{
+"k": "8대 공정|6. 금속 배선|시드층",
+"_h": "04b8208f",
+"t": "Seed layer",
+"d": "A thin metal layer laid down before electroplating.",
+"e": "Copper plates only if there is a conductive base for the current.",
+"u": "Copper damascene, TSV, bump formation"
+},
+{
+"k": "8대 공정|6. 금속 배선|ECP",
+"_h": "e13f172b",
+"t": "ECP",
+"d": "Electroplating that fills metal by immersing the wafer in solution and passing current.",
+"e": "Additives make trenches fill from the bottom up so no voids form.",
+"u": "Copper wiring, TSV filling"
+},
+{
+"k": "8대 공정|6. 금속 배선|디싱",
+"_h": "e13abe6e",
+"t": "Dishing",
+"d": "Over-polishing of wide metal areas during CMP, leaving a dish-like hollow.",
+"e": "The softer metal wears away faster than the harder insulator.",
+"u": "CMP defect analysis"
+},
+{
+"k": "8대 공정|6. 금속 배선|패시베이션",
+"_h": "9860f699",
+"t": "Passivation",
+"d": "Applying a protective film that shields the chip surface or devices from moisture and contamination.",
+"e": "It is the final cover placed over the finished circuit.",
+"u": "The last step of wiring"
+},
+{
+"k": "8대 공정|6. 금속 배선|ILD",
+"_h": "20575bfb",
+"t": "ILD",
+"d": "The insulating film that electrically separates upper and lower wiring layers.",
+"e": "It is the floor slab between levels. A lower dielectric constant means less signal delay.",
+"u": "Multilevel interconnect, low-k materials"
+},
+{
+"k": "8대 공정|7. EDS|결함 밀도",
+"_h": "33badbcd",
+"t": "Defect density",
+"d": "The number of killer defects per unit area of wafer.",
+"e": "At the same defect density, a larger die is more likely to catch one, so yield drops.",
+"u": "Yield prediction, comparing process maturity"
+},
+{
+"k": "8대 공정|7. EDS|BIST",
+"_h": "e5de8e6b",
+"t": "BIST",
+"d": "A function in which circuitry built into the chip tests the chip itself.",
+"e": "The circuit that sets and grades the exam is put on the chip.",
+"u": "Memory testing, cutting test cost"
+},
+{
+"k": "8대 공정|8. 패키징|RDL",
+"_h": "0bcd402a",
+"t": "RDL",
+"d": "An added wiring layer that relocates the I/O terminals of a chip to wherever needed.",
+"e": "Terminals crowded at the edge are spread out again over a wider area.",
+"u": "Fan-out and 2.5D packages"
+},
+{
+"k": "8대 공정|8. 패키징|TIM",
+"_h": "f140ff89",
+"t": "TIM",
+"d": "A material filling the gap between chip and heat spreader so heat passes through well.",
+"e": "Trapped air conducts heat poorly, so the gap is filled.",
+"u": "Package thermal design"
+},
+{
+"k": "8대 공정|8. 패키징|리플로우",
+"_h": "870354f1",
+"t": "Reflow",
+"d": "A bonding process that melts solder with heat and lets it solidify.",
+"e": "Parts are placed and passed through an oven, and the solder joins them all at once.",
+"u": "Flip-chip bonding, board mounting"
+},
+{
+"k": "8대 공정|8. 패키징|워페이지",
+"_h": "1be2ad1f",
+"t": "Warpage",
+"d": "Bending of a package or wafer because materials expand and shrink by different amounts.",
+"e": "When temperature changes, each layer stretches differently and the plate bows.",
+"u": "Thin die stacking, large package defects"
+},
+{
+"k": "8대 공정|8. 패키징|MR-MUF",
+"_h": "2fd3aed1",
+"t": "MR-MUF",
+"d": "Stacking chips, reflowing all the solder at once, then filling the gaps with liquid encapsulant and curing it.",
+"e": "Bonding and filling are finished together instead of pressing layer by layer.",
+"u": "HBM stacking"
+},
+{
+"k": "소자·메모리|트랜지스터 소자|BJT",
+"_h": "b1d4fb92",
+"t": "BJT",
+"d": "A transistor in which a small base current controls a large collector current.",
+"e": "Unlike the voltage-controlled MOSFET, it is current-controlled and uses both electrons and holes.",
+"u": "Analog and power circuits"
+},
+{
+"k": "소자·메모리|트랜지스터 소자|인버터",
+"_h": "18d2fef5",
+"t": "Inverter",
+"d": "The most basic logic circuit: it outputs 1 for an input of 0 and 0 for 1.",
+"e": "In CMOS it is built from one PMOS and one NMOS and draws power mainly while switching.",
+"u": "Digital circuits, process performance evaluation"
+},
+{
+"k": "소자·메모리|트랜지스터 소자|래치업",
+"_h": "27bec4d5",
+"t": "Latch-up",
+"d": "Parasitic transistors inside CMOS turning on and passing a large sustained current.",
+"e": "Once triggered it stays on until power is cut, and can burn out the chip.",
+"u": "CMOS design rules, reliability"
+},
+{
+"k": "소자·메모리|트랜지스터 소자|LDD",
+"_h": "1cc071bd",
+"t": "LDD",
+"d": "A structure in which the drain end next to the channel is lightly doped.",
+"e": "The gradual change in concentration eases the crowding of the electric field.",
+"u": "Suppressing hot carriers"
+},
+{
+"k": "소자·메모리|트랜지스터 소자|GIDL",
+"_h": "3c7ae58c",
+"t": "GIDL",
+"d": "Off-state leakage caused by the strong field where gate and drain overlap.",
+"e": "A large gate-drain voltage difference causes tunneling in the overlap region.",
+"u": "Leakage analysis, DRAM cells"
+},
+{
+"k": "소자·메모리|트랜지스터 소자|핀치오프",
+"_h": "8bb39847",
+"t": "Pinch-off",
+"d": "The state in which a high drain voltage makes the channel appear cut off at the drain side.",
+"e": "Beyond this point, raising the drain voltage barely increases the current.",
+"u": "Explaining MOSFET saturation"
+},
+{
+"k": "소자·메모리|트랜지스터 소자|바디 효과",
+"_h": "d8befa74",
+"t": "Body effect",
+"d": "A change in threshold voltage caused by the voltage between source and substrate.",
+"e": "The substrate acts like a second gate working from behind.",
+"u": "Circuit design, threshold voltage analysis"
+},
+{
+"k": "소자·메모리|메모리 반도체|ISPP",
+"_h": "c9d68423",
+"t": "ISPP",
+"d": "Programming by raising the voltage step by step, writing and verifying repeatedly.",
+"e": "Instead of one hard pulse, it climbs in steps to hit the target threshold voltage precisely.",
+"u": "NAND program operation"
+},
+{
+"k": "소자·메모리|메모리 반도체|리텐션",
+"_h": "4d45abbb",
+"t": "Retention",
+"d": "The ability to keep stored data intact over time.",
+"e": "If charge slowly leaks, 0 and 1 eventually cannot be told apart.",
+"u": "NAND reliability, DRAM refresh interval"
+},
+{
+"k": "소자·메모리|메모리 반도체|인듀어런스",
+"_h": "6c1395c2",
+"t": "Endurance",
+"d": "The limit on how many times memory can be erased and rewritten.",
+"e": "Each program and erase damages the insulator a little.",
+"u": "NAND and SSD lifetime"
+},
+{
+"k": "소자·메모리|메모리 반도체|ECC",
+"_h": "666b21a5",
+"t": "ECC",
+"d": "Storing extra information with data so errors can be found and corrected.",
+"e": "Check digits written alongside reveal which position is wrong.",
+"u": "Server memory, SSDs, HBM"
+},
+{
+"k": "소자·메모리|메모리 반도체|웨어 레벨링",
+"_h": "ebf58a70",
+"t": "Wear leveling",
+"d": "Spreading writes evenly across blocks so particular ones do not wear out.",
+"e": "Like rotating seats so one spot does not get threadbare.",
+"u": "SSD controllers"
+},
+{
+"k": "소자·메모리|메모리 반도체|프리차지",
+"_h": "01263531",
+"t": "Precharge",
+"d": "Setting the bit line to a fixed voltage before reading.",
+"e": "DRAM typically sets it to half the supply voltage and then reads a tiny change.",
+"u": "DRAM read operation"
+},
+{
+"k": "소자·메모리|메모리 반도체|로우 해머",
+"_h": "b89f8c61",
+"t": "Row hammer",
+"d": "Data in neighboring cells flipping when one word line is activated repeatedly in a short time.",
+"e": "Like things falling off your shelf because someone keeps banging on the next door.",
+"u": "DRAM reliability and security"
+},
+{
+"k": "소자·메모리|메모리 반도체|MRAM",
+"_h": "a5ceb000",
+"t": "MRAM",
+"d": "Memory that stores data using resistance that depends on magnetization direction.",
+"e": "Non-volatile and fast; cell area and cost are the challenges.",
+"u": "Embedded non-volatile memory"
+},
+{
+"k": "소자·메모리|메모리 반도체|ReRAM",
+"_h": "da2a0a97",
+"t": "ReRAM",
+"d": "Memory that stores data by switching the resistance of an insulating film with voltage.",
+"e": "A conducting path forming and breaking inside the film marks 0 and 1.",
+"u": "Next-generation non-volatile memory, neuromorphic chips"
+},
+{
+"k": "소자·메모리|메모리 반도체|PRAM",
+"_h": "67c06329",
+"t": "PRAM",
+"d": "Memory that stores data as the crystalline or amorphous state of a material.",
+"e": "Changing the state with heat greatly changes the resistance.",
+"u": "Next-generation non-volatile memory"
+},
+{
+"k": "현장·직무|생산·설비|FOUP",
+"_h": "2e52138f",
+"t": "FOUP",
+"d": "A sealed container that holds and carries multiple wafers.",
+"e": "The clean box docks to the tool, so wafers never touch outside air.",
+"u": "Wafer transport inside the fab"
+},
+{
+"k": "현장·직무|생산·설비|MES",
+"_h": "c868163f",
+"t": "MES",
+"d": "The production system that records and directs which lot is on which tool and how far it has gone.",
+"e": "It is both the navigation and the logbook of the fab.",
+"u": "Production control, history tracing"
+},
+{
+"k": "현장·직무|생산·설비|AMHS",
+"_h": "e2f71f5d",
+"t": "AMHS",
+"d": "Equipment that automatically stores and moves FOUPs.",
+"e": "Vehicles running on ceiling rails shuttle between tools.",
+"u": "Fab logistics automation"
+},
+{
+"k": "현장·직무|생산·설비|WIP",
+"_h": "d338ea30",
+"t": "WIP",
+"d": "Material that has been started but is not yet finished.",
+"e": "If WIP piles up in front of a step, that step may be the bottleneck.",
+"u": "Production status, bottleneck management"
+},
+{
+"k": "현장·직무|생산·설비|Q-time",
+"_h": "5c09455a",
+"t": "Q-time",
+"d": "The time limit within which the next step must start after one step ends.",
+"e": "Waiting too long lets the surface oxidize or become contaminated.",
+"u": "Managing waits between steps"
+},
+{
+"k": "현장·직무|생산·설비|사이클 타임",
+"_h": "388fb2ff",
+"t": "Cycle time",
+"d": "The total time from lot start to completion.",
+"e": "The shorter it is, the faster problems surface and orders are met.",
+"u": "Productivity metric"
+},
+{
+"k": "현장·직무|생산·설비|트랙인",
+"_h": "71f9c1d7",
+"t": "Track-in",
+"d": "Loading a lot onto a tool and recording the start of processing in the MES.",
+"e": "Recording the finish is called track-out.",
+"u": "Floor operation, history management"
+},
+{
+"k": "현장·직무|생산·설비|MTBF",
+"_h": "1df96b25",
+"t": "MTBF",
+"d": "The average time from one equipment failure to the next.",
+"e": "The larger it is, the longer the tool runs without stopping.",
+"u": "Equipment reliability metric"
+},
+{
+"k": "현장·직무|생산·설비|MTTR",
+"_h": "6d9e5b8d",
+"t": "MTTR",
+"d": "The average time needed to bring a failed tool back.",
+"e": "The smaller it is, the faster stopped equipment is recovered.",
+"u": "Maintenance metric"
+},
+{
+"k": "현장·직무|생산·설비|PM",
+"_h": "14891cef",
+"t": "PM",
+"d": "Scheduled inspection and part replacement before anything fails.",
+"e": "Like routine servicing of a car.",
+"u": "Equipment maintenance"
+},
+{
+"k": "현장·직무|생산·설비|시즈닝",
+"_h": "ae188a73",
+"t": "Seasoning",
+"d": "Running a process beforehand to stabilize chamber walls after maintenance or cleaning.",
+"e": "Like seasoning a new pan, the walls are brought back to their usual state.",
+"u": "Returning a tool after PM"
+},
+{
+"k": "현장·직무|생산·설비|MFC",
+"_h": "5e53a33e",
+"t": "MFC",
+"d": "A device that precisely controls the flow rate of process gas.",
+"e": "A valve that sets the tap automatically and very accurately.",
+"u": "Gas delivery in deposition and etch tools"
+},
+{
+"k": "현장·직무|생산·설비|서브팹",
+"_h": "8a26140c",
+"t": "Sub-fab",
+"d": "The space below the cleanroom that houses support equipment such as pumps and abatement units.",
+"e": "Like the machine room under a stage, it holds what keeps the tools running.",
+"u": "Equipment layout, utility management"
+},
+{
+"k": "현장·직무|생산·설비|스크러버",
+"_h": "f1188f8f",
+"t": "Scrubber",
+"d": "A device that treats hazardous process exhaust gas before release.",
+"e": "It removes dangerous components by burning them or dissolving them in water or chemicals.",
+"u": "Exhaust treatment, safety and environment"
+},
+{
+"k": "현장·직무|생산·설비|파티클",
+"_h": "4bb2970c",
+"t": "Particle",
+"d": "A tiny speck that sticks to the wafer and causes defects.",
+"e": "Dust, skin flakes and film flaking off equipment are all particles.",
+"u": "Cleanroom control, defect analysis"
+},
+{
+"k": "현장·직무|생산·설비|ESD",
+"_h": "2a2b9ce5",
+"t": "ESD",
+"d": "Built-up static electricity discharging in an instant.",
+"e": "Static too weak for a person to feel can destroy a thin insulator.",
+"u": "Grounding and handling rules, protection circuits"
+},
+{
+"k": "현장·직무|생산·설비|인터락",
+"_h": "7232d357",
+"t": "Interlock",
+"d": "A safety device that blocks or stops operation when set conditions are not met.",
+"e": "Like a washer that stops when the door opens, it shuts out dangerous states.",
+"u": "Equipment safety"
+},
+{
+"k": "현장·직무|생산·설비|LOTO",
+"_h": "6fc97438",
+"t": "LOTO",
+"d": "A safety procedure of cutting energy and applying a lock and tag before maintenance.",
+"e": "It locks the equipment so nobody else can turn it on during the work.",
+"u": "Maintenance safety"
+},
+{
+"k": "현장·직무|생산·설비|SDS",
+"_h": "0f3e4b45",
+"t": "SDS",
+"d": "A safety document listing the hazards, protective gear and first aid for a chemical.",
+"e": "The manual and warning label of a chemical, read before use.",
+"u": "Chemical handling"
+},
+{
+"k": "현장·직무|품질·분석|SPC",
+"_h": "98ac0fce",
+"t": "SPC",
+"d": "Monitoring process values on statistical control charts to catch abnormalities early.",
+"e": "It notices unusual trends before the specification is violated.",
+"u": "Quality control, chart review"
+},
+{
+"k": "현장·직무|품질·분석|Cpk",
+"_h": "9c519e7f",
+"t": "Cpk",
+"d": "An index of how comfortably process results fall within specification.",
+"e": "It rises as the mean nears center and spread shrinks. 1.33 or higher is commonly considered good.",
+"u": "Process capability assessment"
+},
+{
+"k": "현장·직무|품질·분석|FDC",
+"_h": "81ad92f5",
+"t": "FDC",
+"d": "A system that watches equipment sensor data in real time to detect and classify faults.",
+"e": "It spots trouble from tool signals before anything is measured.",
+"u": "Equipment anomaly detection"
+},
+{
+"k": "현장·직무|품질·분석|OCAP",
+"_h": "c5696bb2",
+"t": "OCAP",
+"d": "A predefined procedure for what to do, and in what order, when a control limit is breached.",
+"e": "The playbook you open when an alarm sounds.",
+"u": "Alarm response"
+},
+{
+"k": "현장·직무|품질·분석|Excursion",
+"_h": "fa6f4589",
+"t": "Excursion",
+"d": "An abnormal event in which a process or quality strays far from normal and affects many units.",
+"e": "The priority is to hold the affected lots quickly and define the scope.",
+"u": "Quality incident response"
+},
+{
+"k": "현장·직무|품질·분석|DPPM",
+"_h": "e2856c0f",
+"t": "DPPM",
+"d": "The number of defective parts per million shipped.",
+"e": "100 DPPM means 100 in a million, or 0.01 percent.",
+"u": "Customer quality metric"
+},
+{
+"k": "현장·직무|품질·분석|Gauge R&R",
+"_h": "f1dc9d67",
+"t": "Gauge R&R",
+"d": "A method for evaluating how much measurement variation comes from the gauge and the operator.",
+"e": "Only after the ruler is trusted can its readings be trusted.",
+"u": "Measurement system validation"
+},
+{
+"k": "현장·직무|품질·분석|8D",
+"_h": "18c1990e",
+"t": "8D",
+"d": "A reporting method that solves a problem in eight steps and prevents recurrence.",
+"e": "It records containment, root cause and permanent fix in order.",
+"u": "Customer defect reports"
+},
+{
+"k": "현장·직무|품질·분석|RMA",
+"_h": "a6b4d7dc",
+"t": "RMA",
+"d": "The authorization procedure a customer goes through to return a defective product.",
+"e": "It continues into analyzing the returned part and reporting the cause.",
+"u": "Handling customer failures"
+},
+{
+"k": "현장·직무|품질·분석|SEM",
+"_h": "060a9e39",
+"t": "SEM",
+"d": "A microscope that scans an electron beam over a surface to image its shape at high magnification.",
+"e": "Using electrons instead of light, it sees far smaller things. The line-width version is the CD-SEM.",
+"u": "Pattern inspection, line-width metrology"
+},
+{
+"k": "현장·직무|품질·분석|TEM",
+"_h": "c864d5bd",
+"t": "TEM",
+"d": "A microscope that sends electrons through a very thin sample to view its internal structure.",
+"e": "It can resolve atomic arrangement, but the sample must first be thinned.",
+"u": "Cross-section analysis, film thickness"
+},
+{
+"k": "현장·직무|품질·분석|FIB",
+"_h": "c83f6956",
+"t": "FIB",
+"d": "A tool that focuses an ion beam to mill or image a chosen spot.",
+"e": "A tiny chisel that cuts a cross-section to look inside.",
+"u": "Cross-section sample preparation, circuit edit"
+},
+{
+"k": "현장·직무|품질·분석|SIMS",
+"_h": "9ec0856d",
+"t": "SIMS",
+"d": "Analyzing composition by firing ions at a surface and measuring the mass of the ejected ions.",
+"e": "Because it mills while measuring, it shows how concentration varies with depth.",
+"u": "Doping depth profiles, contamination analysis"
+},
+{
+"k": "현장·직무|품질·분석|TDDB",
+"_h": "f45d3d48",
+"t": "TDDB",
+"d": "Breakdown of a dielectric after defects accumulate under long-applied voltage.",
+"e": "It holds at first, but over time a leakage path connects through.",
+"u": "Gate dielectric lifetime"
+},
+{
+"k": "현장·직무|품질·분석|BTI",
+"_h": "f12a9825",
+"t": "BTI",
+"d": "Degradation in which threshold voltage shifts under prolonged gate bias and heat.",
+"e": "Charge trapped in the dielectric and interface slowly changes transistor behavior.",
+"u": "Transistor reliability"
+},
+{
+"k": "현장·직무|품질·분석|HTOL",
+"_h": "10ff682f",
+"t": "HTOL",
+"d": "A test that evaluates lifetime by operating chips at high temperature for a long time.",
+"e": "Harsh conditions compress a long service life into a short test.",
+"u": "Product qualification"
+},
+{
+"k": "현장·직무|설계|RTL",
+"_h": "8b247528",
+"t": "RTL",
+"d": "A design level that describes in code how data moves between registers.",
+"e": "Behavior is written as text instead of drawing every wire.",
+"u": "Starting point of digital design"
+},
+{
+"k": "현장·직무|설계|넷리스트",
+"_h": "fdd43979",
+"t": "Netlist",
+"d": "A list of which logic elements are connected and how.",
+"e": "A parts list and wiring table in one.",
+"u": "Synthesis output, place-and-route input"
+},
+{
+"k": "현장·직무|설계|GDS",
+"_h": "c7fd8b0f",
+"t": "GDS",
+"d": "A file format that holds the finished layout as shapes layer by layer.",
+"e": "Masks are made from this file.",
+"u": "Tape-out deliverable"
+},
+{
+"k": "현장·직무|설계|PDK",
+"_h": "3e9c34f0",
+"t": "PDK",
+"d": "The package of process information and design data a foundry gives designers.",
+"e": "It contains device models, design rules and libraries.",
+"u": "Designing on a foundry process"
+},
+{
+"k": "현장·직무|설계|테이프아웃",
+"_h": "0d0243ee",
+"t": "Tape-out",
+"d": "Handing the finished design data over to manufacturing.",
+"e": "The word comes from shipping it on magnetic tape. Changes afterwards are very costly.",
+"u": "Design sign-off"
+},
+{
+"k": "현장·직무|설계|PPA",
+"_h": "efd4b093",
+"t": "PPA",
+"d": "The three criteria for judging a chip design: power, performance and area.",
+"e": "Improving one tends to hurt another, so they are balanced.",
+"u": "Design goals and comparison"
+},
+{
+"k": "현장·직무|설계|SDC",
+"_h": "ce442f34",
+"t": "SDC",
+"d": "A constraint file stating timing targets such as the clock period.",
+"e": "The pass criteria handed to the design tools.",
+"u": "Synthesis, timing analysis"
+},
+{
+"k": "현장·직무|설계|STA",
+"_h": "44891f72",
+"t": "STA",
+"d": "Checking timing by computing the delay of every path without applying input signals.",
+"e": "Each path is calculated to see whether the signal arrives in time.",
+"u": "Timing verification"
+},
+{
+"k": "현장·직무|설계|CTS",
+"_h": "8d1c69cd",
+"t": "CTS",
+"d": "The step of building a distribution network so the clock reaches all flip-flops evenly.",
+"e": "Buffers are arranged like branches to reduce arrival-time differences.",
+"u": "After placement, before routing"
+},
+{
+"k": "현장·직무|설계|플로어플랜",
+"_h": "280d045d",
+"t": "Floorplan",
+"d": "Planning where large blocks, I/O and power go inside the chip.",
+"e": "Like drawing the floor plan of a house first.",
+"u": "First step of physical design"
+},
+{
+"k": "현장·직무|설계|IR drop",
+"_h": "3bae2c7d",
+"t": "IR drop",
+"d": "A drop in the voltage reaching the inside of a chip because of power wiring resistance.",
+"e": "Like weak water pressure at the end of a long pipe.",
+"u": "Power grid verification"
+},
+{
+"k": "현장·직무|설계|DRC",
+"_h": "a19ceb87",
+"t": "DRC",
+"d": "Checking that a layout obeys process rules such as minimum width and spacing.",
+"e": "It confirms there are no shapes that cannot be manufactured.",
+"u": "Pre-tape-out verification"
+},
+{
+"k": "현장·직무|설계|LVS",
+"_h": "11660ca1",
+"t": "LVS",
+"d": "Verification that the connections in a layout match the original schematic.",
+"e": "It cross-checks that the drawing is the circuit that was designed.",
+"u": "Pre-tape-out verification"
+},
+{
+"k": "현장·직무|설계|DFM",
+"_h": "9e9743ca",
+"t": "DFM",
+"d": "Considering ease of manufacture and yield at the design stage.",
+"e": "Rather than barely meeting rules, it leaves margin for process variation.",
+"u": "Design for yield"
+},
+{
+"k": "현장·직무|설계|ATPG",
+"_h": "d8ac21a3",
+"t": "ATPG",
+"d": "Tool-based automatic creation of test inputs that expose manufacturing defects.",
+"e": "Software computes which signals will reveal a fault.",
+"u": "Design for test"
+},
+{
+"k": "현장·직무|설계|PLL",
+"_h": "2a37b266",
+"t": "PLL",
+"d": "A circuit that locks phase to a reference and produces a clock of the desired frequency.",
+"e": "It turns a slow reference clock into a stable fast one.",
+"u": "Clock generation"
+},
+{
+"k": "현장·직무|설계|ADC",
+"_h": "fef8cde5",
+"t": "ADC",
+"d": "A circuit that converts a continuous analog signal into digital values.",
+"e": "It reads sound or sensor voltages as numbers.",
+"u": "Sensors, communications, audio"
+},
+{
+"k": "현장·직무|설계|LDO",
+"_h": "1a46ce1e",
+"t": "LDO",
+"d": "A power circuit that holds a steady voltage even when input and output are close.",
+"e": "It takes a noisy supply and delivers a clean, constant voltage.",
+"u": "On-chip power supply"
 }
 ]
 }
