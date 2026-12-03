@@ -764,6 +764,7 @@
         stopExamTimer(); exam = null;
       }
       navIdx = i;
+      if (s && s.v === 'view-glossary' && currentViewId === 'view-glossary' && glPopSheet(s.l)) return;
       if (!s) { applyState('view-lobby', learnState); return; }
       learnState = { ...s.l };
       let v = s.v;
@@ -20743,8 +20744,8 @@
     })();
     // ===== 📖 반도체 용어 단어장 =====
     // 용어 내용은 data/glossary.json 에서 이 화면을 처음 열 때 한 번만 받는다.
-    let glData = null, glLoad = null, glFailed = false, glFolder = null, glSub = null, glFocus = null;
-    let glStarOnly = false, glStat = 'all', glSort = 'cat', glHide = '', glOrder = null; const glOpen = new Set(), glShown = new Set();
+    let glData = null, glLoad = null, glFailed = false;
+    let glStat = 'all', glSort = 'cat', glHide = '', glOrder = null, glLast = '', glSheetIds = null; const glShown = new Set();
     // =====================================================
     // 📚 학습 코스: 처음부터 순서대로, 하루 조금씩.
     //  - 순서는 data/course.json(단원별 이론 id 순서)이 정한다. 이론·문제가 늘어도 코드는 그대로:
@@ -21244,7 +21245,6 @@ ${skyHTML}
     // =====================================================
     // 📖 이론 글 ↔ 단어장: 글에 나온 용어를 글 끝에 모아 보여 주고, 누르면 뜻 → 단어장으로 이어진다.
     // =====================================================
-    let glFromArticle = false;
     // 글 속에서 찾을 이름들(긴 것부터 맞춰야 '식각 선택비'가 '식각'으로 쪼개지지 않는다)
     function glNameList() {
       if (glData.names) return glData.names;
@@ -21301,122 +21301,202 @@ ${skyHTML}
       const w = [word, String(word).replace(/\s*\(.*?\)\s*/g, ''), (/\(([^)]+)\)/.exec(word) || [])[1]].filter(Boolean).map(glNorm);
       return glData.terms.findIndex(t => [t.t, t.t_en, ...(t.a || [])].filter(Boolean).map(glNorm).some(n => w.includes(n)));
     }
-    function glReset() {
-      glFromArticle = false; gmSess = null; glFolder = glSub = glFocus = null; glStarOnly = false; glStat = 'all'; glOpen.clear(); glShown.clear();
-      const i = document.getElementById('glSearch'); if (i) i.value = '';
+    // =====================================================
+    // 📱 단어장은 앱처럼 한 단계씩 들어간다: 첫 화면(오늘의 학습·분야) → 분야(묶음) → 단어 목록 → 단어 상세(아래에서 올라오는 창).
+    //  - 지금 위치는 learnState.gl 에 담아 방문 기록에 쌓는다. 그래서 휴대폰의 뒤로가기도 한 단계씩 되돌아간다.
+    //    p: home | folder | list,  f·s: 분야·묶음,  k: deck | star | weak | done,  sheet: 열어 둔 단어,  study: 학습 중
+    //  - 아래 고정 버튼(#glDock) · 상세 창(#glSheet) · 학습 화면(#glStage)은 body 에 붙이고, 다른 화면에서는 CSS 로 감춘다.
+    // =====================================================
+    const glPos = () => (learnState && learnState.gl) || { p: 'home' };
+    const glKey = (x) => [x.p, x.f, x.s, x.k].join('|');
+    const glSearchValue = () => { const i = document.getElementById('glSearch'); return i ? i.value.trim() : ''; };
+    function glReset() { gmSess = null; glStat = 'all'; glLast = ''; glShown.clear(); glSheetIds = null; const i = document.getElementById('glSearch'); if (i) i.value = ''; }
+    function glSetPos(pos) { learnState = { ...learnState, gl: pos }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; }   // 기록을 새로 쌓지 않고 바꾸기
+    function glPush(pos) { if (navLog[navIdx]) navLog[navIdx].y = window.scrollY; learnState = { ...learnState, gl: pos }; pushNav('view-glossary'); }
+    function glGo(pos) { glReset(); navTo('view-glossary', { gl: pos }); }
+    function glOpenDeck(f, s) { glGo({ p: 'list', k: 'deck', f, s }); }
+    function glOpenView() { glGo({ p: 'home' }); }
+    function glFromTheory(i) {
+      const t = glData && glData.terms[i]; if (!t) return;
+      hideThTip(); glOpenDeck(t.f, t.s);
+      const el = document.getElementById('gl-t-' + i); if (el) el.scrollIntoView({ block: 'center' });
+      glOpenSheet(i);
     }
-    function glFromTheory(i) { hideThTip(); glReset(); navTo('view-glossary'); glFromArticle = true; glJump(i); }
-    function glOpenView() { glReset(); navTo('view-glossary'); }
-    function enterGlossary() { glRender(); loadGlossary().then(() => { if (currentViewId === 'view-glossary') glRender(); }); }
-    const glFiltered = () => !!(glFolder || glStarOnly || glStat !== 'all');
+    function enterGlossary() { if (!glPos().study) gmSess = null; glRender(); loadGlossary().then(() => { if (currentViewId === 'view-glossary') glRender(); }); }
     function glBack() {
-      if (gmSess) { gmExit(); return; }
-      if (glFromArticle) { glFromArticle = false; backOrLobby(); return; }
       const i = document.getElementById('glSearch');
       if (i.value.trim()) { i.value = ''; glRender(); return; }
-      if (glFiltered()) { glReset(); glRender(); window.scrollTo({ top: 0 }); return; }
-      backOrLobby();
+      if (prevNav()) { history.back(); return; }
+      if (glPos().p !== 'home') glOpenView(); else navTo('view-lobby');
     }
-    // =====================================================
-    // 단어장 목록: 범위(전체·즐겨찾기·폴더) → 상태(안 외움·외움) → 정렬(분류·가나다·섞기). '가리기'를 켜면 뜻이나 용어를 덮어 두고 눌러서 확인한다.
-    // 학습 버튼(카드·퀴즈)은 지금 목록에 보이는 용어만 대상으로 한다.
-    // =====================================================
+    // 뒤로가기로 상세 창만 닫힐 때는 화면을 새로 그리지 않아 보던 자리가 그대로 남는다
+    function glPopSheet(l) {
+      const a = glPos(), b = (l && l.gl) || { p: 'home' };
+      if (glKey(a) !== glKey(b) || a.study || b.study || (a.sheet == null && b.sheet == null)) return false;
+      learnState = { ...l }; glRender(); return true;
+    }
+
     const glName = (t) => t.t_en || t.t;
     const glDone = (i) => { const s = gmSt(i); return !!(s && s.m); };
     const glStarred = (i) => { const s = gmState.s && gmState.s[glData.terms[i].t]; return !!(s && s.v); };
+    const glAll = () => glData.terms.map((t, i) => i);
+    // 지금 화면이 다루는 단어들 (학습 버튼의 대상)
     function glList() {
-      let L = glData.terms.map((t, i) => i);
-      if (glStarOnly) L = L.filter(glStarred);
-      else if (glFolder) L = L.filter(i => { const t = glData.terms[i]; return t.f === glFolder && (!glSub || t.s === glSub); });
-      if (glStat !== 'all') L = L.filter(i => glDone(i) === (glStat === 'done'));
+      const x = glPos(), T = glData.terms;
+      if (x.p === 'folder') return glAll().filter(i => T[i].f === x.f);
+      if (x.p !== 'list') return glAll();
+      if (x.k === 'star') return glAll().filter(glStarred);
+      if (x.k === 'weak') return glAll().filter(gmIsWeak);
+      if (x.k === 'done') return glAll().filter(glDone);
+      const L = glAll().filter(i => T[i].f === x.f && T[i].s === x.s);
+      return glStat === 'all' ? L : L.filter(i => glDone(i) === (glStat === 'done'));
+    }
+    function glSorted(L) {
+      const T = glData.terms;
+      if (glSort === 'abc') return L.slice().sort((a, b) => glName(T[a]).localeCompare(glName(T[b]), window.LANG === 'en' ? 'en' : 'ko'));
+      if (glSort === 'shuf') {
+        if (!glOrder) { glOrder = []; gmShuf(glAll()).forEach((i, k) => { glOrder[i] = k; }); }
+        return L.slice().sort((a, b) => glOrder[a] - glOrder[b]);
+      }
       return L;
     }
-    // 가나다순 머리글자: 한글은 초성(된소리는 예사소리로), 영문은 첫 글자
-    function glInitial(s) {
-      const c = String(s).trim().charAt(0), n = c.charCodeAt(0) - 0xAC00;
-      if (n >= 0 && n < 11172) return 'ㄱㄱㄴㄷㄷㄹㅁㅂㅂㅅㅅㅇㅈㅈㅊㅋㅌㅍㅎ'.charAt(Math.floor(n / 588));
-      return /[A-Za-z]/.test(c) ? c.toUpperCase() : /[0-9]/.test(c) ? '0-9' : c;
-    }
-    function glGroups(L) {
-      const T = glData.terms;
-      if (glSort === 'shuf') {
-        if (!glOrder) { const a = T.map((t, i) => i); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } glOrder = []; a.forEach((i, k) => { glOrder[i] = k; }); }
-        return [{ head: [], list: L.slice().sort((a, b) => glOrder[a] - glOrder[b]) }];
-      }
-      const out = [];
-      if (glSort === 'abc') {
-        L.slice().sort((a, b) => glName(T[a]).localeCompare(glName(T[b]), window.LANG === 'en' ? 'en' : 'ko')).forEach(i => {
-          const h = glInitial(glName(T[i])); let g = out[out.length - 1];
-          if (!g || g.head[0] !== h) out.push(g = { head: [h], list: [] });
-          g.list.push(i);
-        });
-        return out;
-      }
-      glData.folders.forEach(f => f.subs.forEach(s => {
-        const list = L.filter(i => T[i].f === f.name && T[i].s === s);
-        if (list.length) out.push({ head: glFolder && !glStarOnly ? [s] : [f.name, s], list });
-      }));
-      return out;
-    }
-    function glDetail(t) {
-      const rel = (t.r || []).map(n => glData.terms.findIndex(x => x.t === n)).filter(k => k >= 0);
-      const th = t.th && allTheories.find(x => x.title === t.th);
-      return `${t.e ? `<p class="gl-row"><b>쉽게</b>${escH(t.e)}</p>` : ''}${t.u ? `<p class="gl-row"><b>쓰이는 곳</b>${escH(t.u)}</p>` : ''}
-        ${rel.length ? `<div class="gl-rel"><b>관련 용어</b>${rel.map(k => `<button type="button" class="gl-chip" onclick="glJump(${k}, true)">${escH(glName(glData.terms[k]))}</button>`).join('')}</div>` : ''}
-        ${th ? `<button type="button" class="gl-th" onclick="openTheory('${escH(th.id)}')">이론 보기 →</button>` : ''}`;
-    }
-    function glItem(i, withPath) {
-      const t = glData.terms[i], open = glOpen.has(i), done = glDone(i), star = glStarred(i);
-      return `<article class="gl-it${open ? ' open' : ''}${done ? ' done' : ''}${glShown.has(i) ? ' shown' : ''}${i === glFocus ? ' hl' : ''}" id="gl-t-${i}">
-        <button type="button" class="gl-main" onclick="glTap(${i})" aria-expanded="${open}">${withPath ? `<span class="gl-path">📂 <span>${escH(t.f)}</span> › <span>${escH(t.s)}</span></span>` : ''}<span class="gl-top"><span class="gl-name">${escH(glName(t))}</span>${t.en ? `<span class="gl-en">${escH(t.en)}</span>` : ''}</span><span class="gl-d">${escH(t.d)}</span></button>
-        <div class="gl-act"><button type="button" class="gl-star" onclick="glStar(${i})" aria-pressed="${star}" aria-label="즐겨찾기">${star ? '★' : '☆'}</button><button type="button" class="gl-chk" onclick="glMark(${i})" aria-pressed="${done}" aria-label="외움 표시">✓</button></div>
-        ${open ? `<div class="gl-more">${glDetail(t)}</div>` : ''}</article>`;
-    }
-    // 가리기를 켠 상태에서는 첫 번째 누름이 '정답 보기', 그다음부터가 펼치기·접기
-    function glTap(i) {
-      const el = document.getElementById('gl-t-' + i); if (!el) return;
-      el.classList.remove('hl'); if (glFocus === i) glFocus = null;
-      if (el.closest('.hide-d, .hide-t') && !glShown.has(i)) { glShown.add(i); el.classList.add('shown'); return; }
-      const open = !glOpen.has(i), more = el.querySelector('.gl-more');
-      if (open) { glOpen.add(i); if (!more) el.insertAdjacentHTML('beforeend', `<div class="gl-more">${glDetail(glData.terms[i])}</div>`); }
-      else { glOpen.delete(i); if (more) more.remove(); }
-      el.classList.toggle('open', open); el.querySelector('.gl-main').setAttribute('aria-expanded', open);
-    }
-    function glPatch(i) {
-      // 지금 고른 조건에서 빠지게 된 용어는 목록을 다시 그리고, 아니면 그 줄과 위쪽 숫자만 바꾼다
-      const el = document.getElementById('gl-t-' + i), top = document.getElementById('glTop');
-      if (!el || !top || !glList().includes(i)) { glRender(); return; }
-      el.classList.toggle('done', glDone(i));
-      const s = el.querySelector('.gl-star'), c = el.querySelector('.gl-chk');
-      s.textContent = glStarred(i) ? '★' : '☆'; s.setAttribute('aria-pressed', glStarred(i)); c.setAttribute('aria-pressed', glDone(i));
-      glTopRender(top);
-    }
-    function glToggleStar(i) {
-      const m = gmState.s || (gmState.s = {}), key = glData.terms[i].t;
-      m[key] = { v: m[key] && m[key].v ? 0 : 1, l: Date.now() }; gmSave();
-    }
-    function glStar(i) { glToggleStar(i); if (document.getElementById('glSearch').value.trim()) glRender(); else glPatch(i); }
-    function glMark(i) {
-      const key = glData.terms[i].t, s = gmState.t[key] || (gmState.t[key] = { b: 0, d: null, m: 0, n: 0, l: 0 });
-      if (s.m) { s.m = 0; s.b = 0; s.d = dateStr(); } else { s.m = 1; s.b = GM_DAYS.length; s.d = null; }
-      s.l = Date.now(); gmSave();
-      if (document.getElementById('glSearch').value.trim()) glRender(); else glPatch(i);
-    }
-    function glSetScope(kind, f, s) {
-      glFromArticle = false; glStarOnly = kind === 'star'; glFolder = kind === 'folder' ? f : null; glSub = kind === 'folder' ? (s || null) : null;
-      glFocus = null; glOpen.clear(); glShown.clear(); glRender();
+    // 화면에 보이는 순서 (상세 창의 이전·다음도 이 순서를 따른다)
+    function glVisible() {
+      const q = glSearchValue();
+      return q ? glSearchHits(q).map(h => h.i) : glSorted(glList());
     }
     function glSaveView() { try { localStorage.setItem(GL_VIEW, JSON.stringify({ hide: glHide, sort: glSort })); } catch (e) {} }
     function glSetHide(v) { glHide = v; glShown.clear(); glSaveView(); glRender(); }
     function glSetSort(v) { glSort = v; glOrder = null; glSaveView(); glRender(); }
-    function glSetStat(v) { glStat = v; glOpen.clear(); glShown.clear(); glRender(); }
-    function glJump(i, inPlace) {
-      const t = glData && glData.terms[i]; if (!t) return;
-      const search = document.getElementById('glSearch');
-      // 관련 용어를 눌렀을 때 지금 목록에 있으면 범위를 바꾸지 않고 그 자리로만 간다
-      if (!(inPlace && !search.value.trim() && glList().includes(i))) { search.value = ''; glStarOnly = false; glStat = 'all'; glFolder = t.f; glSub = t.s; glOpen.clear(); glShown.clear(); }
-      glOpen.add(i); glShown.add(i); glFocus = i; glRender();
-      const el = document.getElementById('gl-t-' + i); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    function glSetStat(v) { glStat = v; glShown.clear(); glRender(); }
+    function glToggleStar(i) {
+      const m = gmState.s || (gmState.s = {}), key = glData.terms[i].t;
+      m[key] = { v: m[key] && m[key].v ? 0 : 1, l: Date.now() }; gmSave();
+    }
+    function glStar(i) { glToggleStar(i); glRender(); }
+    function glMark(i) {
+      const key = glData.terms[i].t, s = gmState.t[key] || (gmState.t[key] = { b: 0, d: null, m: 0, n: 0, l: 0 });
+      if (s.m) { s.m = 0; s.b = 0; s.d = dateStr(); } else { s.m = 1; s.b = GM_DAYS.length; s.d = null; }
+      s.l = Date.now(); gmSave(); glRender();
+    }
+    // 가리기를 켠 상태에서는 첫 번째 누름이 '정답 보기', 그다음이 상세 창
+    function glTap(i) {
+      const el = document.getElementById('gl-t-' + i);
+      if (el && el.closest('.hide-d, .hide-t') && !glShown.has(i)) { glShown.add(i); el.classList.add('shown'); return; }
+      glOpenSheet(i);
+    }
+    function glOpenSheet(i) {
+      if (!glData || !glData.terms[i]) return;
+      const x = glPos();
+      if (x.sheet == null) { glSheetIds = glVisible(); glPush({ ...x, sheet: i }); } else glSetPos({ ...x, sheet: i });
+      glShown.add(i); glRender();
+    }
+    function glCloseSheet() {
+      const x = glPos(); if (x.sheet == null) return;
+      const p = prevNav(); if (p && p.v === 'view-glossary') history.back(); else { glSetPos({ ...x, sheet: undefined }); glRender(); }
+    }
+    function glStep(d) {
+      const x = glPos(); if (x.sheet == null || !glSheetIds) return;
+      const k = glSheetIds.indexOf(x.sheet), n = k < 0 ? null : glSheetIds[k + d];
+      if (n != null) glOpenSheet(n);
+    }
+    function glLayer(id) { let e = document.getElementById(id); if (!e) { e = document.createElement('div'); e.id = id; document.body.appendChild(e); } return e; }
+    const glDrop = (id) => { const e = document.getElementById(id); if (e) e.remove(); };
+
+    function glDetail(t) {
+      const rel = (t.r || []).map(n => glData.terms.findIndex(x => x.t === n)).filter(k => k >= 0);
+      return `${t.e ? `<p class="gl-row"><b>쉽게</b>${escH(t.e)}</p>` : ''}${t.u ? `<p class="gl-row"><b>쓰이는 곳</b>${escH(t.u)}</p>` : ''}
+        ${rel.length ? `<div class="gl-rel"><b>관련 용어</b>${rel.map(k => `<button type="button" class="gl-chip" onclick="glOpenSheet(${k})">${escH(glName(glData.terms[k]))}</button>`).join('')}</div>` : ''}`;
+    }
+    function glTheoryBtn(t) { const th = t.th && allTheories.find(x => x.title === t.th); return th ? `<button type="button" class="gl-th" onclick="openTheory('${escH(th.id)}')">이론 보기 →</button>` : ''; }
+    function glSheetRender() {
+      const x = glPos(), i = x.sheet, view = document.body;
+      if (i == null || x.study || !glData || !glData.terms[i]) { glDrop('glSheet'); view.classList.remove('gl-lock'); return; }
+      if (!glSheetIds) glSheetIds = glVisible();
+      const t = glData.terms[i], k = glSheetIds.indexOf(i), star = glStarred(i), done = glDone(i);
+      const had = document.getElementById('glSheet'), el = glLayer('glSheet'), top = had && el.dataset.i === String(i) ? el.querySelector('.gl-panel-b').scrollTop : 0;
+      el.dataset.i = i; el.classList.toggle('in', !had);
+      el.innerHTML = `<div class="gl-dim" onclick="glCloseSheet()"></div>
+        <div class="gl-panel" role="dialog" aria-modal="true" aria-label="${escH(glName(t))}">
+          <div class="gl-grab"><i></i><button type="button" class="gl-close" onclick="glCloseSheet()" aria-label="닫기">✕</button></div>
+          <div class="gl-panel-b"><div class="gl-path"><span>${escH(t.f)}</span> › <span>${escH(t.s)}</span></div><div class="gl-big">${escH(glName(t))}</div>${t.en ? `<div class="gl-en">${escH(t.en)}</div>` : ''}
+            <p class="gl-def">${escH(t.d)}</p>${glDetail(t)}${glTheoryBtn(t)}</div>
+          <div class="gl-panel-f">
+            <button type="button" onclick="glStep(-1)" ${k > 0 ? '' : 'disabled'} aria-label="이전 단어">‹</button>
+            <button type="button" class="gl-act-star" onclick="glStar(${i})" aria-pressed="${star}">${star ? '★' : '☆'} <span>즐겨찾기</span></button>
+            <button type="button" class="gl-act-done" onclick="glMark(${i})" aria-pressed="${done}">✓ <span>${done ? '외웠어요' : '외움 표시'}</span></button>
+            <button type="button" onclick="glStep(1)" ${k >= 0 && k < glSheetIds.length - 1 ? '' : 'disabled'} aria-label="다음 단어">›</button>
+          </div></div>`;
+      el.querySelector('.gl-panel-b').scrollTop = top;
+      view.classList.add('gl-lock');
+    }
+    function glItem(i, withPath) {
+      const t = glData.terms[i], done = glDone(i), star = glStarred(i);
+      return `<article class="gl-it${done ? ' done' : ''}${glShown.has(i) ? ' shown' : ''}" id="gl-t-${i}">
+        <button type="button" class="gl-chk" onclick="glMark(${i})" aria-pressed="${done}" aria-label="외움 표시">✓</button>
+        <button type="button" class="gl-main" onclick="glTap(${i})">${withPath ? `<span class="gl-path"><span>${escH(t.f)}</span> › <span>${escH(t.s)}</span></span>` : ''}<span class="gl-top"><span class="gl-name">${escH(glName(t))}</span>${t.en ? `<span class="gl-en">${escH(t.en)}</span>` : ''}</span><span class="gl-d">${escH(t.d)}</span></button>
+        <button type="button" class="gl-star" onclick="glStar(${i})" aria-pressed="${star}" aria-label="즐겨찾기">${star ? '★' : '☆'}</button></article>`;
+    }
+    const glPct = (L) => L.length ? Math.round(L.filter(glDone).length / L.length * 100) : 0;
+    function glHomeHtml() {
+      const all = glAll(), today = dateStr();
+      const due = Math.min(20, all.filter(i => gmIsDue(i, today)).length), fresh = Math.min(10, all.filter(i => !gmSt(i)).length), pct = glPct(all);
+      const tile = (k, ic, label, n) => `<button type="button" class="gl-tile ${k}" onclick="glGo({ p: 'list', k: '${k}' })"><span>${ic}</span><b>${n}</b><small>${label}</small></button>`;
+      return `<div class="gl-today"><div class="gl-today-h"><div><b>오늘의 학습</b><p><span>복습 ${due}개</span> · <span>새 단어 ${fresh}개</span></p></div><span class="gl-ring" style="--p:${pct}%"><i>${pct}%</i></span></div>
+          <button type="button" class="gl-btn primary" onclick="gmStart('${due + fresh ? 'today' : 'mix'}')">${due + fresh ? '학습 시작' : '섞어서 복습'}</button></div>
+        <div class="gl-tiles">${tile('star', '★', '즐겨찾기', all.filter(glStarred).length)}${tile('weak', '?', '헷갈린 것', all.filter(gmIsWeak).length)}${tile('done', '✓', '외운 것', all.filter(glDone).length)}</div>
+        <h3 class="gl-label">분야</h3>
+        <div class="gl-group">${glData.folders.map((f, n) => {
+          const L = all.filter(i => glData.terms[i].f === f.name);
+          return `<button type="button" class="gl-nav" onclick="glGo({ p: 'folder', f: '${jsq(f.name)}' })"><span class="gl-ic c${n % 5}">${escH(f.icon || '📁')}</span><span class="gl-nav-m"><b>${escH(f.name)}</b><small><span>${L.length}개</span> · <span>외움 ${L.filter(glDone).length}</span></small><span class="gm-bar"><i style="width:${glPct(L)}%"></i></span></span><span class="gl-arrow">›</span></button>`;
+        }).join('')}</div>`;
+    }
+    function glFolderHtml(folder) {
+      const T = glData.terms, L = glList();
+      return `<p class="gl-sum"><span>${L.length}개</span> · <span>외움 ${L.filter(glDone).length}</span></p>
+        <div class="gl-group">${folder.subs.map(s => {
+          const D = L.filter(i => T[i].s === s), pct = glPct(D);
+          return `<button type="button" class="gl-nav" onclick="glOpenDeck('${jsq(folder.name)}','${jsq(s)}')"><span class="gl-ring sm" style="--p:${pct}%"><i>${D.length}</i></span><span class="gl-nav-m"><b>${escH(s)}</b><small><span>${D.length}개</span> · <span>외움 ${D.filter(glDone).length}</span></small></span><span class="gl-arrow">›</span></button>`;
+        }).join('')}</div>`;
+    }
+    function glListHtml() {
+      const x = glPos(), deck = x.k === 'deck', L = glSorted(glList());
+      const seg = (v, label) => `<button type="button" class="${glHide === v ? 'on' : ''}" aria-pressed="${glHide === v}" onclick="glSetHide('${v}')">${label}</button>`;
+      const chip = (v, label) => `<button type="button" class="gl-tab${glStat === v ? ' on' : ''}" aria-pressed="${glStat === v}" onclick="glSetStat('${v}')">${label}</button>`;
+      const opt = (v, label) => `<option value="${v}"${glSort === v ? ' selected' : ''}>${label}</option>`;
+      const empty = { star: '☆ 를 누른 용어가 여기에 모여요.', weak: '헷갈린 용어가 없어요.', done: '아직 외운 용어가 없어요.', deck: '이 조건에 맞는 용어가 없어요.' };
+      let next = null;
+      if (deck) { const all = []; glData.folders.forEach(f => f.subs.forEach(s => all.push([f.name, s]))); next = all[all.findIndex(a => a[0] === x.f && a[1] === x.s) + 1]; }
+      return `<div class="gl-seg" role="group" aria-label="가리기">${seg('', '모두 보기')}${seg('d', '뜻 가리기')}${seg('t', '용어 가리기')}</div>
+        <div class="gl-filter">${deck ? `${chip('all', '모두')}${chip('todo', '안 외움')}${chip('done', '외움')}` : ''}<select class="gl-sel" aria-label="정렬" onchange="glSetSort(this.value)">${opt('cat', '기본순')}${opt('abc', '가나다순')}${opt('shuf', '섞기')}</select></div>
+        ${L.length ? `<div class="gl-group gl-list${glHide ? ` hide-${glHide}` : ''}">${L.map(i => glItem(i, !deck)).join('')}</div>` : `<p class="gl-empty">${empty[x.k] || empty.deck}</p>`}
+        ${next ? `<button type="button" class="gl-next" onclick="glReset(); glSetPos({ p: 'list', k: 'deck', f: '${jsq(next[0])}', s: '${jsq(next[1])}' }); glRender(); window.scrollTo({ top: 0 })"><small>다음 묶음</small><b>${escH(next[1])}</b><span>›</span></button>` : ''}`;
+    }
+    function glRender() {
+      const body = document.getElementById('glBody'); if (!body) return;
+      const view = document.getElementById('view-glossary'), x = glPos(), q = glSearchValue();
+      const header = document.querySelector('header.sticky'); view.style.setProperty('--gl-top', (header ? header.offsetHeight : 0) + 'px');
+      if (glKey(x) !== glLast) { glLast = glKey(x); glStat = 'all'; glShown.clear(); glSheetIds = null; }
+      const folder = glData && x.p === 'folder' && glData.folders.find(f => f.name === x.f);
+      const titles = { deck: x.s, star: '즐겨찾기', weak: '헷갈린 것', done: '외운 것' };
+      const title = x.p === 'folder' ? x.f : x.p === 'list' ? titles[x.k] : '단어장';
+      const h = document.getElementById('glTitle'); if (h.dataset.ko !== title) { h.dataset.ko = title; h.textContent = title; }
+      view.classList.toggle('gl-deep', x.p !== 'home');
+      let dock = '';
+      if (!glData) body.innerHTML = `<p class="gl-empty">${glFailed ? '단어장을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.' : '단어장을 불러오는 중이에요…'}</p>`;
+      else if (q) {
+        const hits = glVisible();
+        body.innerHTML = hits.length ? `<p class="gl-sum">검색 결과 ${hits.length}개</p><div class="gl-group gl-list">${hits.map(i => glItem(i, true)).join('')}</div>` : '<p class="gl-empty">찾는 용어가 없어요. 다른 말로 검색해 보세요.</p>';
+      } else {
+        body.innerHTML = folder ? glFolderHtml(folder) : x.p === 'list' ? glListHtml() : glHomeHtml();
+        const n = x.p === 'home' ? 0 : glList().length;
+        if (n) dock = `<button type="button" class="gl-btn ghost" onclick="gmStart('quiz')"><span>퀴즈</span> <em>${Math.min(10, n)}</em></button><button type="button" class="gl-btn primary" onclick="gmStart('mix')"><span>카드 학습</span> <em>${Math.min(gmLimit(), n)}</em></button>`;
+      }
+      if (dock) glLayer('glDock').innerHTML = dock; else glDrop('glDock');
+      document.body.classList.toggle('gl-hasdock', !!dock);
+      if (glData && gmSess) gmRender(); else { glDrop('glStage'); }
+      glSheetRender();
+      if (glData && gmSess) document.body.classList.add('gl-lock');
     }
     // =====================================================
     // 🧠 단어장 암기: 카드(용어 또는 뜻을 가려 놓고 '알아요 / 헷갈려요'로 스스로 채점, 좌우로 밀어도 된다)와 4지선다 퀴즈.
@@ -21442,6 +21522,7 @@ ${skyHTML}
     const gmAddDays = (ds, k) => { const [y, m, d] = ds.split('-').map(Number); return dateStr(new Date(y, m - 1, d + k)); };
     function gmSave() { try { localStorage.setItem(GM_KEY, JSON.stringify(gmState)); } catch (e) {} }
     const gmSt = (i) => gmState.t[glData.terms[i].t];
+    const gmLimit = () => (glPos().p === 'list' ? 40 : 20);   // 묶음 하나는 통째로, 넓은 범위는 20개씩
     const gmShuf = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
     const gmIsDue = (i, today) => { const s = gmSt(i); return !!(s && !s.m && (s.d || today) <= today); };
     const gmIsWeak = (i) => { const s = gmSt(i); return !!(s && !s.m && s.b === 0); };
@@ -21455,16 +21536,18 @@ ${skyHTML}
         const first = gmShuf(due()), news = gmShuf(idx.filter(i => !gmSt(i))), rest = gmShuf(idx.slice());
         return [...new Set(first.concat(news, rest))].slice(0, 10);
       }
-      return gmShuf(idx.slice()).slice(0, 20);
+      // 아직 못 외운 것부터 담고, 그 안에서 순서를 섞는다
+      return gmShuf(gmShuf(idx.slice()).sort((a, b) => glDone(a) - glDone(b)).slice(0, gmLimit()));
     }
     const GM_LABEL = { today: '오늘 학습', weak: '헷갈린 것', mix: '카드 학습', quiz: '4지선다 퀴즈' };
     function gmStart(kind, list) {
       if (!glData) return;
       list = list || gmPick(kind, glList()); if (!list.length) return;
       gmSess = { kind, list, i: 0, flip: false, known: 0, missed: [], done: false, pick: null, opts: null };
-      glRender(); window.scrollTo({ top: 0 });
+      const x = glPos(); if (!x.study) glPush({ ...x, sheet: undefined, study: 1 });   // 뒤로가기를 누르면 학습만 끝난다
+      glRender();
     }
-    function gmExit() { gmSess = null; glRender(); window.scrollTo({ top: 0 }); }
+    function gmExit() { gmSess = null; if (glPos().study && prevNav()) history.back(); else { glSetPos({ ...glPos(), study: undefined }); glRender(); } }
     function gmFlip() { if (!gmSess || gmSess.done || gmSess.flip || gmSess.kind === 'quiz') return; gmSess.flip = true; glRender(); }
     function gmSetDir(d) { gmDir = d; try { localStorage.setItem('semiCbtGlossDir', d); } catch (e) {} glRender(); }
     function gmGrade(i, known) {
@@ -21480,7 +21563,7 @@ ${skyHTML}
     function gmNext() {
       const S = gmSess; if (!S || S.done) return;
       S.i++; S.flip = false; S.pick = null; S.opts = null; if (S.i >= S.list.length) S.done = true;
-      glRender(); window.scrollTo({ top: 0 });
+      glRender();
     }
     function gmAnswer(known) {
       const S = gmSess; if (!S || S.done || !S.flip || S.kind === 'quiz') return;
@@ -21502,110 +21585,86 @@ ${skyHTML}
       S.pick = S.opts[k]; gmGrade(S.list[S.i], S.pick === S.list[S.i]); glRender();
       const n = document.getElementById('gmNext'); if (n) n.scrollIntoView({ block: 'nearest' });
     }
-    function gmStarNow() { const S = gmSess; if (!S || S.done) return; glToggleStar(S.list[S.i]); glRender(); }
+    function gmStarNow() {   // 카드를 다시 그리지 않고 별만 바꾼다
+      const S = gmSess; if (!S || S.done) return; const i = S.list[S.i]; glToggleStar(i);
+      const b = document.querySelector('#glStage .gl-star'); if (b) { b.textContent = glStarred(i) ? '★' : '☆'; b.setAttribute('aria-pressed', glStarred(i)); }
+    }
     function gmRender() {
-      const body = document.getElementById('glBody'), S = gmSess, T = glData.terms;
+      const stage = glLayer('glStage'), S = gmSess, T = glData.terms;
+      const bar = (pct, count) => `<div class="gm-top"><button type="button" class="gm-x" onclick="gmExit()" aria-label="그만하기">✕</button><span class="gm-bar"><i style="width:${pct}%"></i></span><span>${count}</span></div>`;
+      const frame = (top, mid, foot) => { stage.innerHTML = `<div class="gm-in">${top}<div class="gm-mid">${mid}</div><div class="gm-foot">${foot}</div></div>`; };
       if (S.done) {
         const n = S.list.length, miss = S.missed.map(i => T[i]);
-        body.innerHTML = `<div class="gm-top"><span>${GM_LABEL[S.kind]} 끝!</span><span class="gm-bar"><i style="width:100%"></i></span><button type="button" class="gm-x" onclick="gmExit()">닫기</button></div>
-          <div class="gm-res"><div class="big">${S.known} / ${n}</div><p>${miss.length ? `헷갈린 용어 ${miss.length}개는 내일 다시 나와요.` : '전부 알고 있었어요! 간격을 늘려서 다시 나와요.'}</p></div>
-          ${miss.length ? `<div class="gm-miss"><h4>헷갈린 용어</h4>${miss.map(t => `<div><b>${escH(glName(t))}</b><span>${escH(t.d)}</span></div>`).join('')}</div><button type="button" class="gm-main" onclick="gmStart('weak', gmSess.missed.slice())">헷갈린 ${miss.length}개 바로 다시</button>` : ''}
-          <button type="button" class="gm-main ghost" onclick="gmExit()">단어장으로</button>`;
+        frame(bar(100, `${n} / ${n}`),
+          `<div class="gm-res"><h4>${GM_LABEL[S.kind]} 끝!</h4><div class="big">${S.known} / ${n}</div><p>${miss.length ? `헷갈린 용어 ${miss.length}개는 내일 다시 나와요.` : '전부 알고 있었어요! 간격을 늘려서 다시 나와요.'}</p></div>
+          ${miss.length ? `<div class="gm-miss"><h4>헷갈린 용어</h4>${miss.map(t => `<div><b>${escH(glName(t))}</b><span>${escH(t.d)}</span></div>`).join('')}</div>` : ''}`,
+          `${miss.length ? `<button type="button" class="gl-btn primary" onclick="gmStart('weak', gmSess.missed.slice())">헷갈린 ${miss.length}개 바로 다시</button>` : ''}<button type="button" class="gl-btn ghost" onclick="gmExit()">단어장으로</button>`);
         return;
       }
-      const i = S.list[S.i], t = T[i], th = t.th && allTheories.find(x => x.title === t.th), quiz = S.kind === 'quiz', td = gmDir === 'td', star = glStarred(i);
-      const top = `<div class="gm-top"><span>${S.i + 1} / ${S.list.length}</span><span class="gm-bar"><i style="width:${S.i / S.list.length * 100}%"></i></span><button type="button" class="gm-x" onclick="gmExit()">그만하기</button></div>`;
+      const i = S.list[S.i], t = T[i], quiz = S.kind === 'quiz', td = gmDir === 'td', star = glStarred(i);
+      const top = bar(S.i / S.list.length * 100, `${S.i + 1} / ${S.list.length}`);
       const starBtn = `<button type="button" class="gl-star" onclick="gmStarNow()" aria-pressed="${star}" aria-label="즐겨찾기">${star ? '★' : '☆'}</button>`;
-      const more = `${t.e ? `<p class="gl-row"><b>쉽게</b>${escH(t.e)}</p>` : ''}${t.u ? `<p class="gl-row"><b>쓰이는 곳</b>${escH(t.u)}</p>` : ''}${th ? `<button type="button" class="gl-th" onclick="openTheory('${escH(th.id)}')">이론 보기 →</button>` : ''}`;
+      const more = `${t.e ? `<p class="gl-row"><b>쉽게</b>${escH(t.e)}</p>` : ''}${t.u ? `<p class="gl-row"><b>쓰이는 곳</b>${escH(t.u)}</p>` : ''}${glTheoryBtn(t)}`;
       if (quiz) {
         if (!S.opts) S.opts = gmOptions(i);
         const picked = S.pick != null;
-        body.innerHTML = `${top}<div class="gm-dir"><span class="gm-hint" style="margin:0">이 설명에 해당하는 용어는?</span>${starBtn}</div>
+        frame(top, `<div class="gm-dir"><span class="gm-hint">이 설명에 해당하는 용어는?</span>${starBtn}</div>
           <div class="gm-face quiz"><div class="gm-def">${escH(picked ? t.d : gmMask(t))}</div></div>
           <div class="gm-opts">${S.opts.map((k, n) => `<button type="button" class="${picked ? (k === i ? 'ok' : k === S.pick ? 'no' : 'off') : ''}" onclick="gmQuizPick(${n})" ${picked ? 'disabled' : ''}><i>${picked && k === i ? '✓' : picked && k === S.pick ? '✕' : n + 1}</i><span>${escH(glName(T[k]))}</span></button>`).join('')}</div>
-          ${picked ? `<div class="gm-ans"><div class="a">${escH(glName(t))}${t.en ? ` <span class="gm-en">${escH(t.en)}</span>` : ''}</div>${more}</div><button type="button" class="gm-main" id="gmNext" onclick="gmNext()">${S.i + 1 < S.list.length ? '다음 문제' : '결과 보기'}</button>` : ''}`;
+          ${picked ? `<div class="gm-ans">${more}</div>` : ''}`,
+          picked ? `<button type="button" class="gl-btn primary" id="gmNext" onclick="gmNext()">${S.i + 1 < S.list.length ? '다음 문제' : '결과 보기'}</button>` : '');
         return;
       }
-      const front = td ? `<div class="gm-term">${escH(glName(t))}</div>${t.en ? `<div class="gm-en">${escH(t.en)}</div>` : ''}` : `<div class="gm-hint" style="margin:0 0 .3rem">이 설명에 해당하는 용어는?</div><div class="gm-def">${escH(gmMask(t))}</div>`;
-      const back = td ? `<div class="a">${escH(t.d)}</div>` : `<div class="a">${escH(glName(t))}${t.en ? ` <span class="gm-en">${escH(t.en)}</span>` : ''}</div>`;
-      body.innerHTML = `${top}<div class="gm-dir"><button type="button" class="${td ? 'on' : ''}" onclick="gmSetDir('td')">용어 → 뜻</button><button type="button" class="${td ? '' : 'on'}" onclick="gmSetDir('dt')">뜻 → 용어</button>${starBtn}</div>
-        <div id="gmSwipe"><button type="button" class="gm-face" onclick="gmFlip()" ${S.flip ? 'tabindex="-1"' : ''}><div class="gm-path">📂 <span>${escH(t.f)}</span> › <span>${escH(t.s)}</span></div>${front}${S.flip ? '' : '<div class="gm-hint">머릿속으로 먼저 떠올려 보세요 · 눌러서 정답 보기</div>'}</button>
-        ${S.flip ? `<div class="gm-ans">${back}${more}</div>` : ''}</div>
-        ${S.flip ? `<div class="gm-btns"><button type="button" class="no" onclick="gmAnswer(false)">🤔 헷갈려요</button><button type="button" class="ok" onclick="gmAnswer(true)">✅ 알아요</button></div><p class="gm-swipehint">카드를 왼쪽으로 밀면 헷갈려요, 오른쪽으로 밀면 알아요</p>` : `<button type="button" class="gm-main" onclick="gmFlip()">정답 보기</button>`}`;
+      const path = `<div class="gm-path"><span>${escH(t.f)}</span> › <span>${escH(t.s)}</span></div>`;
+      const word = `<div class="gm-term">${escH(glName(t))}</div>${t.en ? `<div class="gm-en">${escH(t.en)}</div>` : ''}`;
+      const front = td ? word : `<div class="gm-hint">이 설명에 해당하는 용어는?</div><div class="gm-def">${escH(gmMask(t))}</div>`;
+      const face = S.flip
+        ? `<div class="gm-face back">${path}${word}<div class="gm-def">${escH(t.d)}</div><div class="gm-more">${more}</div></div>`
+        : `<div class="gm-face" role="button" tabindex="0" onclick="gmFlip()">${path}${front}<div class="gm-hint tap">눌러서 정답 보기</div></div>`;
+      frame(top, `<div class="gm-dir"><button type="button" class="${td ? 'on' : ''}" onclick="gmSetDir('td')">용어 → 뜻</button><button type="button" class="${td ? '' : 'on'}" onclick="gmSetDir('dt')">뜻 → 용어</button>${starBtn}</div><div id="gmSwipe">${face}</div>`,
+        S.flip ? `<p class="gm-swipehint">카드를 왼쪽으로 밀면 헷갈려요, 오른쪽으로 밀면 알아요</p><div class="gm-btns"><button type="button" class="no" onclick="gmAnswer(false)">🤔 헷갈려요</button><button type="button" class="ok" onclick="gmAnswer(true)">✅ 알아요</button></div>` : `<button type="button" class="gl-btn primary" onclick="gmFlip()">정답 보기</button>`);
     }
-    // 정답을 본 카드는 좌우로 밀어서 채점한다 (세로로 움직이면 화면 스크롤)
+    // 정답을 본 카드는 좌우로 밀어서 채점하고(세로로 움직이면 스크롤), 상세 창은 손잡이를 아래로 끌어 닫는다
     (() => {
-      const body = document.getElementById('glBody'); if (!body) return;
       let st = null;
       const reset = () => { if (st) { st.el.style.transform = ''; st.el.classList.remove('yes', 'nope'); st = null; } };
-      body.addEventListener('touchstart', (e) => { const el = e.target.closest && e.target.closest('#gmSwipe'); st = el && gmSess && gmSess.flip && e.touches.length === 1 ? { el, x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, on: false } : null; }, { passive: true });
-      body.addEventListener('touchmove', (e) => {
+      document.addEventListener('touchstart', (e) => {
+        st = null; if (e.touches.length !== 1 || !e.target.closest) return;
+        const card = e.target.closest('#gmSwipe'), grab = e.target.closest('#glSheet .gl-grab');
+        const el = card && gmSess && gmSess.flip ? card : grab ? grab.parentNode : null;
+        if (el) st = { el, down: !!grab, x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, on: false };
+      }, { passive: true });
+      document.addEventListener('touchmove', (e) => {
         if (!st) return;
         const dx = e.touches[0].clientX - st.x, dy = e.touches[0].clientY - st.y;
+        if (st.down) { st.d = Math.max(0, dy); st.on = true; st.el.style.transform = `translateY(${st.d}px)`; return; }
         if (!st.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { st = null; return; } if (Math.abs(dx) < 12) return; st.on = true; }
-        st.dx = dx; st.el.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; st.el.classList.toggle('yes', dx > 70); st.el.classList.toggle('nope', dx < -70);
+        st.d = dx; st.el.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; st.el.classList.toggle('yes', dx > 70); st.el.classList.toggle('nope', dx < -70);
       }, { passive: true });
-      body.addEventListener('touchend', () => { if (!st) return; const dx = st.on ? st.dx : 0; reset(); if (Math.abs(dx) > 70) gmAnswer(dx > 0); });
-      body.addEventListener('touchcancel', reset);
+      document.addEventListener('touchend', () => {
+        if (!st) return; const { d, on, down } = st; reset(); if (!on) return;
+        if (down) { if (d > 80) glCloseSheet(); } else if (Math.abs(d) > 70) gmAnswer(d > 0);
+      });
+      document.addEventListener('touchcancel', reset);
     })();
     document.addEventListener('keydown', (e) => {
-      if (currentViewId !== 'view-glossary' || !gmSess || gmSess.done || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+      if (currentViewId !== 'view-glossary' || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+      const onButton = (e.key === ' ' || e.key === 'Enter') && e.target && e.target.tagName === 'BUTTON';
+      if (!gmSess) {
+        if (glPos().sheet == null) return;
+        if (e.key === 'Escape') glCloseSheet(); else if (e.key === 'ArrowLeft') glStep(-1); else if (e.key === 'ArrowRight') glStep(1);
+        return;
+      }
+      if (e.key === 'Escape') { gmExit(); return; }
+      if (gmSess.done || onButton) return;
       if (gmSess.kind === 'quiz') {
         if (gmSess.pick == null) { if (/^[1-4]$/.test(e.key)) gmQuizPick(+e.key - 1); }
-        else if (e.key === 'ArrowRight' || ((e.key === ' ' || e.key === 'Enter') && (e.target && e.target.tagName) !== 'BUTTON')) { e.preventDefault(); gmNext(); }
+        else if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); gmNext(); }
         return;
       }
       if (!gmSess.flip) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); gmFlip(); } return; }
       if (e.key === 'ArrowLeft' || e.key === '1') gmAnswer(false); else if (e.key === 'ArrowRight' || e.key === '2') gmAnswer(true);
     });
-    function glTopRender(box) {
-      const L = glList(), today = dateStr(), T = glData.terms;
-      const done = L.filter(glDone).length, pct = L.length ? Math.round(done / L.length * 100) : 0;
-      const nToday = Math.min(20, L.filter(i => gmIsDue(i, today)).length) + Math.min(10, L.filter(i => !gmSt(i)).length);
-      const nWeak = L.filter(gmIsWeak).length, nStar = T.map((t, i) => i).filter(glStarred).length;
-      const scope = glStarOnly ? '즐겨찾기' : glSub || glFolder || '전체 용어';
-      const tab = (on, label, call, extra) => `<button type="button" class="gl-tab${on ? ' on' : ''}" aria-pressed="${on}" onclick="${call}">${label}${extra || ''}</button>`;
-      const mode = (kind, ic, label, n) => `<button type="button" class="gl-mode" ${n ? '' : 'disabled'} onclick="gmStart('${kind}')"><span>${ic}</span><b>${label}</b><i>${n}</i></button>`;
-      const folder = glFolder && glData.folders.find(f => f.name === glFolder);
-      const x = [...box.querySelectorAll('.gl-tabs')].map(e => e.scrollLeft);
-      box.innerHTML = `<div class="gl-study"><div class="gl-study-h"><b>${escH(scope)}</b><span>외운 용어 ${done}/${L.length}</span></div><div class="gm-bar"><i style="width:${pct}%"></i></div>
-          <button type="button" class="gm-main" ${L.length ? '' : 'disabled'} onclick="gmStart('${nToday ? 'today' : 'mix'}')">${nToday ? `<span>오늘 학습 시작</span> <em>${nToday}</em>` : '섞어서 다시 보기'}</button>
-          <div class="gl-modes">${mode('mix', '🃏', '카드', Math.min(20, L.length))}${mode('quiz', '✏️', '퀴즈', Math.min(10, L.length))}${mode('weak', '🤔', '헷갈린 것', Math.min(20, nWeak))}</div></div>
-        <div class="gl-tabs">${tab(!glFolder && !glStarOnly, '전체 용어', `glSetScope('all')`)}${tab(glStarOnly, '★ 즐겨찾기', `glSetScope('star')`, nStar ? ` <i>${nStar}</i>` : '')}${glData.folders.map(f => tab(!glStarOnly && glFolder === f.name, `<span>${escH(f.icon || '📁')}</span> ${escH(f.name)}`, `glSetScope('folder','${jsq(f.name)}')`)).join('')}</div>
-        ${folder && !glStarOnly ? `<div class="gl-tabs sub">${tab(!glSub, '모두', `glSetScope('folder','${jsq(folder.name)}')`)}${folder.subs.map(s => tab(glSub === s, escH(s), `glSetScope('folder','${jsq(folder.name)}','${jsq(s)}')`)).join('')}</div>` : ''}`;
-      // 가로로 긴 탭 줄은 보던 위치를 유지하고, 고른 탭이 화면 밖이면 보이게 옮긴다
-      box.querySelectorAll('.gl-tabs').forEach((row, k) => {
-        row.scrollLeft = x[k] || 0;
-        const on = row.querySelector('.gl-tab.on'); if (!on) return;
-        const a = on.offsetLeft - row.offsetLeft, b = a + on.offsetWidth;
-        if (a < row.scrollLeft || b > row.scrollLeft + row.clientWidth) row.scrollLeft = Math.max(0, a - 24);
-      });
-    }
-    function glRender() {
-      const body = document.getElementById('glBody'); if (!body) return;
-      const view = document.getElementById('view-glossary');
-      view.classList.toggle('gm-on', !!gmSess);
-      if (glData && gmSess) return gmRender();
-      if (!glData) { body.innerHTML = `<p class="gl-empty">${glFailed ? '단어장을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.' : '단어장을 불러오는 중이에요…'}</p>`; return; }
-      const q = document.getElementById('glSearch').value.trim().toLowerCase();
-      if (q) {
-        const hits = glSearchHits(q);
-        body.innerHTML = hits.length ? `<p class="gl-count">검색 결과 ${hits.length}개</p><div class="gl-list">` + hits.map(({ i }) => glItem(i, true)).join('') + '</div>' : '<p class="gl-empty">찾는 용어가 없어요. 다른 말로 검색해 보세요.</p>';
-        return;
-      }
-      const header = document.querySelector('header.sticky'); view.style.setProperty('--gl-top', (header ? header.offsetHeight : 0) + 'px');
-      let top = document.getElementById('glTop');
-      if (!top) { body.innerHTML = '<div id="glTop"></div><div id="glRest"></div>'; top = document.getElementById('glTop'); }
-      glTopRender(top);
-      const L = glList(), seg = (v, label) => `<button type="button" class="${glHide === v ? 'on' : ''}" aria-pressed="${glHide === v}" onclick="glSetHide('${v}')">${label}</button>`;
-      const opt = (v, label, cur) => `<option value="${v}"${cur === v ? ' selected' : ''}>${label}</option>`;
-      document.getElementById('glRest').innerHTML = `<div class="gl-tools"><div class="gl-seg" role="group" aria-label="가리기">${seg('', '모두 보기')}${seg('d', '뜻 가리기')}${seg('t', '용어 가리기')}</div>
-          <div class="gl-sels"><select class="gl-sel" aria-label="정렬" onchange="glSetSort(this.value)">${opt('cat', '분류순', glSort)}${opt('abc', '가나다순', glSort)}${opt('shuf', '섞기', glSort)}</select>
-          <select class="gl-sel" aria-label="외운 상태" onchange="glSetStat(this.value)">${opt('all', '모든 상태', glStat)}${opt('todo', '안 외운 것', glStat)}${opt('done', '외운 것', glStat)}</select>
-          ${glSort === 'shuf' ? '<button type="button" class="gl-sel" onclick="glSetSort(\'shuf\')">다시 섞기</button>' : ''}<span class="gl-count">용어 ${L.length}개</span></div></div>
-        ${L.length ? `<div class="gl-list${glHide ? ` hide-${glHide}` : ''}">${glGroups(L).map(g => `<section>${g.head.length ? `<h3 class="gl-sec">${g.head.map(h => `<span>${escH(h)}</span>`).join('<em>›</em>')}<i>${g.list.length}</i></h3>` : ''}${g.list.map(i => glItem(i, false)).join('')}</section>`).join('')}</div>`
-          : `<p class="gl-empty">${glStarOnly && glStat === 'all' ? '☆ 를 누른 용어가 여기에 모여요.' : '이 조건에 맞는 용어가 없어요.'}</p>`}`;
-    }
     let fjRz = null; window.addEventListener('resize', () => { clearTimeout(fjRz); fjRz = setTimeout(() => { if (currentViewId === 'view-flow') fjLockH(); }, 150); });
     document.addEventListener('keydown', (e) => {
       if (currentViewId !== 'view-flow' || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
