@@ -82,9 +82,9 @@
       window.addEventListener('load', () => { navigator.serviceWorker.register(ROOT + 'sw.js').catch(() => {}); });
     }
     let installEvt = null;
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; const b = document.getElementById('pwaInstall'); if (b) b.classList.remove('hidden'); });
-    window.addEventListener('appinstalled', () => { installEvt = null; const b = document.getElementById('pwaInstall'); if (b) b.classList.add('hidden'); });
-    function installApp() { if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; const b = document.getElementById('pwaInstall'); if (b) b.classList.add('hidden'); }); }
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; ['pwaInstall', 'mnPwa'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.remove('hidden'); }); });
+    window.addEventListener('appinstalled', () => { installEvt = null; ['pwaInstall', 'mnPwa'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.add('hidden'); }); });
+    function installApp() { if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; ['pwaInstall', 'mnPwa'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.add('hidden'); }); }); }
     let theoryPages = {};   // 이론 id -> 정적 페이지 주소 조각 (data/theory_pages.json). 이론을 읽는 동안 주소창이 그 이론의 고유 주소가 된다.
     function urlForState() {
       try {
@@ -812,7 +812,7 @@
       ly = y;
     }, { passive: true }); })();
     function applyState(viewId, state) {
-      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu'].forEach(id => document.getElementById(id).classList.add('hidden'));
       const vEl = document.getElementById(viewId); vEl.classList.remove('hidden'); currentViewId = viewId; vEl.classList.remove('view-enter'); void vEl.offsetWidth; vEl.classList.add('view-enter');
       if (viewId !== 'view-exam') stopExamTimer();
       if (viewId !== 'view-learning') returnCtx = null;
@@ -832,6 +832,7 @@
       if (viewId !== 'view-guide' && !(viewId === 'view-lobby' && document.getElementById('onbM'))) guideStop();   // 홈을 다시 그리는 중에는 떠 있는 첫 방문 안내를 닫지 않는다
       if (viewId === 'view-guide') enterGuide();
       if (viewId === 'view-subjects') renderHomeSubjects();
+      if (viewId === 'view-menu') renderMenu();
       if (viewId === 'view-search') { const si = document.getElementById('globalSearchInput'); runGlobalSearch(); setTimeout(() => si.focus(), 50); }
       if (viewId === 'view-learning') {
         document.getElementById('theorySearchInput').value = '';
@@ -20028,6 +20029,7 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('acctM')) closeAcct(); });
     function ago(t) { if (!t) return '아직 동기화 전'; const s = Math.round((Date.now() - t) / 1000); return s < 10 ? '방금 전' : s < 60 ? `${s}초 전` : s < 3600 ? `${Math.round(s / 60)}분 전` : `${Math.round(s / 3600)}시간 전`; }
     function renderAcct() {
+      if (currentViewId === 'view-menu') renderMenu();
       const btn = document.getElementById('acctBtn');
       if (btn) { const u = acct.user; btn.innerHTML = u ? (u.photoURL ? `<img src="${escH(u.photoURL)}" alt="" referrerpolicy="no-referrer" class="w-7 h-7 rounded-full">` : `<b class="text-xs">${escH((u.displayName || u.email || '?').slice(0, 1).toUpperCase())}</b>`) : '로그인'; btn.title = u ? `${u.displayName || u.email} · 로그인됨` : '로그인'; btn.classList.toggle('acct-on', !!u); btn.classList.toggle('acct-off', !u); }
       const o = document.getElementById('acctM'); if (!o) return;
@@ -20050,15 +20052,32 @@
     }
     idle(acctInit, 3000);
     function updateNav() {
-      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
-      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (v === 'view-glossary' && b.classList.contains('mt-btn') && b.dataset.nav === 'theory')));
+      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
+      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'experience', 'note', 'subjects'].includes(map[v])))));
       document.body.dataset.view = v; document.body.dataset.lvl = learnState.level;   // 모바일 화면 조정용 (하단 탭 숨김, 이론 머리글 숨김)
     }
+    // 모바일 '더보기' 탭
+    function renderMenu() {
+      const el = (id) => document.getElementById(id); if (!el('view-menu')) return;
+      const u = acct.user, dark = document.documentElement.classList.contains('dark');
+      el('mnAcct').classList.toggle('hidden', !acct.ready);
+      el('mnName').textContent = u ? (u.displayName || u.email || '') : (window.LANG === 'en' ? 'Log in' : '로그인');
+      el('mnSub').textContent = u ? '내 계정' : '폰과 PC에서 기록을 이어서 써요';
+      el('mnAv').innerHTML = u && u.photoURL ? `<img src="${escH(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : '👤';
+      el('mnTok').textContent = (PRM.free || 0) + (PRM.paid || 0);
+      el('mnDays').textContent = attendDays.length;
+      el('mnWrong').textContent = allQuizData.filter(q => wrongNotes[q.id]).length;
+      el('mnDark').setAttribute('aria-checked', dark);
+      el('mnLang').textContent = window.LANG === 'en' ? '한국어' : 'English';
+      el('mnPwa').classList.toggle('hidden', !installEvt);
+    }
+    function mnWafer() { navTo('view-lobby'); setTimeout(() => document.getElementById('waferPanel').scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }
     function renderHome() {
       const el = (id) => document.getElementById(id); if (!el('homeSubjects')) return;
       const T = stats.total, pct = T.t ? Math.round(T.r / T.t * 100) : 0, wc = allQuizData.filter(q => wrongNotes[q.id]).length, t = todayData();
       const nd = el('homeNoteDesc'); if (nd && !nd.dataset.def) nd.dataset.def = nd.textContent;
       if (nd) nd.textContent = wc ? `복습할 오답 ${wc}문제가 기다리고 있어요` : nd.dataset.def;
+      const nb = el('amNoteN'); if (nb) { nb.textContent = wc > 99 ? '99+' : wc; nb.classList.toggle('hidden', !wc); }
       const intro = el('introSec'); if (intro) { let seen = false; try { seen = !!localStorage.getItem('semiCbtIntroSeen'); } catch (e) {} intro.classList.toggle('hidden', seen || attendDays.length > 0 || stats.total.t > 0); }
       renderRoutine();
       if (!attendBusy) renderWaferPanel(false);
