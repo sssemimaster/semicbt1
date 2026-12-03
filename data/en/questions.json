@@ -1,27 +1,27 @@
 [
 {
 "id": "Q-1f44684c",
-"_h": "76f2e9c1",
-"question": "A chip company is designing a new chiplet-based system, but data transfers between chiplets are suffering from latency. What is the most reasonable step to fix this?",
+"_h": "58a11c9b",
+"question": "In a chiplet-based design, data latency between chiplets is above target. What is the most appropriate step?",
 "options": [
-"Add more chiplets to raise data transfer speed.",
-"Standardize chiplet-to-chiplet communication with UCIe to reduce latency.",
-"Use a parallel interconnect instead of a serial one.",
-"Build each chiplet on the process best suited to its function to tune performance."
+"Split into more chiplets so data passes through more dies",
+"Place chiplets close together with short, dense die-to-die wiring",
+"Space chiplets farther apart and route long traces on the substrate",
+"Rebuild every chiplet on one and the same process node"
 ],
-"explanation": "Answer explanation\nUCIe standardizes communication between chiplets, making data transfer more efficient and reducing latency. This lets a chiplet-based system reach its full performance.\n\nWhy the others are wrong\n· Option 1: Adding chiplets actually increases communication complexity and can cause more latency.\n· Option 3: A parallel interconnect can raise bandwidth, but it isn't an effective way to reduce latency.\n· Option 4: Choosing the best process for each chiplet's function matters, but it doesn't address the communication latency itself.\n\n💡 Key point: UCIe is a key technology for reducing communication latency between chiplets."
+"explanation": "Answer explanation\nLatency between chiplets depends heavily on signal distance and the circuits along the way. Short, dense links such as interposers or bridges cut both latency and power.\n\nWhy the others are wrong\n· Option 1: More dies and interfaces on the path add latency.\n· Option 3: Longer wires have more resistance and capacitance, so delay grows.\n· Option 4: Matching process nodes does not shorten the path between chiplets.\n\n💡 Key point: Keep chiplet links close and short."
 },
 {
 "id": "Q-070a0f91",
-"_h": "8c62a4ef",
-"question": "A chip company is designing a new chiplet-based system, but communication between chiplets is suffering from latency. What is the most reasonable step to fix this?",
+"_h": "2e68ff41",
+"question": "What is the most direct purpose of UCIe, the chiplet interconnect specification?",
 "options": [
-"Keep using the existing packaging technology that doesn't support high-speed data transfer.",
-"Adopt a standard interface such as UCIe to improve communication efficiency between chiplets.",
-"Decide to merge all the chiplets into one large chip.",
-"Shrink the chiplets to minimize communication distance."
+"Define a process flow that merges all chiplets into one large die",
+"Standardize die-to-die links so chiplets from different makers connect",
+"Fix one shape and size for motherboard slots outside the package",
+"Unify the dicing street width and cutting method for wafers"
 ],
-"explanation": "Answer explanation\nAdopting UCIe raises communication efficiency between chiplets and solves the latency problem. UCIe supports smooth data transfer between diverse chiplets and helps maximize performance.\n\nWhy the others are wrong\n· Option 1: Existing technology can't solve the latency problem, so this is an ineffective approach.\n· Option 3: This is more likely to raise complexity and manufacturing cost than to fix the latency.\n· Option 4: Shrinking the chiplets alone doesn't improve communication efficiency.\n\n💡 Key point: UCIe is a key technology for making chiplet-to-chiplet communication more efficient."
+"explanation": "Answer explanation\nUCIe (Universal Chiplet Interconnect Express) standardizes how chiplets talk to each other inside a package, which makes it easier to combine chiplets from different sources.\n\nWhy the others are wrong\n· Option 1: UCIe connects separate chiplets; it does not merge them.\n· Option 3: UCIe covers die-to-die links inside a package.\n· Option 4: Dicing conditions are outside the scope of UCIe.\n\n💡 Key point: UCIe = a common interface between chiplets."
 },
 {
 "id": "Q-b3e4f266",
@@ -61,15 +61,15 @@
 },
 {
 "id": "Q-5f6a95a0",
-"_h": "6ec8c279",
+"_h": "a2d96d1c",
 "question": "What is the main feature of fan-out wafer-level packaging (FOWLP)?",
 "options": [
-"FOWLP makes the package thicker to improve thermal management.",
-"FOWLP spreads the chip's external connections out over a wider area, improving space efficiency.",
-"FOWLP is a technology that can be applied only to some semiconductor devices.",
-"FOWLP packages the chip on a substrate to improve electrical performance."
+"I/O terminals are gathered only within the footprint of the die",
+"I/O terminals extend beyond the die into the surrounding mold area",
+"The die sits on a thick package substrate and is joined by wires",
+"Dies are stacked and joined only by vias drilled through silicon"
 ],
-"explanation": "Answer explanation\nFOWLP extends the chip's external connections efficiently while saving space. This helps improve both chip performance and thermal management.\n\nWhy the others are wrong\n· Option 1: FOWLP reduces package thickness and weight, which favors lighter designs.\n· Option 3: Whether FOWLP applies depends on structural and electrical requirements; this isn't its defining feature.\n· Option 4: FOWLP packages directly at the wafer level without a substrate to improve space efficiency.\n\n💡 Key point: FOWLP maximizes space efficiency by packaging at the wafer level."
+"explanation": "Answer explanation\nFan-out spreads a redistribution layer (RDL) past the die edge into the mold area. The same die size can carry more terminals, and the package can be thin.\n\nWhy the others are wrong\n· Option 1: Keeping terminals inside the die area is fan-in packaging.\n· Option 3: This describes a conventional wire-bonded package.\n· Option 4: This describes 3D stacking with TSVs.\n\n💡 Key point: Fan-out = terminals spread beyond the die."
 },
 {
 "id": "Q-3d96838d",
@@ -85,27 +85,27 @@
 },
 {
 "id": "Q-f62b885c",
-"_h": "28f95b18",
-"question": "A drop in current was observed in a device's current-voltage curve. What is the most likely cause?",
+"_h": "afdcf74a",
+"question": "After long operation at high drain voltage, an NMOS shows a higher threshold voltage and less drive current. If hot carriers are the cause, what is the best countermeasure?",
 "options": [
-"Traps created by the hot-carrier effect.",
-"The device's voltage increased, so current naturally decreased.",
-"The device's material was damaged, so current decreased.",
-"Temperature dropped, reducing electron movement."
+"Add an LDD structure to relax the strong field at the drain edge",
+"Shorten the channel further so carriers cross it more quickly",
+"Raise the drain voltage so carriers are swept out faster",
+"Make the doping edge of the drain junction even more abrupt"
 ],
-"explanation": "Answer explanation\nThe current drop comes from traps formed inside the device by the hot-carrier effect. According to the theory, these traps change the current-voltage curve.\n\nWhy the others are wrong\n· Option 2: Higher voltage generally tends to increase current.\n· Option 3: Material damage is a different factor from the hot-carrier effect and isn't the direct cause of the current drop.\n· Option 4: Lower temperature generally raises mobility, which works against a current drop.\n\n💡 Key point: A current drop is the result of traps created by the hot-carrier effect."
+"explanation": "Answer explanation\nHot carriers gain high energy in the strong field near the drain and create traps in the oxide or at the interface. An LDD grades the doping and lowers that field.\n\nWhy the others are wrong\n· Option 2: A shorter channel raises the field and creates more hot carriers.\n· Option 3: A higher drain voltage increases both the field and carrier energy.\n· Option 4: An abrupt edge concentrates the field in one spot.\n\n💡 Key point: Hot-carrier fix = lower the drain field (LDD)."
 },
 {
 "id": "Q-66930908",
-"_h": "b7946e9d",
-"question": "In a modern process, a circuit using LOCOS is showing interference between devices. What is the most likely cause?",
+"_h": "2efde038",
+"question": "After LOCOS isolation, the active area left for transistors is narrower than designed. What is the most likely cause?",
 "options": [
-"The bird's beak causes interference between neighboring devices.",
-"Device density is too low, causing interference.",
-"Device current is too low.",
-"A defect from degraded insulator material quality."
+"Bird's beak: oxide creeping under the edge of the nitride mask",
+"Trenches were etched too deep and the side silicon was removed",
+"The isolation oxide grew too thin to cover the active region",
+"Implant energy was too low, leaving the active area undoped"
 ],
-"explanation": "Answer explanation\nThe bird's beak that forms in LOCOS blurs the boundaries between devices and causes electrical interference. It's an inherent trait of LOCOS, so solving the interference requires reducing the bird's beak.\n\nWhy the others are wrong\n· Option 2: Interference grows as density increases, and it stems from LOCOS's structural flaw.\n· Option 3: Low device current has nothing to do with the bird's beak, the structural problem in LOCOS.\n· Option 4: Insulator quality issues are more of an STI concern and aren't the main cause in LOCOS.\n\n💡 Key point: Remember that LOCOS's bird's beak is the main cause of interference."
+"explanation": "Answer explanation\nLOCOS thermally oxidizes the area outside a nitride mask. Oxygen also diffuses sideways, forming a beak-shaped oxide under the mask edge that eats into the active area.\n\nWhy the others are wrong\n· Option 2: Trench etching belongs to STI; LOCOS isolates by thermal oxidation.\n· Option 3: A thinner oxide would also creep sideways less.\n· Option 4: Doping conditions do not narrow the active area.\n\n💡 Key point: LOCOS weakness = bird's beak, solved by STI."
 },
 {
 "id": "Q-09820320",
@@ -181,63 +181,63 @@
 },
 {
 "id": "Q-0de22baa",
-"_h": "8f1ba3b9",
-"question": "Why does a low-k dielectric reduce parasitic capacitance?",
+"_h": "09ad0158",
+"question": "Why does replacing the inter-wire dielectric with a low-k material reduce signal delay?",
 "options": [
-"Low-k dielectrics contain air pockets that increase electrical interference.",
-"Low-k dielectrics have a high dielectric constant, which increases parasitic capacitance.",
-"Low-k dielectrics have a low dielectric constant, which reduces parasitic capacitance.",
-"Low-k dielectrics are thick, which increases parasitic capacitance."
+"The resistivity of the wiring metal itself becomes lower",
+"Current flows through the dielectric as a signal shortcut",
+"The parasitic capacitance between wires becomes smaller",
+"The dielectric amplifies the signal and restores the waveform"
 ],
-"explanation": "Answer explanation\nBecause a low-k dielectric has a low dielectric constant, it reduces the parasitic capacitance between wires and speeds up signal transmission. This follows from the essential nature of low-k films.\n\nWhy the others are wrong\n· Option 1: Air pockets help reduce electrical interference, so this is wrong.\n· Option 2: A high dielectric constant would increase parasitic capacitance, so this is wrong.\n· Option 4: Thickness isn't the point; this runs opposite to the actual benefit of low-k dielectrics.\n\n💡 Key point: Low-k dielectrics reduce parasitic capacitance through their low dielectric constant."
+"explanation": "Answer explanation\nRC delay scales with wire resistance R times capacitance C. A low-k film lowers C, reducing delay and crosstalk.\n\nWhy the others are wrong\n· Option 1: The dielectric does not change the metal's resistivity.\n· Option 2: Current through the dielectric is leakage, not a shortcut.\n· Option 4: A dielectric cannot amplify.\n\n💡 Key point: Low-k reduces the C in RC delay."
 },
 {
-"id": "Q-0de22baa",
-"_h": "8f1ba3b9",
-"question": "Why does a low-k dielectric reduce parasitic capacitance?",
+"id": "Q-a4175d72",
+"_h": "189d8c74",
+"question": "Which method is commonly used to lower the dielectric constant of an insulating film?",
 "options": [
-"Low-k dielectrics contain air pockets that increase electrical interference.",
-"Low-k dielectrics have a high dielectric constant, which increases parasitic capacitance.",
-"Low-k dielectrics have a low dielectric constant, which reduces parasitic capacitance.",
-"Low-k dielectrics are thick, which increases parasitic capacitance."
+"Densify the film as much as possible to raise its density",
+"Replace the oxide with a high-k metal oxide material",
+"Introduce tiny pores into the film or add carbon or fluorine",
+"Mix metal particles evenly into the film to add conduction"
 ],
-"explanation": "Answer explanation\nBecause a low-k dielectric has a low dielectric constant, it reduces the parasitic capacitance between wires and speeds up signal transmission. This follows from the essential nature of low-k films.\n\nWhy the others are wrong\n· Option 1: Air pockets help reduce electrical interference, so this is wrong.\n· Option 2: A high dielectric constant would increase parasitic capacitance, so this is wrong.\n· Option 4: Thickness isn't the point; this runs opposite to the actual benefit of low-k dielectrics.\n\n💡 Key point: Low-k dielectrics reduce parasitic capacitance through their low dielectric constant."
+"explanation": "Answer explanation\nAir has a dielectric constant near 1, so pores lower the average value. Carbon or fluorine reduces polarization and density. The trade-off is weaker mechanical strength.\n\nWhy the others are wrong\n· Option 1: A denser film generally has a higher dielectric constant.\n· Option 2: High-k materials are used for gate dielectrics.\n· Option 4: Adding metal would destroy its insulating role.\n\n💡 Key point: Low-k = pores, C, F; the price is strength."
 },
 {
 "id": "Q-a151ca2b",
-"_h": "08207de0",
-"question": "What is the definition of a low-k dielectric?",
+"_h": "ab6588c3",
+"question": "What is a low-k dielectric?",
 "options": [
-"An insulating film made to improve mechanical stability.",
-"An insulating film made of a material with a dielectric constant of about 3 or lower.",
-"A material that increases electrical interference between wires.",
-"An insulating film made of a material with a dielectric constant of 4 or higher."
+"An insulator with a dielectric constant above SiO₂ (about 3.9)",
+"An insulator with a dielectric constant below SiO₂ (about 3.9)",
+"A wiring material with higher electrical conductivity than SiO₂",
+"A thermal insulator with lower heat conductivity than SiO₂"
 ],
-"explanation": "Answer explanation\nA low-k dielectric is made of a material below a certain dielectric constant, which helps optimize electrical performance. This definition matches the main purpose of low-k films: improving chip performance.\n\nWhy the others are wrong\n· Option 1: Low-k dielectrics can actually reduce mechanical stability, so this is wrong.\n· Option 3: Low-k dielectrics are used to reduce electrical interference, so this says the opposite.\n· Option 4: The dielectric constant value is wrong and doesn't fit the definition of low-k.\n\n💡 Key point: A low-k dielectric has a dielectric constant of about 3 or lower."
+"explanation": "Answer explanation\nk is the relative permittivity. SiO₂ at about 3.9 is the reference: below it is low-k, above it is high-k.\n\nWhy the others are wrong\n· Option 1: Materials above SiO₂ are called high-k.\n· Option 3: Low-k is an insulator, not a wiring material.\n· Option 4: k here is the relative permittivity, not thermal conductivity.\n\n💡 Key point: The reference line is SiO₂, k ≈ 3.9."
 },
 {
 "id": "Q-4695a262",
-"_h": "5a1c7968",
-"question": "During metal silicide formation, the temperature got too high and the silicide layer became non-uniform, degrading electrical characteristics. What is the most likely cause?",
+"_h": "0a152a19",
+"question": "After a later high-temperature step, the sheet resistance of a thin NiSi film rose sharply. What is the most likely cause?",
 "options": [
-"The temperature dropped, so silicide formation was incomplete.",
-"The pressure was too low, hindering the reaction.",
-"The wrong type of metal silicide was chosen.",
-"The temperature was too high, degrading the uniformity of the silicide layer."
+"The heat turned NiSi back into pure nickel with even lower resistance",
+"All dopants in the silicon substrate vanished at high temperature",
+"A thicker silicide left a smaller cross-section for current",
+"NiSi agglomerated or turned into the higher-resistance NiSi₂ phase"
 ],
-"explanation": "Answer explanation\nWhen the temperature gets too high, metal atoms diffuse faster, which can make the silicide layer non-uniform. The theory article emphasizes how temperature control affects silicide formation.\n\nWhy the others are wrong\n· Option 1: Low temperature can make formation incomplete, but the scenario says the temperature was too high.\n· Option 2: Low pressure can hinder the reaction, but here the non-uniformity came from high temperature.\n· Option 3: The wrong silicide type can hurt performance, but the scenario describes non-uniformity caused by temperature.\n\n💡 Key point: Temperature control determines the uniformity and electrical characteristics of metal silicide."
+"explanation": "Answer explanation\nNiSi forms at low temperature but has limited thermal stability. At high temperature it agglomerates into islands or becomes NiSi₂, raising sheet resistance.\n\nWhy the others are wrong\n· Option 1: NiSi does not revert to pure nickel on later annealing.\n· Option 2: Dopants may diffuse but do not all disappear.\n· Option 3: A uniformly thicker film lowers sheet resistance.\n\n💡 Key point: NiSi is heat-sensitive: agglomeration and NiSi₂."
 },
 {
 "id": "Q-812c4ee3",
-"_h": "53143b2e",
-"question": "During metal silicide formation, sheet resistance rose more than expected, degrading electrical characteristics. What is the most likely cause?",
+"_h": "e9c8ce9f",
+"question": "In a salicide process, which step prevents leftover metal on insulators from shorting the gate to source/drain?",
 "options": [
-"Impurities mixed in during processing and disrupted electrical connections.",
-"The silicide formed at low temperature and was incomplete.",
-"Non-uniform formation conditions caused thickness variation in the silicide layer.",
-"The wrong metal was used, degrading electrical characteristics."
+"Heat very long until all remaining metal also becomes silicide",
+"Polish off both the silicide and the metal together with CMP",
+"Selectively etch away unreacted metal after the first anneal",
+"Cover the metal with photoresist and continue to wiring steps"
 ],
-"explanation": "Answer explanation\nIf temperature and pressure aren't optimized during silicide formation, the thickness becomes uneven and sheet resistance can rise. This ties back to the theory's emphasis on process conditions.\n\nWhy the others are wrong\n· Option 1: Impurities can cause problems, but that's not enough to explain this specific rise in sheet resistance.\n· Option 2: Low-temperature formation isn't the main cause of the sheet resistance increase here.\n· Option 4: If the metal were wrong, the baseline electrical characteristics would be poor; this points to a problem during formation.\n\n💡 Key point: A non-uniform silicide layer is the main cause of higher sheet resistance."
+"explanation": "Answer explanation\nSalicide uses the fact that metal reacts only where silicon is exposed. Unreacted metal is removed by selective wet etching, and a second anneal can lower resistance.\n\nWhy the others are wrong\n· Option 1: Metal on insulators has no silicon to react with, and overheating worsens bridging.\n· Option 2: That would damage the silicide that is needed.\n· Option 4: The metal stays and causes shorts.\n\n💡 Key point: Anneal, strip unreacted metal, anneal again."
 },
 {
 "id": "Q-d2db394d",
@@ -264,16 +264,16 @@
 "explanation": "Answer explanation\nBack grinding adjusts wafer thickness and flatness to make packaging more efficient, and dicing splits the wafer into individual chips so they can actually be used. Both are essential steps in chipmaking.\n\nWhy the others are wrong\n· Option 1: This swaps the two; back grinding is about thickness and dicing is about separating chips.\n· Option 2: Back grinding is physical thinning, and dicing is making individual chips.\n· Option 3: The two are separate steps with different purposes and procedures.\n\n💡 Key point: Back grinding adjusts thickness; dicing separates chips."
 },
 {
-"id": "Q-f4ff5b95",
-"_h": "d8bbb341",
-"question": "What is the process difference between back grinding and dicing?",
+"id": "Q-3755802f",
+"_h": "6b9469d3",
+"question": "After backgrinding, which method raises die strength by reducing grinding damage on the wafer backside?",
 "options": [
-"Back grinding separates chips, and dicing reduces wafer thickness.",
-"Back grinding packages the wafer, and dicing checks chip quality.",
-"Back grinding and dicing are steps that repeat the same process.",
-"Back grinding reduces wafer thickness, and dicing separates the chips individually."
+"Grind once more quickly with an even coarser grinding wheel",
+"Scan a marking laser densely to melt the backside surface",
+"Raise the dicing blade speed so that cutting finishes faster",
+"Polish or etch the backside to remove the damaged layer"
 ],
-"explanation": "Answer explanation\nBack grinding adjusts wafer thickness and flatness to make packaging more efficient, and dicing splits the wafer into individual chips so they can actually be used. Both are essential steps in chipmaking.\n\nWhy the others are wrong\n· Option 1: This swaps the two; back grinding is about thickness and dicing is about separating chips.\n· Option 2: Back grinding is physical thinning, and dicing is making individual chips.\n· Option 3: The two are separate steps with different purposes and procedures.\n\n💡 Key point: Back grinding adjusts thickness; dicing separates chips."
+"explanation": "Answer explanation\nGrinding leaves scratches and microcracks. Removing that layer by polishing or wet/dry etching makes thin dies less likely to break and reduces warpage.\n\nWhy the others are wrong\n· Option 1: Coarser grit deepens damage and microcracks.\n· Option 2: Marking lasers print marks; they are not damage removal.\n· Option 3: Dicing settings cannot remove damage already on the backside.\n\n💡 Key point: Thin it, then strip the damaged layer."
 },
 {
 "id": "Q-2cba662b",
@@ -301,39 +301,39 @@
 },
 {
 "id": "Q-f5a2cdbe",
-"_h": "10b6561a",
-"question": "To meet a customer's demand for high performance, a new chip was designed with a BGA package, but it is now overheating. What is the most likely cause?",
+"_h": "e5a30165",
+"question": "A high-performance chip in a BGA package overheats during operation. What is the best improvement?",
 "options": [
-"BGA packages aren't suited to low-power devices.",
-"The lead frame is too small, making electrical connections unstable.",
-"The package materials are low quality.",
-"The BGA package's small size makes heat hard to dissipate."
+"Reduce the solder balls to shrink contact with the board",
+"Wrap the chip thickly in a lower-conductivity mold compound",
+"Shrink the package so the same heat gathers in a smaller area",
+"Add a heat spreader and thermal vias to widen the heat path"
 ],
-"explanation": "Answer explanation\nBGA packages are compact, which makes it hard to dissipate heat effectively. This is closely tied to the heat-dissipation challenges of packaging.\n\nWhy the others are wrong\n· Option 1: BGA suits high-performance chips; being unsuitable for low-power devices isn't what causes overheating.\n· Option 2: Lead-frame size and electrical connections have nothing to do with overheating; that's a different problem from heat dissipation.\n· Option 3: Package material quality isn't the direct cause; heat-dissipation efficiency is the bigger issue.\n\n💡 Key point: Because BGA packages are small, thermal management is a key factor."
+"explanation": "Answer explanation\nHeat leaves a BGA through the top and through solder balls into the board. Heat spreaders, thermal vias and thermal balls lower the thermal resistance.\n\nWhy the others are wrong\n· Option 1: Solder balls also carry heat, so fewer balls cool worse.\n· Option 2: Heat would escape even less.\n· Option 3: A smaller area raises heat density.\n\n💡 Key point: Overheating fix = widen the heat path."
 },
 {
 "id": "Q-5118d885",
-"_h": "4cea005b",
-"question": "What is the most likely reason a BGA chip has poor heat-dissipation efficiency?",
+"_h": "265b812f",
+"question": "Why is BGA better than QFP for chips with high pin counts?",
 "options": [
-"The BGA chip consumes too much power.",
-"BGA is used only for high-performance processors.",
-"The BGA chip is too small.",
-"The heat-dissipation path wasn't optimized in the package design."
+"Leads can be pulled out longer from all four package sides",
+"Bare dies are shipped as they are without any substrate",
+"Solder joints are easier to inspect directly by eye",
+"Solder balls can be arrayed over the whole bottom face"
 ],
-"explanation": "Answer explanation\nBGA chips are compact and can struggle to shed heat, which gets worse when the heat path isn't properly considered at the design stage. The theory article discussed BGA package characteristics and the importance of thermal management.\n\nWhy the others are wrong\n· Option 1: High power consumption doesn't by itself mean poor heat-dissipation efficiency, so this explanation doesn't fit.\n· Option 2: Whether BGA is used for high-performance chips has nothing to do with its heat-dissipation efficiency.\n· Option 3: Size alone isn't the root cause; the heat path in the design is what decides efficiency.\n\n💡 Key point: BGA heat-dissipation problems must be solved at the design stage."
+"explanation": "Answer explanation\nQFP places terminals only on the edges, while BGA uses the bottom face in two dimensions, fitting more terminals at a wider pitch.\n\nWhy the others are wrong\n· Option 1: Four-sided leads are QFP, where edge length limits pin count.\n· Option 2: BGA usually uses a package substrate.\n· Option 3: The joints are hidden underneath and are usually X-rayed.\n\n💡 Key point: QFP uses edges, BGA uses the area."
 },
 {
 "id": "Q-96626bae",
-"_h": "91257773",
-"question": "Ion implantation was performed on a device, but its performance degraded. What is the most likely cause?",
+"_h": "091a16d5",
+"question": "The implant dose is on target, but sheet resistance measured right after implantation is very high. What is the most likely cause?",
 "options": [
-"Non-uniform implant depth and concentration degraded device performance.",
-"No anneal was done after implantation, causing performance problems.",
-"Defects from the implant process caused the performance loss.",
-"The implanted impurity atoms negatively affected the device's electrical characteristics."
+"No anneal yet, so the dopants have not been activated",
+"All implanted ions immediately evaporated out of the wafer",
+"Implantation made the silicon crystal even more perfect",
+"Resistance always keeps rising as more dopants are added"
 ],
-"explanation": "Answer explanation\nIf implant depth and concentration aren't evenly distributed, the device's electrical characteristics become unbalanced and performance drops. Uniform implant conditions are therefore essential.\n\nWhy the others are wrong\n· Option 2: Annealing helps repair defects, but it has little to do with a depth and concentration problem.\n· Option 3: Defects can degrade performance, but uneven depth and concentration is the more direct cause.\n· Option 4: This simply links impurity atoms to performance loss and ignores the effect of depth and concentration.\n\n💡 Key point: Non-uniform implant depth and concentration cause performance loss."
+"explanation": "Answer explanation\nRight after implant the lattice is damaged and many dopants are off lattice sites, so they donate no carriers. Annealing repairs damage and activates them.\n\nWhy the others are wrong\n· Option 2: With the dose on target, the ions remain in the film.\n· Option 3: Implantation damages the crystal.\n· Option 4: More activated dopants generally lower resistance.\n\n💡 Key point: Implant, then anneal to repair and activate."
 },
 {
 "id": "Q-5635651a",
@@ -361,27 +361,27 @@
 },
 {
 "id": "Q-69784a71",
-"_h": "385bd4b2",
-"question": "A MOS capacitor is degrading over the long term. An investigation concluded that the oxide thickness is non-uniform. What is the most likely resulting problem?",
+"_h": "711b7e66",
+"question": "A MOS capacitor has non-uniform oxide thickness. What is the biggest long-term reliability concern?",
 "options": [
-"Charge distribution becomes uneven in accumulation.",
-"Leakage current increases, lowering device reliability.",
-"Dielectric loss increases, degrading high-frequency response.",
-"Charge trapping occurs, causing long-term degradation."
+"Field crowds at thick spots, which then melt away first",
+"The whole oxide loses its band gap and behaves like a metal",
+"Field crowds at thin spots, raising leakage and early breakdown",
+"The differences average out with no effect on reliability"
 ],
-"explanation": "Answer explanation\nDielectric loss stems from oxide quality or thickness non-uniformity. It degrades the capacitor's high-frequency response and hurts charge control. So increased dielectric loss is the most reasonable answer.\n\nWhy the others are wrong\n· Option 1: Charge distribution in accumulation depends on voltage and isn't a direct effect of thickness non-uniformity.\n· Option 2: Leakage becomes serious when the oxide is thin, which is a somewhat different problem from non-uniform thickness.\n· Option 4: Charge trapping isn't directly tied to oxide thickness; it mainly refers to charge getting trapped at the interface.\n\n💡 Key point: Non-uniform oxide thickness can cause dielectric loss."
+"explanation": "Answer explanation\nThe oxide field is roughly voltage divided by thickness. Thin regions see a stronger field, more tunneling leakage and earlier dielectric breakdown (TDDB).\n\nWhy the others are wrong\n· Option 1: At the same voltage the field is stronger where the oxide is thin.\n· Option 2: Thickness variation does not remove the band gap.\n· Option 4: Breakdown starts at the weakest spot, not the average.\n\n💡 Key point: The thinnest spot sets reliability."
 },
 {
 "id": "Q-a3a6eb9d",
-"_h": "bdc62fad",
-"question": "What causes dielectric loss in a MOS capacitor?",
+"_h": "6196d1e0",
+"question": "The C-V curve of a MOS capacitor is stretched out along the voltage axis compared with the ideal one. What is the most likely cause?",
 "options": [
-"Charge trapping exists inside the oxide.",
-"Oxide quality issues or non-uniform thickness.",
-"The gate voltage is too low.",
-"The oxide becomes too thick."
+"The gate electrode was made slightly larger than designed",
+"Interface states capture and release charge as voltage changes",
+"The display unit of the meter was changed from pF to nF",
+"Fixed oxide charge stays the same at every gate voltage"
 ],
-"explanation": "Answer explanation\nThe main causes of dielectric loss are oxide quality and thickness non-uniformity, which degrade the capacitor's high-frequency response. This is an important part of understanding how MOS capacitors operate.\n\nWhy the others are wrong\n· Option 1: Charge trapping isn't directly tied to dielectric loss; it relates mainly to long-term degradation.\n· Option 3: Gate voltage has no direct relationship with dielectric loss, which depends more on oxide quality.\n· Option 4: A thick oxide doesn't cause dielectric loss; a thin one is what threatens reliability.\n\n💡 Key point: Dielectric loss comes from oxide quality and thickness non-uniformity."
+"explanation": "Answer explanation\nSi/SiO₂ interface states fill or empty with surface potential. Part of the gate voltage goes into that charge, stretching the curve.\n\nWhy the others are wrong\n· Option 1: Area scales capacitance but does not stretch the curve.\n· Option 3: Units do not change the shape of the curve.\n· Option 4: Uniform fixed charge shifts the curve in parallel.\n\n💡 Key point: Stretch-out = interface states; shift = fixed charge."
 },
 {
 "id": "Q-a8b27735",
@@ -397,51 +397,51 @@
 },
 {
 "id": "Q-9c59da91",
-"_h": "55e577dc",
-"question": "How are subthreshold current and subthreshold swing related?",
+"_h": "034cf897",
+"question": "What does the subthreshold swing (SS) of a MOSFET express?",
 "options": [
-"A larger swing reduces subthreshold current, improving power efficiency.",
-"Subthreshold current is unrelated to swing and behaves independently.",
-"With a smaller swing, subthreshold current stays constant and unaffected.",
-"Subthreshold current is shaped by the swing and responds sensitively to small changes in gate voltage."
+"Gate current gained when drain voltage changes tenfold",
+"Largest drain current that can flow once the device is on",
+"Size of the leakage current flowing at zero gate voltage",
+"Gate voltage change needed to change drain current tenfold"
 ],
-"explanation": "Answer explanation\nThe smaller the swing, the more sharply subthreshold current changes with gate voltage, which directly affects the device's power efficiency and switching speed. The two are closely linked.\n\nWhy the others are wrong\n· Option 1: A larger swing makes subthreshold current respond more sluggishly, which can increase power consumption.\n· Option 2: Subthreshold current changes with swing, so the two concepts are closely linked.\n· Option 3: With a smaller swing, subthreshold current changes much more steeply with gate voltage.\n\n💡 Key point: Subthreshold current and swing are closely related."
+"explanation": "Answer explanation\nSS is given in mV/dec. A smaller value means current falls more steeply below threshold, so the transistor turns off better.\n\nWhy the others are wrong\n· Option 1: SS relates gate voltage to drain current.\n· Option 2: That is the on-current.\n· Option 3: That is off-current; SS is how steeply it changes.\n\n💡 Key point: Smaller SS is better (mV/dec)."
 },
 {
 "id": "Q-10c72b00",
-"_h": "9cc1e23f",
-"question": "Subthreshold current has grown in a mobile device. What is the most likely cause?",
+"_h": "b01cf4be",
+"question": "Standby leakage rose sharply as a mobile chip heated up. What is the most likely cause?",
 "options": [
-"A rise in temperature gave carriers more thermal energy.",
-"A thicker gate oxide reduced switching speed.",
-"A shorter channel reduced current flow.",
-"Raising the device voltage reduced power consumption."
+"Threshold voltage drops and swing grows, so devices turn off less",
+"Electron mobility improves greatly as the temperature rises",
+"Heat thickens the gate oxide and lets current leak through",
+"Threshold voltage rises, keeping the channel always on"
 ],
-"explanation": "Answer explanation\nWhen temperature rises, thermal energy lets more carriers cross the barrier, so subthreshold current can increase. This is a point where power consumption problems arise in mobile devices.\n\nWhy the others are wrong\n· Option 2: A thicker gate oxide increases the swing, which is a different issue from subthreshold current growth.\n· Option 3: A shorter channel would actually increase subthreshold current.\n· Option 4: Raising voltage increases subthreshold current, which would make power consumption worse.\n\n💡 Key point: Rising temperature is a major cause of higher subthreshold current."
+"explanation": "Answer explanation\nAs temperature rises the threshold voltage drops and the swing grows with absolute temperature. Together they raise zero-gate-voltage current exponentially.\n\nWhy the others are wrong\n· Option 2: In silicon, mobility generally falls with temperature due to lattice scattering.\n· Option 3: The oxide does not thicken at operating temperature.\n· Option 4: A higher threshold would reduce leakage.\n\n💡 Key point: Hot: Vth down, SS up, leakage up."
 },
 {
 "id": "Q-0620fd5c",
-"_h": "07ee2ae3",
-"question": "What happens when the subthreshold swing gets smaller?",
+"_h": "725f6ebb",
+"question": "Why does a transistor with a small subthreshold swing favor low-power design?",
 "options": [
-"The transistor consumes more power.",
-"The transistor switches faster, improving power efficiency.",
-"The device responds more slowly, hurting overall performance.",
-"The threshold voltage drops so low that the device stops working."
+"On-state resistance disappears, so no heat is produced",
+"Threshold and supply voltage can drop without adding leakage",
+"Gate capacitance becomes zero, so no charging is needed",
+"It turns on only at high supply voltage, avoiding errors"
 ],
-"explanation": "Answer explanation\nWith a smaller swing, current rises more steeply near the threshold voltage, so the transistor switches faster. This improves power efficiency and helps optimize device performance.\n\nWhy the others are wrong\n· Option 1: A smaller swing improves power efficiency and reduces power consumption.\n· Option 3: A smaller swing speeds up response and improves performance.\n· Option 4: A smaller swing doesn't lower the threshold voltage.\n\n💡 Key point: A smaller swing means faster switching and better power efficiency."
+"explanation": "Answer explanation\nWith a steep current transition the threshold can be lowered at the same off-current, allowing a lower supply voltage and less dynamic power.\n\nWhy the others are wrong\n· Option 1: On-resistance remains regardless of swing.\n· Option 3: The gate must still be charged.\n· Option 4: A small swing actually helps switching at low voltage.\n\n💡 Key point: Small SS, low VDD, low power."
 },
 {
-"id": "Q-0620fd5c",
-"_h": "07ee2ae3",
-"question": "What happens when the subthreshold swing gets smaller?",
+"id": "Q-de45da22",
+"_h": "268a4219",
+"question": "Why is it hard for a conventional MOSFET to get below about 60 mV/dec swing at room temperature?",
 "options": [
-"The transistor consumes more power.",
-"The transistor switches faster, improving power efficiency.",
-"The device responds more slowly, hurting overall performance.",
-"The threshold voltage drops so low that the device stops working."
+"The band gap of silicon is fixed at exactly 60 meV",
+"Carriers cross the barrier following a thermal energy spread",
+"No gate voltage smaller than 60 mV can ever be produced",
+"Power supply circuits can hardly exceed 60% efficiency"
 ],
-"explanation": "Answer explanation\nWith a smaller swing, current rises more steeply near the threshold voltage, so the transistor switches faster. This improves power efficiency and helps optimize device performance.\n\nWhy the others are wrong\n· Option 1: A smaller swing improves power efficiency and reduces power consumption.\n· Option 3: A smaller swing speeds up response and improves performance.\n· Option 4: A smaller swing doesn't lower the threshold voltage.\n\n💡 Key point: A smaller swing means faster switching and better power efficiency."
+"explanation": "Answer explanation\nSubthreshold current comes from carriers thermally crossing the barrier. Even ideally the limit is (kT/q)·ln10, about 60 mV/dec at room temperature. Tunnel FETs and others aim to avoid it.\n\nWhy the others are wrong\n· Option 1: The silicon band gap is about 1.12 eV.\n· Option 3: Smaller voltages are possible.\n· Option 4: Supply efficiency is unrelated.\n\n💡 Key point: Thermal limit: about 60 mV/dec."
 },
 {
 "id": "Q-b74e5802",
@@ -457,15 +457,15 @@
 },
 {
 "id": "Q-be92108e",
-"_h": "fa7b3e16",
-"question": "After an anneal, a wafer's electrical characteristics have degraded. What problem can occur if you then try high-temperature processing with RTP?",
+"_h": "39e3c1da",
+"question": "A shallow junction is needed, but a long furnace anneal made it deeper than target. What is the best action?",
 "options": [
-"The wafer's surface condition will improve.",
-"The wafer can suffer thermal damage.",
-"The wafer's electrical characteristics will recover.",
-"Additional defects will certainly form in the wafer."
+"Extend the furnace anneal to spread the dopants evenly",
+"Use RTP to activate with brief heating and less diffusion",
+"Skip annealing and use the wafer in the as-implanted state",
+"Raise implant energy so the dopants are placed deeper"
 ],
-"explanation": "Answer explanation\nRTP causes rapid temperature changes in a short time, so it can add further damage to a wafer already under thermal stress. Care is needed when using it.\n\nWhy the others are wrong\n· Option 1: This overlooks that RTP's thermal damage could lead to the opposite of a better surface.\n· Option 3: This wrongly expects RTP to restore the electrical characteristics.\n· Option 4: This wrongly assumes RTP will definitely create new defects.\n\n💡 Key point: RTP can cause thermal damage, so apply it carefully."
+"explanation": "Answer explanation\nDiffusion depth grows with temperature and time. RTP uses seconds-long high-temperature treatment to activate dopants while limiting their movement.\n\nWhy the others are wrong\n· Option 1: Longer time means more diffusion and a deeper junction.\n· Option 3: Damage is not repaired and dopants are not activated.\n· Option 4: That starts deeper, the opposite of the goal.\n\n💡 Key point: Shallow junction = short, fast anneal."
 },
 {
 "id": "Q-cee32ee6",
@@ -541,27 +541,27 @@
 },
 {
 "id": "Q-d2a154c6",
-"_h": "bc6ef5cc",
+"_h": "0b6866aa",
 "question": "What is the structural feature of 3D NAND?",
 "options": [
-"3D NAND has no charge-storage element at all.",
-"3D NAND is designed with cells laid out on a flat plane.",
-"3D NAND has no electrical interference between cells.",
-"3D NAND stacks cells vertically in many layers."
+"Memory cells stay in one plane and shrink only in line width",
+"Each cell has a capacitor that is refreshed periodically",
+"Each cell uses six transistors to hold on to its value",
+"Memory cells are stacked vertically in many layers for density"
 ],
-"explanation": "Answer explanation\n3D NAND stacks cells vertically to use space efficiently and increase storage capacity. This is the key difference from conventional 2D NAND: the stacked structure delivers high-density memory.\n\nWhy the others are wrong\n· Option 1: This denies the charge-storage element (floating gate or charge trap) that every 3D NAND cell relies on.\n· Option 2: This misunderstands 3D NAND's basic structure by describing a planar layout.\n· Option 3: This oversimplifies 3D NAND's design and ignores cell-to-cell interference.\n\n💡 Key point: 3D NAND stacks cells vertically."
+"explanation": "Answer explanation\nInstead of shrinking line width further, 3D NAND stacks cells upward. Many products use charge-trap (CTF) cells and some use floating gates.\n\nWhy the others are wrong\n· Option 1: That is planar (2D) NAND.\n· Option 2: That is DRAM.\n· Option 3: That is SRAM.\n\n💡 Key point: 3D NAND grows up, not sideways."
 },
 {
 "id": "Q-bd24a7a0",
-"_h": "3fb39b51",
-"question": "In a chipmaking process, pattern transfer was incomplete, and as a result the wafer's electrical characteristics degraded. What is the most likely cause?",
+"_h": "f49618b9",
+"question": "After developing positive resist, lines across the whole wafer are wider than designed. Focus and mask are normal. What is the most likely cause?",
 "options": [
-"Quality loss from poor photoresist thickness uniformity.",
-"The wrong light wavelength was chosen for exposure.",
-"A chemical imbalance during development.",
-"A pattern-transfer error caused by insufficient exposure tool resolution."
+"Overexposure dissolved even more of the line edges",
+"Too long a development dissolved excessive resist",
+"The ashing step that strips resist ran far too long",
+"Underexposure left resist at the line edges undissolved"
 ],
-"explanation": "Answer explanation\nThe exposure tool's resolution fell short, so the pattern wasn't transferred accurately and electrical characteristics degraded. Insufficient resolution leads to failures in forming fine patterns, and in photolithography theory, resolution depends on tool performance.\n\nWhy the others are wrong\n· Option 1: Photoresist thickness uniformity matters, but it isn't the direct cause of the pattern-transfer error.\n· Option 2: Wavelength choice can have an effect, but the direct cause of the transfer error is the tool's resolution.\n· Option 3: Development comes after the pattern is exposed and has little to do with the transfer error.\n\n💡 Key point: Exposure tool resolution is the key factor in how accurately patterns transfer."
+"explanation": "Answer explanation\nPositive resist dissolves where exposed. With too little dose the edges stay and lines come out wide; too short a development acts similarly.\n\nWhy the others are wrong\n· Option 1: Overexposing positive resist narrows the remaining lines.\n· Option 2: Overdevelopment also narrows the lines.\n· Option 3: Ashing removes resist, so lines would not widen.\n\n💡 Key point: Positive resist: underexposed means wider lines."
 },
 {
 "id": "Q-5559a034",
@@ -577,15 +577,15 @@
 },
 {
 "id": "Q-7a26d8a1",
-"_h": "b9301473",
-"question": "What is the most reasonable cause of degraded pattern resolution in photolithography?",
+"_h": "0daadb1a",
+"question": "Which change helps resolve smaller line widths in lithography?",
 "options": [
-"Degraded exposure tool performance can reduce resolution.",
-"Resist that's too thick can lower pattern resolution.",
-"The light wavelength used is too short, lowering resolution.",
-"The work environment is too hot, lowering resolution."
+"Shorten the exposure wavelength or raise the lens NA",
+"Lengthen the exposure wavelength or lower the lens NA",
+"Coat much thicker resist to raise the aspect ratio",
+"Enlarge the wafer to expose more area in one shot"
 ],
-"explanation": "Answer explanation\nExposure tool performance directly affects resolution. When the tool's precision is low, the smallest printable line width gets larger, and resolution degrades as a result.\n\nWhy the others are wrong\n· Option 2: Resist thickness affects pattern formation, but it isn't the direct cause of degraded resolution.\n· Option 3: A shorter wavelength actually improves resolution, so this claim has no basis.\n· Option 4: Temperature relates to pattern formation, but it isn't the direct cause of degraded resolution.\n\n💡 Key point: Look to tool performance for the cause of degraded resolution."
+"explanation": "Answer explanation\nBy the Rayleigh criterion the minimum width is k1·λ/NA. A shorter wavelength or higher numerical aperture prints smaller features, at the cost of depth of focus.\n\nWhy the others are wrong\n· Option 2: Both changes enlarge the minimum line width.\n· Option 3: Thick resist hurts resolution and pattern collapse.\n· Option 4: Wafer size does not set resolution.\n\n💡 Key point: CD = k1·λ/NA."
 },
 {
 "id": "Q-0ffd91bf",
@@ -625,27 +625,27 @@
 },
 {
 "id": "Q-c762adb9",
-"_h": "e737c082",
-"question": "Pattern distortion has been getting worse in recent chipmaking processes. What is the main cause?",
+"_h": "f78068e5",
+"question": "A mask drawn exactly like the design prints shortened line ends and rounded corners on the wafer. What is the best remedy?",
 "options": [
-"A quality problem with the resist material.",
-"OPC wasn't adequately reflected in the design.",
-"Resolution enhancement techniques weren't applied effectively.",
-"Process variability causes distortion when printing very fine patterns."
+"Switch to a longer exposure wavelength to cut diffraction",
+"Coat much thicker resist so that corners come out sharp",
+"Etch longer to carve the rounded corners back to square",
+"Compute optical proximity effects and pre-correct the mask"
 ],
-"explanation": "Answer explanation\nThis accurately describes the problem seen in current processes. Process variability can cause distortion in fine patterns, which has a big impact on chip performance, so variability must be managed.\n\nWhy the others are wrong\n· Option 1: Resist quality matters, but process variability is the bigger cause of pattern distortion.\n· Option 2: Even with OPC applied well, variability can still cause pattern distortion.\n· Option 3: Resolution enhancement helps shrink patterns, but it isn't the main reason variability causes problems.\n\n💡 Key point: The main cause of pattern distortion is process variability."
+"explanation": "Answer explanation\nFine patterns distort through diffraction and neighboring features. OPC adds serifs, hammerheads and similar shapes so the intended pattern prints.\n\nWhy the others are wrong\n· Option 1: A longer wavelength increases diffraction effects.\n· Option 2: Thick resist hurts fine-pattern resolution.\n· Option 3: Longer etching does not restore the design shape.\n\n💡 Key point: OPC draws the correction in advance."
 },
 {
 "id": "Q-c5fe7de8",
-"_h": "9cc4c0a7",
-"question": "What is the role of OPC?",
+"_h": "1fad529c",
+"question": "What does OPC (optical proximity correction) do?",
 "options": [
-"It reduces the computation needed when designing patterns.",
-"It focuses on improving the device's overall performance.",
-"It raises pattern resolution so smaller patterns can be made.",
-"It corrects pattern distortion so the designed pattern transfers accurately."
+"Swaps the exposure light source for a shorter wavelength",
+"Fills the lens-to-wafer gap with liquid to raise the NA",
+"Splits one layer into two exposures and two etch steps",
+"Predicts printing distortion and reshapes the mask in advance"
 ],
-"explanation": "Answer explanation\nThis describes OPC's actual role: correcting pattern distortion so the pattern actually printed matches the design. It's a very important part of chipmaking.\n\nWhy the others are wrong\n· Option 1: OPC actually requires heavy computation, so it has nothing to do with reducing it.\n· Option 2: OPC focuses on pattern accuracy and isn't directly about overall performance.\n· Option 3: OPC isn't a technique for raising resolution; it corrects distortion in existing patterns.\n\n💡 Key point: OPC corrects pattern distortion to help patterns transfer accurately."
+"explanation": "Answer explanation\nOPC is a resolution enhancement technique that modifies mask shapes using optical models or rules so the wafer matches the design.\n\nWhy the others are wrong\n· Option 1: Changing the source is not OPC.\n· Option 2: That is immersion lithography.\n· Option 3: That is multi-patterning.\n\n💡 Key point: OPC fixes the mask."
 },
 {
 "id": "Q-b3c83868",
@@ -661,15 +661,15 @@
 },
 {
 "id": "Q-92356eae",
-"_h": "57b1eecd",
-"question": "After wafer cleaning, the cleaning solution's concentration dropped during processing, and contaminants remained at the next step. What is the most likely cause?",
+"_h": "f530cc17",
+"question": "Metal ion contamination remains after RCA cleaning, while the SC1 step was normal. What should be checked first?",
 "options": [
-"The temperature was too high.",
-"The SC2 step was skipped during cleaning.",
-"The cleaning time was too short.",
-"The cleaning solution wasn't recirculated enough."
+"The color of the plain-water rinse that contains no NH₄OH",
+"The spin speed setting of the photoresist coating track",
+"The wear of the dicing blade used to cut the finished wafer",
+"Concentration, temperature and time of the HCl–H₂O₂ SC2 step"
 ],
-"explanation": "Answer explanation\nGetting the most out of a cleaning solution requires proper recirculation. When concentration drops, contaminant removal becomes less effective, leaving residual contamination behind.\n\nWhy the others are wrong\n· Option 1: Higher temperature boosts cleaning, but it isn't related to the concentration drop.\n· Option 2: The scenario assumes all cleaning steps were carried out, so skipping SC2 isn't the cause.\n· Option 3: A shorter cleaning time can make contaminant removal harder, but it doesn't explain the concentration drop.\n\n💡 Key point: Insufficient recirculation of the cleaning solution reduces contaminant removal."
+"explanation": "Answer explanation\nIn RCA cleaning SC1 mainly removes particles and organics and SC2 removes metal ions. Check bath concentration, temperature, time and replacement cycle.\n\nWhy the others are wrong\n· Option 1: Water color is not a control item, and metals are removed by SC2.\n· Option 2: It is not directly related to metals left after cleaning.\n· Option 3: Dicing happens much later.\n\n💡 Key point: SC1 = particles and organics, SC2 = metals."
 },
 {
 "id": "Q-ed2e4dd2",
@@ -685,39 +685,39 @@
 },
 {
 "id": "Q-3e7a7c63",
-"_h": "36dca75a",
-"question": "What is the main purpose of the SC1 step in RCA cleaning?",
+"_h": "d05c3b63",
+"question": "What is the main purpose of the SC1 (NH₄OH·H₂O₂·H₂O) step in RCA cleaning?",
 "options": [
-"To remove one specific contaminant.",
-"To remove the silicon oxide layer from the wafer surface.",
-"To wash the wafer surface with an alkaline solution.",
-"To remove organics and some metal contamination."
+"Strip all of the native oxide using hydrofluoric acid",
+"Mainly remove metal ions such as alkali metal species",
+"Burn off thick photoresist layers with an oxygen plasma",
+"Remove particles and organic contaminants from the surface"
 ],
-"explanation": "Answer explanation\nThis accurately describes SC1's purpose. The step uses specific chemicals to remove organic and metal contamination from the wafer, which helps reduce defect rates in later steps.\n\nWhy the others are wrong\n· Option 1: SC1 targets organics and some metals, not just one specific contaminant, and it doesn't remove everything.\n· Option 2: SC1 isn't for removing silicon oxide; that's done in the HF step.\n· Option 3: This describes the nature of the chemical used, not the purpose of the cleaning.\n\n💡 Key point: The SC1 step focuses on removing organics and metal contamination."
+"explanation": "Answer explanation\nSC1 combines oxidation by peroxide and etching by ammonia to break down organics and lift particles.\n\nWhy the others are wrong\n· Option 1: Native oxide removal is the DHF step.\n· Option 2: Metal ions are mainly removed by HCl-based SC2.\n· Option 3: That is ashing.\n\n💡 Key point: SC1 = particles and organics."
 },
 {
 "id": "Q-eaa1e37c",
-"_h": "c8e5ae2f",
-"question": "What is the difference between the Czochralski process and magnetic Czochralski (MCZ)?",
+"_h": "daf9b364",
+"question": "Compared with ordinary Czochralski (CZ), what is the key point of magnetic CZ (MCZ)?",
 "options": [
-"MCZ makes crystal diameter easier to control.",
-"MCZ is cheaper to run.",
-"MCZ uses a magnetic field to suppress the spread of impurities.",
-"MCZ is faster."
+"It melts silicon by magnetism and removes the crucible",
+"It freezes the melt rapidly into a polycrystalline ingot",
+"It damps melt convection to control the oxygen concentration",
+"It grows along the field without needing any seed crystal"
 ],
-"explanation": "Answer explanation\nMCZ uses a magnetic field to control flow in the molten silicon, suppressing the spread of impurities and improving crystal quality. This is the key difference from the traditional Czochralski process.\n\nWhy the others are wrong\n· Option 1: Diameter control is an important variable in both processes, and MCZ doesn't make it easier.\n· Option 2: MCZ is a more advanced technique, so costs can actually go up.\n· Option 4: Speed isn't the difference; MCZ focuses on improving quality.\n\n💡 Key point: MCZ is a quality-improvement technique that uses a magnetic field."
+"explanation": "Answer explanation\nConductive molten silicon flows less in a magnetic field. Weaker convection makes oxygen from the quartz crucible and temperature fluctuations easier to control.\n\nWhy the others are wrong\n· Option 1: MCZ still uses a crucible; the crucible-free method is float zone.\n· Option 2: MCZ also grows single crystals.\n· Option 4: MCZ still needs a seed.\n\n💡 Key point: MCZ: less convection, controlled oxygen."
 },
 {
 "id": "Q-8aeacb30",
-"_h": "692078dd",
-"question": "Wafers from a Czochralski process are showing weakened mechanical strength. What is the most likely cause?",
+"_h": "a4c8c6ed",
+"question": "Slip dislocations appeared during cooling of a Czochralski-grown crystal. What is the most likely cause?",
 "options": [
-"A physical defect called slip lines formed.",
-"The crystal grew too large and became weaker.",
-"High impurity concentration weakened the wafer.",
-"The temperature got too high and weakened it."
+"Crystal planes slid under thermal stress from large gradients",
+"The crystal cooled so evenly that all stress disappeared",
+"Photoresist was not coated evenly on the ingot surface",
+"Molding pressure was too high when packaging the wafer"
 ],
-"explanation": "Answer explanation\nSlip lines are physical defects that form during crystal growth and weaken the wafer mechanically. They come from poor control of temperature and pull rate and can cause problems in later steps.\n\nWhy the others are wrong\n· Option 2: Crystal size has no direct correlation with mechanical strength.\n· Option 3: Impurity concentration can cause defects, but it isn't what produces slip lines here.\n· Option 4: High temperature can cause defects, but here the main effect comes from slip lines.\n\n💡 Key point: Slip lines are a major cause of weakened wafers."
+"explanation": "Answer explanation\nA large temperature difference across the crystal creates thermal stress. Beyond a critical value, crystal planes slip and form dislocations, hurting strength and yield.\n\nWhy the others are wrong\n· Option 2: Without stress, slip is unlikely.\n· Option 3: No photoresist is used during crystal growth.\n· Option 4: Packaging is far later than crystal growth.\n\n💡 Key point: Steep gradient, thermal stress, slip."
 },
 {
 "id": "Q-e15db55a",
@@ -769,15 +769,15 @@
 },
 {
 "id": "Q-d67eee9a",
-"_h": "3795fefc",
-"question": "A MOSFET's threshold voltage has drifted due to process variation, and now current flows even when the transistor should be off. What is the most appropriate action in this situation?",
+"_h": "4b51d994",
+"question": "An NMOS has a threshold voltage above target and too little on-current. What is the best action?",
 "options": [
-"Raise the channel doping further to increase the threshold voltage.",
-"Design a temperature-compensation circuit to remove the effect of temperature changes.",
-"Change the transistor design to lower the threshold voltage.",
-"Keep the gate oxide thickness uniform to stabilize the threshold voltage."
+"Add more channel doping to raise the threshold further",
+"Thicken the gate oxide to weaken the gate coupling",
+"Lengthen the channel so current travels a longer path",
+"Lower the threshold-adjust implant to reduce channel doping"
 ],
-"explanation": "Answer explanation\nKeeping gate oxide thickness uniform minimizes threshold-voltage variation and keeps the transistor working properly. It's tied to precise process control and improves reliability by reducing threshold-voltage drift.\n\nWhy the others are wrong\n· Option 1: Simply adding more doping doesn't address the variation itself and can push the threshold off target in the other direction.\n· Option 2: A temperature-compensation circuit may help temporarily, but it doesn't solve the underlying threshold-voltage stability problem.\n· Option 3: A design change is a complex process, and simply lowering the threshold voltage would make the off-state leakage worse.\n\n💡 Key point: Uniform gate oxide thickness is key to a stable threshold voltage."
+"explanation": "Answer explanation\nIn an NMOS, more p-type channel doping raises the threshold voltage. If it is above target, reduce the threshold-adjust implant.\n\nWhy the others are wrong\n· Option 1: A higher threshold cuts current even more.\n· Option 2: A thicker oxide raises the threshold and lowers current.\n· Option 3: A longer channel reduces drive current.\n\n💡 Key point: Less channel doping, lower NMOS Vth."
 },
 {
 "id": "Q-c839aa0f",
@@ -913,15 +913,15 @@
 },
 {
 "id": "Q-e55857d9",
-"_h": "bc82c4ee",
-"question": "In PVD, what problem can occur if the vaporization step that forms the thin film proceeds too quickly?",
+"_h": "c0018ede",
+"question": "A sputtered metal film is thick at the wafer center and thin at the edge. What is the best action?",
 "options": [
-"The deposition rate increases.",
-"Particle contamination forms on the substrate surface.",
-"The film comes out with non-uniform thickness.",
-"The film's crystallinity improves."
+"Only deposit longer so the edge fills in by itself",
+"Vent to atmosphere and deposit there to scatter atoms",
+"Adjust target distance, magnet layout and wafer rotation",
+"Just keep the wafer cold to stop center deposition"
 ],
-"explanation": "Answer explanation\nConverting material too quickly during vaporization can disrupt uniform deposition, leaving the film with uneven thickness. Given how PVD works, the vaporized material doesn't condense evenly.\n\nWhy the others are wrong\n· Option 1: A fast vaporization step isn't the same as a higher deposition rate here; this comes from a misunderstanding.\n· Option 2: Particle contamination relates mainly to environmental factors and isn't directly tied to vaporization speed.\n· Option 4: Vaporizing too fast can actually degrade crystallinity, so this reasoning is wrong.\n\n💡 Key point: The speed of the vaporization step directly affects film uniformity."
+"explanation": "Answer explanation\nSputtered film distribution depends on the target erosion profile, target-to-wafer distance and pressure. Tune these to even out the rate across the wafer.\n\nWhy the others are wrong\n· Option 1: The ratio of rates by position stays the same.\n· Option 2: Sputtering does not work properly at atmospheric pressure.\n· Option 4: Cooling does not stop deposition at the center.\n\n💡 Key point: Uniformity: distance, magnets, rotation, pressure."
 },
 {
 "id": "Q-8b7195e8",
@@ -1033,15 +1033,15 @@
 },
 {
 "id": "Q-a7a4c89e",
-"_h": "bb7e60ca",
-"question": "What is the main cause of bowing?",
+"_h": "05ce794d",
+"question": "In deep-hole dry etching, what mainly causes bowing, where the middle of the sidewall bulges outward?",
 "options": [
-"Bowing occurs mainly in wet etching.",
-"Non-uniform ion and plasma bombardment.",
-"Bowing is determined solely by the type of etch gas.",
-"Bowing comes from insufficient trench depth."
+"All ions travel perfectly vertically and hit only the bottom",
+"Ions deflected off course strike and etch the middle sidewall",
+"Sidewall passivation grows too thick and widens the hole",
+"Photoresist swells inside the hole after etching ends"
 ],
-"explanation": "Answer explanation\nBowing is sidewall deformation caused by non-uniform bombardment from ions and plasma. Its cause is tied to the nature of the etch process.\n\nWhy the others are wrong\n· Option 1: Bowing occurs mainly in dry etching, so this is a misunderstanding.\n· Option 3: Etch gas matters too, but non-uniform ion and plasma bombardment is the main cause.\n· Option 4: Trench depth isn't the direct cause; non-uniform bombardment is.\n\n💡 Key point: Bowing comes from non-uniform ion and plasma bombardment."
+"explanation": "Answer explanation\nIons scattered at mask corners or bent by charging hit the sidewall. With weak passivation that region is carved out. Tune pressure, bias and polymerizing gas.\n\nWhy the others are wrong\n· Option 1: Perfectly vertical ions barely etch the sidewall.\n· Option 3: Thick passivation reduces sidewall etching.\n· Option 4: Bowing is not caused by swelling resist.\n\n💡 Key point: Bowing = deflected ions plus weak passivation."
 },
 {
 "id": "Q-4d042c4d",
@@ -1069,27 +1069,27 @@
 },
 {
 "id": "Q-c7286d46",
-"_h": "a99b0b39",
-"question": "What is the most reasonable cause of bonding failures in wire bonding?",
+"_h": "4cc567c8",
+"question": "Wire bonding temperature, force and ultrasonic settings are normal, yet bonds lift easily in one lot. What should be suspected first?",
 "options": [
-"The wire material isn't suitable, making the bond unstable.",
-"Contamination on the bond pad prevents a proper bond.",
-"The bonding pressure is set incorrectly.",
-"Excessive bonding temperature damages the wire."
+"A slightly different mold compound color from earlier lots",
+"Contaminated or oxidized pads keeping the metals from contact",
+"A new format for the lot number marked on the package",
+"A new tray specification for packing finished products"
 ],
-"explanation": "Answer explanation\nThis points to pad contamination, one of the main causes of bonding failure. As the theory explains, it strongly affects bond strength and the reliability of the bonding process.\n\nWhy the others are wrong\n· Option 1: Material issues can matter, but contamination is more directly linked to bonding failures.\n· Option 3: Pressure can matter, but contamination is the most important factor.\n· Option 4: This is about damage, but the direct cause of bonding failure is contamination.\n\n💡 Key point: Bonding failures mainly come from pad contamination."
+"explanation": "Answer explanation\nA bond forms when clean metal surfaces diffuse and join. Residue, oxide or fluorine on pads weakens bonds even with normal settings.\n\nWhy the others are wrong\n· Option 1: Molding comes after bonding and color is unrelated.\n· Option 3: Marking does not affect bond strength.\n· Option 4: Packing has no part in forming the bond interface.\n\n💡 Key point: Settings fine? Check the surface."
 },
 {
 "id": "Q-7a6d61bd",
-"_h": "725e2258",
+"_h": "30dd6d33",
 "question": "What is the basic principle of wire bonding?",
 "options": [
-"Connecting the chip and package with thin metal wires.",
-"Improving the chip's performance through the package leads.",
-"Connecting the chip's electrodes directly to external circuits.",
-"A process that joins the chip's electrodes to each other."
+"Attach thin metal wire to pad and lead with heat, force, ultrasound",
+"Melt solder bumps on the pads and flip the chip onto the board",
+"Drill through silicon, fill with copper and join stacked chips",
+"Encase the chip in resin that carries current to the terminals"
 ],
-"explanation": "Answer explanation\nThis accurately defines wire bonding: the basic way to connect a chip to its package so signals can pass to and from the outside, matching the core idea in the theory article.\n\nWhy the others are wrong\n· Option 2: This misreads the purpose; bonding is about making connections for electrical signals, not boosting performance.\n· Option 3: This misinterprets the method; wire bonding connects through wires, not directly.\n· Option 4: This misunderstands the electrodes' role; wire bonding connects the chip to the outside, not electrodes to each other.\n\n💡 Key point: Wire bonding is the basic way to connect a chip to its package."
+"explanation": "Answer explanation\nWire bonding joins the two ends of a thin gold or copper wire to a chip pad and a substrate or leadframe terminal.\n\nWhy the others are wrong\n· Option 2: That is flip-chip bonding.\n· Option 3: That is TSV.\n· Option 4: Resin is an insulator; that describes molding.\n\n💡 Key point: Wire bonding connects with a wire."
 },
 {
 "id": "Q-bebb0c31",
@@ -1117,27 +1117,27 @@
 },
 {
 "id": "Q-02337b53",
-"_h": "fc1cfbef",
-"question": "What is the most reasonable cause of leakage current?",
+"_h": "390e5cb9",
+"question": "What directly causes leakage current through the gate in scaled devices?",
 "options": [
-"The device voltage gets too high.",
-"The device is designed so no current flows when it's off.",
-"A thinner gate oxide lets electrons tunnel through.",
-"Rising temperature increases carrier concentration in the semiconductor."
+"A thicker oxide makes it easier for electrons to cross",
+"A high-k film with more physical thickness causes it",
+"A very thin oxide lets electrons tunnel through it",
+"A lower gate voltage makes the oxide field very strong"
 ],
-"explanation": "Answer explanation\nWhen gate oxide thickness decreases, electrons tunnel through and leakage current increases. This is closely tied to how devices are designed and operate.\n\nWhy the others are wrong\n· Option 1: Higher voltage can increase leakage, but it isn't the underlying cause.\n· Option 2: Being designed to block current when off doesn't explain why leakage occurs.\n· Option 4: Temperature affects leakage, but it isn't the root mechanism itself.\n\n💡 Key point: A thin gate oxide increases leakage current."
+"explanation": "Answer explanation\nWhen the oxide is only a few nm or less, electrons tunnel through the barrier. High-k materials give the same capacitance with a thicker film and reduce it.\n\nWhy the others are wrong\n· Option 1: Thicker films reduce tunneling.\n· Option 2: More physical thickness reduces gate leakage.\n· Option 4: A lower voltage weakens the field.\n\n💡 Key point: Thin film tunnels; high-k is the fix."
 },
 {
 "id": "Q-61bee976",
-"_h": "6b592f86",
-"question": "A defect occurred in a chip, and repair was completed, but performance didn't fully recover. What is the most likely cause?",
+"_h": "27e310ea",
+"question": "An attempt to repair defective cells in a memory chip failed to save it. What is the most likely cause?",
 "options": [
-"The technician performing the repair lacked experience.",
-"Additional defects created during repair degraded performance.",
-"Durability problems after repair lowered performance.",
-"Limits of the repair technology kept performance from fully recovering."
+"So many spares were left that no address could be chosen",
+"There was only one defect, so it could not be repaired",
+"Faint package marking made it impossible to swap cells",
+"The defects exceeded what the spare cells could replace"
 ],
-"explanation": "Answer explanation\nRepair technology can have limits in fixing defects. Depending on the defect type and the nature of the repair method, recovery may be limited, as the theory clearly explains.\n\nWhy the others are wrong\n· Option 1: Repair may be complex, but the core issue is the limits of the technology itself.\n· Option 2: New defects after repair are possible, but the main cause is the limits of repair technology.\n· Option 3: Post-repair durability can be an issue, but the limit on recovery comes mainly from the repair technology.\n\n💡 Key point: Repair success depends on the repair technology and the nature of the defect."
+"explanation": "Answer explanation\nRepair remaps defective addresses to spare rows or columns. Too many defects, or defects in places such as peripheral circuits that cannot be replaced, cannot be saved.\n\nWhy the others are wrong\n· Option 1: More spares give more room for replacement.\n· Option 2: Single-cell failures are classic repair targets.\n· Option 3: Marking has nothing to do with cell replacement.\n\n💡 Key point: Repair works only within the spares."
 },
 {
 "id": "Q-950fcb20",
@@ -1417,15 +1417,15 @@
 },
 {
 "id": "Q-a5c4fde2",
-"_h": "dd0264d8",
-"question": "A mobile device using SRAM is suffering performance problems because of standby power. What is the most appropriate action?",
+"_h": "e6b84350",
+"question": "SRAM standby power is high in a mobile SoC. What is the best action?",
 "options": [
-"Optimize the circuit at the design stage with minimal standby power in mind.",
-"Switch from SRAM to DRAM.",
-"Make the SRAM transistors larger to improve performance.",
-"Design the device to operate in a cooler environment."
+"Power off idle blocks or lower them to a retention voltage",
+"Enlarge every SRAM transistor to raise its drive current",
+"Set the SRAM refresh interval far longer than it is now",
+"Raise the supply voltage to hold stored values more firmly"
 ],
-"explanation": "Answer explanation\nReducing standby power lowers overall power consumption and improves performance. Minimizing standby power in circuit design is an effective solution.\n\nWhy the others are wrong\n· Option 2: DRAM can't replace SRAM's advantages in speed and data retention.\n· Option 3: Larger transistors reduce cell density and can hurt performance.\n· Option 4: Temperature control can be part of the solution, but cutting standby power is more effective.\n\n💡 Key point: Minimizing standby power is essential to better SRAM performance."
+"explanation": "Answer explanation\nSRAM standby power is mostly leakage. Power-gate blocks whose data can be lost and lower the others to a data-retention voltage.\n\nWhy the others are wrong\n· Option 2: Larger transistors leak more and take more area.\n· Option 3: SRAM is not refreshed.\n· Option 4: A higher voltage increases leakage power.\n\n💡 Key point: Gate what you can drop; lower what you keep."
 },
 {
 "id": "Q-9f7cf4cd",
