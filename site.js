@@ -890,7 +890,7 @@
         if (category === ADV_CAT) {
           const n = allTheories.filter(t => t.category === category && t.subject === sub).length, fld = !!JOB_CFG[sub], fN = fld ? jobTotal(sub) : 0;
           btn.className = 'adv-sub'; btn.onclick = () => navTo('view-learning', { level: 'subject', category: category, subject: sub });
-          btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">▣</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>FOLDER<span class="pm-lk">${fld ? '무료 · 토큰' : ico('lock') + ' 토큰 해금'}</span></span><h3>${escH(sub)}</h3><p>${fld ? JOB_CFG[sub].folder : '장비마다 개요 · 구조 · 레시피 · 트러블슈팅을 한 편에 담았어요.'}</p></div><span class="adv-folder-n">${fld ? (n ? `${n}/${fN}편 →` : '준비 중 →') : `${n}편 →`}</span>`;
+          btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">📂</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>FOLDER<span class="pm-lk">${fld ? '무료 · 토큰' : ico('lock') + ' 토큰 해금'}</span></span><h3>${escH(sub)}</h3><p>${fld ? JOB_CFG[sub].folder : '장비마다 개요 · 구조 · 레시피 · 트러블슈팅을 한 편에 담았어요.'}</p></div><span class="adv-folder-n">${fld ? (n ? `${n}/${fN}편 →` : '준비 중 →') : `${n}편 →`}</span>`;
           container.appendChild(btn); return;
         }
         btn.className = "group bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 hover:border-indigo-400 dark:hover:border-[#67e8f9] hover:shadow-md p-5 rounded-2xl text-left transition flex items-center gap-4 shadow-sm";
@@ -13361,7 +13361,7 @@
         stop: '<polygon points="-6,-11 6,-11 11,-6 11,6 6,11 -6,11 -11,6 -11,-6" style="fill:#ef4444;fill-opacity:.88;stroke:#7f1d1d;stroke-width:1.2"/><path d="M-6 0 H6" style="stroke:#fff;stroke-width:3;stroke-linecap:round"/>',
         eye: `<path d="M-12 0 Q0 -10 12 0 Q0 10 -12 0 Z" style="fill:#f1f5f9;stroke:${C.eq};stroke-width:1.4"/><circle cx="0" cy="0" r="3.6" style="fill:${C.eq}"/>`,
         note: '<rect x="-10" y="-11" width="20" height="24" rx="2.5" style="fill:#f1f5f9;stroke:#475569;stroke-width:1.3"/><path d="M-6 -4 H6 M-6 1 H6 M-6 6 H2" style="stroke:#64748b;stroke-width:1.4"/>',
-        gear: '<circle cx="0" cy="0" r="6.5" style="fill:none;stroke:#94a3b8;stroke-width:4"/><path d="M0 -12 V-8 M0 8 V12 M-12 0 H-8 M8 0 H12 M-8.5 -8.5 L-5.7 -5.7 M5.7 5.7 L8.5 8.5 M8.5 -8.5 L5.7 -5.7 M-5.7 5.7 L-8.5 8.5" style="stroke:#94a3b8;stroke-width:3;stroke-linecap:round"/>',
+        gear: '<circle cx="12" cy="12" r="3"/><path d="M10.3 3h3.4l.5 2.4 1.7 1 2.3-.8 1.7 3-1.8 1.6v2l1.8 1.6-1.7 3-2.3-.8-1.7 1-.5 2.4h-3.4l-.5-2.4-1.7-1-2.3.8-1.7-3 1.8-1.6v-2L4.1 8.6l1.7-3 2.3.8 1.7-1z"/>',
         wafer: '<circle cx="0" cy="0" r="9.5" style="fill:#cbd5e1;stroke:#64748b;stroke-width:1.4"/><path d="M-9.5 0 H-6.6" style="stroke:#64748b;stroke-width:1.6"/><circle cx="2" cy="-1" r="3" style="fill:#94a3b8;fill-opacity:.55"/>',
         phone: '<rect x="-6.5" y="-11" width="13" height="22" rx="3" style="fill:#f1f5f9;stroke:#475569;stroke-width:1.4"/><path d="M-3 -7 H3" style="stroke:#94a3b8;stroke-width:1.2"/><circle cx="0" cy="7" r="1.5" style="fill:#64748b"/>',
         flow: '<rect x="-11" y="-6" width="14" height="12" rx="2" style="fill:#bbf7d0;stroke:#15803d;stroke-width:1.3"/><path d="M5 0 H12" style="stroke:#15803d;stroke-width:2;stroke-linecap:round"/><polygon points="14,0 9,-3.4 9,3.4" style="fill:#15803d"/>',
@@ -19254,7 +19254,7 @@
           <h3 class="mb-4 font-bold dark:text-white">${q.question}</h3>
           <button data-toggle="ans-${escH(q.id)}" class="w-full bg-slate-100 dark:bg-[#0a1020] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 py-2 rounded-lg text-sm font-bold">해설 보기 ↕</button>
           <div id="ans-${escH(q.id)}" class="hidden mt-3">${explainHtml(q, -1, true)}${theoryLinkHtml(q)}</div>
-          ${noteTab === 'wrong' ? `<textarea data-memo="${escH(q.id)}" rows="2" maxlength="300" placeholder="✏️ 나만의 메모 (헷갈린 이유, 외울 포인트…)" class="w-full mt-3 bg-slate-50 dark:bg-[#0a1020] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 rounded-lg p-3 text-sm outline-none focus:border-amber-400">${escH(n.memo || '')}</textarea>` : ''}`;
+          ${noteTab === 'wrong' ? `<textarea data-memo="${escH(q.id)}" rows="2" maxlength="300" placeholder="나만의 메모 (헷갈린 이유, 외울 포인트…)" class="w-full mt-3 bg-slate-50 dark:bg-[#0a1020] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 rounded-lg p-3 text-sm outline-none focus:border-amber-400">${escH(n.memo || '')}</textarea>` : ''}`;
         c.appendChild(d);
       });
       applyMathRendering();
@@ -20135,9 +20135,35 @@
       chevron: '<path d="M9 6l6 6-6 6"/>',
       star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.3l-5.6 3 1.2-6.3L3 9.6l6.3-.8z"/>',
       starfill: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.3l-5.6 3 1.2-6.3L3 9.6l6.3-.8z" fill="currentColor"/>',
+      help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4M12 17h.01"/>',
+      compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+      cap: '<path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.5M22 9v5"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c.8-3.8 4-6 8-6s7.2 2.2 8 6"/>',
+      gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/>',
+      flame: '<path d="M12 3c1 3.5 6 5.5 6 11a6 6 0 0 1-12 0c0-2.3 1-3.8 2.2-5 .2 1.8 1 2.8 2.1 3.2C9.8 8.8 10.2 5.4 12 3z"/>',
+      chip: '<rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><path d="M10 10h4v4h-4zM9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/>',
+      factory: '<path d="M3 21V10l6 4v-4l6 4V4h4l1 17zM3 21h18M7 17.5h2M12 17.5h2"/>',
+      flask: '<path d="M9.5 3h5M10.5 3v5.5L5.3 17.8A2 2 0 0 0 7 21h10a2 2 0 0 0 1.7-3.2L13.5 8.5V3M8 14.5h8"/>',
+      rocket: '<path d="M12 15l-3-3c1.5-5 5-8.5 11-9-.500 6-4 9.5-9 11zM9 12H5l2.5-3.5L11 8M12 15v4l3.5-2.5.500-3.5M6.5 15.5C5 16 4 18 4 20c2 0 4-1 4.5-2.5"/>',
+      briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.5h6V7M3 13h18"/>',
+      wrench: '<path d="M15 3.5a5 5 0 0 0-5.7 6.6L3.5 16a2.1 2.1 0 0 0 3 3l5.9-5.8A5 5 0 0 0 19 7.5l-3 3-2.5-2.5 3-3z"/>',
+      mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+      phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
+      gamepad: '<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a3 3 0 0 1-3 3h-2.5L14 15h-4l-1.5 2H6a3 3 0 0 1-3-3zM7 11h3M8.5 9.5v3M16 11h.01"/>',
+      lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+      unlock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.7-1.5"/>',
+      gift: '<path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C10 3 6 3.5 7 6M12 7c2-4 6-3.5 5-1"/>',
+      leaf: '<path d="M5 19C5 9 11 4 20 4c0 10-6 15-12 15a8 8 0 0 1-3-.5zM5 20c2-5 5-8 9-10"/>',
+      scope: '<path d="M6 21h13M9 21a7 7 0 0 0 7-12M10 3h4v10h-4zM8 16h8"/>',
+      scale: '<path d="M12 4v17M7 21h10M4 7h16M4 7l-2 6a3 3 0 0 0 6 0zM20 7l-2 6a3 3 0 0 0 6 0"/>',
+      sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4.5v5M8 14.5v5"/>',
+      film: '<path d="M4 5h16v14H4zM8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4"/>',
+      card: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+      box: '<path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2zM4 7.2l8 4.3 8-4.3M12 11.5V21"/>',
+      save: '<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
       none: ''
     };
-    const EMOJI_ICON = { '🔍': 'search', '📁': 'folder', '📂': 'folder', '📚': 'layers', '📖': 'book', '📝': 'pencil', '✏': 'pencil', '🗣': 'chat', '⏱': 'timer', '🏠': 'home', '📊': 'chart', '📒': 'notebook', '🌙': 'moon', '☀': 'sun', '✨': 'sparkle', '❌': 'xcircle', '✅': 'check', '⭕': 'check', '🚨': 'alert', '🔁': 'repeat', '🧩': 'grid', '🎯': 'target', '🏆': 'trophy', '📄': 'file', '📌': 'pin', '🔗': 'link', '✕': 'x', '☰': 'menu', '❯': 'chevron', '★': 'starfill', '☆': 'star', '🎉': 'none', '💪': 'none', '👍': 'none' };
+    const EMOJI_ICON = { '🔍': 'search', '📁': 'folder', '📂': 'folder', '📚': 'layers', '📖': 'book', '📝': 'pencil', '✏': 'pencil', '🗣': 'chat', '⏱': 'timer', '🏠': 'home', '📊': 'chart', '📒': 'notebook', '🌙': 'moon', '☀': 'sun', '✨': 'none', '❌': 'xcircle', '✅': 'check', '⭕': 'check', '🚨': 'alert', '🔁': 'repeat', '🧩': 'grid', '🎯': 'target', '🏆': 'trophy', '📄': 'file', '📌': 'pin', '🔗': 'link', '✕': 'x', '☰': 'menu', '❯': 'chevron', '★': 'starfill', '☆': 'star', '🎉': 'none', '💪': 'none', '👍': 'none', '🧭': 'compass', '🎓': 'cap', '👤': 'user', '⚙': 'gear', '🔥': 'flame', '🧪': 'flask', '🏭': 'factory', '🔌': 'chip', '🚀': 'rocket', '🧰': 'briefcase', '💼': 'briefcase', '🛠': 'wrench', '🔧': 'wrench', '🎤': 'mic', '📱': 'phone', '📲': 'phone', '🎮': 'gamepad', '🥽': 'gamepad', '💡': 'bulb', '⚠': 'alert', '⏰': 'timer', '🔒': 'lock', '🔓': 'unlock', '🎁': 'gift', '🌱': 'leaf', '🔬': 'scope', '🔎': 'search', '⚖': 'scale', '🗂': 'folder', '🎚': 'sliders', '🎬': 'film', '💳': 'card', '📦': 'box', '💾': 'save', '📘': 'book', '🆕': 'file', '⚛': 'target', '🧱': 'grid', '🪚': 'wrench', '🕸': 'link', '🔘': 'target', '🤝': 'link', '🧠': 'bulb', '🤔': 'none' };
     const EMO_RE = new RegExp('(' + Object.keys(EMOJI_ICON).join('|') + ')\\uFE0F?', 'g');
     const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'OPTION', 'TITLE', 'INPUT']);
     function iconHTML(name) { return `<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[name]}</svg></span>`; }
@@ -20147,7 +20173,7 @@
       if (root.nodeType === 3) nodes.push(root);
       else if (root.nodeType === 1 && !SKIP_TAGS.has(root.tagName)) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) nodes.push(n); }
       nodes.forEach(n => {
-        const par = n.parentNode; if (!par || SKIP_TAGS.has(par.tagName) || !n.nodeValue) return;
+        const par = n.parentNode; if (!par || SKIP_TAGS.has(par.tagName) || par.namespaceURI === 'http://www.w3.org/2000/svg' || !n.nodeValue) return;
         EMO_RE.lastIndex = 0; if (!EMO_RE.test(n.nodeValue)) return;
         const html = n.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(EMO_RE, (m, ch) => { const k = EMOJI_ICON[ch]; return k === 'none' ? '' : iconHTML(k); });
         const tpl = document.createElement('template'); tpl.innerHTML = html; par.replaceChild(tpl.content, n);
@@ -21463,7 +21489,7 @@ ${skyHTML}
       const tile = (k, ic, label, n) => `<button type="button" class="gl-tile ${k}" onclick="glGo({ p: 'list', k: '${k}' })"><span>${ic}</span><b>${n}</b><small>${label}</small></button>`;
       return `<div class="gl-today"><div class="gl-today-h"><div><b>오늘의 학습</b><p><span>복습 ${due}개</span> · <span>새 단어 ${fresh}개</span></p></div><span class="gl-ring" style="--p:${pct}%"><i>${pct}%</i></span></div>
           <button type="button" class="gl-btn primary" onclick="gmStart('${due + fresh ? 'today' : 'mix'}')">${due + fresh ? '학습 시작' : '섞어서 복습'}</button></div>
-        <div class="gl-tiles">${tile('star', '★', '즐겨찾기', all.filter(glStarred).length)}${tile('weak', '?', '헷갈린 것', all.filter(gmIsWeak).length)}${tile('done', '✓', '외운 것', all.filter(glDone).length)}</div>
+        <div class="gl-tiles">${tile('star', iconHTML('star'), '즐겨찾기', all.filter(glStarred).length)}${tile('weak', iconHTML('help'), '헷갈린 것', all.filter(gmIsWeak).length)}${tile('done', iconHTML('check'), '외운 것', all.filter(glDone).length)}</div>
         <h3 class="gl-label">분야</h3>
         <div class="gl-group">${glData.folders.map((f, n) => {
           const L = all.filter(i => glData.terms[i].f === f.name);
@@ -21641,7 +21667,7 @@ ${skyHTML}
         ? `<div class="gm-face back">${path}${word}<div class="gm-def">${escH(t.d)}</div><div class="gm-more">${more}</div></div>`
         : `<div class="gm-face" role="button" tabindex="0" onclick="gmFlip()">${path}${front}<div class="gm-hint tap">눌러서 정답 보기</div></div>`;
       frame(top, `<div class="gm-dir"><button type="button" class="${td ? 'on' : ''}" onclick="gmSetDir('td')">용어 → 뜻</button><button type="button" class="${td ? '' : 'on'}" onclick="gmSetDir('dt')">뜻 → 용어</button>${starBtn}</div><div id="gmSwipe">${face}</div>`,
-        S.flip ? `<p class="gm-swipehint">카드를 왼쪽으로 밀면 헷갈려요, 오른쪽으로 밀면 알아요</p><div class="gm-btns"><button type="button" class="no" onclick="gmAnswer(false)">🤔 헷갈려요</button><button type="button" class="ok" onclick="gmAnswer(true)">✅ 알아요</button></div>` : `<button type="button" class="gl-btn primary" onclick="gmFlip()">정답 보기</button>`);
+        S.flip ? `<p class="gm-swipehint">카드를 왼쪽으로 밀면 알아요, 오른쪽으로 밀면 헷갈려요</p><div class="gm-btns"><button type="button" class="ok" onclick="gmAnswer(true)"><i aria-hidden="true">←</i><span>알아요</span></button><button type="button" class="no" onclick="gmAnswer(false)"><span>헷갈려요</span><i aria-hidden="true">→</i></button></div>` : `<button type="button" class="gl-btn primary" onclick="gmFlip()">정답 보기</button>`);
     }
     // 정답을 본 카드는 좌우로 밀어서 채점하고(세로로 움직이면 스크롤), 상세 창은 손잡이를 아래로 끌어 닫는다
     (() => {
@@ -21658,11 +21684,11 @@ ${skyHTML}
         const dx = e.touches[0].clientX - st.x, dy = e.touches[0].clientY - st.y;
         if (st.down) { st.d = Math.max(0, dy); st.on = true; st.el.style.transform = `translateY(${st.d}px)`; return; }
         if (!st.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { st = null; return; } if (Math.abs(dx) < 12) return; st.on = true; }
-        st.d = dx; st.el.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; st.el.classList.toggle('yes', dx > 70); st.el.classList.toggle('nope', dx < -70);
+        st.d = dx; st.el.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; st.el.classList.toggle('yes', dx < -70); st.el.classList.toggle('nope', dx > 70);
       }, { passive: true });
       document.addEventListener('touchend', () => {
         if (!st) return; const { d, on, down } = st; reset(); if (!on) return;
-        if (down) { if (d > 80) glCloseSheet(); } else if (Math.abs(d) > 70) gmAnswer(d > 0);
+        if (down) { if (d > 80) glCloseSheet(); } else if (Math.abs(d) > 70) gmAnswer(d < 0);
       });
       document.addEventListener('touchcancel', reset);
     })();
@@ -21682,7 +21708,7 @@ ${skyHTML}
         return;
       }
       if (!gmSess.flip) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); gmFlip(); } return; }
-      if (e.key === 'ArrowLeft' || e.key === '1') gmAnswer(false); else if (e.key === 'ArrowRight' || e.key === '2') gmAnswer(true);
+      if (e.key === 'ArrowLeft' || e.key === '1') gmAnswer(true); else if (e.key === 'ArrowRight' || e.key === '2') gmAnswer(false);
     });
     let fjRz = null; window.addEventListener('resize', () => { clearTimeout(fjRz); fjRz = setTimeout(() => { if (currentViewId === 'view-flow') fjLockH(); }, 150); });
     document.addEventListener('keydown', (e) => {
