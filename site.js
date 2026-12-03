@@ -1139,13 +1139,17 @@
       hideThTip();
       tip = document.createElement('div'); tip.id = 'thTip'; tip.className = 'th-tip'; tip.setAttribute('role', 'tooltip'); tip._for = btn;
       const h = document.createElement('b'); h.textContent = btn.textContent; const p = document.createElement('span'); p.textContent = btn.dataset.def || '';
-      tip.append(h, p); document.body.appendChild(tip); btn.setAttribute('aria-expanded', 'true');
+      tip.append(h, p);
+      const gi = btn.dataset.gl != null ? +btn.dataset.gl : glFind(btn.textContent);
+      if (btn.dataset.gl != null && glData) p.textContent = glData.terms[gi].d;
+      if (gi >= 0) { const go = document.createElement('button'); go.type = 'button'; go.className = 'th-tip-go'; go.textContent = '단어장에서 보기 →'; go.onclick = (e) => { e.stopPropagation(); glFromTheory(gi); }; tip.append(go); }
+      document.body.appendChild(tip); btn.setAttribute('aria-expanded', 'true');
       const r = btn.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
       let top = r.bottom + 8; if (top + hgt > innerHeight - 8 && r.top - hgt - 8 > 8) top = r.top - hgt - 8;
       tip.style.top = Math.max(8, top) + 'px'; tip.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
     }
     function hideThTip() { const t = document.getElementById('thTip'); if (t) { if (t._for) t._for.removeAttribute('aria-expanded'); t.remove(); } }
-    document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.th-term'); if (b) { e.preventDefault(); thTip(b); } else if (!(e.target.closest && e.target.closest('#thTip'))) hideThTip(); });
+    document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.th-term, .th-gl .gl-chip'); if (b) { e.preventDefault(); thTip(b); } else if (!(e.target.closest && e.target.closest('#thTip'))) hideThTip(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideThTip(); });
     window.addEventListener('scroll', hideThTip, { passive: true, capture: true }); window.addEventListener('resize', hideThTip);
     // 공통 도우미
@@ -18805,7 +18809,7 @@
           ${locked ? '' : `<div class="adv-bodywrap"><div class="custom-table-container theory-body adv-body prose prose-slate dark:prose-invert max-w-none">${math.restore(safeHtml(marked.parse(rawMarkdown)))}</div></div>`}
           ${fldK ? `<div class="adv-cta"><div><b>다음 글로 이어 가기</b><p>${t.subject} 로드맵에서 다음 글을 골라 이어서 읽어 보세요.</p></div><button type="button" onclick="navTo('view-learning',{level:'subject',category:'${ADV_CAT}',subject:'${t.subject}'})">${t.subject} 로드맵 보기 →</button></div>` : ''}
           ${labK ? `<div class="adv-cta"><div><b>직접 다뤄 보고 싶다면</b><p>${escH(LABS[labK].title)}에서 이 글의 내용을 직접 조작해 볼 수 있어요.</p></div><button type="button" onclick="labOpen('${labK}')">${escH(LABS[labK].title)} 열기 →</button></div>` : ''}`;
-        container.appendChild(card); appendTheoryExp(t, card); hydrateDiagrams(card); advIndex(card); applyMathRendering(); if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
+        container.appendChild(card); appendTheoryExp(t, card); hydrateDiagrams(card); advIndex(card); if (!locked) appendTheoryTerms(t, card); applyMathRendering(); if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
       }
       
       card.innerHTML = `
@@ -18833,6 +18837,8 @@
       appendTheoryExp(t, card);
       appendTheoryCareers(t, card);
       hydrateDiagrams(card);
+      appendTheoryTerms(t, card);
+      if (t.content.includes('{{term:') || t.content.includes('{{ term:')) loadGlossary();
       buildMobileToc(card);
       applyMathRendering();
     }
@@ -21224,17 +21230,93 @@ ${skyHTML}
         .catch(() => { glFailed = true; glLoad = null; return null; });
       return glLoad;
     }
-    function glOpenView() { gmSess = null; glFolder = glSub = glFocus = null; const i = document.getElementById('glSearch'); if (i) i.value = ''; navTo('view-glossary'); }
+    // 검색어와 용어를 같은 모양으로: 대소문자·띄어쓰기·가운뎃점·하이픈·괄호는 무시한다 ('문턱전압' = '문턱 전압')
+    const glNorm = (s) => String(s || '').toLowerCase().replace(/[\s·・\-‐–—_\/().,'’]/g, '');
+    function glSearchHits(q) {
+      const n = glNorm(q); if (!n) return [];
+      return glData.terms.map((t, i) => {
+        const names = [t.t, t.t_en, t.en, ...(t.a || [])].filter(Boolean).map(glNorm);
+        const rank = names.includes(n) ? 0 : names.some(x => x.startsWith(n)) ? 1 : names.some(x => x.includes(n)) ? 2 : glNorm(t.d).includes(n) ? 3 : -1;
+        return { t, i, rank };
+      }).filter(h => h.rank >= 0).sort((a, b) => a.rank - b.rank || a.i - b.i);
+    }
+    // =====================================================
+    // 📖 이론 글 ↔ 단어장: 글에 나온 용어를 글 끝에 모아 보여 주고, 누르면 뜻 → 단어장으로 이어진다.
+    // =====================================================
+    let glFromArticle = false;
+    // 글 속에서 찾을 이름들(긴 것부터 맞춰야 '식각 선택비'가 '식각'으로 쪼개지지 않는다)
+    function glNameList() {
+      if (glData.names) return glData.names;
+      const en = window.LANG === 'en', list = [];
+      glData.terms.forEach((t, i) => {
+        if (t.na) return;
+        const raw = en ? [t.t_en, ...String(t.t_en || '').split('/'), t.t, ...(t.a || [])] : [t.t, ...(t.a || [])];
+        [...new Set(raw.map(x => String(x || '').trim()))].forEach(name => {
+          if (name.length < 2 && !/^[가-힣]$/.test(name)) return;
+          if (en && /[가-힣]/.test(name)) return;
+          const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s*');
+          const acro = /^[A-Z0-9][A-Z0-9&\-\/. ]*$/.test(name) || /^(Ion|Ioff|Cpk|SiP|SoC|ReRAM)$/.test(name);
+          let re;
+          if (/[가-힣]$/.test(name)) re = new RegExp('(^|[^가-힣A-Za-z0-9])(' + esc + ')', acro ? '' : 'i');   // 뒤에는 조사가 붙을 수 있다
+          else re = new RegExp('(^|[^A-Za-z0-9])(' + esc + (en && !acro ? '(?:e?s)?' : '') + ')(?![A-Za-z0-9])', acro ? '' : 'i');
+          list.push({ i, len: name.length, re: new RegExp(re.source, re.flags + 'g') });
+        });
+      });
+      return (glData.names = list.sort((a, b) => b.len - a.len));
+    }
+    function glTermsIn(text, skip) {
+      let s = String(text); const first = new Map();
+      glNameList().forEach(({ i, re }) => {
+        if (skip && skip.has(glData.terms[i].t)) return;
+        re.lastIndex = 0;
+        s = s.replace(re, (m, pre, word, off) => {
+          const at = off + pre.length; if (!first.has(i) || at < first.get(i)) first.set(i, at);
+          return pre + '\u0001'.repeat(word.length);   // 이미 잡은 자리는 짧은 이름이 다시 잡지 않게 지운다
+        });
+      });
+      return [...first.entries()].sort((a, b) => a[1] - b[1]).map(e => e[0]);
+    }
+    function appendTheoryTerms(t, card) {
+      const body = card.querySelector('.theory-body'); if (!body) return;
+      loadGlossary().then(() => {
+        if (!glData || !card.isConnected || card.querySelector('.th-gl')) return;
+        const clone = body.cloneNode(true);
+        clone.querySelectorAll('figure, .th-try, nav, svg, .katex, script, style').forEach(e => e.remove());
+        const text = [...clone.querySelectorAll('p, li, td, th, summary, .th-tg-body, blockquote, .custom-badge-heading, .custom-highlight-box, h3, h4, dd')].filter(e => !e.parentElement.closest('p, li, td, th, blockquote, .custom-highlight-box, dd')).map(e => e.textContent).join('\n');
+        // 설계 글의 '게이트'는 논리 게이트라서 트랜지스터 게이트 풀이를 붙이지 않는다
+        const found = glTermsIn(text, /설계/.test(t.category + ' ' + t.subject) ? new Set(['게이트', '채널']) : null);
+        if (!found.length) return;
+        const MAX = 16, chip = (i, k) => `<button type="button" class="gl-chip${k >= MAX ? ' th-gl-x' : ''}" data-gl="${i}">${escH(glData.terms[i].t_en || glData.terms[i].t)}</button>`;
+        const box = document.createElement('section'); box.className = 'th-gl';
+        box.innerHTML = `<div class="th-gl-h"><b>이 글에 나온 용어</b><span>눌러서 뜻 보기</span></div><div class="th-gl-list">${found.map(chip).join('')}${found.length > MAX ? `<button type="button" class="th-gl-more">용어 더 보기</button>` : ''}</div>`;
+        const more = box.querySelector('.th-gl-more'); if (more) more.onclick = () => { box.classList.add('all'); more.remove(); };
+        const wrap = body.closest('.adv-bodywrap') || body;
+        wrap.parentNode.insertBefore(box, wrap.nextSibling);
+      });
+    }
+    // 용어 이름 → 단어장 번호 (본문 속 {{term:}} 말풍선에서 단어장으로 갈 때)
+    function glFind(word) {
+      if (!glData) return -1;
+      const w = [word, String(word).replace(/\s*\(.*?\)\s*/g, ''), (/\(([^)]+)\)/.exec(word) || [])[1]].filter(Boolean).map(glNorm);
+      return glData.terms.findIndex(t => [t.t, t.t_en, ...(t.a || [])].filter(Boolean).map(glNorm).some(n => w.includes(n)));
+    }
+    function glFromTheory(i) {
+      hideThTip(); gmSess = null; glFolder = glSub = glFocus = null;
+      const s = document.getElementById('glSearch'); if (s) s.value = '';
+      navTo('view-glossary'); glFromArticle = true; glJump(i);
+    }
+    function glOpenView() { glFromArticle = false; gmSess = null; glFolder = glSub = glFocus = null; const i = document.getElementById('glSearch'); if (i) i.value = ''; navTo('view-glossary'); }
     function enterGlossary() { glRender(); loadGlossary().then(() => { if (currentViewId === 'view-glossary') glRender(); }); }
     function glBack() {
       if (gmSess) { gmExit(); return; }
+      if (glFromArticle) { glFromArticle = false; backOrLobby(); return; }
       const i = document.getElementById('glSearch');
       if (i.value.trim()) { i.value = ''; glRender(); return; }
       if (glSub) { glFolder = glSub = null; glRender(); window.scrollTo({ top: 0 }); return; }
       backOrLobby();
     }
-    function glHome() { glFolder = glSub = null; document.getElementById('glSearch').value = ''; glRender(); }
-    function glOpenSub(f, s) { glFolder = f; glSub = s; glFocus = null; glRender(); window.scrollTo({ top: 0 }); }
+    function glHome() { glFromArticle = false; glFolder = glSub = null; document.getElementById('glSearch').value = ''; glRender(); }
+    function glOpenSub(f, s) { glFromArticle = false; glFolder = f; glSub = s; glFocus = null; glRender(); window.scrollTo({ top: 0 }); }
     function glCard(t, i, withPath, open) {
       const rel = (t.r || []).map(n => glData.terms.findIndex(x => x.t === n)).filter(k => k >= 0);
       const th = t.th && allTheories.find(x => x.title === t.th);
@@ -21340,7 +21422,7 @@ ${skyHTML}
       if (!glData) { body.innerHTML = `<p class="gl-empty">${glFailed ? '단어장을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.' : '단어장을 불러오는 중이에요…'}</p>`; return; }
       const q = document.getElementById('glSearch').value.trim().toLowerCase();
       if (q) {
-        const hits = glData.terms.map((t, i) => ({ t, i })).filter(({ t }) => (t.t + ' ' + (t.t_en || '') + ' ' + (t.en || '') + ' ' + t.d).toLowerCase().includes(q));
+        const hits = glSearchHits(q);
         body.innerHTML = hits.length ? `<p class="gl-count">검색 결과 ${hits.length}개</p>` + hits.map(({ t, i }) => glCard(t, i, true, false)).join('') : '<p class="gl-empty">찾는 용어가 없어요. 다른 말로 검색해 보세요.</p>';
         return;
       }
