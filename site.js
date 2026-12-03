@@ -12665,6 +12665,362 @@
         }
       },
     });
+    // ===== 분석·품질 직무 > "고객 불량 대응: RMA와 8D 보고서" 글용 그림 =====
+    Object.assign(DIAGRAMS, {
+      // ---------- RMA 1. 여섯 걸음 ----------
+      'qa-rma-flow': {
+        title: '반품 접수에서 종결까지 여섯 걸음',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '반품 한 건은 접수, 확인, 분석, 추적과 봉쇄, 회신, 종결의 여섯 걸음으로 흐른다. 3번과 4번은 따로 기다리지 않고 함께 움직인다.' },
+          { id: 'in', label: '접수와 확인', focus: ['a'], desc: 'RMA 번호, 증상, 수량, 로트 코드를 받아 적고, 돌아온 칩이 같은 증상을 내는지 확인한다. 재현이 안 되면 NTF로 두고 조건을 바꿔 본다.' },
+          { id: 'an', label: '분석과 봉쇄', focus: ['b'], desc: '불량 분석으로 칩 안의 원인을 찾는 동안, 같은 로트가 어디에 있는지 추적해 먼저 막는다. 분석이 끝나기를 기다렸다가 봉쇄하지 않는다.' },
+          { id: 'out', label: '회신과 종결', focus: ['c'], desc: '8D 보고서로 고객에게 돌려주고, 대책이 통했는지 확인한 뒤 종결 승인을 받는다. 보고서를 보내는 것으로 끝나지 않는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const B = [['a', 10, 34, '접수', '번호 · 증상 · 로트', qaBl], ['a', 160, 34, '반품 확인', '외관 · 재현 · NTF', qaBl], ['b', 310, 34, '분석', '비파괴 → 파괴', qaMid], ['b', 310, 124, '추적과 봉쇄', '영향 범위 · Hold', qaBad], ['c', 160, 124, '회신', '8D 보고서', qaOk], ['c', 10, 124, '종결', '효과 확인 · 승인', qaOk]];
+          const N = [1, 2, 3, 4, 5, 6];
+          B.forEach(([g, x, y, t, sub, c], i) => { o += pvdG(f, [g], fdRect(x, y, 120, 54, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + pvdNum(x + 16, y + 16, N[i], c) + fdTxM(x + 72, y + 24, t, { s: 10.5, w: 800, c }) + fdTxM(x + 60, y + 43, sub, { s: 8.5, w: 700 })); });
+          o += pvdG(f, ['a'], pvdL('M130 61 H154', { c: qaBl, sw: 1.6, so: .85 }) + fdArr(158, 61, 'r', qaBl));
+          o += pvdG(f, ['a', 'b'], pvdL('M280 61 H304', { c: qaMid, sw: 1.6, so: .85 }) + fdArr(308, 61, 'r', qaMid));
+          o += pvdG(f, ['b'], pvdL('M370 88 V118', { c: qaBad, sw: 1.6, so: .85 }) + fdArr(370, 122, 'd', qaBad));
+          o += pvdG(f, ['b', 'c'], pvdL('M310 151 H286', { c: qaOk, sw: 1.6, so: .85 }) + fdArr(282, 151, 'l', qaOk));
+          o += pvdG(f, ['c'], pvdL('M160 151 H136', { c: qaOk, sw: 1.6, so: .85 }) + fdArr(132, 151, 'l', qaOk));
+          o += pvdG(f, ['b'], fdTxM(220, 208, '분석과 추적은 함께 움직인다: 원인을 알기 전에 먼저 막는다', { s: 9.5, w: 800, c: qaBad }));
+          return dgSvg('반품 흐름: ' + s.label, o, '0 0 440 220');
+        }
+      },
+      // ---------- RMA 2. 원인 갈래 ----------
+      'qa-rma-class': {
+        title: '반품 원인을 가르는 네 갈래',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '위에서부터 세 가지를 묻고 내려가면 원인이 네 갈래 중 어디를 향하는지 보인다. 이 길은 가설을 세우는 길잡이이고, 확정은 증거로 한다.' },
+          { id: 'q1', label: '재현되는가', focus: ['q1'], desc: '우리 시험에서 같은 증상이 나오지 않으면 NTF다. 문제없음이 아니라 아직 못 찾은 것이므로 고객 보드와 사용 조건을 함께 확인한다.' },
+          { id: 'q2', label: '과부하 흔적', focus: ['q2'], desc: '칩 안에 전기적 과부하(EOS)나 정전기(ESD)의 흔적이 있으면 고객 사용이나 실장 쪽을 본다. 단정하지 않고 증거를 보여 주며 협의한다.' },
+          { id: 'q3', label: '로트의 공통점', focus: ['q3'], desc: '같은 로트에 몰려 있고 불량 위치와 모양이 서로 같으며 이력에서 공통점이 보이면 제조 불량이다. 로트와 상관없이 특정 조건에서만 나오면 설계나 규격의 한계다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += fdTxM(8, 16, '반품 칩을 받으면 위에서부터 묻는다', { a: 'start', s: 9.5, w: 800 });
+          const Q = [['q1', 28, '우리 시험에서', '같은 증상이 나오는가?', qaBl], ['q2', 96, '칩 안에 과부하(EOS·ESD)', '흔적이 있는가?', qaMid], ['q3', 164, '같은 로트에 몰리고', '이력에 공통점이 있는가?', qaBad]];
+          Q.forEach(([g, y, a, b, c]) => { o += pvdG(f, [g], fdRect(8, y, 190, 42, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + fdTxM(103, y + 17, a, { s: 9.5, w: 800 }) + fdTxM(103, y + 32, b, { s: 9.5, w: 800, c })); });
+          const L = [['q1', 26, '재현 안 됨 (NTF)', '고객 보드 · 조건 확인', qaBl], ['q2', 94, '고객 사용 · 실장', '증거를 보여 주며 협의', qaMid], ['q3', 162, '제조 불량', '이력 추적 · 8D 진행', qaBad]];
+          L.forEach(([g, y, a, b, c]) => { o += pvdG(f, [g], fdRect(250, y, 182, 46, { rx: 9, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.8 }) + fdTxM(341, y + 20, a, { s: 10.5, w: 800, c }) + fdTxM(341, y + 36, b, { s: 8.5, w: 700 })); });
+          o += pvdG(f, ['q3'], fdRect(8, 232, 190, 46, { rx: 9, fill: 'rgba(148,163,184,.1)', c: qaOk, so: .95, sw: 1.8 }) + fdTxM(103, 252, '설계 · 규격의 한계', { s: 10.5, w: 800, c: qaOk }) + fdTxM(103, 268, '조건 협의 · 설계 검토', { s: 8.5, w: 700 }));
+          // 아니오/예 가지
+          o += pvdG(f, ['q1'], pvdL('M198 49 H246', { c: qaBl, sw: 1.5, so: .85 }) + fdArr(250, 49, 'r', qaBl) + fdTxM(222, 43, '아니오', { s: 8.5, w: 800, c: qaBl }));
+          o += pvdG(f, ['q1', 'q2'], pvdL('M103 70 V92', { sw: 1.5, so: .7 }) + fdArr(103, 96, 'd') + fdTxM(112, 85, '예', { a: 'start', s: 8.5, w: 800 }));
+          o += pvdG(f, ['q2'], pvdL('M198 117 H246', { c: qaMid, sw: 1.5, so: .85 }) + fdArr(250, 117, 'r', qaMid) + fdTxM(222, 111, '예', { s: 8.5, w: 800, c: qaMid }));
+          o += pvdG(f, ['q2', 'q3'], pvdL('M103 138 V160', { sw: 1.5, so: .7 }) + fdArr(103, 164, 'd') + fdTxM(112, 153, '아니오', { a: 'start', s: 8.5, w: 800 }));
+          o += pvdG(f, ['q3'], pvdL('M198 185 H246', { c: qaBad, sw: 1.5, so: .85 }) + fdArr(250, 185, 'r', qaBad) + fdTxM(222, 179, '예', { s: 8.5, w: 800, c: qaBad }));
+          o += pvdG(f, ['q3'], pvdL('M103 206 V228', { c: qaOk, sw: 1.5, so: .85 }) + fdArr(103, 232, 'd', qaOk) + fdTxM(112, 221, '아니오', { a: 'start', s: 8.5, w: 800, c: qaOk }));
+          o += fdTxM(341, 262, '이 순서도는 길잡이일 뿐,', { s: 9, w: 800 }) + fdTxM(341, 276, '확정은 증거로 한다', { s: 9, w: 800 });
+          return dgSvg('원인 갈래: ' + s.label, o, '0 0 440 290');
+        }
+      },
+      // ---------- RMA 3. 추적 ----------
+      'qa-rma-trace': {
+        title: '반품 칩에서 거슬러 올라가고 퍼져 나가는 추적',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '칩 표면의 로트 코드에서 두 방향으로 이력을 따라간다. 거슬러 올라가면 원인이 보이고, 퍼져 나가면 막아야 할 범위가 보인다.' },
+          { id: 'back', label: '거슬러 올라가기', focus: ['back'], desc: '이 칩을 조립한 로트, 그 로트에 쓴 웨이퍼 로트, 웨이퍼 로트의 공정 이력을 차례로 찾는다. 공정 이력이 나오면 공통점 분석으로 장비와 시간을 좁힌다.' },
+          { id: 'out', label: '퍼져 나가기', focus: ['out'], desc: '같은 조립 로트의 칩이 지금 어디에 있는지 찾는다. 우리 창고에는 Hold를 걸고, 고객 재고는 고객과 선별을 협의한다. 세 곳을 합치면 8,000개다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += fdRect(140, 4, 160, 30, { rx: 9, fill: 'rgba(251,146,60,.14)', c: qaBad, so: .95, sw: 1.8 }) + fdTxM(220, 23, '반품 칩 · 로트 L-412', { s: 10, w: 800, c: qaBad });
+          o += pvdG(f, ['back'], pvdL('M170 34 V46 H105 V58', { c: qaBl, sw: 1.5, so: .85 }) + fdArr(105, 62, 'd', qaBl) + fdTxM(10, 74, '거슬러 올라가기: 원인', { a: 'start', s: 9.5, w: 800, c: qaBl }));
+          o += pvdG(f, ['out'], pvdL('M270 34 V46 H339 V58', { c: qaOk, sw: 1.5, so: .85 }) + fdArr(339, 62, 'd', qaOk) + fdTxM(246, 74, '퍼져 나가기: 범위', { a: 'start', s: 9.5, w: 800, c: qaOk }));
+          const Lb = [[82, '조립 로트 L-412', '어느 설비 · 날짜에 조립했나'], [132, '웨이퍼 로트 W-088', '어느 웨이퍼에서 왔나'], [182, '웨이퍼의 공정 이력', '장비 · 시간을 공통점 분석으로']];
+          Lb.forEach(([y, a, b], i) => {
+            let q = fdRect(10, y, 190, 40, { rx: 8, fill: 'rgba(148,163,184,.08)', c: qaBl, so: .9, sw: 1.5 }) + fdTxM(105, y + 17, a, { s: 10, w: 800, c: qaBl }) + fdTxM(105, y + 31, b, { s: 8.5, w: 700 });
+            if (i < 2) q += pvdL(`M105 ${y + 40} V${y + 46}`, { c: qaBl, sw: 1.4, so: .8 }) + fdArr(105, y + 50, 'd', qaBl);
+            o += pvdG(f, ['back'], q);
+          });
+          let r = fdRect(246, 82, 186, 40, { rx: 8, fill: 'rgba(148,163,184,.08)', c: qaOk, so: .9, sw: 1.5 }) + fdTxM(339, 99, '같은 조립 로트 8,000개', { s: 10, w: 800, c: qaOk }) + fdTxM(339, 113, '지금 어디에 있나?', { s: 8.5, w: 700 });
+          r += pvdL('M339 122 V130', { c: qaOk, sw: 1.4, so: .8 });
+          [['우리 창고 2,000개 · Hold', qaOk], ['고객 A 4,000개 · 선별 협의', qaMid], ['고객 B 2,000개 · 선별 협의', qaMid]].forEach(([t, c], i) => { const y = 130 + i * 34; r += fdRect(246, y, 186, 28, { rx: 7, fill: 'rgba(148,163,184,.1)', c, so: .9, sw: 1.4 }) + fdTxM(339, y + 18, t, { s: 9, w: 800 }); });
+          o += pvdG(f, ['out'], r);
+          return dgSvg('추적: ' + s.label, o, '0 0 440 236');
+        }
+      },
+      // ---------- RMA 4. 8D ----------
+      'qa-rma-8d': {
+        title: '8D의 여덟 단계',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '8D는 여덟 단계를 세 덩어리로 읽으면 쉽다. 정하고 막고, 원인을 찾아 대책을 정하고, 고치고 확인하고 닫는다. 어느 단계에서 막혔는지 알면 지금 할 일이 보인다.' },
+          { id: 'g1', label: '정하고 막기', focus: ['g1'], desc: 'D1 팀 구성, D2 문제 기술, D3 임시 봉쇄 조치. 풀 사람을 정하고, 사실로 문제를 적고, 영향이 번지지 않게 먼저 막는다.' },
+          { id: 'g2', label: '원인과 대책', focus: ['g2'], desc: 'D4 근본 원인 찾기, D5 영구 대책 선택. 앞 글의 5-Why는 D4에 들어간다. 원인은 증거와 함께 적는다.' },
+          { id: 'g3', label: '고치고 닫기', focus: ['g3'], desc: 'D6 대책 실행과 확인, D7 재발 방지, D8 마무리. 대책을 실제로 적용하고 효과를 확인한 뒤 비슷한 곳으로 넓히고 종결한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const G = [['g1', 6, '정하고 막기', qaBl, [['D1 팀 구성', '문제를 풀 사람 정하기'], ['D2 문제 기술', '사실로 적기'], ['D3 임시 봉쇄', '번지지 않게 막기']]], ['g2', 152, '원인과 대책', qaMid, [['D4 근본 원인', '5-Why로 원인 찾기'], ['D5 영구 대책', '원인을 없앨 대책 고르기']]], ['g3', 298, '고치고 닫기', qaOk, [['D6 실행과 확인', '적용하고 효과 확인'], ['D7 재발 방지', '절차 · 감시 바꾸고 넓히기'], ['D8 마무리', '정리하고 종결']]]];
+          G.forEach(([g, x, t, c, items]) => {
+            let q = fdRect(x, 24, 136, 150, { rx: 10, fill: 'none', c, so: .55, sw: 1.3, dash: '4 3' }) + fdTxM(x + 68, 17, t, { s: 10, w: 800, c });
+            items.forEach(([a, b], i) => { const y = 32 + i * 46; q += fdRect(x + 8, y, 120, 40, { rx: 8, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.5 }) + fdTxM(x + 68, y + 16, a, { s: 9.5, w: 800, c }) + fdTxM(x + 68, y + 31, b, { s: 8.5, w: 700 }); });
+            o += pvdG(f, [g], q);
+          });
+          o += pvdG(f, ['g2'], fdTxM(220, 138, '5-Why가 들어가는 곳: D4', { s: 8.5, w: 800, c: qaMid }));
+          o += pvdG(f, ['g1', 'g2'], pvdL('M142 99 H145', { sw: 1.5, so: .7 }) + fdArr(150, 99, 'r'));
+          o += pvdG(f, ['g2', 'g3'], pvdL('M288 99 H291', { sw: 1.5, so: .7 }) + fdArr(296, 99, 'r'));
+          o += fdTxM(220, 194, '앞 글의 여섯 칸 보고서가 이 여덟 단계에 대응한다', { s: 9, w: 700, op: .9 });
+          return dgSvg('8D: ' + s.label, o, '0 0 440 204');
+        }
+      },
+      // ---------- RMA 5. 불량인 것과 아닌 것 ----------
+      'qa-rma-isnot': {
+        title: '불량인 것과 불량이 아닌 것을 나란히',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: 'D2 문제 기술은 불량인 것만 쓰지 않고 불량이 아닌 것을 나란히 놓아 차이를 본다. 차이가 나는 칸이 원인 후보의 방향을 가리킨다.' },
+          { id: 'is', label: '불량인 것', focus: ['is'], desc: '제품 X의 조립 로트 L-412, 고객 A의 보드, 사용 3개월 안, 20만 개 중 4개, 한 핀의 간헐적인 끊김이다.' },
+          { id: 'not', label: '불량이 아닌 것', focus: ['not'], desc: '같은 제품의 다른 조립 로트, 고객 B, 3개월 뒤, 나머지 정상 칩, 다른 핀이다. 불량 쪽과 어디가 다른지 견준다.' },
+          { id: 'diff', label: '차이', focus: ['diff'], desc: '로트가 한정되고, 초기에 몰리고, 한 자리에 모여 있다. 이 세 가지가 원인을 로트 L-412의 조립 쪽으로 가리킨다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const C = [['is', 58, 124, '불량인 것', qaBad, 'rgba(251,146,60,.12)'], ['not', 188, 124, '불량이 아닌 것', qaOk, 'rgba(52,211,153,.12)'], ['diff', 318, 116, '차이', qaMid, 'rgba(251,191,36,.14)']];
+          const R = [['무엇이', '제품 X · 로트 L-412', '같은 제품의 다른 로트', '로트가 한정'], ['어디서', '고객 A의 보드', '고객 B는 보고 없음', '안 쓴 것일 수도'], ['언제', '사용 3개월 안', '3개월 뒤는 없음', '초기에 몰림'], ['얼마나', '20만 중 4개 (20 DPPM)', '나머지는 정상', '일부 칩만'], ['증상', '한 핀이 간헐적으로 끊김', '다른 핀은 정상', '한 자리에 모임']];
+          let lb = '';
+          R.forEach((r, i) => { lb += fdTxM(6, 50 + i * 34, r[0], { a: 'start', s: 9.5, w: 800 }); });
+          o += pvdG(f, ['is', 'not', 'diff'], lb);
+          C.forEach(([g, x, w, h, c, fl], ci) => {
+            let q = fdTxM(x + w / 2, 18, h, { s: 10, w: 800, c });
+            R.forEach((r, i) => { const y = 30 + i * 34; q += fdRect(x, y, w, 28, { rx: 6, fill: fl, c, so: .85, sw: 1.3 }) + fdTxM(x + w / 2, y + 18, r[ci + 1], { s: 8.5, w: 700 }); });
+            o += pvdG(f, [g], q);
+          });
+          return dgSvg('불량과 정상: ' + s.label, o, '0 0 440 206');
+        }
+      },
+      // ---------- RMA 6. 시간 ----------
+      'qa-rma-clock': {
+        title: '세 번에 나눠 답하는 흐름',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '고객의 라인은 지금도 돌고 있으므로 접수 직후, 중간, 최종의 세 번에 나눠 답한다. 시점은 예시이고 고객과 정한 일정이 먼저다.' },
+          { id: 'early', label: '접수 직후', focus: ['t1'], desc: '1~2일 안에 받았다는 확인, 임시 봉쇄 조치, 담당자를 알린다. 고객이 안심하고 생산 계획을 세울 수 있다.' },
+          { id: 'mid', label: '중간', focus: ['t2'], desc: '1주 안팎에 분석 진행 상황, 지금까지 찾은 것, 앞으로의 일정을 알린다. 아직 원인을 몰라도 정한 날에 보낸다.' },
+          { id: 'final', label: '최종', focus: ['t3'], desc: '수 주 안에 근본 원인, 영구 대책, 효과 확인 계획을 알린다. 확정되지 않은 원인을 먼저 보내지 않는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdL('M16 52 H416', { sw: 1.4, so: .5 }) + fdArr(420, 52, 'r');
+          const T = [['t1', 75, 10, '1~2일 안', '처음 답', ['받았다는 확인', '임시 봉쇄 조치', '담당자 알림'], qaBl], ['t2', 220, 155, '1주 안팎', '중간 답', ['분석 진행 상황', '지금까지 찾은 것', '앞으로의 일정'], qaMid], ['t3', 365, 300, '수 주 안', '마지막 답', ['근본 원인', '영구 대책', '효과 확인 계획'], qaOk]];
+          T.forEach(([g, cx, x, when, t, L, c], i) => {
+            let q = fdTxM(cx, 30, when, { s: 10, w: 800, c }) + pvdNum(cx, 52, i + 1, c) + pvdL(`M${cx} 61 V74`, { c, sw: 1.4, so: .8 }) + fdArr(cx, 78, 'd', c);
+            q += fdRect(x, 82, 130, 88, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + fdTxM(x + 65, 100, t, { s: 10, w: 800, c });
+            L.forEach((l, j) => { q += fdTxM(x + 65, 120 + j * 16, l, { s: 9, w: 700 }); });
+            o += pvdG(f, [g], q);
+          });
+          o += fdTxM(220, 192, '분석이 끝나지 않아도 정한 날에는 보낸다', { s: 9.5, w: 800 });
+          o += fdTxM(220, 207, '모르는 것은 모른다고, 언제 알릴지와 함께 쓴다', { s: 9, w: 700, op: .9 });
+          return dgSvg('회신 시간: ' + s.label, o, '0 0 440 216');
+        }
+      },
+    });
+
+    // ===== 분석·품질 직무 > "신뢰성 시험과 열화 (BTI · HCI · TDDB)" 글용 그림 =====
+    Object.assign(DIAGRAMS, {
+      // ---------- 신뢰성 1. 욕조 곡선 ----------
+      'qa-rel-bath': {
+        title: '시간에 따른 고장률의 욕조 곡선',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '시간이 지날수록 고장률은 처음에 줄고, 한동안 일정하다가, 마지막에 다시 올라간다. 구간마다 원인과 대응이 다르다.' },
+          { id: 'early', label: '초기 불량', focus: ['e'], desc: '제조 중에 생긴 약한 칩이 먼저 고장 나서 고장률이 처음에 높고 점점 내려간다. 번인으로 미리 걸러 내고 고객에게 보낸다.' },
+          { id: 'flat', label: '우발 고장', focus: ['f'], desc: '정전기나 우주선처럼 예측하기 어려운 무작위 사건 때문에 고장이 시간과 상관없이 일정한 수준으로 난다. 설계 여유와 ESD 방어로 낮게 관리한다.' },
+          { id: 'wear', label: '마모', focus: ['w'], desc: '쓰는 동안 쌓인 열화가 한계에 이르러 고장률이 다시 올라간다. 이 구간이 설계 수명(예: 10년) 안에서 시작되지 않도록 열화 시험으로 확인한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdL('M40 24 V168', { sw: 1.4, so: .55 }) + pvdL('M40 168 H414', { sw: 1.4, so: .55 }) + fdArr(418, 168, 'r') + fdTxM(46, 18, '고장률', { a: 'start', s: 9, w: 800 }) + fdTxM(420, 184, '사용 시간', { a: 'end', s: 9, w: 800 });
+          o += pvdL('M150 36 V168', { sw: 1.2, so: .3, dash: '3 3' }) + pvdL('M290 36 V168', { sw: 1.2, so: .3, dash: '3 3' });
+          o += pvdG(f, ['e'], pvdL('M44 52 C66 126 100 150 150 154', { c: qaBad, sw: 2.6, so: .95 }) + fdTxM(97, 32, '초기 불량', { s: 9.5, w: 800, c: qaBad }));
+          o += pvdG(f, ['f'], pvdL('M150 154 H290', { c: qaBl, sw: 2.6, so: .95 }) + fdTxM(220, 32, '우발 고장', { s: 9.5, w: 800, c: qaBl }));
+          o += pvdG(f, ['w'], pvdL('M290 154 C335 154 375 128 412 40', { c: qaMid, sw: 2.6, so: .95 }) + fdTxM(355, 32, '마모', { s: 9.5, w: 800, c: qaMid }) + pvdL('M270 92 V168', { c: qaMid, sw: 1.4, so: .9, dash: '4 3' }) + fdTxM(266, 88, '설계 수명 (예: 10년)', { a: 'end', s: 8.5, w: 800, c: qaMid }));
+          const K = [['e', 14, '초기 불량', '약한 칩이 먼저 고장', '번인으로 걸러 낸다', qaBad], ['f', 154, '우발 고장', '무작위 사건으로 고장', '설계 여유 · ESD 방어', qaBl], ['w', 294, '마모', '열화가 쌓여 수명 끝', '열화 시험으로 확인', qaMid]];
+          K.forEach(([g, x, t, a, b, c]) => { o += pvdG(f, [g], fdRect(x, 196, 132, 62, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + fdTxM(x + 66, 213, t, { s: 10.5, w: 800, c }) + fdTxM(x + 66, 231, a, { s: 8.5, w: 700 }) + fdTxM(x + 66, 245, b, { s: 8.5, w: 700 })); });
+          return dgSvg('욕조 곡선: ' + s.label, o, '0 0 440 270');
+        }
+      },
+      // ---------- 신뢰성 2. 가속 ----------
+      'qa-rel-accel': {
+        title: '시간을 앞당기는 가속 시험',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '사용 조건에서는 오래 걸릴 열화를 높은 온도와 전압에서 짧은 시간에 일으켜 보는 것이 가속 시험이다. 가속 계수를 곱해 사용 조건의 시간으로 되돌려 읽는다.' },
+          { id: 'temp', label: '온도', focus: ['bars', 't'], desc: '온도가 오르면 열화 속도가 지수적으로 빨라진다. Ea 0.7 eV, 55°C 대 125°C로 계산하면 가속 계수가 약 78이라 1,000시간이 약 8.9년에 해당한다.' },
+          { id: 'volt', label: '전압', focus: ['bars', 'v'], desc: '전압을 올리면 산화막의 전기장이 커져 TDDB 같은 열화가 빨라진다. 너무 높으면 순간 파괴가 일어나 실제와 다른 시험이 된다.' },
+          { id: 'same', label: '같은 방식', focus: ['c'], desc: '가혹한 조건의 고장이 사용 조건의 고장과 같은 방식일 때만 가속 계수가 의미가 있다. 시험 뒤에 고장 난 칩을 불량 분석으로 열어 확인한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          let b = fdTxM(10, 18, '사용 조건 55°C · 정상 전압', { a: 'start', s: 9.5, w: 800, c: qaBl }) + fdRect(10, 24, 420, 22, { rx: 6, fill: 'rgba(96,165,250,.3)', c: qaBl, so: .95, sw: 1.4 }) + fdTxM(220, 39, '77,600시간 (약 8.9년)', { s: 9.5, w: 800 });
+          b += fdTxM(10, 68, '시험 조건 125°C · 높은 전압', { a: 'start', s: 9.5, w: 800, c: qaBad }) + fdRect(10, 74, 42, 22, { rx: 6, fill: 'rgba(251,146,60,.35)', c: qaBad, so: .95, sw: 1.4 }) + fdTxM(60, 89, '1,000시간 (약 6주)', { a: 'start', s: 9.5, w: 800 });
+          b += fdTxM(430, 108, '가속 계수 약 78 (예시, 길이는 비율대로가 아니다)', { a: 'end', s: 8.5, w: 700, op: .85 });
+          o += pvdG(f, ['bars'], b);
+          const K = [['t', 6, '온도 올리기', ['열화 속도가', '지수적으로 빨라진다', '125°C 약 78배 (예시)'], qaBad], ['v', 152, '전압 올리기', ['산화막의 전기장이 커져', '열화가 빨라진다', 'TDDB의 핵심 손잡이'], qaMid], ['c', 298, '같은 방식이어야 한다', ['고장 방식이 바뀌면', '가속 계수는 의미 없다', '불량 분석으로 확인'], qaOk]];
+          K.forEach(([g, x, t, L, c]) => { let q = fdRect(x, 122, 136, 88, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + fdTxM(x + 68, 140, t, { s: 10, w: 800, c }); L.forEach((l, i) => { q += fdTxM(x + 68, 160 + i * 16, l, { s: 8.5, w: 700 }); }); o += pvdG(f, [g], q); });
+          o += pvdG(f, ['t'], fdTxM(220, 232, 'AF = exp[(Ea/k)(1/T사용 − 1/T스트레스)]', { s: 9.5, w: 800, c: qaBad }));
+          return dgSvg('가속 시험: ' + s.label, o, '0 0 440 244');
+        }
+      },
+      // ---------- 신뢰성 3. 열화 지도 ----------
+      'qa-rel-mech': {
+        title: '칩 안에서 약해지는 네 가지 방식',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '트랜지스터에서 BTI, HCI, TDDB가, 금속 배선에서 EM이 일어난다. BTI와 HCI는 서서히 나빠지고 TDDB와 EM은 어느 순간 갑자기 끝난다.' },
+          { id: 'bti', label: 'BTI', focus: ['bti'], desc: '게이트에 전압을 오래 걸어 둔 채 온도가 높으면 게이트 아래 계면에 결함이 쌓여 문턱전압이 이동한다. 스트레스를 풀면 일부 회복된다.' },
+          { id: 'hci', label: 'HCI', focus: ['hci'], desc: '드레인 끝의 센 전기장에서 에너지를 얻은 전자가 산화막 쪽으로 튀어 들어가 계면을 손상시킨다. 구동 전류가 서서히 줄어든다.' },
+          { id: 'tddb', label: 'TDDB', focus: ['tddb'], desc: '게이트 산화막 안에 결함이 쌓이다가 위아래로 이어지면 절연이 깨져 누설 전류가 확 뛴다. 한번 쌓인 결함은 회복되지 않는다.' },
+          { id: 'em', label: 'EM', focus: ['em'], desc: '좁은 금속 배선에 센 전류가 오래 흐르면 전자의 흐름이 금속 원자를 밀어서 한쪽에는 구멍이 생겨 끊기고 다른 쪽에는 뭉쳐 이웃과 붙는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          // 구조(항상 표시)
+          o += fdRect(50, 96, 340, 54, { rx: 6, fill: 'rgba(148,163,184,.1)', c: '#94a3b8', so: .5, sw: 1.2 });
+          o += fdRect(70, 96, 90, 28, { rx: 4, fill: 'rgba(96,165,250,.22)', c: qaBl, so: .7, sw: 1.2 }) + fdTxM(115, 114, '소스', { s: 9, w: 800 });
+          o += fdRect(280, 96, 90, 28, { rx: 4, fill: 'rgba(96,165,250,.22)', c: qaBl, so: .7, sw: 1.2 }) + fdTxM(325, 114, '드레인', { s: 9, w: 800 });
+          o += fdRect(160, 96, 120, 18, { rx: 2, fill: 'none', c: '#94a3b8', so: .55, sw: 1.1, dash: '3 3' }) + fdTxM(250, 108, '채널', { s: 8.5, w: 700, op: .85 }) + fdTxM(220, 142, '실리콘 기판', { s: 8.5, w: 700, op: .75 });
+          o += fdRect(160, 62, 120, 28, { rx: 4, fill: 'rgba(148,163,184,.18)', c: '#94a3b8', so: .8, sw: 1.3 }) + fdTxM(194, 80, '게이트', { s: 9, w: 800 });
+          o += fdRect(160, 90, 120, 6, { rx: 1, fill: 'rgba(251,191,36,.45)', c: qaMid, so: .9, sw: 1 });
+          o += fdRect(110, 20, 260, 12, { rx: 3, fill: 'rgba(148,163,184,.25)', c: '#94a3b8', so: .8, sw: 1.2 }) + fdTxM(240, 30, '금속 배선', { s: 8.5, w: 800 });
+          // 표시 번호
+          o += pvdG(f, ['bti'], fdRect(160, 96, 62, 18, { rx: 3, fill: 'rgba(251,146,60,.22)', c: qaBad, so: .95, sw: 1.6 }) + pvdNum(182, 106, 1, qaBad));
+          o += pvdG(f, ['hci'], fdRect(250, 96, 34, 24, { rx: 3, fill: 'rgba(251,191,36,.25)', c: qaMid, so: .95, sw: 1.6 }) + pvdNum(268, 132, 2, qaMid));
+          o += pvdG(f, ['tddb'], fdRect(158, 88, 124, 10, { rx: 3, fill: 'none', c: qaBad, so: 1, sw: 2 }) + pvdNum(252, 76, 3, qaBad));
+          o += pvdG(f, ['em'], fdRect(108, 18, 264, 16, { rx: 4, fill: 'none', c: qaBl, so: 1, sw: 2 }) + pvdNum(96, 26, 4, qaBl));
+          const K = [['bti', 10, 164, 'BTI 바이어스 · 온도 열화', '문턱전압이 서서히 이동', qaBad, 1], ['hci', 224, 164, 'HCI 뜨거운 전자 손상', '구동 전류가 서서히 감소', qaMid, 2], ['tddb', 10, 216, 'TDDB 산화막 절연 파괴', '시간이 지나다 갑자기 파괴', qaBad, 3], ['em', 224, 216, 'EM 전자 이동', '배선이 끊기거나 이웃과 붙음', qaBl, 4]];
+          K.forEach(([g, x, y, t, sub, c, n]) => { o += pvdG(f, [g], fdRect(x, y, 206, 44, { rx: 8, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.5 }) + pvdNum(x + 16, y + 22, n, c) + fdTxM(x + 118, y + 18, t, { s: 9.5, w: 800, c }) + fdTxM(x + 118, y + 34, sub, { s: 8.5, w: 700 })); });
+          return dgSvg('열화 방식: ' + s.label, o, '0 0 440 268');
+        }
+      },
+      // ---------- 신뢰성 4. BTI ----------
+      'qa-rel-bti': {
+        title: 'BTI: 스트레스와 회복',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '게이트에 전압을 걸어 두면 문턱전압이 올라가고, 전압을 풀면 일부가 되돌아오지만 남는 부분이 쌓인다. 문턱전압이 오르면 회로의 속도 여유가 줄어든다.' },
+          { id: 'stress', label: '스트레스 인가', focus: ['a'], desc: '처음에는 빠르게, 시간이 갈수록 느리게 문턱전압이 올라간다. 온도가 높을수록 빨리 올라가서 온도가 가속 손잡이가 된다.' },
+          { id: 'recov', label: '스트레스 제거', focus: ['b'], desc: '스트레스를 풀면 값이 일부 되돌아온다. 되돌아오지 않고 남는 부분이 쌓여 수명을 깎는다. 회복이 있어서 스트레스를 끊고 짧은 시간 안에 측정해야 한다.' },
+          { id: 'effect', label: '회로에 미치는 영향', focus: ['c'], desc: '문턱전압이 오르면 같은 전압에서 켜지는 전류가 줄고 회로가 느려진다. 설계에서는 열화가 끝난 상태를 가정해 속도 여유를 남겨 둔다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdL('M40 24 V150', { sw: 1.4, so: .55 }) + pvdL('M40 150 H414', { sw: 1.4, so: .55 }) + fdArr(418, 150, 'r') + fdTxM(46, 18, '문턱전압 이동', { a: 'start', s: 9, w: 800 }) + fdTxM(420, 166, '시간', { a: 'end', s: 9, w: 800 });
+          o += pvdG(f, ['a'], fdRect(50, 28, 190, 122, { rx: 6, fill: 'rgba(251,146,60,.07)', c: qaBad, so: .35, sw: 1, dash: '3 3' }) + pvdL('M50 146 C90 100 150 74 240 62', { c: qaBad, sw: 2.6, so: .95 }) + fdTxM(145, 44, '스트레스 인가', { s: 9.5, w: 800, c: qaBad }));
+          o += pvdG(f, ['b'], fdRect(240, 28, 170, 122, { rx: 6, fill: 'rgba(52,211,153,.07)', c: qaOk, so: .35, sw: 1, dash: '3 3' }) + pvdL('M240 62 C262 92 300 104 400 108', { c: qaOk, sw: 2.6, so: .95 }) + fdTxM(325, 44, '스트레스 제거', { s: 9.5, w: 800, c: qaOk }) + pvdL('M404 108 V146', { c: qaMid, sw: 1.6, so: .9 }) + fdTxM(398, 128, '남는 부분', { a: 'end', s: 9, w: 800, c: qaMid }) + fdTxM(325, 92, '일부 회복', { s: 8.5, w: 700, op: .9 }));
+          const C = [['문턱전압', '상승'], ['켜지는 전류', '감소'], ['회로 속도', '여유 감소']];
+          let q = '';
+          C.forEach(([a, b], i) => { const x = 10 + i * 150; q += fdRect(x, 182, 120, 42, { rx: 8, fill: 'rgba(148,163,184,.08)', c: qaMid, so: .95, sw: 1.5 }) + fdTxM(x + 60, 200, a, { s: 9.5, w: 800 }) + fdTxM(x + 60, 215, b, { s: 9.5, w: 800, c: qaMid }); if (i < 2) q += pvdL(`M${x + 120} 203 H${x + 146}`, { c: qaMid, sw: 1.5, so: .85 }) + fdArr(x + 150, 203, 'r', qaMid); });
+          o += pvdG(f, ['c'], q);
+          o += pvdG(f, ['b'], fdTxM(220, 242, '회복이 있어서, 스트레스를 끊은 뒤 정해진 짧은 시간 안에 측정한다', { s: 9, w: 700 }));
+          return dgSvg('BTI: ' + s.label, o, '0 0 440 250');
+        }
+      },
+      // ---------- 신뢰성 5. 와이블 ----------
+      'qa-rel-weibull': {
+        title: '와이블 그림과 기울기 β',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '고장 시각을 와이블 눈금에 놓으면 점들이 직선이 되고, 이 직선의 기울기 β가 고장의 성격을 말해 준다. 가파를수록 고장이 좁은 시간에 한꺼번에 난다.' },
+          { id: 'early', label: 'β < 1', focus: ['e'], desc: '기울기가 완만하다. 고장이 긴 시간에 걸쳐 퍼져 있고 초기에 몰린다. 초기 불량 구간의 모양이고, 약한 칩이 섞여 있다는 신호이다.' },
+          { id: 'rand', label: 'β ≈ 1', focus: ['r'], desc: '시간과 상관없이 무작위로 고장 난다. 우발 고장 구간의 모양이다.' },
+          { id: 'wear', label: 'β > 1', focus: ['w'], desc: '기울기가 가파르다. 어느 시기에 한꺼번에 고장 난다. 마모의 모양이고, TDDB 같은 열화는 β가 크게 나오는 것이 정상이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdL('M50 24 V172', { sw: 1.4, so: .55 }) + pvdL('M50 172 H418', { sw: 1.4, so: .55 }) + fdArr(422, 172, 'r') + fdTxM(54, 18, '누적 고장 비율', { a: 'start', s: 9, w: 800 }) + fdTxM(420, 188, '시간 (로그)', { a: 'end', s: 9, w: 800 });
+          o += pvdL('M50 96 H412', { sw: 1.1, so: .3, dash: '3 3' }) + fdTxM(46, 99, '63%', { a: 'end', s: 8.5, w: 700, op: .85 });
+          const cx = 235, cy = 96;
+          const Ls = [['e', .22, qaBad], ['r', .45, qaBl], ['w', 1.3, qaMid]];
+          Ls.forEach(([g, m, c]) => {
+            const dx0 = Math.max(58 - cx, -(172 - cy - 6) / m), dx1 = Math.min(410 - cx, (cy - 30) / m);
+            let q = pvdL(`M${(cx + dx0).toFixed(1)} ${(cy - m * dx0).toFixed(1)} L${(cx + dx1).toFixed(1)} ${(cy - m * dx1).toFixed(1)}`, { c, sw: 2.4, so: .95 });
+            [.08, .28, .5, .72, .92].forEach((t) => { const dx = dx0 + (dx1 - dx0) * t; q += `<circle cx="${(cx + dx).toFixed(1)}" cy="${(cy - m * dx + (t === .5 ? 0 : (t * 7 % 3 - 1) * 2)).toFixed(1)}" r="3.2" style="fill:${c};fill-opacity:.55;stroke:${c};stroke-width:1.2"/>`; });
+            o += pvdG(f, [g], q);
+          });
+          const G = [['e', 10, '초기 고장형 (β<1)', qaBad], ['r', 160, '우발 고장형 (β≈1)', qaBl], ['w', 306, '마모형 (β>1)', qaMid]];
+          G.forEach(([g, x, t, c]) => { o += pvdG(f, [g], pvdL(`M${x} 210 H${x + 18}`, { c, sw: 2.6, so: .95 }) + fdTxM(x + 24, 213, t, { a: 'start', s: 9, w: 800 })); });
+          o += fdTxM(220, 234, '기울기가 가파를수록 고장 시각이 좁게 모여 한꺼번에 난다', { s: 9, w: 700, op: .9 });
+          return dgSvg('와이블: ' + s.label, o, '0 0 440 244');
+        }
+      },
+      // ---------- 신뢰성 6. 외삽 ----------
+      'qa-rel-extrap': {
+        title: '시험한 온도에서 사용 온도로 외삽',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '여러 시험 온도에서 얻은 수명을 직선으로 이어 사용 온도 쪽으로 늘이면 사용 조건의 수명을 짐작할 수 있다. 시험하지 않은 구간은 불확실하다.' },
+          { id: 'pts', label: '시험한 점', focus: ['pts'], desc: '175°C 약 100시간, 150°C 약 300시간, 125°C 1,000시간을 실제로 시험해 얻은 수명이다. 이 점들은 측정값이다.' },
+          { id: 'line', label: '직선으로 잇기', focus: ['pts', 'line'], desc: '온도의 역수와 수명의 로그는 직선이 된다. 점들이 직선에 놓이는지가 같은 방식의 열화라는 첫 확인이고, 기울기가 Ea를 준다.' },
+          { id: 'use', label: '사용 조건으로 늘이기', focus: ['pts', 'line', 'use'], desc: '직선을 늘이면 85°C에서 약 9,800시간, 55°C에서 약 77,600시간(약 8.9년)이 나온다. 이 값은 측정이 아니라 외삽한 값이다.' },
+          { id: 'limit', label: '외삽의 한계', focus: ['lim'], desc: '시험한 점에서 멀수록 불확실하고, 직선이 사용 조건까지 같은 방식으로 이어진다는 가정이 들어간다. 여러 온도로 시험하고 불량 분석으로 방식이 바뀌지 않았는지 확인한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const EA = 8123.3, xa = 1 / 473.15, xb = 1 / 328.15;
+          const X = (T) => 56 + ((1 / (T + 273.15)) - xa) / (xb - xa) * 354;
+          const life = (T) => 1000 * Math.exp(EA * (1 / (T + 273.15) - 1 / 398.15));
+          const Y = (t) => 160 - (Math.log10(t) - 1.5) / 3.7 * 128;
+          o += pvdL('M50 24 V160', { sw: 1.4, so: .55 }) + pvdL('M50 160 H420', { sw: 1.4, so: .55 }) + fdArr(424, 160, 'r') + fdTxM(54, 18, '수명 (로그)', { a: 'start', s: 9, w: 800 }) + fdTxM(420, 190, '온도의 역수 (왼쪽이 고온)', { a: 'end', s: 8.5, w: 700, op: .85 });
+          [175, 150, 125, 85, 55].forEach((T) => { o += fdTxM(X(T), 174, T + '°C', { s: 8.5, w: 800 }); });
+          o += pvdG(f, ['lim'], fdRect(X(125) + 6, 26, X(55) - X(125) + 8, 132, { rx: 6, fill: 'rgba(251,191,36,.1)', c: qaMid, so: .8, sw: 1.2, dash: '4 3' }) + fdTxM((X(125) + X(55)) / 2 + 8, 130, '시험하지 않은 구간', { s: 9, w: 800, c: qaMid }) + fdTxM((X(125) + X(55)) / 2 + 8, 144, '불확실이 커진다', { s: 8.5, w: 700 }));
+          o += pvdG(f, ['line'], pvdL(`M${X(175).toFixed(1)} ${Y(life(175)).toFixed(1)} L${X(125).toFixed(1)} ${Y(life(125)).toFixed(1)}`, { c: qaBad, sw: 2.4, so: .95 }));
+          o += pvdG(f, ['use'], pvdL(`M${X(125).toFixed(1)} ${Y(life(125)).toFixed(1)} L${X(55).toFixed(1)} ${Y(life(55)).toFixed(1)}`, { c: qaBl, sw: 2.2, so: .9, dash: '5 4' }) + `<circle cx="${X(85).toFixed(1)}" cy="${Y(life(85)).toFixed(1)}" r="4.5" style="fill:none;stroke:${qaBl};stroke-width:2"/><circle cx="${X(55).toFixed(1)}" cy="${Y(life(55)).toFixed(1)}" r="5.5" style="fill:none;stroke:${qaBl};stroke-width:2.4"/>` + fdTxM(X(85), Y(life(85)) - 11, '약 9,800시간', { s: 8.5, w: 800, c: qaBl }) + fdTxM(X(55) - 8, Y(life(55)) - 12, '약 77,600시간 (약 8.9년)', { a: 'end', s: 8.5, w: 800, c: qaBl }));
+          const P = [[175, '약 100시간'], [150, '약 300시간'], [125, '1,000시간']];
+          let pp = '';
+          P.forEach(([T, t]) => { pp += `<circle cx="${X(T).toFixed(1)}" cy="${Y(life(T)).toFixed(1)}" r="4.5" style="fill:${qaBad};fill-opacity:.8;stroke:${qaBad};stroke-width:1.4"/>` + fdTxM(X(T), Y(life(T)) - 11, t, { s: 8.5, w: 800, c: qaBad }); });
+          o += pvdG(f, ['pts'], pp);
+          o += fdTxM(220, 208, 'Ea 0.7 eV 예시: 점 3개는 시험값, 나머지는 외삽값', { s: 9, w: 700 });
+          o += fdTxM(220, 223, '다른 고장 방식이 섞이면 직선이 꺾인다', { s: 9, w: 700, op: .9 });
+          return dgSvg('외삽: ' + s.label, o, '0 0 440 234');
+        }
+      },
+      // ---------- 신뢰성 7. 평가 흐름 ----------
+      'qa-rel-qual': {
+        title: '신뢰성 평가의 여섯 걸음',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '신뢰성 평가는 요구 확인, 시험 계획, 시험과 중간 측정, 판정, 불량 분석, 보고와 승인의 순서로 흐른다. 고장이 없으면 불량 분석은 건너뛴다.' },
+          { id: 'plan', label: '요구와 계획', focus: ['a'], desc: '고객과 규격이 요구하는 시험, 수명, 합격 기준을 확인하고, 시험 조건, 샘플 수, 시간, 측정 시점을 정해 시험 계획서로 남긴다.' },
+          { id: 'run', label: '시험과 판정', focus: ['b'], desc: '시험 중 정해진 시점(예: 0, 168, 500, 1000시간)마다 칩을 꺼내 측정하고, 합격 기준에 비추어 판정한다. 중간 측정 데이터에서 고장 전의 추세를 읽는다.' },
+          { id: 'end', label: '분석과 보고', focus: ['c'], desc: '고장 난 칩은 열어서 열화 방식과 원인을 확인하고, 결과를 신뢰성 보고서로 정리해 승인을 받는다. 시험에서 고장 난 칩이 원인을 알려 주는 가장 좋은 재료이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const B = [['a', 10, 34, '요구 확인', '고객 · 규격', qaBl, 1], ['a', 160, 34, '시험 계획', '조건 · 샘플 · 시간', qaBl, 2], ['b', 310, 34, '시험과 측정', '중간 측정', qaMid, 3], ['b', 310, 124, '판정', '합격 기준에 비추기', qaMid, 4], ['c', 160, 124, '불량 분석', '고장 난 칩 열기', qaBad, 5], ['c', 10, 124, '보고와 승인', '신뢰성 보고서', qaOk, 6]];
+          B.forEach(([g, x, y, t, sub, c, n]) => { o += pvdG(f, [g], fdRect(x, y, 120, 54, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + pvdNum(x + 16, y + 16, n, c) + fdTxM(x + 72, y + 24, t, { s: 10.5, w: 800, c }) + fdTxM(x + 60, y + 43, sub, { s: 8.5, w: 700 })); });
+          o += pvdG(f, ['a'], pvdL('M130 61 H154', { c: qaBl, sw: 1.6, so: .85 }) + fdArr(158, 61, 'r', qaBl));
+          o += pvdG(f, ['a', 'b'], pvdL('M280 61 H304', { c: qaMid, sw: 1.6, so: .85 }) + fdArr(308, 61, 'r', qaMid));
+          o += pvdG(f, ['b'], pvdL('M370 88 V118', { c: qaMid, sw: 1.6, so: .85 }) + fdArr(370, 122, 'd', qaMid));
+          o += pvdG(f, ['b', 'c'], pvdL('M310 151 H286', { c: qaBad, sw: 1.6, so: .85 }) + fdArr(282, 151, 'l', qaBad) + fdTxM(298, 144, '고장', { s: 8, w: 800, c: qaBad }));
+          o += pvdG(f, ['c'], pvdL('M160 151 H136', { c: qaOk, sw: 1.6, so: .85 }) + fdArr(132, 151, 'l', qaOk));
+          o += pvdG(f, ['b', 'c'], fdTxM(220, 206, '가장 가까이 서는 곳은 3번 데이터 읽기와 5번 불량 분석', { s: 9.5, w: 800 }));
+          return dgSvg('신뢰성 평가: ' + s.label, o, '0 0 440 220');
+        }
+      },
+    });
+
     function dgRender(fig, sid) {
       const D = DIAGRAMS[fig.dataset.dg]; if (!D) return;
       const s = D.states.find(x => x.id === sid) || D.states[0];
