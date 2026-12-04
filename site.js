@@ -20599,12 +20599,14 @@
     }
     // ===== 🎮 직무 체험(현장·설계): 화면을 처음 열 때만 jx.js 를 불러온다 =====
     // 체험 4가지(알람 콘솔·SPC 운영실·파형 디버거·타이밍 ECO)는 #view-jx-run 한 화면을 함께 쓴다.
-    const JX_FIELD = ['alarm', 'vac', 'log'], JX_QUALITY = ['spc', 'wmap'], JX_DESIGN = ['wave', 'eco'];
+    const JX_FIELD = ['alarm', 'vac', 'log'], JX_QUALITY = ['spc', 'wmap', 'com', 'hld'], JX_DESIGN = ['wave', 'eco'];
     // 탭마다 1개(알람 콘솔·파형 디버거)는 무료 맛보기로 jx.js 에 들어 있고, 나머지는 토큰(10)으로 해금한 뒤 서버에서 코드를 받는다
-    const JX_PAID = { spc: 'jx-spc', wmap: 'jx-wmap', eco: 'jx-eco', vac: 'jx-vac', log: 'jx-log' };
+    const JX_PAID = { spc: 'jx-spc', wmap: 'jx-wmap', com: 'jx-com', hld: 'jx-hld', eco: 'jx-eco', vac: 'jx-vac', log: 'jx-log' };
     const JX_META = {
       'jx-spc': { t: 'SPC 관리도 운영실', d: '관리도가 실시간으로 자라요. 이상한 점을 잡아 장비를 멈춰요.' },
       'jx-wmap': { t: '웨이퍼 맵 읽기', d: '불량 모양을 읽고 의심할 공정을 골라요.' },
+      'jx-com': { t: '범인 장비 찾기', d: '불량 로트와 정상 로트의 이력을 나란히 놓고 겹치는 장비를 찾아요.' },
+      'jx-hld': { t: '이상 로트 처리', d: '의심 로트를 잡고, 이분법으로 경계를 찾고, 처분을 정해요.' },
       'jx-vac': { t: '진공 누설 찾기', d: '압력이 오르는 모양을 보고 새는 곳을 좁혀요.' },
       'jx-log': { t: '인수인계 일지 쓰기', d: '다음 교대가 알아야 할 것만 골라 남겨요.' },
       'jx-eco': { t: '타이밍 ECO 작업대', d: '타이밍 위반을 셀 크기, 문턱 전압, 버퍼, 클록 지연으로 고쳐요.' }
@@ -20655,6 +20657,8 @@
       vac: { t: '진공 누설 찾기', tag: '현장 직무 체험', d: '압력이 오르는 모양을 보고 새는 곳을 좁혀요', view: 'field', main: 'TH-490a07dd', th: ['TH-490a07dd', 'TH-86dd9980', 'TH-60b7bf7f'] },
       log: { t: '인수인계 일지 쓰기', tag: '현장 직무 체험', d: '다음 교대가 알아야 할 것만 골라 남겨요', view: 'field', main: 'TH-2ea0a402', th: ['TH-2ea0a402', 'TH-cdb69a83', 'TH-846bfcd1'] },
       wmap: { t: '웨이퍼 맵 읽기', tag: '분석·품질 직무 체험', d: '불량 모양을 읽고 의심할 공정을 골라요', view: 'quality', main: 'TH-5a3e7f53', th: ['TH-5a3e7f53', 'TH-a7912602', 'TH-72d11656', 'TH-cc0d3a71', 'TH-7d4000b6', 'TH-09e5f6b8'] },
+      com: { t: '범인 장비 찾기', tag: '분석·품질 직무 체험', d: '불량 로트의 이력에서 겹치는 장비를 찾아요', view: 'quality', main: 'TH-09e5f6b8', th: ['TH-09e5f6b8', 'TH-72d11656', 'TH-5a3e7f53'] },
+      hld: { t: '이상 로트 처리', tag: '분석·품질 직무 체험', d: '홀드할 로트와 풀어 줄 로트를 가려요', view: 'quality', main: 'TH-7d4000b6', th: ['TH-7d4000b6', 'TH-09e5f6b8', 'TH-d9bed0e1', 'TH-c7188c38'] },
       spc: { t: 'SPC 관리도 운영실', tag: '분석·품질 직무 체험', d: '관리도에서 이상한 점을 잡아 장비를 멈춰요', view: 'quality', main: 'TH-d9bed0e1', th: ['TH-d9bed0e1', 'TH-72d11656', 'TH-a7912602', 'TH-c7188c38', 'TH-1886d83d', 'TH-7d4000b6'] },
       wave: { t: '파형 디버거', tag: '설계 직무 체험', d: '파형에서 원인이 시작된 사이클을 찾아요', view: 'design', main: 'TH-37c9d0c1', th: ['TH-37c9d0c1', 'TH-4b96e006', 'TH-0d974c8b', 'TH-71944c8d'] },
       eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 고쳐요', view: 'design', main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
