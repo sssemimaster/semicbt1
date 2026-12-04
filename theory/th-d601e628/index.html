@@ -1541,13 +1541,13 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   .lab-v2 #labMission .lab-mission:not(.full):not(.open):not(:has(.lab-msel)) { display:flex; align-items:center; }
   .lab-v2 #labMission .lab-mission:not(.full):not(.open):not(:has(.lab-msel)) > b { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; cursor:pointer; }
   .lab-v2 #labMission .lab-mission > b { cursor:pointer; }
-  .lab-v2.lab-tall .lab-stage { flex:1 1 360px; min-height:min(340px,44vh); }
-  .lab-v2.lab-tall .lab-side { flex:0 1 auto; min-height:min(170px,24vh); max-height:46%; }
-  .lab-v2.lab-tall.lab-wiz .lab-stage { flex:1 1 320px; min-height:min(300px,39vh); }
-  .lab-v2.lab-tall.lab-wiz .lab-side { max-height:52%; }
+  /* 장비 영역은 레시피·진행·결과 화면에서 같은 크기로 고정해요. 아래 패널만 스크롤돼요 */
+  .lab-v2.lab-tall { --lab-sh:min(calc((100vw - 20px) * 1.07), 52vh); }
+  .lab-v2.lab-tall .lab-stage { flex:0 0 var(--lab-sh); min-height:0; }
+  .lab-v2.lab-tall:has(.lab-strip) .lab-stage { flex-basis:calc(var(--lab-sh) - 56px); }
+  .lab-v2.lab-tall .lab-side { flex:1 1 0; min-height:0; max-height:none; }
+  .lab-v2.lab-tall .lab-side .lab-go[data-lab=go] { position:sticky; bottom:0; z-index:2; }
   .lab-v2.lab-wiz .lab-strip { display:none; }
-  .lab-v2.lab-tall.lab-res .lab-stage { flex:0 0 min(320px,40vh); min-height:0; }
-  .lab-v2.lab-tall.lab-res .lab-side { flex:1 1 0; max-height:none; }
   .lab-stage.tall #labTags, .lab-stage.tall .lab-miniwrap { display:none; }
   .lab-stage.tall .lab-partinfo { top:.45rem; max-width:calc(100% - .9rem); }
   .lab-stage.tall .lab-cap { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; line-height:1.35; padding:.25rem .55rem; }
