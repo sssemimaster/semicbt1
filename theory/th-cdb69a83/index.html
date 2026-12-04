@@ -1719,6 +1719,7 @@ html.dark .am-teal { --c: #5eead4; } html.dark .am-amber { --c: #fcd34d; } html.
 .mn-list .mn-row + .mn-row { border-top: 1px solid rgba(100,116,139,.16); }
 .mn-row em { font-style: normal; font-size: 13px; color: #64748b; } html.dark .mn-row em { color: #94a3b8; }
 .mn-sw { width: 2.6rem; height: 1.55rem; border-radius: 999px; background: #cbd5e1; position: relative; transition: background .15s; flex: none; } .mn-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: calc(1.55rem - 6px); height: calc(1.55rem - 6px); border-radius: 50%; background: #fff; transition: transform .15s; }
+#mBack, #mTitle { display: none; }
 html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { background: #6366f1; } .mn-row[aria-checked="true"] .mn-sw::after { transform: translateX(1.05rem); }
 @media (max-width: 767px) {
   /* 상단 바: 메뉴·테마 버튼은 '더보기' 탭으로 옮긴다 */
@@ -1727,7 +1728,42 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 홈: 원래 모습 그대로 두고, 큰 소개 카드 대신 맨 아래에 바로가기를 둔다 */
   #appMenuWrap { display: block; order: 5; } #appMenuWrap h3 { margin-bottom: .75rem; } #appMenu { display: grid; }
   #view-lobby > section:nth-of-type(3), #view-lobby > section:nth-of-type(4), #view-lobby > section:nth-of-type(5) { display: none; }
+
+  /* --- 하위 화면: 상단 바에 뒤로 버튼, 내려 읽으면 화면 제목 --- */
+  body.m-sub #mBack { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; margin-left: -.7rem; border-radius: 50%; color: #4f46e5; }
+  body.m-sub #mBack:active { background: rgba(99,102,241,.14); }
+  html.dark body.m-sub #mBack { color: #67e8f9; }
+  #mBack svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  body.m-sub .app-bar { padding-left: 1rem; }
+  body.m-sub .app-l { min-width: 0; flex: 1; gap: .25rem; }
+  body.m-titled .app-l > button:not(#mBack) { display: none; }
+  body.m-titled #mTitle { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 17px; font-weight: 800; letter-spacing: -.03em; color: #0f172a; animation: mtIn .18s ease-out; }
+  html.dark body.m-titled #mTitle { color: #fff; }
+  body.m-sub main .back-link, body[data-view="view-learning"][data-lvl="home"] #view-learning > .back-link { display: none; }
+  /* 법적 안내는 홈과 더보기에서만 */
+  body[data-view]:not([data-view="view-lobby"]):not([data-view="view-menu"]) > footer { display: none; }
+
+  #learningContainer > .col-span-full > div > button { min-width: 0; white-space: normal; }   /* 영어에서 두 버튼이 화면을 넘지 않게 */
+
+  /* --- 주 버튼은 화면 아래에 고정 --- */
+  .view-enter { animation-fill-mode: backwards; }   /* 끝난 뒤 transform 이 남으면 fixed 가 화면에 붙지 않는다 */
+  .m-dock { position: fixed; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); z-index: 33; margin: 0 !important; padding: .6rem 1rem; background: rgba(255,255,255,.96); border-top: 1px solid #e2e8f0; }
+  html.dark .m-dock { background: rgba(10,16,32,.96); border-top-color: rgba(255,255,255,.1); }
+  .m-dock > button { min-height: 3rem; font-size: 15px; border-radius: .85rem; }
+  #view-quiz .m-dock, #view-interview .m-dock, #view-exam .m-dock { bottom: 0; padding-bottom: calc(.6rem + env(safe-area-inset-bottom)); }
+  body[data-view="view-setup"] main, body[data-view="view-quiz"] main, body[data-view="view-interview"] main, body[data-view="view-exam"] main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+
+  /* --- 장비 심화 이론: 긴 왼쪽 세로줄 대신 위쪽 색 띠 --- */
+  .adv-doc .adv-case { border-left-width: 1px; border-left-color: var(--adv-line); border-top: 3px solid var(--adv-am); border-radius: .8rem; }
+  .adv-doc .custom-highlight-box.adv-note { border-left-width: 1px; border-left-color: var(--adv-line); border-top: 3px solid var(--adv-cy); border-radius: .8rem; }
+  .adv-doc .custom-highlight-box.adv-note-tip { border-left-color: var(--adv-line) !important; border-top-color: var(--adv-am); }
+  .adv-doc .custom-highlight-box.adv-note-warn { border-left-color: var(--adv-line) !important; border-top-color: var(--adv-rd); }
 }
+@media (max-width: 560px) {
+  .adv-doc .adv-case dl > dt { padding: .7rem 1rem 0; }
+  .adv-doc .adv-case dl > dd { padding: .2rem 1rem .75rem !important; }
+}
+@keyframes mtIn { from { opacity: 0; transform: translateY(5px); } }
 </style>
 <style id="premiumCss">
   /* 잠금 배지 + 해금 팝업 */
@@ -1946,6 +1982,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0a1020]/95 border-b border-slate-200 dark:border-white/10 text-slate-800 dark:text-white">
     <div class="app-bar max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="app-l flex items-center gap-3">
+        <button id="mBack" type="button" onclick="mBack()" aria-label="돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg></button>
         <button onclick="toggleSidebar()" aria-label="메뉴" class="app-burger lg:hidden text-2xl hover:text-indigo-600 dark:hover:text-cyan-300 transition outline-none">☰</button>
         <button onclick="navTo('view-lobby')" class="flex items-center gap-2.5 outline-none" aria-label="반도체 새김 홈">
           <svg viewBox="0 0 36 36" class="w-8 h-8" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
@@ -1954,6 +1991,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
             <path d="M8.5 19.5h6v-5h5v9h8" fill="none" stroke="url(#lg1)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="23.5" r="1.6" fill="#67e8f9"/><circle class="logo-notch" cx="18" cy="34" r="2.4"/></svg>
           <span class="text-[21px] leading-none tracking-[-.05em] text-slate-900 dark:text-white" style="white-space:nowrap"><span class="font-medium">반도체</span> <span class="font-extrabold text-indigo-600 dark:text-cyan-300">새김</span></span>
         </button>
+        <b id="mTitle"></b>
       </div>
       <nav class="app-nav hidden lg:flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-white/[.06]" aria-label="주 메뉴">
         <button data-nav="home" onclick="navTo('view-lobby')" class="nav-btn">홈</button>
@@ -2106,7 +2144,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <span><b class="text-sm text-slate-800 dark:text-white">모의고사 모드</b><br><span class="text-xs text-slate-400 dark:text-slate-500">문항당 90초 타이머 · 풀이 중 정답 비공개 · 마지막에 채점</span></span>
           <input type="checkbox" id="examToggle" class="sr-only" onchange="updateSetupHint()"><span class="sw"></span>
         </label>
-        <button onclick="startSession()" class="w-full pbtn font-bold py-3.5 rounded-xl shadow-md text-[15px]">시작하기 →</button>
+        <div class="m-dock"><button onclick="startSession()" class="w-full pbtn font-bold py-3.5 rounded-xl shadow-md text-[15px]">시작하기 →</button></div>
       </div>
     </div>
 
@@ -2125,7 +2163,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <div id="qStatus" class="font-bold text-sm mb-2"></div>
           <div id="qExpText" class="mb-4"></div>
           <button id="qTheoryBtn" class="hidden w-full mb-3 bg-indigo-50 dark:bg-[#0f2233] border border-indigo-200 dark:border-emerald-900/60 text-indigo-700 dark:text-[#67e8f9] py-2.5 rounded-lg text-sm font-bold">📖 관련 이론 보기</button>
-          <div class="flex gap-2">
+          <div class="flex gap-2 m-dock">
             <button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button>
             <button id="qNextBtn" onclick="nextQuiz()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button>
           </div>
@@ -2155,7 +2193,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <div id="iKeywords" class="flex flex-wrap gap-2 mb-4"></div>
           <p id="iAnsText" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5 whitespace-pre-line"></p>
           <div id="iFollow" class="hidden mb-5 rounded-xl border border-dashed border-rose-200 dark:border-white/15 p-4"><p class="eyebrow mb-1.5" style="color:#f43f5e">FOLLOW-UP · 꼬리 질문</p><p id="iFollowQ" class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-2"></p><p id="iFollowA" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p></div>
-          <div class="flex gap-2"><button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button><button id="iNextBtn" onclick="nextInterview()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button></div>
+          <div class="flex gap-2 m-dock"><button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button><button id="iNextBtn" onclick="nextInterview()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button></div>
         </div>
         <div id="iIntro" class="iv-intro hidden" aria-hidden="true">
           <div class="iv-floor"></div>
@@ -2216,7 +2254,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         </div>
         <h2 id="exTitle" class="text-lg font-bold dark:text-white mb-6"></h2>
         <div id="exOptions" class="space-y-3"></div>
-        <div class="grid grid-cols-2 gap-2 mt-6">
+        <div class="grid grid-cols-2 gap-2 mt-6 m-dock">
           <button id="exPrev" onclick="examGo(-1)" class="border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-40">← 이전</button>
           <button id="exNext" onclick="examGo(1)" class="border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-40">다음 →</button>
         </div>
@@ -2707,7 +2745,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=5"></script>
+  <script src="../../site.js?v=6"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
