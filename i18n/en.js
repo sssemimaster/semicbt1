@@ -15027,3 +15027,21 @@ Object.assign(window.I18N_EN, {
   "불량 로트와 정상 로트의 이력을 나란히 놓고 겹치는 장비를 찾아요.": "Put bad and good lot histories side by side and find the tool they share.",
   "의심 로트를 잡고, 이분법으로 경계를 찾고, 처분을 정해요.": "Hold suspect lots, find the boundary by bisection, and decide the disposition."
 });
+/* 휴대폰 장비 화면: 단면을 바로 보여 주기 */
+Object.assign(window.I18N_EN, {
+  "구멍 단면 (참고)": "Hole cross-section (ref.)",
+  "실제 장비에서는 보이지 않아요. 깊은 구멍 안쪽이 고르게 덮이는지 보여 줘요.": "Not visible on a real tool. Shows whether the inside of the deep hole is coated evenly.",
+  "장비에서는 바로 보이지 않는 홈 속 모습이에요.": "The inside of the trenches, not directly visible on the tool.",
+  "빛 반사 변화로 구리가 걷힌 시점을 확인해요.": "Watch reflectance to see when the copper clears.",
+  "실제 장비에서는 보이지 않아요. 구멍이 어떻게 파이는지 이해하려고 확대해 보여 줘요.": "Not visible on a real tool. Magnified to show how the hole is etched.",
+  "막 단면 (참고)": "Film cross-section (ref.)",
+  "산화막은 위로 자라면서 아래의 실리콘도 소모해요.": "Oxide grows upward while also consuming the silicon below.",
+  "분석 자석이 고른 질량과 빔 전류를 확인해요.": "Check the mass selected by the analyzing magnet and the beam current.",
+  "깊이 분포 (참고)": "Depth profile (ref.)",
+  "위가 표면, 아래가 깊은 쪽이에요. 장비 화면에서는 바로 보이지 않는 값이에요.": "Top is the surface, bottom is deeper. Not directly shown on the tool screen.",
+  "두께 분포 (참고)": "Thickness profile (ref.)",
+  "보트 위치별 두께예요. 실제로는 꺼낸 뒤 몇 장을 재서 알 수 있어요.": "Thickness by boat position. In practice you learn it by measuring a few wafers after unloading.",
+  "감광액 단면 (참고)": "Resist cross-section (ref.)",
+  "현상해야 패턴이 보여요. 실제 폭은 CD-SEM으로 재요.": "The pattern appears after development. The real width is measured with CD-SEM.",
+  "실제 장비에서는 보이지 않아요. 깊은 구멍에 막이 쌓이는 모습을 확대해 보여 줘요.": "Not visible on a real tool. Magnified to show film building up in the deep hole."
+});
