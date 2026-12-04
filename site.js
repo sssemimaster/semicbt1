@@ -21698,11 +21698,21 @@ ${skyHTML}
       const bar = (pct, count) => `<div class="gm-top"><button type="button" class="gm-x" onclick="gmExit()" aria-label="그만하기">✕</button><span class="gm-bar"><i style="width:${pct}%"></i></span><span>${count}</span></div>`;
       const frame = (top, mid, foot) => { stage.innerHTML = `<div class="gm-in">${top}<div class="gm-mid">${mid}</div><div class="gm-foot">${foot}</div></div>`; };
       if (S.done) {
-        const n = S.list.length, miss = S.missed.map(i => T[i]);
+        const n = S.list.length, miss = S.missed.map(i => T[i]), pct = Math.round(S.known / n * 100), A = gmActivity();
+        const first = !S.shown; S.shown = true;   // 같은 결과를 다시 그릴 때는 효과를 되풀이하지 않는다
+        const cu = v => `<b data-cu="${v}">${first ? 0 : v}</b>`;
+        const stat = (k, ic, v, label, d) => `<div class="${k}" style="--d:${d}s">${iconHTML(ic)}${cu(v)}<small>${label}</small></div>`;
         frame(bar(100, `${n} / ${n}`),
-          `<div class="gm-res"><h4>${GM_LABEL[S.kind]} 끝!</h4><div class="big">${S.known} / ${n}</div><p>${miss.length ? `헷갈린 용어 ${miss.length}개는 내일 다시 나와요.` : '전부 알고 있었어요! 간격을 늘려서 다시 나와요.'}</p></div>
+          `<div class="gm-res${first ? ' play' : ''}${miss.length ? '' : ' perfect'}">
+            <div class="gm-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="53"/>${pct ? `<circle class="fg" cx="60" cy="60" r="53" pathLength="100" style="--p:${pct}"/>` : ''}</svg>
+              <div class="gm-score">${cu(S.known)}<span>/ ${n}</span></div><i class="gm-badge">${iconHTML(miss.length ? 'check' : 'trophy')}</i></div>
+            <h4>${!miss.length ? '완벽해요!' : pct >= 70 ? '잘했어요!' : '수고했어요!'}</h4><small class="gm-kind">${GM_LABEL[S.kind]} 끝!</small>
+            <div class="gm-stats">${stat('ok', 'check', S.known, '맞힌 단어', .5)}${stat('no', 'help', miss.length, '다시 볼 단어', .62)}${stat('fire', 'flame', A.streak, '연속 학습일', .74)}</div>
+            <div class="gh-week" data-noi18n>${A.week.map(w => `<span class="${w.on ? 'on' : ''}${w.now ? ' now' : ''}"><i>${w.on ? '✓' : ''}</i><em>${w.name}</em></span>`).join('')}</div>
+            <p>${miss.length ? `헷갈린 용어 ${miss.length}개는 내일 다시 나와요.` : '전부 알고 있었어요! 간격을 늘려서 다시 나와요.'}</p></div>
           ${miss.length ? `<div class="gm-miss"><h4>헷갈린 용어</h4>${miss.map(t => `<div><b>${escH(glName(t))}</b><span>${escH(t.d)}</span></div>`).join('')}</div>` : ''}`,
-          `${miss.length ? `<button type="button" class="gl-btn primary" onclick="gmStart('weak', gmSess.missed.slice())">헷갈린 ${miss.length}개 바로 다시</button>` : ''}<button type="button" class="gl-btn ghost" onclick="gmExit()">단어장으로</button>`);
+          `${miss.length ? `<button type="button" class="gl-btn primary" onclick="gmStart('weak', gmSess.missed.slice())">헷갈린 ${miss.length}개 바로 다시</button>` : ''}<button type="button" class="gl-btn ${miss.length ? 'ghost' : 'primary'}" onclick="gmExit()">단어장으로</button>`);
+        if (first) { runCountUps(stage); if (pct >= 80) setTimeout(() => { if (gmSess === S) confetti(); }, 700); }
         return;
       }
       const i = S.list[S.i], t = T[i], quiz = S.kind === 'quiz', td = gmDir === 'td', star = glStarred(i);
