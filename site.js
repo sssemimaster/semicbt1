@@ -838,8 +838,28 @@
         document.getElementById('theorySearchInput').value = '';
         if (state.level === 'home') renderHomeDOM(); else if (state.level === 'basic') renderBasicDOM(); else if (state.level === 'category') renderSubjectsDOM(state.category); else if (state.level === 'subject') renderTitlesDOM(state.category, state.subject); else if (state.level === 'detail') renderDetailDOM(state.theoryId);
       } else if (viewId === 'view-note') renderNoteDOM();
-      updateReturnBtn(); applyMathRendering();
+      updateReturnBtn(); applyMathRendering(); mBarSync();
     }
+    // 폰: 하위 화면의 뒤로 버튼·제목을 상단 바에 둔다. 뒤로 버튼은 그 화면의 .back-link 를 대신 눌러 준다.
+    function mBack() { const l = document.querySelector('#' + currentViewId + ' > .back-link'); if (l) l.click(); }
+    function mBarSync() {
+      const v = currentViewId, el = document.getElementById(v), t = document.getElementById('mTitle'); if (!el || !t) return;
+      const sub = !!el.querySelector(':scope > .back-link') && v !== 'view-lab' && !(v === 'view-learning' && learnState.level === 'home');
+      const fixed = { 'view-quiz': '문제 풀이', 'view-interview': '면접 연습', 'view-exam': '모의고사' }[v];
+      const titled = sub && (!!fixed || window.scrollY > 64);
+      document.body.classList.toggle('m-sub', sub); document.body.classList.toggle('m-titled', titled);
+      if (!titled) return;
+      let txt = fixed;
+      if (!txt) {
+        const q = v === 'view-learning' && learnState.level === 'detail' ? '#learningContainer h1, #learningContainer h2' : '.page-title';
+        const crumb = v === 'view-learning' && learnState.level !== 'detail' && document.querySelector('#breadcrumbContainer > :last-child');   // 폴더 안에서는 지금 폴더 이름
+        const h = crumb || [...el.querySelectorAll(q)].find(e => e.offsetParent);
+        txt = h ? h.textContent.trim() : '';
+      }
+      if (!txt) { document.body.classList.remove('m-titled'); return; }
+      if (t.dataset.k !== txt) { t.dataset.k = txt; t.textContent = txt; }
+    }
+    window.addEventListener('scroll', mBarSync, { passive: true });
 
     // 📖 백과사전 뷰 (max-w-2xl 사이즈에 맞춘 레이아웃)
     function renderHomeDOM() {
