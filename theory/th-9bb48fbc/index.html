@@ -1378,6 +1378,9 @@ button.fj-chip { cursor:pointer; transition:border-color .15s,color .15s; } butt
 
 @media (max-width:760px) {
   .fj-stage { grid-template-columns:minmax(0,1fr); }
+  .fj-canvas { height:auto; }
+  .fj-info .fj-ctl-main { order:-1; margin:0 0 .9rem; padding-top:0; }   /* 단계 버튼은 그림 바로 아래 */
+  .fj-rail { scrollbar-width:none; } .fj-rail::-webkit-scrollbar { display:none; }
   .fj-base { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .fj-step { flex-basis:4rem; font-size:.68rem; }
   .fj-info h3 { font-size:1.2rem; }
@@ -2720,7 +2723,7 @@ $$</p>
   </nav>
 
 
-  <script src="../../site.js?v=8"></script>
+  <script src="../../site.js?v=9"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
