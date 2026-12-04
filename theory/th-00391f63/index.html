@@ -1530,6 +1530,32 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   .lab-wzrow { margin-top:.55rem; } .lab-wzrow .lab-btn { padding:.7rem .9rem; }
   .lab-wzsum { gap:.2rem; margin:.15rem 0 .3rem; } .lab-wzsum li { padding:.28rem .55rem; font-size:.78rem; grid-template-columns:5rem 1fr auto; }
   .lab-report { padding:.8rem .9rem; }
+  /* 머리글을 숨겨 세로 공간을 벌어요(돌아가기 버튼은 수치 줄에 있어요) */
+  body[data-view="view-lab"] header { display:none; }
+  body[data-view="view-lab"] #view-lab { top:0; padding-top:calc(.45rem + env(safe-area-inset-top)); }
+  /* 선택지 설명은 고른 항목만, 예상 수치는 잘리지 않게 줄바꿈, 이전·다음 버튼은 항상 보이게 */
+  .lab-gas:not(.on) span { display:none; }
+  .lab-est { flex-wrap:wrap; gap:.2rem; } .lab-est span { font-size:.6rem; padding:.12rem .38rem; }
+  .lab-wzrow { position:sticky; bottom:0; z-index:2; background:var(--lb-card); padding:.35rem 0; }
+  /* 아래는 새 체험 코드(lab2d.js)가 .lab-v2 를 붙였을 때만 적용돼요 */
+  .lab-v2 #labMission .lab-mission:not(.full):not(.open):not(:has(.lab-msel)) { display:flex; align-items:center; }
+  .lab-v2 #labMission .lab-mission:not(.full):not(.open):not(:has(.lab-msel)) > b { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; cursor:pointer; }
+  .lab-v2 #labMission .lab-mission > b { cursor:pointer; }
+  .lab-v2.lab-tall .lab-stage { flex:1 1 360px; min-height:min(340px,44vh); }
+  .lab-v2.lab-tall .lab-side { flex:0 1 auto; min-height:min(170px,24vh); max-height:46%; }
+  .lab-v2.lab-tall.lab-wiz .lab-stage { flex:1 1 320px; min-height:min(300px,39vh); }
+  .lab-v2.lab-tall.lab-wiz .lab-side { max-height:52%; }
+  .lab-v2.lab-wiz .lab-strip { display:none; }
+  .lab-v2.lab-tall.lab-res .lab-stage { flex:0 0 min(320px,40vh); min-height:0; }
+  .lab-v2.lab-tall.lab-res .lab-side { flex:1 1 0; max-height:none; }
+  .lab-stage.tall #labTags, .lab-stage.tall .lab-miniwrap { display:none; }
+  .lab-stage.tall .lab-partinfo { top:.45rem; max-width:calc(100% - .9rem); }
+  .lab-stage.tall .lab-cap { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; line-height:1.35; padding:.25rem .55rem; }
+  .lab-stage.tall .lab-cap:empty { display:none; }
+  .lab-strip { flex:none; display:flex; align-items:center; gap:.6rem; padding:.3rem .5rem; border-radius:.8rem; border:1px solid var(--lb-line); background:#0b1220; }
+  .lab-strip canvas { flex:none; border-radius:.4rem; }
+  .lab-strip > div { min-width:0; } .lab-strip b { display:block; font-size:.72rem; color:#67e8f9; margin-bottom:.2rem; }
+  .lab-strip .lab-legend { flex-direction:row; flex-wrap:wrap; gap:.15rem .6rem; background:none; padding:0; }
   @media (max-height:700px) { .lab-now p { display:none; } .lab-wzd { display:none; } .lab-gas span { display:none; } .lab-wzsum li { padding:.18rem .5rem; } }
 }
 
