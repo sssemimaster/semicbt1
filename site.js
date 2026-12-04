@@ -20503,6 +20503,13 @@
     }
     // 단계마다 글(오른쪽)과 범례(그림 아래) 길이가 달라 화면 높이가 출렁이면 아래 버튼이 단계마다 위아래로 움직인다
     // -> 숨은 복제본에 모든 단계를 채워 보고 가장 긴 높이로 두 칸의 최소 높이를 고정한다
+    // 그림 칸과 설명 칸의 최소 높이를 잡는다. 좌우로 놓이는 넓은 화면은 둘을 같게 맞춘다.
+    // 위아래로 쌓이는 폰은 그림 칸만 제 높이로 잡고 설명 칸은 글 길이 그대로 둔다 (단계 버튼이 그림 바로 아래라 자리가 안 바뀐다. 같게 맞추면 빈 공간이 크게 남는다)
+    function fjSetH(info, cv, hi, hc) {
+      const stacked = window.matchMedia('(max-width: 760px)').matches;
+      if (!stacked) hi = hc = Math.max(hi, hc);
+      info.style.minHeight = stacked ? '' : hi + 'px'; cv.style.minHeight = hc + 'px';
+    }
     function fjLockH() {
       const info = document.querySelector('.fj-info'), cv = document.querySelector('.fj-canvas'); if (!info || !cv || !info.offsetWidth) return;
       info.style.minHeight = ''; cv.style.minHeight = '';
@@ -20510,16 +20517,16 @@
       const pi = hide(info.cloneNode(true), info.offsetWidth), pc = hide(cv.cloneNode(true), cv.offsetWidth);
       info.parentNode.appendChild(pi); info.parentNode.appendChild(pc);
       let hi = 0, hc = 0; FJ_STAGES.forEach((s) => { fjFillInfo(pi, s); fjFillLegend(pc, s); hi = Math.max(hi, pi.offsetHeight); hc = Math.max(hc, pc.offsetHeight); });
-      pi.remove(); pc.remove(); const h = Math.max(hi, hc) + 'px'; info.style.minHeight = h; cv.style.minHeight = h;
+      pi.remove(); pc.remove(); fjSetH(info, cv, hi, hc);
     }
     // 영어 화면처럼 글이 나중에 번역되거나 이론 목록이 늦게 불러와져 실제 글이 미리 잰 값보다 길어지면, 그 높이로 키워 둔다 (줄어들지는 않는다)
     function fjGrow() {
       const info = document.querySelector('.fj-info'), cv = document.querySelector('.fj-canvas'); if (!info || !cv || !info.offsetWidth) return;
       const mi = info.style.minHeight, mc = cv.style.minHeight;
       info.style.minHeight = cv.style.minHeight = '0px'; info.style.alignSelf = cv.style.alignSelf = 'start';
-      const nat = Math.max(info.offsetHeight, cv.offsetHeight), cur = parseFloat(mi) || 0;
+      const ni = info.offsetHeight, nc = cv.offsetHeight;
       info.style.alignSelf = cv.style.alignSelf = '';
-      const h = Math.max(nat, cur) + 'px'; info.style.minHeight = h; cv.style.minHeight = h;
+      fjSetH(info, cv, Math.max(ni, parseFloat(mi) || 0), Math.max(nc, parseFloat(mc) || 0));
     }
     // 영어 화면은 글이 나중에 번역돼 처음 잰 값보다 길어진다. 숨은 복제본에 단계를 하나씩 채우고 번역될 시간을 준 뒤 다시 재서 미리 높이를 맞춰 둔다
     let fjWarmTok = 0;
@@ -20527,11 +20534,11 @@
       const info = document.querySelector('.fj-info'), cv = document.querySelector('.fj-canvas'); if (!info || !cv || !info.offsetWidth || !window.I18N_EN || document.documentElement.lang !== 'en') return;
       const tok = ++fjWarmTok, hide = (el, w) => { el.removeAttribute('aria-live'); el.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0;height:auto;min-height:0;align-self:start;width:${w}px`; return el; };
       const pi = hide(info.cloneNode(true), info.offsetWidth), pc = hide(cv.cloneNode(true), cv.offsetWidth); info.parentNode.append(pi, pc);
-      let k = 0, max = 0;
+      let k = 0, mi = 0, mc = 0;
       const next = () => {
         if (tok !== fjWarmTok || currentViewId !== 'view-flow') { pi.remove(); pc.remove(); return; }
-        if (k > 0) max = Math.max(max, pi.offsetHeight, pc.offsetHeight);
-        if (k >= FJ_STAGES.length) { pi.remove(); pc.remove(); const cur = parseFloat(info.style.minHeight) || 0; if (max > cur) { info.style.minHeight = cv.style.minHeight = max + 'px'; } return; }
+        if (k > 0) { mi = Math.max(mi, pi.offsetHeight); mc = Math.max(mc, pc.offsetHeight); }
+        if (k >= FJ_STAGES.length) { pi.remove(); pc.remove(); fjSetH(info, cv, Math.max(mi, parseFloat(info.style.minHeight) || 0), Math.max(mc, parseFloat(cv.style.minHeight) || 0)); return; }
         fjFillInfo(pi, FJ_STAGES[k]); fjFillLegend(pc, FJ_STAGES[k]); k++; setTimeout(next, 45);
       };
       next();
