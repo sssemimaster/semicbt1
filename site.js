@@ -19636,7 +19636,7 @@
     const MERGE = {
       semiCbtWafer: (a, b) => ({ days: [...new Set([...(a.days || []), ...(b.days || [])])].sort() }),
       semiCbtStarred: (a, b) => [...new Set([...(b || []), ...(a || [])])],
-      semiCbtGloss: (a, b) => { const mg = (k) => { const o = Object.assign({}, (b && b[k]) || {}); Object.entries((a && a[k]) || {}).forEach(([n, v]) => { if (!o[n] || (v.l || 0) >= (o[n].l || 0)) o[n] = v; }); return o; }; const st = mg('s'), out = { t: mg('t') }; if (Object.keys(st).length) out.s = st; return out; },
+      semiCbtGloss: (a, b) => { const mg = (k) => { const o = Object.assign({}, (b && b[k]) || {}); Object.entries((a && a[k]) || {}).forEach(([n, v]) => { if (!o[n] || (v.l || 0) >= (o[n].l || 0)) o[n] = v; }); return o; }; const st = mg('s'), out = { t: mg('t') }; if (Object.keys(st).length) out.s = st; const days = Object.assign({}, (b && b.days) || {}); Object.entries((a && a.days) || {}).forEach(([d, n]) => { days[d] = Math.max(days[d] || 0, n); }); if (Object.keys(days).length) out.days = days; return out; },
       semiCbtPath: (a, b) => { const early = (x, y) => { const o = Object.assign({}, y || {}); Object.entries(x || {}).forEach(([k, v]) => { if (!o[k] || v < o[k]) o[k] = v; }); return o; }; const pl = (a.plan && (!b.plan || a.plan.date >= b.plan.date)) ? a.plan : (b.plan || null); return { pace: a.pace || b.pace || 2, read: early(a.read, b.read), quiz: early(a.quiz, b.quiz), plan: pl, seeded: 1 }; },
       semiCbtWrong: (a, b) => { const o = Object.assign({}, b); Object.entries(a).forEach(([k, v]) => { if (!o[k] || (v.last || 0) >= (o[k].last || 0)) o[k] = v; }); return o; },
       semiCbtDayLog: (a, b) => { const o = Object.assign({}, b); Object.entries(a).forEach(([d, e]) => { o[d] = o[d] ? mergeDay(e, o[d]) : e; }); return o; },
@@ -21511,17 +21511,38 @@ ${skyHTML}
         <button type="button" class="gl-star" onclick="glStar(${i})" aria-pressed="${star}" aria-label="즐겨찾기">${star ? '★' : '☆'}</button></article>`;
     }
     const glPct = (L) => L.length ? Math.round(L.filter(glDone).length / L.length * 100) : 0;
+    // 단어를 공부한 날: gmState.days(날짜 → 그날 본 단어 수) 에, 예전 기록은 용어별 마지막 학습 시각에서 채운다
+    function gmActivity() {
+      const days = Object.assign({}, gmState.days || {}), last = {};
+      Object.values(gmState.t || {}).forEach(v => { if (v && v.l) { const d = dateStr(new Date(v.l)); last[d] = (last[d] || 0) + 1; } });
+      Object.entries(last).forEach(([d, n]) => { days[d] = Math.max(days[d] || 0, n); });
+      const today = dateStr();
+      let streak = 0, k = days[today] ? 0 : -1;   // 오늘 아직 안 했으면 어제까지 이어진 날수
+      while (days[gmAddDays(today, k)]) { streak++; k--; }
+      const names = window.LANG === 'en' ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['일', '월', '화', '수', '목', '금', '토'];
+      const week = [-6, -5, -4, -3, -2, -1, 0].map(o => { const ds = gmAddDays(today, o), [y, m, d] = ds.split('-').map(Number); return { on: !!days[ds], now: o === 0, name: names[new Date(y, m - 1, d).getDay()] }; });
+      return { today: days[today] || 0, streak, week };
+    }
     function glHomeHtml() {
       const all = glAll(), today = dateStr();
-      const due = Math.min(20, all.filter(i => gmIsDue(i, today)).length), fresh = Math.min(10, all.filter(i => !gmSt(i)).length), pct = glPct(all);
+      const due = Math.min(20, all.filter(i => gmIsDue(i, today)).length), fresh = Math.min(10, all.filter(i => !gmSt(i)).length), done = all.filter(glDone).length, pct = glPct(all), A = gmActivity();
+      const num = (n, label) => `<div><b>${n}</b><small>${label}</small></div>`;
       const tile = (k, ic, label, n) => `<button type="button" class="gl-tile ${k}" onclick="glGo({ p: 'list', k: '${k}' })"><span>${ic}</span><b>${n}</b><small>${label}</small></button>`;
-      return `<div class="gl-today"><div class="gl-today-h"><div><b>오늘의 학습</b><p><span>복습 ${due}개</span> · <span>새 단어 ${fresh}개</span></p></div><span class="gl-ring" style="--p:${pct}%"><i>${pct}%</i></span></div>
-          <button type="button" class="gl-btn primary" onclick="gmStart('${due + fresh ? 'today' : 'mix'}')">${due + fresh ? '학습 시작' : '섞어서 복습'}</button></div>
-        <div class="gl-tiles">${tile('star', iconHTML('star'), '즐겨찾기', all.filter(glStarred).length)}${tile('weak', iconHTML('help'), '헷갈린 것', all.filter(gmIsWeak).length)}${tile('done', iconHTML('check'), '외운 것', all.filter(glDone).length)}</div>
+      return `<section class="gh">
+          <div class="gh-top"><b>오늘의 학습</b><span class="gh-streak">${iconHTML('flame')}<span>${A.streak ? `연속 ${A.streak}일` : '오늘부터 시작'}</span></span></div>
+          <div class="gh-nums">${num(due, '복습')}${num(fresh, '새 단어')}${num(A.today, '오늘 학습함')}</div>
+          <div class="gh-week" data-noi18n>${A.week.map(w => `<span class="${w.on ? 'on' : ''}${w.now ? ' now' : ''}"><i>${w.on ? '✓' : ''}</i><em>${w.name}</em></span>`).join('')}</div>
+          <button type="button" class="gh-go" onclick="gmStart('${due + fresh ? 'today' : 'mix'}')">${due + fresh ? '학습 시작' : '섞어서 복습'}</button>
+        </section>
+        <section class="gh-stat">
+          <div class="gh-prog"><b>전체 진도</b><span>${done} / ${all.length}</span><em>${pct}%</em></div>
+          <span class="gm-bar"><i style="width:${pct}%"></i></span>
+          <div class="gl-tiles">${tile('star', iconHTML('star'), '즐겨찾기', all.filter(glStarred).length)}${tile('weak', iconHTML('help'), '헷갈린 것', all.filter(gmIsWeak).length)}${tile('done', iconHTML('check'), '외운 것', done)}</div>
+        </section>
         <h3 class="gl-label">분야</h3>
-        <div class="gl-group">${glData.folders.map((f, n) => {
+        <div class="gh-cats">${glData.folders.map((f, n) => {
           const L = all.filter(i => glData.terms[i].f === f.name);
-          return `<button type="button" class="gl-nav" onclick="glGo({ p: 'folder', f: '${jsq(f.name)}' })"><span class="gl-ic c${n % 5}">${escH(f.icon || '📁')}</span><span class="gl-nav-m"><b>${escH(f.name)}</b><small><span>${L.length}개</span> · <span>외움 ${L.filter(glDone).length}</span></small><span class="gm-bar"><i style="width:${glPct(L)}%"></i></span></span><span class="gl-arrow">›</span></button>`;
+          return `<button type="button" class="gh-cat c${n % 5}" onclick="glGo({ p: 'folder', f: '${jsq(f.name)}' })"><span class="gl-ic c${n % 5}">${escH(f.icon || '📁')}</span><b>${escH(f.name)}</b><small><span>${L.length}개</span> · <span>외움 ${L.filter(glDone).length}</span></small><span class="gm-bar"><i style="width:${glPct(L)}%"></i></span></button>`;
         }).join('')}</div>`;
     }
     function glFolderHtml(folder) {
@@ -21574,7 +21595,7 @@ ${skyHTML}
     // =====================================================
     // 🧠 단어장 암기: 카드(용어 또는 뜻을 가려 놓고 '알아요 / 헷갈려요'로 스스로 채점, 좌우로 밀어도 된다)와 4지선다 퀴즈.
     //  - 헷갈리면 내일, 알면 3일 → 7일 → 14일 → 30일 뒤에 다시 나오고, 끝까지 알면 '외움'이 된다. (목록의 ✓ 로 직접 표시할 수도 있다)
-    //  - 용어별 상태는 semiCbtGloss 에 저장되어 로그인 동기화에 따라간다: t[이름] = b(단계) · d(다음 복습일) · m(외움) · n(횟수) · l(마지막 시각), s[이름] = v(즐겨찾기) · l
+    //  - 용어별 상태는 semiCbtGloss 에 저장되어 로그인 동기화에 따라간다: t[이름] = b(단계) · d(다음 복습일) · m(외움) · n(횟수) · l(마지막 시각), s[이름] = v(즐겨찾기) · l, days[날짜] = 그날 본 단어 수
     //  - 용어가 늘어나도 그대로 동작한다. 새 용어는 '새 용어'로 잡힌다. 용어 이름을 바꾸거나 나눌 때는 GL_SPLIT 에 적어야 기록이 이어진다.
     // =====================================================
     const GM_KEY = 'semiCbtGloss', GM_DAYS = [1, 3, 7, 14, 30], GL_VIEW = 'semiCbtGlView';
@@ -21631,6 +21652,9 @@ ${skyHTML}
         if (s.b < 0 || s.b === 0) { s.b = 1; s.d = gmAddDays(today, GM_DAYS[1]); }              // 처음 알았거나, 헷갈렸다가 이번에 맞힘
         else if (!s.m && (s.d || today) <= today) { const nb = s.b + 1; if (nb >= GM_DAYS.length) { s.m = 1; s.b = GM_DAYS.length; s.d = null; } else { s.b = nb; s.d = gmAddDays(today, GM_DAYS[nb]); } }
       }
+      const D = gmState.days || (gmState.days = {});
+      if (!s.l || dateStr(new Date(s.l)) !== today) D[today] = (D[today] || 0) + 1;   // 하루에 본 단어 수 (같은 단어는 한 번)
+      Object.keys(D).sort().slice(0, -60).forEach(k => delete D[k]);
       s.n++; s.l = Date.now(); gmSave();
     }
     function gmNext() {
