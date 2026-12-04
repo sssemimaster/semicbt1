@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=8"></script>
+  <script src="../../i18n.js?v=9"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -1188,16 +1188,30 @@ html.dark .gl-entry { background:#0f1729; border-color:rgba(255,255,255,.1); col
 .gl-btn em { font-style:normal; font-size:.76rem; font-weight:700; opacity:.7; }
 .gl-btn:active, .gl-nav:active, .gl-tile:active { transform:scale(.98); }
 /* 첫 화면 */
-.gl-today { background:var(--gl-card); border:1px solid var(--gl-line); border-radius:1.25rem; padding:1.1rem; }
-.gl-today-h { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.9rem; }
-.gl-today-h b { font-size:1.08rem; font-weight:800; color:var(--gl-ink); } .gl-today-h p { margin-top:.2rem; font-size:.8rem; color:var(--gl-mute); }
+/* 첫 화면 머리 카드: 오늘 할 일 · 이번 주 기록 (옅은 남색 기운만) */
+.gh { border-radius:1.4rem; padding:1.15rem 1.1rem 1.1rem; color:var(--gl-ink); border:1px solid color-mix(in srgb,#6366f1 24%,var(--gl-line)); background:linear-gradient(170deg,color-mix(in srgb,#6366f1 9%,var(--gl-card)),var(--gl-card) 60%); }
+.gh-top { display:flex; align-items:center; justify-content:space-between; gap:.8rem; } .gh-top > b { font-size:1.1rem; font-weight:800; letter-spacing:-.02em; }
+.gh-streak { display:flex; align-items:center; gap:.3rem; padding:.28rem .6rem; border-radius:999px; background:var(--gl-soft); color:var(--gl-sub); font-size:.74rem; font-weight:800; } .gh-streak .ic { width:.95rem; height:.95rem; color:#f59e0b; }
+.gh-nums { display:grid; grid-template-columns:repeat(3,1fr); margin-top:1rem; } .gh-nums > div + div { border-left:1px solid var(--gl-line); padding-left:.9rem; }
+.gh-nums b { display:block; font-size:1.8rem; line-height:1.15; font-weight:800; letter-spacing:-.04em; } .gh-nums small { display:block; margin-top:.15rem; font-size:.74rem; font-weight:700; color:var(--gl-mute); word-break:keep-all; }
+.gh-week { display:grid; grid-template-columns:repeat(7,1fr); margin-top:1rem; padding-top:.8rem; border-top:1px solid var(--gl-line); }
+.gh-week span { display:flex; flex-direction:column; align-items:center; gap:.3rem; } .gh-week i { display:grid; place-items:center; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--gl-soft); font-style:normal; font-size:.7rem; font-weight:900; }
+.gh-week em { font-style:normal; font-size:.68rem; font-weight:700; color:var(--gl-mute); } .gh-week .on i { background:var(--gl-accbg); color:var(--gl-acc); } .gh-week .now i { box-shadow:0 0 0 1.5px var(--gl-acc); } .gh-week .now em { color:var(--gl-ink); }
+.gh-go { display:block; width:100%; min-height:3rem; margin-top:.9rem; border-radius:.9rem; background:var(--gl-btn); color:#fff; font-size:.96rem; font-weight:800; } .gh-go:active, .gh-cat:active { transform:scale(.98); }
+.gh-stat { margin-top:.65rem; padding:.9rem 1rem .35rem; border-radius:1.25rem; background:var(--gl-card); border:1px solid var(--gl-line); }
+.gh-prog { display:flex; align-items:baseline; gap:.5rem; margin-bottom:.5rem; } .gh-prog b { font-size:.9rem; font-weight:800; color:var(--gl-ink); } .gh-prog span { font-size:.76rem; font-weight:700; color:var(--gl-mute); } .gh-prog em { margin-left:auto; font-style:normal; font-size:.9rem; font-weight:800; color:var(--gl-acc); }
+.gh-stat > .gm-bar { flex:none; height:.4rem; }
+.gh-cats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .gh-cats > :last-child:nth-child(odd) { grid-column:1 / -1; }
+.gh-cat { --c:#6366f1; display:flex; flex-direction:column; align-items:flex-start; gap:.15rem; min-width:0; padding:.9rem; border-radius:1.2rem; text-align:left; border:1px solid var(--gl-line); background:var(--gl-card); }
+.gh-cat.c1 { --c:#10b981; } .gh-cat.c2 { --c:#f59e0b; } .gh-cat.c3 { --c:#ec4899; } .gh-cat.c4 { --c:#0ea5e9; }
+.gh-cat .gl-ic { margin-bottom:.45rem; } .gh-cat b { font-size:.96rem; font-weight:800; color:var(--gl-ink); word-break:keep-all; } .gh-cat small { font-size:.73rem; color:var(--gl-mute); } .gh-cat .gm-bar { flex:none; width:100%; margin-top:.4rem; } .gh-cat .gm-bar i { background:var(--c); }
 .gl-ring { flex:none; display:flex; align-items:center; justify-content:center; width:3.4rem; height:3.4rem; border-radius:50%; background:conic-gradient(var(--gl-acc) var(--p,0%), var(--gl-soft) 0); }
 .gl-ring i { display:flex; align-items:center; justify-content:center; width:2.7rem; height:2.7rem; border-radius:50%; background:var(--gl-card); font-style:normal; font-size:.72rem; font-weight:800; color:var(--gl-sub); }
 .gl-ring.sm { width:2.6rem; height:2.6rem; } .gl-ring.sm i { width:2.1rem; height:2.1rem; }
-.gl-tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:.55rem; margin-top:.6rem; }
-.gl-tile { display:flex; flex-direction:column; align-items:flex-start; gap:.1rem; padding:.75rem .85rem; border-radius:1.1rem; background:var(--gl-card); border:1px solid var(--gl-line); text-align:left; }
-.gl-tile span { font-size:1rem; font-weight:900; line-height:1.2; } .gl-tile b { font-size:1.2rem; font-weight:800; color:var(--gl-ink); } .gl-tile small { font-size:.72rem; font-weight:700; color:var(--gl-mute); word-break:keep-all; }
-.gl-tile > span .ic { width:1.25rem; height:1.25rem; } .gl-tile.star > span { color:#f59e0b; } .gl-tile.weak > span { color:#f472b6; } .gl-tile.done > span { color:#10b981; }
+.gl-tiles { display:grid; grid-template-columns:repeat(3,1fr); margin-top:.6rem; }
+.gl-tile { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.1rem .35rem; padding:.55rem .2rem; text-align:center; } .gl-tile + .gl-tile { border-left:1px solid var(--gl-line); }
+.gl-tile b { font-size:1.05rem; font-weight:800; color:var(--gl-ink); } .gl-tile small { width:100%; font-size:.72rem; font-weight:700; color:var(--gl-mute); word-break:keep-all; }
+.gl-tile > span { display:flex; } .gl-tile > span .ic { width:1.1rem; height:1.1rem; } .gl-tile.star > span { color:#f59e0b; } .gl-tile.weak > span { color:#f472b6; } .gl-tile.done > span { color:#10b981; }
 .gl-label { margin:1.2rem .2rem .5rem; font-size:.8rem; font-weight:800; color:var(--gl-mute); }
 .gl-group { background:var(--gl-card); border:1px solid var(--gl-line); border-radius:1.25rem; overflow:hidden; }
 .gl-group > * + * { border-top:1px solid var(--gl-line); }
@@ -2686,7 +2700,7 @@ $$</p>
   </nav>
 
 
-  <script src="../../site.js?v=7"></script>
+  <script src="../../site.js?v=8"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
