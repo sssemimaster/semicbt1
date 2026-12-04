@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=10"></script>
+  <script src="../../i18n.js?v=11"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -1304,7 +1304,25 @@ body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0
 .gm-opts i { flex:none; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--gl-soft); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:.74rem; color:var(--gl-mute); }
 .gm-opts button.ok { border-color:#10b981; background:rgba(16,185,129,.12); } .gm-opts button.ok i { background:#0f9f6e; color:#fff; }
 .gm-opts button.no { border-color:#f43f5e; background:rgba(244,63,94,.1); } .gm-opts button.no i { background:#e11d48; color:#fff; } .gm-opts button.off { opacity:.5; }
-.gm-res { text-align:center; padding:2rem 0 .4rem; } .gm-res h4 { font-size:.9rem; font-weight:800; color:var(--gl-mute); } .gm-res .big { margin-top:.4rem; font-size:2.6rem; font-weight:900; color:var(--gl-ink); } .gm-res p { font-size:.86rem; color:var(--gl-sub); margin-top:.3rem; }
+/* 학습 결과: 점수 링이 차오르고 배지·수치가 차례로 나타난다 */
+.gm-res { --gm-c:var(--gl-acc); text-align:center; padding:1.2rem 0 .4rem; } .gm-res.perfect { --gm-c:#f59e0b; }
+.gm-ring { position:relative; width:11rem; height:11rem; margin:0 auto; }
+.gm-ring > svg { display:block; width:100%; height:100%; transform:rotate(-90deg); fill:none; stroke-width:10; } .gm-ring .bg { stroke:var(--gl-soft); } .gm-ring .fg { stroke:var(--gm-c); stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:calc(100 - var(--p)); }
+.gm-score { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05; } .gm-score b { font-size:3.3rem; font-weight:900; letter-spacing:-.04em; color:var(--gl-ink); } .gm-score span { font-size:.95rem; font-weight:800; color:var(--gl-mute); }
+.gm-badge { position:absolute; left:calc(50% - 1.45rem); bottom:-.8rem; display:grid; place-items:center; width:2.9rem; height:2.9rem; border-radius:50%; border:4px solid var(--gl-page); background:#10b981; color:#fff; } .perfect .gm-badge { background:#f59e0b; } .gm-badge .ic { width:1.4rem; height:1.4rem; }
+.gm-res > h4 { margin-top:1.5rem; font-size:1.6rem; font-weight:900; letter-spacing:-.03em; color:var(--gl-ink); } .gm-kind { display:block; font-size:.82rem; font-weight:800; color:var(--gl-mute); }
+.gm-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; margin-top:1.1rem; }
+.gm-stats > div { --c:#10b981; display:flex; flex-direction:column; align-items:center; gap:.1rem; padding:.75rem .3rem; border-radius:1rem; border:1px solid color-mix(in srgb,var(--c) 28%,var(--gl-line)); background:color-mix(in srgb,var(--c) 8%,var(--gl-card)); } .gm-stats .no { --c:#f43f5e; } .gm-stats .fire { --c:#f59e0b; }
+.gm-stats .ic { width:1.25rem; height:1.25rem; color:var(--c); } .gm-stats b { font-size:1.4rem; font-weight:900; color:var(--gl-ink); } .gm-stats small { font-size:.7rem; font-weight:700; color:var(--gl-mute); word-break:keep-all; }
+.gm-res .gh-week { margin-top:.5rem; padding:.75rem .4rem .6rem; border:1px solid var(--gl-line); border-radius:1rem; background:var(--gl-card); }
+.gm-res p { margin-top:.8rem; font-size:.86rem; color:var(--gl-sub); word-break:keep-all; }
+.gm-res.play .fg { animation:gmDraw 1s .1s cubic-bezier(.3,.7,.2,1) both; } @keyframes gmDraw { from { stroke-dashoffset:100; } }
+.gm-res.play .gm-badge { animation:gmPop .5s .95s cubic-bezier(.3,1.7,.4,1) both; } @keyframes gmPop { from { opacity:0; transform:scale(0) rotate(-40deg); } }
+.gm-res.play .gm-ring::before, .gm-res.play .gm-ring::after { content:''; position:absolute; inset:.3rem; border-radius:50%; border:2px solid var(--gm-c); opacity:0; pointer-events:none; animation:gmRipple 1s 1.05s ease-out; } .gm-res.play .gm-ring::after { animation-delay:1.3s; } @keyframes gmRipple { from { opacity:.6; transform:scale(1); } to { opacity:0; transform:scale(1.28); } }
+.gm-res.play > h4, .gm-res.play .gm-kind, .gm-res.play .gm-stats > div, .gm-res.play .gh-week, .gm-res.play p { animation:gmUp .45s var(--d,.35s) ease-out both; } .gm-res.play .gh-week { --d:.86s; } .gm-res.play p { --d:.98s; } @keyframes gmUp { from { opacity:0; transform:translateY(14px); } }
+.gm-res.play .gh-week .now i { animation:gmStamp .45s 1.4s cubic-bezier(.3,1.6,.4,1) both; } @keyframes gmStamp { from { opacity:0; transform:scale(2.4); } }
+@media (max-height:700px) { .gm-ring { width:9rem; height:9rem; } .gm-score b { font-size:2.7rem; } }
+@media (prefers-reduced-motion: reduce) { .gm-res.play .gm-ring::before, .gm-res.play .gm-ring::after { display:none; } }
 .gm-miss { margin-top:1rem; } .gm-miss h4 { font-size:.82rem; font-weight:800; color:var(--gl-sub); margin-bottom:.5rem; }
 .gm-miss div { padding:.65rem .85rem; border:1px solid var(--gl-line); border-radius:.9rem; margin-bottom:.4rem; background:var(--gl-card); } .gm-miss b { color:var(--gl-ink); font-size:.9rem; } .gm-miss span { display:block; font-size:.8rem; color:var(--gl-sub); margin-top:.15rem; word-break:keep-all; }
 .gl-row { font-size:.86rem; line-height:1.7; color:var(--gl-sub); margin-bottom:.6rem; word-break:keep-all; }
@@ -2695,7 +2713,7 @@ $$</p>
   </nav>
 
 
-  <script src="../../site.js?v=10"></script>
+  <script src="../../site.js?v=11"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
