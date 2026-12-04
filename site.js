@@ -1171,7 +1171,7 @@
       tip.style.top = Math.max(8, top) + 'px'; tip.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
     }
     function hideThTip() { const t = document.getElementById('thTip'); if (t) { if (t._for) t._for.removeAttribute('aria-expanded'); t.remove(); } }
-    document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.th-term, .th-gl .gl-chip'); if (b) { e.preventDefault(); thTip(b); } else if (!(e.target.closest && e.target.closest('#thTip'))) hideThTip(); });
+    document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.th-term'); if (b) { e.preventDefault(); thTip(b); } else if (!(e.target.closest && e.target.closest('#thTip'))) hideThTip(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideThTip(); });
     window.addEventListener('scroll', hideThTip, { passive: true, capture: true }); window.addEventListener('resize', hideThTip);
     // 공통 도우미
@@ -18831,7 +18831,7 @@
           ${locked ? '' : `<div class="adv-bodywrap"><div class="custom-table-container theory-body adv-body prose prose-slate dark:prose-invert max-w-none">${math.restore(safeHtml(marked.parse(rawMarkdown)))}</div></div>`}
           ${fldK ? `<div class="adv-cta"><div><b>다음 글로 이어 가기</b><p>${t.subject} 로드맵에서 다음 글을 골라 이어서 읽어 보세요.</p></div><button type="button" onclick="navTo('view-learning',{level:'subject',category:'${ADV_CAT}',subject:'${t.subject}'})">${t.subject} 로드맵 보기 →</button></div>` : ''}
           ${labK ? `<div class="adv-cta"><div><b>직접 다뤄 보고 싶다면</b><p>${escH(LABS[labK].title)}에서 이 글의 내용을 직접 조작해 볼 수 있어요.</p></div><button type="button" onclick="labOpen('${labK}')">${escH(LABS[labK].title)} 열기 →</button></div>` : ''}`;
-        container.appendChild(card); appendTheoryExp(t, card); hydrateDiagrams(card); advIndex(card); if (!locked) appendTheoryTerms(t, card); applyMathRendering(); if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
+        container.appendChild(card); appendTheoryExp(t, card); hydrateDiagrams(card); advIndex(card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
       }
       
       card.innerHTML = `
@@ -18859,7 +18859,7 @@
       appendTheoryExp(t, card);
       appendTheoryCareers(t, card);
       hydrateDiagrams(card);
-      appendTheoryTerms(t, card);
+      linkTheoryTerms(t, card);
       if (t.content.includes('{{term:') || t.content.includes('{{ term:')) loadGlossary();
       buildMobileToc(card);
       applyMathRendering();
@@ -19636,7 +19636,7 @@
     const MERGE = {
       semiCbtWafer: (a, b) => ({ days: [...new Set([...(a.days || []), ...(b.days || [])])].sort() }),
       semiCbtStarred: (a, b) => [...new Set([...(b || []), ...(a || [])])],
-      semiCbtGloss: (a, b) => { const mg = (k) => { const o = Object.assign({}, (b && b[k]) || {}); Object.entries((a && a[k]) || {}).forEach(([n, v]) => { if (!o[n] || (v.l || 0) >= (o[n].l || 0)) o[n] = v; }); return o; }; const st = mg('s'), out = { t: mg('t') }; if (Object.keys(st).length) out.s = st; return out; },
+      semiCbtGloss: (a, b) => { const mg = (k) => { const o = Object.assign({}, (b && b[k]) || {}); Object.entries((a && a[k]) || {}).forEach(([n, v]) => { if (!o[n] || (v.l || 0) >= (o[n].l || 0)) o[n] = v; }); return o; }; const st = mg('s'), out = { t: mg('t') }; if (Object.keys(st).length) out.s = st; const days = Object.assign({}, (b && b.days) || {}); Object.entries((a && a.days) || {}).forEach(([d, n]) => { days[d] = Math.max(days[d] || 0, n); }); if (Object.keys(days).length) out.days = days; return out; },
       semiCbtPath: (a, b) => { const early = (x, y) => { const o = Object.assign({}, y || {}); Object.entries(x || {}).forEach(([k, v]) => { if (!o[k] || v < o[k]) o[k] = v; }); return o; }; const pl = (a.plan && (!b.plan || a.plan.date >= b.plan.date)) ? a.plan : (b.plan || null); return { pace: a.pace || b.pace || 2, read: early(a.read, b.read), quiz: early(a.quiz, b.quiz), plan: pl, seeded: 1 }; },
       semiCbtWrong: (a, b) => { const o = Object.assign({}, b); Object.entries(a).forEach(([k, v]) => { if (!o[k] || (v.last || 0) >= (o[k].last || 0)) o[k] = v; }); return o; },
       semiCbtDayLog: (a, b) => { const o = Object.assign({}, b); Object.entries(a).forEach(([d, e]) => { o[d] = o[d] ? mergeDay(e, o[d]) : e; }); return o; },
@@ -21308,7 +21308,7 @@ ${skyHTML}
       }).filter(h => h.rank >= 0).sort((a, b) => a.rank - b.rank || a.i - b.i);
     }
     // =====================================================
-    // 📖 이론 글 ↔ 단어장: 글에 나온 용어를 글 끝에 모아 보여 주고, 누르면 뜻 → 단어장으로 이어진다.
+    // 📖 이론 글 ↔ 단어장: 본문에 쓰인 용어를 누르면 그 자리에서 뜻 → 단어장으로 이어진다.
     // =====================================================
     // 글 속에서 찾을 이름들(긴 것부터 맞춰야 '식각 선택비'가 '식각'으로 쪼개지지 않는다)
     function glNameList() {
@@ -21330,34 +21330,42 @@ ${skyHTML}
       });
       return (glData.names = list.sort((a, b) => b.len - a.len));
     }
-    function glTermsIn(text, skip) {
-      let s = String(text); const first = new Map();
-      glNameList().forEach(({ i, re }) => {
-        if (skip && skip.has(glData.terms[i].t)) return;
-        re.lastIndex = 0;
-        s = s.replace(re, (m, pre, word, off) => {
-          const at = off + pre.length; if (!first.has(i) || at < first.get(i)) first.set(i, at);
-          return pre + '\u0001'.repeat(word.length);   // 이미 잡은 자리는 짧은 이름이 다시 잡지 않게 지운다
-        });
-      });
-      return [...first.entries()].sort((a, b) => a[1] - b[1]).map(e => e[0]);
-    }
-    function appendTheoryTerms(t, card) {
+    // 본문에서 용어가 처음 쓰인 자리에 점선 밑줄을 긋는다. 누르면 그 자리에서 뜻 말풍선이 뜬다. (글 하나에 용어마다 한 번)
+    // 제목·표·그림·버튼 안과, 글쓴이가 {{term:}} 으로 이미 풀이를 단 말은 건드리지 않는다.
+    const GL_SKIP = 'button, a, summary, h1, h2, h3, h4, h5, h6, table, figure, nav, svg, code, pre, script, style, dt, .katex, .th-try, .custom-badge-heading, .custom-badge, .adv-nl';
+    // 한글 이름 뒤에는 끝·공백·기호나 조사·'하다/되다' 꼴만 허용한다 ('이온' 이 '이온화' 안에서 잡히지 않게)
+    const GL_TAIL = /^(?:$|[^가-힣A-Za-z0-9]|[은는이가을를의에로와과도만란라다인일입한할하해했함합되된될됨돼됩적들뿐나며고야면랑든씩였여]|으로|부터|까지|처럼|보다|마다)/;
+    function linkTheoryTerms(t, card) {
       const body = card.querySelector('.theory-body'); if (!body) return;
       loadGlossary().then(() => {
-        if (!glData || !card.isConnected || card.querySelector('.th-gl')) return;
-        const clone = body.cloneNode(true);
-        clone.querySelectorAll('figure, .th-try, nav, svg, .katex, script, style').forEach(e => e.remove());
-        const text = [...clone.querySelectorAll('p, li, td, th, summary, .th-tg-body, blockquote, .custom-badge-heading, .custom-highlight-box, h3, h4, dd')].filter(e => !e.parentElement.closest('p, li, td, th, blockquote, .custom-highlight-box, dd')).map(e => e.textContent).join('\n');
+        if (!glData || !card.isConnected || body.dataset.gl) return;
+        body.dataset.gl = '1';
         // 설계 글의 '게이트'는 논리 게이트라서 트랜지스터 게이트 풀이를 붙이지 않는다
-        const found = glTermsIn(text, /설계/.test(t.category + ' ' + t.subject) ? new Set(['게이트', '채널']) : null);
-        if (!found.length) return;
-        const MAX = 16, chip = (i, k) => `<button type="button" class="gl-chip${k >= MAX ? ' th-gl-x' : ''}" data-gl="${i}">${escH(glData.terms[i].t_en || glData.terms[i].t)}</button>`;
-        const box = document.createElement('section'); box.className = 'th-gl';
-        box.innerHTML = `<div class="th-gl-h"><b>이 글에 나온 용어</b><span>눌러서 뜻 보기</span></div><div class="th-gl-list">${found.map(chip).join('')}${found.length > MAX ? `<button type="button" class="th-gl-more">용어 더 보기</button>` : ''}</div>`;
-        const more = box.querySelector('.th-gl-more'); if (more) more.onclick = () => { box.classList.add('all'); more.remove(); };
-        const wrap = body.closest('.adv-bodywrap') || body;
-        wrap.parentNode.insertBefore(box, wrap.nextSibling);
+        const skip = /설계/.test(t.category + ' ' + t.subject) ? new Set(['게이트', '채널']) : null;
+        const used = new Set([...body.querySelectorAll('.th-term')].map(b => glFind(b.textContent)));
+        const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), nodes = [];
+        for (let n; (n = walker.nextNode());) if (n.nodeValue.trim() && !n.parentElement.closest(GL_SKIP)) nodes.push(n);
+        const all = nodes.map(n => n.nodeValue).join('\n'), names = glNameList().filter(({ i, re }) => { re.lastIndex = 0; return !(skip && skip.has(glData.terms[i].t)) && re.test(all); });
+        nodes.forEach(node => {
+          const text = node.nodeValue, hits = []; let masked = text;
+          names.forEach(({ i, re }) => {
+            re.lastIndex = 0;
+            masked = masked.replace(re, (m, pre, word, off) => {
+              const at = off + pre.length;
+              if (/[가-힣]$/.test(word) && !GL_TAIL.test(text.slice(at + word.length))) return m;
+              hits.push({ i, at, len: word.length });
+              return pre + '\u0001'.repeat(word.length);   // 이미 잡은 자리는 짧은 이름이 다시 잡지 않게 지운다
+            });
+          });
+          const take = hits.sort((a, b) => a.at - b.at).filter(h => !used.has(h.i) && used.add(h.i));
+          if (!take.length) return;
+          const frag = document.createDocumentFragment(); let last = 0;
+          take.forEach(h => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'th-term th-auto'; b.dataset.gl = h.i; b.textContent = text.slice(h.at, h.at + h.len);
+            frag.append(text.slice(last, h.at), b); last = h.at + h.len;
+          });
+          frag.append(text.slice(last)); node.replaceWith(frag);
+        });
       });
     }
     // 용어 이름 → 단어장 번호 (본문 속 {{term:}} 말풍선에서 단어장으로 갈 때)
@@ -21503,17 +21511,38 @@ ${skyHTML}
         <button type="button" class="gl-star" onclick="glStar(${i})" aria-pressed="${star}" aria-label="즐겨찾기">${star ? '★' : '☆'}</button></article>`;
     }
     const glPct = (L) => L.length ? Math.round(L.filter(glDone).length / L.length * 100) : 0;
+    // 단어를 공부한 날: gmState.days(날짜 → 그날 본 단어 수) 에, 예전 기록은 용어별 마지막 학습 시각에서 채운다
+    function gmActivity() {
+      const days = Object.assign({}, gmState.days || {}), last = {};
+      Object.values(gmState.t || {}).forEach(v => { if (v && v.l) { const d = dateStr(new Date(v.l)); last[d] = (last[d] || 0) + 1; } });
+      Object.entries(last).forEach(([d, n]) => { days[d] = Math.max(days[d] || 0, n); });
+      const today = dateStr();
+      let streak = 0, k = days[today] ? 0 : -1;   // 오늘 아직 안 했으면 어제까지 이어진 날수
+      while (days[gmAddDays(today, k)]) { streak++; k--; }
+      const names = window.LANG === 'en' ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['일', '월', '화', '수', '목', '금', '토'];
+      const week = [-6, -5, -4, -3, -2, -1, 0].map(o => { const ds = gmAddDays(today, o), [y, m, d] = ds.split('-').map(Number); return { on: !!days[ds], now: o === 0, name: names[new Date(y, m - 1, d).getDay()] }; });
+      return { today: days[today] || 0, streak, week };
+    }
     function glHomeHtml() {
       const all = glAll(), today = dateStr();
-      const due = Math.min(20, all.filter(i => gmIsDue(i, today)).length), fresh = Math.min(10, all.filter(i => !gmSt(i)).length), pct = glPct(all);
+      const due = Math.min(20, all.filter(i => gmIsDue(i, today)).length), fresh = Math.min(10, all.filter(i => !gmSt(i)).length), done = all.filter(glDone).length, pct = glPct(all), A = gmActivity();
+      const num = (n, label) => `<div><b>${n}</b><small>${label}</small></div>`;
       const tile = (k, ic, label, n) => `<button type="button" class="gl-tile ${k}" onclick="glGo({ p: 'list', k: '${k}' })"><span>${ic}</span><b>${n}</b><small>${label}</small></button>`;
-      return `<div class="gl-today"><div class="gl-today-h"><div><b>오늘의 학습</b><p><span>복습 ${due}개</span> · <span>새 단어 ${fresh}개</span></p></div><span class="gl-ring" style="--p:${pct}%"><i>${pct}%</i></span></div>
-          <button type="button" class="gl-btn primary" onclick="gmStart('${due + fresh ? 'today' : 'mix'}')">${due + fresh ? '학습 시작' : '섞어서 복습'}</button></div>
-        <div class="gl-tiles">${tile('star', iconHTML('star'), '즐겨찾기', all.filter(glStarred).length)}${tile('weak', iconHTML('help'), '헷갈린 것', all.filter(gmIsWeak).length)}${tile('done', iconHTML('check'), '외운 것', all.filter(glDone).length)}</div>
+      return `<section class="gh">
+          <div class="gh-top"><b>오늘의 학습</b><span class="gh-streak">${iconHTML('flame')}<span>${A.streak ? `연속 ${A.streak}일` : '오늘부터 시작'}</span></span></div>
+          <div class="gh-nums">${num(due, '복습')}${num(fresh, '새 단어')}${num(A.today, '오늘 학습함')}</div>
+          <div class="gh-week" data-noi18n>${A.week.map(w => `<span class="${w.on ? 'on' : ''}${w.now ? ' now' : ''}"><i>${w.on ? '✓' : ''}</i><em>${w.name}</em></span>`).join('')}</div>
+          <button type="button" class="gh-go" onclick="gmStart('${due + fresh ? 'today' : 'mix'}')">${due + fresh ? '학습 시작' : '섞어서 복습'}</button>
+        </section>
+        <section class="gh-stat">
+          <div class="gh-prog"><b>전체 진도</b><span>${done} / ${all.length}</span><em>${pct}%</em></div>
+          <span class="gm-bar"><i style="width:${pct}%"></i></span>
+          <div class="gl-tiles">${tile('star', iconHTML('star'), '즐겨찾기', all.filter(glStarred).length)}${tile('weak', iconHTML('help'), '헷갈린 것', all.filter(gmIsWeak).length)}${tile('done', iconHTML('check'), '외운 것', done)}</div>
+        </section>
         <h3 class="gl-label">분야</h3>
-        <div class="gl-group">${glData.folders.map((f, n) => {
+        <div class="gh-cats">${glData.folders.map((f, n) => {
           const L = all.filter(i => glData.terms[i].f === f.name);
-          return `<button type="button" class="gl-nav" onclick="glGo({ p: 'folder', f: '${jsq(f.name)}' })"><span class="gl-ic c${n % 5}">${escH(f.icon || '📁')}</span><span class="gl-nav-m"><b>${escH(f.name)}</b><small><span>${L.length}개</span> · <span>외움 ${L.filter(glDone).length}</span></small><span class="gm-bar"><i style="width:${glPct(L)}%"></i></span></span><span class="gl-arrow">›</span></button>`;
+          return `<button type="button" class="gh-cat c${n % 5}" onclick="glGo({ p: 'folder', f: '${jsq(f.name)}' })"><span class="gl-ic c${n % 5}">${escH(f.icon || '📁')}</span><b>${escH(f.name)}</b><small><span>${L.length}개</span> · <span>외움 ${L.filter(glDone).length}</span></small><span class="gm-bar"><i style="width:${glPct(L)}%"></i></span></button>`;
         }).join('')}</div>`;
     }
     function glFolderHtml(folder) {
@@ -21566,7 +21595,7 @@ ${skyHTML}
     // =====================================================
     // 🧠 단어장 암기: 카드(용어 또는 뜻을 가려 놓고 '알아요 / 헷갈려요'로 스스로 채점, 좌우로 밀어도 된다)와 4지선다 퀴즈.
     //  - 헷갈리면 내일, 알면 3일 → 7일 → 14일 → 30일 뒤에 다시 나오고, 끝까지 알면 '외움'이 된다. (목록의 ✓ 로 직접 표시할 수도 있다)
-    //  - 용어별 상태는 semiCbtGloss 에 저장되어 로그인 동기화에 따라간다: t[이름] = b(단계) · d(다음 복습일) · m(외움) · n(횟수) · l(마지막 시각), s[이름] = v(즐겨찾기) · l
+    //  - 용어별 상태는 semiCbtGloss 에 저장되어 로그인 동기화에 따라간다: t[이름] = b(단계) · d(다음 복습일) · m(외움) · n(횟수) · l(마지막 시각), s[이름] = v(즐겨찾기) · l, days[날짜] = 그날 본 단어 수
     //  - 용어가 늘어나도 그대로 동작한다. 새 용어는 '새 용어'로 잡힌다. 용어 이름을 바꾸거나 나눌 때는 GL_SPLIT 에 적어야 기록이 이어진다.
     // =====================================================
     const GM_KEY = 'semiCbtGloss', GM_DAYS = [1, 3, 7, 14, 30], GL_VIEW = 'semiCbtGlView';
@@ -21623,6 +21652,9 @@ ${skyHTML}
         if (s.b < 0 || s.b === 0) { s.b = 1; s.d = gmAddDays(today, GM_DAYS[1]); }              // 처음 알았거나, 헷갈렸다가 이번에 맞힘
         else if (!s.m && (s.d || today) <= today) { const nb = s.b + 1; if (nb >= GM_DAYS.length) { s.m = 1; s.b = GM_DAYS.length; s.d = null; } else { s.b = nb; s.d = gmAddDays(today, GM_DAYS[nb]); } }
       }
+      const D = gmState.days || (gmState.days = {});
+      if (!s.l || dateStr(new Date(s.l)) !== today) D[today] = (D[today] || 0) + 1;   // 하루에 본 단어 수 (같은 단어는 한 번)
+      Object.keys(D).sort().slice(0, -60).forEach(k => delete D[k]);
       s.n++; s.l = Date.now(); gmSave();
     }
     function gmNext() {
@@ -21687,7 +21719,7 @@ ${skyHTML}
         ? `<div class="gm-face back">${path}${word}<div class="gm-def">${escH(t.d)}</div><div class="gm-more">${more}</div></div>`
         : `<div class="gm-face" role="button" tabindex="0" onclick="gmFlip()">${path}${front}<div class="gm-hint tap">눌러서 정답 보기</div></div>`;
       frame(top, `<div class="gm-dir"><button type="button" class="${td ? 'on' : ''}" onclick="gmSetDir('td')">용어 → 뜻</button><button type="button" class="${td ? '' : 'on'}" onclick="gmSetDir('dt')">뜻 → 용어</button>${starBtn}</div><div id="gmSwipe">${face}</div>`,
-        S.flip ? `<p class="gm-swipehint">카드를 왼쪽으로 밀면 알아요, 오른쪽으로 밀면 헷갈려요</p><div class="gm-btns"><button type="button" class="ok" onclick="gmAnswer(true)"><i aria-hidden="true">←</i><span>알아요</span></button><button type="button" class="no" onclick="gmAnswer(false)"><span>헷갈려요</span><i aria-hidden="true">→</i></button></div>` : `<button type="button" class="gl-btn primary" onclick="gmFlip()">정답 보기</button>`);
+        S.flip ? `<p class="gm-swipehint">카드를 왼쪽으로 밀면 알아요, 오른쪽으로 밀면 헷갈려요</p><div class="gm-btns"><button type="button" class="no" onclick="gmAnswer(false)"><span>헷갈려요</span></button><button type="button" class="ok" onclick="gmAnswer(true)"><span>알아요</span></button></div>` : `<button type="button" class="gl-btn primary" onclick="gmFlip()">정답 보기</button>`);
     }
     // 정답을 본 카드는 좌우로 밀어서 채점하고(세로로 움직이면 스크롤), 상세 창은 손잡이를 아래로 끌어 닫는다
     (() => {
