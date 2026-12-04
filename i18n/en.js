@@ -1252,6 +1252,8 @@ window.I18N_EN = {
 "섞어서 복습": "Shuffle review",
 "복습": "Review",
 "새 단어": "New words",
+"처음 보는 단어": "New",
+"헷갈린 단어": "Unsure",
 "오늘 학습함": "Done today",
 "전체 진도": "Overall progress",
 "연속 {0}일": "{0}-day streak",

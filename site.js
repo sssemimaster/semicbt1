@@ -21706,7 +21706,7 @@ ${skyHTML}
         return;
       }
       const i = S.list[S.i], t = T[i], quiz = S.kind === 'quiz', td = gmDir === 'td', star = glStarred(i);
-      const top = bar(S.i / S.list.length * 100, `${S.i + 1} / ${S.list.length}`);
+      const top = bar((S.i + 1) / S.list.length * 100, `${S.i + 1} / ${S.list.length}`);
       const starBtn = `<button type="button" class="gl-star" onclick="gmStarNow()" aria-pressed="${star}" aria-label="즐겨찾기">${star ? '★' : '☆'}</button>`;
       const more = `${t.e ? `<p class="gl-row"><b>쉽게</b>${escH(t.e)}</p>` : ''}${t.u ? `<p class="gl-row"><b>쓰이는 곳</b>${escH(t.u)}</p>` : ''}${glTheoryBtn(t)}`;
       if (quiz) {
@@ -21719,13 +21719,17 @@ ${skyHTML}
           picked ? `<button type="button" class="gl-btn primary" id="gmNext" onclick="gmNext()">${S.i + 1 < S.list.length ? '다음 문제' : '결과 보기'}</button>` : '');
         return;
       }
-      const path = `<div class="gm-path"><span>${escH(t.f)}</span> › <span>${escH(t.s)}</span></div>`;
+      // 카드 머리: 분야 아이콘·경로와 이 단어의 상태. 카드 색은 첫 화면의 분야 색과 같다
+      const n = glData.folders.findIndex(f => f.name === t.f), c = `c${Math.max(0, n) % 5}`;
+      const state = !gmSt(i) ? '처음 보는 단어' : gmIsWeak(i) ? '헷갈린 단어' : '복습';
+      const path = `<div class="gm-head"><span class="gl-ic ${c}">${escH((glData.folders[n] || {}).icon || '📁')}</span><span class="gm-path"><span>${escH(t.f)}</span><b>${escH(t.s)}</b></span><span class="gm-state">${state}</span></div>`;
+      const deck = S.i + 1 < S.list.length ? ' deck' : '';   // 남은 카드가 있으면 뒤에 겹쳐 보인다
       const word = `<div class="gm-term">${escH(glName(t))}</div>${t.en ? `<div class="gm-en">${escH(t.en)}</div>` : ''}`;
       const front = td ? word : `<div class="gm-hint">이 설명에 해당하는 용어는?</div><div class="gm-def">${escH(gmMask(t))}</div>`;
       const face = S.flip
-        ? `<div class="gm-face back">${path}${word}<div class="gm-def">${escH(t.d)}</div><div class="gm-more">${more}</div></div>`
-        : `<div class="gm-face" role="button" tabindex="0" onclick="gmFlip()">${path}${front}<div class="gm-hint tap">눌러서 정답 보기</div></div>`;
-      frame(top, `<div class="gm-dir"><button type="button" class="${td ? 'on' : ''}" onclick="gmSetDir('td')">용어 → 뜻</button><button type="button" class="${td ? '' : 'on'}" onclick="gmSetDir('dt')">뜻 → 용어</button>${starBtn}</div><div id="gmSwipe">${face}</div>`,
+        ? `<div class="gm-face card back ${c}${deck}">${path}${word}<div class="gm-def">${escH(t.d)}</div><div class="gm-more">${more}</div></div>`
+        : `<div class="gm-face card ${c}${deck}" role="button" tabindex="0" onclick="gmFlip()">${path}${front}<div class="gm-hint tap">눌러서 정답 보기</div></div>`;
+      frame(top, `<div class="gm-dir"><span class="gm-seg"><button type="button" class="${td ? 'on' : ''}" onclick="gmSetDir('td')">용어 → 뜻</button><button type="button" class="${td ? '' : 'on'}" onclick="gmSetDir('dt')">뜻 → 용어</button></span>${starBtn}</div><div id="gmSwipe">${face}</div>`,
         S.flip ? `<p class="gm-swipehint">카드를 왼쪽으로 밀면 알아요, 오른쪽으로 밀면 헷갈려요</p><div class="gm-btns"><button type="button" class="no" onclick="gmAnswer(false)"><span>헷갈려요</span></button><button type="button" class="ok" onclick="gmAnswer(true)"><span>알아요</span></button></div>` : `<button type="button" class="gl-btn primary" onclick="gmFlip()">정답 보기</button>`);
     }
     // 정답을 본 카드는 좌우로 밀어서 채점하고(세로로 움직이면 스크롤), 상세 창은 손잡이를 아래로 끌어 닫는다
