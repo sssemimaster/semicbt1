@@ -1788,6 +1788,24 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   .m-dock > button { min-height: 3rem; font-size: 15px; border-radius: .85rem; }
   #view-quiz .m-dock, #view-interview .m-dock, #view-exam .m-dock { bottom: 0; padding-bottom: calc(.6rem + env(safe-area-inset-bottom)); }
   body[data-view="view-quiz"] main, body[data-view="view-interview"] main, body[data-view="view-exam"] main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  /* 면접: 질문 때는 카드가 화면을 채워 면접관·질문은 가운데, 답 확인 칸은 아래. 답을 열면 겹친 상자를 걷고 좌우를 넓게 */
+  #view-interview .qcard { display: flex; flex-direction: column; margin-inline: -.5rem; padding: 1.1rem .9rem 1rem; }
+  #view-interview .iv-chat, #view-interview #iAnsText, #view-interview #iFollow, #view-interview .iv-stack { word-break: keep-all; overflow-wrap: anywhere; }
+  #view-interview:has(#iExpBox.hidden) .qcard { min-height: calc(100dvh - 7rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  body[data-view="view-interview"] main:has(#iExpBox.hidden) { padding-bottom: .5rem; }
+  #view-interview .iv-chat { flex-direction: column; align-items: center; gap: .9rem; margin: auto 0; padding: 1rem 0; }
+  #view-interview .iv-avatar { width: 76px; height: 76px; }
+  #view-interview .iv-bubble { flex: none; width: 100%; border-radius: 16px; padding: 1rem 1.05rem 1.15rem; text-align: center; }
+  #view-interview .iv-bubble::before { left: calc(50% - 6px); top: -6px; }
+  #view-interview .iv-dots { justify-content: center; }
+  #view-interview #iRevealBtn { padding-block: 2.5rem; }
+  #view-interview:has(#iExpBox:not(.hidden)) .iv-chat { margin: 0 0 1rem; padding: 0; }
+  #view-interview:has(#iExpBox:not(.hidden)) .iv-avatar, #view-interview:has(#iExpBox:not(.hidden)) .iv-bubble::before { display: none; }
+  #view-interview:has(#iExpBox:not(.hidden)) .iv-bubble { text-align: left; }
+  #view-interview:has(#iExpBox:not(.hidden)) .iv-bubble h2, #view-interview:has(#iExpBox:not(.hidden)) .iv-ghost { font-size: 1.05rem; }
+  #view-interview #iExpBox { margin-top: 0; padding: 0 .15rem; border: 0; background: transparent; }
+  #view-interview #iKeywords { gap: .35rem; margin-bottom: .75rem; }
+  #view-interview #iFollow { margin-bottom: 0; padding: .85rem .8rem; }
 
   /* --- 장비 심화 이론: 긴 왼쪽 세로줄 대신 위쪽 색 띠 --- */
   .adv-doc .adv-case { border-left-width: 1px; border-left-color: var(--adv-line); border-top: 3px solid var(--adv-am); border-radius: .8rem; }
