@@ -1660,10 +1660,10 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   #waferPanel > div { padding: 1rem; }
 
   /* --- 홈: 웨이퍼 카드 오른쪽에 오늘의 메뉴(복습·이론·단어·직무)를 세로 탭으로. 루틴 목록은 이 탭이 대신한다 --- */
-  #view-lobby > .grid > section:first-child { display: none; }
+  #view-lobby > .grid:has(.hm-card) > section:first-child { display: none; }
   #view-lobby > .grid > section:last-child { order: 3; }
-  #view-lobby > .grid > section:last-child > div:first-child { display: none; }
-  #waferPanel > div { position: relative; overflow: hidden; padding: .8rem 74px .8rem .9rem; }
+  #view-lobby > .grid:has(.hm-card) > section:last-child > div:first-child { display: none; }
+  #waferPanel > div.hm-card { position: relative; overflow: hidden; padding: .8rem 74px .8rem .9rem; }
   #waferPanel > div > div:first-child p:first-child { letter-spacing: .08em; }
   #waferPanel .wf-svg { width: 170px; margin: .3rem 0 !important; }
   #waferPanel .wf-week { margin: 0 auto .35rem; } #waferPanel .wf-meta { margin: 0 0 .4rem; }
@@ -2926,7 +2926,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=16"></script>
+  <script src="../../site.js?v=17"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
