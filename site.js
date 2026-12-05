@@ -19167,10 +19167,11 @@
         const adl = (rows) => `<dl>${rows.map(([k, v, a]) => `<dt${a ? ' class="act"' : ''}>${k}</dt><dd${a ? ' class="act"' : ''}>${safeHtml(marked.parseInline(String(v).trim()))}</dd>`).join('')}</dl>`;
         rawMarkdown = rawMarkdown.replace(ADV_CASE_RE, (m, ti, a, b, c, d) => `\n\n<details class="adv-case"><summary class="adv-case-h">${safeHtml(marked.parseInline(ti.trim()))}</summary>${adl([['증상', a], ['원인 후보', b], ['확인 순서', c], ['조치', d, 1]])}</details>\n\n`);
       }
-      rawMarkdown = rawMarkdown.replace(/>\s*💡\s*(.*?)(?=\n\n|\n###|$)/gs, (match, p1) => {
+      // 심화 글은 '> ⚠️' 도 '> 💡' 처럼 상자로 보여 준다(⚠️ 는 항상 주의 색). 일반 글은 💡 만
+      rawMarkdown = rawMarkdown.replace(adv ? />\s*(💡|⚠\uFE0F?)\s*(.*?)(?=\n\n|\n###|$)/gs : />\s*(💡)\s*(.*?)(?=\n\n|\n###|$)/gs, (match, mk, p1) => {
         const lb = adv && /^\[([^\]]+)\]\s*([\s\S]*)$/.exec(p1.trim());
         if (!lb) return `<div class="custom-highlight-box">${safeHtml(marked.parseInline(p1.trim()))}</div>\n\n`;
-        const kind = /주의|실수|caution|warning|mistake/i.test(lb[1]) ? 'warn' : /팁|\btip\b/i.test(lb[1]) ? 'tip' : 'info';
+        const kind = mk !== '💡' || /주의|실수|caution|warning|mistake/i.test(lb[1]) ? 'warn' : /팁|\btip\b/i.test(lb[1]) ? 'tip' : 'info';
         return `<div class="custom-highlight-box adv-note adv-note-${kind}"><b class="adv-nl">${escH(lb[1])}</b>${safeHtml(marked.parseInline(lb[2].trim()))}</div>\n\n`;
       });
       rawMarkdown = rawMarkdown.replace(/###\s*\[(.*?)\]\s*(.*)/g, (match, badgeText, titleText) => `<div class="custom-badge-heading"><span class="custom-badge">${adv ? escH(badgeText) : badgeEmoji(badgeText) + ' ' + badgeText}</span>${titleText}</div>`);
