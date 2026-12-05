@@ -20552,7 +20552,7 @@
         : `<button disabled class="wf-btn bg-slate-100 text-slate-400 dark:bg-white/10 cursor-not-allowed">오늘의 회로 새기기<span class="hm-only hm-pts"> · ${t.pts}/${DAILY_GOAL}점</span></button>`;
       const st = streakNow(), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)), tk = dateStr();
       const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)); return `<span class="${attendDays.includes(d) ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
-      panel.innerHTML = `<div class="${ready && !doneToday ? 'hm-ready ' : ''}rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
+      panel.innerHTML = `<div class="${ready && !doneToday ? 'hm-ready ' : ''}hm-card rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
           <div><p class="font-mono text-[10px] tracking-[.2em] text-indigo-500 dark:text-cyan-200/70 font-bold">THIS MONTH · WAFER #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
           <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
