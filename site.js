@@ -183,13 +183,34 @@
         const j = (careersData || []).find(x => x.id === id); if (!j) return;
         careerState = { ...careerState, sel: j.building, job: j.id, type: 'all', hover: null };
         navTo('view-careers');
+        if (csPhone()) csOpenSheet(j.id);
       });
+    }
+    // 폰: 직무 상세는 아래에서 올라오는 창. 방문 기록에 한 칸 쌓아서 뒤로가기로 닫히고, 이론을 보고 돌아오면 다시 열린다.
+    function csOpenSheet(id) {
+      if (learnState.cj === id) return csSheetSync();
+      if (navLog[navIdx]) navLog[navIdx].y = window.scrollY;
+      learnState = { ...learnState, cj: id }; pushNav('view-careers'); csSheetSync();
+    }
+    function csCloseSheet() {
+      const p = prevNav(); if (p && p.v === 'view-careers' && !p.l.cj) return history.back();
+      delete learnState.cj; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; csSheetSync();
+    }
+    function csSheetSync() {
+      const el = document.getElementById('cSheet'); if (!el) return;
+      const j = currentViewId === 'view-careers' && learnState.cj && (careersData || []).find(x => x.id === learnState.cj);
+      el.classList.toggle('on', !!j); document.body.classList.toggle('cs-lock', !!j);
+      if (!j) { el.dataset.id = ''; return; }
+      if (el.dataset.id === j.id) return;
+      el.dataset.id = j.id;
+      document.getElementById('cSheetTitle').textContent = careerBld(j.building).name;
+      const body = document.getElementById('cSheetBody'); body.innerHTML = careerDetailHtml(j); body.scrollTop = 0;
     }
 
     function enterCareers() {
       if (!careerBuilt) buildCareerStage();
-      fitCareerStage(); paintCareerStage(); renderCareerTypes(); renderCareerPanels(); cmEnter();
-      loadCareers().then(() => { if (currentViewId === 'view-careers') { renderCareerPanels(); renderCareerChips(); } });
+      fitCareerStage(); careerCenter(); paintCareerStage(); renderCareerTypes(); renderCareerPanels(); cmEnter();
+      loadCareers().then(() => { if (currentViewId === 'view-careers') { renderCareerPanels(); renderCareerChips(); csSheetSync(); } });
     }
     let careerEls = null, careerLastW = 0;
     function buildCareerStage() {
@@ -228,8 +249,17 @@
     function fitCareerStage() {
       const f = document.getElementById('cFrame'), s = document.getElementById('cStage'); if (!f || !s || !f.clientWidth) return;
       if (f.clientWidth === careerLastW) return; careerLastW = f.clientWidth;   // 폭이 그대로면 다시 계산하지 않음
-      const sc = Math.min(1, f.clientWidth / 1280);
-      s.style.transform = `scale(${sc})`; f.style.height = Math.round(500 * sc) + 'px'; f.style.setProperty('--sc', sc.toFixed(3)); f.classList.toggle('cs-nolabel', sc < 0.62);
+      // 폰에서는 화면에 맞춰 줄이지 않고 건물 이름이 읽히는 크기로 두고 좌우로 민다 (위쪽 빈 하늘은 잘라 낸다)
+      const phone = csPhone(), sc = phone ? .56 : Math.min(1, f.clientWidth / 1280);
+      s.style.transform = phone ? `translateY(${-40 * sc}px) scale(${sc})` : `scale(${sc})`; f.style.height = Math.round((phone ? 490 : 500) * sc) + 'px';
+      f.style.setProperty('--sc', sc.toFixed(3)); f.classList.toggle('cs-nolabel', !phone && sc < 0.62);
+      careerCenter();
+    }
+    const csPhone = () => window.matchMedia('(max-width: 767px)').matches;
+    function careerCenter(smooth) {
+      const f = document.getElementById('cFrame'); if (!f || !csPhone()) return;
+      const b = careerBld(careerState.sel);
+      f.scrollTo({ left: (b.x + b.w / 2) * .56 - f.clientWidth / 2, behavior: smooth ? 'smooth' : 'auto' });
     }
     // 표시 규칙 (두 가지를 서로 다른 모양으로 보여 줘서 헷갈리지 않게 한다)
     //  · 노란 불(lit)  = '지금 보고 있는 건물'. 마우스를 올리면 그 건물, 아니면 고른 건물. 직무는 이 건물 것이 아래에 나온다.
@@ -256,6 +286,7 @@
       }).join('');
       const ty = careerType();
       document.getElementById('cBlurb').textContent = ty.blurb;
+      document.getElementById('cBlurb').classList.toggle('is-all', ty.id === 'all');   // 폰에서는 '전체' 설명을 접는다
       const ex = document.getElementById('cEx');
       if (ex) {
         const enX = window.LANG === 'en' && ty.ex_en, exList = enX ? ty.ex_en : ty.ex, exNote = enX ? ty.note_en : ty.note;
@@ -265,23 +296,39 @@
       }
       renderCareerChips();
     }
+    // 폰의 건물 타일 아이콘 (선 아이콘)
+    const CAREER_ICON = {
+      design: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+      rnd: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',
+      fab: '<path d="M3 21V11l6 4v-4l6 4V5h6v16zM7 18h2M13 18h2"/>',
+      hq: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
+      sub: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/><path d="M9.500 15a2.500 2.500 0 0 0 2.500 2.500"/>',
+      pkg: '<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
+      supply: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+      it: '<rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/>',
+      lab: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>'
+    };
     function renderCareerChips() {
       const box = document.getElementById('cBldChips'); if (!box) return;
       const typed = careerType().has !== null;
       box.innerHTML = CAREER_BLD.map(b => {
         const on = careerState.sel === b.id, n = careersData ? careerJobs(b.id).length : null, mem = typed && careerInType(b.id);
-        return `<button type="button" onclick="selectCareerBuilding('${b.id}', true)" aria-pressed="${on}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border-2 transition ${on ? 'bg-amber-400 border-amber-400 text-slate-900' : 'bg-slate-100 dark:bg-white/[0.07] border-slate-300 dark:border-white/25 text-slate-800 dark:text-slate-100 hover:border-amber-500'}">${escH(b.name)}${n ? ` <span class="opacity-70">${n}</span>` : ''}${mem ? ' <span class="inline-block w-2 h-2 rounded-full bg-indigo-600 dark:bg-cyan-300 align-middle" title="고른 회사 유형에 있는 건물"></span>' : ''}${cmBld(b.id) ? ' <span class="text-amber-500" title="내 전공에 잘 맞는 직무가 있는 건물">★</span>' : ''}</button>`;
+        return `<button type="button" onclick="selectCareerBuilding('${b.id}', true)" aria-pressed="${on}" data-b="${b.id}" class="${typed ? (mem ? 'cb-mem ' : 'cb-dim ') : ''}px-3 py-1.5 rounded-lg text-xs font-semibold border-2 transition ${on ? 'bg-amber-400 border-amber-400 text-slate-900' : 'bg-slate-100 dark:bg-white/[0.07] border-slate-300 dark:border-white/25 text-slate-800 dark:text-slate-100 hover:border-amber-500'}"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${CAREER_ICON[b.id]}</svg></span>${escH(b.name)}${n ? ` <span class="cb-n opacity-70">${n}</span>` : ''}${mem ? ' <span class="cb-dot inline-block w-2 h-2 rounded-full bg-indigo-600 dark:bg-cyan-300 align-middle" title="고른 회사 유형에 있는 건물"></span>' : ''}${cmBld(b.id) ? ' <span class="cb-star text-amber-500" title="내 전공에 잘 맞는 직무가 있는 건물">★</span>' : ''}</button>`;
       }).join('');
     }
     function pickCareerType(id) { careerState.type = id; careerState.hover = null; paintCareerStage(); renderCareerTypes(); renderCareerBuilding(); }
     function selectCareerBuilding(id, fromChip) {
       careerState.sel = id; careerState.job = null; careerState.hover = null;
       paintCareerStage(); renderCareerChips(); renderCareerPanels();
-      if (window.innerWidth < 1024) { const n = document.getElementById('cBuilding'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      const n = document.getElementById('cBuilding'); if (!n) return;
+      if (csPhone()) {   // 지도·타일은 그대로 보이게 두고, 직무가 화면 밖일 때만 조금 올린다
+        careerCenter(true);
+        const over = n.getBoundingClientRect().top - window.innerHeight * .5; if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });
+      } else if (window.innerWidth < 1024) n.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function selectCareerJob(id) {
       careerState.job = id; renderCareerPanels();
-      if (window.innerWidth < 1024) { const n = document.getElementById('cDetail'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (csPhone()) csOpenSheet(id); else if (window.innerWidth < 1024) { const n = document.getElementById('cDetail'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
 
     function renderCareerBuilding() {
@@ -292,8 +339,8 @@
         <p class="eyebrow">${b.no ? `칩의 여정 ${b.no}단계` : '지원 조직'}</p>
         <h3 class="text-xl font-bold text-slate-900 dark:text-white">${escH(b.name)}</h3>
         <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">${escH(b.one)}</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">이 건물이 있는 회사 유형</p>
-        <div class="flex flex-wrap gap-1.5">${owners}</div>${here}
+        <p class="c-own text-xs text-slate-500 dark:text-slate-400 mt-1">이 건물이 있는 회사 유형</p>
+        <div class="c-own flex flex-wrap gap-1.5">${owners}</div>${here}
         ${b.bays ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">클린룸 안의 공정 구역</p><div class="flex flex-wrap gap-1.5">${b.bays.map(x => `<span class="text-[11px] px-2.5 py-1 rounded-md bg-amber-50 dark:bg-white/5 text-amber-800 dark:text-amber-200">${escH(x)}</span>`).join('')}</div>` : ''}`;
     }
 
@@ -351,6 +398,7 @@
       const j = (careersData || []).find(x => x.id === jid); if (!j) return;
       careerState.sel = j.building; careerState.job = j.id; careerState.hover = null;
       paintCareerStage(); renderCareerChips(); renderCareerPanels();
+      if (csPhone()) { careerCenter(); csOpenSheet(j.id); return; }
       const n = document.getElementById('cDetail'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function cmMore() { cmWide = !cmWide; cmRender(); }
@@ -765,6 +813,7 @@
       }
       navIdx = i;
       if (s && s.v === 'view-glossary' && currentViewId === 'view-glossary' && glPopSheet(s.l)) return;
+      if (s && s.v === 'view-careers' && currentViewId === 'view-careers') { learnState = { ...s.l }; csSheetSync(); return; }
       if (!s) { applyState('view-lobby', learnState); return; }
       learnState = { ...s.l };
       let v = s.v;
@@ -838,6 +887,8 @@
         document.getElementById('theorySearchInput').value = '';
         if (state.level === 'home') renderHomeDOM(); else if (state.level === 'basic') renderBasicDOM(); else if (state.level === 'category') renderSubjectsDOM(state.category); else if (state.level === 'subject') renderTitlesDOM(state.category, state.subject); else if (state.level === 'detail') renderDetailDOM(state.theoryId);
       } else if (viewId === 'view-note') renderNoteDOM();
+      if (viewId !== 'view-careers') delete learnState.cj;
+      csSheetSync();
       updateReturnBtn(); applyMathRendering(); mBarSync();
     }
     // 폰: 하위 화면의 뒤로 버튼·제목을 상단 바에 둔다. 뒤로 버튼은 그 화면의 .back-link 를 대신 눌러 준다.

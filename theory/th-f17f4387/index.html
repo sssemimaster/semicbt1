@@ -1993,6 +1993,48 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   .ac-tk{display:inline-flex;align-items:center;gap:.4rem} .ac-tk .ic.tk{font-size:1.15rem} .ac-tk small{font-size:11px;font-weight:600;opacity:.7;margin-left:.2rem}
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
+<style id="careerAppCss">
+/* 💼 직무 지도 폰 화면: 큰 지도를 좌우로 밀고, 건물은 3×3 타일, 직무 상세는 아래에서 올라오는 창 */
+#cSheet, .cb-ic { display:none; }
+@media (max-width: 767px) {
+  #view-careers #cFrame { overflow-x:auto; overflow-y:hidden; scrollbar-width:none; } #cFrame::-webkit-scrollbar { display:none; }
+  #cFrame .cs-stage { height:530px; } #cFrame .cs-ground { height:90px; }
+  #cFrame .cs-lb { font-size:20px; line-height:1.2; padding:3px 0; word-break:keep-all; } #cFrame .cs-lb:not(.top) { top:472px !important; }
+  #view-careers .flex-wrap.gap-x-5 { display:none; }
+  #view-careers > .rounded-2xl.p-4 { padding-block:.65rem; } #view-careers > .rounded-2xl.p-4 > div:first-child { display:none; } #view-careers #cBlurb.is-all { display:none; }
+  #view-careers #cBldChips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem; margin:0; padding:0; overflow:visible; }
+  #view-careers #cBldChips > button { --c:#6366f1; position:relative; display:flex; flex-direction:column; align-items:center; gap:.35rem; padding:.7rem .2rem .6rem; border-radius:1rem; border:1.5px solid #e2e8f0; background:#fff; color:#0f172a; font-size:.74rem; font-weight:800; line-height:1.25; white-space:normal; word-break:keep-all; text-align:center; }
+  html.dark #view-careers #cBldChips > button { border-color:rgba(255,255,255,.09); background:#0f1729; color:#e2e8f0; }
+  #cBldChips > [data-b="rnd"] { --c:#8b5cf6 !important; } #cBldChips > [data-b="fab"] { --c:#f59e0b !important; } #cBldChips > [data-b="hq"] { --c:#64748b !important; }
+  #cBldChips > [data-b="sub"] { --c:#0ea5e9 !important; } #cBldChips > [data-b="pkg"] { --c:#10b981 !important; } #cBldChips > [data-b="supply"] { --c:#f97316 !important; }
+  #cBldChips > [data-b="it"] { --c:#06b6d4 !important; } #cBldChips > [data-b="lab"] { --c:#ec4899 !important; }
+  #view-careers #cBldChips > button[aria-pressed="true"] { border-color:var(--c); background:color-mix(in srgb,var(--c) 13%,#fff); box-shadow:0 0 0 1px var(--c); }
+  html.dark #view-careers #cBldChips > button[aria-pressed="true"] { border-color:var(--c); background:color-mix(in srgb,var(--c) 18%,#0f1729); }
+  #view-careers #cBldChips > button.cb-dim:not([aria-pressed="true"]) { opacity:.4; }
+  #view-careers #cBldChips > button.cb-mem { border-color:#6366f1; } html.dark #view-careers #cBldChips > button.cb-mem { border-color:#67e8f9; }
+  .cb-ic { display:grid; place-items:center; width:2.4rem; height:2.4rem; border-radius:.8rem; color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); }
+  .cb-ic svg { width:1.35rem; height:1.35rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  #cBldChips .cb-n { position:absolute; top:.35rem; right:.4rem; min-width:1.15rem; padding:0 .25rem; border-radius:999px; font-size:.65rem; line-height:1.15rem; background:rgba(100,116,139,.16); }
+  #cBldChips .cb-dot { display:none; } #cBldChips .cb-star { position:absolute; top:.3rem; left:.45rem; }
+  #view-careers .grid.mt-5 { gap:.7rem; }
+  #view-careers #cBuilding, #view-careers #cJobs { margin:0; padding:1rem; border-width:1px; border-radius:1.1rem; }
+  #view-careers #cBuilding .c-own { display:none; }
+  #view-careers #cJobs > button[type="button"]:not(.self-start) { position:relative; padding:.8rem 2rem .8rem .9rem; border-color:#e2e8f0; background:transparent; }
+  html.dark #view-careers #cJobs > button[type="button"]:not(.self-start) { border-color:rgba(255,255,255,.1); }
+  #view-careers #cJobs > button[type="button"]:not(.self-start)::after { content:'›'; position:absolute; right:.8rem; top:50%; transform:translateY(-52%); font-size:1.4rem; color:#94a3b8; }
+  #view-careers #cDetail { display:none; }
+  body.cs-lock { overflow:hidden; }
+  #cSheet.on { display:flex; position:fixed; inset:0; z-index:46; align-items:flex-end; background:rgba(2,6,23,.55); }
+  .cs-sh { display:flex; flex-direction:column; width:100%; height:92dvh; border-radius:1.4rem 1.4rem 0 0; background:#fff; overflow:hidden; animation:csUp .28s cubic-bezier(.2,.7,.2,1); } html.dark .cs-sh { background:#0f1729; }
+  @keyframes csUp { from { transform:translateY(100%); } }
+  .cs-sh-bar { position:relative; flex:none; display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:1.1rem .8rem .5rem 1.25rem; border-bottom:1px solid rgba(100,116,139,.2); color:#475569; font-size:.86rem; } html.dark .cs-sh-bar { color:#cbd5e1; }
+  .cs-sh-bar::before { content:''; position:absolute; left:calc(50% - 1.25rem); top:.5rem; width:2.5rem; height:.28rem; border-radius:999px; background:rgba(100,116,139,.45); }
+  .cs-sh-bar button { width:2.5rem; height:2.5rem; border-radius:50%; font-size:1rem; }
+  #cSheetBody { flex:1; overflow-y:auto; overscroll-behavior:contain; padding-bottom:env(safe-area-inset-bottom); word-break:keep-all; overflow-wrap:anywhere; }
+  #cSheetBody > .p-5 { padding:1.1rem 1.15rem 1.25rem; } #cSheetBody .page-title { font-size:1.4rem; }
+  #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "패키지 열 방출", "description": "반도체 소자가 정상 작동하지 않거나 수명이 짧아지는 문제는 주로 열 관리 실패에서 비롯된다. 소자 내부에서 발생하는 열을 제대로 방출하지 못하면 온도가 상승하고, 이는 소자의 전기적 특성을 변형시켜 성능을 저하시…", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-03", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f17f4387/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "패키지 열 방출"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
@@ -2734,6 +2776,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
     <details id="bizBox" class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 -mt-3 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500"><summary class="biz-sum cursor-pointer select-none font-bold">사업자 정보</summary><div id="bizInfo" class="mt-1.5"></div></details>
   </footer>
 
+  <!-- 💼 폰: 직무 상세 창 -->
+  <div id="cSheet" role="dialog" aria-modal="true" aria-labelledby="cSheetTitle" onclick="if (event.target === this) csCloseSheet()">
+    <div class="cs-sh">
+      <div class="cs-sh-bar"><b id="cSheetTitle"></b><button type="button" onclick="csCloseSheet()" aria-label="닫기">✕</button></div>
+      <div id="cSheetBody"></div>
+    </div>
+  </div>
+
   <!-- 📱 모바일 하단 탭 바 (767px 이하에서만 보임) -->
   <nav id="mTabs" aria-label="하단 메뉴">
     <button data-nav="home" onclick="navTo('view-lobby')" class="mt-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>홈</button>
@@ -2744,7 +2794,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=11"></script>
+  <script src="../../site.js?v=12"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
