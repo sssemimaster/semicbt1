@@ -1143,7 +1143,8 @@
         { t: '금속 배선', d: '금속막을 입혀 회로를 이어요', labs: [['pvd', 'PVD', 'PVD 장비'], ['ecp', 'ECP', 'ECP 장비']] },
         { t: '평탄화', d: '울퉁불퉁한 표면을 평평하게 갈아요', labs: [['cmp', 'CMP', 'CMP 장비']] }] },
       { n: 3, c: 'cm-c3', t: '검사', steps: [
-        { t: '계측', d: '만든 패턴이 설계대로인지 재요', labs: [['met', 'SEM', 'CD-SEM 계측 장비']] }] }];
+        { t: '계측', d: '만든 패턴이 설계대로인지 재요', labs: [['met', 'SEM', 'CD-SEM 계측 장비']] },
+        { t: '웨이퍼 테스트', d: '칩마다 전기를 넣어 합격과 불량을 가려요', labs: [['probe', 'EDS', '프로버·테스터']] }] }];
     function renderAdvRoadmap(list, container) {
       const byLab = {}; list.forEach((t) => { if (t.lab) byLab[t.lab] = t; });
       const pad = (n) => String(n).padStart(2, '0');
@@ -4566,6 +4567,373 @@
             if (s.id === 'pit') o += `<path d="M${x + 12} ${top - 22} Q${x + 34} ${top + 26} ${x + 58} ${top - 22} Z" style="fill:var(--tbl-bg);stroke:#f87171;stroke-width:2"/>` + dgArrow(106, 40, x + 24, top - 6) + ecB(80, 38, '빠진 구리', '#f87171');
           }
           return dgSvg('불량: ' + s.label, o, '0 24 400 174');
+        }
+      },
+    });
+
+    // ===== 프로버·테스터(웨이퍼 테스트) 가이드 전용 그림: 흐름·테스트 셀·프로버 단면·프로브 카드·접촉·테스터·검사 순서·정렬·멀티 사이트·맵 (pvd*·ec* 도우미를 같이 쓴다) =====
+    /* 원형 웨이퍼 위 다이 칸 목록: 중심 (cx,cy), 반지름 R, 칸 크기 w×h */
+    function prbDies(cx, cy, R, w, h) {
+      const out = [], nx = Math.ceil(R / w), ny = Math.ceil(R / h);
+      for (let j = -ny; j < ny; j++) for (let i = -nx; i < nx; i++) {
+        const x = cx + i * w, y = cy + j * h;
+        const far = Math.max(...[[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => Math.hypot(a - cx, b - cy)));
+        if (far <= R - 1.5) out.push({ x, y, i: i + nx, j: j + ny, d: Math.hypot(x + w / 2 - cx, y + h / 2 - cy) / R });
+      }
+      return out;
+    }
+    const prbWafer = (cx, cy, R, w, h, col) => `<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:rgba(148,163,184,.2);stroke:currentColor;stroke-opacity:.6"/>`
+      + prbDies(cx, cy, R, w, h).map(d => `<rect x="${d.x + .7}" y="${d.y + .7}" width="${w - 1.4}" height="${h - 1.4}" rx="1" style="fill:${col(d)}"/>`).join('')
+      + `<path d="M${cx - 4} ${cy + R} L${cx} ${cy + R - 5} L${cx + 4} ${cy + R}" style="fill:var(--tbl-bg);stroke:currentColor;stroke-opacity:.5"/>`;
+    const PRB_OK = 'rgba(52,211,153,.8)', PRB_NG = '#f87171', PRB_DIE = 'rgba(148,163,184,.55)';
+
+    Object.assign(DIAGRAMS, {
+      // ---------- 1. 웨이퍼 테스트 흐름 ----------
+      'prb-flow': {
+        title: '웨이퍼 테스트의 흐름',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '전공정을 마친 웨이퍼를 다이마다 전기로 검사해 맵을 만들고, 합격한 다이만 골라 패키징한다. 겉으로는 똑같은 다이를 전기 신호로 가려내는 일이다.' },
+          { id: 'wafer', label: '① 웨이퍼', focus: ['wf'], desc: '전공정이 끝난 웨이퍼에는 같은 칩이 바둑판처럼 늘어서 있다. 칩마다 바깥과 이어지는 전극(패드나 범프)이 드러나 있다.' },
+          { id: 'test', label: '② 접촉 검사', focus: ['tt'], desc: '프로버가 웨이퍼를 옮겨 패드를 탐침 끝에 맞대고, 테스터가 전원과 신호를 넣어 응답을 잰다. 웨이퍼를 한 칸씩 옮기며 반복한다.' },
+          { id: 'map', label: '③ 웨이퍼 맵', focus: ['mp'], desc: '다이 위치마다 합격·불량과 빈 번호를 기록한다. 불량이 모인 모양은 어느 공정이나 장비가 문제인지 좁히는 단서가 된다.' },
+          { id: 'pick', label: '④ 절단·패키징', focus: ['pk'], desc: '웨이퍼를 다이 단위로 자른 뒤, 맵을 읽어 합격한 다이만 집어 패키지로 보낸다. 불량 다이에 패키지 재료와 시간을 쓰지 않는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('pr1');
+          o += pvdG(f, ['wf'], prbWafer(100, 78, 54, 13, 13, () => PRB_DIE) + ecB(100, 152, '① 가공 끝난 웨이퍼'));
+          o += pvdG(f, ['tt'], pvdR(244, 30, 112, 14, 'rgba(52,211,153,.3)', { rx: 3 }) + ecB(300, 24, '프로브 카드')
+            + [266, 282, 318, 334].map((x, i) => pvdL(`M${x + (i < 2 ? -8 : 8)} 44 L${x} 68 V86`, { sw: 2, so: .9 })).join('')
+            + pvdR(254, 87, 92, 5, '#facc15', { sw: .6 }) + pvdR(250, 92, 100, 11, 'url(#pr1Si)') + pvdR(240, 103, 120, 20, 'url(#pr1Mt)', { rx: 3 }) + ecS(300, 117, '척')
+            + dgArrow(374, 118, 374, 92) + ecB(300, 152, '② 접촉 검사'));
+          o += pvdG(f, ['mp'], prbWafer(300, 238, 54, 13, 13, d => [3, 17, 26, 27, 34, 41].includes(d.i * 7 + d.j) || d.d > .8 && (d.i + d.j) % 3 === 0 ? PRB_NG : PRB_OK) + ecB(300, 312, '③ 웨이퍼 맵'));
+          o += pvdG(f, ['pk'], [0, 1, 2, 3].map(i => pvdR(42 + i * 31, 270, 27, 10, i === 2 ? 'rgba(248,113,113,.75)' : 'url(#pr1Si)', { sw: .7 })).join('')
+            + pvdR(36, 280, 132, 5, 'rgba(56,189,248,.35)', { sw: .6 }) + pvdR(73, 230, 27, 10, 'url(#pr1Si)') + pvdL('M86 200 V214 M76 214 H96 L92 228 H80 Z', { sw: 2, so: .85 }) + dgArrow(116, 262, 116, 224)
+            + ecS(152, 238, '합격 다이만') + ecB(100, 312, '④ 절단·패키징'));
+          o += dgArrow(166, 78, 228, 78) + dgArrow(300, 162, 300, 178) + dgArrow(232, 250, 178, 250);
+          return dgSvg('검사 흐름: ' + s.label, o, '0 8 400 312');
+        }
+      },
+      // ---------- 2. 테스트 셀 옆모습 ----------
+      'prb-cell': {
+        title: '테스트 셀: 옆에서 본 모습',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 구성', desc: '왼쪽의 테스터 본체, 프로버 위에 얹힌 테스트 헤드, 그 사이를 잇는 연결부와 프로브 카드, 아래의 척과 웨이퍼가 한 몸으로 움직인다. 신호는 위에서 아래로 내려갔다가 같은 길로 돌아온다.' },
+          { id: 'tester', label: '테스터', focus: ['ts'], desc: '본체에는 전원과 계측 보드가 들어 있고, 웨이퍼와 가까워야 하는 회로는 테스트 헤드에 담는다. 헤드는 무거워서 전용 지지 장치(매니퓰레이터)로 옮겨 결합한다.' },
+          { id: 'if', label: '연결부·카드', focus: ['if'], desc: '성능 보드와 포고 타워(스프링 핀 묶음)가 테스트 헤드의 수많은 채널을 프로브 카드까지 잇는다. 제품이 바뀌면 이 부분과 카드를 맞춰 바꾼다.' },
+          { id: 'prober', label: '프로버', focus: ['pb'], desc: '프로버는 웨이퍼를 척에 잡고 온도를 맞춘 뒤, 스테이지로 정확히 옮겨 탐침에 맞댄다. 전기 검사는 하지 않고 위치와 접촉을 책임진다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('pr2');
+          // 테스터 본체
+          o += pvdG(f, ['ts'], pvdR(10, 116, 74, 214, 'url(#pr2Mt)', { rx: 7 }) + [0, 1, 2, 3, 4, 5].map(i => pvdR(18, 150 + i * 26, 58, 18, 'rgba(15,23,42,.18)', { rx: 2, so: .4 }) + ecC(68, 159 + i * 26, 2.4, i % 3 ? '#34d399' : '#f59e0b')).join('') + ecB(47, 134, '테스터 본체', '#1f2937')
+            + pvdL('M47 116 C47 54 100 66 146 66', { c: '#a78bfa', sw: 7, so: .7 }) + ecS(70, 52, '케이블'));
+          // 프로버 몸체
+          o += pvdG(f, ['pb'], pvdR(150, 196, 214, 134, 'rgba(148,163,184,.14)', { rx: 8, so: .85 }) + pvdR(150, 190, 52, 10, 'url(#pr2Mt)') + pvdR(312, 190, 52, 10, 'url(#pr2Mt)') + ecB(185, 322, '프로버')
+            + pvdR(172, 296, 170, 12, 'url(#pr2Mt)') + pvdR(196, 276, 122, 18, 'url(#pr2Mt)', { rx: 3 }) + pvdR(214, 258, 86, 16, 'url(#pr2Mt)', { rx: 3 }) + pvdR(240, 238, 34, 20, 'url(#pr2Mt)') + ecS(257, 288, 'XYZθ 스테이지'));
+          o += pvdG(f, ['pb', 'if'], pvdR(206, 222, 102, 16, 'url(#pr2Mt)', { rx: 3 }) + pvdR(212, 216, 90, 6, 'url(#pr2Si)', { sw: .7 }));
+          // 테스트 헤드와 지지 장치
+          o += pvdG(f, ['ts'], pvdR(146, 44, 222, 82, 'url(#pr2Mt)', { rx: 12 }) + Array.from({ length: 13 }, (_, i) => pvdR(160 + i * 15.4, 80, 9, 38, 'rgba(15,23,42,.2)', { rx: 1.5, so: .35 })).join('') + ecB(257, 66, '테스트 헤드', '#1f2937')
+            + pvdL('M368 84 H386 V330 M376 330 H396', { sw: 6, so: .55 }) + ecS(397, 36, '지지 장치', 'end'));
+          // 연결부 + 카드
+          o += pvdG(f, ['if'], pvdR(180, 126, 154, 10, 'rgba(167,139,250,.5)', { rx: 2 }) + pvdR(196, 136, 18, 34, 'url(#pr2Mt)') + pvdR(300, 136, 18, 34, 'url(#pr2Mt)')
+            + Array.from({ length: 9 }, (_, i) => pvdL(`M${221 + i * 9} 137 V170`, { c: '#facc15', sw: 2, so: .95 })).join('')
+            + pvdR(190, 170, 134, 12, 'rgba(52,211,153,.45)', { rx: 2 })
+            + [232, 244, 270, 282].map((x, i) => pvdL(`M${x + (i < 2 ? -9 : 9)} 182 L${x} 202 V216`, { sw: 1.8, so: .95 })).join(''));
+          if (f && hot(['if'])) o += dgFlow('M257 130 V170') + dgFlow('M232 184 V214') + dgFlow('M282 184 V214');
+          // 지시선 이름
+          const lb = (g, y, t, x2, y2) => pvdG(f, g, pvdL(`M132 ${y - 3} L${x2} ${y2}`, { so: .45, sw: 1 }) + ecC(x2, y2, 2, 'currentColor', .8) + pvdTx(130, y, t, { a: 'end', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+          o += lb(['if'], 134, '성능 보드', 182, 131) + lb(['if'], 154, '포고 타워', 196, 154) + lb(['if'], 178, '프로브 카드', 192, 176) + lb(['pb', 'if'], 214, '웨이퍼', 214, 219) + lb(['pb'], 236, '척', 208, 230);
+          return dgSvg('테스트 셀: ' + s.label, o, '0 28 400 312');
+        }
+      },
+      // ---------- 3. 프로버 내부 단면 (핵심 구조도) ----------
+      'prb-prober': {
+        title: '프로버 내부 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '위에는 프로브 카드를 단단히 잡는 헤드 플레이트, 아래에는 웨이퍼를 얹은 척과 스테이지가 있다. 탐침은 가만히 있고 웨이퍼가 움직여 닿는다. 번호는 아래 본문의 부품 설명과 같다.' },
+          { id: 'card', label: '카드 고정', focus: ['cd'], desc: '헤드 플레이트가 프로브 카드를 수평으로 잡는다. 수많은 탐침을 누르는 힘이 합쳐지면 크기 때문에, 플레이트와 카드가 휘지 않아야 접촉이 고르다.' },
+          { id: 'stage', label: '척·스테이지', focus: ['st'], desc: '척은 진공으로 웨이퍼를 잡고 온도를 맞춘다. XYZθ 스테이지는 다이 간격만큼 옮기고(인덱스), 정해진 높이까지 올려 접촉시킨다.' },
+          { id: 'cam', label: '두 카메라', focus: ['cm'], desc: '위 카메라는 웨이퍼의 패턴을, 척 옆의 아래 카메라는 탐침 끝을 읽는다. 두 결과를 합쳐 어느 패드를 어느 탐침 아래로 가져갈지 계산한다.' },
+          { id: 'clean', label: '탐침 세정', focus: ['cl'], desc: '스테이지가 세정 패드를 탐침 아래로 가져와 몇 번 눌렀다 뗀다. 탐침 끝에 붙은 산화물과 찌꺼기를 없애 접촉 저항을 되돌린다.' },
+          { id: 'load', label: '로더', focus: ['ld'], desc: '로더의 팔이 FOUP에서 웨이퍼를 꺼내 번호를 읽고 대략 방향을 맞춘 뒤 척에 올린다. 검사가 끝나면 다시 가져다 넣는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('pr3');
+          o += pvdR(8, 30, 384, 296, 'rgba(148,163,184,.06)', { rx: 10, so: .4 });
+          // 석정반
+          o += pvdR(96, 286, 284, 28, 'rgba(100,116,139,.4)', { rx: 4 }) + ecS(238, 304, '받침 석정반');
+          // 헤드 플레이트 + 카드 + 바늘
+          o += pvdG(f, ['cd'], pvdR(92, 92, 88, 16, 'url(#pr3Mt)', { rx: 2 }) + pvdR(300, 92, 84, 16, 'url(#pr3Mt)', { rx: 2 })
+            + pvdR(168, 80, 144, 13, 'rgba(52,211,153,.45)', { rx: 2 }) + pvdR(208, 66, 64, 14, 'url(#pr3Mt)', { rx: 3 }) + ecS(240, 61, '보강재')
+            + pvdR(206, 93, 14, 8, 'rgba(251,146,60,.5)', { sw: .8 }) + pvdR(260, 93, 14, 8, 'rgba(251,146,60,.5)', { sw: .8 })
+            + [[196, 228], [200, 234], [284, 252], [280, 246]].map(([a, b]) => pvdL(`M${a} 93 L${b} 148 V161`, { sw: 1.5, so: .95 })).join(''));
+          // 스테이지 층
+          o += pvdG(f, ['st'], pvdR(118, 270, 246, 12, 'url(#pr3Mt)') + [140, 186, 300, 340].map(x => ecC(x, 268, 4, 'currentColor', .45)).join('')
+            + pvdR(132, 246, 218, 18, 'url(#pr3Mt)', { rx: 3 }) + [160, 208, 276, 324].map(x => ecC(x, 244, 4, 'currentColor', .45)).join('')
+            + pvdR(150, 222, 182, 18, 'url(#pr3Mt)', { rx: 3 }) + pvdR(212, 198, 56, 24, 'url(#pr3Mt)', { rx: 3 }) + ecS(240, 214, 'Z·θ')
+            + pvdR(182, 180, 116, 18, 'url(#pr3Mt)', { rx: 3 }) + pvdL('M192 191 H288', { c: '#f87171', dash: '5 4', so: .9, sw: 1.6 }) + ecS(172, 262, 'X', 'middle') + ecS(172, 235, 'Y', 'middle'));
+          o += pvdG(f, ['st', 'cd'], pvdR(188, 170, 104, 6, 'url(#pr3Si)', { sw: .7 }) + [204, 222, 240, 258, 272].map(x => pvdR(x, 168, 10, 2.5, '#facc15', { sw: 0 })).join(''));
+          o += pvdG(f, ['st'], pvdR(188, 176, 104, 4, 'url(#pr3Mt)', { sw: .6 }));
+          if (hot(['st'])) o += dgArrow(240, 168, 240, 150) + dgArrow(344, 232, 372, 232) + dgArrow(138, 232, 112, 232);
+          // 세정 패드
+          o += pvdG(f, ['cl'], pvdR(152, 200, 24, 22, 'url(#pr3Mt)') + pvdR(150, 189, 28, 11, 'rgba(251,146,60,.7)', { rx: 2 }));
+          // 아래 카메라 (척 옆, 위를 본다)
+          o += pvdG(f, ['cm'], pvdR(304, 196, 24, 26, 'rgba(56,189,248,.4)', { rx: 3 }) + pvdR(309, 186, 14, 10, 'url(#pr3Mt)') + (hot(['cm']) ? dgFlow('M316 184 V140', true) : pvdL('M316 184 V160', { c: '#38bdf8', dash: '3 3', so: .9 })));
+          // 위 카메라 (아래를 본다)
+          o += pvdG(f, ['cm'], pvdL('M340 108 V118', { sw: 5, so: .6 }) + pvdR(328, 118, 24, 28, 'rgba(56,189,248,.4)', { rx: 3 }) + pvdR(333, 146, 14, 10, 'url(#pr3Mt)') + (hot(['cm']) ? dgFlow('M340 158 V176') : pvdL('M340 158 V174', { c: '#38bdf8', dash: '3 3', so: .9 })));
+          // 로더
+          o += pvdG(f, ['ld'], pvdR(18, 196, 66, 92, 'rgba(148,163,184,.2)', { rx: 5, so: .85 }) + [0, 1, 2, 3, 4].map(i => pvdR(26, 210 + i * 14, 50, 3, 'url(#pr3Si)', { sw: .4 })).join('') + ecB(51, 302, 'FOUP')
+            + pvdR(88, 174, 14, 112, 'url(#pr3Mt)', { rx: 4 }) + pvdL('M95 178 L70 154 H120', { sw: 5, so: .7 }) + pvdR(108, 146, 52, 5, 'url(#pr3Si)', { sw: .6 }) + ecC(95, 178, 4, 'currentColor', .7) + (hot(['ld']) ? dgArrow(122, 136, 168, 156) : ''));
+          // 번호
+          const call = (g, n, c, mx, my, px, py, t, tx, ty, a) => pvdG(f, g, pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + ecC(px, py, 2, 'currentColor', .7) + pvdNum(mx, my, n, c) + pvdTx(tx, ty, t, { a: a || 'start', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+          o += call(['cd'], '1', '#34d399', 106, 60, 118, 94, '헤드 플레이트', 119, 64);
+          o += call(['cd'], '2', '#fb923c', 322, 46, 292, 82, '프로브 카드', 312, 50, 'end');
+          o += call(['cm'], '5', '#38bdf8', 372, 72, 346, 120, '위 카메라', 384, 60, 'end');
+          o += call(['st'], '3', '#facc15', 128, 126, 196, 172, '척·웨이퍼', 40, 130);
+          o += call(['cm'], '6', '#38bdf8', 368, 188, 328, 204, '아래 카메라', 384, 174, 'end');
+          o += call(['st'], '4', '#a78bfa', 372, 246, 348, 255, '스테이지', 390, 228, 'end');
+          o += call(['cl'], '7', '#fb7185', 122, 208, 153, 196, '세정 패드', 126, 231, 'middle');
+          o += call(['ld'], '8', '#34d399', 30, 150, 72, 156, '로더', 22, 172);
+          return dgSvg('프로버 단면: ' + s.label, o, '0 24 400 308');
+        }
+      },
+      // ---------- 4. 프로브 카드 세 가지 ----------
+      'prb-card': {
+        title: '프로브 카드 단면: 캔틸레버·수직형·MEMS',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 가지 비교', desc: '모두 위는 테스터와 만나는 인쇄 회로 기판(PCB), 맨 아래는 다이의 전극에 닿는 탐침이다. 탐침의 모양과 그 사이 구조가 다르다.' },
+          { id: 'cant', label: '캔틸레버', focus: ['ca'], desc: '링에 수지로 고정한 바늘이 비스듬히 뻗어 끝이 아래로 꺾인다. 누르면 바늘이 휘며 패드를 긁는다. 가장자리에 패드가 있는 제품에 알맞다.' },
+          { id: 'vert', label: '수직형', focus: ['ve'], desc: '가는 선 모양 탐침이 두 장의 가이드 판 구멍에 서 있고, 눌리면 가운데가 살짝 휜다. 칩 면 전체의 범프에 닿을 수 있다.' },
+          { id: 'mems', label: 'MEMS', focus: ['me'], desc: '반도체 공정으로 만든 작은 스프링 탐침을 공간 변환기 위에 심는다. 모양과 높이가 고르고 핀 수를 크게 늘릴 수 있다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('pr4');
+          const pcb = (y, hole) => hole ? pvdR(40, y, 118, 13, 'rgba(52,211,153,.45)', { rx: 2 }) + pvdR(242, y, 118, 13, 'rgba(52,211,153,.45)', { rx: 2 }) : pvdR(40, y, 320, 13, 'rgba(52,211,153,.45)', { rx: 2 });
+          const die = (y) => pvdR(122, y, 156, 14, 'url(#pr4Si)');
+          const nm = (x, y, t, a) => pvdTx(x, y, t, { a: a || 'start', st: 'font-size:10px;font-weight:600;opacity:.9' });
+          // 캔틸레버
+          let g = pvdTx(8, 14, '캔틸레버', { st: 'font-size:11.5px;font-weight:800;opacity:1' }) + pcb(22, true) + pvdR(136, 35, 22, 13, 'rgba(251,146,60,.5)', { rx: 2 }) + pvdR(242, 35, 22, 13, 'rgba(251,146,60,.5)', { rx: 2 });
+          g += [-1, 1].map(k => [0, 9].map(d => pvdL(`M${200 + k * (92 - d)} 35 L${200 + k * (52 - d * .6)} 52 L${200 + k * (40 - d)} 72 V${80}`, { sw: 1.6, so: .95 })).join('')).join('');
+          g += die(86) + [148, 160, 232, 244].map(x => pvdR(x, 81, 9, 5, '#facc15', { sw: .5 })).join('') + nm(40, 52, 'PCB') + nm(296, 66, '고정 링') + nm(110, 66, '바늘', 'end');
+          o += pvdG(f, ['ca'], g);
+          // 수직형
+          g = pvdTx(8, 122, '수직형', { st: 'font-size:11.5px;font-weight:800;opacity:1' }) + pcb(130) + pvdR(110, 143, 180, 14, 'rgba(167,139,250,.45)', { rx: 2 });
+          g += pvdR(122, 163, 156, 5, 'url(#pr4Mt)') + pvdR(122, 188, 156, 5, 'url(#pr4Mt)') + pvdL('M126 168 V188 M274 168 V188', { sw: 4, so: .5 });
+          g += Array.from({ length: 8 }, (_, i) => { const x = 140 + i * 17; return pvdL(`M${x} 157 V168 Q${x + 7} 178 ${x} 188 V201`, { sw: 1.6, so: .95 }); }).join('');
+          g += die(210) + Array.from({ length: 8 }, (_, i) => ecC(140 + i * 17, 206, 4.5, '#facc15')).join('') + nm(40, 160, 'PCB') + nm(296, 154, '공간 변환기') + nm(284, 178, '가이드 판') + nm(114, 182, '바늘', 'end');
+          o += pvdG(f, ['ve'], g);
+          // MEMS
+          g = pvdTx(8, 244, 'MEMS', { st: 'font-size:11.5px;font-weight:800;opacity:1' }) + pcb(252) + pvdL('M130 265 V272 M165 265 V272 M200 265 V272 M235 265 V272 M270 265 V272', { c: '#facc15', sw: 4, so: .95 }) + pvdR(104, 272, 192, 20, 'rgba(167,139,250,.45)', { rx: 2 })
+            + pvdL('M130 272 L144 282 L146 292 M200 272 V282 L196 292 M270 272 L256 282 L254 292', { c: '#facc15', sw: 1, so: .8 });
+          g += Array.from({ length: 12 }, (_, i) => { const x = 134 + i * 12; return pvdL(`M${x} 292 V298 L${x + 6} 303 L${x} 308 L${x + 2} 313`, { sw: 1.5, so: .95 }); }).join('');
+          g += die(318) + Array.from({ length: 12 }, (_, i) => pvdR(132 + i * 12, 314, 7, 4, '#facc15', { sw: .4 })).join('') + nm(40, 282, 'PCB') + nm(302, 286, '공간 변환기') + nm(284, 308, '스프링 탐침');
+          o += pvdG(f, ['me'], g);
+          o += ecS(200, 345, '아래 회색: 다이, 노란색: 전극(패드·범프)');
+          return dgSvg('프로브 카드: ' + s.label, o, '0 2 400 350');
+        }
+      },
+      // ---------- 5. 접촉과 오버드라이브 ----------
+      'prb-contact': {
+        title: '오버드라이브와 탐침 자국',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 가지 비교', desc: '위는 옆에서 본 탐침과 패드, 아래는 위에서 본 패드에 남은 자국이다. 웨이퍼를 처음 닿는 높이보다 얼마나 더 올리느냐가 접촉을 정한다.' },
+          { id: 'weak', label: '부족', focus: ['w'], desc: '탐침 끝이 산화막을 뚫지 못해 접촉 저항이 높고 불안정하다. 좋은 칩이 불량으로 판정된다. 자국이 희미하거나 없다.' },
+          { id: 'good', label: '적정', focus: ['g'], desc: '탐침이 살짝 미끄러지며 산화막을 긁어 아래 금속에 닿는다. 짧고 얕은 자국이 패드 안에 남는다.' },
+          { id: 'over', label: '과함', focus: ['o'], desc: '접촉은 되지만 힘이 지나쳐 자국이 길고 깊다. 패드 밖을 긁거나 아래 절연막을 다치게 하고, 나중에 본딩 불량을 만든다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('pr5');
+          const col = [
+            { g: 'w', t: '부족', c: '#f59e0b', tip: 'M20 26 L52 62 L56 100', sink: 0, len: 6, w: 2, note: '접촉 불안정' },
+            { g: 'g', t: '적정', c: '#34d399', tip: 'M20 30 L56 66 L62 108', sink: 5, len: 22, w: 5, note: '안정된 접촉' },
+            { g: 'o', t: '과함', c: '#f87171', tip: 'M20 40 L68 70 L76 115', sink: 12, len: 54, w: 8, note: '패드 손상' },
+          ];
+          col.forEach((q, k) => {
+            const X = 6 + k * 132;
+            let g = ecB(X + 62, 14, q.t, q.c);
+            // 패드 단면: 절연막 - 알루미늄 패드 - 산화막
+            g += `<g transform="translate(${X} 0)">` + pvdR(8, 104, 108, 30, 'url(#pr5Ox)', { sw: .8 }) + pvdR(18, 104, 88, 12, 'url(#pr5Mt)', { sw: .8 }) + pvdL('M18 102.5 H106', { c: '#a78bfa', sw: 3, so: .95 });
+            if (q.sink) g += `<path d="M${q.sink === 5 ? 50 : 52} 101 L${q.sink === 5 ? 63 : 78} ${101 + q.sink + 3} L${q.sink === 5 ? 68 : 82} 101 Z" style="fill:var(--tbl-bg)"/>`;
+            if (q.g === 'o') g += pvdL('M76 118 l-8 6 l6 5 l-7 6', { c: '#f87171', sw: 1.8, so: 1 });
+            g += pvdL(q.tip, { sw: 4.5, so: .85 }) + '</g>';
+            // 위에서 본 패드와 자국
+            g += pvdR(X + 24, 164, 76, 76, 'url(#pr5Mt)', { rx: 3 });
+            const mx = X + 62 - q.len / 2 + (q.g === 'o' ? 16 : 0);
+            g += `<rect x="${mx}" y="${202 - q.w / 2}" width="${q.len}" height="${q.w}" rx="${q.w / 2}" style="fill:${q.g === 'w' ? 'rgba(15,23,42,.3)' : 'rgba(15,23,42,.72)'};stroke:${q.c};stroke-width:1.4"/>`;
+            g += ecB(X + 62, 258, q.note, q.c);
+            o += pvdG(f, [q.g], g);
+          });
+          o += ecS(8, 150, '▲ 옆모습 (보라색: 산화막)', 'start') + ecS(392, 150, '▼ 위에서 본 패드', 'end');
+          return dgSvg('접촉: ' + s.label, o, '0 2 400 264');
+        }
+      },
+      // ---------- 6. 테스터 구성 ----------
+      'prb-tester': {
+        title: '테스터 안의 장치 구성',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 구성', desc: '제어 컴퓨터가 테스트 프로그램대로 각 보드를 부리고, 보드들은 프로브 카드를 거쳐 대상 칩(DUT)의 전원 핀과 신호 핀에 연결된다.' },
+          { id: 'dps', label: '전원 장치', focus: ['dp'], desc: 'DPS는 칩의 전원 핀에 전압을 주고 흐르는 전류를 잰다. 대기 전류와 동작 전류 검사에 쓴다.' },
+          { id: 'pmu', label: '정밀 측정', focus: ['pm'], desc: 'PMU는 핀 하나에 전압을 주고 전류를 재거나, 전류를 흘리고 전압을 잰다. 느리지만 정확해서 단선·단락과 누설 전류에 쓴다.' },
+          { id: 'pe', label: '핀 회로', focus: ['pe'], desc: '핀 회로의 드라이버가 0과 1 신호를 보내고, 비교기가 돌아온 전압이 규격 안인지 판정한다. 핀 수만큼 채널이 필요하다.' },
+          { id: 'pg', label: '패턴·타이밍', focus: ['pg'], desc: '패턴 발생기가 어떤 신호를 어느 순간에 보낼지와 기대값을 정한다. 타이밍 발생기가 신호의 시각을 맞춘다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('pr6');
+          const box = (g, x, y, w, h, c, t, sub) => pvdG(f, g, pvdR(x, y, w, h, `rgba(${c},.18)`, { rx: 7, so: .8 }) + ecB(x + w / 2, y + h / 2 + (sub ? -2 : 4), t) + (sub ? ecS(x + w / 2, y + h / 2 + 11, sub) : ''));
+          o += pvdR(100, 14, 168, 244, 'rgba(148,163,184,.06)', { rx: 10, so: .35, dash: '5 4' }) + ecS(184, 272, '테스터');
+          o += box(['pg', 'pe', 'pm', 'dp'], 8, 108, 72, 54, '148,163,184', '제어 컴퓨터', '프로그램');
+          o += box(['pg'], 116, 28, 136, 42, '167,139,250', '패턴 발생기', '타이밍·기대값');
+          o += box(['pe'], 116, 90, 136, 48, '56,189,248', '핀 회로 (PE)', '드라이버·비교기');
+          o += box(['pm'], 116, 152, 136, 42, '52,211,153', '정밀 측정 (PMU)', '전압·전류');
+          o += box(['dp'], 116, 208, 136, 42, '245,158,11', '전원 장치 (DPS)', '전원·소비 전류');
+          // 대상 칩
+          o += pvdR(316, 92, 66, 158, 'url(#pr6Si)', { rx: 6 }) + ecB(349, 168, '대상 칩', '#0f172a') + ecB(349, 183, 'DUT', '#0f172a') + [104, 124, 150, 172, 218, 238].map(y => pvdR(308, y - 3, 8, 6, '#facc15', { sw: .5 })).join('');
+          o += pvdG(f, ['pg', 'pe', 'pm', 'dp'], pvdL('M80 135 H98 M98 49 V229 M98 49 H116 M98 114 H116 M98 173 H116 M98 229 H116', { so: .5, dash: '3 3' }));
+          o += pvdG(f, ['pg'], pvdL('M184 70 V90', { c: '#a78bfa', sw: 2.4, so: .95 }) + dgArrow(184, 72, 184, 89) + (hot(['pg']) ? dgFlow('M184 70 V88') : ''));
+          o += pvdG(f, ['pe'], pvdL('M252 104 H308 M252 124 H308', { c: '#38bdf8', sw: 2.4, so: .95 }) + dgArrow(278, 104, 306, 104) + dgArrow(284, 124, 254, 124) + ecS(280, 98, '보냄') + ecS(280, 139, '받음') + (hot(['pe']) ? dgFlow('M254 104 H306') + dgFlow('M306 124 H254') : ''));
+          o += pvdG(f, ['pm'], pvdL('M252 173 H308', { c: '#34d399', sw: 2.4, so: .95 }) + ecS(280, 167, '측정 채널') + (hot(['pm']) ? dgFlow('M254 173 H306') : ''));
+          o += pvdG(f, ['dp'], pvdL('M252 220 H308 M252 238 H308', { c: '#f59e0b', sw: 4, so: .9 }) + ecS(280, 213, '전원') + ecS(280, 253, '접지') + (hot(['dp']) ? dgFlow('M254 220 H306') : ''));
+          o += pvdL('M300 24 V256', { so: .45, dash: '2 4' }) + ecS(304, 28, '프로브 카드', 'start') + ecS(304, 41, '경유', 'start');
+          return dgSvg('테스터 구성: ' + s.label, o, '0 8 400 272');
+        }
+      },
+      // ---------- 7. 검사 순서와 빈 ----------
+      'prb-sequence': {
+        title: '검사 순서와 빈 분류',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순서', desc: '빠르고 치명적인 항목부터 검사한다. 어느 단계에서든 불량이면 그 다이는 해당 빈 번호를 받고 다음 다이로 넘어간다. 빈 번호는 예시이며 제품마다 다르다.' },
+          { id: 'os', label: '① 접촉', focus: ['s0'], desc: '핀의 보호 다이오드 전압으로 탐침이 제대로 닿았는지, 단선이나 단락이 없는지 확인한다.' },
+          { id: 'dc', label: '② 직류', focus: ['s1'], desc: '누설 전류, 대기 전류, 출력 전압처럼 전압과 전류 값을 잰다.' },
+          { id: 'fn', label: '③ 기능', focus: ['s2'], desc: '패턴을 넣고 응답을 기대값과 비교한다. 논리 회로와 메모리 셀이 제대로 동작하는지 본다.' },
+          { id: 'ac', label: '④ 속도', focus: ['s3'], desc: '주파수와 전압을 바꾸며 타이밍 규격과 최고 속도를 확인한다. 속도에 따라 등급을 나누기도 한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('pr7');
+          const ST = [['① 접촉 (단선·단락)', '보호 다이오드 전압', '빈 5', '접촉·단선 불량'], ['② 직류 검사', '누설·대기 전류', '빈 4', '전류 불량'], ['③ 기능 검사', '패턴·스캔·BIST', '빈 3', '기능 불량'], ['④ 속도 검사', '타이밍·주파수', '빈 2', '속도 미달']];
+          ST.forEach((q, k) => {
+            const y = 10 + k * 68;
+            let g = pvdR(30, y, 172, 44, 'rgba(56,189,248,.16)', { rx: 8, so: .85 }) + ecB(116, y + 19, q[0]) + ecS(116, y + 35, q[1]);
+            g += dgArrow(204, y + 22, 262, y + 22) + ecS(232, y + 16, '불량');
+            g += pvdR(266, y + 3, 108, 38, 'rgba(248,113,113,.18)', { rx: 8, so: .8 }) + ecB(320, y + 19, q[2], '#f87171') + ecS(320, y + 33, q[3]);
+            g += dgArrow(116, y + 46, 116, y + 66) + ecS(124, y + 60, '합격', 'start');
+            o += pvdG(f, ['s' + k], g);
+          });
+          o += pvdR(50, 282, 132, 36, 'rgba(52,211,153,.24)', { rx: 8, so: .9 }) + ecB(116, 298, '빈 1', '#34d399') + ecS(116, 311, '합격');
+          return dgSvg('검사 순서: ' + s.label, o, '0 2 400 322');
+        }
+      },
+      // ---------- 8. 정렬과 열 어긋남 ----------
+      'prb-align': {
+        title: '두 카메라 정렬과 온도에 따른 어긋남',
+        wide: true,
+        states: [
+          { id: 'up', label: '① 웨이퍼 읽기', desc: '척이 위 카메라 아래로 가서 웨이퍼의 여러 지점 패턴을 읽는다. 회전과 위치, 다이 간격을 계산한다.' },
+          { id: 'low', label: '② 탐침 읽기', desc: '아래 카메라가 프로브 카드 밑으로 가서 기준 탐침 몇 개의 끝 위치와 높이를 읽는다.' },
+          { id: 'match', label: '③ 접촉', desc: '두 좌표를 합쳐 패드가 탐침 바로 아래에 오도록 옮긴 뒤 척을 올린다. 첫 자국을 보고 남은 오차를 보정한다.' },
+          { id: 'temp', label: '④ 열 어긋남', desc: '고온에서는 척의 열이 카드로 올라가 카드가 천천히 늘어난다. 열이 안정되기 전에 맞추면 검사하는 동안 자국이 한쪽으로 밀려간다.' },
+        ],
+        svg(s) {
+          let o = ecDefs('pr8');
+          if (s.id === 'temp') {
+            o += pvdR(60, 24, 280, 16, 'rgba(52,211,153,.45)', { rx: 3 }) + ecB(200, 18, '프로브 카드 (열로 늘어남)') + dgArrow(118, 52, 66, 52) + dgArrow(282, 52, 334, 52);
+            o += [120, 160, 240, 280].map((x) => { const k = x < 200 ? -1 : 1; return pvdL(`M${x} 40 V94`, { sw: 1.4, so: .35, dash: '3 3' }) + pvdL(`M${x + k * 5} 40 L${x + k * 12} 94`, { sw: 2.2, so: .95 }); }).join('');
+            o += pvdR(94, 96, 212, 7, 'url(#pr8Si)') + pvdR(84, 103, 232, 16, 'url(#pr8Mt)', { rx: 3 }) + ecS(200, 115, '뜨거운 척');
+            o += [150, 200, 250].map(x => pvdL(`M${x} 92 q-6 -8 0 -16 q6 -8 0 -16`, { c: '#f87171', so: .85 })).join('');
+            const pad = (x, dx, c, t, sub) => pvdR(x, 140, 74, 74, 'url(#pr8Mt)', { rx: 3 }) + `<rect x="${x + 27 + dx}" y="174" width="20" height="6" rx="3" style="fill:rgba(15,23,42,.72);stroke:${c};stroke-width:1.4"/>` + ecB(x + 37, 232, t, c) + ecS(x + 37, 247, sub);
+            o += pad(44, 0, '#34d399', '정렬 직후', '자국이 가운데') + pad(164, 16, '#f59e0b', '몇 분 뒤', '한쪽으로 밀림') + pad(284, 32, '#f87171', '그대로 두면', '패드 밖으로') + dgArrow(124, 177, 156, 177) + dgArrow(244, 177, 276, 177);
+            return dgSvg('열 어긋남: ' + s.label, o, '0 4 400 250');
+          }
+          const k = ['up', 'low', 'match'].indexOf(s.id), cx = [112, 300, 212][k], up = k === 2 ? 14 : 0;
+          o += pvdR(30, 66, 118, 12, 'url(#pr8Mt)') + pvdR(272, 66, 98, 12, 'url(#pr8Mt)') + pvdR(144, 54, 132, 12, 'rgba(52,211,153,.45)', { rx: 2 }) + ecB(210, 48, '프로브 카드');
+          o += [188, 200, 224, 236].map((x, i) => pvdL(`M${x + (i < 2 ? -10 : 10)} 66 L${x} 104 V122`, { sw: 1.8, so: .95 })).join('');
+          // 위 카메라
+          o += `<g opacity="${k === 0 ? 1 : .35}">` + pvdL('M70 20 V34', { sw: 5, so: .6 }) + pvdR(54, 34, 32, 30, 'rgba(56,189,248,.45)', { rx: 4 }) + pvdR(62, 64, 16, 12, 'url(#pr8Mt)') + ecB(70, 14, '위 카메라') + (k === 0 ? `<path d="M64 78 L46 ${160 - up} H94 L76 78 Z" fill="#38bdf8" opacity=".22"/>` : '') + '</g>';
+          // 척 + 웨이퍼 + 아래 카메라 (같이 움직인다)
+          const wx = cx - 66, wy = 162 - (k === 2 ? 38 : 0);
+          const cam = k === 1 ? 134 : cx + 78;
+          o += pvdR(wx, wy, 132, 6, 'url(#pr8Si)', { sw: .8 }) + [20, 52, 66, 80, 112].map(d => pvdR(wx + d - 5, wy - 2.5, 10, 2.5, '#facc15', { sw: 0 })).join('') + pvdR(wx - 8, wy + 6, 148, 18, 'url(#pr8Mt)', { rx: 3 }) + pvdR(cx - 22, wy + 24, 44, 214 - wy - 24, 'url(#pr8Mt)');
+          const lx = k === 1 ? 198 : wx + 146, ly = k === 1 ? 160 : wy + 4;
+          o += `<g opacity="${k === 1 ? 1 : .35}">` + pvdR(lx, ly, 26, 28, 'rgba(56,189,248,.45)', { rx: 4 }) + pvdR(lx + 6, ly - 10, 14, 10, 'url(#pr8Mt)') + (k === 1 ? `<path d="M${lx + 7} ${ly - 12} L${lx - 10} 124 H${lx + 36} L${lx + 19} ${ly - 12} Z" fill="#38bdf8" opacity=".22"/>` : '') + ecS(lx + 13, ly + 42, '아래 카메라') + '</g>';
+          o += pvdR(24, 214, 352, 14, 'url(#pr8Mt)', { rx: 3 }) + ecS(200, 225, '스테이지');
+          if (k === 2) o += dgArrow(130, 196, 130, 164) + ecS(124, 182, '척 상승', 'end');
+          o += ecB(200, 250, ['웨이퍼 좌표를 잰다', '탐침 좌표를 잰다', '두 좌표를 합쳐 맞댄다'][k]);
+          return dgSvg('정렬: ' + s.label, o, '0 4 400 250');
+        }
+      },
+      // ---------- 9. 멀티 사이트 ----------
+      'prb-multisite': {
+        title: '동시 검사 수와 터치다운',
+        wide: true,
+        states: [
+          { id: 's1', label: '1 사이트', desc: '한 번 닿을 때 다이 하나를 검사한다. 터치다운 수가 다이 수와 같아 가장 오래 걸리지만 카드가 단순하다.' },
+          { id: 's2', label: '2 사이트', desc: '나란한 두 다이를 함께 검사한다. 터치다운이 절반 가까이로 줄지만 가장자리에서는 한쪽이 웨이퍼 밖에 걸린다.' },
+          { id: 's4', label: '4 사이트', desc: '2×2 네 다이를 함께 검사한다. 터치다운이 크게 줄어드는 대신 가장자리 빈 자리가 늘고, 탐침 수와 누르는 힘이 네 배가 된다.' },
+        ],
+        svg(s) {
+          const n = s.id === 's4' ? 4 : s.id === 's2' ? 2 : 1, W = n > 1 ? 2 : 1, H = n === 4 ? 2 : 1;
+          const R = 108, cx = 130, cy = 126, d = 18;
+          const dies = prbDies(cx, cy, R, d, d);
+          const blocks = new Map();
+          dies.forEach(q => { const key = Math.floor(q.i / W) + ',' + Math.floor(q.j / H); if (!blocks.has(key)) blocks.set(key, { bx: q.x - (q.i % W) * d, by: q.y - (q.j % H) * d, n: 0 }); blocks.get(key).n++; });
+          const list = [...blocks.values()];
+          let o = ecDefs('pr9') + prbWafer(cx, cy, R, d, d, () => 'rgba(148,163,184,.4)');
+          o += list.map(b => `<rect x="${b.bx + .5}" y="${b.by + .5}" width="${W * d - 1}" height="${H * d - 1}" fill="none" style="stroke:${b.n < n ? '#f59e0b' : '#38bdf8'};stroke-width:1.3;stroke-opacity:.85"/>`).join('');
+          const cur = list.filter(b => b.n === n)[Math.floor(list.filter(b => b.n === n).length * .4)];
+          if (cur) o += `<rect x="${cur.bx}" y="${cur.by}" width="${W * d}" height="${H * d}" rx="2" style="fill:rgba(56,189,248,.55);stroke:#38bdf8;stroke-width:2.4"/>` + Array.from({ length: W * H }, (_, k) => ecB(cur.bx + (k % W) * d + d / 2, cur.by + Math.floor(k / W) * d + d / 2 + 4, '' + (k + 1))).join('');
+          const stat = (y, t, v, c) => ecS(322, y, t) + pvdTx(322, y + 22, v, { a: 'middle', st: 'font-size:17px;font-weight:800;opacity:1' + (c ? ';fill:' + c : '') });
+          o += stat(44, '이 그림의 다이', '' + dies.length) + stat(96, '터치다운', '' + list.length, '#38bdf8') + stat(148, '빈 자리', '' + (list.length * n - dies.length), '#f59e0b');
+          o += pvdR(268, 196, 12, 12, 'rgba(56,189,248,.55)', { sw: .8 }) + ecS(285, 206, '지금 닿은 곳', 'start') + `<rect x="268" y="216" width="12" height="12" fill="none" stroke="#f59e0b" stroke-width="1.6"/>` + ecS(285, 226, '빈 자리 있음', 'start');
+          return dgSvg('멀티 사이트: ' + s.label, o, '0 12 400 230');
+        }
+      },
+      // ---------- 10. 웨이퍼 맵으로 보는 문제 ----------
+      'prb-maps': {
+        title: '웨이퍼 맵의 대표 모양',
+        wide: true,
+        states: [
+          { id: 'all', label: '다섯 모양', desc: '초록은 합격, 빨강은 불량이다. 불량의 개수보다 모여 있는 모양이 원인을 좁혀 준다.' },
+          { id: 'rand', label: '흩어진 불량', desc: '특별한 규칙 없이 흩어진다. 파티클처럼 전공정에서 무작위로 생기는 결함일 때가 많다.' },
+          { id: 'streak', label: '연속 불량', desc: '어느 순간부터 이어서 불량이 난다. 탐침 오염, 접촉 높이, 카드 손상처럼 검사 쪽을 먼저 의심한다.' },
+          { id: 'site', label: '특정 사이트', desc: '여러 다이를 함께 검사할 때 한 자리만 일정한 간격으로 불량이 반복된다. 그 사이트의 탐침이나 테스터 채널을 본다.' },
+          { id: 'edge', label: '가장자리', desc: '웨이퍼 둘레에 불량이 몰린다. 전공정의 가장자리 균일도 문제일 수도, 척 평탄도나 카드 기울기 같은 접촉 문제일 수도 있다.' },
+          { id: 'scratch', label: '긁힘 모양', desc: '선이나 호를 따라 불량이 이어진다. 이송이나 CMP 같은 공정에서 생긴 기계적 긁힘을 의심한다.' },
+        ],
+        svg(s) {
+          const NAME = { rand: '흩어진 불량', streak: '연속 불량', site: '특정 사이트', edge: '가장자리', scratch: '긁힘 모양' };
+          const WHERE = { rand: '전공정 파티클 등', streak: '탐침 오염·접촉', site: '해당 탐침·채널', edge: '균일도 또는 접촉', scratch: '이송·CMP 긁힘' };
+          const map = (m, cx, cy, R, d) => prbWafer(cx, cy, R, d, d, (q) => {
+            const h = (q.i * 73 + q.j * 151 + q.i * q.j * 17) % 29, rows = Math.round(2 * R / d), mid = rows / 2;
+            const x = (q.x + d / 2 - cx) / R, y = (q.y + d / 2 - cy) / R;
+            let ng = h === 3;
+            if (m === 'rand') ng = h % 9 === 2 || h === 7;
+            if (m === 'streak') ng = ng || q.j > mid + 1 || (q.j === Math.floor(mid) + 1 && q.i > mid);
+            if (m === 'site') ng = ng || (q.i % 2 === 1 && q.j % 2 === 0);
+            if (m === 'edge') ng = ng || q.d > .72;
+            if (m === 'scratch') ng = ng || Math.abs(y - (.55 * x * x + .5 * x - .25)) < d / R * .62;
+            return ng ? PRB_NG : PRB_OK;
+          });
+          let o = ecDefs('pr10');
+          if (s.id === 'all') {
+            const keys = Object.keys(NAME);
+            keys.forEach((m, k) => { const cx = k < 3 ? 68 + k * 132 : 134 + (k - 3) * 132, cy = k < 3 ? 66 : 204; o += map(m, cx, cy, 52, 9.5) + ecB(cx, cy + 68, NAME[m]); });
+            return dgSvg('맵 모양: ' + s.label, o, '0 6 400 272');
+          }
+          o += map(s.id, 200, 122, 108, 14) + ecB(200, 252, NAME[s.id]) + ecS(200, 268, WHERE[s.id]);
+          return dgSvg('맵 모양: ' + s.label, o, '0 6 400 272');
         }
       },
     });
@@ -21025,7 +21393,7 @@
       eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 고쳐요', view: 'design', main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
     };
     // 장비 체험 ← 기초 이론: 이론 제목에 이 말이 들어 있으면 그 장비 체험을 이어 준다. 맞는 게 없으면 대분류(8대 공정 폴더) 기본값을 쓴다.
-    const EXP_LAB_TITLE = [[/이온 주입/, ['ion']], [/CMP|연마/, ['cmp']], [/세정|RCA/, ['wet']], [/ALD|원자층/, ['ald']], [/PECVD|플라즈마 CVD/, ['pecvd']], [/LPCVD|저압/, ['lpcvd']], [/CVD/, ['lpcvd', 'pecvd']], [/전해도금|ECP/, ['ecp']], [/PVD|스퍼터|배리어|시드/, ['pvd']], [/다마신/, ['pvd', 'ecp', 'cmp']], [/계측|CD-?SEM/, ['met']], [/식각|에치|etch/i, ['etch']], [/노광|스캐너|감광|해상도|포토/, ['photo']], [/산화|퍼니스|Deal/, ['furn']]];
+    const EXP_LAB_TITLE = [[/이온 주입/, ['ion']], [/CMP|연마/, ['cmp']], [/세정|RCA/, ['wet']], [/ALD|원자층/, ['ald']], [/PECVD|플라즈마 CVD/, ['pecvd']], [/LPCVD|저압/, ['lpcvd']], [/CVD/, ['lpcvd', 'pecvd']], [/전해도금|ECP/, ['ecp']], [/PVD|스퍼터|배리어|시드/, ['pvd']], [/다마신/, ['pvd', 'ecp', 'cmp']], [/프로버|프로브|웨이퍼 테스트|EDS 테스트|EDS 공정/, ['probe']], [/계측|CD-?SEM/, ['met']], [/식각|에치|etch/i, ['etch']], [/노광|스캐너|감광|해상도|포토/, ['photo']], [/산화|퍼니스|Deal/, ['furn']]];
     const EXP_LAB_SUBJ = { '2. 산화 공정 (Oxidation)': ['furn'], '3. 포토 공정 (Photo)': ['photo'], '4. 식각 공정 (Etching)': ['etch'], '6. 금속 배선 공정 (Metallization)': ['pvd', 'ecp'] };
     const expLabsFor = (t) => {
       if (!t || t.category === ADV_CAT) return [];
@@ -21094,6 +21462,7 @@
       met: { file: ['lab2d.js', 'met2d.js'], g: 'LAB_MET', flat: true, title: '계측(CD-SEM) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '계측 장비(CD-SEM)를 직접 조작해 보세요. 가속전압·프레임 수·측정 지점 수·로트에서 재는 웨이퍼 수를 정하고, 웨이퍼를 넣어 진공을 뽑고 지점마다 전자빔으로 선폭을 잰 뒤, 이상이 생긴 웨이퍼를 잡아내는지 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       pvd: { file: ['lab2d.js', 'pvd2d.js'], g: 'LAB_PVD', flat: true, title: 'PVD(스퍼터링) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'PVD 스퍼터링 장비를 직접 조작해 보세요. 타깃 금속·Ar 압력·전력·바이어스·시간을 정하고, 웨이퍼를 넣어 진공을 뽑고 아르곤 플라즈마로 금속 원자를 떼어 내 쌓은 뒤, 깊은 구멍(비아) 안쪽까지 막이 고르게 입혀졌는지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       ecp: { file: ['lab2d.js', 'ecp2d.js'], g: 'LAB_ECP', flat: true, title: 'ECP(전해도금) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'ECP 구리 전해도금 장비를 직접 조작해 보세요. 입수 방법·첨가제 보충·전류·회전·보조 음극·시간을 정하고, 웨이퍼를 홀더에 물려 약액에 담근 뒤 좁은 트렌치가 바닥부터 빈틈없이 차는지, 두께가 고른지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
+      probe: { file: ['lab2d.js', 'probe2d.js'], g: 'LAB_PROBE', flat: true, title: '프로버·테스터(웨이퍼 테스트) 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '웨이퍼 프로버와 테스터를 직접 조작해 보세요. 오버드라이브·동시 검사 수·탐침 세정 간격·열 안정 시간을 정하고, 카드를 결합해 정렬과 접촉 확인을 거쳐 다이 600개를 검사한 뒤 웨이퍼 맵과 자국을 판정해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       photo: { file: ['lab2d.js', 'photo2d.js'], g: 'LAB_PHOTO', flat: true, multi: true, title: '노광(스캐너) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '노광 장비(스캐너)를 직접 조작해 보세요. 광원·렌즈·노광량·초점·정렬을 정하고, 웨이퍼를 정렬하고 찍고 현상해서 선폭과 정렬 오차를 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
     };
     let labKind = (() => { try { return LABS[sessionStorage.getItem('labKind')] ? sessionStorage.getItem('labKind') : 'etch'; } catch (e) { return 'etch'; } })();
