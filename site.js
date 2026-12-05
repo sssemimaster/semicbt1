@@ -21174,7 +21174,7 @@
       el('mnLang').textContent = window.LANG === 'en' ? '한국어' : 'English';
       el('mnPwa').classList.toggle('hidden', !installEvt);
     }
-    function mnWafer() { navTo('view-lobby'); setTimeout(() => document.getElementById('waferPanel').scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }
+    function mnWafer() { navTo('view-lobby'); setTimeout(() => document.getElementById('homeToday').scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }
     function renderHome() {
       const el = (id) => document.getElementById(id); if (!el('homeSubjects')) return;
       const T = stats.total, pct = T.t ? Math.round(T.r / T.t * 100) : 0, wc = allQuizData.filter(q => wrongNotes[q.id]).length, t = todayData();
