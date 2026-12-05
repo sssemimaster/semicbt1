@@ -1144,6 +1144,7 @@
         { t: '평탄화', d: '울퉁불퉁한 표면을 평평하게 갈아요', labs: [['cmp', 'CMP', 'CMP 장비']] }] },
       { n: 3, c: 'cm-c3', t: '검사', steps: [
         { t: '계측', d: '만든 패턴이 설계대로인지 재요', labs: [['met', 'SEM', 'CD-SEM 계측 장비']] },
+        { t: '결함 검사', d: '입자와 패턴 이상을 찾아 정체를 확인해요', labs: [['insp', 'INSP', '결함 검사 장비']] },
         { t: '웨이퍼 테스트', d: '칩마다 전기를 넣어 합격과 불량을 가려요', labs: [['probe', 'EDS', '프로버·테스터']] }] }];
     function renderAdvRoadmap(list, container) {
       const byLab = {}; list.forEach((t) => { if (t.lab) byLab[t.lab] = t; });
@@ -4934,6 +4935,359 @@
           }
           o += map(s.id, 200, 122, 108, 14) + ecB(200, 252, NAME[s.id]) + ecS(200, 268, WHERE[s.id]);
           return dgSvg('맵 모양: ' + s.label, o, '0 6 400 272');
+        }
+      },
+    });
+
+    // ===== 결함 검사(광학·리뷰 SEM) 가이드 전용 그림: 흐름·검사 장비 단면·다이 비교·명암시야·문턱값·SEM 단면·자동 리뷰·결함 종류·전압 대비·맵 (pvd*·ec*·prb* 도우미를 같이 쓴다) =====
+    /* 0~1 난수 비슷한 값(그림이 매번 같게) */
+    const inspRnd = (i, k) => { const x = Math.sin((i + 1) * (12.9898 + (k || 0) * 7.31)) * 43758.5453; return x - Math.floor(x); };
+    const inspSpot = (x, y, r = 3) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f87171"/>`;
+    /* 배선 무늬 한 칸: kind = ok | particle | bridge | open | scratch | hole | residue */
+    function inspPattern(x, y, w, h, kind) {
+      let o = pvdR(x, y, w, h, 'rgba(15,23,42,.55)', { rx: 4, so: .6 });
+      const n = 5, gap = w / n;
+      if (kind === 'hole') {
+        for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) {
+          const cx = x + w * (i + .5) / 4, cy = y + h * (j + .5) / 3;
+          o += (i === 2 && j === 1) ? `<circle cx="${cx}" cy="${cy}" r="${w / 14}" style="fill:none;stroke:#f87171;stroke-width:1.6;stroke-dasharray:3 3"/>` : ecC(cx, cy, w / 14, '#cbd5e1', .9);
+        }
+        return o;
+      }
+      for (let i = 0; i < n; i++) {
+        const lx = x + gap * i + gap * .22, lw = gap * .52;
+        if (kind === 'open' && i === 2) o += pvdR(lx, y + 4, lw, h * .38, '#94a3b8', { sw: 0 }) + pvdR(lx, y + h * .62, lw, h * .38 - 4, '#94a3b8', { sw: 0 });
+        else o += pvdR(lx, y + 4, lw, h - 8, '#94a3b8', { sw: 0 });
+      }
+      if (kind === 'bridge') o += pvdR(x + gap * 1.72, y + h * .44, gap * .52, h * .14, '#fbbf24', { sw: 0 });
+      if (kind === 'particle') o += `<path d="M${x + w * .52} ${y + h * .4} l${w * .09} ${-h * .05} l${w * .08} ${h * .08} l${-w * .03} ${h * .12} l${-w * .12} ${h * .02} l${-w * .05} ${-h * .09} z" fill="#fb923c"/>`;
+      if (kind === 'scratch') o += pvdL(`M${x + 6} ${y + h * .78} Q${x + w * .45} ${y + h * .5} ${x + w - 6} ${y + h * .18}`, { c: '#f87171', sw: 2.6, so: .95 }) + [.28, .55, .76].map((t) => ecC(x + w * t, y + h * (.82 - t * .66), 2.4, '#fca5a5')).join('');
+      if (kind === 'residue') o += `<path d="M${x + w * .2} ${y + h * .55} q${w * .1} ${-h * .22} ${w * .32} ${-h * .14} q${w * .3} ${-h * .02} ${w * .24} ${h * .18} q${-w * .04} ${h * .2} ${-w * .3} ${h * .14} q${-w * .24} ${h * .06} ${-w * .26} ${-h * .18} z" fill="rgba(52,211,153,.55)"/>`;
+      return o;
+    }
+    /* 결함 점이 찍힌 웨이퍼 */
+    function inspWafer(cx, cy, R, pts) {
+      return `<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:rgba(148,163,184,.2);stroke:currentColor;stroke-opacity:.6"/>`
+        + pts.map(([x, y]) => inspSpot(cx + x * R, cy + y * R, Math.max(1.6, R * .035))).join('')
+        + `<path d="M${cx - 4} ${cy + R} L${cx} ${cy + R - 5} L${cx + 4} ${cy + R}" style="fill:var(--tbl-bg);stroke:currentColor;stroke-opacity:.5"/>`;
+    }
+    const INSP_PTS = [[-.5, -.35], [.2, -.6], [.45, -.1], [-.15, .12], [.1, .55], [-.6, .3], [.62, .4], [-.28, -.65]];
+
+    Object.assign(DIAGRAMS, {
+      // ---------- 1. 검사 → 리뷰 → 조치 흐름 ----------
+      'insp-flow': {
+        title: '결함 검사의 흐름',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '공정 중인 웨이퍼를 꺼내 광학 장비로 이상한 자리를 찾고, 그 좌표를 리뷰 SEM이 받아 정체를 확인한 뒤, 원인 장비를 조치한다.' },
+          { id: 'wafer', label: '① 웨이퍼', focus: ['wf'], desc: '공정을 마친 층 위에 입자나 패턴 이상이 있을 수 있지만, 눈으로는 보이지 않고 어디에 있는지도 모른다.' },
+          { id: 'optic', label: '② 광학 검사', focus: ['op'], desc: '웨이퍼 전체를 빠르게 훑어 이웃 다이와 다른 곳을 찾는다. 결과는 결함 좌표 목록과 결함 지도다.' },
+          { id: 'review', label: '③ 리뷰 SEM', focus: ['rv'], desc: '목록에서 고른 좌표로 찾아가 전자 현미경 사진을 찍고, 종류를 분류하고, 필요하면 성분을 분석한다.' },
+          { id: 'action', label: '④ 원인 조치', focus: ['ac'], desc: '결함 수와 종류의 추세, 지도 모양을 보고 의심 장비를 점검하고, 영향받은 로트를 판정한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('is1');
+          o += pvdG(f, ['wf'], inspWafer(100, 78, 54, []) + [-2, -1, 0, 1, 2].map(i => pvdL(`M${100 + i * 18} 30 V126`, { so: .25, sw: .8 }) + pvdL(`M52 ${78 + i * 18} H148`, { so: .25, sw: .8 })).join('') + ecB(100, 152, '① 공정 중 웨이퍼'));
+          o += pvdG(f, ['op'], pvdR(274, 20, 52, 18, 'url(#is1Mt)', { rx: 3 }) + pvdL('M284 38 L292 62 M316 38 L308 62', { so: .9, sw: 1.6 }) + `<path d="M292 62 L308 62 L304 84 L296 84 Z" fill="rgba(250,204,21,.5)"/>`
+            + inspWafer(300, 98, 40, INSP_PTS) + ecB(300, 152, '② 광학 검사: 어디에?'));
+          o += pvdG(f, ['rv'], pvdR(290, 180, 20, 28, 'url(#is1Mt)', { rx: 3 }) + `<path d="M294 208 L306 208 L301 224 L299 224 Z" fill="rgba(103,232,249,.7)"/>` + inspPattern(262, 228, 76, 60, 'particle') + ecB(300, 306, '③ 리뷰 SEM: 무엇이?'));
+          o += pvdG(f, ['ac'], pvdL('M46 200 V282 H158', { so: .8 }) + pvdL('M46 228 H158', { c: '#f87171', dash: '5 4', so: .9 })
+            + pvdL('M54 266 L68 260 L82 270 L96 258 L110 264 L124 214 L138 258 L152 262', { c: '#38bdf8', sw: 2.2, so: .95 }) + inspSpot(124, 214, 4) + ecS(52, 222, '관리 한계', 'start') + ecB(100, 306, '④ 원인 추적·조치'));
+          o += dgArrow(166, 82, 244, 82) + dgArrow(300, 162, 300, 176) + dgArrow(248, 252, 172, 252);
+          return dgSvg('결함 검사 흐름: ' + s.label, o, '0 8 400 308');
+        }
+      },
+      // ---------- 2. 광학 검사 장비 단면 ----------
+      'insp-tool': {
+        title: '광학 검사 장비 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '광원에서 나온 빛이 조명 광학계와 빔 분할기를 거쳐 대물렌즈로 내려가고, 돌아온 빛이 위의 센서에 상을 맺는다. 웨이퍼는 아래 스테이지에서 일정한 속도로 움직인다. 번호는 본문의 부품표와 같다.' },
+          { id: 'illum', label: '조명', focus: ['il'], desc: '광원의 빛에서 쓸 파장, 각도, 편광을 골라 보낸다. 층마다 잘 보이는 조건이 다르므로 여기서 고르는 값이 감도를 좌우한다.' },
+          { id: 'collect', label: '수광', focus: ['co'], desc: '대물렌즈가 모은 빛에서 반복 패턴의 성분을 공간 필터로 덜어 내고, TDI 센서에 상을 맺는다.' },
+          { id: 'stage', label: '스테이지·초점', focus: ['st'], desc: '스테이지는 흔들림 없이 일정한 속도로 움직이고, 자동 초점은 웨이퍼 높이 변화를 따라 거리를 맞춘다.' },
+          { id: 'image', label: '영상 처리', focus: ['im'], desc: '센서의 신호를 실시간으로 받아 이웃 다이와 빼 보고, 문턱값을 넘는 자리를 결함 후보로 기록한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('is2');
+          o += pvdR(8, 22, 384, 306, 'rgba(148,163,184,.06)', { rx: 10, so: .4 });
+          o += pvdR(96, 296, 262, 24, 'rgba(100,116,139,.4)', { rx: 4 }) + ecS(300, 312, '석정반·제진대');
+          // 스테이지·척·웨이퍼
+          o += pvdG(f, ['st'], pvdR(138, 278, 176, 16, 'url(#is2Mt)') + pvdR(160, 262, 126, 16, 'url(#is2Mt)', { rx: 3 }) + pvdR(164, 252, 118, 10, 'url(#is2Mt)') + pvdR(168, 246, 110, 6, 'url(#is2Si)', { sw: .7 }));
+          if (hot(['st'])) o += dgArrow(152, 270, 118, 270) + dgArrow(296, 270, 330, 270);
+          // 로더
+          o += pvdR(18, 226, 56, 78, 'rgba(148,163,184,.2)', { rx: 5, so: .85 }) + [0, 1, 2, 3].map(i => pvdR(25, 238 + i * 13, 42, 3, 'url(#is2Si)', { sw: .4 })).join('') + ecB(46, 316, 'FOUP')
+            + pvdL('M84 292 V252 H128', { sw: 5, so: .6 }) + pvdR(104, 244, 48, 5, 'url(#is2Si)', { sw: .5 }) + ecS(98, 236, '로더');
+          // 대물렌즈
+          o += pvdG(f, ['co', 'il'], `<path d="M200 190 H250 L240 228 H210 Z" style="fill:url(#is2Mt);stroke:currentColor;stroke-opacity:.7"/>` + `<ellipse cx="225" cy="198" rx="19" ry="4" style="fill:rgba(56,189,248,.55)"/><ellipse cx="225" cy="217" rx="13" ry="3.5" style="fill:rgba(56,189,248,.55)"/>`);
+          o += pvdG(f, ['co', 'il'], `<path d="M214 228 L225 246 L236 228 Z" fill="rgba(250,204,21,.45)"/>`);
+          // 빔 분할기
+          o += pvdG(f, ['co', 'il'], pvdR(208, 150, 34, 30, 'rgba(56,189,248,.18)', { rx: 2 }) + pvdL('M208 180 L242 150', { so: .85, sw: 1.6 }));
+          // 광원·조명 광학계
+          o += pvdG(f, ['il'], pvdR(24, 146, 52, 38, 'url(#is2Mt)', { rx: 6 }) + ecC(50, 165, 9, '#fde68a') + ecC(50, 165, 15, '#facc15', .3)
+            + [104, 132, 160].map(x => `<ellipse cx="${x}" cy="165" rx="4.5" ry="17" style="fill:rgba(56,189,248,.5);stroke:currentColor;stroke-opacity:.5"/>`).join('')
+            + pvdL('M76 165 H225 V190', { c: '#facc15', sw: 3, so: .75 }));
+          if (hot(['il'])) o += dgFlow('M78 165 H224') + dgFlow('M225 168 V244');
+          // 공간 필터
+          o += pvdG(f, ['co'], pvdR(196, 126, 22, 6, '#475569') + pvdR(232, 126, 22, 6, '#475569') + pvdR(222, 126, 6, 6, '#475569'));
+          // 관 렌즈 + 센서
+          o += pvdG(f, ['co'], `<ellipse cx="225" cy="104" rx="26" ry="5" style="fill:rgba(56,189,248,.5);stroke:currentColor;stroke-opacity:.5"/>` + pvdL('M225 150 V68', { c: '#facc15', sw: 2.4, so: .55 }));
+          o += pvdG(f, ['co', 'im'], pvdR(196, 50, 58, 18, 'url(#is2Mt)', { rx: 3 }) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => pvdR(201 + i * 6, 62, 4.4, 6, '#34d399', { sw: 0 })).join(''));
+          if (hot(['co'])) o += dgFlow('M225 226 V70', true);
+          // 자동 초점
+          o += pvdG(f, ['st'], pvdR(306, 206, 30, 20, 'rgba(251,146,60,.45)', { rx: 3 }) + pvdL('M306 218 L258 246 M258 246 L284 262', { c: '#fb923c', dash: '4 3', so: .9, sw: 1.5 }));
+          // 영상 컴퓨터
+          o += pvdG(f, ['im'], pvdR(306, 40, 72, 62, 'url(#is2Mt)', { rx: 5 }) + pvdR(314, 48, 56, 34, 'rgba(15,23,42,.75)', { rx: 2 }) + inspSpot(330, 60, 2.4) + inspSpot(352, 70, 2.4) + inspSpot(344, 55, 2.4) + pvdL('M254 58 H306', { c: '#34d399', sw: 3, so: .8 }));
+          if (hot(['im'])) o += dgFlow('M256 58 H304');
+          const call = (g, n, c, mx, my, px, py, t, tx, ty, a) => pvdG(f, g, pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + ecC(px, py, 2, 'currentColor', .7) + pvdNum(mx, my, n, c) + pvdTx(tx, ty, t, { a: a || 'start', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+          o += call(['il'], '1', '#facc15', 34, 104, 46, 146, '광원', 46, 108);
+          o += call(['il'], '2', '#fb923c', 98, 124, 120, 150, '조명 광학계', 110, 128);
+          o += call(['co', 'il'], '3', '#38bdf8', 168, 204, 206, 204, '대물렌즈', 158, 208, 'end');
+          o += call(['st'], '4', '#a78bfa', 348, 252, 288, 256, '척·스테이지', 386, 274, 'end');
+          o += call(['co'], '5', '#fb7185', 268, 130, 254, 129, '공간 필터', 280, 134);
+          o += call(['co'], '6', '#34d399', 172, 40, 198, 54, 'TDI 센서', 162, 44, 'end');
+          o += call(['st'], '7', '#fb923c', 348, 194, 332, 208, '자동 초점', 386, 182, 'end');
+          o += call(['im'], '8', '#34d399', 364, 124, 350, 102, '영상 컴퓨터', 386, 150, 'end');
+          return dgSvg('검사 장비 단면: ' + s.label, o, '0 16 400 316');
+        }
+      },
+      // ---------- 3. 다이 비교 ----------
+      'insp-compare': {
+        title: '다이 비교로 결함 찾기',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 과정', desc: '검사 영상에서 이웃 다이의 기준 영상을 빼면 같은 패턴은 사라지고 다른 부분만 남는다. 남은 값이 문턱값을 넘으면 결함 후보다.' },
+          { id: 'test', label: '① 검사 영상', focus: ['t'], desc: '지금 보고 있는 다이의 영상이다. 배선 사이에 이상이 하나 있지만, 이 영상만으로는 정상인지 판단할 기준이 없다.' },
+          { id: 'ref', label: '② 기준 영상', focus: ['r'], desc: '이웃 다이의 같은 자리를 찍은 영상이다. 같은 설계이므로 정상이라면 똑같아야 한다.' },
+          { id: 'diff', label: '③ 차이 영상', focus: ['d'], desc: '두 영상을 픽셀마다 뺀 결과다. 배선은 지워지고 결함이 밝게 남는다. 막 두께 얼룩이나 선 거칠기 때문에 바탕도 완전히 0은 아니다.' },
+          { id: 'judge', label: '④ 문턱값 판정', focus: ['j'], desc: '차이 값을 한 줄로 그려 보면 바탕의 잔잔한 흔들림 위로 결함이 솟아 있다. 문턱값을 넘는 곳만 결함으로 기록한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('is3');
+          o += pvdG(f, ['t'], inspPattern(24, 26, 150, 108, 'bridge') + ecB(99, 150, '① 검사 영상'));
+          o += pvdG(f, ['r'], inspPattern(226, 26, 150, 108, 'ok') + ecB(301, 150, '② 기준 영상 (이웃 다이)'));
+          let noise = pvdR(24, 178, 150, 108, 'rgba(15,23,42,.8)', { rx: 4 });
+          for (let i = 0; i < 80; i++) noise += ecC(30 + inspRnd(i, 1) * 138, 184 + inspRnd(i, 2) * 96, 1.2, '#cbd5e1', .1 + inspRnd(i, 3) * .3);
+          o += pvdG(f, ['d'], noise + pvdR(24 + 150 / 5 * 1.72, 178 + 108 * .44, 150 / 5 * .52, 108 * .14, '#f8fafc', { sw: 0 }) + ecB(99, 302, '③ 차이 영상'));
+          const pts = []; for (let i = 0; i <= 36; i++) pts.push(`${232 + i * 4} ${i === 14 ? 190 : i === 13 || i === 15 ? 228 : 262 - inspRnd(i, 4) * 14}`);
+          o += pvdG(f, ['j'], pvdL('M232 180 V276 H380', { so: .8 }) + pvdL('M232 220 H380', { c: '#f87171', dash: '5 4', so: .95, sw: 1.6 }) + pvdL('M' + pts.join(' L'), { c: '#38bdf8', sw: 2, so: .95 })
+            + inspSpot(288, 190, 4) + ecS(380, 214, '문턱값', 'end') + ecS(298, 189, '결함', 'start') + ecB(301, 302, '④ 문턱값 판정'));
+          o += pvdTx(200, 86, '−', { a: 'middle', xs: 0, st: 'font-size:22px;font-weight:800' }) + dgArrow(99, 156, 99, 172) + dgArrow(180, 232, 222, 232);
+          return dgSvg('다이 비교: ' + s.label, o, '0 14 400 298');
+        }
+      },
+      // ---------- 4. 명시야와 암시야 ----------
+      'insp-field': {
+        title: '명시야와 암시야',
+        wide: true,
+        states: [
+          { id: 'all', label: '두 방식 비교', desc: '명시야는 거울처럼 되돌아오는 빛까지 받아 평평한 곳이 밝고, 암시야는 흩어진 빛만 받아 평평한 곳이 어둡다.' },
+          { id: 'bf', label: '명시야', focus: ['bf'], desc: '위에서 비추고 위에서 받는다. 평평한 면은 밝게, 결함은 빛을 흩뜨려 어둡거나 다른 밝기로 보인다. 패턴 모양의 이상에 강하다.' },
+          { id: 'df', label: '암시야', focus: ['df'], desc: '비스듬히 비추면 평평한 면에서 반사된 빛은 렌즈를 비켜 간다. 결함이 흩뜨린 빛만 들어와 어두운 바탕에 밝은 점이 된다. 입자와 긁힘에 강하다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('is4');
+          const lens = (cx) => pvdR(cx - 36, 40, 72, 14, 'url(#is4Mt)', { rx: 3 }) + `<ellipse cx="${cx}" cy="58" rx="32" ry="6" style="fill:rgba(56,189,248,.5);stroke:currentColor;stroke-opacity:.5"/>`;
+          const wafer = (cx) => pvdR(cx - 82, 158, 164, 16, 'url(#is4Si)') + ecC(cx, 154, 5.5, '#fb923c');
+          // 명시야
+          o += pvdG(f, ['bf'], lens(100) + wafer(100)
+            + pvdL('M84 64 L84 157', { c: '#facc15', sw: 2.4, so: .9 }) + pvdL('M116 157 L116 64', { c: '#facc15', sw: 2.4, so: .9 })
+            + pvdL('M97 150 L58 112 M103 150 L144 112', { c: '#fb923c', sw: 1.6, dash: '3 3', so: .95 })
+            + ecS(100, 28, '위에서 비추고 받음') + ecS(40, 106, '흩어진 빛', 'middle'));
+          if (hot(['bf'])) o += dgFlow('M84 66 V154') + dgFlow('M116 154 V66');
+          o += pvdG(f, ['bf'], pvdR(58, 196, 84, 64, '#cbd5e1', { rx: 4 }) + ecC(100, 228, 8, '#334155') + ecB(100, 278, '명시야: 밝은 바탕') + ecS(100, 292, '결함은 어둡게'));
+          // 암시야
+          o += pvdG(f, ['df'], lens(300) + wafer(300)
+            + pvdR(210, 104, 30, 15, 'url(#is4Mt)', { rx: 3 }) + pvdL('M238 118 L297 155', { c: '#facc15', sw: 2.4, so: .9 }) + pvdL('M305 156 L378 112', { c: '#facc15', sw: 2.4, so: .55 })
+            + pvdL('M298 148 L282 66 M300 148 L300 66 M302 148 L318 66', { c: '#fb923c', sw: 1.6, dash: '3 3', so: .95 })
+            + ecS(300, 28, '비스듬히 비춤') + ecS(394, 100, '반사광은 밖으로', 'end'));
+          if (hot(['df'])) o += dgFlow('M240 119 L294 153') + dgFlow('M300 146 V68');
+          o += pvdG(f, ['df'], pvdR(258, 196, 84, 64, '#0b1220', { rx: 4 }) + ecC(300, 228, 12, '#fde68a', .35) + ecC(300, 228, 6, '#fef3c7') + ecB(300, 278, '암시야: 어두운 바탕') + ecS(300, 292, '결함만 밝게'));
+          o += pvdL('M200 24 V296', { so: .3, dash: '4 5' });
+          return dgSvg('조명 방식: ' + s.label, o, '0 14 400 288');
+        }
+      },
+      // ---------- 5. 문턱값 ----------
+      'insp-threshold': {
+        title: '문턱값과 검출 결과',
+        wide: true,
+        states: [
+          { id: 'mid', label: '적정', desc: '바탕 흔들림은 대부분 문턱값 아래에 남고, 치명 결함은 대부분 위로 넘는다. 약간의 헛검출과 아주 약한 결함의 누락은 남는다.' },
+          { id: 'low', label: '낮게', desc: '약한 결함까지 모두 잡히지만, 바탕 흔들림의 꼬리까지 결함으로 기록된다. 헛검출이 급격히 늘어 리뷰 시간을 잡아먹는다.' },
+          { id: 'high', label: '높게', desc: '목록은 깨끗해지지만 신호가 약한 작은 결함이 문턱값 아래에 묻힌다. 알람이 없어도 놓치고 있는 상태다.' },
+        ],
+        svg(s) {
+          let o = ecDefs('is5');
+          const th = s.id === 'low' ? 116 : s.id === 'high' ? 262 : 168;
+          const X0 = 40, Y0 = 226;
+          const noise = (x) => 160 * Math.exp(-Math.pow((x - 86) / 34, 2)) + 14 * Math.exp(-Math.pow((x - 140) / 40, 2));
+          let d = `M${X0} ${Y0}`; for (let x = X0; x <= 232; x += 4) d += ` L${x} ${(Y0 - noise(x)).toFixed(1)}`; d += ` L232 ${Y0} Z`;
+          o += `<path d="${d}" style="fill:rgba(148,163,184,.35);stroke:currentColor;stroke-opacity:.6"/>`;
+          const defect = [[142, 1], [160, 1], [182, 2], [200, 3], [214, 2], [232, 3], [250, 3], [270, 2], [290, 2], [316, 2], [344, 1]];
+          let hit = 0, miss = 0;
+          defect.forEach(([x, n]) => { for (let k = 0; k < n; k++) { const on = x > th; if (on) hit++; else miss++; o += `<circle cx="${x}" cy="${Y0 - 8 - k * 14}" r="6" style="fill:${on ? '#f87171' : 'none'};stroke:#f87171;stroke-width:1.6"/>`; } });
+          o += pvdL(`M${X0} 40 V${Y0} H378`, { so: .85, sw: 1.4 });
+          o += pvdL(`M${th} 42 V${Y0}`, { c: '#38bdf8', sw: 2.6, so: 1 }) + ecB(th, 34, '문턱값', '#38bdf8');
+          o += `<rect x="${th}" y="42" width="${378 - th}" height="${Y0 - 42}" fill="rgba(56,189,248,.07)"/>`;
+          o += ecS(86, 56, '바탕 흔들림') + ecS(310, 158, '결함 신호') + ecS(378, 242, '차이 값 →', 'end') + ecS(34, 46, '개수', 'end');
+          const nui = s.id === 'low' ? '많음' : s.id === 'high' ? '거의 없음' : '조금';
+          o += pvdR(40, 256, 104, 40, 'rgba(248,113,113,.16)', { rx: 6 }) + ecS(92, 271, '잡은 결함') + ecB(92, 289, hit + ' / ' + (hit + miss));
+          o += pvdR(156, 256, 104, 40, 'rgba(148,163,184,.16)', { rx: 6 }) + ecS(208, 271, '헛검출') + ecB(208, 289, nui);
+          o += pvdR(272, 256, 104, 40, 'rgba(250,204,21,.16)', { rx: 6 }) + ecS(324, 271, '놓친 결함') + ecB(324, 289, String(miss));
+          return dgSvg('문턱값: ' + s.label, o, '0 18 400 286');
+        }
+      },
+      // ---------- 6. 리뷰 SEM 단면 ----------
+      'insp-sem': {
+        title: '리뷰 SEM 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '위의 전자총에서 나온 전자가 렌즈를 지나며 가늘어지고, 주사 코일이 시료 위를 훑게 한다. 전체가 진공이다. 번호는 본문의 부품표와 같다.' },
+          { id: 'beam', label: '전자빔 만들기', focus: ['bm'], desc: '전자총이 전자를 뽑아 가속하고, 집속 렌즈가 자기장으로 빔을 가늘게 모은다.' },
+          { id: 'scan', label: '훑고 초점 맞추기', focus: ['sc'], desc: '주사 코일이 빔을 조금씩 꺾어 한 줄씩 훑고, 대물 렌즈가 표면에 초점을 맞춘다. 훑는 폭을 좁히면 배율이 높아진다.' },
+          { id: 'det', label: '신호 받기', focus: ['dt'], desc: '빔을 맞은 점에서 2차 전자와 후방 산란 전자, X선이 나온다. 전자는 영상으로, X선 에너지는 원소 분석으로 쓴다.' },
+          { id: 'stage', label: '스테이지·진공', focus: ['st'], desc: '로드락을 거쳐 진공 챔버에 들어온 웨이퍼를 스테이지가 결함 좌표로 옮긴다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('is6');
+          // 칼럼과 챔버 벽
+          o += pvdR(150, 24, 100, 202, 'rgba(148,163,184,.1)', { rx: 8, so: .8 });
+          o += pvdG(f, ['st'], pvdR(104, 226, 224, 82, 'rgba(148,163,184,.14)', { rx: 8, so: .85 }));
+          // 전자총
+          o += pvdG(f, ['bm'], pvdR(180, 34, 40, 20, 'url(#is6Mt)', { rx: 4 }) + `<path d="M192 54 L208 54 L200 70 Z" fill="#fde68a"/>`);
+          const coil = (y, h, w) => pvdR(156, y, w, h, 'rgba(251,146,60,.55)', { rx: 2 }) + pvdR(244 - w, y, w, h, 'rgba(251,146,60,.55)', { rx: 2 });
+          o += pvdG(f, ['bm'], coil(90, 22, 28));
+          o += pvdG(f, ['sc'], coil(134, 12, 20) + coil(150, 12, 20) + coil(180, 30, 36));
+          // 빔
+          o += pvdL('M200 68 L194 101 L200 128 L200 140 L203 160 L196 196 L204 248', { c: '#67e8f9', sw: 2.2, so: .95 });
+          if (hot(['bm', 'sc'])) o += dgFlow('M200 70 L195 101 L200 132 L203 160 L196 196 L204 246');
+          // 시료·스테이지
+          o += pvdG(f, ['st'], pvdR(150, 249, 106, 6, 'url(#is6Si)', { sw: .7 }) + pvdR(160, 255, 86, 12, 'url(#is6Mt)') + pvdR(144, 267, 118, 12, 'url(#is6Mt)', { rx: 2 }) + pvdR(132, 279, 142, 12, 'url(#is6Mt)', { rx: 2 }));
+          // 로드락·펌프
+          o += pvdG(f, ['st'], pvdR(24, 232, 72, 46, 'url(#is6Mt)', { rx: 6 }) + pvdR(34, 254, 52, 5, 'url(#is6Si)', { sw: .5 }) + pvdR(96, 242, 8, 26, '#64748b') + ecS(60, 296, '로드락')
+            + pvdR(292, 308, 28, 20, 'url(#is6Mt)', { rx: 4 }) + ecS(328, 322, '진공 펌프', 'start'));
+          // 검출기
+          o += pvdG(f, ['dt'], `<path d="M276 228 L296 236 L282 252 L268 242 Z" style="fill:rgba(52,211,153,.6);stroke:currentColor;stroke-opacity:.7"/>` + pvdR(180, 216, 14, 6, '#34d399') + pvdR(206, 216, 14, 6, '#34d399')
+            + `<path d="M124 228 L148 240 L141 252 L117 240 Z" style="fill:rgba(167,139,250,.65);stroke:currentColor;stroke-opacity:.7"/>`
+            + pvdL('M208 245 Q238 228 270 240 M203 244 L188 223', { c: '#34d399', dash: '3 3', so: .95, sw: 1.5 }) + pvdL('M198 246 L146 242', { c: '#a78bfa', dash: '3 3', so: .95, sw: 1.5 }));
+          const call = (g, n, c, mx, my, px, py, t, tx, ty, a) => pvdG(f, g, pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + ecC(px, py, 2, 'currentColor', .7) + pvdNum(mx, my, n, c) + pvdTx(tx, ty, t, { a: a || 'start', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+          o += call(['bm'], '1', '#facc15', 286, 40, 220, 44, '전자총', 298, 44);
+          o += call(['bm'], '2', '#fb923c', 286, 100, 242, 101, '집속 렌즈', 298, 104);
+          o += call(['sc'], '3', '#fb7185', 286, 146, 242, 146, '주사 코일', 298, 150);
+          o += call(['sc'], '4', '#38bdf8', 286, 192, 242, 195, '대물 렌즈', 298, 196);
+          o += call(['dt'], '5', '#34d399', 346, 222, 290, 238, '전자 검출기', 390, 204, 'end');
+          o += call(['dt'], '6', '#a78bfa', 82, 202, 126, 236, 'EDS 검출기', 94, 206);
+          o += call(['st'], '7', '#facc15', 346, 274, 268, 274, '스테이지', 390, 256, 'end');
+          o += call(['st'], '8', '#34d399', 100, 322, 118, 304, '진공 챔버', 112, 326);
+          return dgSvg('리뷰 SEM 단면: ' + s.label, o, '0 16 400 318');
+        }
+      },
+      // ---------- 7. 자동 결함 리뷰 ----------
+      'insp-adr': {
+        title: '자동 결함 리뷰 순서',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순서', desc: '좌표로 이동한 뒤 넓게 찍어 위치를 다시 찾고, 가운데에 놓고 크게 찍어 분류한다. 결함 하나에 몇 초가 걸린다.' },
+          { id: 'move', label: '① 좌표 이동', focus: ['m'], desc: '검사 장비가 넘긴 좌표로 스테이지를 옮긴다. 두 장비의 좌표는 몇 µm 어긋날 수 있다.' },
+          { id: 'low', label: '② 저배율 찾기', focus: ['l'], desc: '넓은 시야로 찍어 이웃 다이의 같은 자리와 비교한다. 다른 곳이 결함의 실제 위치다.' },
+          { id: 'high', label: '③ 고배율 촬영', focus: ['h'], desc: '찾은 위치를 가운데에 두고 배율을 높여 모양을 또렷하게 찍는다.' },
+          { id: 'class', label: '④ 분류', focus: ['c'], desc: '자동 분류 프로그램이 모양과 밝기로 종류를 나누고, 애매한 것은 사람이 확인한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('is7');
+          o += pvdG(f, ['m'], inspWafer(99, 82, 58, INSP_PTS) + pvdL('M99 62 V102 M79 82 H119', { c: '#38bdf8', so: .0 }) + `<circle cx="125" cy="76" r="12" style="fill:none;stroke:#38bdf8;stroke-width:2"/>` + pvdL('M125 58 V68 M125 84 V94 M107 76 H117 M133 76 H143', { c: '#38bdf8', sw: 2, so: 1 }) + ecB(99, 156, '① 좌표로 이동'));
+          o += pvdG(f, ['l'], inspPattern(226, 28, 150, 108, 'ok') + ecC(344, 54, 4, '#fb923c') + pvdR(330, 42, 28, 24, 'none', { dash: '3 3', so: 1 }) + pvdR(286, 70, 30, 24, 'none', { so: .35, dash: '2 4' }) + ecB(301, 156, '② 낮은 배율로 위치 찾기'));
+          o += pvdG(f, ['h'], inspPattern(226, 182, 150, 108, 'particle') + ecB(301, 308, '③ 높은 배율 촬영'));
+          o += pvdG(f, ['c'], [['입자', 1], ['패턴 붙음', 0], ['긁힘', 0], ['헛검출', 0]].map(([t, on], i) => pvdR(40, 184 + i * 27, 120, 22, on ? 'rgba(52,211,153,.3)' : 'rgba(148,163,184,.12)', { rx: 5, so: on ? .95 : .4 }) + ecS(92, 199 + i * 27, t) + (on ? pvdL(`M136 ${195 + i * 27} l5 5 l10 -11`, { c: '#34d399', sw: 2.4, so: 1 }) : '')).join('') + ecB(99, 308, '④ 자동 분류'));
+          o += dgArrow(168, 82, 216, 82) + dgArrow(301, 164, 301, 178) + dgArrow(218, 236, 168, 236);
+          return dgSvg('자동 리뷰: ' + s.label, o, '0 14 400 302');
+        }
+      },
+      // ---------- 8. 결함 종류 ----------
+      'insp-defects': {
+        title: '위에서 본 대표 결함',
+        wide: true,
+        states: [
+          { id: 'all', label: '한눈에', desc: '위에서 내려다본 배선(회색)과 접촉 구멍의 모습이다. 같은 결함이라도 놓인 자리에 따라 치명적일 수도, 아닐 수도 있다.' },
+          { id: 'particle', label: '입자', desc: '패턴 위나 사이에 얹힌 덩어리다. 성분 분석으로 어느 부품이나 막에서 나왔는지 좁힐 수 있다.' },
+          { id: 'bridge', label: '붙음', desc: '이웃 배선이 이어졌다. 전기가 새는 단락이 된다. 노광·식각 조건이나 입자 가림이 원인이다.' },
+          { id: 'open', label: '끊어짐', desc: '배선이 중간에 없어 신호가 가지 못한다. 과식각이나 감광막 결함을 의심한다.' },
+          { id: 'scratch', label: '긁힘', desc: '여러 패턴을 가로질러 파인 자국이다. 연마 공정이나 반송 중 접촉에서 생기며 여러 다이를 함께 망친다.' },
+          { id: 'hole', label: '구멍 막힘', desc: '있어야 할 접촉 구멍이 열리지 않았다. 위아래 층이 이어지지 않는다.' },
+          { id: 'residue', label: '잔여막', desc: '없어져야 할 막이 얇게 남았다. 누설이나 접착 불량의 원인이 된다.' },
+        ],
+        svg(s) {
+          const NAME = { particle: '입자', bridge: '패턴 붙음', open: '패턴 끊어짐', scratch: '긁힘', hole: '구멍 막힘', residue: '잔여막' };
+          let o = ecDefs('is8');
+          if (s.id === 'all') {
+            Object.keys(NAME).forEach((k, i) => { const x = 14 + (i % 3) * 128, y = 14 + Math.floor(i / 3) * 128; o += inspPattern(x, y, 116, 92, k) + ecB(x + 58, y + 108, NAME[k]); });
+            return dgSvg('결함 종류: ' + s.label, o, '0 6 400 260');
+          }
+          o += inspPattern(80, 16, 240, 200, s.id) + ecB(200, 238, NAME[s.id]);
+          return dgSvg('결함 종류: ' + s.label, o, '0 6 400 244');
+        }
+      },
+      // ---------- 9. 전압 대비 ----------
+      'insp-vc': {
+        title: '전압 대비: 이어진 구멍과 끊어진 구멍',
+        wide: true,
+        states: [
+          { id: 'all', label: '두 경우', desc: '위에서 보면 두 접촉은 똑같지만, 아래가 이어졌는지에 따라 표면에 남는 전하가 달라 밝기가 다르게 보인다.' },
+          { id: 'ok', label: '정상 접촉', focus: ['ok'], desc: '바닥까지 이어진 접촉은 전자가 보충되어 전하가 쌓이지 않는다. 2차 전자가 잘 빠져나와 밝게 보인다(양전하 대전 조건의 예).' },
+          { id: 'bad', label: '끊어진 접촉', focus: ['bad'], desc: '바닥에 얇은 막이 남으면 접촉이 떠 있게 되어 양전하가 쌓인다. 나오던 2차 전자가 다시 끌려가 어둡게 보인다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('is9');
+          o += pvdR(30, 96, 340, 100, 'url(#is9Ox)') + pvdR(30, 196, 340, 30, 'url(#is9Si)') + ecS(200, 150, '산화막') + ecS(200, 215, '실리콘 (접지)');
+          const beam = (x) => pvdL(`M${x} 30 V90`, { c: '#67e8f9', sw: 2.4, so: .95 }) + `<path d="M${x - 5} 84 L${x} 95 L${x + 5} 84 Z" fill="#67e8f9"/>`;
+          o += pvdG(f, ['ok'], beam(110) + pvdR(90, 96, 40, 100, 'url(#is9Cu)') + [[-34, 44], [-18, 34], [20, 34], [36, 44]].map(([dx, y]) => pvdL(`M110 94 Q${110 + dx * .4} ${y + 18} ${110 + dx} ${y}`, { c: '#34d399', so: 1, sw: 1.8 }) + ecC(110 + dx, y, 3, '#34d399')).join('')
+            + dgArrow(110, 196, 110, 222) + ecS(66, 78, '전자가 빠져나감', 'middle'));
+          o += pvdG(f, ['bad'], beam(290) + pvdR(270, 96, 40, 88, 'url(#is9Cu)') + pvdR(270, 184, 40, 12, '#fb7185') + [278, 290, 302].map(x => ecC(x, 106, 6, '#f87171') + pvdTx(x, 109.5, '+', { a: 'middle', xs: 0, st: 'font-size:11px;font-weight:800;fill:#0b1220' })).join('')
+            + pvdL('M296 94 C300 56 338 62 316 94', { c: '#34d399', so: .9, sw: 1.8, dash: '4 3' }) + ecS(348, 190, '남은 막', 'middle'));
+          o += pvdR(60, 244, 280, 66, '#334155', { rx: 6 });
+          o += pvdG(f, ['ok'], ecC(110, 277, 20, '#f1f5f9')) + pvdG(f, ['bad'], ecC(290, 277, 20, '#0b1220'));
+          o += pvdG(f, ['ok'], ecB(110, 330, '밝게 보임')) + pvdG(f, ['bad'], ecB(290, 330, '어둡게 보임')) + pvdTx(200, 281, '전자 영상', { a: 'middle', st: 'fill:#e2e8f0;font-size:10px' });
+          return dgSvg('전압 대비: ' + s.label, o, '0 22 400 316');
+        }
+      },
+      // ---------- 10. 결함 맵 모양 ----------
+      'insp-maps': {
+        title: '결함 맵 모양',
+        wide: true,
+        states: [
+          { id: 'all', label: '한눈에', desc: '결함 좌표를 웨이퍼에 찍어 보면 모양이 원인을 알려 준다. 흩어진 점은 평소의 입자, 뚜렷한 모양은 특정 장비를 의심한다.' },
+          { id: 'rand', label: '무작위', desc: '특별한 모양 없이 흩어진다. 평소 수준의 입자다. 개수가 늘면 챔버나 반송의 청정 상태를 본다.' },
+          { id: 'scratch', label: '긁힘', desc: '선이나 호를 따라 이어진다. 연마 공정의 큰 입자나 패드 이상, 반송 접촉을 의심한다.' },
+          { id: 'center', label: '중심 몰림', desc: '가운데에 모인다. 가스나 플라즈마가 몰리는 위치, 회전 처리의 중심부 문제를 본다.' },
+          { id: 'ring', label: '가장자리 고리', desc: '바깥 둘레를 따라 생긴다. 포커스 링 같은 챔버 부품의 부산물이나 가장자리 막 벗겨짐을 본다.' },
+          { id: 'repeat', label: '샷 반복', desc: '노광 샷 간격마다 같은 자리에 반복된다. 마스크의 결함이나 오염이 가장 먼저 의심된다.' },
+        ],
+        svg(s) {
+          const NAME = { rand: '무작위', scratch: '긁힘', center: '중심 몰림', ring: '가장자리 고리', repeat: '샷 반복' };
+          const pts = (m) => {
+            const out = [];
+            if (m === 'rand') for (let i = 0; i < 30; i++) { const r = Math.sqrt(inspRnd(i, 1)) * .9, a = inspRnd(i, 2) * Math.PI * 2; out.push([r * Math.cos(a), r * Math.sin(a)]); }
+            if (m === 'scratch') { for (let i = 0; i < 30; i++) { const t = -.7 + i * .047; out.push([t, .5 * t * t + .35 * t - .25 + (inspRnd(i, 3) - .5) * .03]); } for (let i = 0; i < 6; i++) out.push([(inspRnd(i, 4) - .5) * 1.2, (inspRnd(i, 5) - .5) * 1.2]); }
+            if (m === 'center') { for (let i = 0; i < 34; i++) { const r = Math.pow(inspRnd(i, 1), 1.3) * .36, a = inspRnd(i, 2) * Math.PI * 2; out.push([r * Math.cos(a), r * Math.sin(a)]); } for (let i = 0; i < 5; i++) out.push([(inspRnd(i, 4) - .5) * 1.3, (inspRnd(i, 5) - .5) * 1.3]); }
+            if (m === 'ring') for (let i = 0; i < 46; i++) { const r = .8 + inspRnd(i, 1) * .12, a = i / 46 * Math.PI * 2; out.push([r * Math.cos(a), r * Math.sin(a)]); }
+            if (m === 'repeat') { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) out.push([i * .46 + .1, j * .46 - .08]); for (let i = 0; i < 4; i++) out.push([(inspRnd(i, 6) - .5) * 1.3, (inspRnd(i, 7) - .5) * 1.3]); }
+            return out;
+          };
+          const grid = (cx, cy, R) => [-.69, -.23, .23, .69].map(v => pvdL(`M${cx + v * R} ${cy - R * .72} V${cy + R * .72}`, { so: .28, sw: .8 }) + pvdL(`M${cx - R * .72} ${cy + v * R} H${cx + R * .72}`, { so: .28, sw: .8 })).join('');
+          let o = ecDefs('is10');
+          if (s.id === 'all') {
+            Object.keys(NAME).forEach((m, k) => { const cx = k < 3 ? 68 + k * 132 : 134 + (k - 3) * 132, cy = k < 3 ? 66 : 204; o += inspWafer(cx, cy, 52, pts(m)) + (m === 'repeat' ? grid(cx, cy, 52) : '') + ecB(cx, cy + 68, NAME[m]); });
+            return dgSvg('결함 맵: ' + s.label, o, '0 6 400 272');
+          }
+          o += inspWafer(200, 124, 112, pts(s.id)) + (s.id === 'repeat' ? grid(200, 124, 112) : '') + ecB(200, 258, NAME[s.id]);
+          return dgSvg('결함 맵: ' + s.label, o, '0 6 400 260');
         }
       },
     });
@@ -21393,7 +21747,7 @@
       eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 고쳐요', view: 'design', main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
     };
     // 장비 체험 ← 기초 이론: 이론 제목에 이 말이 들어 있으면 그 장비 체험을 이어 준다. 맞는 게 없으면 대분류(8대 공정 폴더) 기본값을 쓴다.
-    const EXP_LAB_TITLE = [[/이온 주입/, ['ion']], [/CMP|연마/, ['cmp']], [/세정|RCA/, ['wet']], [/ALD|원자층/, ['ald']], [/PECVD|플라즈마 CVD/, ['pecvd']], [/LPCVD|저압/, ['lpcvd']], [/CVD/, ['lpcvd', 'pecvd']], [/전해도금|ECP/, ['ecp']], [/PVD|스퍼터|배리어|시드/, ['pvd']], [/다마신/, ['pvd', 'ecp', 'cmp']], [/프로버|프로브|웨이퍼 테스트|EDS 테스트|EDS 공정/, ['probe']], [/계측|CD-?SEM/, ['met']], [/식각|에치|etch/i, ['etch']], [/노광|스캐너|감광|해상도|포토/, ['photo']], [/산화|퍼니스|Deal/, ['furn']]];
+    const EXP_LAB_TITLE = [[/이온 주입/, ['ion']], [/CMP|연마/, ['cmp']], [/세정|RCA/, ['wet']], [/ALD|원자층/, ['ald']], [/PECVD|플라즈마 CVD/, ['pecvd']], [/LPCVD|저압/, ['lpcvd']], [/CVD/, ['lpcvd', 'pecvd']], [/전해도금|ECP/, ['ecp']], [/PVD|스퍼터|배리어|시드/, ['pvd']], [/다마신/, ['pvd', 'ecp', 'cmp']], [/프로버|프로브|웨이퍼 테스트|EDS 테스트|EDS 공정/, ['probe']], [/결함 검사|리뷰 SEM/, ['insp']], [/계측|CD-?SEM/, ['met']], [/식각|에치|etch/i, ['etch']], [/노광|스캐너|감광|해상도|포토/, ['photo']], [/산화|퍼니스|Deal/, ['furn']]];
     const EXP_LAB_SUBJ = { '2. 산화 공정 (Oxidation)': ['furn'], '3. 포토 공정 (Photo)': ['photo'], '4. 식각 공정 (Etching)': ['etch'], '6. 금속 배선 공정 (Metallization)': ['pvd', 'ecp'] };
     const expLabsFor = (t) => {
       if (!t || t.category === ADV_CAT) return [];
@@ -21463,6 +21817,7 @@
       pvd: { file: ['lab2d.js', 'pvd2d.js'], g: 'LAB_PVD', flat: true, title: 'PVD(스퍼터링) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'PVD 스퍼터링 장비를 직접 조작해 보세요. 타깃 금속·Ar 압력·전력·바이어스·시간을 정하고, 웨이퍼를 넣어 진공을 뽑고 아르곤 플라즈마로 금속 원자를 떼어 내 쌓은 뒤, 깊은 구멍(비아) 안쪽까지 막이 고르게 입혀졌는지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       ecp: { file: ['lab2d.js', 'ecp2d.js'], g: 'LAB_ECP', flat: true, title: 'ECP(전해도금) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'ECP 구리 전해도금 장비를 직접 조작해 보세요. 입수 방법·첨가제 보충·전류·회전·보조 음극·시간을 정하고, 웨이퍼를 홀더에 물려 약액에 담근 뒤 좁은 트렌치가 바닥부터 빈틈없이 차는지, 두께가 고른지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       probe: { file: ['lab2d.js', 'probe2d.js'], g: 'LAB_PROBE', flat: true, title: '프로버·테스터(웨이퍼 테스트) 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '웨이퍼 프로버와 테스터를 직접 조작해 보세요. 오버드라이브·동시 검사 수·탐침 세정 간격·열 안정 시간을 정하고, 카드를 결합해 정렬과 접촉 확인을 거쳐 다이 600개를 검사한 뒤 웨이퍼 맵과 자국을 판정해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
+      insp: { file: ['lab2d.js', 'insp2d.js'], g: 'LAB_INSP', flat: true, title: '결함 검사 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '광학 결함 검사 장비와 리뷰 SEM을 직접 조작해 보세요. 조명 방식·픽셀 크기·문턱값·리뷰 개수를 정하고, 웨이퍼를 정렬해 시험 검사와 전체 검사를 한 뒤 전자 현미경으로 결함의 정체를 확인해요. 2D 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       photo: { file: ['lab2d.js', 'photo2d.js'], g: 'LAB_PHOTO', flat: true, multi: true, title: '노광(스캐너) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '노광 장비(스캐너)를 직접 조작해 보세요. 광원·렌즈·노광량·초점·정렬을 정하고, 웨이퍼를 정렬하고 찍고 현상해서 선폭과 정렬 오차를 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
     };
     let labKind = (() => { try { return LABS[sessionStorage.getItem('labKind')] ? sessionStorage.getItem('labKind') : 'etch'; } catch (e) { return 'etch'; } })();
