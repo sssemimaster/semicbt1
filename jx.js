@@ -91,7 +91,7 @@ JX.reg('alarm', (root) => {
 .al-chip{font-size:.68rem;font-weight:900;letter-spacing:.06em;padding:.18rem .55rem;border-radius:.4rem;border:1px solid}
 .al-chip.RUN{color:var(--jx-okfg);border-color:var(--jx-okln);background:var(--jx-okbg)}.al-chip.DOWN{color:var(--jx-bdfg);border-color:var(--jx-bdln);background:var(--jx-bdbg)}.al-chip.HOLD{color:var(--jx-wnfg);border-color:var(--jx-wnln);background:var(--jx-wnbg)}.al-chip.IDLE{color:var(--jx-sub);border-color:var(--jx-ffln);background:var(--jx-ffbg)}
 .al-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;padding:.6rem .7rem}
-@media(max-width:560px){.al-gs{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;padding:.45rem}.al-g{padding:.3rem .35rem}.al-g b{font-size:.98rem}.al-g em{display:none}.al-g svg{height:16px}.al-g span{font-size:.58rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.al-pn{min-height:4.6rem;max-height:7.4rem}.al-top{padding:.4rem .6rem}.al-mid{padding:0 .45rem .45rem}}
+@media(max-width:560px){.al-gs{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;padding:.45rem}.al-g{padding:.3rem .35rem}.al-g b{font-size:.98rem}.al-g em{display:none}.al-g svg{height:16px}.al-g span{font-size:.58rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.al-pn{min-height:3.8rem;max-height:5.8rem}.al-top{padding:.4rem .6rem}.al-mid{padding:0 .45rem .45rem}}
 .al-g{background:var(--jx-p1);border:1px solid var(--jx-ln);border-radius:.7rem;padding:.4rem .55rem;transition:border-color .2s,background .2s}
 .al-g.warn{border-color:var(--jx-wnln);background:var(--jx-wnbg)}.al-g.bad{border-color:var(--jx-bd);background:var(--jx-bdbg);animation:jxBlink 1s infinite}
 .al-g span{display:block;font-size:.64rem;font-weight:700;color:var(--jx-mu)}.al-g b{font-size:1.15rem;font-weight:800}.al-g em{font-style:normal;font-size:.62rem;color:var(--jx-mu);margin-left:.2rem}
@@ -109,11 +109,11 @@ JX.reg('alarm', (root) => {
 .al-lot{display:flex;gap:.5rem;align-items:center;padding:.5rem .8rem;background:var(--jx-p1);border-top:1px solid var(--jx-ln);font-size:.78rem;color:var(--jx-sub)}.al-lot svg{flex:none}
 .al-q{font-size:.95rem;font-weight:800;line-height:1.55;margin:.2rem 0 .5rem;color:var(--pt-ink)}
 .al-cd{height:.3rem;border-radius:.2rem;background:var(--pt-soft,#f1f5f9);overflow:hidden;margin:.2rem 0 .6rem}.al-cd i{display:block;height:100%;background:#ef4444;transition:width .25s linear}
-.al-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
-.al-a{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.55rem .3rem;border-radius:.75rem;border:1px solid var(--pt-line);background:var(--pt-card);cursor:pointer;font:inherit;color:inherit;font-size:.76rem;font-weight:800;line-height:1.25;text-align:center}
-.al-a span{font-size:1.15rem;line-height:1}.al-a small{font-size:.62rem;font-weight:600;color:var(--pt-mute);line-height:1.3}
-.al-a:hover{border-color:var(--pt-acc);background:var(--pt-accbg)}.al-a.bad{border-color:#f87171;background:#fef2f2;animation:jxIn .2s}.al-a[disabled]{opacity:.45;cursor:default}
-html.dark .al-a.bad{background:#3b1217}
+.al-room{border:1px solid var(--jx-ln);border-radius:.85rem;background:var(--jx-p1);padding:.2rem;overflow:hidden}.al-room svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.al-room [data-a]{cursor:pointer;outline:none}.al-room .hit{fill:transparent;stroke:transparent;stroke-width:1.6}.al-room [data-a]:hover .hit,.al-room [data-a]:focus-visible .hit{stroke:var(--jx-ac)}
+.al-room [data-a].bad .hit{fill:var(--jx-bdbg);stroke:var(--jx-bd)}.al-room [data-a].on .hit{fill:var(--jx-okbg);stroke:var(--jx-ok)}.al-room [data-a].off{cursor:default}.al-room [data-a]:active:not(.off) .ob{transform:translateY(1px)}
+.al-room text{font-size:10.5px;font-weight:800;fill:var(--jx-tx);text-anchor:middle;pointer-events:none}.al-room text.dim{fill:var(--jx-mu);font-size:8.5px}
+.al-say{margin:.5rem 0;padding:.55rem .7rem;border-radius:.75rem;border:1px dashed var(--pt-line);font-size:.78rem;line-height:1.6}.al-say b{display:block;font-size:.66rem;color:var(--pt-acc)}.al-say ol{margin:.2rem 0 0;padding-left:1.15rem;list-style:decimal}.al-say p{margin:.15rem 0 0;color:var(--pt-mute)}
 .al-fm h5{margin:0 0 .3rem;font-size:.84rem;font-weight:800}.al-ch{display:flex;flex-direction:column;gap:.3rem;margin:.4rem 0}
 .al-c{display:flex;gap:.5rem;align-items:flex-start;text-align:left;padding:.5rem .65rem;border-radius:.7rem;border:1px solid var(--pt-line);background:var(--pt-card);cursor:pointer;font:inherit;font-size:.8rem;line-height:1.45;color:inherit}
 .al-c i{flex:none;width:1.05rem;height:1.05rem;border-radius:.3rem;border:2px solid var(--pt-mute);margin-top:.1rem;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-style:normal;color:#fff}
@@ -123,6 +123,8 @@ html.dark .al-a.bad{background:#3b1217}
 .al-sum{display:flex;flex-direction:column;gap:.5rem;margin:.6rem 0}.al-sr{display:flex;gap:.6rem;padding:.65rem .8rem;border-radius:.8rem;border:1px solid var(--pt-line);background:var(--pt-card);font-size:.82rem;line-height:1.55}
 .al-sr b{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;background:#10b981}.al-sr.l b{background:#f59e0b}.al-sr.x b{background:#ef4444}
 .al-sr em{display:block;font-style:normal;font-size:.72rem;color:var(--pt-mute);margin-top:.15rem}
+.al-anchor{scroll-margin-top:3.8rem}
+@media(max-width:560px){.al-mid .al-pn{min-height:3.6rem;max-height:5.2rem}.al-gs .al-g{padding:.25rem .35rem}.al-gs .al-g svg{height:14px;margin-top:0}.al-gs .al-g b{font-size:.95rem}#alStage .al-lot{padding:.25rem .6rem}#alStage .al-lot svg{width:20px;height:20px}#alSide{padding:.65rem .7rem}#alSide .al-q{margin:.1rem 0 .35rem}#alSide .al-cd{margin:.1rem 0 .35rem}}
 .al-brief{padding:1.2rem 1.1rem;display:flex;flex-direction:column;gap:.7rem;min-height:18rem;justify-content:center}.al-brief h3{margin:0;font-size:1.15rem;font-weight:800}.al-brief p{margin:0;font-size:.9rem;line-height:1.7;color:var(--jx-sub)}
 .al-brief .jx-btn{align-self:flex-start}
 `);
@@ -130,11 +132,41 @@ html.dark .al-a.bad{background:#3b1217}
     etch: [{ n: '압력', u: 'mTorr', b: 40, d: 1, w: 5, x: 10 }, { n: 'RF 반사', u: 'W', b: 3, d: 1, w: 6, x: 14 }, { n: '냉각수 유량', u: 'L/min', b: 8, d: 1, w: -1.5, x: -3 }, { n: '챔버 온도', u: '℃', b: 60, d: 0, w: 6, x: 12 }],
     gas: [{ n: '가스 농도', u: 'ppm', b: 0.2, d: 1, w: 2, x: 5 }, { n: '배기 압력', u: 'Pa', b: 120, d: 0, w: -25, x: -50 }, { n: '가스 유량', u: 'sccm', b: 100, d: 0, w: 15, x: 30 }, { n: '캐비닛 온도', u: '℃', b: 24, d: 0, w: 4, x: 8 }],
   };
+  // 장비 앞에서 손댈 수 있는 것 [id, 이름, 무엇을 만지는지]
   const ACT = [
-    ['evac', '🚨', '비상 대피', '비상 정지, 사람부터'], ['log', '📝', '일지 기록', '있는 그대로 적기'], ['hold', '🔒', '로트 홀드', '로트를 멈춰 둠'],
-    ['call', '📞', '엔지니어 호출', '담당자에게 연락'], ['esc', '⬆', '상급자 보고', '위로 올려 알림'], ['reset', '🧹', '알람 해제', '표시를 지움'],
-    ['resume', '▶', '재가동', '다시 돌림'], ['bypass', '⛓', '인터락 우회', '안전 장치를 건너뜀'], ['wait', '👁', '지켜보기', '변화를 지켜봄'],
+    ['evac', '비상 대피', '비상 정지 버튼과 비상구'], ['log', '일지 기록', '장비 일지'], ['hold', '로트 홀드', 'MES 단말'],
+    ['call', '엔지니어 호출', '전화기'], ['esc', '상급자 보고', '상급자 자리'], ['reset', '알람 해제', '장비 패널의 해제 버튼'],
+    ['resume', '재가동', '장비 패널의 시작 버튼'], ['bypass', '인터락 우회', '인터락 키 스위치'], ['wait', '지켜보기', '장비 화면과 창'],
   ];
+  const FORM_T = { log: '장비 일지에 적기', call: '전화로 전하기', esc: '상급자에게 말하기', resume: '시작 버튼 누르기 전 확인' };
+  /* 장비 앞 그림. 아홉 곳을 직접 누른다 */
+  function room() {
+    const nameOf = (id) => ACT.find((q) => q[0] === id)[1];
+    const label = (id, x, y) => {
+      const w = T(nameOf(id)).split(' ');
+      if (w.length === 1) return `<text x="${x}" y="${y}">${esc(w[0])}</text>`;
+      return `<text x="${x}" y="${y - 6}">${esc(w[0])}</text><text x="${x}" y="${y + 6}">${esc(w.slice(1).join(' '))}</text>`;
+    };
+    const part = (id, x, y, w, h, art) => `<g data-a="${id}" role="button" tabindex="0" aria-label="${esc(T(nameOf(id)))}"><rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><g class="ob">${art}</g>${label(id, x + w / 2, y + h - 12)}</g>`;
+    const st = A.status, lamp = st === 'RUN' ? 'var(--jx-ok)' : st === 'DOWN' ? 'var(--jx-bd)' : st === 'HOLD' ? 'var(--jx-wn)' : 'var(--jx-mu)';
+    const ln = 'stroke:var(--jx-ln);stroke-width:1.5', body = `fill:var(--jx-p2);${ln}`;
+    let h = `<svg viewBox="0 0 360 236" role="group" aria-label="${esc(T('장비 앞'))}">`;
+    // 장비 본체
+    h += `<rect x="4" y="6" width="248" height="112" rx="10" style="${body}"/><circle id="alLamp" cx="240" cy="18" r="5" style="fill:${lamp}"/><text class="dim" x="150" y="21">${esc(A.sc.tool.split(' · ')[0])}</text>`;
+    h += part('wait', 8, 12, 80, 102, `<rect x="16" y="22" width="64" height="52" rx="6" style="fill:#0b1220;${ln}"/><polyline points="21,58 31,52 40,55 49,40 58,47 67,33 75,38" style="fill:none;stroke:#34d399;stroke-width:1.8"/><circle cx="48" cy="66" r="2" style="fill:#94a3b8"/>`);
+    h += part('reset', 92, 30, 50, 84, `<circle cx="117" cy="56" r="15" style="fill:var(--jx-p1);stroke:var(--jx-wn);stroke-width:3"/><circle cx="117" cy="56" r="7" style="fill:var(--jx-wn)"/>`);
+    h += part('resume', 144, 30, 50, 84, `<circle cx="169" cy="56" r="15" style="fill:var(--jx-p1);stroke:var(--jx-ok);stroke-width:3"/><path d="M165 49 L177 56 L165 63 Z" style="fill:var(--jx-ok)"/>`);
+    h += part('bypass', 196, 30, 52, 84, `<rect x="207" y="41" width="30" height="30" rx="6" style="fill:var(--jx-p1);${ln}"/><circle cx="222" cy="56" r="9" style="fill:var(--jx-mu)"/><rect x="220" y="46" width="4" height="13" rx="2" style="fill:var(--jx-p1)" transform="rotate(-35 222 56)"/>`);
+    // 비상구와 비상 정지
+    h += part('evac', 258, 6, 98, 112, `<rect x="276" y="16" width="62" height="74" rx="4" style="fill:var(--jx-p2);stroke:var(--jx-ok);stroke-width:2"/><rect x="282" y="21" width="50" height="14" rx="3" style="fill:var(--jx-ok)"/><text x="307" y="31" style="fill:#fff;font-size:8.5px">EXIT</text><circle cx="307" cy="62" r="15" style="fill:#facc15"/><circle cx="307" cy="62" r="10" style="fill:#dc2626"/>`);
+    // 책상 위
+    h += `<rect x="4" y="196" width="352" height="6" rx="3" style="fill:var(--jx-ln)"/>`;
+    h += part('log', 4, 124, 86, 108, `<rect x="25" y="134" width="44" height="56" rx="4" style="${body}"/><rect x="38" y="130" width="18" height="8" rx="2" style="fill:var(--jx-mu)"/><path d="M32 150h30M32 160h30M32 170h30M32 180h18" style="stroke:var(--jx-mu);stroke-width:2;stroke-linecap:round"/>`);
+    h += part('hold', 93, 124, 86, 108, `<rect x="106" y="136" width="60" height="42" rx="5" style="fill:#0b1220;${ln}"/><rect x="130" y="178" width="12" height="9" style="fill:var(--jx-mu)"/><rect x="118" y="187" width="36" height="4" rx="2" style="fill:var(--jx-mu)"/><text x="136" y="151" style="fill:#94a3b8;font-size:8px">MES · LOT</text><rect x="120" y="157" width="32" height="14" rx="3" style="fill:#f59e0b"/><text x="136" y="167" style="fill:#111827;font-size:8px">HOLD</text>`);
+    h += part('call', 182, 124, 86, 108, `<rect x="200" y="152" width="50" height="38" rx="7" style="${body}"/><path d="M198 148 q27 -22 54 0 l-6 9 -9 -5 v-5 q-12 -6 -24 0 v5 l-9 5 z" style="fill:var(--jx-mu)"/><g style="fill:var(--jx-mu)">${[0, 1, 2].map((r) => [0, 1, 2].map((c) => `<circle cx="${215 + c * 10}" cy="${165 + r * 8}" r="2.2"/>`).join('')).join('')}</g>`);
+    h += part('esc', 271, 124, 85, 108, `<circle cx="313" cy="147" r="13" style="${body}"/><path d="M289 190 q0 -28 24 -28 q24 0 24 28 z" style="${body}"/><path d="M308 165 l5 8 5 -8" style="fill:none;stroke:var(--jx-mu);stroke-width:1.6"/>`);
+    return `<div class="al-room">${h}</svg></div>`;
+  }
   const GEN = '지금은 이 행동을 할 때가 아니에요. 화면의 상태와 알람을 다시 읽어 보세요.';
   const SC = [
     { id: 'gas', t: '가스 경보', k: '비상', lv: 'emo', tool: 'CVD-02 · 가스 캐비닛', clk: '09:14:02', g: 'gas', st: 'RUN', lot: 'L-1180 · 가동 중',
@@ -213,7 +245,7 @@ html.dark .al-a.bad{background:#3b1217}
     A = null; J.timers.forEach((h) => { clearTimeout(h); clearInterval(h); }); J.timers = [];
     const done = Object.keys((J.load('alarm').sc) || {}).length;
     const sc0 = J.load('alarm').sc || {};
-    let h = J.head('현장 직무', '알람 대응 콘솔') + J.sub('알람을 읽고 지금 할 행동을 골라요', done, SC.length) + J.tiles(SC.map((s, i) => ({ i, n: i + 1, t: s.t, tag: `${e(s.k)} · ${e(s.steps.length + '장면')}`, sc: sc0[s.id] })));
+    let h = J.head('현장 직무', '알람 대응 콘솔') + J.sub('알람을 읽고 장비 앞에서 직접 움직여요', done, SC.length) + J.tiles(SC.map((s, i) => ({ i, n: i + 1, t: s.t, tag: `${e(s.k)} · ${e(s.steps.length + '장면')}`, sc: sc0[s.id] })));
     root.innerHTML = h;
     root.querySelectorAll('.jx-tile').forEach((b) => b.addEventListener('click', () => brief(+b.dataset.i)));
   }
@@ -229,7 +261,7 @@ html.dark .al-a.bad{background:#3b1217}
     A = { si, sc, i: -1, sim: 0, g: gd.map((d) => ({ d, v: d.b, t: d.b, h: Array(40).fill(d.b) })), alarms: [], msgs: [], status: sc.st, lot: sc.lot, pts: 0, wrong: 0, bad: [], recs: [], lock: false, form: null, sel: null, lim: 0, limMax: 0, wait: false };
     const t0 = sc.clk.split(':').map(Number); A.t0 = t0[0] * 3600 + t0[1] * 60 + t0[2];
     root.innerHTML = J.head('현장 직무', sc.t, `<button class="jx-btn sm" id="alMenu">${e('상황 목록')}</button>`) +
-      `<div class="jx-two"><div class="jx-stage" id="alStage"><div class="al-top"><b class="jx-mono">${esc(sc.tool)}</b><span class="al-chip" id="alSt"></span><span class="al-clk jx-mono" id="alClk"></span></div>
+      `<div class="jx-two"><div class="jx-stage al-anchor" id="alStage"><div class="al-top"><b class="jx-mono">${esc(sc.tool)}</b><span class="al-chip" id="alSt"></span><span class="al-clk jx-mono" id="alClk"></span></div>
       <div class="al-gs" id="alGs"></div><div class="al-mid"><div class="al-pn" id="alAl"><h4>${e('알람 목록')}</h4><div id="alRows"></div></div><div class="al-pn" id="alMs"><h4>${e('무전 · 메시지')}</h4><div id="alMsg"></div></div></div>
       <div class="al-lot"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="var(--jx-mu)" stroke-width="2"/><circle cx="15" cy="15" r="4" fill="var(--jx-mu)"/></svg><span id="alLot"></span></div></div>
       <div class="jx-card" id="alSide"></div></div>`;
@@ -274,7 +306,7 @@ html.dark .al-a.bad{background:#3b1217}
   function drawMsgs() {
     document.getElementById('alMsg').innerHTML = A.msgs.map((m) => `<div class="al-m"><b>${e(m[0])}</b>${e(m[1])}</div>`).join('') || `<div class="al-m" style="color:var(--jx-mu)">${e('메시지 없음')}</div>`;
   }
-  function drawStatus() { const el = document.getElementById('alSt'); el.className = 'al-chip ' + A.status; el.textContent = A.status; }
+  function drawStatus() { const el = document.getElementById('alSt'); el.className = 'al-chip ' + A.status; el.textContent = A.status; const l = document.getElementById('alLamp'); if (l) l.style.fill = A.status === 'RUN' ? 'var(--jx-ok)' : A.status === 'DOWN' ? 'var(--jx-bd)' : A.status === 'HOLD' ? 'var(--jx-wn)' : 'var(--jx-mu)'; }
   function drawLot() { document.getElementById('alLot').textContent = T(A.lot); }
   function rowClick(k) {
     const s = A.sc.steps[A.i]; if (!s || A.lock) return;
@@ -288,27 +320,35 @@ html.dark .al-a.bad{background:#3b1217}
   }
   // ---------- 단계 ----------
   function nextStep() {
-    A.i++; A.form = null; A.sel = null; A.lock = false; A.wrong = 0; A.bad = [];
+    A.i++; A.form = null; A.sel = null; A.lock = false; A.wrong = 0; A.bad = []; A.said = ''; A.hit = '';
     const s = A.sc.steps[A.i]; if (!s) return finish();
-    fx(s.ev); A.lim = s.lim || 0; A.limMax = s.lim || 0; drawAlarms(); side();
+    fx(s.ev); A.lim = s.lim || 0; A.limMax = s.lim || 0; drawAlarms(); drawMsgs(); side();
+    if (window.innerWidth < 820) { const st = stage(); if (st) J.timeout(() => st.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); }
   }
   function side(msg) {
     const s = A.sc.steps[A.i]; if (!s) return;
     let h = `<p class="jx-note" style="margin:0">${e('상황')} ${A.si + 1} / ${SC.length} · ${e('단계')} ${A.i + 1} / ${A.sc.steps.length}</p><p class="al-q">${e(s.p)}</p>`;
     if (s.lim) h += `<div class="al-cd"><i id="alCd" style="width:100%"></i></div>`;
     if (A.form) {
-      const f = s.form;
-      h += `<div class="al-fm"><h5>${e(f.h)}</h5><div class="al-ch">${f.it.map((it, k) => `<button class="al-c${A.form.sel.has(k) ? ' on' : ''}${A.form.res ? (it[1] ? ' ok' : A.form.sel.has(k) ? ' ng' : '') : ''}" data-k="${k}" ${A.form.res ? 'disabled' : ''}><i>${A.form.sel.has(k) ? '✓' : ''}</i><span>${e(it[0])}</span></button>`).join('')}</div>`;
-      if (!A.form.res) h += `<button class="jx-btn pri" id="alSend">${e('이대로 전하기')}</button>`;
+      const f = s.form, picked = [...A.form.sel];
+      h += `<div class="al-fm"><h5>${e(FORM_T[A.hit] || '')}</h5><p class="jx-note" style="margin:0">${e(f.h)}</p><div class="al-ch">${f.it.map((it, k) => `<button class="al-c${A.form.sel.has(k) ? ' on' : ''}${A.form.res ? (it[1] ? ' ok' : A.form.sel.has(k) ? ' ng' : '') : ''}" data-k="${k}" ${A.form.res ? 'disabled' : ''}><i>${A.form.sel.has(k) ? '✓' : ''}</i><span>${e(it[0])}</span></button>`).join('')}</div>`;
+      h += `<div class="al-say"><b>${e(A.hit === 'log' ? '일지에 남는 줄' : A.hit === 'resume' ? '확인한 항목' : '내가 말하는 순서')}</b>${picked.length ? `<ol>${picked.map((k) => `<li>${e(f.it[k][0])}</li>`).join('')}</ol>` : `<p>${e('위에서 누른 순서대로 쌓여요.')}</p>`}</div>`;
+      if (!A.form.res) h += `<button class="jx-btn pri" id="alSend"${picked.length ? '' : ' disabled'}>${e(A.hit === 'log' ? '이대로 적기' : A.hit === 'resume' ? '확인하고 재가동' : '이대로 전하기')}</button>`;
       h += '</div>';
     } else if (s.pick != null) {
       h += `<p class="jx-note">${e('알람 목록에서 알람을 눌러 고르세요.')}</p>`;
     } else {
-      h += `<div class="al-acts">${ACT.map((a) => `<button class="al-a${A.bad.includes(a[0]) ? ' bad' : ''}" data-a="${a[0]}" ${A.lock ? 'disabled' : ''}><span>${a[1]}</span>${e(a[2])}<small>${e(a[3])}</small></button>`).join('')}</div>`;
+      h += `<p class="jx-note" style="margin:0 0 .35rem">${e('장비 앞에서 손댈 곳을 직접 누르세요.')}</p>${room()}`;
     }
+    if (A.said && !msg) h += `<div class="al-fb">${A.said}</div>`;
     if (msg) h += `<div class="al-fb">${msg}</div>`;
     const el = document.getElementById('alSide'); el.innerHTML = h;
-    el.querySelectorAll('.al-a').forEach((b) => b.addEventListener('click', () => act(b.dataset.a)));
+    el.querySelectorAll('.al-room [data-a]').forEach((g) => {
+      const id = g.getAttribute('data-a');
+      if (A.bad.includes(id)) g.classList.add('bad'); if (A.hit === id) g.classList.add('on'); if (A.lock) g.classList.add('off');
+      g.addEventListener('click', () => act(id));
+      g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); act(id); } });
+    });
     el.querySelectorAll('.al-c').forEach((b) => b.addEventListener('click', () => { const k = +b.dataset.k; if (A.form.sel.has(k)) A.form.sel.delete(k); else A.form.sel.add(k); side(); }));
     const send = document.getElementById('alSend'); if (send) send.onclick = sendForm;
   }
@@ -321,14 +361,15 @@ html.dark .al-a.bad{background:#3b1217}
     const s = A.sc.steps[A.i]; if (!s || A.lock) return;
     A.recs.push([A.i, a]);
     if (s.ok.includes(a)) {
+      A.hit = a; A.said = '';
       if (s.form) { A.form = { sel: new Set(), res: false }; side(); return; }
-      if (s.watch) { A.lock = true; fx(s.wev); toast('값과 알람을 지켜보는 중이에요…', 'info'); side(); return J.timeout(() => done(true, a), s.watch * 1000); }
+      if (s.watch) { A.lock = true; fx(s.wev); A.said = e('값과 알람을 지켜보는 중이에요…'); side(); return J.timeout(() => done(true, a), s.watch * 1000); }
       return done(true, a);
     }
     A.wrong++; if (!A.bad.includes(a)) A.bad.push(a);
     if (s.bx && s.bx[a]) fx(s.bx[a]);
     if (a === 'reset') { const top = A.alarms.find((x) => !x.gone); if (top) { top.gone = true; drawAlarms(); } }
-    toast(s.bad[a] || GEN, 'bad'); side();
+    A.said = `<b>${e(ACT.find((q) => q[0] === a)[2])}</b><br>${e(s.bad[a] || GEN)}`; side();
   }
   function sendForm() {
     const s = A.sc.steps[A.i], f = s.form; let wrong = 0, miss = 0;
@@ -345,7 +386,7 @@ html.dark .al-a.bad{background:#3b1217}
   }
   function done(ok, how, extra) {
     const s = A.sc.steps[A.i]; if (!s) return;
-    A.lock = true; A.lim = 0;
+    A.lock = true; A.lim = 0; A.said = '';
     let p = ok ? Math.max(3, 10 - A.wrong * 3 - (A.formErr || 0)) : 0; A.formErr = 0;
     if (A.timeout) { p = 0; A.timeout = false; }
     A.pts += p; A.recs.push([A.i, '=' + p]);
@@ -354,7 +395,7 @@ html.dark .al-a.bad{background:#3b1217}
     fx(s.after); toast(ok ? '좋아요. ' + (A.wrong ? '틀린 시도가 있어서 점수가 조금 깎여요.' : '한 번에 맞혔어요.') : '이 단계는 점수를 받지 못했어요.', ok ? 'ok' : 'bad');
     const msg = (extra ? extra + '<br>' : '') + '<b>' + e('왜 이렇게 하나요?') + '</b><br>' + e(s.why);
     side(msg);
-    const el = document.getElementById('alSide'); el.querySelectorAll('.al-a').forEach((b) => { b.disabled = true; });
+    const el = document.getElementById('alSide');
     const last = A.i + 1 >= A.sc.steps.length, btn = document.createElement('button'); btn.className = 'jx-btn pri'; btn.style.marginTop = '.5rem'; btn.textContent = T(last ? '결과 보기' : '다음 단계');
     btn.onclick = () => nextStep(); el.appendChild(btn);
     if (window.innerWidth < 820) J.timeout(() => el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 150);
@@ -366,7 +407,7 @@ html.dark .al-a.bad{background:#3b1217}
     const next = SC[A.si + 1];
     root.innerHTML = J.head('현장 직무', A.sc.t + ' · ' + T('복기'), `<button class="jx-btn sm" id="alMenu">${e('상황 목록')}</button>`) +
       `<div class="jx-card"><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">${J.score(pct)}<p class="jx-note" style="margin:0;flex:1;min-width:12rem">${e(pct >= 90 ? '순서가 몸에 익었어요.' : pct >= 70 ? '큰 흐름은 좋아요. 놓친 단계의 이유를 다시 읽어 보세요.' : '사람, 읽기, 상태, 호출, 기록의 순서부터 다시 익혀 봐요.')}</p></div>
-      <div class="al-sum">${A.sum.map((r, k) => `<div class="al-sr ${r.p10 >= 10 ? '' : r.p10 > 0 ? 'l' : 'x'}"><b>${k + 1}</b><div><strong>${e(r.p)}</strong><em>${r.p10} / 10${r.bad.length ? ' · ' + e('눌러 본 잘못된 행동') + ': ' + r.bad.map((x) => (x === 'pick' ? e('알람 고르기') : e((ACT.find((q) => q[0] === x) || [0, 0, x])[2]))).join(', ') : ''}</em><div>${e(r.why)}</div></div></div>`).join('')}</div>
+      <div class="al-sum">${A.sum.map((r, k) => `<div class="al-sr ${r.p10 >= 10 ? '' : r.p10 > 0 ? 'l' : 'x'}"><b>${k + 1}</b><div><strong>${e(r.p)}</strong><em>${r.p10} / 10${r.bad.length ? ' · ' + e('눌러 본 잘못된 행동') + ': ' + r.bad.map((x) => (x === 'pick' ? e('알람 고르기') : e((ACT.find((q) => q[0] === x) || [0, x])[1]))).join(', ') : ''}</em><div>${e(r.why)}</div></div></div>`).join('')}</div>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="jx-btn" id="alAgain">${e('다시 하기')}</button>${next ? `<button class="jx-btn pri" id="alNext">${e('다음 상황')}</button>` : ''}</div></div>`;
     document.getElementById('alMenu').onclick = menu; document.getElementById('alAgain').onclick = () => brief(A.si);
     const nb = document.getElementById('alNext'); if (nb) nb.onclick = () => brief(A.si + 1);

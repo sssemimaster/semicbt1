@@ -22050,8 +22050,8 @@
     const JX_META = {
       'jx-spc': { t: 'SPC 관리도 운영실', d: '관리도가 실시간으로 자라요. 이상한 점을 잡아 장비를 멈춰요.' },
       'jx-wmap': { t: '웨이퍼 맵 읽기', d: '맵을 넘겨 보고 자료로 원인을 좁혀요.' },
-      'jx-com': { t: '범인 장비 찾기', d: '불량 로트와 정상 로트의 이력을 나란히 놓고 겹치는 장비를 찾아요.' },
-      'jx-hld': { t: '이상 로트 처리', d: '의심 로트를 잡고, 이분법으로 경계를 찾고, 처분을 정해요.' },
+      'jx-com': { t: '범인 장비 찾기', d: '이력 격자에서 후보를 좁히고, 웨이퍼를 나눠 처리하는 실험까지 짜요.' },
+      'jx-hld': { t: '이상 로트 처리', d: '의심 로트를 홀드하고, 직접 재어 경계를 찾고, 웨이퍼 단위로 처분해요.' },
       'jx-vac': { t: '진공 누설 찾기', d: '설비를 직접 조작해 새는 곳을 찾고 고쳐요.' },
       'jx-log': { t: '인수인계 일지 쓰기', d: '현장을 둘러보고 인수인계 일지를 써요.' },
       'jx-eco': { t: '타이밍 ECO 작업대', d: '타이밍 위반을 셀 크기, 문턱 전압, 버퍼, 클록 지연으로 고쳐요.' }
@@ -22060,7 +22060,7 @@
     function jxLoad() {
       if (window.JX) return Promise.resolve();
       if (jxLoading) return jxLoading;
-      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=5'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
+      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=6'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
       return jxLoading;
     }
     // 유료 체험 코드는 공개 파일이 아니라 서버(해금 확인 후)에서 받아 실행한다
@@ -22098,12 +22098,12 @@
     // 연결은 아래 표 한 곳에서 관리한다. 새 체험이나 이론을 만들면 여기에 한 줄만 적으면 양쪽 버튼이 함께 생긴다.
     //   글 중간에 특정 장면과 이어 주고 싶으면 본문에 {{try:lab:장비|버튼 글자|설명}} 또는 {{try:jx:체험|버튼 글자|설명}} 한 줄을 쓴다.
     const EXP_JX = {
-      alarm: { t: '알람 대응 콘솔', tag: '현장 직무 체험', d: '알람을 읽고 지금 할 행동을 골라요', view: 'field', main: 'TH-56e74739', th: ['TH-56e74739', 'TH-9d9a8089', 'TH-c7188c38', 'TH-23d511ae', 'TH-846bfcd1'] },
+      alarm: { t: '알람 대응 콘솔', tag: '현장 직무 체험', d: '알람을 읽고 장비 앞에서 직접 움직여요', view: 'field', main: 'TH-56e74739', th: ['TH-56e74739', 'TH-9d9a8089', 'TH-c7188c38', 'TH-23d511ae', 'TH-846bfcd1'] },
       vac: { t: '진공 누설 찾기', tag: '현장 직무 체험', d: '설비를 직접 조작해 새는 곳을 찾고 고쳐요', view: 'field', main: 'TH-490a07dd', th: ['TH-490a07dd', 'TH-86dd9980', 'TH-60b7bf7f'] },
       log: { t: '인수인계 일지 쓰기', tag: '현장 직무 체험', d: '현장을 둘러보고 인수인계 일지를 써요', view: 'field', main: 'TH-2ea0a402', th: ['TH-2ea0a402', 'TH-cdb69a83', 'TH-846bfcd1'] },
       wmap: { t: '웨이퍼 맵 읽기', tag: '분석·품질 직무 체험', d: '맵을 넘겨 보고 자료로 원인을 좁혀요', view: 'quality', main: 'TH-5a3e7f53', th: ['TH-5a3e7f53', 'TH-a7912602', 'TH-72d11656', 'TH-cc0d3a71', 'TH-7d4000b6', 'TH-09e5f6b8'] },
-      com: { t: '범인 장비 찾기', tag: '분석·품질 직무 체험', d: '불량 로트의 이력에서 겹치는 장비를 찾아요', view: 'quality', main: 'TH-09e5f6b8', th: ['TH-09e5f6b8', 'TH-72d11656', 'TH-5a3e7f53'] },
-      hld: { t: '이상 로트 처리', tag: '분석·품질 직무 체험', d: '홀드할 로트와 풀어 줄 로트를 가려요', view: 'quality', main: 'TH-7d4000b6', th: ['TH-7d4000b6', 'TH-09e5f6b8', 'TH-d9bed0e1', 'TH-c7188c38'] },
+      com: { t: '범인 장비 찾기', tag: '분석·품질 직무 체험', d: '이력에서 후보를 좁히고 실험으로 확인해요', view: 'quality', main: 'TH-09e5f6b8', th: ['TH-09e5f6b8', 'TH-72d11656', 'TH-5a3e7f53'] },
+      hld: { t: '이상 로트 처리', tag: '분석·품질 직무 체험', d: '로트를 잡고, 직접 재고, 처분을 정해요', view: 'quality', main: 'TH-7d4000b6', th: ['TH-7d4000b6', 'TH-09e5f6b8', 'TH-d9bed0e1', 'TH-c7188c38'] },
       spc: { t: 'SPC 관리도 운영실', tag: '분석·품질 직무 체험', d: '관리도에서 이상한 점을 잡아 장비를 멈춰요', view: 'quality', main: 'TH-d9bed0e1', th: ['TH-d9bed0e1', 'TH-72d11656', 'TH-a7912602', 'TH-c7188c38', 'TH-1886d83d', 'TH-7d4000b6'] },
       wave: { t: '파형 디버거', tag: '설계 직무 체험', d: '파형에서 원인이 시작된 사이클을 찾아요', view: 'design', main: 'TH-37c9d0c1', th: ['TH-37c9d0c1', 'TH-4b96e006', 'TH-0d974c8b', 'TH-71944c8d'] },
       eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 고쳐요', view: 'design', main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
@@ -22459,7 +22459,7 @@
 <p class="gd-lb gd-rv">장비가 돌아가는 모습</p>
 ${eqHTML}
 <p class="gd-lb gd-rv">직무 체험 4가지</p>
-<div class="gd-jxg">${jx('alarm', '현장 직무', true, '알람 대응 콘솔', '알람을 읽고 지금 할 행동을 골라요', mockAlm)}${jx('spc', '분석·품질 직무', false, 'SPC 관리도 운영실', '관리도에서 이상한 점을 잡아 장비를 멈춰요', mockSpc)}${jx('wave', '설계 직무', true, '파형 디버거', '파형에서 원인이 시작된 사이클을 찾아요', mockWav)}${jx('eco', '설계 직무', false, '타이밍 ECO 작업대', '타이밍 위반을 예산 안에서 고쳐요', mockEco)}</div>
+<div class="gd-jxg">${jx('alarm', '현장 직무', true, '알람 대응 콘솔', '알람을 읽고 장비 앞에서 직접 움직여요', mockAlm)}${jx('spc', '분석·품질 직무', false, 'SPC 관리도 운영실', '관리도에서 이상한 점을 잡아 장비를 멈춰요', mockSpc)}${jx('wave', '설계 직무', true, '파형 디버거', '파형에서 원인이 시작된 사이클을 찾아요', mockWav)}${jx('eco', '설계 직무', false, '타이밍 ECO 작업대', '타이밍 위반을 예산 안에서 고쳐요', mockEco)}</div>
 <div class="gd-bar2 gd-rv" style="--i:2"><div><b>장비를 직접 조작해 봐요</b><span>반도체가 만들어지는 순서대로 장비 12대를 직접 조작해 봐요</span></div><button type="button" class="gd-btn ghost" onclick="gdDo('equip')">공정 장비 체험</button></div></section>
 
 <section class="gd-ch" id="gd-c4"><div class="gd-hd"><p class="gd-k gd-rv">04</p><h2 class="gd-h gd-rv" style="--i:1">내 전공에서 시작하는 직무 지도</h2><p class="gd-p gd-rv" style="--i:2">반도체 직무는 이름만 봐서는 무슨 일인지 알기 어려워요. 일하는 건물과 회사 유형으로 나눠 보고, 내 전공에 맞는 직무도 찾아봐요.</p></div>
