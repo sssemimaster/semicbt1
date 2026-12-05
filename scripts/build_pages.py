@@ -154,7 +154,7 @@ def make_shell(tpl, *, title, desc, canonical, ld, root, depth, boot_js, contain
     # (못 불러오면 앱이 데이터를 읽는 도중 멈춰 미리 넣어 둔 글만 남는다 → 심화 이론이 새로고침하면 기초 이론 모양으로 보임)
     h = must_replace(h, '<script src="i18n.js?v=15"></script>', f'<script src="{root}i18n.js?v=15"></script>', "i18n.js 스크립트")
     # 본 스크립트(site.js)도 같은 이유로 root 를 붙인다. (index.html 이 1MB 를 넘지 않게 따로 뺀 파일)
-    h = must_replace(h, '<script src="site.js?v=16"></script>', f'<script src="{root}site.js?v=16"></script>', "site.js 스크립트")
+    h = must_replace(h, '<script src="site.js?v=18"></script>', f'<script src="{root}site.js?v=18"></script>', "site.js 스크립트")
     h = must_replace(h, 'id="theoryHubLink" href="theory/"', f'id="theoryHubLink" href="{root}theory/"', "푸터의 이론 목록 링크")
     h = must_replace(h, 'id="privacyFooterLink" href="privacy.html"', f'id="privacyFooterLink" href="{root}privacy.html"', "푸터의 개인정보 처리방침 링크")
     return h
