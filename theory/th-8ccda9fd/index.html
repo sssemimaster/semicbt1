@@ -1640,9 +1640,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   #view-lobby > section:first-of-type h2 { font-size: 22px; }
   #view-lobby > .grid { display: contents; }                 /* 과목 + 웨이퍼 묶음을 풀어서 각각 순서를 준다 */
   #view-lobby > section:nth-of-type(1) { order: 1; }          /* 인사·검색 */
-  #view-lobby > section:nth-of-type(2) { order: 2; }          /* 처음이세요? · 단어장 (인사·검색 바로 아래) */
-  #view-lobby > .grid > section:first-child { order: 3; }     /* 오늘의 루틴 */
-  #view-lobby > .grid > section:last-child { order: 4; }      /* 웨이퍼 새기기 */
+  #view-lobby > section:nth-of-type(2) { order: 4; }          /* 처음이세요? (오늘 카드 아래) */
   #view-lobby > section:nth-of-type(4) { order: 6; }          /* 직무 지도 */
   #view-lobby > section:nth-of-type(5) { order: 7; }          /* 직무 체험 (맨 아래) */
   #view-lobby > section:nth-of-type(3) { order: 5; }          /* 학습 방식 카드 */
@@ -1656,7 +1654,27 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   #view-lobby .stagger .feature-card > span.inline-block { display: none; }
   #view-lobby .stagger .feature-card > span.absolute { top: .6rem; right: .6rem; }
   .wf-svg { width: 170px; }
-  #waferPanel > div { padding: 1rem; }
+
+  /* --- 홈: 웨이퍼 새기기 + 오늘의 루틴을 카드 하나로. 안쪽 상자들은 풀어서(contents) 이 격자에 바로 놓는다 --- */
+  #view-lobby > #homeToday { order: 3; display: grid; grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: repeat(6, auto); column-gap: .85rem; row-gap: 0; align-items: center; padding: .9rem; border-radius: 1rem; background: rgba(255,255,255,.8); border: 1px solid #e2e8f0; }
+  html.dark #view-lobby > #homeToday { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
+  #homeToday > section, #homeToday #waferPanel, #homeToday #waferPanel > div, #homeToday #waferPanel .wf-body, #homeToday #routineBox { display: contents; }
+  #homeToday > section:first-child > div:first-child { grid-area: 1 / 1 / 2 / 3; margin-bottom: .5rem; }
+  #homeToday > section:last-child > div:first-child { display: none; }
+  #homeToday #waferPanel .wf-svg { grid-area: 2 / 1 / 5 / 2; width: 132px; margin: 0 !important; }
+  #homeToday #waferPanel > div > div:first-child { grid-area: 2 / 2; flex-direction: column; gap: .35rem; align-self: end; }
+  #homeToday #waferPanel > div > div:first-child p:first-child { letter-spacing: .1em; }
+  #homeToday #waferPanel > div > div:first-child > p { text-align: left; }
+  #homeToday #waferPanel > div > div:first-child > p span:last-child { display: inline-block; margin-left: .35rem; }
+  #homeToday #waferPanel .wf-week { grid-area: 3 / 2; max-width: none; margin: .5rem 0 .3rem; }
+  #homeToday #waferPanel .wf-meta { grid-area: 4 / 2; margin: 0; align-self: start; }
+  #homeToday #routineBox .pt-card { grid-area: 5 / 1 / 6 / 3; height: auto; margin: .7rem 0 0; padding: .7rem 0 0; background: none; border: 0; border-top: 1px solid var(--pt-line); border-radius: 0; box-shadow: none; }
+  #homeToday .rt-head { margin-bottom: .5rem; }
+  #homeToday .rt-streak { display: none; }                     /* 연속 일수는 웨이퍼 옆에 이미 있다 */
+  #homeToday .pt-row { padding: .45rem .7rem; margin-bottom: .35rem; }
+  #homeToday .pt-row .nm em { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #homeToday .rt-foot { padding-top: .25rem; }
+  #homeToday #waferPanel .wf-info { grid-area: 6 / 1 / 7 / 3; margin-top: .65rem; }
 
   /* --- 이론 목록·읽기 --- */
   #view-learning > .back-link, #view-careers > .back-link { margin-bottom: .6rem; }
@@ -2070,7 +2088,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <button type="button" data-nav="guide" onclick="guideOpen(); toggleSidebar()" class="sb-it sb-c0"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="sb-tx">사이트 가이드</span></button>
     </nav>
     <div class="sb-foot">
-      <button type="button" class="sb-att" onclick="toggleSidebar(); navTo('view-lobby'); setTimeout(()=>{const w=document.getElementById('waferPanel'); if(w) w.scrollIntoView({behavior:'smooth',block:'center'})},80)"><i></i><span id="sbAttendText">출석 0일</span><em>웨이퍼 보기 →</em></button>
+      <button type="button" class="sb-att" onclick="toggleSidebar(); navTo('view-lobby'); setTimeout(()=>{const w=document.getElementById('homeToday'); if(w) w.scrollIntoView({behavior:'smooth',block:'center'})},80)"><i></i><span id="sbAttendText">출석 0일</span><em>웨이퍼 보기 →</em></button>
       <button id="pwaInstall" type="button" onclick="installApp(); toggleSidebar()" class="sb-pwa hidden"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></span><span class="sb-tx">앱으로 설치하기</span></button>
     </div>
   </div>
@@ -2101,7 +2119,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         <button data-nav="subjects" onclick="navTo('view-subjects')" class="nav-btn">학습통계</button>
       </nav>
       <div class="app-r flex items-center gap-2">
-        <button id="navAttend" onclick="navTo('view-lobby'); setTimeout(()=>document.getElementById('waferPanel').scrollIntoView({behavior:'smooth',block:'center'}),60)" class="hidden sm:flex items-center gap-1.5 text-xs font-bold bg-slate-900/5 hover:bg-slate-900/10 border border-slate-200 dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/10 px-3 h-9 rounded-full transition"><span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-cyan-300"></span><span id="navAttendText">출석 0일</span></button>
+        <button id="navAttend" onclick="navTo('view-lobby'); setTimeout(()=>document.getElementById('homeToday').scrollIntoView({behavior:'smooth',block:'center'}),60)" class="hidden sm:flex items-center gap-1.5 text-xs font-bold bg-slate-900/5 hover:bg-slate-900/10 border border-slate-200 dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/10 px-3 h-9 rounded-full transition"><span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-cyan-300"></span><span id="navAttendText">출석 0일</span></button>
         <button id="navTokens" onclick="payOpen()" aria-label="내 토큰 · 충전" class="hidden sm:flex items-center gap-1.5 text-xs font-bold bg-slate-900/5 hover:bg-slate-900/10 border border-slate-200 dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/10 px-3 h-9 rounded-full transition"><svg class="ic tk" style="font-size:17px" aria-hidden="true"><use href="#i-tok"/></svg><span id="navTokensText">0</span></button>
         <button id="acctBtn" onclick="openAcct()" aria-label="로그인 · 내 계정" class="hidden acct-off text-lg bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/10 dark:hover:bg-white/15 w-9 h-9 rounded-full flex items-center justify-center transition overflow-hidden">로그인</button>
         <button onclick="setLang(window.LANG==='en'?'ko':'en')" id="langBtn" data-noi18n aria-label="Language · 언어" title="English / 한국어" class="text-[11px] font-extrabold tracking-wide bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/10 dark:hover:bg-white/15 w-9 h-9 rounded-full flex items-center justify-center transition text-slate-700 dark:text-slate-200"><script>document.write(window.LANG==='en'?'KO':'EN')</script></button>
@@ -2151,7 +2169,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       </div>
 
       <!-- 오늘의 루틴 + 웨이퍼 -->
-      <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-6 items-stretch">
+      <div id="homeToday" class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-6 items-stretch">
         <section class="flex flex-col" data-nosnippet>
           <div class="flex items-end justify-between mb-3"><h3 class="text-lg font-bold text-slate-900 dark:text-white">오늘의 루틴</h3><button onclick="ptOpen()" class="text-sm font-semibold text-indigo-600 dark:text-cyan-300 hover:underline">학습 코스 →</button></div>
           <div id="routineBox" class="flex-1"></div>
