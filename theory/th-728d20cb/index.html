@@ -150,7 +150,6 @@
     .ibtn { transition: box-shadow .2s, border-color .2s, background-color .2s, transform .15s; } .ibtn:hover:not(:disabled), .ibtn:focus-visible { box-shadow: 0 0 0 3px rgba(79,70,229,.14), 0 0 16px rgba(99,102,241,.4); } .ibtn:active:not(:disabled) { transform: scale(.98); }
     html.dark .ibtn:hover:not(:disabled), html.dark .ibtn:focus-visible { border-color: #a5f3fc; box-shadow: 0 0 0 3px rgba(103,232,249,.16), 0 0 18px rgba(103,232,249,.5), inset 0 0 12px rgba(103,232,249,.1); }
     html.dark .hero .pbtn { background: linear-gradient(90deg, #22d3ee, #818cf8 58%, #e879f9); color: #0a1020; }
-    .hm-only { display: none; }
     .wf-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem} .wf-svg{flex:none;width:190px;margin:.5rem 0 !important} .wf-info{width:100%}
     @media (min-width:1024px){
       #waferPanel > div { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto; column-gap: 2rem; align-content: center; align-items: center; }
@@ -1641,7 +1640,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   #view-lobby > section:first-of-type h2 { font-size: 22px; }
   #view-lobby > .grid { display: contents; }                 /* 과목 + 웨이퍼 묶음을 풀어서 각각 순서를 준다 */
   #view-lobby > section:nth-of-type(1) { order: 1; }          /* 인사·검색 */
-  #view-lobby > section:nth-of-type(2) { order: 4; }          /* 처음이세요? (웨이퍼 카드 아래) */
+  #view-lobby > section:nth-of-type(2) { order: 2; }          /* 처음이세요? · 단어장 (인사·검색 바로 아래) */
   #view-lobby > .grid > section:first-child { order: 3; }     /* 오늘의 루틴 */
   #view-lobby > .grid > section:last-child { order: 4; }      /* 웨이퍼 새기기 */
   #view-lobby > section:nth-of-type(4) { order: 6; }          /* 직무 지도 */
@@ -1658,37 +1657,6 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   #view-lobby .stagger .feature-card > span.absolute { top: .6rem; right: .6rem; }
   .wf-svg { width: 170px; }
   #waferPanel > div { padding: 1rem; }
-
-  /* --- 홈: 웨이퍼 카드 오른쪽에 오늘의 메뉴(복습·이론·단어·직무)를 세로 탭으로. 루틴 목록은 이 탭이 대신한다 --- */
-  #view-lobby > .grid:has(.hm-card) > section:first-child { display: none; }
-  #view-lobby > .grid > section:last-child { order: 3; }
-  #view-lobby > .grid:has(.hm-card) > section:last-child > div:first-child { display: none; }
-  #waferPanel > div.hm-card { position: relative; overflow: hidden; padding: .8rem 74px .8rem .9rem; }
-  #waferPanel > div > div:first-child p:first-child { letter-spacing: .08em; }
-  #waferPanel .wf-svg { width: 170px; margin: .3rem 0 !important; }
-  #waferPanel .wf-week { margin: 0 auto .35rem; } #waferPanel .wf-meta { margin: 0 0 .4rem; }
-  .hm-rail { position: absolute; top: 0; right: 0; bottom: 0; width: 62px; display: flex; flex-direction: column; background: #f1f5f9; border-left: 1px solid #e2e8f0; }
-  html.dark .hm-rail { background: rgba(0,0,0,.28); border-left-color: rgba(255,255,255,.1); }
-  .hm-tab { --c: #4f46e5; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; font-size: 11px; font-weight: 800; color: #64748b; border-top: 1px solid #e2e8f0; -webkit-tap-highlight-color: transparent; }
-  .hm-tab:first-child { border-top: 0; }
-  html.dark .hm-tab { color: #94a3b8; border-top-color: rgba(255,255,255,.08); }
-  .hm-tab svg { width: 24px; height: 24px; fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .hm-tab.on { color: #0f172a; background: #fff; box-shadow: inset 3px 0 0 var(--c); }
-  html.dark .hm-tab.on { color: #fff; background: #141b2d; }
-  .hm-tab i { position: absolute; top: 50%; right: 7px; margin-top: -26px; width: 15px; height: 15px; border-radius: 50%; background: #10b981; color: #fff; font: 900 9px/15px sans-serif; font-style: normal; text-align: center; }
-  .hm-k0 { --c: #ea580c; } .hm-k1 { --c: #4f46e5; } .hm-k2 { --c: #d97706; } .hm-k3 { --c: #7c3aed; }
-  html.dark .hm-k0 { --c: #fdba74; } html.dark .hm-k1 { --c: #67e8f9; } html.dark .hm-k2 { --c: #fcd34d; } html.dark .hm-k3 { --c: #c4b5fd; }
-  .hm-pane.hm-only { display: block; width: 100%; padding-top: .55rem; border-top: 1px solid #e2e8f0; }
-  html.dark .hm-pane.hm-only { border-top-color: rgba(255,255,255,.1); }
-  .hm-pane b { display: block; font-size: .95rem; font-weight: 800; color: #0f172a; } html.dark .hm-pane b { color: #f1f5f9; }
-  .hm-pane em { display: block; font-style: normal; font-size: .72rem; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: .1rem 0 .55rem; } html.dark .hm-pane em { color: #94a3b8; }
-  .hm-go { display: flex; align-items: center; justify-content: center; gap: .4rem; width: 100%; height: 48px; border-radius: .85rem; font-size: 15px; font-weight: 800; border: 2px solid var(--c); background: var(--c); color: #fff; }
-  html.dark .hm-go { color: #0a1020; }
-  .hm-ready .hm-go, html.dark .hm-ready .hm-go { background: transparent; color: var(--c); }
-  .hm-more { display: block; width: 100%; text-align: left; margin: .1rem 0 .55rem; font-size: .72rem; line-height: 1.5; font-weight: 700; color: #4f46e5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } html.dark .hm-more { color: #a5b4fc; }
-  #waferPanel .wf-info { margin-top: .5rem; }
-  span.hm-only.hm-pts { display: inline; }
-  @media (max-height: 700px) { #homeSummary { display: none; } #waferPanel .wf-svg { width: 138px; } #waferPanel .wf-meta { display: none; } }
 
   /* --- 이론 목록·읽기 --- */
   #view-learning > .back-link, #view-careers > .back-link { margin-bottom: .6rem; }
@@ -2857,7 +2825,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=17"></script>
+  <script src="../../site.js?v=18"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
