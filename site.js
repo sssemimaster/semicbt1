@@ -1145,7 +1145,9 @@
       { n: 3, c: 'cm-c3', t: '검사', steps: [
         { t: '계측', d: '만든 패턴이 설계대로인지 재요', labs: [['met', 'SEM', 'CD-SEM 계측 장비']] },
         { t: '결함 검사', d: '입자와 패턴 이상을 찾아 정체를 확인해요', labs: [['insp', 'INSP', '결함 검사 장비']] },
-        { t: '웨이퍼 테스트', d: '칩마다 전기를 넣어 합격과 불량을 가려요', labs: [['probe', 'EDS', '프로버·테스터']] }] }];
+        { t: '웨이퍼 테스트', d: '칩마다 전기를 넣어 합격과 불량을 가려요', labs: [['probe', 'EDS', '프로버·테스터']] }] },
+      { n: 4, c: 'cm-c4', t: '패키징', steps: [
+        { t: '칩 접합', d: '얇은 칩을 열과 압력으로 이어 쌓아요', labs: [['tcb', 'TCB', 'TC 본더']] }] }];
     function renderAdvRoadmap(list, container) {
       const byLab = {}; list.forEach((t) => { if (t.lab) byLab[t.lab] = t; });
       const pad = (n) => String(n).padStart(2, '0');
@@ -5288,6 +5290,366 @@
           }
           o += inspWafer(200, 124, 112, pts(s.id)) + (s.id === 'repeat' ? grid(200, 124, 112) : '') + ecB(200, 258, NAME[s.id]);
           return dgSvg('결함 맵: ' + s.label, o, '0 6 400 260');
+        }
+      },
+    });
+
+    // ===== TC 본더(열압착 접합) 가이드 전용 그림: 흐름·접합 방식·접합 순서·장비 단면·솔더 접합·온도 프로파일·정렬·적층·불량 (pvd*·ec* 도우미를 같이 쓴다) =====
+    const TCB_SOL = '#cbd5e1', TCB_NI = '#64748b', TCB_CU = '#d97706', TCB_FILM = 'rgba(52,211,153,.3)';
+    /* 다이(실리콘) 한 장 */
+    const tcbDie = (p, x, y, w, h) => pvdR(x, y, w, h, `url(#${p}Si)`, { rx: 1.5, so: .75, sw: 1 });
+    /* 다이 아래쪽으로 매달린 작은 범프 줄 (구리 기둥 + 솔더) */
+    function tcbBumps(x, y, w, n, o = {}) {
+      let s = '';
+      const g = w / n, bw = o.bw || g * .46, cu = o.cu || 5, so = o.sol == null ? 3.4 : o.sol;
+      for (let i = 0; i < n; i++) {
+        const cx = x + g * (i + .5);
+        s += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y}" width="${bw.toFixed(1)}" height="${cu}" fill="${TCB_CU}"/>`
+          + `<ellipse cx="${cx.toFixed(1)}" cy="${(y + cu + so * .5).toFixed(1)}" rx="${(bw * .56).toFixed(1)}" ry="${so}" fill="${TCB_SOL}" stroke="currentColor" stroke-opacity=".55" stroke-width=".7"/>`;
+      }
+      return s;
+    }
+    const tcbPads = (x, y, w, n, h = 4) => Array.from({ length: n }, (_, i) => { const g = w / n; return `<rect x="${(x + g * (i + .5) - g * .27).toFixed(1)}" y="${y}" width="${(g * .54).toFixed(1)}" height="${h}" fill="${TCB_CU}"/>`; }).join('');
+    /* 본딩 헤드(작은 그림용): 아래 면이 y */
+    const tcbHead = (p, cx, y, w, hot) => pvdR(cx - w * .22, y - 26, w * .44, 14, `url(#${p}Mt)`, { rx: 2 }) + pvdR(cx - w / 2, y - 12, w, 6, hot ? '#fb7185' : '#fdba74', { sw: .8 }) + pvdR(cx - w * .46, y - 6, w * .92, 6, '#475569', { sw: .8 });
+    const tcbDown = (x, y1, y2, c = '#38bdf8') => pvdL(`M${x} ${y1} V${y2 - 5}`, { c, sw: 2.4, so: 1 }) + `<path d="M${x} ${y2} l-4.5 -7 h9 z" fill="${c}"/>`;
+    const tcbHeat = (x, y) => pvdL(`M${x} ${y} q4 -4 0 -8 q-4 -4 0 -8`, { c: '#f87171', sw: 1.8, so: .95 });
+    /* 접합 한 곳의 단면: 위 다이·범프·필름·아래 패드. stage = approach | contact | melt | cool */
+    function tcbJointPanel(p, x, y, stage) {
+      const W = 182, cx = x + W / 2, base = y + 106;
+      const drop = stage === 'approach' ? 0 : stage === 'contact' ? 18 : stage === 'melt' ? 24 : 24;
+      const topY = y + 10 + drop;
+      let o = '';
+      // 필름 (패드보다 먼저 그려 금속 색이 흐려지지 않게)
+      if (stage === 'approach') o += pvdR(x + 8, topY + 20, W - 16, 22, TCB_FILM, { so: .35, sw: .8 });
+      else o += pvdR(x + 8, topY + 20, W - 16, base - topY - 20, TCB_FILM, { so: .25, sw: .6 });
+      // 아래 다이와 패드
+      o += pvdR(x + 8, base, W - 16, 20, `url(#${p}Si)`, { rx: 2, sw: 1 });
+      o += pvdR(cx - 24, base - 12, 48, 12, TCB_CU, { sw: .8 }) + pvdR(cx - 24, base - 17, 48, 5, TCB_NI, { sw: .6 });
+      // 위 다이·구리 기둥·니켈
+      o += pvdR(x + 8, topY, W - 16, 20, `url(#${p}Si)`, { rx: 2, sw: 1 });
+      o += pvdR(cx - 18, topY + 20, 36, 22, TCB_CU, { sw: .8 }) + pvdR(cx - 18, topY + 42, 36, 5, TCB_NI, { sw: .6 });
+      // 솔더
+      const sy = topY + 47, gap = base - 17 - sy;
+      if (stage === 'approach') o += `<path d="M${cx - 18} ${sy} h36 q0 18 -18 18 q-18 0 -18 -18 z" fill="${TCB_SOL}" stroke="currentColor" stroke-opacity=".6"/>`;
+      else if (stage === 'contact') o += `<path d="M${cx - 18} ${sy} h36 q-1 ${gap} -14 ${gap} h-8 q-13 0 -14 ${-gap} z" fill="${TCB_SOL}" stroke="currentColor" stroke-opacity=".6"/>`;
+      else {
+        o += `<path d="M${cx - 18} ${sy} h36 C${cx + 30} ${sy + 3} ${cx + 28} ${sy + gap - 2} ${cx + 24} ${sy + gap} H${cx - 24} C${cx - 28} ${sy + gap - 2} ${cx - 30} ${sy + 3} ${cx - 18} ${sy} z" fill="${stage === 'melt' ? '#fda4af' : TCB_SOL}" stroke="currentColor" stroke-opacity=".6"/>`;
+        if (stage === 'cool') o += pvdL(`M${cx - 18} ${sy + 1.4} H${cx + 18}`, { c: '#a855f7', sw: 2.8, so: 1 }) + pvdL(`M${cx - 24} ${sy + gap - 1.4} H${cx + 24}`, { c: '#a855f7', sw: 2.8, so: 1 });
+      }
+      if (stage === 'approach') o += tcbDown(x + 28, topY + 46, topY + 70);
+      if (stage === 'contact') o += pvdL(`M${cx - 30} ${base - 20} h-26`, { c: '#10b981', sw: 1.8, so: 1 }) + `<path d="M${cx - 62} ${base - 20} l8 -4 v8 z" fill="#10b981"/>` + pvdL(`M${cx + 30} ${base - 20} h26`, { c: '#10b981', sw: 1.8, so: 1 }) + `<path d="M${cx + 62} ${base - 20} l-8 -4 v8 z" fill="#10b981"/>`;
+      if (stage === 'melt') o += tcbHeat(x + 34, topY - 1) + tcbHeat(x + W - 38, topY - 1);
+      return o;
+    }
+    /* 불량 한 가지의 작은 단면 */
+    function tcbDefect(p, x, y, kind) {
+      const W = 120, g = 36, x0 = x + 6;
+      const off = kind === 'offset' ? 11 : 0, topY = y + 4, botY = y + 56;
+      let o = pvdR(x, topY, W, 16, `url(#${p}Si)`, { rx: 2, sw: 1 }) + pvdR(x, botY, W, 16, `url(#${p}Si)`, { rx: 2, sw: 1 });
+      o += pvdR(x, topY + 16, W, botY - topY - 16, TCB_FILM, { so: .2, sw: .5 });
+      for (let i = 0; i < 3; i++) {
+        const cx = x0 + g * (i + .5), tx = cx + off;
+        o += pvdR(tx - 8, topY + 16, 16, 11, TCB_CU, { sw: .6 }) + pvdR(cx - 8, botY - 7, 16, 7, TCB_CU, { sw: .6 });
+        const sy = topY + 27, ey = botY - 7;
+        if (kind === 'nonwet' && i === 1) o += `<ellipse cx="${cx}" cy="${sy + 6}" rx="8" ry="6.5" fill="${TCB_SOL}" stroke="#f87171" stroke-width="1.4"/>`;
+        else o += `<path d="M${tx - 8} ${sy} h16 q5 ${(ey - sy) / 2} 0 ${ey - sy} L${cx - 8} ${ey} Q${(cx + tx) / 2 - 13} ${(sy + ey) / 2} ${tx - 8} ${sy} z" fill="${TCB_SOL}" stroke="currentColor" stroke-opacity=".55" stroke-width=".8"/>`;
+        if (kind === 'particle' && i === 1) o += [-5, 0, 5].map((d) => `<rect x="${cx + d - 2.4}" y="${ey - 4}" width="4.8" height="4.8" transform="rotate(45 ${cx + d} ${ey - 1.6})" fill="#f87171"/>`).join('');
+      }
+      if (kind === 'bridge') o += `<ellipse cx="${x0 + g * 1}" cy="${y + 38}" rx="13" ry="6" fill="${TCB_SOL}" stroke="#f87171" stroke-width="1.6"/>`;
+      if (kind === 'void') o += [[x0 + g * 1, y + 36, 7], [x0 + g * 2, y + 44, 5], [x0 + g * 2 + 3, y + 30, 3]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="var(--tbl-bg)" stroke="#f87171" stroke-width="1.4"/>`).join('');
+      if (kind === 'offset') o += pvdL(`M${x0 + g * 1.5} ${botY + 22} h${off}`, { c: '#f87171', sw: 2, so: 1 }) + pvdL(`M${x0 + g * 1.5} ${botY + 17} v10 M${x0 + g * 1.5 + off} ${botY + 17} v10`, { c: '#f87171', sw: 1.4, so: 1 });
+      if (kind === 'crack') o += pvdL(`M${x + W - 22} ${topY} l5 6 l-4 4 l9 6`, { c: '#f87171', sw: 2.2, so: 1 });
+      return o;
+    }
+
+    Object.assign(DIAGRAMS, {
+      // ---------- 1. 전체 흐름 ----------
+      'tcb-flow': {
+        title: 'TC 본딩의 흐름',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '얇게 갈아 자른 칩을 한 개씩 집어 아래 칩의 자리에 맞추고, 눌러 가열해 접합한 뒤, 같은 일을 반복해 여러 단을 쌓는다.' },
+          { id: 'prep', label: '① 얇은 칩 준비', focus: ['p'], desc: '웨이퍼 뒷면을 갈아 얇게 만들고 테이프 위에서 낱개로 자른다. 시험에서 양품으로 확인한 칩만 쓴다.' },
+          { id: 'align', label: '② 집어서 정렬', focus: ['a'], desc: '칩을 뒤집어 본딩 헤드가 잡고, 위아래를 보는 카메라로 두 면의 표식을 읽어 위치와 회전을 맞춘다.' },
+          { id: 'bond', label: '③ 열·압력 접합', focus: ['b'], desc: '헤드가 칩을 누른 채 빠르게 가열해 범프 끝의 솔더를 녹이고, 식혀서 굳힌다.' },
+          { id: 'stack', label: '④ 여러 단 적층', focus: ['s'], desc: '접합한 칩 위에 다음 칩을 같은 방법으로 올린다. 한 단이라도 잘못되면 적층 전체를 잃는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc1');
+          // ① 테이프 위 다이
+          o += pvdG(f, ['p'], pvdR(40, 78, 124, 8, '#38bdf8', { rx: 2, sw: .6 }) + [0, 1, 2, 3].map((i) => tcbDie('tc1', 48 + i * 28, i === 2 ? 52 : 68, 24, 10)).join('') + pvdR(110, 82, 5, 20, 'url(#tc1Mt)', { rx: 2 }) + pvdL('M112 66 V78', { c: '#38bdf8', dash: '3 3', so: .9 }) + pvdR(36, 76, 8, 12, 'url(#tc1Mt)') + pvdR(160, 76, 8, 12, 'url(#tc1Mt)') + ecB(102, 124, '① 얇은 칩 준비'));
+          // ② 정렬
+          o += pvdG(f, ['a'], tcbHead('tc1', 298, 52, 60) + tcbDie('tc1', 274, 52, 48, 8) + tcbBumps(274, 60, 48, 5, { cu: 4, sol: 2.6 })
+            + pvdR(318, 74, 44, 14, 'url(#tc1Mt)', { rx: 3 }) + pvdL('M318 81 H298 M298 81 V68 M298 81 V92', { c: '#a78bfa', dash: '3 2', sw: 1.4, so: 1 })
+            + tcbPads(274, 96, 48, 5, 4) + tcbDie('tc1', 268, 100, 60, 9) + ecB(298, 124, '② 집어서 정렬'));
+          // ③ 접합
+          o += pvdG(f, ['b'], tcbDown(298, 156, 176) + tcbHead('tc1', 298, 204, 60, true) + tcbDie('tc1', 274, 204, 48, 8) + tcbBumps(274, 212, 48, 5, { cu: 4, sol: 3 })
+            + tcbPads(274, 221, 48, 5, 4) + tcbDie('tc1', 268, 225, 60, 9) + tcbHeat(254, 214) + tcbHeat(342, 214) + ecB(298, 252, '③ 열·압력 접합'));
+          // ④ 적층
+          let st = '';
+          for (let i = 0; i < 8; i++) st += tcbDie('tc1', 76, 219 - i * 9, 52, 6.4) + [0, 1, 2, 3, 4, 5].map((k) => ecC(81 + k * 8.4, 226.8 - i * 9, 1.7, '#d97706')).join('');
+          o += pvdG(f, ['s'], st + pvdR(66, 228, 72, 11, 'url(#tc1Mt)', { rx: 2 }) + ecS(146, 237, '베이스', 'start') + ecB(102, 252, '④ 여러 단 적층'));
+          o += dgArrow(178, 72, 244, 72) + dgArrow(298, 132, 298, 150) + dgArrow(244, 212, 160, 212);
+          return dgSvg('TC 본딩의 흐름: ' + s.label, o, '0 14 400 248');
+        }
+      },
+      // ---------- 2. 접합 방식 비교 ----------
+      'tcb-types': {
+        title: '접합 방식 비교',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 비교', desc: '여러 칩을 한꺼번에 녹일지, 한 개씩 눌러 녹일지, 빈틈을 언제 채울지, 범프를 쓸지에 따라 방식이 갈린다.' },
+          { id: 'mr', label: '매스 리플로', focus: ['mr'], desc: '칩을 올려 둔 기판째 오븐을 지나며 모두 함께 녹인다. 빠르지만 얇거나 큰 칩은 휘어 범프가 떨어질 수 있다.' },
+          { id: 'ncf', label: 'TC-NCF', focus: ['nc'], desc: '필름을 미리 붙인 칩을 한 개씩 눌러 가열한다. 접합과 빈틈 채움이 한 번에 끝난다.' },
+          { id: 'muf', label: 'MR-MUF', focus: ['mu'], desc: '칩을 가볍게 붙여 모두 쌓은 뒤 한 번에 녹이고, 빈틈과 바깥을 몰딩 재료로 함께 채운다.' },
+          { id: 'hb', label: '하이브리드 본딩', focus: ['hb'], desc: '범프 없이 평평하게 갈아 낸 구리와 산화막 면을 직접 맞붙인다. 간격을 가장 좁힐 수 있지만 표면 청정이 매우 까다롭다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc2');
+          const box = (x, y) => pvdR(x, y, 188, 140, 'rgba(148,163,184,.05)', { rx: 10, so: .28, sw: 1 });
+          // 매스 리플로
+          o += pvdG(f, ['mr'], box(8, 14) + pvdR(24, 30, 156, 14, '#fb7185', { rx: 4, so: .5 }) + [44, 74, 104, 134, 162].map((x) => tcbHeat(x, 66)).join('')
+            + [34, 84, 134].map((x) => tcbDie('tc2', x, 80, 36, 9) + tcbBumps(x, 89, 36, 4, { cu: 4, sol: 2.8 })).join('') + tcbDie('tc2', 24, 99, 156, 9)
+            + ecB(102, 128, '매스 리플로(MR)') + ecS(102, 143, '모두 함께 녹임'));
+          // TC-NCF
+          o += pvdG(f, ['nc'], box(204, 14) + tcbDown(298, 20, 36) + tcbHead('tc2', 298, 64, 76, true) + tcbDie('tc2', 268, 64, 60, 9) + pvdR(268, 73, 60, 10, TCB_FILM, { so: .4, sw: .6 }) + tcbBumps(268, 73, 60, 6, { cu: 5, sol: 3 })
+            + tcbDie('tc2', 262, 87, 72, 8) + tcbDie('tc2', 262, 99, 72, 9) + ecB(298, 128, 'TC-NCF') + ecS(298, 143, '한 단씩 눌러 접합'));
+          // MR-MUF
+          o += pvdG(f, ['mu'], box(8, 164) + `<path d="M56 246 V184 q0 -8 8 -8 H140 q8 0 8 8 V246 z" fill="rgba(51,65,85,.38)" stroke="currentColor" stroke-opacity=".55"/>`
+            + [0, 1, 2, 3].map((i) => tcbDie('tc2', 70, 186 + i * 15, 64, 8) + [0, 1, 2, 3, 4, 5, 6].map((k) => ecC(75 + k * 9, 197.5 + i * 15, 2.2, TCB_SOL)).join('')).join('')
+            + tcbDie('tc2', 40, 246, 124, 9) + pvdL('M24 224 H50', { c: '#38bdf8', sw: 2.4, so: 1 }) + '<path d="M56 224 l-8 -4.5 v9 z" fill="#38bdf8"/>'
+            + ecB(102, 272, 'MR-MUF') + ecS(102, 287, '쌓고 한 번에 녹여 채움'));
+          // 하이브리드
+          const pads = (y) => [0, 1, 2, 3, 4, 5, 6].map((k) => pvdR(250 + k * 14.5, y, 7, 11, TCB_CU, { sw: .5 })).join('');
+          o += pvdG(f, ['hb'], box(204, 164) + tcbDie('tc2', 240, 182, 116, 14) + pvdR(240, 196, 116, 17, 'url(#tc2Ox)', { sw: .8 }) + pads(202) + pvdR(240, 213, 116, 17, 'url(#tc2Ox)', { sw: .8 }) + pads(213) + tcbDie('tc2', 240, 230, 116, 14)
+            + pvdL('M232 213 H364', { c: '#a855f7', dash: '4 3', sw: 1.4, so: 1 }) + ecS(372, 216, '접합면', 'middle').replace('x="372"', 'x="378"')
+            + ecB(298, 272, '하이브리드 본딩') + ecS(298, 287, '범프 없이 직접 접합'));
+          return dgSvg('접합 방식 비교: ' + s.label, o, '0 8 400 304');
+        }
+      },
+      // ---------- 3. 접합 순서 ----------
+      'tcb-cycle': {
+        title: '칩 한 개의 접합 순서',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순서', desc: '칩 하나를 접합할 때마다 이 여섯 동작을 되풀이한다. 앞의 셋은 위치를, 뒤의 셋은 접합 품질을 좌우한다.' },
+          { id: 'eject', label: '① 떼어 내기', focus: ['c1'], desc: '테이프 아래의 이젝터 핀이 칩을 밀어 올리고, 위에서 진공 콜릿이 집는다.' },
+          { id: 'flip', label: '② 뒤집어 넘기기', focus: ['c2'], desc: '플립 유닛이 칩을 뒤집어 범프가 아래를 보게 한 뒤 본딩 헤드에 넘긴다.' },
+          { id: 'align', label: '③ 정렬', focus: ['c3'], desc: '위아래를 동시에 보는 광학계가 칩과 아래 면의 표식을 읽고, 위치와 회전을 보정한다.' },
+          { id: 'touch', label: '④ 접촉', focus: ['c4'], desc: '천천히 내려가 힘 센서로 닿는 순간을 감지하고, 정한 힘까지 올린다.' },
+          { id: 'press', label: '⑤ 가열·압착', focus: ['c5'], desc: '빠르게 가열해 솔더를 녹인다. 녹는 순간부터는 힘 대신 높이를 붙잡는다.' },
+          { id: 'cool', label: '⑥ 냉각·분리', focus: ['c6'], desc: '녹는점 아래로 식힌 뒤 진공을 풀고 헤드를 올린다. 다음 칩으로 넘어간다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc3');
+          const box = (i) => { const x = 6 + (i % 3) * 131, y = 14 + Math.floor(i / 3) * 142; return [x, y, pvdR(x, y, 126, 134, 'rgba(148,163,184,.05)', { rx: 9, so: .28, sw: 1 })]; };
+          const cell = (i, g, cap, draw) => { const [x, y, b] = box(i); return pvdG(f, [g], b + draw(x + 63, y) + ecB(x + 63, y + 124, cap)); };
+          o += cell(0, 'c1', '① 떼어 내기', (cx, y) => pvdR(cx - 52, y + 78, 104, 6, '#38bdf8', { sw: .6 }) + tcbDie('tc3', cx - 48, y + 70, 28, 8) + tcbDie('tc3', cx + 20, y + 70, 28, 8) + tcbDie('tc3', cx - 15, y + 56, 30, 8)
+            + pvdR(cx - 11, y + 28, 22, 22, 'url(#tc3Mt)', { rx: 3 }) + pvdR(cx - 13, y + 50, 26, 6, '#475569') + pvdL(`M${cx - 6} ${y + 104} V${y + 80} M${cx + 6} ${y + 104} V${y + 80}`, { sw: 2.6, so: .85 }) + pvdR(cx - 18, y + 100, 36, 10, 'url(#tc3Mt)', { rx: 2 }) + tcbDown(cx + 34, y + 40, y + 20).replace(/<path d="M[^"]*l-4.5 -7 h9 z"[^>]*>/, `<path d="M${cx + 34} ${y + 18} l-4.5 7 h9 z" fill="#38bdf8"/>`));
+          o += cell(1, 'c2', '② 뒤집어 넘기기', (cx, y) => ecC(cx - 12, y + 76, 9, '#94a3b8', .8) + pvdL(`M${cx - 12} ${y + 76} L${cx - 40} ${y + 90} M${cx - 12} ${y + 76} L${cx + 22} ${y + 56}`, { sw: 5, so: .5 }) + tcbDie('tc3', cx + 8, y + 44, 32, 8) + tcbBumps(cx + 8, y + 52, 32, 3, { cu: 3, sol: 2 })
+            + pvdL(`M${cx - 38} ${y + 70} C${cx - 38} ${y + 36} ${cx - 8} ${y + 26} ${cx + 6} ${y + 34}`, { c: '#38bdf8', sw: 2, so: 1, dash: '4 3' }) + `<path d="M${cx + 12} ${y + 38} l-9.5 -0.5 l4.5 -7.5 z" fill="#38bdf8"/>` + tcbHead('tc3', cx + 24, y + 32, 40));
+          o += cell(2, 'c3', '③ 위아래 정렬', (cx, y) => tcbHead('tc3', cx - 8, y + 34, 54) + tcbDie('tc3', cx - 30, y + 34, 44, 7) + tcbBumps(cx - 30, y + 41, 44, 4, { cu: 3, sol: 2 })
+            + pvdR(cx + 10, y + 58, 44, 18, 'url(#tc3Mt)', { rx: 3 }) + pvdL(`M${cx + 10} ${y + 67} H${cx - 8} M${cx - 8} ${y + 67} V${y + 52} M${cx - 8} ${y + 67} V${y + 84}`, { c: '#a78bfa', dash: '3 2', sw: 1.5, so: 1 })
+            + tcbPads(cx - 30, y + 88, 44, 4, 4) + tcbDie('tc3', cx - 38, y + 92, 60, 8) + ecC(cx - 8, y + 67, 3, '#a78bfa'));
+          const joint = (cx, y, drop, sol) => tcbDie('tc3', cx - 24, y + drop, 48, 8) + tcbBumps(cx - 24, y + drop + 8, 48, 4, { cu: 4, sol }) ;
+          o += cell(3, 'c4', '④ 접촉', (cx, y) => tcbDown(cx - 44, y + 34, y + 62) + tcbHead('tc3', cx, y + 68, 58) + joint(cx, y, 68, 3) + tcbPads(cx - 24, y + 82, 48, 4, 5) + tcbDie('tc3', cx - 34, y + 87, 68, 10) + ecS(cx + 46, y + 56, '힘'));
+          o += cell(4, 'c5', '⑤ 가열·압착', (cx, y) => tcbDown(cx, y + 14, y + 40) + tcbHead('tc3', cx, y + 70, 58, true) + joint(cx, y, 70, 2.2) + tcbPads(cx - 24, y + 83, 48, 4, 4) + tcbDie('tc3', cx - 34, y + 87, 68, 10) + tcbHeat(cx - 40, y + 76) + tcbHeat(cx + 40, y + 76));
+          o += cell(5, 'c6', '⑥ 냉각·분리', (cx, y) => tcbHead('tc3', cx, y + 46, 58) + pvdL(`M${cx - 44} ${y + 62} V${y + 34}`, { c: '#38bdf8', sw: 2.4, so: 1 }) + `<path d="M${cx - 44} ${y + 28} l-4.5 8 h9 z" fill="#38bdf8"/>` + joint(cx, y, 70, 2.2) + tcbPads(cx - 24, y + 83, 48, 4, 4) + tcbDie('tc3', cx - 34, y + 87, 68, 10)
+            + [[-18, 60], [0, 56], [18, 60]].map(([dx, dy]) => pvdL(`M${cx + dx} ${y + dy - 5} v10 M${cx + dx - 4.3} ${y + dy - 2.5} l8.6 5 M${cx + dx + 4.3} ${y + dy - 2.5} l-8.6 5`, { c: '#38bdf8', sw: 1.2, so: 1 })).join(''));
+          return dgSvg('접합 순서: ' + s.label, o, '0 8 400 290');
+        }
+      },
+      // ---------- 4. 장비 단면 ----------
+      'tcb-tool': {
+        title: 'TC 본더 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '왼쪽에서 칩을 공급하고 오른쪽에서 접합한다. 플립 유닛이 둘 사이를 잇고, 무거운 석정반 위에서 헤드가 정밀하게 움직인다. 번호는 본문의 부품표와 같다.' },
+          { id: 'supply', label: '칩 공급', focus: ['su'], desc: '웨이퍼 테이블이 다음 칩을 이젝터 위로 옮기면, 이젝터가 밀어 올리고 플립 유닛이 집어 뒤집는다.' },
+          { id: 'head', label: '본딩 헤드', focus: ['hd'], desc: '위에서부터 승강축, 기울기 조정 기구, 힘 센서, 냉각 유로, 히터, 본딩 툴이 겹쳐 있다. 온도·힘·평행도가 모두 여기서 정해진다.' },
+          { id: 'align', label: '정렬 카메라', focus: ['al'], desc: '접합 직전에 칩과 아래 면 사이로 들어가 위아래를 함께 보고, 접합할 때는 옆으로 빠진다.' },
+          { id: 'stage', label: '스테이지·구동', focus: ['st'], desc: '본드 스테이지는 아래 칩을 진공으로 잡고 미리 데운다. 갠트리와 석정반이 위치의 반복성을 책임지고, 로더가 기판을 드나든다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('tc4');
+          o += pvdR(8, 22, 384, 306, 'rgba(148,163,184,.06)', { rx: 10, so: .4 });
+          // 석정반·갠트리
+          o += pvdG(f, ['st'], pvdR(18, 296, 364, 24, 'rgba(100,116,139,.4)', { rx: 4 }) + pvdR(120, 42, 264, 18, 'url(#tc4Mt)', { rx: 3 }) + pvdR(368, 60, 14, 236, 'url(#tc4Mt)') + pvdL('M128 46 H376', { so: .5, sw: 2 }));
+          // 웨이퍼 테이블 + 테이프 + 다이
+          o += pvdG(f, ['su'], pvdR(24, 252, 14, 44, 'url(#tc4Mt)') + pvdR(116, 252, 14, 44, 'url(#tc4Mt)') + pvdR(20, 244, 22, 8, '#475569') + pvdR(112, 244, 22, 8, '#475569') + pvdR(38, 244, 78, 4, '#38bdf8', { sw: .5 })
+            + [0, 1, 3].map((i) => tcbDie('tc4', 41 + i * 18, 238, 16, 6)).join('') + tcbDie('tc4', 77, 226, 16, 6));
+          // 이젝터
+          o += pvdG(f, ['su'], pvdR(71, 268, 28, 28, 'url(#tc4Mt)', { rx: 3 }) + pvdL('M80 268 V248 M90 268 V248', { sw: 2.4, so: .85 }));
+          // 플립 유닛
+          o += pvdG(f, ['su'], pvdR(140, 232, 14, 64, 'url(#tc4Mt)') + ecC(147, 222, 12, '#94a3b8', .85) + pvdL('M147 222 L95 214', { sw: 6, so: .5 }) + pvdR(78, 211, 17, 8, '#475569') + pvdL('M147 222 L180 196', { sw: 6, so: .25, dash: '5 4' })
+            + pvdL('M106 196 C122 170 152 166 174 180', { c: '#38bdf8', sw: 1.8, so: 1, dash: '4 3' }) + '<path d="M180 185 l-10 -1 l5 -8 z" fill="#38bdf8"/>');
+          // 본딩 헤드
+          const hx = 262;
+          o += pvdG(f, ['hd'], pvdR(hx - 20, 60, 40, 42, 'url(#tc4Mt)', { rx: 4 }) + pvdL(`M${hx} 66 V98`, { so: .5, dash: '3 3' }) + pvdR(hx - 9, 102, 18, 22, 'url(#tc4Mt)')
+            + pvdR(hx - 26, 124, 52, 10, '#64748b', { rx: 4 }) + pvdR(hx - 16, 134, 32, 10, '#a78bfa', { rx: 2 }) + pvdR(hx - 28, 144, 56, 11, '#38bdf8', { rx: 2, so: .6 }) + pvdR(hx - 28, 155, 56, 9, '#fb7185', { so: .6 }) + pvdR(hx - 24, 164, 48, 7, '#475569') + tcbDie('tc4', hx - 20, 171, 40, 5) + tcbBumps(hx - 20, 176, 40, 5, { cu: 3, sol: 2 }));
+          if (hot(['hd'])) o += dgArrow(hx + 42, 112, hx + 42, 146) + [hx - 12, hx + 12].map((x) => tcbHeat(x, 200)).join('');
+          // 정렬 카메라
+          o += pvdG(f, ['al'], pvdR(296, 198, 52, 24, 'url(#tc4Mt)', { rx: 4 }) + pvdR(348, 204, 20, 12, 'url(#tc4Mt)') + ecC(308, 210, 6, '#a78bfa', .8) + pvdL(`M302 210 H${hx} M${hx} 210 V188 M${hx} 210 V238`, { c: '#a78bfa', dash: '3 3', so: 1, sw: 1.5 }));
+          // 본드 스테이지
+          o += pvdG(f, ['st'], tcbPads(hx - 20, 242, 40, 5, 4) + tcbDie('tc4', hx - 24, 246, 48, 7) + pvdR(hx - 38, 253, 76, 12, 'url(#tc4Mt)') + pvdR(hx - 38, 265, 76, 8, '#fb923c', { so: .6 }) + pvdR(hx - 48, 273, 96, 23, 'url(#tc4Mt)', { rx: 3 }));
+          // 로더
+          o += pvdG(f, ['st'], pvdR(322, 244, 38, 52, 'rgba(148,163,184,.2)', { rx: 4, so: .85 }) + [0, 1, 2, 3].map((i) => pvdR(327, 252 + i * 11, 28, 3.4, '#34d399', { sw: .4 })).join('') + pvdL('M322 256 H304', { sw: 2, so: .7, dash: '3 3' }));
+          const call = (g, n, c, mx, my, px, py, t, tx, ty, a) => pvdG(f, g, pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + ecC(px, py, 2, 'currentColor', .7) + pvdNum(mx, my, n, c) + pvdTx(tx, ty, t, { a: a || 'start', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+          o += call(['su'], '1', '#38bdf8', 34, 180, 44, 240, '웨이퍼 테이블', 20, 164);
+          o += call(['su'], '2', '#fb923c', 44, 280, 71, 280, '이젝터', 58, 312, 'middle').replace('x="58" y="312"', 'x="68" y="312"');
+          o += call(['su'], '3', '#34d399', 128, 150, 142, 213, '플립 유닛', 128, 136, 'middle');
+          o += call(['hd'], '4', '#fb7185', 180, 112, 234, 158, '본딩 헤드', 180, 98, 'middle');
+          o += call(['al'], '5', '#a78bfa', 330, 160, 322, 198, '정렬 카메라', 332, 146, 'middle');
+          o += call(['st'], '6', '#facc15', 186, 268, 226, 262, '본드 스테이지', 172, 290, 'middle');
+          o += call(['st'], '7', '#94a3b8', 340, 82, 340, 58, '갠트리·석정반', 330, 86, 'end');
+          o += call(['st'], '8', '#34d399', 344, 232, 342, 246, '로더', 330, 236, 'end');
+          return dgSvg('TC 본더 단면: ' + s.label, o, '0 16 400 316');
+        }
+      },
+      // ---------- 5. 솔더 접합 ----------
+      'tcb-joint': {
+        title: '마이크로 범프가 접합되는 과정',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 과정', desc: '필름을 밀어내며 닿고, 솔더가 녹아 아래 패드에 퍼진 뒤, 식으면서 경계에 금속간 화합물이 남는다.' },
+          { id: 'approach', label: '① 접근', focus: ['j1'], desc: '구리 기둥 끝의 니켈 층과 솔더 캡이 아래 패드를 향해 내려간다. 필름은 아직 칩에 붙어 있다.' },
+          { id: 'contact', label: '② 접촉', focus: ['j2'], desc: '데워진 필름이 묽어지며 범프 끝에서 옆으로 밀려나고, 솔더가 패드에 닿는다.' },
+          { id: 'melt', label: '③ 용융·젖음', focus: ['j3'], desc: '녹는점을 넘으면 솔더가 녹아 산화막이 제거된 패드 위로 퍼진다. 이때 높이가 접합 두께를 정한다.' },
+          { id: 'cool', label: '④ 냉각', focus: ['j4'], desc: '솔더가 굳고, 구리·니켈과 만난 경계에 얇은 금속간 화합물(보라색)이 생긴다. 필름은 굳어 틈을 지킨다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc5');
+          const cell = (g, x, y, stage, cap) => pvdG(f, [g], tcbJointPanel('tc5', x, y, stage) + ecB(x + 91, y + 142, cap));
+          o += cell('j1', 10, 8, 'approach', '① 접근') + cell('j2', 208, 8, 'contact', '② 접촉: 필름이 밀려남') + cell('j3', 10, 166, 'melt', '③ 용융·젖음') + cell('j4', 208, 166, 'cool', '④ 냉각: 화합물 형성');
+          const key = (x, c, t) => `<rect x="${x}" y="321" width="10" height="10" rx="2" fill="${c}" stroke="currentColor" stroke-opacity=".5" stroke-width=".7"/>` + pvdTx(x + 14, 330, t, { st: 'font-size:9.5px;opacity:.9' });
+          o += key(12, TCB_CU, '구리') + key(76, TCB_NI, '니켈') + key(140, TCB_SOL, '솔더') + key(212, 'rgba(52,211,153,.55)', '필름(NCF)') + key(304, '#a855f7', '화합물(IMC)');
+          return dgSvg('범프 접합: ' + s.label, o, '0 8 400 328');
+        }
+      },
+      // ---------- 6. 온도·힘·높이 프로파일 ----------
+      'tcb-profile': {
+        title: '접합 프로파일: 온도·힘·높이',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 곡선', desc: '위에서부터 헤드 온도, 누르는 힘, 칩 높이다. 시간 축을 맞춰 보면 녹는 순간에 높이가 내려앉고 제어 방식이 바뀌는 것이 보인다. 모양은 원리를 보이기 위한 예시다.' },
+          { id: 'temp', label: '온도', focus: ['t'], desc: '대기 온도에서 접촉한 뒤 빠르게 올려 녹는점 위에서 잠시 머물고, 녹는점 아래로 식힌 다음 분리한다.' },
+          { id: 'force', label: '힘', focus: ['f'], desc: '접촉을 감지하면 힘을 올려 유지한다. 솔더가 녹으면 저항이 사라지므로 힘 대신 높이를 붙잡는다.' },
+          { id: 'height', label: '높이', focus: ['h'], desc: '접근하며 내려오다 접촉에서 멈추고, 녹는 순간 조금 더 내려가 접합 두께가 정해진다. 그 높이를 식을 때까지 지킨다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc6');
+          const X = [58, 104, 146, 206, 278, 336, 386];
+          o += pvdR(X[3], 30, X[4] - X[3], 264, 'rgba(251,113,133,.09)', { so: .001 });
+          X.forEach((x) => { o += pvdL(`M${x} 30 V294`, { dash: '2 4', so: .28, sw: 1 }); });
+          ['①', '②', '③', '④', '⑤', '⑥'].forEach((t, i) => { o += pvdTx((X[i] + X[i + 1]) / 2, 25, t, { a: 'middle', st: 'font-size:11px;font-weight:800;opacity:.9' }); });
+          const axis = (y1, y2) => pvdL(`M58 ${y1} V${y2} H386`, { so: .55, sw: 1.1 });
+          // 온도
+          o += pvdG(f, ['t'], axis(36, 128) + pvdL('M58 70 H386', { c: '#fbbf24', dash: '5 4', so: .95 }) + pvdTx(62, 65, '녹는점 ≈ 217~221 ℃', { st: 'font-size:9px;font-weight:700;fill:#d97706;opacity:1' })
+            + pvdL('M58 106 H146 C164 104 188 48 206 46 H278 C298 48 314 100 336 106 H386', { c: '#f87171', sw: 2.6, so: 1 }) + pvdTx(8, 78, '온도(℃)', { st: 'font-size:10px;font-weight:800;opacity:1' }) + pvdTx(62, 120, '대기 온도', { st: 'font-size:9px;opacity:.8' }));
+          // 힘
+          o += pvdG(f, ['f'], axis(142, 210) + pvdL('M58 208 H108 C122 207 128 164 144 162 H206 C214 162 214 182 224 184 H336 C342 186 344 208 350 208 H386', { c: '#38bdf8', sw: 2.6, so: 1 }) + pvdTx(8, 180, '힘(N)', { st: 'font-size:10px;font-weight:800;opacity:1' })
+            + pvdTx(175, 156, '힘 제어', { a: 'middle', st: 'font-size:9px;font-weight:700;fill:#0ea5e9;opacity:1' }) + pvdTx(272, 178, '높이 제어', { a: 'middle', st: 'font-size:9px;font-weight:700;fill:#0ea5e9;opacity:1' }));
+          // 높이
+          o += pvdG(f, ['h'], axis(224, 294) + pvdL('M58 230 L104 262 H206 C214 262 214 280 224 280 H336 L386 232', { c: '#34d399', sw: 2.6, so: 1 }) + pvdTx(8, 262, '칩 높이', { st: 'font-size:10px;font-weight:800;opacity:1' })
+            + pvdTx(232, 273, '녹으며 내려앉음', { st: 'font-size:9px;font-weight:700;fill:#10b981;opacity:1' }) + pvdL('M386 232 L378 236', { c: '#34d399', so: 1 }));
+          o += pvdTx(386, 308, '시간 →', { a: 'end', st: 'font-size:9.5px;opacity:.8' });
+          o += pvdTx(8, 326, '① 접근  ② 접촉  ③ 승온', { st: 'font-size:10px;font-weight:700;opacity:.92' }) + pvdTx(212, 326, '④ 용융·유지  ⑤ 냉각  ⑥ 분리', { st: 'font-size:10px;font-weight:700;opacity:.92' });
+          return dgSvg('접합 프로파일: ' + s.label, o, '0 12 400 322');
+        }
+      },
+      // ---------- 7. 정렬·평행도 ----------
+      'tcb-align': {
+        title: '정렬 오차와 기울기',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 가지 오차', desc: '옆으로 밀린 것, 돌아간 것, 기울어진 것은 원인과 고치는 방법이 다르다.' },
+          { id: 'shift', label: '옆 어긋남', focus: ['s'], desc: '범프 중심이 패드와 어긋나면 닿는 넓이가 줄고, 심하면 옆 범프에 닿는다. 카메라 보정과 접촉 때의 미끄러짐을 본다.' },
+          { id: 'rot', label: '회전', focus: ['r'], desc: '같은 각도라도 중심에서 먼 가장자리일수록 크게 어긋난다. 양 끝의 표식 오차가 서로 반대면 회전이다.' },
+          { id: 'tilt', label: '기울기', focus: ['t'], desc: '툴과 스테이지가 평행하지 않으면 한쪽은 눌려 번지고 반대쪽은 닿지 않는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc7');
+          const box = (x) => pvdR(x, 14, 126, 190, 'rgba(148,163,184,.05)', { rx: 9, so: .28, sw: 1 });
+          // 옆 어긋남
+          o += pvdG(f, ['s'], box(6) + tcbDie('tc7', 28, 62, 96, 20) + tcbBumps(28, 82, 96, 4, { cu: 12, sol: 7, bw: 12 }) + tcbPads(15, 101, 96, 4, 10) + tcbDie('tc7', 15, 111, 96, 20)
+            + pvdL('M40 142 V154 M27 142 V154 M27 148 H40', { c: '#f87171', sw: 1.6, so: 1 }) + ecS(70, 152, 'Δx', 'start') + ecB(69, 180, '옆 어긋남') + ecS(69, 195, '위치(x, y)'));
+          // 회전 (위에서 본 모습)
+          let marks = '';
+          [[-30, -30], [30, -30], [-30, 30], [30, 30]].forEach(([dx, dy]) => { marks += `<circle cx="${200 + dx}" cy="${96 + dy}" r="4" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="1.2"/>`; const a = 11 * Math.PI / 180; marks += ecC((200 + dx * Math.cos(a) - dy * Math.sin(a)).toFixed(1), (96 + dx * Math.sin(a) + dy * Math.cos(a)).toFixed(1), 3, '#f87171'); });
+          o += pvdG(f, ['r'], box(137) + pvdR(160, 56, 80, 80, 'none', { so: .8, dash: '4 3' }) + `<rect x="160" y="56" width="80" height="80" transform="rotate(11 200 96)" style="fill:rgba(148,163,184,.22);stroke:#f87171;stroke-width:1.6"/>` + marks
+            + pvdL('M200 38 A58 58 0 0 1 222 43', { c: '#f87171', sw: 1.8, so: 1 }) + '<path d="M227 45 l-9.5 1 l4 -8 z" fill="#f87171"/>' + ecS(210, 32, 'θ', 'middle') + ecS(200, 154, '위에서 본 모습') + ecB(200, 180, '회전') + ecS(200, 195, '각도(θ)'));
+          // 기울기
+          o += pvdG(f, ['t'], box(268) + `<g transform="rotate(7 331 80)">` + pvdR(281, 56, 100, 12, '#475569') + tcbDie('tc7', 284, 68, 94, 14) + tcbBumps(284, 82, 94, 5, { cu: 9, sol: 5, bw: 9 }) + '</g>'
+            + tcbPads(284, 103, 94, 5, 8) + tcbDie('tc7', 281, 111, 100, 20)
+            + ecS(288, 146, '뜸', 'middle') + pvdL('M290 136 V103', { c: '#f87171', dash: '3 3', so: .8 }) + ecS(372, 146, '눌려 번짐', 'middle')
+            + ecS(331, 162, 'Δh ≈ L × θ') + ecB(331, 180, '기울기') + ecS(331, 195, '평행도'));
+          return dgSvg('정렬 오차: ' + s.label, o, '0 8 400 202');
+        }
+      },
+      // ---------- 8. 적층의 열과 휨 ----------
+      'tcb-stack': {
+        title: '적층할 때의 열 흐름과 휨',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '열은 헤드에서 아래 칩들을 지나 스테이지로 빠진다. 단이 늘면 접합되는 곳의 온도가 달라지고, 얇은 칩은 휘어 틈이 생긴다.' },
+          { id: 'heat', label: '열 흐름', focus: ['h'], desc: '접합부 온도는 헤드와 스테이지 사이에서 위아래 열저항의 비로 정해진다. 설정 온도가 같아도 몇 단째인지에 따라 달라진다.' },
+          { id: 'lower', label: '아래 층 재가열', focus: ['l'], desc: '위층을 접합할 때마다 아래 접합부도 다시 데워진다. 첫 단일수록 열을 여러 번 받아 화합물이 두꺼워진다.' },
+          { id: 'warp', label: '칩 휨', focus: ['w'], desc: '휜 칩은 가운데만 먼저 닿고 가장자리가 뜬다. 헤드가 평평하게 잡아 누른 채 식혀야 한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc8');
+          const cols = ['#ef4444', '#f97316', '#fb923c', '#fbbf24', '#facc15', '#a3e635'];
+          o += pvdG(f, ['h'], pvdR(54, 24, 112, 16, '#fb7185', { rx: 4 }) + pvdTx(110, 35.5, '본딩 헤드', { a: 'middle', st: 'font-size:9.5px;font-weight:800;opacity:1;fill:#0b1220' })
+            + pvdL('M36 40 V236', { c: '#f87171', sw: 3, so: .9 }) + '<path d="M36 246 l-6 -11 h12 z" fill="#f87171"/>' + pvdTx(21, 142, '열', { a: 'middle', st: 'font-size:10px;font-weight:800;fill:#f87171;opacity:1' }));
+          let st = '', low = '';
+          for (let i = 0; i < 6; i++) {
+            const y = 40 + i * 30;
+            st += tcbDie('tc8', 54, y, 112, 18);
+            let dots = ''; for (let k = 0; k < 8; k++) dots += `<ellipse cx="${61 + k * 14}" cy="${y + 24}" rx="4.6" ry="5.4" fill="${cols[i]}" stroke="currentColor" stroke-opacity=".5" stroke-width=".7"/>`;
+            low += dots;
+          }
+          o += pvdG(f, ['h', 'l'], st) + pvdG(f, ['h', 'l'], low);
+          o += pvdG(f, ['h'], pvdR(46, 220, 128, 16, 'url(#tc8Mt)') + pvdR(46, 236, 128, 14, '#fb923c', { so: .6 }) + pvdTx(110, 246.5, '스테이지(예열)', { a: 'middle', st: 'font-size:9.5px;font-weight:800;opacity:1;fill:#0b1220' }));
+          o += pvdG(f, ['h'], pvdL('M170 64 H182', { so: .8 }) + ecS(186, 67, '접합 중', 'start'));
+          o += pvdG(f, ['l'], pvdL('M170 100 h6 v116 h-6 M176 158 h6', { so: .8 }) + ecS(186, 155, '아래 층', 'start') + ecS(186, 169, '다시 데워짐', 'start'));
+          // 휨
+          o += pvdG(f, ['w'], pvdR(246, 24, 148, 226, 'rgba(148,163,184,.05)', { rx: 9, so: .28, sw: 1 })
+            + `<path d="M262 76 Q320 128 378 76 L378 90 Q320 142 262 90 z" fill="url(#tc8Si)" stroke="currentColor" stroke-opacity=".75"/>`
+            + [0, 1, 2, 3, 4, 5, 6].map((i) => { const t = (i + .5) / 7, x = 262 + 116 * t, y = 90 + 52 * 2 * t * (1 - t); return `<rect x="${(x - 4).toFixed(1)}" y="${(y - 1).toFixed(1)}" width="8" height="8" fill="${TCB_CU}"/><ellipse cx="${x.toFixed(1)}" cy="${(y + 9).toFixed(1)}" rx="5" ry="3.4" fill="${TCB_SOL}" stroke="currentColor" stroke-opacity=".55" stroke-width=".7"/>`; }).join('')
+            + tcbPads(262, 128, 116, 7, 8) + tcbDie('tc8', 258, 136, 124, 20)
+            + pvdL('M270 112 V126 M370 112 V126', { c: '#f87171', sw: 1.8, so: 1 }) + ecS(270, 172, '뜸') + ecS(370, 172, '뜸') + ecS(320, 172, '닿음') + ecB(320, 212, '휜 칩') + ecS(320, 228, '가장자리가 미접합'));
+          o += ecB(110, 272, '접합 중의 온도 분포') + ecS(110, 287, '(색 = 온도, 헤드 쪽이 높음)');
+          return dgSvg('적층의 열과 휨: ' + s.label, o, '0 16 400 278');
+        }
+      },
+      // ---------- 9. 접합 불량 ----------
+      'tcb-defects': {
+        title: '접합 불량의 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 보기', desc: '두 칩 사이 단면을 단순화해 그렸다. 겉에서는 대부분 보이지 않아 X선·초음파·단면 관찰로 찾는다.' },
+          { id: 'nonwet', label: '미접합', focus: ['d1'], desc: '솔더가 아래 패드에 퍼지지 못하고 둥글게 남았다. 온도·시간 부족, 산화, 필름이 먼저 굳은 경우를 본다.' },
+          { id: 'bridge', label: '브리지', focus: ['d2'], desc: '솔더가 옆으로 밀려 이웃 범프를 이었다. 과도한 힘, 과압착, 정렬 오차를 본다.' },
+          { id: 'void', label: '필름 보이드', focus: ['d3'], desc: '필름 속에 빈 구멍이 남았다. 빠른 승온·경화, 갇힌 공기, 흡습을 본다.' },
+          { id: 'particle', label: '입자 끼임', focus: ['d4'], desc: '필름 속 충전 입자가 솔더와 패드 사이에 남았다. 접촉할 때 필름이 충분히 밀려났는지 본다.' },
+          { id: 'offset', label: '칩 어긋남', focus: ['d5'], desc: '위아래 범프 중심이 맞지 않는다. 정렬 보정과 접촉 때의 미끄러짐을 본다.' },
+          { id: 'crack', label: '칩 균열', focus: ['d6'], desc: '칩 모서리에 금이 갔다. 이젝터 충격, 과도한 힘, 툴의 이물, 절단 손상을 본다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc9');
+          const cell = (g, i, kind, name) => { const x = 6 + (i % 3) * 131, y = 14 + Math.floor(i / 3) * 124; return pvdG(f, [g], pvdR(x, y, 126, 116, 'rgba(148,163,184,.05)', { rx: 9, so: .28, sw: 1 }) + tcbDefect('tc9', x + 3, y + 8, kind) + ecB(x + 63, y + 108, name)); };
+          o += cell('d1', 0, 'nonwet', '미접합') + cell('d2', 1, 'bridge', '브리지') + cell('d3', 2, 'void', '필름 보이드') + cell('d4', 3, 'particle', '입자 끼임') + cell('d5', 4, 'offset', '칩 어긋남') + cell('d6', 5, 'crack', '칩 균열');
+          return dgSvg('접합 불량: ' + s.label, o, '0 8 400 252');
         }
       },
     });
@@ -21767,7 +22129,7 @@
       eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 고쳐요', view: 'design', main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
     };
     // 장비 체험 ← 기초 이론: 이론 제목에 이 말이 들어 있으면 그 장비 체험을 이어 준다. 맞는 게 없으면 대분류(8대 공정 폴더) 기본값을 쓴다.
-    const EXP_LAB_TITLE = [[/이온 주입/, ['ion']], [/CMP|연마/, ['cmp']], [/세정|RCA/, ['wet']], [/ALD|원자층/, ['ald']], [/PECVD|플라즈마 CVD/, ['pecvd']], [/LPCVD|저압/, ['lpcvd']], [/CVD/, ['lpcvd', 'pecvd']], [/전해도금|ECP/, ['ecp']], [/PVD|스퍼터|배리어|시드/, ['pvd']], [/다마신/, ['pvd', 'ecp', 'cmp']], [/프로버|프로브|웨이퍼 테스트|EDS 테스트|EDS 공정/, ['probe']], [/결함 검사|리뷰 SEM/, ['insp']], [/계측|CD-?SEM/, ['met']], [/식각|에치|etch/i, ['etch']], [/노광|스캐너|감광|해상도|포토/, ['photo']], [/산화|퍼니스|Deal/, ['furn']]];
+    const EXP_LAB_TITLE = [[/TC 본|열압착|플립 ?칩|HBM/, ['tcb']], [/이온 주입/, ['ion']], [/CMP|연마/, ['cmp']], [/세정|RCA/, ['wet']], [/ALD|원자층/, ['ald']], [/PECVD|플라즈마 CVD/, ['pecvd']], [/LPCVD|저압/, ['lpcvd']], [/CVD/, ['lpcvd', 'pecvd']], [/전해도금|ECP/, ['ecp']], [/PVD|스퍼터|배리어|시드/, ['pvd']], [/다마신/, ['pvd', 'ecp', 'cmp']], [/프로버|프로브|웨이퍼 테스트|EDS 테스트|EDS 공정/, ['probe']], [/결함 검사|리뷰 SEM/, ['insp']], [/계측|CD-?SEM/, ['met']], [/식각|에치|etch/i, ['etch']], [/노광|스캐너|감광|해상도|포토/, ['photo']], [/산화|퍼니스|Deal/, ['furn']]];
     const EXP_LAB_SUBJ = { '2. 산화 공정 (Oxidation)': ['furn'], '3. 포토 공정 (Photo)': ['photo'], '4. 식각 공정 (Etching)': ['etch'], '6. 금속 배선 공정 (Metallization)': ['pvd', 'ecp'] };
     const expLabsFor = (t) => {
       if (!t || t.category === ADV_CAT) return [];
@@ -21838,6 +22200,7 @@
       ecp: { file: ['lab2d.js', 'ecp2d.js'], g: 'LAB_ECP', flat: true, title: 'ECP(전해도금) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'ECP 구리 전해도금 장비를 직접 조작해 보세요. 입수 방법·첨가제 보충·전류·회전·보조 음극·시간을 정하고, 웨이퍼를 홀더에 물려 약액에 담근 뒤 좁은 트렌치가 바닥부터 빈틈없이 차는지, 두께가 고른지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       probe: { file: ['lab2d.js', 'probe2d.js'], g: 'LAB_PROBE', flat: true, title: '프로버·테스터(웨이퍼 테스트) 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '웨이퍼 프로버와 테스터를 직접 조작해 보세요. 오버드라이브·동시 검사 수·탐침 세정 간격·열 안정 시간을 정하고, 카드를 결합해 정렬과 접촉 확인을 거쳐 다이 600개를 검사한 뒤 웨이퍼 맵과 자국을 판정해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       insp: { file: ['lab2d.js', 'insp2d.js'], g: 'LAB_INSP', flat: true, title: '결함 검사 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '광학 결함 검사 장비와 리뷰 SEM을 직접 조작해 보세요. 조명 방식·픽셀 크기·문턱값·리뷰 개수를 정하고, 웨이퍼를 정렬해 시험 검사와 전체 검사를 한 뒤 전자 현미경으로 결함의 정체를 확인해요. 2D 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
+      tcb: { file: ['lab2d.js', 'tcb2d.js'], g: 'LAB_TCB', flat: true, title: 'TC 본더 장비 체험', sub: '8. 패키징 공정 (Packaging)', desc: 'TC 본더를 직접 조작해 보세요. 헤드 온도·스테이지 온도·승온 속도·누르는 힘·유지 시간을 정하고, 카메라로 칩을 정렬해 시험 접합을 한 뒤 여러 단을 쌓아 X선과 단면으로 접합 상태를 확인해요. 2D 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       photo: { file: ['lab2d.js', 'photo2d.js'], g: 'LAB_PHOTO', flat: true, multi: true, title: '노광(스캐너) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '노광 장비(스캐너)를 직접 조작해 보세요. 광원·렌즈·노광량·초점·정렬을 정하고, 웨이퍼를 정렬하고 찍고 현상해서 선폭과 정렬 오차를 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
     };
     let labKind = (() => { try { return LABS[sessionStorage.getItem('labKind')] ? sessionStorage.getItem('labKind') : 'etch'; } catch (e) { return 'etch'; } })();
