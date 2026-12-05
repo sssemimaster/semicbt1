@@ -1092,6 +1092,24 @@
     "mins": 19
   },
   {
+    "id": "TH-2a6e0341",
+    "category": "심화 이론",
+    "subject": "장비 사용",
+    "title": "ECP(전해도금) 장비 사용 가이드",
+    "tags": [
+      "도금장비",
+      "ECP",
+      "전해도금",
+      "현장실무",
+      "트러블슈팅"
+    ],
+    "equip": "ECP (전해도금)",
+    "lab": "ecp",
+    "content": "해금하면 읽을 수 있는 심화 가이드입니다.",
+    "premium": true,
+    "mins": 23
+  },
+  {
     "id": "TH-851e3d9a",
     "category": "심화 이론",
     "subject": "장비 사용",
