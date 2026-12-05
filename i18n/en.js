@@ -16151,20 +16151,6 @@ Object.assign(window.I18N_EN, {
 });
 // '리뷰 {0}' 같은 짧은 틀은 다른 문장까지 삼키므로, 뒤가 숫자일 때만 바꾼다
 window.I18N_EN_RULES.push([/^(후보|리뷰|문턱값|픽셀) (\d[\d.,]*(?: nm)?)$/, function (m) { return { '후보': 'Cand.', '리뷰': 'Rev.', '문턱값': 'Threshold', '픽셀': 'Pixel' }[m[1]] + ' ' + m[2]; }]);
-/* 휴대폰 홈: 웨이퍼 오른쪽 오늘의 메뉴 */
-Object.assign(window.I18N_EN, {
-  "단어": "Terms",
-  "직무·심화": "Job · Adv.",
-  "오늘의 메뉴": "Today's menu",
-  "오늘의 직무·심화": "Today's job & advanced",
-  "틀린 문제가 생기면 여기서 복습해요": "Missed questions will show up here for review",
-  "복습 시작": "Start review",
-  "오답 노트 보기": "Open wrong-answer notes",
-  "모의고사 풀기": "Take a mock exam",
-  "단어 외우기": "Memorize terms",
-  "알람 대응·SPC·장비 조작을 직접 해 봐요": "Try alarm response, SPC and tool operation",
-  "직무 체험 하기": "Try job experience"
-});
 
 /* TC 본더 */
 Object.assign(window.I18N_EN, {
