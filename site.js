@@ -1140,7 +1140,7 @@
         { t: '이온 주입', d: '불순물을 넣어 전기가 통하는 영역을 만들어요', labs: [['ion', 'ION', '이온 주입 장비']] }] },
       { n: 2, c: 'cm-c2', t: '막 쌓고 배선 잇기', steps: [
         { t: '박막 증착', d: '절연막·반도체막을 얇게 쌓아요', labs: [['lpcvd', 'LPCVD', 'LPCVD 장비'], ['pecvd', 'PECVD', 'PECVD 장비'], ['ald', 'ALD', 'ALD 장비']] },
-        { t: '금속 배선', d: '금속막을 입혀 회로를 이어요', labs: [['pvd', 'PVD', 'PVD 장비']] },
+        { t: '금속 배선', d: '금속막을 입혀 회로를 이어요', labs: [['pvd', 'PVD', 'PVD 장비'], ['ecp', 'ECP', 'ECP 장비']] },
         { t: '평탄화', d: '울퉁불퉁한 표면을 평평하게 갈아요', labs: [['cmp', 'CMP', 'CMP 장비']] }] },
       { n: 3, c: 'cm-c3', t: '검사', steps: [
         { t: '계측', d: '만든 패턴이 설계대로인지 재요', labs: [['met', 'SEM', 'CD-SEM 계측 장비']] }] }];
@@ -4257,6 +4257,315 @@
           o += dgArrow(100, 150, 140, 150) + dgArrow(180, 150, 140, 150) + pvdTx(140, 142, '압축 응력', { a: 'middle', st: 'font-size:10px;opacity:.9;font-weight:700' });
           o += pvdTx(200, 226, '막 속 응력이 접착력보다 크면 가장자리부터 벗겨진다', { a: 'middle', st: 'font-size:10px;opacity:.85' });
           return dgSvg('불량 단면: ' + s.label, o, '0 80 400 168');
+        }
+      },
+    });
+
+    // ===== ECP(구리 전해도금) 장비 사용 가이드 전용 그림: 원리·다마신 흐름·장비 배치·도금 셀 단면·슈퍼필링·전류 파형·단자 효과·약액 순환·불량 =====
+    // ===== ECP 가이드용 그림 (pvd* 도우미를 같이 쓴다) =====
+    const ecDefs = (p) => pvdDefs(p) + `<defs>
+      <linearGradient id="${p}Sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".16"/><stop offset="1" stop-color="#2563eb" stop-opacity=".28"/></linearGradient>
+      <linearGradient id="${p}Ox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity=".38"/><stop offset="1" stop-color="#2dd4bf" stop-opacity=".26"/></linearGradient>
+    </defs>`;
+    const ecC = (x, y, r, fill, o = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" opacity="${o}"/>`;
+    const ecB = (x, y, t, c) => pvdTx(x, y, t, { a: 'middle', st: 'font-size:10px;font-weight:700;opacity:1' + (c ? ';fill:' + c : '') });
+    const ecS = (x, y, t, a = 'middle') => pvdTx(x, y, t, { a, st: 'font-size:9.5px;opacity:.78' });
+    const ecIon = (x, y) => `<circle cx="${x}" cy="${y}" r="6.2" fill="rgba(245,158,11,.2)" stroke="#f59e0b" stroke-width="1.5"/><text class="dg-t dg-lb" x="${x}" y="${y + 3}" text-anchor="middle" style="font-size:8px;fill:#f59e0b;font-weight:800">2+</text>`;
+    /* 홈(트렌치) 단면 하나: x 왼쪽 위 모서리, top 표면 높이, w 폭, d 깊이, f(u) = 깊이 u(0 입구~1 바닥)에서 한쪽 옆벽에 쌓인 두께, b = 바닥에서 차오른 높이, over = 표면 위 두께, mound = 홈 위 솟음 */
+    function ecTrench(p, x, top, w, d, o) {
+      const L = x - (o.pad || 26), R = x + w + (o.pad || 26), base = top + d, f = o.side || (() => 0), b = Math.min(d, o.bottom || 0), over = o.over || 0, m = o.mound || 0;
+      let s = `<path d="M${L} ${top} H${x} V${base} H${x + w} V${top} H${R} V${base + 20} H${L} Z" style="fill:url(#${p}Ox);stroke:currentColor;stroke-opacity:.55"/>`;
+      // 시드
+      s += `<path d="M${L} ${top} H${x} V${base} H${x + w} V${top} H${R}" fill="none" stroke="#b45309" stroke-width="2.2"/>`;
+      if (o.full) {
+        s += `<path d="M${L} ${top - over} H${x - 6} C${x + w * .2} ${top - over - m} ${x + w * .8} ${top - over - m} ${x + w + 6} ${top - over} H${R} V${top} H${x + w} V${base} H${x} V${top} H${L} Z" style="fill:url(#${p}Cu)"/>`;
+      } else {
+        const N = 10, pts = [], rpts = [], hb = base - b;
+        for (let i = 0; i <= N; i++) { const u = i / N, y = top + (hb - top) * u, t = Math.min(w / 2, f((y - top) / d)); pts.push(`${(x + t).toFixed(1)} ${y.toFixed(1)}`); rpts.unshift(`${(x + w - t).toFixed(1)} ${y.toFixed(1)}`); }
+        s += `<path d="M${L} ${top - over} H${x - 2} L${pts.join(' L')} L${rpts.join(' L')} L${x + w + 2} ${top - over} H${R} V${top} H${x + w} V${base} H${x} V${top} H${L} Z" style="fill:url(#${p}Cu)"/>`;
+      }
+      return s;
+    }
+
+    Object.assign(DIAGRAMS, {
+      // ---------- 1. 전해도금 원리 ----------
+      'ecp-principle': {
+        title: '전해도금: 구리 이온이 전자를 받아 쌓인다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 회로', desc: '황산구리 약액 속에 웨이퍼와 구리 양극을 마주 놓고 전원을 연결한다. 웨이퍼가 음극, 구리가 양극이다. 전자는 도선으로, 이온은 약액으로 움직여 회로가 이어진다. 진공도 플라즈마도 필요 없다.' },
+          { id: 'anode', label: '① 양극', focus: ['an'], desc: '양극에서는 구리가 전자를 내놓고 Cu²⁺ 이온이 되어 녹아 나온다. 석출로 줄어든 이온을 이렇게 보충한다. 녹지 않는 양극을 쓰는 장비는 구리를 약액에 따로 넣어 준다.' },
+          { id: 'ion', label: '② 이온 이동', focus: ['ion'], desc: 'Cu²⁺ 이온은 전기장과 약액의 흐름, 확산을 타고 웨이퍼 쪽으로 간다. 웨이퍼 바로 앞의 얇은 층에서는 확산이 공급을 맡는다. 그래서 흐름과 회전이 도금 속도의 한계를 정한다.' },
+          { id: 'cath', label: '③ 석출', focus: ['ca'], desc: '웨이퍼 표면에 닿은 Cu²⁺는 전자 2개를 받아 금속 구리가 된다. 흘린 전하량이 많을수록 구리가 많이 쌓인다. 전자는 얇은 시드층을 타고 가장자리에서 중심으로 흐른다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('ec1');
+          o += `<path d="M62 62 V232 Q62 244 74 244 H286 Q298 244 298 232 V62" fill="url(#ec1Sol)" stroke="currentColor" stroke-opacity=".6" stroke-width="1.6"/>`;
+          o += pvdG(f, ['ca'], pvdR(92, 74, 176, 11, 'url(#ec1Si)') + pvdR(92, 85, 176, 4, '#b45309', { sw: .5 }) + pvdR(92, 89, 176, 5, 'url(#ec1Cu)', { sw: .5 }) + ecB(180, 68, '웨이퍼 = 음극 (−)') + ecS(180, 108, '시드 위에 구리가 자란다')
+            + (hot(['ca']) ? [120, 180, 240].map(x => dgArrow(x, 126, x, 100)).join('') : ''));
+          o += pvdG(f, ['an'], pvdR(92, 214, 176, 18, 'url(#ec1Cu)') + ecB(180, 227, '구리 양극 (+)', '#1f2937') + (hot(['an']) ? [130, 180, 230].map(x => dgArrow(x, 210, x, 188)).join('') : ecS(180, 207, '구리가 녹아 나온다')));
+          o += pvdG(f, ['ion'], [[112, 140], [150, 176], [188, 134], [224, 168], [252, 142], [128, 190], [206, 188]].map(([x, y]) => ecIon(x, y)).join('') + [96, 138, 238, 268].map(x => (hot(['ion']) ? dgFlow(`M${x} 196 V120`) : '')).join('') + ecS(180, 158, 'Cu²⁺ 구리 이온'));
+          // 전원과 도선
+          o += pvdG(f, ['ca', 'an'], pvdR(326, 118, 52, 56, 'rgba(245,158,11,.18)', { rx: 7, so: .85 }) + ecB(352, 142, '전원') + ecS(352, 158, 'DC') + pvdL('M268 79 H352 V118', { c: '#38bdf8', sw: 2, so: .95 }) + pvdL('M268 223 H352 V174', { c: '#f87171', sw: 2, so: .95 })
+            + ecB(342, 110, '−', '#38bdf8') + ecB(342, 188, '+', '#f87171') + dgArrow(352, 108, 352, 92) + ecS(376, 74, 'e⁻') );
+          o += pvdTx(180, 264, hot(['an']) ? 'Cu → Cu²⁺ + 2e⁻' : hot(['ca']) ? 'Cu²⁺ + 2e⁻ → Cu' : '황산구리 약액', { a: 'middle', st: 'font-size:11px;font-weight:800;opacity:1' });
+          return dgSvg('전해도금 원리: ' + s.label, o, '0 48 400 226');
+        }
+      },
+      // ---------- 2. 듀얼 다마신 흐름 ----------
+      'ecp-flow': {
+        title: '구리 듀얼 다마신 흐름',
+        wide: true,
+        states: [
+          { id: 'etch', label: '① 홈 파기', desc: '절연막에 아래층과 이어지는 비아(좁은 구멍)와 배선이 될 트렌치(넓은 홈)를 판다. 두 모양을 이어서 파고 한 번에 채우기 때문에 듀얼 다마신이라 부른다.' },
+          { id: 'seed', label: '② 배리어·시드', desc: '구리가 절연막으로 번지지 않도록 배리어(Ta/TaN 계열)를 입히고, 그 위에 전류가 흐를 얇은 구리 시드를 PVD로 입힌다. 시드가 끊긴 곳은 도금이 자라지 못한다.' },
+          { id: 'plate', label: '③ 전해도금', desc: '약액 속에서 전류를 흘려 비아와 트렌치를 바닥부터 채우고, 표면 위로 오버버든을 더 쌓는다. 이 글의 주인공인 ECP 장비가 맡는 단계다.' },
+          { id: 'anneal', label: '④ 열처리', desc: '갓 도금한 구리의 작은 결정립을 크게 키운다. 면저항이 낮아지고 상태가 안정되어, 다음 CMP에서 제거 속도가 고르게 나온다.' },
+          { id: 'cmp', label: '⑤ CMP', desc: '홈 밖의 구리와 배리어를 갈아내면 홈 안에만 구리가 남는다. 이렇게 배선 한 층이 완성되고, 위에 절연막을 덮어 다음 층을 반복한다.' },
+        ],
+        svg(s) {
+          const k = ['etch', 'seed', 'plate', 'anneal', 'cmp'].indexOf(s.id);
+          let o = ecDefs('ec2');
+          const shape = 'M24 78 H110 V138 H176 V196 H216 V138 H290 V78 H376';
+          o += `<path d="${shape} V214 H24 Z" style="fill:url(#ec2Ox);stroke:currentColor;stroke-opacity:.6"/>`;
+          o += pvdR(24, 214, 352, 22, 'url(#ec2Si)') + pvdR(150, 214, 92, 22, 'url(#ec2Cu)') + ecS(88, 229, '아래층') + ecB(196, 229, '아래 배선', '#1f2937');
+          if (k === 1) o += `<path d="${shape}" fill="none" stroke="#2dd4bf" stroke-width="5"/><path d="${shape}" fill="none" stroke="#b45309" stroke-width="2" transform="translate(0 -3)"/>` + ecB(60, 62, '배리어 + 시드');
+          if (k === 2 || k === 3) { o += `<path d="M24 ${k === 2 ? 56 : 56} H112 C150 56 150 44 200 44 C250 44 250 56 288 56 H376 V78 H290 V138 H216 V196 H176 V138 H110 V78 H24 Z" style="fill:url(#ec2Cu);stroke:#b45309;stroke-width:1.4"/>` + `<path d="${shape}" fill="none" stroke="#2dd4bf" stroke-width="3"/>`; }
+          if (k === 4) { o += `<path d="M110 78 H290 V138 H216 V196 H176 V138 H110 Z" style="fill:url(#ec2Cu)"/><path d="M110 78 V138 H176 V196 H216 V138 H290 V78" fill="none" stroke="#2dd4bf" stroke-width="3"/>` + pvdL('M24 78 H376', { sw: 1.8, so: .9 }) + ecS(200, 66, '평평해진 표면'); }
+          if (k === 2) { const g = [[[168, 128], [168, 104]], [[232, 128], [232, 104]], [[196, 180], [196, 152]]]; o += g.map(([a, b]) => dgArrow(a[0], a[1], b[0], b[1])).join('') + ecB(200, 36, '오버버든') + ecB(200, 94, '바닥부터 채움', '#1f2937'); }
+          if (k === 3) { o += pvdL('M120 62 L142 92 L130 118 M142 92 L184 84 L206 112 L196 132 M184 84 L196 56 M206 112 L250 96 L278 112 M250 96 L262 56 M196 132 L190 190 M60 56 L74 78 M330 56 L318 78', { sw: 1.1, so: .55, c: '#7c2d12' }) + ecB(200, 36, '커진 결정립'); }
+          if (k === 0) o += ecB(200, 116, '트렌치') + ecB(196, 170, '비아') + ecS(62, 130, '절연막');
+          if (k === 4) o += ecB(200, 112, '구리 배선', '#1f2937');
+          return dgSvg('다마신 흐름: ' + s.label, o, '0 22 400 222');
+        }
+      },
+      // ---------- 3. 장비 배치 (위에서 본 모습) ----------
+      'ecp-cluster': {
+        title: 'ECP 장비 (위에서 본 모습)',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 배치', desc: '로드 포트, 이송 로봇, 사전 적심, 도금 셀 여러 개, 세정·EBR 모듈, 열처리 모듈이 한 장비 안에 모여 있다. 약액 공급 장치는 장비 옆이나 아래층에 따로 있다. 배치와 모듈 수는 장비마다 다르다.' },
+          { id: 'path', label: '웨이퍼 경로', focus: ['path'], desc: '웨이퍼는 로드 포트 → 사전 적심 → 도금 셀 → 세정·EBR → 열처리 → 로드 포트 순으로 지나간다. 도금 시간이 가장 길어서 도금 셀을 여러 개 두고 동시에 돌린다.' },
+          { id: 'bath', label: '약액 공급', focus: ['bath'], desc: '탱크의 약액이 펌프로 각 도금 셀에 갔다가 돌아온다. 같은 탱크를 여러 셀이 함께 쓰면 약액 상태가 모든 셀의 결과에 영향을 준다.' },
+          { id: 'post', label: '후처리', focus: ['post'], desc: '도금 직후 웨이퍼를 헹구고 가장자리 구리를 없앤 뒤 말린다. 열처리는 장비에 붙은 모듈이나 별도 장비에서 한다. 이 단계를 거쳐야 CMP로 보낼 수 있다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          const box = (x, y, w, h, c, t, sub) => pvdR(x, y, w, h, `rgba(${c},.18)`, { rx: 7, so: .8 }) + ecB(x + w / 2, y + h / 2 + (sub ? -2 : 4), t) + (sub ? ecS(x + w / 2, y + h / 2 + 11, sub) : '');
+          let o = pvdR(20, 22, 360, 188, 'rgba(148,163,184,.07)', { rx: 12, so: .45 });
+          o += pvdG(f, ['path'], [34, 96, 158].map(y => box(28, y, 54, 40, '148,163,184', 'FOUP')).join(''));
+          o += pvdG(f, ['path'], pvdR(94, 34, 44, 164, 'rgba(45,212,191,.1)', { rx: 8, dash: '3 4', so: .6 }) + `<circle cx="116" cy="116" r="12" style="fill:rgba(45,212,191,.35);stroke:currentColor;stroke-opacity:.7"/>` + pvdL('M116 116 L100 84 L112 62', { sw: 3, so: .75 }) + ecB(116, 186, '로봇'));
+          o += pvdG(f, ['path'], box(148, 34, 66, 44, '56,189,248', '사전 적심'));
+          o += pvdG(f, ['path', 'bath'], [0, 1, 2].map(i => box(148 + i * 76, 88, 68, 52, '245,158,11', '도금 셀', '' + (i + 1))).join(''));
+          o += pvdG(f, ['path', 'post'], box(224, 34, 72, 44, '167,139,250', '세정·EBR') + box(304, 34, 68, 44, '167,139,250', '세정·EBR') + box(148, 150, 144, 48, '248,113,113', '열처리 모듈', '환원 분위기'));
+          o += pvdG(f, ['bath'], box(150, 232, 150, 42, '56,189,248', '약액 공급 장치', '탱크·필터·분석') + [182, 258, 334].map(x => pvdL(`M${x} 140 V220 H225 V232`, { c: '#38bdf8', sw: 2, so: .7, dash: '4 3' })).join(''));
+          if (f && pvdOn(f, ['path'])) o += [[82, 34, 1], [214, 34, 2], [148, 88, 3], [284, 34, 4], [148, 150, 5], [82, 158, 6]].map(([x, y, n]) => pvdNum(x, y, n, '#f59e0b')).join('');
+          return dgSvg('ECP 장비 배치: ' + s.label, o, '0 14 400 268');
+        }
+      },
+      // ---------- 4. 도금 셀 단면 (핵심 구조도) ----------
+      'ecp-cell': {
+        title: 'ECP 도금 셀 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '위에는 웨이퍼를 도금할 면이 아래로 향하게 물고 돌리는 홀더, 아래에는 구리 양극이 있다. 약액은 아래에서 올라와 웨이퍼에 닿고 둘레의 둑을 넘어 탱크로 돌아간다. 번호는 아래 본문의 부품 설명과 같다.' },
+          { id: 'holder', label: '홀더·씰·접점', focus: ['hd'], desc: '콘이 웨이퍼를 컵에 눌러 고정한다. 컵 안쪽의 립 씰이 약액을 막고, 그 바깥의 접점이 가장자리 시드에 전류를 넣는다. 접점이 있는 자리는 항상 말라 있어야 한다. 홀더는 기울이고 돌리며 약액에 들어간다.' },
+          { id: 'elec', label: '전류의 길', focus: ['el'], desc: '정류기의 + 쪽은 구리 양극에, − 쪽은 홀더의 접점에 연결된다. 약액 속에서는 전류가 이온으로 흘러 멤브레인과 가상 양극판의 구멍을 지나 웨이퍼에 닿는다. 가장자리 둘레의 보조 음극이 몰리는 전류를 일부 가져간다.' },
+          { id: 'flow', label: '약액 순환', focus: ['fl'], desc: '탱크의 약액은 펌프, 열교환기, 필터를 거쳐 셀로 올라가고 둑을 넘어 다시 탱크로 돌아간다. 분석 장치가 성분을 재고 모자란 첨가제와 성분을 보충한다. 멤브레인 아래의 양극실 약액은 따로 관리한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('ec4');
+          // 약액과 셀 벽
+          o += pvdG(f, ['fl', 'el'], `<path d="M74 112 H326 V352 H74 Z" fill="url(#ec4Sol)"/>`);
+          o += pvdG(f, ['fl'], pvdR(66, 116, 8, 246, 'url(#ec4Mt)') + pvdR(326, 116, 8, 246, 'url(#ec4Mt)') + pvdR(66, 352, 268, 10, 'url(#ec4Mt)') + pvdL('M74 112 H90 M310 112 H326', { c: '#38bdf8', sw: 1.6, so: .9 }));
+          // 회전 모터와 스핀들
+          o += pvdG(f, ['hd'], pvdR(174, 8, 52, 30, 'url(#ec4Mt)', { rx: 5 }) + ecS(200, 27, '모터') + pvdR(192, 38, 16, 42, 'url(#ec4Mt)') + pvdL('M214 52 q14 10 -2 18', { c: 'var(--hl-accent)', sw: 1.8, so: hot(['hd']) ? 1 : .6 }) + pvdL('M212 70 l8 -1 M212 70 l3 -7', { c: 'var(--hl-accent)', sw: 1.6, so: hot(['hd']) ? 1 : .6 }));
+          // 콘 + 웨이퍼 + 컵 + 립 씰 + 접점
+          o += pvdG(f, ['hd'], pvdR(104, 80, 192, 20, 'url(#ec4Mt)', { rx: 6 }) + ecS(200, 94, '콘')
+            + pvdR(112, 102, 176, 8, 'url(#ec4Si)') + pvdR(112, 110, 176, 3, 'url(#ec4Cu)', { sw: .4 })
+            + `<path d="M92 92 H104 V116 H116 V124 H92 Z M308 92 H296 V116 H284 V124 H308 Z" style="fill:url(#ec4Mt);stroke:currentColor;stroke-opacity:.75"/>`
+            + `<path d="M108 116 L122 113 V119 Z M292 116 L278 113 V119 Z" fill="#fb7185"/>` + pvdR(105, 108, 9, 5, '#facc15', { sw: .8 }) + pvdR(286, 108, 9, 5, '#facc15', { sw: .8 }));
+          // 보조 음극
+          o += pvdG(f, ['el'], pvdR(90, 134, 18, 8, 'url(#ec4Cu)', { rx: 2 }) + pvdR(292, 134, 18, 8, 'url(#ec4Cu)', { rx: 2 }));
+          // 가상 양극판 (구멍 많은 절연판)
+          o += pvdG(f, ['el'], pvdR(92, 164, 216, 14, 'rgba(148,163,184,.55)', { rx: 3 }) + Array.from({ length: 20 }, (_, i) => pvdL(`M${100 + i * 10.5} 166 V176`, { c: 'var(--tbl-bg)', sw: 3, so: 1 })).join(''));
+          // 멤브레인
+          o += pvdG(f, ['el', 'fl'], pvdL('M74 262 Q200 246 326 262', { c: '#2dd4bf', sw: 3, dash: '7 4', so: .95 }) + ecS(200, 275, '양극실'));
+          // 양극
+          o += pvdG(f, ['el'], pvdR(112, 310, 176, 24, 'url(#ec4Cu)', { rx: 3 }) + ecB(200, 326, '구리 양극', '#1f2937'));
+          // 흐름 화살표
+          o += pvdG(f, ['fl'], [150, 200, 250].map(x => hot(['fl']) ? dgFlow(`M${x} 238 V128`) : dgArrow(x, 226, x, 190)).join('') + (hot(['fl']) ? dgFlow('M118 128 H80 V108 H62 V124') + dgFlow('M282 128 H320 V108 H340 V130') : dgArrow(104, 127, 76, 127) + dgArrow(296, 127, 324, 127)));
+          // 순환 계통: 둑 → 탱크 → 펌프 → 열교환기 → 필터 → 셀
+          o += pvdG(f, ['fl'], pvdL('M334 128 H343 V392 H312', { c: '#38bdf8', sw: 3, so: .6 }) + pvdR(250, 380, 62, 46, 'url(#ec4Sol)', { rx: 5 }) + ecS(281, 408, '탱크')
+            + pvdL('M250 404 H236', { c: '#38bdf8', sw: 3, so: .6 }) + `<circle cx="222" cy="404" r="14" style="fill:url(#ec4Mt);stroke:currentColor;stroke-opacity:.75"/><path d="M216 397 L232 404 L216 411 Z" fill="currentColor" opacity=".6"/>` + ecS(222, 434, '펌프')
+            + pvdL('M208 404 H196', { c: '#38bdf8', sw: 3, so: .6 }) + pvdR(168, 392, 28, 24, 'rgba(248,113,113,.16)', { rx: 3 }) + pvdL('M171 410 l5 -12 l5 12 l5 -12 l5 12', { c: '#f87171', so: .85 }) + ecS(182, 434, '열교환')
+            + pvdL('M168 404 H156', { c: '#38bdf8', sw: 3, so: .6 }) + pvdR(128, 392, 28, 24, 'url(#ec4Mt)', { rx: 3 }) + [134, 140, 146, 150].map(x => pvdL(`M${x} 395 V413`, { so: .55 })).join('') + ecS(142, 434, '필터')
+            + pvdL('M128 404 H100 V372 H200 V362', { c: '#38bdf8', sw: 3, so: .6 }) + (hot(['fl']) ? dgFlow('M128 404 H100 V372 H200 V352') + dgFlow('M343 150 V392 H314') : ''));
+          o += pvdG(f, ['fl'], pvdR(330, 408, 62, 30, 'rgba(52,211,153,.18)', { rx: 5 }) + ecB(361, 427, '분석·보충') + pvdL('M330 423 H312', { c: '#34d399', sw: 2, so: .9, dash: '3 3' }));
+          // 정류기와 배선
+          o += pvdG(f, ['el', 'hd'], pvdR(338, 14, 56, 40, 'rgba(245,158,11,.2)', { rx: 5, so: .9 }) + ecB(366, 38, '정류기')
+            + pvdL('M338 24 H291 V108', { c: '#38bdf8', sw: 1.8, so: .95 }) + ecB(330, 20, '−', '#38bdf8'));
+          o += pvdG(f, ['el'], pvdL('M366 54 V96 H356 V322 H288', { c: '#f87171', sw: 1.8, so: .95 }) + ecB(374, 66, '+', '#f87171')
+            + (hot(['el']) ? dgFlow('M130 306 V120', false) + dgFlow('M270 306 V120', false) + dgFlow('M104 306 C92 220 96 170 99 142') : ''));
+          // 번호
+          const call = (g, n, c, mx, my, px, py, t, tx, ty, a) => pvdG(f, g, pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + ecC(px, py, 2, 'currentColor', .7) + pvdNum(mx, my, n, c) + (t ? [].concat(t).map((v, i) => pvdTx(tx, ty + i * 12, v, { a: a || 'start', st: 'font-size:10px;font-weight:700;opacity:.95' })).join('') : ''));
+          o += call(['hd'], '1', '#34d399', 50, 66, 110, 84, '홀더', 8, 52);
+          o += call(['hd'], '2', '#fb7185', 50, 106, 112, 116, '립 씰', 8, 92);
+          o += call(['hd'], '3', '#facc15', 146, 62, 108, 108, '접점', 158, 66);
+          o += pvdG(f, ['el', 'hd'], pvdNum(322, 36, '4', '#f59e0b'));
+          o += call(['el'], '5', '#a78bfa', 46, 170, 94, 170, ['가상', '양극판'], 8, 190);
+          o += call(['el'], '5', '#a78bfa', 46, 142, 94, 138, '', 0, 0) + pvdG(f, ['el'], ecS(30, 126, '보조 음극'));
+          o += call(['el', 'fl'], '6', '#2dd4bf', 46, 258, 92, 260, '멤브레인', 8, 278);
+          o += call(['el'], '7', '#f59e0b', 46, 322, 114, 322, '양극', 8, 342);
+          o += pvdG(f, ['fl'], pvdNum(112, 428, '8', '#38bdf8') + pvdNum(378, 394, '9', '#34d399'));
+          return dgSvg('도금 셀 단면: ' + s.label, o, '0 0 400 444');
+        }
+      },
+      // ---------- 5. 채움의 세 가지 모양 ----------
+      'ecp-superfill': {
+        title: '홈이 채워지는 세 가지 모양',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 가지 비교', desc: '같은 홈이라도 어디가 빨리 자라느냐에 따라 결과가 다르다. 입구가 빠르면 속에 빈 구멍이 갇히고, 모든 면이 같으면 가운데에 틈(심)이 남고, 바닥이 빠르면 빈틈없이 찬다.' },
+          { id: 'pinch', label: '입구 막힘', desc: '전류와 이온이 닿기 쉬운 입구가 먼저 두꺼워지면 양쪽 벽이 입구에서 만나고, 아래에 빈 구멍(보이드)이 갇힌다. 첨가제가 없거나 입구 오버행이 심할 때 생긴다.' },
+          { id: 'conf', label: '균일 성장', desc: '모든 면이 같은 속도로 자라면 양쪽 벽이 가운데에서 만나며 세로 틈(심)이 남는다. 틈은 저항과 신뢰성 문제를 일으킨다.' },
+          { id: 'super', label: '바닥 우선', desc: '억제제가 입구와 표면을 덮고 가속제가 바닥에 몰리면 바닥이 훨씬 빨리 올라온다. 이를 슈퍼필링이라 한다. 다 찬 뒤 솟는 둔덕은 평탄제가 누른다.' },
+        ],
+        svg(s) {
+          let o = ecDefs('ec5');
+          const MODE = {
+            pinch: [{ side: (u) => 5 + 8 * Math.max(0, 1 - u * 3), bottom: 7 }, { side: (u) => 9 + 16 * Math.max(0, 1 - u * 3), bottom: 14 }, { side: (u) => u < .18 ? 22 : 11, bottom: 18, over: 14 }],
+            conf: [{ side: () => 7, bottom: 8 }, { side: () => 14, bottom: 18 }, { side: () => 21.2, bottom: 30, over: 14 }],
+            super: [{ side: () => 4, bottom: 26 }, { side: () => 6, bottom: 66 }, { full: true, over: 14, mound: 12 }],
+          };
+          const NAME = { pinch: '보이드', conf: '심(틈)', super: '빈틈 없음' };
+          const draw = (m, i, x, top, w, d) => {
+            const q = Object.assign({ pad: 18 }, MODE[m][i]);
+            let g = ecTrench('ec5', x, top, w, d, q);
+            if (m === 'pinch' && i === 2) g += `<ellipse cx="${x + w / 2}" cy="${top + d * .55}" rx="10" ry="${d * .27}" style="fill:var(--tbl-bg);stroke:#f87171;stroke-width:1.6"/>`;
+            if (m === 'conf' && i === 2) g += pvdL(`M${x + w / 2} ${top} V${top + d - 30}`, { c: '#f87171', sw: 2.4, so: 1 });
+            return g;
+          };
+          if (s.id === 'all') {
+            ['pinch', 'conf', 'super'].forEach((m, k) => { const x = 40 + k * 136; o += draw(m, 2, x, 60, 48, 120) + ecB(x + 24, 28, ['입구 막힘', '균일 성장', '바닥 우선'][k]) + ecB(x + 24, 218, NAME[m], k === 2 ? '#34d399' : '#f87171'); });
+          } else {
+            const m = s.id;
+            [0, 1, 2].forEach((i) => { const x = 40 + i * 136; o += draw(m, i, x, 60, 48, 120) + ecB(x + 24, 28, ['시작', '중간', '끝'][i]); if (i < 2) o += dgArrow(x + 80, 128, x + 102, 128); });
+            o += ecB(334, 218, NAME[m], m === 'super' ? '#34d399' : '#f87171');
+            if (m === 'super') {
+              [0, 1].forEach((i) => { const x = 40 + i * 136, yb = 180 - MODE.super[i].bottom - 4; for (let j = 0; j < (i ? 7 : 4); j++) o += ecC(x + 8 + j * (i ? 5.4 : 10.5), yb, 2.6, '#34d399'); [-14, -6, 54, 62].forEach((dx) => o += ecC(x + dx, 54, 3, '#a78bfa')); });
+              o += ecC(322, 38, 2.8, '#f472b6') + ecC(334, 36, 2.8, '#f472b6') + ecC(346, 38, 2.8, '#f472b6');
+              o += ecC(22, 218, 4, '#a78bfa') + ecS(30, 222, '억제제', 'start') + ecC(94, 218, 4, '#34d399') + ecS(102, 222, '가속제', 'start') + ecC(166, 218, 4, '#f472b6') + ecS(174, 222, '평탄제', 'start');
+            }
+          }
+          return dgSvg('채움 모양: ' + s.label, o, '0 14 400 216');
+        }
+      },
+      // ---------- 6. 다단 전류 파형 ----------
+      'ecp-waveform': {
+        title: '다단 전류 파형과 홈의 모습',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 파형', desc: '가로축은 시간, 세로축은 전류밀도다. 전압을 건 채 담그고, 낮은 전류로 홈을 채운 다음, 높은 전류로 오버버든을 쌓는다. 곡선 아래 넓이가 전하량이고 쌓인 구리의 양이다. 실제 단계 수와 값은 레시피마다 다르다.' },
+          { id: 'entry', label: '① 입수', focus: ['en'], desc: '웨이퍼가 약액에 닿기 전에 전압을 걸어 두면(핫 엔트리) 닿는 순간 음극이 되어 얇은 시드가 녹지 않는다. 이 몇 초 동안의 속도·기울기·회전이 방울과 첨가제 흡착에 영향을 준다.' },
+          { id: 'fill', label: '② 채움', focus: ['fi'], desc: '낮은 전류로 천천히 도금한다. 홈 안의 이온이 모자라지 않고, 가속제가 바닥에 자리 잡을 시간이 생긴다. 좁은 홈은 이 단계에서 바닥부터 찬다.' },
+          { id: 'bulk', label: '③ 벌크', focus: ['bu'], desc: '홈이 다 찬 뒤에는 높은 전류로 빠르게 오버버든을 쌓는다. 한계 전류에 너무 가까우면 거칠어지므로 회전과 유량을 함께 맞춘다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, ON = (g) => !f || f.includes(g);
+          let o = ecDefs('ec6');
+          o += pvdL('M44 16 V132 H380', { so: .8, sw: 1.4 }) + pvdTx(40, 22, 'J', { a: 'end', st: 'font-size:11px;font-weight:700;opacity:.9' }) + ecS(380, 147, '시간', 'end');
+          const band = (x, w, g, c, t) => `<g opacity="${ON(g) ? 1 : .22}"><rect x="${x}" y="22" width="${w}" height="110" fill="${c}" opacity=".1"/>` + ecB(x + w / 2, 147, t) + '</g>';
+          o += band(44, 46, 'en', '#38bdf8', '입수') + band(90, 112, 'fi', '#34d399', '채움') + band(202, 170, 'bu', '#f59e0b', '벌크');
+          o += pvdL('M44 132 H58 V96 H72 V112 H202 V84 H250 V44 H356 V132', { c: '#f59e0b', sw: 2.6, so: 1 });
+          o += ecS(146, 105, '낮은 전류') + ecS(303, 36, '높은 전류');
+          const cur = s.id === 'entry' ? 0 : s.id === 'fill' ? 1 : 2;
+          const draw = (x, k) => ecTrench('ec6', x, 186, 36, 58, k === 0 ? { side: () => 1.5, bottom: 2, pad: 24 } : k === 1 ? { side: () => 4, bottom: 40, pad: 24 } : { full: true, over: 18, mound: 7, pad: 24 });
+          if (s.id === 'all') [0, 1, 2].forEach((k) => o += draw([62, 172, 282][k], k));
+          else o += draw(182, cur) + ecB(200, 284, ['시드만 있는 상태', '바닥부터 차오름', '오버버든이 쌓임'][cur]);
+          return dgSvg('전류 파형: ' + s.label, o, '0 8 400 284');
+        }
+      },
+      // ---------- 7. 단자 효과 ----------
+      'ecp-terminal': {
+        title: '단자 효과와 두께 모양',
+        wide: true,
+        states: [
+          { id: 'edge', label: '보정 없음', desc: '전류는 가장자리 접점에서 들어와 얇은 시드를 타고 중심으로 간다. 시드 저항 때문에 가장자리에 전류가 몰려 가장자리가 두껍고 중심이 얇아진다.' },
+          { id: 'fix', label: '보정 적용', desc: '웨이퍼 앞의 가상 양극판이 큰 저항을 더하고, 보조 음극이 가장자리 전류를 일부 가져간다. 전류가 고르게 나뉘어 두께가 평평해진다.' },
+          { id: 'over', label: '과한 보정', desc: '보조 음극이 전류를 너무 많이 가져가면 이번에는 가장자리가 얇아진다. 보정은 두께 맵을 보며 맞추고, 막이 두꺼워지는 시간에 따라 바꾼다.' },
+        ],
+        svg(s) {
+          const k = s.id === 'edge' ? 0 : s.id === 'fix' ? 1 : 2;
+          let o = ecDefs('ec7');
+          o += pvdR(50, 40, 300, 10, 'url(#ec7Si)') + pvdR(50, 50, 300, 3, '#b45309', { sw: .4 }) + pvdR(36, 46, 14, 8, '#facc15') + pvdR(350, 46, 14, 8, '#facc15') + ecS(43, 34, '접점') + ecS(357, 34, '접점') + ecB(200, 32, '시드가 얇은 웨이퍼 (아래가 도금면)');
+          const xs = [66, 100, 138, 176, 200, 224, 262, 300, 334];
+          const lens = [[44, 36, 28, 23, 22, 23, 28, 36, 44], [32, 32, 32, 32, 32, 32, 32, 32, 32], [22, 28, 33, 35, 36, 35, 33, 28, 22]][k];
+          o += xs.map((x, i) => dgArrow(x, 60 + lens[i] + 10, x, 62)).join('') + ecS(200, 134, '전류');
+          if (k) o += pvdR(26, 66, 20, 8, 'url(#ec7Cu)', { rx: 2 }) + pvdR(354, 66, 20, 8, 'url(#ec7Cu)', { rx: 2 }) + ecS(34, 90, '보조') + ecS(34, 101, '음극') + dgArrow(58, 90, 46, 74) + (k === 2 ? dgArrow(342, 90, 354, 74) : '') + pvdR(54, 112, 292, 8, 'rgba(148,163,184,.55)', { dash: '5 3' }) + ecS(358, 120, 'HRVA', 'start');
+          // 두께 곡선
+          o += pvdL('M50 214 H350', { so: .8 }) + pvdL('M50 140 V214', { so: .8 }) + ecS(46, 148, '두께', 'end') + ecS(50, 228, '가장자리', 'start') + ecS(200, 228, '중심') + ecS(350, 228, '가장자리', 'end');
+          o += pvdL('M50 180 H350', { dash: '4 4', so: .5 }) + ecS(354, 183, '목표', 'start');
+          const path = ['M50 148 C90 168 130 200 200 202 C270 200 310 168 350 148', 'M50 181 C100 178 150 180 200 180 C250 180 300 178 350 181', 'M50 202 C90 184 140 168 200 167 C260 168 310 184 350 202'][k];
+          o += `<path d="${path} V214 H50 Z" fill="rgba(245,158,11,.22)"/>` + pvdL(path, { c: '#f59e0b', sw: 2.6, so: 1 });
+          o += ecB(200, 246, ['가장자리 두꺼움', '평평함', '가장자리 얇음'][k], k === 1 ? '#34d399' : '#f87171');
+          return dgSvg('단자 효과: ' + s.label, o, '0 20 400 234');
+        }
+      },
+      // ---------- 8. 약액 순환과 관리 ----------
+      'ecp-bath': {
+        title: '약액 순환과 성분 관리',
+        wide: true,
+        states: [
+          { id: 'all', label: '계통 전체', desc: '큰 탱크를 중심으로 약액이 셀을 돌고, 분석 결과에 따라 보충과 일부 교체를 한다. 약액이 흔들리면 같은 레시피라도 채움과 두께가 달라진다.' },
+          { id: 'circ', label: '순환', focus: ['ci'], desc: '펌프가 약액을 열교환기와 필터로 보내 온도를 맞추고 입자를 거른 뒤 셀에 공급한다. 필터 앞뒤의 압력 차가 커지면 막힌 것이다.' },
+          { id: 'ana', label: '분석', focus: ['an'], desc: '시료를 뽑아 구리·산·염소는 적정 등으로, 유기 첨가제는 CVS로 잰다. CVS는 백금 전극에 도금했다 녹이는 반응이 첨가제에 따라 달라지는 것을 이용한다.' },
+          { id: 'dose', label: '보충', focus: ['do'], desc: '모자란 성분을 정해진 양만큼 넣는다. 첨가제는 가속제·억제제·평탄제를 따로 관리하고, 보충량과 시각을 기록한다.' },
+          { id: 'bleed', label: '일부 교체', focus: ['bl'], desc: '첨가제가 분해되며 생긴 물질은 보충으로 없어지지 않는다. 약액 일부를 버리고 새 약액을 넣어(블리드 앤 피드) 쌓이는 양을 일정하게 묶는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('ec8');
+          const box = (g, x, y, w, h, c, t, sub) => pvdG(f, g, pvdR(x, y, w, h, `rgba(${c},.18)`, { rx: 7, so: .8 }) + ecB(x + w / 2, y + h / 2 + (sub ? -2 : 4), t) + (sub ? ecS(x + w / 2, y + h / 2 + 11, sub) : ''));
+          o += pvdG(f, ['ci', 'bl', 'do'], pvdR(140, 130, 120, 76, 'url(#ec8Sol)', { rx: 8, so: .85 }) + pvdL('M140 148 q15 -6 30 0 t30 0 t30 0 t30 0', { c: '#38bdf8', so: .8 }) + ecB(200, 172, '약액 탱크'));
+          o += box(['ci'], 20, 30, 70, 40, '148,163,184', '펌프') + box(['ci'], 108, 30, 76, 40, '248,113,113', '열교환기') + box(['ci'], 202, 30, 62, 40, '148,163,184', '필터') + box(['ci'], 292, 30, 88, 40, '245,158,11', '도금 셀들');
+          o += pvdG(f, ['ci'], pvdL('M140 160 H55 V70', { c: '#38bdf8', sw: 2.6, so: .7 }) + pvdL('M90 50 H108 M184 50 H202 M264 50 H292', { c: '#38bdf8', sw: 2.6, so: .7 }) + pvdL('M336 70 V108 H232 V130', { c: '#38bdf8', sw: 2.6, so: .7 }) + (hot(['ci']) ? dgFlow('M140 160 H55 V72') + dgFlow('M92 50 H106') + dgFlow('M186 50 H200') + dgFlow('M266 50 H290') + dgFlow('M336 72 V108 H232 V128') : dgArrow(268, 50, 290, 50)));
+          o += box(['an'], 292, 130, 88, 40, '52,211,153', '분석 장치', '적정·CVS') + pvdG(f, ['an'], pvdL('M260 150 H292', { c: '#34d399', sw: 2, dash: '4 3', so: .9 }) + (hot(['an']) ? dgFlow('M262 150 H290') : ''));
+          o += box(['do'], 292, 196, 88, 44, '167,139,250', '보충 장치', '첨가제·성분') + pvdG(f, ['do'], pvdL('M336 170 V196', { dash: '3 3', so: .7 }) + pvdL('M292 218 H276 V192 H260', { c: '#a78bfa', sw: 2, so: .9 }) + (hot(['do']) ? dgFlow('M292 218 H276 V192 H262') : dgArrow(276, 192, 262, 192)));
+          o += box(['bl'], 22, 196, 78, 44, '56,189,248', '새 약액') + pvdG(f, ['bl'], pvdL('M100 210 H122 V192 H140', { c: '#38bdf8', sw: 2, so: .9 }) + (hot(['bl']) ? dgFlow('M102 210 H122 V192 H138') : dgArrow(122, 192, 138, 192)) + pvdL('M200 206 V232', { c: '#f87171', sw: 2.4, so: .9 }) + (hot(['bl']) ? dgFlow('M200 208 V232') : dgArrow(200, 214, 200, 234)) + ecB(200, 248, '일부 배출', '#f87171'));
+          return dgSvg('약액 관리: ' + s.label, o, '0 20 400 238');
+        }
+      },
+      // ---------- 9. 대표 불량 ----------
+      'ecp-defects': {
+        title: '전해도금의 대표 불량',
+        wide: true,
+        states: [
+          { id: 'void', label: '바닥 보이드', desc: '비아 바닥이나 옆벽 아래가 비어 있다. 시드가 얇거나 끊긴 곳, 대기 중에 산화되거나 입수 때 녹은 시드에서 자주 생긴다.' },
+          { id: 'seam', label: '중앙 심', desc: '홈 가운데에 세로 틈이 남는다. 바닥이 충분히 빠르지 않았다는 뜻이므로 첨가제 균형과 채움 전류를 본다.' },
+          { id: 'pit', label: '피트', desc: '표면에 구리가 빠진 작은 구멍이 생긴다. 입수 때 갇힌 방울이나 오염된 시드 때문에 그 자리가 늦게 또는 전혀 자라지 않은 것이다.' },
+          { id: 'mound', label: '둔덕', desc: '좁은 배선이 밀집한 곳 위가 크게 솟는다. 가속제가 남아 계속 빠르게 자란 것이며, 평탄제가 모자라면 심해지고 CMP 부담이 커진다.' },
+          { id: 'edge', label: '가장자리 두꺼움', desc: '웨이퍼 가장자리가 두껍고 중심이 얇다. 단자 효과 보정이 부족하거나 시드가 얇아진 경우다. CMP 뒤에 중심은 파이고 가장자리에는 구리가 남을 수 있다.' },
+        ],
+        svg(s) {
+          let o = ecDefs('ec9');
+          if (s.id === 'edge') {
+            o += pvdR(40, 150, 320, 22, 'url(#ec9Si)') + `<path d="M40 150 V92 C80 118 140 130 200 131 C260 130 320 118 360 92 V150 Z" style="fill:url(#ec9Cu);stroke:currentColor;stroke-opacity:.6"/>`;
+            o += pvdL('M40 118 H360', { dash: '5 4', so: .7 }) + ecS(200, 112, '목표 두께') + ecB(58, 82, '두꺼움', '#f87171') + ecB(200, 146, '얇음', '#1f2937') + ecB(342, 82, '두꺼움', '#f87171') + ecS(200, 190, '웨이퍼 지름 방향');
+          } else if (s.id === 'mound') {
+            o += `<path d="M30 110 ${[0, 1, 2, 3, 4].map(i => `H${150 + i * 22} V158 H${162 + i * 22} V110`).join(' ')} H370 V186 H30 Z" style="fill:url(#ec9Ox);stroke:currentColor;stroke-opacity:.55"/>`;
+            o += `<path d="M30 96 H128 C158 96 160 50 206 50 C252 50 254 96 284 96 H370 V110 ${[4, 3, 2, 1, 0].map(i => `H${162 + i * 22} V158 H${150 + i * 22} V110`).join(' ')} H30 Z" style="fill:url(#ec9Cu);stroke:#b45309"/>`;
+            o += ecB(206, 40, '솟은 둔덕', '#f87171') + ecS(206, 176, '좁은 배선이 밀집한 곳') + ecS(74, 86, '보통 높이');
+          } else {
+            const x = 164, top = 64, w = 72, d = 112;
+            o += ecTrench('ec9', x, top, w, d, { full: true, over: 18, mound: 4, pad: 120 });
+            if (s.id === 'void') o += `<path d="M${x + 3} ${top + d - 3} C${x + 10} ${top + d - 34} ${x + 44} ${top + d - 30} ${x + 46} ${top + d - 3} Z" style="fill:var(--tbl-bg);stroke:#f87171;stroke-width:2"/>` + dgArrow(112, 150, x + 12, top + d - 14) + ecB(86, 148, '보이드', '#f87171');
+            if (s.id === 'seam') o += pvdL(`M${x + w / 2} ${top + 4} l-3 18 l5 18 l-5 20 l4 20 l-3 18`, { c: 'var(--tbl-bg)', sw: 7, so: 1 }) + pvdL(`M${x + w / 2} ${top + 4} l-3 18 l5 18 l-5 20 l4 20 l-3 18`, { c: '#f87171', sw: 2, so: 1 }) + dgArrow(286, 128, x + w / 2 + 8, 126) + ecB(314, 131, '심(틈)', '#f87171');
+            if (s.id === 'pit') o += `<path d="M${x + 12} ${top - 22} Q${x + 34} ${top + 26} ${x + 58} ${top - 22} Z" style="fill:var(--tbl-bg);stroke:#f87171;stroke-width:2"/>` + dgArrow(106, 40, x + 24, top - 6) + ecB(80, 38, '빠진 구리', '#f87171');
+          }
+          return dgSvg('불량: ' + s.label, o, '0 24 400 174');
         }
       },
     });
@@ -18861,7 +19170,7 @@
       rawMarkdown = rawMarkdown.replace(/>\s*💡\s*(.*?)(?=\n\n|\n###|$)/gs, (match, p1) => {
         const lb = adv && /^\[([^\]]+)\]\s*([\s\S]*)$/.exec(p1.trim());
         if (!lb) return `<div class="custom-highlight-box">${safeHtml(marked.parseInline(p1.trim()))}</div>\n\n`;
-        const kind = /주의|실수/.test(lb[1]) ? 'warn' : /팁/.test(lb[1]) ? 'tip' : 'info';
+        const kind = /주의|실수|caution|warning|mistake/i.test(lb[1]) ? 'warn' : /팁|\btip\b/i.test(lb[1]) ? 'tip' : 'info';
         return `<div class="custom-highlight-box adv-note adv-note-${kind}"><b class="adv-nl">${escH(lb[1])}</b>${safeHtml(marked.parseInline(lb[2].trim()))}</div>\n\n`;
       });
       rawMarkdown = rawMarkdown.replace(/###\s*\[(.*?)\]\s*(.*)/g, (match, badgeText, titleText) => `<div class="custom-badge-heading"><span class="custom-badge">${adv ? escH(badgeText) : badgeEmoji(badgeText) + ' ' + badgeText}</span>${titleText}</div>`);
@@ -20715,8 +21024,8 @@
       eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 고쳐요', view: 'design', main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
     };
     // 장비 체험 ← 기초 이론: 이론 제목에 이 말이 들어 있으면 그 장비 체험을 이어 준다. 맞는 게 없으면 대분류(8대 공정 폴더) 기본값을 쓴다.
-    const EXP_LAB_TITLE = [[/이온 주입/, ['ion']], [/CMP|연마/, ['cmp']], [/세정|RCA/, ['wet']], [/ALD|원자층/, ['ald']], [/PECVD|플라즈마 CVD/, ['pecvd']], [/LPCVD|저압/, ['lpcvd']], [/CVD/, ['lpcvd', 'pecvd']], [/PVD|스퍼터|배리어|시드/, ['pvd']], [/다마신/, ['pvd', 'cmp']], [/계측|CD-?SEM/, ['met']], [/식각|에치|etch/i, ['etch']], [/노광|스캐너|감광|해상도|포토/, ['photo']], [/산화|퍼니스|Deal/, ['furn']]];
-    const EXP_LAB_SUBJ = { '2. 산화 공정 (Oxidation)': ['furn'], '3. 포토 공정 (Photo)': ['photo'], '4. 식각 공정 (Etching)': ['etch'], '6. 금속 배선 공정 (Metallization)': ['pvd'] };
+    const EXP_LAB_TITLE = [[/이온 주입/, ['ion']], [/CMP|연마/, ['cmp']], [/세정|RCA/, ['wet']], [/ALD|원자층/, ['ald']], [/PECVD|플라즈마 CVD/, ['pecvd']], [/LPCVD|저압/, ['lpcvd']], [/CVD/, ['lpcvd', 'pecvd']], [/전해도금|ECP/, ['ecp']], [/PVD|스퍼터|배리어|시드/, ['pvd']], [/다마신/, ['pvd', 'ecp', 'cmp']], [/계측|CD-?SEM/, ['met']], [/식각|에치|etch/i, ['etch']], [/노광|스캐너|감광|해상도|포토/, ['photo']], [/산화|퍼니스|Deal/, ['furn']]];
+    const EXP_LAB_SUBJ = { '2. 산화 공정 (Oxidation)': ['furn'], '3. 포토 공정 (Photo)': ['photo'], '4. 식각 공정 (Etching)': ['etch'], '6. 금속 배선 공정 (Metallization)': ['pvd', 'ecp'] };
     const expLabsFor = (t) => {
       if (!t || t.category === ADV_CAT) return [];
       const hit = EXP_LAB_TITLE.find(([re]) => re.test(t.title));
@@ -20783,6 +21092,7 @@
       wet: { file: ['lab2d.js', 'wet2d.js'], g: 'LAB_WET', flat: true, title: '습식 세정(RCA) 장비 체험', sub: '1. 웨이퍼 제조 공정', desc: '습식 세정 장비(웨트 벤치)를 직접 조작해 보세요. 세정 순서·약액 온도·담금 시간·헹굼·건조 방법을 정하고, 카세트를 약액조와 린스조에 차례로 담가 씻은 뒤 말려서 입자·유기물·금속 오염이 얼마나 남았는지 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       met: { file: ['lab2d.js', 'met2d.js'], g: 'LAB_MET', flat: true, title: '계측(CD-SEM) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '계측 장비(CD-SEM)를 직접 조작해 보세요. 가속전압·프레임 수·측정 지점 수·로트에서 재는 웨이퍼 수를 정하고, 웨이퍼를 넣어 진공을 뽑고 지점마다 전자빔으로 선폭을 잰 뒤, 이상이 생긴 웨이퍼를 잡아내는지 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       pvd: { file: ['lab2d.js', 'pvd2d.js'], g: 'LAB_PVD', flat: true, title: 'PVD(스퍼터링) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'PVD 스퍼터링 장비를 직접 조작해 보세요. 타깃 금속·Ar 압력·전력·바이어스·시간을 정하고, 웨이퍼를 넣어 진공을 뽑고 아르곤 플라즈마로 금속 원자를 떼어 내 쌓은 뒤, 깊은 구멍(비아) 안쪽까지 막이 고르게 입혀졌는지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
+      ecp: { file: ['lab2d.js', 'ecp2d.js'], g: 'LAB_ECP', flat: true, title: 'ECP(전해도금) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'ECP 구리 전해도금 장비를 직접 조작해 보세요. 입수 방법·첨가제 보충·전류·회전·보조 음극·시간을 정하고, 웨이퍼를 홀더에 물려 약액에 담근 뒤 좁은 트렌치가 바닥부터 빈틈없이 차는지, 두께가 고른지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       photo: { file: ['lab2d.js', 'photo2d.js'], g: 'LAB_PHOTO', flat: true, multi: true, title: '노광(스캐너) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '노광 장비(스캐너)를 직접 조작해 보세요. 광원·렌즈·노광량·초점·정렬을 정하고, 웨이퍼를 정렬하고 찍고 현상해서 선폭과 정렬 오차를 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
     };
     let labKind = (() => { try { return LABS[sessionStorage.getItem('labKind')] ? sessionStorage.getItem('labKind') : 'etch'; } catch (e) { return 'etch'; } })();
@@ -21062,7 +21372,7 @@
 ${eqHTML}
 <p class="gd-lb gd-rv">직무 체험 4가지</p>
 <div class="gd-jxg">${jx('alarm', '현장 직무', true, '알람 대응 콘솔', '알람을 읽고 지금 할 행동을 골라요', mockAlm)}${jx('spc', '분석·품질 직무', false, 'SPC 관리도 운영실', '관리도에서 이상한 점을 잡아 장비를 멈춰요', mockSpc)}${jx('wave', '설계 직무', true, '파형 디버거', '파형에서 원인이 시작된 사이클을 찾아요', mockWav)}${jx('eco', '설계 직무', false, '타이밍 ECO 작업대', '타이밍 위반을 예산 안에서 고쳐요', mockEco)}</div>
-<div class="gd-bar2 gd-rv" style="--i:2"><div><b>장비를 직접 조작해 봐요</b><span>반도체가 만들어지는 순서대로 장비 11대를 직접 조작해 봐요</span></div><button type="button" class="gd-btn ghost" onclick="gdDo('equip')">공정 장비 체험</button></div></section>
+<div class="gd-bar2 gd-rv" style="--i:2"><div><b>장비를 직접 조작해 봐요</b><span>반도체가 만들어지는 순서대로 장비 12대를 직접 조작해 봐요</span></div><button type="button" class="gd-btn ghost" onclick="gdDo('equip')">공정 장비 체험</button></div></section>
 
 <section class="gd-ch" id="gd-c4"><div class="gd-hd"><p class="gd-k gd-rv">04</p><h2 class="gd-h gd-rv" style="--i:1">내 전공에서 시작하는 직무 지도</h2><p class="gd-p gd-rv" style="--i:2">반도체 직무는 이름만 봐서는 무슨 일인지 알기 어려워요. 일하는 건물과 회사 유형으로 나눠 보고, 내 전공에 맞는 직무도 찾아봐요.</p></div>
 <p class="gd-lb gd-rv">건물과 회사 유형으로 보기</p>
