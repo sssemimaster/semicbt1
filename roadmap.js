@@ -701,7 +701,6 @@
   };
 
   const MAJORS = [CHEM, SC, EE, MS, ME, PH, CS, EL, IC, IE];
-  const SHORT = { chem: ['화공', 'ChemE'], sc: ['반도체', 'Semicon'], ee: ['전자', 'Electron.'], ms: ['신소재', 'Material'], me: ['기계', 'Mech.'], ph: ['물리', 'Physics'], cs: ['화학', 'Chem.'], el: ['전기', 'Electric.'], ic: ['정보통신', 'ICT'], ie: ['산업', 'Industry'] };
 
   const CSS = `
 #view-roadmap { --rm-ink:#0f172a; --rm-sub:#475569; --rm-line:#e2e8f0; --rm-card:#ffffff; --rm-soft:#f1f5f9; --rm-off:#d6dbe6; }
@@ -710,7 +709,14 @@ html.dark #view-roadmap, html.dark #rmSheet { --rm-ink:#f1f5f9; --rm-sub:#b6c2d4
 .rm-ta { --c:#b45309; --cbg:#fef3c7; } .rm-tb { --c:#0f766e; --cbg:#ccfbf1; } .rm-tc { --c:#be185d; --cbg:#fce7f3; } .rm-td { --c:#4338ca; --cbg:#e0e7ff; } .rm-te { --c:#334155; --cbg:#e2e8f0; }
 html.dark .rm-ta { --c:#fbbf24; --cbg:rgba(251,191,36,.16); } html.dark .rm-tb { --c:#2dd4bf; --cbg:rgba(45,212,191,.15); } html.dark .rm-tc { --c:#f472b6; --cbg:rgba(244,114,182,.16); } html.dark .rm-td { --c:#a5b4fc; --cbg:rgba(129,140,248,.2); } html.dark .rm-te { --c:#a8b6cc; --cbg:rgba(148,163,184,.18); }
 #view-roadmap, #rmSheet { word-break:keep-all; color:var(--rm-ink); }
-.rm-majors { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.35rem; margin-bottom:.7rem; } .rm-majors button { min-height:2.6rem; padding:0 .15rem; border-radius:.7rem; border:1px solid var(--rm-off); background:var(--rm-card); color:var(--rm-sub); font-size:.8rem; font-weight:700; white-space:nowrap; } .rm-majors .f { display:none; } @media (max-width:380px) { .rm-majors button { font-size:.74rem; } } @media (min-width:768px) { .rm-majors { display:flex; flex-wrap:wrap; } .rm-majors button { padding:0 1rem; font-size:.85rem; } .rm-majors .s { display:none; } .rm-majors .f { display:inline; } } .rm-majors button[aria-pressed="true"] { background:#1e1b4b; border-color:#1e1b4b; color:#fff; } html.dark .rm-majors button[aria-pressed="true"] { background:#4b50b8; border-color:#4b50b8; }
+.rm-pick { margin-bottom:.7rem; }
+.rm-pbar { display:flex; align-items:center; gap:.75rem; width:100%; min-height:3rem; padding:.55rem .95rem; text-align:left; border-radius:.85rem; border:1px solid var(--rm-line); background:var(--rm-card); color:var(--rm-ink); }
+.rm-pbar > span { flex:1; min-width:0; } .rm-pbar em { display:block; font-style:normal; font-size:.7rem; font-weight:700; color:var(--rm-sub); } .rm-pbar b { display:block; font-size:1rem; font-weight:800; letter-spacing:-.02em; }
+.rm-pbar i { font-style:normal; font-size:.75rem; color:var(--rm-sub); transition:transform .2s; } .rm-pbar[aria-expanded="true"] i { transform:rotate(180deg); }
+.rm-plist { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; margin-top:.4rem; padding:.5rem; border-radius:.85rem; border:1px solid var(--rm-line); background:var(--rm-card); }
+.rm-plist button { min-height:2.75rem; padding:0 .75rem; text-align:left; border-radius:.7rem; border:1px solid var(--rm-off); background:transparent; color:var(--rm-ink); font-size:.9rem; font-weight:700; }
+.rm-plist button[aria-pressed="true"] { background:#1e1b4b; border-color:#1e1b4b; color:#fff; } html.dark .rm-plist button[aria-pressed="true"] { background:#4b50b8; border-color:#4b50b8; }
+@media (min-width:768px) { .rm-plist { grid-template-columns:repeat(5,minmax(0,1fr)); } }
 .rm-tracks { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.75rem; }
 .rm-tracks button { display:flex; align-items:center; gap:.4rem; min-height:2.25rem; padding:0 .75rem; border-radius:99px; border:1px solid var(--rm-line); background:var(--rm-card); font-size:.78rem; font-weight:700; color:var(--rm-ink); }
 .rm-tracks button i { width:.9rem; height:.32rem; border-radius:3px; background:var(--c); } .rm-tracks button[aria-pressed="true"] { background:var(--cbg); border-color:var(--c); }
@@ -757,7 +763,7 @@ body.rm-lock { overflow:hidden; }
 .rm-foot button { min-height:2.75rem; padding:0 .9rem; border-radius:.75rem; border:1px solid var(--rm-off); font-size:.8rem; font-weight:800; color:var(--rm-ink); } .rm-foot button.nx { margin-left:auto; border-color:var(--c); background:var(--c); color:#fff; } html.dark .rm-foot button.nx { color:#0b1020; }
 `;
 
-  let C = null, root = null, major = MAJORS[0], track = '', scrollX = 0, shown = '', opener = null;
+  let C = null, root = null, major = MAJORS[0], track = '', scrollX = 0, shown = '', opener = null, pickOpen = false;
   const L = (p) => p[C.en ? 1 : 0];
   const E = (s) => C.esc(s);
   const cells = (n) => '<span class="rm-cells" aria-hidden="true">' + [0, 1, 2].map((i) => '<i class="' + (i < n ? 'f' : '') + '"></i>').join('') + '</span>';
@@ -773,7 +779,8 @@ body.rm-lock { overflow:hidden; }
     const sel = subject(C.sel()), keys = Object.keys(major.tracks);
     const on = sel ? sel[1] : track;
     let h = '';
-    if (MAJORS.length > 1) h += '<div class="rm-majors">' + MAJORS.map((m) => '<button type="button" data-major="' + m.id + '" aria-pressed="' + (m === major) + '" aria-label="' + E(L(m.name)) + '" title="' + E(L(m.name)) + '"><span class="s">' + E(L(SHORT[m.id])) + '</span><span class="f">' + E(L(m.name)) + '</span></button>').join('') + '</div>';
+    if (MAJORS.length > 1) h += '<div class="rm-pick"><button type="button" class="rm-pbar" data-pick="1" aria-expanded="' + pickOpen + '" aria-controls="rmList"><span><em>' + (C.en ? 'Major' : '전공') + '</em><b>' + E(L(major.name)) + '</b></span><i>▾</i></button>'
+      + (pickOpen ? '<div class="rm-plist" id="rmList">' + MAJORS.map((m) => '<button type="button" data-major="' + m.id + '" aria-pressed="' + (m === major) + '">' + E(L(m.name)) + '</button>').join('') + '</div>' : '') + '</div>';
     h += '<div class="rm-tracks">' + keys.map((k) => '<button type="button" class="rm-t' + k + '" data-track="' + k + '" aria-pressed="' + (track === k) + '"><i></i>' + E(L(major.tracks[k])) + '</button>').join('') + '</div>';
     h += '<div class="rm-map"><div class="rm-grid" style="grid-template-rows:2.1rem repeat(' + keys.length + ',4.85rem)">';
     h += SEM.map((s, i) => '<div class="rm-sem" style="grid-column:' + (i + 1) + '">' + E(L(s)) + '</div>').join('');
@@ -878,13 +885,14 @@ body.rm-lock { overflow:hidden; }
             // 폰에서는 공정 칸이 화면 아래에 있어서, 계열을 고르면 불 켜진 공정이 보이도록 살짝 내려 준다
             if (track) root.querySelector('.rm-ps').scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
           }
-          else if (d.major) { major = MAJORS.find((m) => m.id === d.major) || major; track = ''; scrollX = 0; draw(); }
+          else if (d.pick) { pickOpen = !pickOpen; draw(); }
+          else if (d.major) { major = MAJORS.find((m) => m.id === d.major) || major; pickOpen = false; track = ''; scrollX = 0; draw(); }
         });
       }
       shown = '';
       draw(); sheet();
     },
     sync() { if (!root || !C) return; draw(); sheet(); },
-    hide() { const el = document.getElementById('rmSheet'); if (el) { el.classList.remove('on'); el.innerHTML = ''; } shown = ''; opener = null; }
+    hide() { pickOpen = false; const el = document.getElementById('rmSheet'); if (el) { el.classList.remove('on'); el.innerHTML = ''; } shown = ''; opener = null; }
   };
 })();
