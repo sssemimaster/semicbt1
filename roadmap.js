@@ -114,7 +114,8 @@
     ]
   };
 
-  const pick = (id, nid, tr, sem) => { const s = CHEM.subjects.find((x) => x[0] === id).slice(); s[0] = nid; s[1] = tr; s[2] = sem; return s; };
+  const POOL = [CHEM];
+  const pick = (id, nid, tr, sem) => { const s = POOL.flatMap((m) => m.subjects).find((x) => x[0] === id).slice(); s[0] = nid; s[1] = tr; s[2] = sem; return s; };
 
   const EE = {
     id: 'ee', name: ['전자공학', 'Electronic Eng.'], procs: [9, 0, 1, 2, 3, 4, 5, 6, 7, 8],
@@ -298,7 +299,205 @@
     ]
   };
 
-  const MAJORS = [CHEM, EE, MS];
+  POOL.push(EE, MS);
+
+  const PH = {
+    id: 'ph', name: ['물리학', 'Physics'], procs: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    tracks: { a: ['역학·열·통계', 'Mechanics·Thermal'], b: ['전자기·광학', 'EM·Optics'], c: ['양자·고체', 'Quantum·Solid'], d: ['수학·실험', 'Math·Lab'], e: ['소자·공정', 'Devices·Process'] },
+    subjects: [
+      pick('phys', 'ph_phys', 'a', 0),
+      ['ph_mech', 'a', 1, 2, ['고전역학', 'Classical Mechanics'], ['운동 방정식, 라그랑주 역학, 진동', 'Equations of motion, Lagrangian mechanics, oscillations'], [2, 3, 4],
+        ['장비가 움직이는 원리를 설명할 때 바탕이 돼요', 'The base for explaining how tools move particles and stages'],
+        [[['이온 주입', 'Ion implant'], ['전기장과 자기장 속에서 이온이 휘는 궤적으로 원하는 이온만 골라요', 'Ions curve in electric and magnetic fields, which selects the ones you want']],
+          [['노광 스테이지', 'Scanner stage'], ['웨이퍼를 정밀하게 움직이면서 진동을 줄여요', 'The stage moves the wafer precisely while damping vibration']],
+          [['플라즈마 식각', 'Plasma etch'], ['표면 근처의 전기장이 이온을 가속해요', 'The electric field near the surface accelerates ions']]],
+        [['이온 주입기에서 원하는 이온만 골라내는 원리를 설명해 보세요.', 'Explain how an ion implanter selects only the ions you want.']], 'TH-8f966f95', ['lab', 'ion']],
+      ['ph_therm', 'a', 2, 2, ['열물리학', 'Thermal Physics'], ['열역학 법칙, 엔트로피, 상전이', 'Laws of thermodynamics, entropy, phase transitions'], [0, 1, 7],
+        ['열처리와 방열을 설명할 때 써요', 'Used to explain heat treatment and cooling'],
+        [[['열처리', 'Heat treatment'], ['웨이퍼를 빠르게 데울 때 복사와 전도로 열이 오가요', 'Heat moves by radiation and conduction when a wafer is heated quickly']],
+          [['결정 성장', 'Crystal growth'], ['굳을 때 나오는 열이 성장 속도와 결정 모양에 영향을 줘요', 'Heat released on solidifying affects growth rate and crystal shape']],
+          [['방열', 'Cooling'], ['칩에서 나는 열을 밖으로 빼는 길을 설계해요', 'You design the path that carries heat out of the chip']]],
+        ['INT-455f7635'], 'TH-f17f4387', null],
+      ['ph_stat', 'a', 4, 2, ['통계물리학', 'Statistical Physics'], ['볼츠만 분포, 페르미-디랙 분포', 'Boltzmann distribution, Fermi-Dirac distribution'], [0, 4],
+        ['캐리어와 누설 전류의 온도 의존성을 설명해요', 'Explains how carriers and leakage depend on temperature'],
+        [[['캐리어 분포', 'Carrier distribution'], ['전자가 에너지 준위를 채우는 확률이 페르미 준위를 정해요', 'The probability of electrons filling levels defines the Fermi level']],
+          [['누설 전류', 'Leakage'], ['온도가 오르면 열로 넘는 전자가 지수적으로 늘어요', 'As temperature rises, thermally excited electrons grow exponentially']],
+          [['열 활성 과정', 'Thermally activated steps'], ['확산과 반응 속도가 온도에 따라 달라지는 이유예요', 'This is why diffusion and reaction rates change with temperature']]],
+        [['온도가 올라가면 누설 전류가 지수적으로 커지는 이유를 설명해 보세요.', 'Explain why leakage current grows exponentially with temperature.']], 'TH-cff1d71d', null],
+      pick('ee_em', 'ph_em', 'b', 2),
+      ['ph_opt', 'b', 3, 3, ['광학', 'Optics'], ['간섭·회절, 렌즈, 파장과 해상도', 'Interference and diffraction, lenses, wavelength and resolution'], [2, 4],
+        ['노광 면접 질문의 바탕이에요', 'The base of lithography interview questions'],
+        [[['노광', 'Lithography'], ['해상도는 파장과 렌즈의 크기(개구수)로 정해져요', 'Resolution is set by wavelength and lens aperture (numerical aperture)']],
+          [['막 두께 측정', 'Film thickness'], ['빛의 간섭으로 박막 두께를 재요', 'Light interference is used to measure film thickness']],
+          [['광학 검사', 'Optical inspection'], ['빛이 산란되는 모습으로 웨이퍼 위 결함을 찾아요', 'Scattered light reveals defects on the wafer']]],
+        ['INT-25bab19e'], 'TH-d601e628', ['lab', 'photo']],
+      ['ph_plasma', 'b', 5, 3, ['플라즈마물리', 'Plasma Physics'], ['방전, 시스(sheath), 이온 에너지, 라디칼', 'Discharges, sheath, ion energy, radicals'], [3, 4],
+        ['식각·증착 장비 원리의 핵심이에요', 'Core to how etch and deposition tools work'],
+        [[['식각', 'Etch'], ['시스 전압이 이온의 에너지와 방향을 정해요', 'The sheath voltage sets ion energy and direction']],
+          [['PECVD', 'PECVD'], ['플라즈마가 가스를 쪼개 낮은 온도에서도 막을 만들어요', 'Plasma breaks gases apart so films grow at lower temperature']],
+          [['챔버 세정', 'Chamber clean'], ['플라즈마로 챔버 벽의 증착물을 떼어 내요', 'Plasma removes deposits from chamber walls']]],
+        ['INT-002'], 'TH-38867', ['lab', 'etch']],
+      ['ph_qm', 'c', 3, 3, ['양자역학', 'Quantum Mechanics'], ['슈뢰딩거 방정식, 터널링, 에너지 준위', 'Schrödinger equation, tunneling, energy levels'], [1, 4],
+        ['누설 전류와 메모리 동작을 설명하는 핵심이에요', 'Central to explaining leakage and memory operation'],
+        [[['터널링', 'Tunneling'], ['아주 얇은 산화막을 전자가 뚫고 지나 누설이 생겨요', 'Electrons tunnel through very thin oxides and cause leakage']],
+          [['플래시 메모리', 'Flash memory'], ['전자를 터널링으로 넣고 빼서 정보를 저장해요', 'Data is stored by moving electrons in and out by tunneling']],
+          [['밴드 구조', 'Band structure'], ['결정의 주기적인 퍼텐셜이 에너지 밴드와 갭을 만들어요', 'The crystal’s periodic potential creates bands and gaps']]],
+        [['게이트 산화막이 얇아지면 누설이 늘어나는 이유를 양자역학으로 설명해 보세요.', 'Explain with quantum mechanics why leakage grows as the gate oxide gets thinner.']], 'TH-10579be8', null],
+      ['ph_solid', 'c', 4, 3, ['고체물리', 'Solid State Physics'], ['결정 구조, 밴드 이론, 포논', 'Crystal structure, band theory, phonons'], [0, 4, 7],
+        ['반도체 재료의 성질을 설명하는 중심이에요', 'The center of explaining semiconductor material properties'],
+        [[['밴드 구조', 'Bands'], ['직접 갭과 간접 갭이 소자 용도를 가르는 이유예요', 'Direct and indirect gaps decide what devices a material suits']],
+          [['열전도', 'Heat conduction'], ['포논이 열을 나르는 방식이 방열 설계에 영향을 줘요', 'How phonons carry heat shapes cooling design']],
+          [['결정 방향', 'Crystal orientation'], ['웨이퍼의 면방위에 따라 식각과 소자 특성이 달라요', 'Wafer orientation changes etching and device behavior']]],
+        ['INT-303be568'], 'TH-9f216132', null],
+      pick('ee_semiphys', 'ph_semiphys', 'c', 5),
+      ['ph_math', 'd', 1, 1, ['수리물리', 'Mathematical Physics'], ['벡터 해석, 푸리에, 편미분방정식, 복소해석', 'Vector calculus, Fourier analysis, PDEs, complex analysis'], [1, 3, 4],
+        ['직접 묻기보다 계산의 도구로 쓰여요', 'More a calculation tool than a direct interview topic'],
+        [[['확산', 'Diffusion'], ['도핑 원자가 퍼지는 분포를 편미분방정식으로 풀어요', 'Dopant spreading is solved as a partial differential equation']],
+          [['장 해석', 'Field analysis'], ['플라즈마와 전자기장의 분포를 계산해요', 'You compute plasma and electromagnetic field distributions']],
+          [['오차 처리', 'Error handling'], ['측정 오차를 통계로 다뤄요', 'Measurement errors are handled statistically']]],
+        ['INT-6bcd5124'], 'TH-c9ab4d6b', null],
+      ['ph_exp', 'd', 2, 2, ['물리실험·계측', 'Experimental Physics'], ['측정 오차, 센서, 진공, 데이터 분석', 'Measurement error, sensors, vacuum, data analysis'], [3, 4, 6],
+        ['장비·계측·분석 직무에서 손에 익은 경험으로 쓰여요', 'Hands-on experience that carries into tool, metrology and analysis roles'],
+        [[['계측', 'Metrology'], ['오차와 반복성을 따져 측정을 믿을 수 있는지 판단해요', 'You judge whether a measurement can be trusted from its error and repeatability']],
+          [['진공', 'Vacuum'], ['진공 펌프와 게이지를 다뤄 본 경험이 장비 직무에 이어져요', 'Experience with pumps and gauges carries into equipment roles']],
+          [['데이터 분석', 'Data analysis'], ['측정값을 정리해 원인을 좁혀요', 'You organize measurements to narrow down causes']]],
+        [['같은 시료의 측정값이 매번 조금씩 다르다면 어떻게 원인을 찾겠어요?', 'If the same sample gives slightly different readings each time, how would you find the cause?']], 'TH-1886d83d', ['lab', 'met']],
+      ['ph_comp', 'd', 3, 2, ['전산물리', 'Computational Physics'], ['수치해석, 몬테카를로, 분자동력학', 'Numerical methods, Monte Carlo, molecular dynamics'], [1, 3, 4],
+        ['TCAD와 시뮬레이션 직무에서 핵심이에요', 'Core for TCAD and simulation roles'],
+        [[['TCAD', 'TCAD'], ['공정·소자 시뮬레이터가 방정식을 수치로 풀어 줘요', 'Process and device simulators solve the equations numerically']],
+          [['몬테카를로', 'Monte Carlo'], ['이온 주입 분포나 플라즈마 속 입자의 움직임을 확률로 따라가요', 'Ion implant profiles and plasma particles are followed statistically']],
+          [['공정 예측', 'Process prediction'], ['실험 전에 조건을 바꿔 보며 결과를 예측해요', 'You try conditions on a computer before running experiments']]],
+        [['TCAD로 도핑 분포를 시뮬레이션할 때 어떤 입력과 가정이 결과를 가장 크게 바꾸나요?', 'When simulating a doping profile in TCAD, which inputs and assumptions change the result most?']], 'TH-8f966f95', null],
+      pick('ee_dev', 'ph_dev', 'e', 4),
+      pick('semi', 'ph_semi', 'e', 5)
+    ]
+  };
+
+  const ME = {
+    id: 'me', name: ['기계공학', 'Mechanical Eng.'], procs: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    tracks: { a: ['역학·재료', 'Mechanics·Materials'], b: ['열·유체', 'Thermal·Fluids'], c: ['설계·제작', 'Design·Making'], d: ['제어·계측', 'Control·Sensing'], e: ['기초·반도체', 'Basics·Chips'] },
+    subjects: [
+      pick('phys', 'me_phys', 'e', 0),
+      ['me_cad', 'c', 0, 1, ['기계제도·CAD', 'Drafting & CAD'], ['도면 읽기, 3D 모델링, 공차 표기', 'Reading drawings, 3D modeling, tolerances'], [3, 4, 8],
+        ['설비 직무라면 중요도가 올라가요', 'Matters more for facility and equipment roles'],
+        [[['부품 도면', 'Part drawings'], ['챔버 부품의 모양과 공차를 도면으로 정해요', 'Drawings define the shape and tolerance of chamber parts']],
+          [['개선', 'Improvements'], ['소모품과 지그를 직접 설계해 작업을 쉽게 만들어요', 'You design consumables and jigs to make work easier']],
+          [['설비 배치', 'Layout'], ['장비와 배관을 3D로 놓아 보고 간섭을 확인해요', 'Tools and piping are laid out in 3D to check clashes']]],
+        [['장비 부품 도면에서 공차를 정할 때 무엇을 따지겠어요?', 'What do you consider when setting tolerances on an equipment part drawing?']], 'TH-ffa1f53c', null],
+      ['me_math', 'e', 1, 1, ['공업수학', 'Engineering Math'], ['미분방정식, 선형대수, 푸리에·라플라스', 'Differential equations, linear algebra, Fourier and Laplace transforms'], [4, 7, 8],
+        ['진동·열·제어 계산의 도구예요', 'A calculation tool for vibration, heat and control'],
+        [[['진동 해석', 'Vibration'], ['운동 방정식을 풀어 흔들림을 예측해요', 'Solving the equation of motion predicts shaking']],
+          [['열 해석', 'Heat'], ['열전도 방정식으로 온도 분포를 구해요', 'The heat equation gives temperature distributions']],
+          [['제어', 'Control'], ['라플라스 변환으로 시스템 응답을 계산해요', 'Laplace transforms give a system’s response']]],
+        [['열전도 방정식으로 웨이퍼의 온도 분포를 어떻게 구하나요?', 'How would you use the heat equation to get a wafer’s temperature distribution?']], 'TH-f17f4387', null],
+      ['me_mom', 'a', 1, 2, ['재료역학', 'Mechanics of Materials'], ['응력과 변형, 보의 휨, 좌굴, 피로', 'Stress and strain, beam bending, buckling, fatigue'], [0, 3, 7],
+        ['패키지 휨과 웨이퍼 취급을 이해해요', 'Helps you understand package warpage and wafer handling'],
+        [[['패키지 휨', 'Package warpage'], ['칩과 기판이 줄어드는 정도가 달라 열을 받으면 휘어요', 'Chip and substrate shrink by different amounts, so heat makes them warp']],
+          [['얇은 웨이퍼', 'Thin wafers'], ['얇게 간 웨이퍼는 작은 힘에도 휘고 깨져요', 'Ground-thin wafers bend and crack under small forces']],
+          [['챔버 구조', 'Chamber structure'], ['진공의 압력을 견디도록 두께를 정해요', 'Wall thickness is set to withstand vacuum pressure']]],
+        ['INT-a2800815'], 'TH-06f971c7', null],
+      ['me_thermo', 'b', 1, 2, ['열역학', 'Thermodynamics'], ['열역학 법칙, 사이클, 냉동', 'Laws of thermodynamics, cycles, refrigeration'], [4, 8],
+        ['유틸리티·설비 직무에서 핵심이에요', 'Core for utility and facility roles'],
+        [[['칠러', 'Chiller'], ['냉동 사이클로 장비의 냉각수 온도를 맞춰요', 'A refrigeration cycle holds the tool’s cooling water at temperature']],
+          [['진공 펌프', 'Vacuum pumps'], ['기체를 압축하고 내보내는 과정에서 열이 나요', 'Compressing and exhausting gas generates heat']],
+          [['에너지', 'Energy'], ['팹의 전력과 냉각 비용을 줄이는 방법을 찾아요', 'You look for ways to cut a fab’s power and cooling cost']]],
+        [['장비 챔버 온도를 일정하게 유지하는 칠러는 어떤 원리로 동작하나요?', 'On what principle does a chiller that holds a chamber at constant temperature work?']], 'TH-4c675e71', null],
+      ['me_dyn', 'a', 2, 2, ['동역학', 'Dynamics'], ['질점·강체 운동, 에너지, 운동량', 'Particle and rigid-body motion, energy, momentum'], [0, 2],
+        ['웨이퍼 반송과 스테이지 설계에서 써요', 'Used in wafer transport and stage design'],
+        [[['웨이퍼 반송', 'Wafer transfer'], ['로봇 팔이 빨리 움직여도 웨이퍼가 미끄러지지 않게 가속도를 정해요', 'Acceleration is limited so wafers do not slip when the robot arm moves fast']],
+          [['스테이지', 'Stage'], ['빠르게 움직이는 스테이지의 힘과 흔들림을 계산해요', 'You compute forces and shaking of a fast-moving stage']]],
+        [['웨이퍼 반송 로봇의 가속도를 높이면 어떤 문제가 생길 수 있나요?', 'What problems can arise if you raise the acceleration of a wafer transfer robot?']], 'TH-68082ffe', null],
+      pick('fluid', 'me_fluid', 'b', 2),
+      pick('transfer', 'me_heat', 'b', 3),
+      ['me_des', 'c', 3, 2, ['기계설계', 'Machine Design'], ['기어·베어링·체결, 공차, 강도 설계', 'Gears, bearings, fasteners, tolerances, strength design'], [3, 4, 7],
+        ['장비 부품과 반송 기구를 이해해요', 'Helps you understand tool parts and transport mechanisms'],
+        [[['장비 부품', 'Tool parts'], ['공차와 체결 방식이 장비 정밀도와 조립 품질을 정해요', 'Tolerances and fastening set precision and assembly quality']],
+          [['정비성', 'Serviceability'], ['소모품을 쉽게 바꿀 수 있게 설계해요', 'Parts are designed so consumables are easy to swap']],
+          [['본더', 'Bonder'], ['패키징 장비에서 칩을 누르고 정렬하는 기구를 다뤄요', 'Packaging tools use mechanisms that press and align chips']]],
+        [['진공 챔버의 덮개를 설계할 때 누설을 막으려면 무엇을 고려하겠어요?', 'What would you consider to prevent leaks when designing a vacuum chamber lid?']], 'TH-490a07dd', ['jx', 'vac']],
+      ['me_vib', 'a', 4, 2, ['기계진동', 'Mechanical Vibration'], ['고유진동수, 공진, 감쇠, 방진', 'Natural frequency, resonance, damping, isolation'], [2, 8],
+        ['정밀 장비와 설비 점검에서 써요', 'Used in precision tools and equipment monitoring'],
+        [[['방진', 'Isolation'], ['바닥 진동이 노광과 계측의 정밀도를 해치지 않게 막아요', 'Floor vibration is blocked so it does not hurt lithography and metrology precision']],
+          [['회전 설비', 'Rotating equipment'], ['펌프와 모터의 진동 변화로 이상을 미리 알아요', 'Changes in pump and motor vibration warn of problems early']],
+          [['공진', 'Resonance'], ['설비가 흔들리는 주파수를 피해 설계해요', 'Designs avoid the frequencies where equipment shakes']]],
+        [['노광 장비에 바닥 진동이 전달되면 어떤 문제가 생기고 어떻게 줄이겠어요?', 'What goes wrong if floor vibration reaches a lithography tool, and how would you reduce it?']], 'TH-3345b97f', ['lab', 'photo']],
+      ['me_mfg', 'c', 4, 1, ['기계가공·제조공정', 'Manufacturing Processes'], ['절삭, 용접, 주조, 정밀 가공, 표면처리', 'Machining, welding, casting, precision machining, surface treatment'], [0, 7],
+        ['부품 제작과 패키지 금형을 이해해요', 'Helps you understand part making and package molds'],
+        [[['부품 제작', 'Part making'], ['챔버와 지그를 정밀하게 가공하고 표면을 처리해요', 'Chambers and jigs are precisely machined and surface-treated']],
+          [['웨이퍼 연삭', 'Wafer grinding'], ['얇게 갈 때 생기는 가공 손상을 관리해요', 'You manage the damage caused when grinding thin']],
+          [['금형', 'Molds'], ['패키지를 찍어 내는 몰드의 정밀도를 다뤄요', 'You handle the precision of molds that form packages']]],
+        [['웨이퍼를 얇게 갈 때 가공 손상을 줄이려면 무엇을 관리하겠어요?', 'What would you control to reduce grinding damage when thinning a wafer?']], 'TH-dfd15a32', null],
+      ['me_mecha', 'd', 4, 2, ['메카트로닉스·센서', 'Mechatronics & Sensors'], ['센서, 액추에이터, 임베디드 제어', 'Sensors, actuators, embedded control'], [3, 4, 8],
+        ['장비가 상태를 읽고 움직이는 방식을 이해해요', 'Helps you understand how a tool reads its state and acts'],
+        [[['센서', 'Sensors'], ['압력, 유량, 온도 센서가 장비 상태를 읽어요', 'Pressure, flow and temperature sensors read the tool’s state']],
+          [['액추에이터', 'Actuators'], ['밸브와 모터가 레시피대로 움직여요', 'Valves and motors move as the recipe says']],
+          [['인터록', 'Interlocks'], ['센서 신호로 위험하면 장비를 멈춰요', 'Sensor signals stop the tool when something is unsafe']]],
+        [['압력 센서 값이 갑자기 튄다면 센서 고장인지 실제 압력 변화인지 어떻게 구분하겠어요?', 'If a pressure reading suddenly spikes, how do you tell a sensor fault from a real pressure change?']], 'TH-9d9a8089', ['jx', 'alarm']],
+      ['me_cae', 'c', 5, 2, ['유한요소해석(CAE)', 'FEA (CAE)'], ['열·응력·유동 해석', 'Thermal, stress and flow analysis'], [4, 7],
+        ['패키지와 장비 설계에서 직접 쓰는 도구예요', 'A tool used directly in package and equipment design'],
+        [[['패키지 응력', 'Package stress'], ['만들기 전에 휨과 응력을 예측해요', 'Warpage and stress are predicted before building']],
+          [['열 해석', 'Thermal'], ['열이 몰리는 곳을 찾아 방열 구조를 고쳐요', 'You find hot spots and revise the cooling structure']],
+          [['유동', 'Flow'], ['챔버 안 가스가 고르게 흐르는지 확인해요', 'You check that gas flows evenly through the chamber']]],
+        ['INT-e51f3d59'], 'TH-f17f4387', null],
+      pick('ctrl', 'me_ctrl', 'd', 3),
+      pick('semi', 'me_semi', 'e', 5)
+    ]
+  };
+
+  const CS = {
+    id: 'cs', name: ['화학', 'Chemistry'], procs: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    tracks: { a: ['물리·분석', 'Physical·Analytical'], b: ['유기·고분자', 'Organic·Polymer'], c: ['무기·재료', 'Inorganic·Materials'], d: ['표면·전기', 'Surface·Electro'], e: ['기초·반도체', 'Basics·Chips'] },
+    subjects: [
+      pick('gchem', 'cs_gchem', 'e', 0),
+      pick('ochem', 'cs_ochem', 'b', 1),
+      pick('pchem', 'cs_pchem', 'a', 1),
+      ['cs_anal', 'a', 2, 2, ['분석화학', 'Analytical Chemistry'], ['정량 분석, 크로마토그래피, 분광, 오차', 'Quantitative analysis, chromatography, spectroscopy, error'], [0, 8],
+        ['약품과 초순수의 순도를 확인하는 직무에서 핵심이에요', 'Core for roles that verify the purity of chemicals and ultrapure water'],
+        [[['초순수·약품', 'UPW and chemicals'], ['금속 불순물을 아주 낮은 농도까지 재서 품질을 확인해요', 'Metal impurities are measured at very low concentration to check quality']],
+          [['표면 오염', 'Surface contamination'], ['웨이퍼 표면의 미량 금속을 모아서 분석해요', 'Trace metals on the wafer surface are collected and analyzed']],
+          [['가스 순도', 'Gas purity'], ['가스 속 불순물을 분석 장비로 확인해요', 'Analyzers check impurities in process gases']]],
+        [['초순수에 금속 이온이 미량 들어 있는지 어떻게 확인하겠어요?', 'How would you check ultrapure water for trace metal ions?']], 'TH-dee783f5', ['lab', 'wet']],
+      ['cs_inorg', 'c', 2, 2, ['무기화학', 'Inorganic Chemistry'], ['주기율, 배위 화합물, 산화·환원', 'Periodic trends, coordination compounds, redox'], [0, 3, 4],
+        ['공정 가스와 증착 원료의 성질을 설명해요', 'Explains the properties of process gases and deposition sources'],
+        [[['증착 원료', 'Precursors'], ['TMA, TiCl4 같은 금속 화합물이 왜 원료로 쓰이는지 알아요', 'You learn why metal compounds like TMA and TiCl4 are used as sources']],
+          [['식각 가스', 'Etch gases'], ['불소 화합물이 실리콘 산화막과 반응하는 이유를 알아요', 'You learn why fluorine compounds react with silicon oxide']],
+          [['세정액', 'Cleaning chemicals'], ['암모니아와 과산화수소가 산화·환원으로 오염을 떼어 내요', 'Ammonia and hydrogen peroxide lift contamination by redox reactions']]],
+        [['식각 가스로 불소 화합물을 쓰는 이유를 설명해 보세요.', 'Explain why fluorine compounds are used as etch gases.']], 'TH-bea378b5', null],
+      ['cs_inst', 'a', 3, 2, ['기기분석', 'Instrumental Analysis'], ['XRD, SEM, XPS, FTIR, 질량분석', 'XRD, SEM, XPS, FTIR, mass spectrometry'], [3, 4, 6],
+        ['불량 분석과 소재 분석 직무에서 핵심이에요', 'Core for failure analysis and materials analysis roles'],
+        [[['막 분석', 'Film analysis'], ['막의 조성과 두께, 결정 상태를 분석 장비로 확인해요', 'Analysis tools check film composition, thickness and crystallinity']],
+          [['오염 분석', 'Contamination'], ['어떤 원소가 어디에 묻었는지 찾아요', 'You find which elements sit where']],
+          [['불량 분석', 'Failure analysis'], ['불량 위치를 찾아 단면을 보고 원인을 확인해요', 'You locate the failure and confirm the cause in cross-section']]],
+        ['INT-8d08e6a5'], 'TH-5a3e7f53', ['lab', 'met']],
+      pick('poly', 'cs_poly', 'b', 3),
+      ['cs_surf', 'd', 3, 2, ['표면화학', 'Surface Chemistry'], ['흡착, 촉매, 콜로이드, 계면', 'Adsorption, catalysis, colloids, interfaces'], [0, 4, 5],
+        ['세정, CMP 슬러리, ALD 표면 반응에서 만나요', 'Shows up in cleaning, CMP slurry and ALD surface reactions'],
+        [[['세정', 'Cleaning'], ['오염이 표면에 붙는 힘과 떼어 내는 조건을 알아요', 'You learn how strongly contaminants stick and what removes them']],
+          [['CMP 슬러리', 'CMP slurry'], ['연마 입자가 뭉치지 않고 퍼져 있어야 스크래치가 줄어요', 'Abrasive particles must stay dispersed to avoid scratches']],
+          [['ALD', 'ALD'], ['표면 자리에 분자가 붙는 반응이 막 성장의 기본이에요', 'Molecules binding to surface sites is the basis of film growth']]],
+        [['CMP 슬러리의 입자가 뭉치면 어떤 문제가 생기나요?', 'What problems occur when CMP slurry particles clump together?']], 'TH-dd4a160d', ['lab', 'cmp']],
+      ['cs_qchem', 'a', 4, 1, ['양자화학·분광', 'Quantum Chemistry & Spectroscopy'], ['분자 오비탈, 결합 에너지, 분광법', 'Molecular orbitals, bond energies, spectroscopy'], [3, 4],
+        ['식각·증착 공정 감시의 바탕이에요', 'The base for monitoring etch and deposition'],
+        [[['식각 종점', 'Etch endpoint'], ['플라즈마가 내는 빛의 파장 변화로 식각이 끝나는 때를 알아요', 'Changes in plasma emission wavelengths show when etching is done']],
+          [['결합 에너지', 'Bond energy'], ['어떤 가스가 어떤 결합을 끊는지 판단해요', 'You judge which gas breaks which bonds']]],
+        [['식각 종점을 발광 분광으로 감지하는 원리를 설명해 보세요.', 'Explain how optical emission spectroscopy detects the etch endpoint.']], 'TH-bf6c60f4', ['lab', 'etch']],
+      pick('electro', 'cs_electro', 'd', 4),
+      ['cs_solid', 'c', 4, 2, ['고체화학', 'Solid State Chemistry'], ['결정 구조, 결함 화학, 상과 합성', 'Crystal structure, defect chemistry, phases and synthesis'], [0, 4],
+        ['웨이퍼와 박막 재료의 결정 상태를 설명해요', 'Explains the crystal state of wafers and thin-film materials'],
+        [[['결정과 결함', 'Crystals and defects'], ['결함이 소자 누설과 수율에 미치는 영향을 알아요', 'You learn how defects affect leakage and yield']],
+          [['도핑', 'Doping'], ['불순물이 결정 속 어느 자리에 들어가는지 알아요', 'You learn which crystal sites impurities occupy']],
+          [['산화물 박막', 'Oxide films'], ['High-k 같은 산화물이 어떤 결정 상태를 갖는지 알아요', 'You learn what crystal phases oxides such as high-k take']]],
+        ['INT-7ad7cdcf'], 'TH-74292fee', null],
+      ['cs_nano', 'c', 5, 1, ['나노화학·재료', 'Nano & Materials Chemistry'], ['나노입자, 분자 소재 설계', 'Nanoparticles, molecular materials design'], [0, 2, 4],
+        ['소재 개발 직무라면 중요도가 올라가요', 'Matters more for materials development roles'],
+        [[['연마 입자', 'Abrasives'], ['슬러리 입자의 크기와 분산이 스크래치를 정해요', 'Particle size and dispersion in slurry set scratch levels']],
+          [['새 소재', 'New materials'], ['감광액과 증착 원료 같은 소재를 분자 단위로 설계해요', 'Materials such as resists and precursors are designed at molecular level']]],
+        ['INT-3767db67'], 'TH-761ee350', null],
+      pick('semi', 'cs_semi', 'e', 5)
+    ]
+  };
+
+  const MAJORS = [CHEM, EE, MS, ME, PH, CS];
 
   const CSS = `
 #view-roadmap { --rm-ink:#0f172a; --rm-sub:#475569; --rm-line:#e2e8f0; --rm-card:#ffffff; --rm-soft:#f1f5f9; --rm-off:#d6dbe6; }
@@ -307,7 +506,7 @@ html.dark #view-roadmap, html.dark #rmSheet { --rm-ink:#f1f5f9; --rm-sub:#b6c2d4
 .rm-ta { --c:#b45309; --cbg:#fef3c7; } .rm-tb { --c:#0f766e; --cbg:#ccfbf1; } .rm-tc { --c:#be185d; --cbg:#fce7f3; } .rm-td { --c:#4338ca; --cbg:#e0e7ff; } .rm-te { --c:#334155; --cbg:#e2e8f0; }
 html.dark .rm-ta { --c:#fbbf24; --cbg:rgba(251,191,36,.16); } html.dark .rm-tb { --c:#2dd4bf; --cbg:rgba(45,212,191,.15); } html.dark .rm-tc { --c:#f472b6; --cbg:rgba(244,114,182,.16); } html.dark .rm-td { --c:#a5b4fc; --cbg:rgba(129,140,248,.2); } html.dark .rm-te { --c:#a8b6cc; --cbg:rgba(148,163,184,.18); }
 #view-roadmap, #rmSheet { word-break:keep-all; color:var(--rm-ink); }
-.rm-majors { display:flex; gap:.4rem; margin-bottom:.7rem; } .rm-majors button { flex:1; min-height:2.75rem; border-radius:.75rem; border:1px solid var(--rm-off); background:var(--rm-card); color:var(--rm-sub); font-size:.85rem; font-weight:700; } .rm-majors button[aria-pressed="true"] { background:#1e1b4b; border-color:#1e1b4b; color:#fff; } html.dark .rm-majors button[aria-pressed="true"] { background:#4b50b8; border-color:#4b50b8; }
+.rm-majors { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; margin-bottom:.7rem; } @media (min-width:768px) { .rm-majors { grid-template-columns:repeat(6,minmax(0,1fr)); } } .rm-majors button { min-height:2.75rem; border-radius:.75rem; border:1px solid var(--rm-off); background:var(--rm-card); color:var(--rm-sub); font-size:.85rem; font-weight:700; } .rm-majors button[aria-pressed="true"] { background:#1e1b4b; border-color:#1e1b4b; color:#fff; } html.dark .rm-majors button[aria-pressed="true"] { background:#4b50b8; border-color:#4b50b8; }
 .rm-tracks { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.75rem; }
 .rm-tracks button { display:flex; align-items:center; gap:.4rem; min-height:2.25rem; padding:0 .75rem; border-radius:99px; border:1px solid var(--rm-line); background:var(--rm-card); font-size:.78rem; font-weight:700; color:var(--rm-ink); }
 .rm-tracks button i { width:.9rem; height:.32rem; border-radius:3px; background:var(--c); } .rm-tracks button[aria-pressed="true"] { background:var(--cbg); border-color:var(--c); }
