@@ -115,7 +115,7 @@
   };
 
   const POOL = [CHEM];
-  const pick = (id, nid, tr, sem) => { const s = POOL.flatMap((m) => m.subjects).find((x) => x[0] === id).slice(); s[0] = nid; s[1] = tr; s[2] = sem; return s; };
+  const pick = (id, nid, tr, sem, lvl) => { const s = POOL.flatMap((m) => m.subjects).find((x) => x[0] === id).slice(); s[0] = nid; s[1] = tr; s[2] = sem; if (lvl) s[3] = lvl; return s; };
 
   const EE = {
     id: 'ee', name: ['전자공학', 'Electronic Eng.'], procs: [9, 0, 1, 2, 3, 4, 5, 6, 7, 8],
@@ -497,7 +497,210 @@
     ]
   };
 
-  const MAJORS = [CHEM, EE, MS, ME, PH, CS];
+  POOL.push(ME, PH, CS);
+
+  const SC = {
+    id: 'sc', name: ['반도체공학', 'Semiconductor Eng.'], procs: [9, 0, 1, 2, 3, 4, 5, 6, 7, 8],
+    tracks: { a: ['소자·물리', 'Devices·Physics'], b: ['공정', 'Process'], c: ['수율·신뢰성', 'Yield·Reliability'], d: ['회로·설계', 'Circuits·Design'], e: ['기초', 'Basics'] },
+    subjects: [
+      pick('phys', 'sc_phys', 'e', 0),
+      pick('math', 'sc_math', 'e', 1),
+      pick('gchem', 'sc_gchem', 'b', 0, 2),
+      pick('ee_logic', 'sc_logic', 'd', 1),
+      pick('ee_amp', 'sc_amp', 'd', 2),
+      pick('ee_semiphys', 'sc_semiphys', 'a', 2),
+      pick('ee_dev', 'sc_dev', 'a', 3),
+      pick('semi', 'sc_proc', 'b', 3),
+      pick('ee_prob', 'sc_prob', 'c', 3),
+      pick('ms_film', 'sc_film', 'b', 4),
+      ['sc_yield', 'c', 4, 2, ['수율·신뢰성공학', 'Yield & Reliability'], ['수율 모델, 번인, BTI·HCI·TDDB', 'Yield models, burn-in, BTI, HCI and TDDB'], [6],
+        ['수율 직무와 신뢰성 직무의 중심이에요', 'The center of yield and reliability roles'],
+        [[['수율', 'Yield'], ['결함 밀도로 칩이 몇 개나 살아남을지 예측해요', 'Defect density predicts how many chips survive']],
+          [['번인', 'Burn-in'], ['높은 온도와 전압으로 초기 불량을 미리 걸러 내요', 'High temperature and voltage screen out early failures']],
+          [['열화', 'Degradation'], ['오래 쓰면 문턱 전압이 변하는 현상을 시험으로 확인해요', 'Tests check how threshold voltage drifts with long use']]],
+        ['INT-a4114342'], 'TH-c222f819', null],
+      ['sc_adv', 'a', 5, 2, ['차세대 소자', 'Advanced Devices'], ['FinFET, GAA, High-k/Metal Gate', 'FinFET, GAA, High-k/Metal Gate'], [1, 3, 4],
+        ['미세화 면접의 단골 주제예요', 'A favorite topic in scaling interviews'],
+        [[['FinFET', 'FinFET'], ['게이트가 채널을 세 면에서 감싸 누설을 줄여요', 'The gate wraps the channel on three sides to cut leakage']],
+          [['GAA', 'GAA'], ['채널을 사방에서 감싸 더 미세화해도 제어력을 지켜요', 'Wrapping the channel on all sides keeps control as devices shrink']],
+          [['High-k', 'High-k'], ['얇아진 게이트 절연막의 누설을 줄여요', 'It cuts leakage through the ever-thinner gate dielectric']]],
+        ['INT-1d56d387'], 'TH-9956cde7', null],
+      ['sc_pkg', 'b', 5, 2, ['패키징공학', 'Packaging Engineering'], ['와이어 본딩, 플립칩, 몰딩, HBM', 'Wire bonding, flip chip, molding, HBM'], [7],
+        ['후공정 직무에서 핵심이에요', 'Core for back-end roles'],
+        [[['접합', 'Interconnect'], ['와이어 본딩과 플립칩은 칩과 기판을 잇는 방식이 달라요', 'Wire bonding and flip chip connect chip to substrate differently']],
+          [['몰딩', 'Molding'], ['수지로 감싸 칩을 보호하고 휨을 줄여요', 'Resin encloses and protects the chip while limiting warpage']],
+          [['HBM', 'HBM'], ['칩을 쌓아 대역폭을 높이는 패키지 구조예요', 'A stacked-die package structure that raises bandwidth']]],
+        ['INT-2a05947c'], 'TH-d2cc8f76', null],
+      ['sc_test', 'c', 5, 2, ['반도체 테스트', 'Semiconductor Test'], ['웨이퍼 테스트, 리페어, 최종 테스트', 'Wafer test, repair, final test'], [6],
+        ['테스트 직무에서 핵심이에요', 'Core for test roles'],
+        [[['웨이퍼 테스트', 'Wafer test'], ['프로브로 칩을 하나씩 재서 불량을 가려요', 'Probes check chips one by one to separate bad ones']],
+          [['리페어', 'Repair'], ['메모리는 여분의 셀로 불량 셀을 바꿔 수율을 올려요', 'Memory swaps bad cells for spares to raise yield']],
+          [['최종 테스트', 'Final test'], ['패키지 뒤에도 속도와 전력을 다시 확인해요', 'After packaging, speed and power are checked again']]],
+        ['INT-8ea8090b'], 'TH-cc0d3a71', ['lab', 'probe']],
+      pick('ee_vlsi', 'sc_vlsi', 'd', 4)
+    ]
+  };
+
+  const EL = {
+    id: 'el', name: ['전기공학', 'Electrical Eng.'], procs: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    tracks: { a: ['회로·전력', 'Circuits·Power'], b: ['전자기·소자', 'EM·Devices'], c: ['신호·제어·계측', 'Signals·Control'], d: ['기초', 'Basics'], e: ['전력·설비', 'Power·Facilities'] },
+    subjects: [
+      pick('phys', 'el_phys', 'd', 0),
+      pick('math', 'el_math', 'd', 1),
+      pick('ee_circ', 'el_circ', 'a', 1),
+      pick('ee_em', 'el_em', 'b', 2),
+      ['el_elec', 'a', 2, 2, ['전자회로', 'Electronic Circuits'], ['다이오드, 트랜지스터 증폭기, 연산증폭기', 'Diodes, transistor amplifiers, op-amps'], [3, 6, 8],
+        ['센서 신호와 장비 전원을 이해해요', 'Helps you understand sensor signals and tool power'],
+        [[['센서 신호', 'Sensor signals'], ['약한 센서 신호를 증폭해 장비가 읽게 해요', 'Weak sensor signals are amplified so the tool can read them']],
+          [['전원 회로', 'Power circuits'], ['전원이 흔들려도 장비에 안정된 전압을 줘요', 'The tool gets a stable voltage even when the supply wobbles']],
+          [['테스트 장비', 'Test equipment'], ['측정 회로의 잡음과 오차를 줄여요', 'You reduce noise and error in measurement circuits']]],
+        [['센서 신호에 잡음이 많을 때 회로에서 어떤 대책을 쓸 수 있나요?', 'What circuit measures can you use when a sensor signal is noisy?']], 'TH-9b894589', ['lab', 'probe']],
+      ['el_meas', 'c', 2, 2, ['전기계측', 'Electrical Measurement'], ['오실로스코프, 측정 오차, 센서', 'Oscilloscopes, measurement error, sensors'], [6, 8],
+        ['테스트와 설비 점검 직무에서 써요', 'Used in test and equipment maintenance roles'],
+        [[['테스트', 'Test'], ['프로브와 테스터가 읽는 전압과 전류의 오차를 따져요', 'You consider the error in voltages and currents that probes and testers read']],
+          [['설비 점검', 'Equipment checks'], ['파형을 보고 전원과 신호가 정상인지 확인해요', 'Waveforms show whether power and signals are normal']]],
+        [['측정값이 장비마다 조금씩 다르게 나올 때 어떻게 원인을 찾겠어요?', 'When measurements differ slightly between tools, how would you find the cause?']], 'TH-1886d83d', ['jx', 'wave']],
+      pick('ee_dev', 'el_dev', 'b', 3),
+      ['el_mach', 'e', 2, 1, ['전기기기', 'Electric Machines'], ['변압기, 모터, 발전기', 'Transformers, motors, generators'], [0, 8],
+        ['설비 직무라면 중요도가 올라가요', 'Matters more for facility roles'],
+        [[['모터', 'Motors'], ['진공 펌프와 반송 로봇을 모터가 움직여요', 'Motors drive vacuum pumps and transfer robots']],
+          [['변압기', 'Transformers'], ['팹으로 들어오는 전력의 전압을 설비에 맞게 바꿔요', 'Incoming fab power is stepped to the voltage that equipment needs']],
+          [['효율', 'Efficiency'], ['펌프와 팬의 전력 손실을 줄이는 일이에요', 'You cut the power lost in pumps and fans']]],
+        [['진공 펌프 모터가 과열되는 원인으로 무엇을 확인하겠어요?', 'What would you check when a vacuum pump motor overheats?']], 'TH-490a07dd', ['jx', 'vac']],
+      ['el_sig', 'c', 3, 1, ['신호및시스템', 'Signals & Systems'], ['푸리에 변환, 샘플링, 필터', 'Fourier transform, sampling, filters'], [6, 8],
+        ['진동·전력 품질 분석에서 써요', 'Used in vibration and power-quality analysis'],
+        [[['필터', 'Filters'], ['센서 신호에서 잡음을 걸러 내요', 'Noise is filtered out of sensor signals']],
+          [['주파수 분석', 'Frequency analysis'], ['진동과 전력 신호의 주파수 성분으로 이상을 찾아요', 'Frequency components of vibration and power signals reveal problems']]],
+        [['샘플링 주파수를 신호 최고 주파수의 두 배보다 낮추면 어떤 일이 생기나요?', 'What happens if the sampling frequency is below twice the highest signal frequency?']], 'TH-c7188c38', null],
+      ['el_pe', 'a', 4, 2, ['전력전자', 'Power Electronics'], ['컨버터, 인버터, 스위칭 소자, 효율', 'Converters, inverters, switching devices, efficiency'], [0, 3, 4, 8],
+        ['장비 전원과 전력 반도체를 이해해요', 'Helps you understand tool power supplies and power semiconductors'],
+        [[['장비 전원', 'Tool power'], ['플라즈마를 만드는 RF·DC 전원이 어떻게 만들어지는지 알아요', 'You learn how the RF and DC supplies that create plasma are built']],
+          [['전력 반도체', 'Power devices'], ['SiC, GaN 같은 소자가 높은 전압을 다뤄요', 'Devices such as SiC and GaN handle high voltage']],
+          [['팹 전원', 'Fab power'], ['UPS와 정류 설비로 전원을 안정시켜요', 'UPS and rectifier systems keep power stable']]],
+        [['스위칭 주파수를 높이면 전력 변환기에서 어떤 장단점이 생기나요?', 'What are the pros and cons of raising the switching frequency in a power converter?']], 'TH-f680dfa8', ['lab', 'etch']],
+      pick('ctrl', 'el_ctrl', 'c', 4),
+      ['el_plant', 'e', 3, 2, ['전기설비·전력계통', 'Electrical Facilities'], ['수변전, 접지, 전력 품질, UPS', 'Substations, grounding, power quality, UPS'], [8, 0],
+        ['설비·인프라 직무에서 핵심이에요', 'Core for facility and infrastructure roles'],
+        [[['전력 품질', 'Power quality'], ['전압이 잠깐만 떨어져도 공정이 멈추고 웨이퍼가 불량이 될 수 있어요', 'Even a brief voltage dip can stop a process and ruin wafers']],
+          [['UPS', 'UPS'], ['순간 정전에도 장비가 멈추지 않게 받쳐 줘요', 'It keeps tools running through brief outages']],
+          [['접지', 'Grounding'], ['정전기와 누전을 막아 사람과 장비를 지켜요', 'It protects people and tools from static and leakage']]],
+        [['팹에서 순간 전압 강하가 생기면 어떤 일이 생기고 어떻게 대비하나요?', 'What happens when a voltage dip hits a fab, and how do you prepare?']], 'TH-4c675e71', null],
+      pick('semi', 'el_semi', 'b', 5)
+    ]
+  };
+
+  const IC = {
+    id: 'ic', name: ['정보통신공학', 'Info & Comm. Eng.'], procs: [9, 0, 1, 2, 3, 4, 5, 6, 7, 8],
+    tracks: { a: ['디지털·구조', 'Digital·Architecture'], b: ['통신·신호', 'Comm·Signals'], c: ['소프트웨어', 'Software'], d: ['네트워크·보안', 'Network·Security'], e: ['수학', 'Math'] },
+    subjects: [
+      pick('ee_prog', 'ic_prog', 'c', 0, 2),
+      pick('ee_logic', 'ic_logic', 'a', 1, 3),
+      pick('ee_math', 'ic_math', 'e', 1),
+      pick('ee_arch', 'ic_arch', 'a', 2, 3),
+      ['ic_algo', 'c', 2, 2, ['자료구조·알고리즘', 'Data Structures & Algorithms'], ['배열·그래프·정렬, 복잡도', 'Arrays, graphs, sorting, complexity'], [9, 6],
+        ['설계 자동화와 데이터 처리의 바탕이에요', 'The base of design automation and data handling'],
+        [[['설계 자동화', 'EDA'], ['배치·배선이 그래프와 최적화 알고리즘 위에서 돌아가요', 'Placement and routing run on graph and optimization algorithms']],
+          [['데이터 처리', 'Data handling'], ['대량의 측정 데이터를 빠르게 정렬하고 찾아요', 'Large measurement datasets are sorted and searched quickly']],
+          [['임베디드', 'Embedded'], ['메모리가 작은 환경에서 효율적인 코드를 써요', 'You write efficient code for tiny memories']]],
+        [['메모리가 작은 임베디드 환경에서 자료구조를 고를 때 무엇을 따지겠어요?', 'What would you weigh when choosing a data structure for a memory-limited embedded system?']], 'TH-12a1f01a', null],
+      pick('ee_sig', 'ic_sig', 'b', 3, 2),
+      pick('ee_hdl', 'ic_hdl', 'a', 3),
+      ['ic_net', 'd', 3, 1, ['컴퓨터네트워크', 'Computer Networks'], ['TCP/IP, 이더넷, 라우팅', 'TCP/IP, Ethernet, routing'], [8, 9],
+        ['IT 인프라 직무라면 중요도가 올라가요', 'Matters more for IT infrastructure roles'],
+        [[['설비 통신', 'Tool communication'], ['장비가 상위 시스템과 정해진 규약으로 상태를 주고받아요', 'Tools exchange status with upper systems through standard protocols']],
+          [['팹 IT 인프라', 'Fab IT'], ['설비 데이터를 모으는 서버와 네트워크를 운영해요', 'You run the servers and networks that collect tool data']],
+          [['칩 내부 통신', 'On-chip networks'], ['칩 안의 블록끼리도 네트워크로 데이터를 주고받아요', 'Blocks inside a chip also exchange data over a network']]],
+        [['TCP와 UDP의 차이를 설명하고, 각각이 맞는 상황을 말해 보세요.', 'Explain the difference between TCP and UDP and when each fits.']], 'TH-23d511ae', null],
+      ['ic_comm', 'b', 4, 2, ['디지털통신', 'Digital Communications'], ['변조, 채널, 오류 정정 부호', 'Modulation, channels, error-correcting codes'], [9],
+        ['통신 칩과 메모리 인터페이스를 이해해요', 'Helps you understand communication chips and memory interfaces'],
+        [[['통신 칩', 'Comm chips'], ['모뎀 칩이 신호를 싣고 되살리는 방식이에요', 'How a modem chip encodes and recovers signals']],
+          [['오류 정정', 'Error correction'], ['NAND 플래시는 오류 정정 부호로 읽기 오류를 고쳐요', 'NAND flash uses error-correcting codes to fix read errors']],
+          [['고속 인터페이스', 'High-speed links'], ['칩과 메모리 사이의 빠른 신호를 안정하게 전달해요', 'Fast signals between chip and memory are carried reliably']]],
+        [['NAND 플래시에서 오류 정정이 필요한 이유를 설명해 보세요.', 'Explain why NAND flash needs error correction.']], 'TH-c78add93', null],
+      ['ic_os', 'c', 4, 2, ['운영체제·임베디드', 'OS & Embedded Systems'], ['프로세스, 인터럽트, 메모리 관리, 레지스터 접근', 'Processes, interrupts, memory management, register access'], [9, 8],
+        ['펌웨어와 장비 소프트웨어 직무의 바탕이에요', 'The base of firmware and tool software roles'],
+        [[['펌웨어', 'Firmware'], ['칩 안의 하드웨어 레지스터를 제어하는 코드를 써요', 'You write code that controls hardware registers inside the chip']],
+          [['장비 소프트웨어', 'Tool software'], ['설비가 MES와 상태를 주고받게 만들어요', 'You make tools report status to the MES']]],
+        [['인터럽트와 폴링의 차이와 각각을 쓰는 상황을 설명해 보세요.', 'Explain interrupts versus polling and when to use each.']], 'TH-23d511ae', null],
+      ['ic_sec', 'd', 4, 1, ['정보보안', 'Information Security'], ['암호, 인증, 접근 통제', 'Cryptography, authentication, access control'], [9, 8],
+        ['보안 직무라면 중요도가 올라가요', 'Matters more for security roles'],
+        [[['기술 유출 방지', 'Protecting know-how'], ['공정 자료에 접근할 수 있는 사람을 통제해요', 'You control who can reach process data']],
+          [['보안 칩', 'Secure chips'], ['암호 기능을 칩에 넣어 키를 안전하게 지켜요', 'Cryptographic functions in the chip keep keys safe']]],
+        [['공정 기술 자료의 유출을 막으려면 어떤 통제를 두겠어요?', 'What controls would you set to keep process data from leaking?']], 'TH-5a3b5410', null],
+      ['ic_rf', 'b', 5, 1, ['무선통신·RF', 'Wireless & RF'], ['안테나, 임피던스 정합, RF 회로', 'Antennas, impedance matching, RF circuits'], [9, 7],
+        ['RF 설계 직무라면 중요도가 올라가요', 'Matters more for RF design roles'],
+        [[['RF 칩', 'RF chips'], ['5G 통신 칩의 증폭기와 필터를 설계해요', 'You design amplifiers and filters for 5G chips']],
+          [['패키지 안테나', 'Antenna in package'], ['패키지 안에 안테나를 넣어 크기를 줄여요', 'Putting the antenna in the package shrinks the device']]],
+        [['임피던스 정합이 왜 필요한지 설명해 보세요.', 'Explain why impedance matching is needed.']], 'TH-9b894589', null],
+      pick('ee_prob', 'ic_prob', 'e', 3, 1)
+    ]
+  };
+
+  const IE = {
+    id: 'ie', name: ['산업공학', 'Industrial Eng.'], procs: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    tracks: { a: ['통계·품질', 'Statistics·Quality'], b: ['생산·운영', 'Operations'], c: ['데이터·IT', 'Data·IT'], d: ['사람·안전·반도체', 'People·Safety·Chips'] },
+    subjects: [
+      ['ie_prog', 'c', 0, 2, ['프로그래밍', 'Programming'], ['파이썬·SQL 기초', 'Python and SQL basics'], [6],
+        ['데이터 직무의 도구예요', 'The tool of data roles'],
+        [[['데이터 정리', 'Data cleaning'], ['공정 데이터를 읽어 와 정리하고 표로 만들어요', 'You load, clean and tabulate process data']],
+          [['자동화', 'Automation'], ['반복되는 보고 작업을 스크립트로 줄여요', 'Scripts shorten repetitive reporting']]],
+        [['Python으로 공정 데이터에서 이상 로트를 찾는다면 어떻게 하겠어요?', 'How would you find an abnormal lot in process data using Python?']], 'TH-7448ae6d', ['jx', 'wmap']],
+      pick('ee_prob', 'ie_prob', 'a', 1, 3),
+      ['ie_or', 'b', 2, 2, ['선형계획·OR', 'Operations Research'], ['선형계획법, 최적화, 의사결정', 'Linear programming, optimization, decision-making'], [6, 7],
+        ['생산 계획과 자원 배분에서 써요', 'Used in production planning and resource allocation'],
+        [[['생산 계획', 'Production plan'], ['장비 능력 안에서 어떤 제품을 얼마나 만들지 정해요', 'You decide which products to make, and how many, within tool capacity']],
+          [['장비 배분', 'Tool allocation'], ['제한된 장비를 어떤 제품에 먼저 쓸지 정해요', 'You decide which products get scarce tools first']]],
+        [['장비 능력이 부족할 때 어떤 제품을 우선 생산할지 어떻게 정하겠어요?', 'When tool capacity is short, how would you decide which products to build first?']], 'TH-8ccda9fd', null],
+      ['ie_spc', 'a', 3, 3, ['통계적 품질관리', 'Statistical Quality Control'], ['관리도, 공정능력(Cpk), 샘플링', 'Control charts, process capability (Cpk), sampling'], [3, 4, 6],
+        ['품질·수율 직무의 중심이에요', 'The center of quality and yield roles'],
+        [[['관리도', 'Control charts'], ['공정이 정상 범위를 벗어나는 순간을 잡아요', 'They catch the moment a process leaves its normal range']],
+          [['공정능력', 'Capability'], ['Cpk로 규격을 안정적으로 맞추는지 판단해요', 'Cpk tells whether specs are met reliably']],
+          [['샘플링', 'Sampling'], ['몇 개를 어떻게 재야 전체를 믿을 수 있는지 정해요', 'You decide how many to measure so the whole lot can be trusted']]],
+        [['Cpk가 낮게 나오면 무엇부터 확인하겠어요?', 'If Cpk comes out low, what do you check first?']], 'TH-9d3a6f05', ['jx', 'spc']],
+      ['ie_prod', 'b', 3, 3, ['생산관리', 'Production Management'], ['재공(WIP), 사이클 타임, 병목, 일정 계획', 'WIP, cycle time, bottlenecks, scheduling'], [2, 3, 4, 5],
+        ['팹 라인 운영의 중심이에요', 'The center of fab line operations'],
+        [[['병목', 'Bottleneck'], ['가장 느린 장비가 라인 전체의 속도를 정해요', 'The slowest tool sets the pace of the whole line']],
+          [['재공 관리', 'WIP control'], ['한 공정 앞에 로트가 쌓이면 사이클 타임이 길어져요', 'Lots piling up before a step lengthen cycle time']],
+          [['로트 우선순위', 'Lot priority'], ['급한 로트를 먼저 처리하도록 순서를 정해요', 'You sequence lots so urgent ones go first']]],
+        [['WIP가 특정 공정 앞에 쌓인다면 어떻게 원인을 찾고 대응하겠어요?', 'If WIP piles up before a certain step, how would you find the cause and respond?']], 'TH-8ccda9fd', null],
+      ['ie_data', 'c', 3, 3, ['데이터베이스·데이터마이닝', 'Databases & Data Mining'], ['SQL, 회귀, 분류, 이상 탐지', 'SQL, regression, classification, anomaly detection'], [3, 4, 6],
+        ['수율·불량 분석 직무의 핵심이에요', 'Core for yield and defect analysis roles'],
+        [[['수율 분석', 'Yield analysis'], ['수율이 떨어진 로트의 공통점을 데이터로 찾아요', 'Data reveals what low-yield lots have in common']],
+          [['이상 탐지', 'Anomaly detection'], ['평소와 다른 장비 신호를 자동으로 찾아내요', 'You automatically flag tool signals that differ from normal']],
+          [['데이터 구조', 'Data structure'], ['측정·장비·로트 정보를 한곳에 묶어 질의해요', 'Measurement, tool and lot data are joined and queried together']]],
+        [['수율이 떨어진 로트들의 공통 장비를 데이터로 어떻게 찾겠어요?', 'How would you use data to find the tool common to low-yield lots?']], 'TH-09e5f6b8', ['jx', 'com']],
+      ['ie_doe', 'a', 4, 3, ['실험계획법', 'Design of Experiments'], ['요인 배치, 분산분석, 반응표면', 'Factorial design, ANOVA, response surfaces'], [3, 4],
+        ['공정 조건을 정할 때 쓰는 방법이에요', 'The method for settling process conditions'],
+        [[['조건 최적화', 'Optimization'], ['여러 변수를 한꺼번에 바꿔 가장 좋은 조건을 찾아요', 'You vary several factors at once to find the best setting']],
+          [['변수 선별', 'Screening'], ['결과에 영향이 큰 변수만 골라내요', 'You pick out the variables that matter']]],
+        [['식각 속도에 영향을 주는 변수가 여러 개일 때 실험을 어떻게 설계하겠어요?', 'When several variables affect etch rate, how would you design the experiment?']], 'TH-7448ae6d', null],
+      ['ie_sim', 'b', 4, 2, ['시뮬레이션', 'Simulation'], ['이산사건, 대기행렬, 용량 분석', 'Discrete-event models, queueing, capacity analysis'], [2, 3, 4, 5],
+        ['라인 용량과 반송 계획을 미리 따져 봐요', 'Lets you test line capacity and transport plans in advance'],
+        [[['팹 시뮬레이션', 'Fab simulation'], ['장비를 늘리면 사이클 타임이 얼마나 줄지 미리 계산해요', 'You estimate how much cycle time drops if you add a tool']],
+          [['반송', 'Transport'], ['웨이퍼를 나르는 경로와 대기를 줄여요', 'You shorten transport routes and waiting']]],
+        [['장비를 1대 더 들이면 사이클 타임이 얼마나 줄지 어떻게 예측하겠어요?', 'How would you predict the cycle time reduction from adding one more tool?']], 'TH-8ccda9fd', null],
+      ['ie_ml', 'c', 4, 2, ['머신러닝', 'Machine Learning'], ['분류, 회귀, 이상 탐지, 예측', 'Classification, regression, anomaly detection, forecasting'], [6, 8],
+        ['공정 데이터 분석에서 점점 많이 쓰여요', 'Increasingly used in process data analysis'],
+        [[['불량 패턴', 'Defect patterns'], ['웨이퍼 맵의 불량 모양을 자동으로 분류해요', 'Defect shapes on wafer maps are classified automatically']],
+          [['가상 계측', 'Virtual metrology'], ['장비 신호로 측정값을 미리 예측해요', 'Tool signals predict the measurement before it is taken']],
+          [['예지정비', 'Predictive maintenance'], ['고장 전에 징후를 찾아 정비 시점을 정해요', 'You find early signs and schedule maintenance before failure']]],
+        [['웨이퍼 맵의 불량 패턴을 자동으로 분류하려면 어떤 접근을 쓰겠어요?', 'What approach would you use to classify wafer-map defect patterns automatically?']], 'TH-5a3e7f53', ['jx', 'wmap']],
+      ['ie_human', 'd', 3, 1, ['인간공학', 'Human Factors'], ['작업 설계, 표시 장치, 작업 자세', 'Work design, displays, posture'], [8],
+        ['현장 작업 환경을 설계할 때 써요', 'Used when designing shop-floor work'],
+        [[['알람 화면', 'Alarm screens'], ['작업자가 중요한 알람을 놓치지 않게 화면을 짜요', 'You lay out screens so operators do not miss important alarms']],
+          [['작업 표준', 'Work standards'], ['실수하기 어려운 순서로 작업 절차를 만들어요', 'You build procedures that are hard to get wrong']]],
+        [['알람 화면을 설계할 때 작업자가 중요한 알람을 놓치지 않게 하려면 어떻게 하겠어요?', 'How would you design an alarm screen so operators do not miss critical alarms?']], 'TH-cdb69a83', ['jx', 'alarm']],
+      ['ie_scm', 'b', 5, 1, ['공급망·재고관리', 'Supply Chain & Inventory'], ['수요 예측, 재고 정책, 물류', 'Demand forecasting, inventory policy, logistics'], [7, 8],
+        ['계획·물류 직무라면 중요도가 올라가요', 'Matters more for planning and logistics roles'],
+        [[['수요 예측', 'Forecasting'], ['수요에 맞춰 생산량과 재고를 정해요', 'Output and inventory follow demand']],
+          [['자재', 'Materials'], ['웨이퍼와 약품이 끊기지 않게 재고를 관리해요', 'You keep wafers and chemicals in stock without gaps']]],
+        [['수요가 갑자기 줄었을 때 생산과 재고를 어떻게 조정하겠어요?', 'When demand suddenly drops, how would you adjust production and inventory?']], 'TH-8ccda9fd', null],
+      pick('safety', 'ie_safe', 'd', 4, 1),
+      pick('semi', 'ie_semi', 'd', 5, 2)
+    ]
+  };
+
+  const MAJORS = [CHEM, SC, EE, MS, ME, PH, CS, EL, IC, IE];
 
   const CSS = `
 #view-roadmap { --rm-ink:#0f172a; --rm-sub:#475569; --rm-line:#e2e8f0; --rm-card:#ffffff; --rm-soft:#f1f5f9; --rm-off:#d6dbe6; }
@@ -506,7 +709,7 @@ html.dark #view-roadmap, html.dark #rmSheet { --rm-ink:#f1f5f9; --rm-sub:#b6c2d4
 .rm-ta { --c:#b45309; --cbg:#fef3c7; } .rm-tb { --c:#0f766e; --cbg:#ccfbf1; } .rm-tc { --c:#be185d; --cbg:#fce7f3; } .rm-td { --c:#4338ca; --cbg:#e0e7ff; } .rm-te { --c:#334155; --cbg:#e2e8f0; }
 html.dark .rm-ta { --c:#fbbf24; --cbg:rgba(251,191,36,.16); } html.dark .rm-tb { --c:#2dd4bf; --cbg:rgba(45,212,191,.15); } html.dark .rm-tc { --c:#f472b6; --cbg:rgba(244,114,182,.16); } html.dark .rm-td { --c:#a5b4fc; --cbg:rgba(129,140,248,.2); } html.dark .rm-te { --c:#a8b6cc; --cbg:rgba(148,163,184,.18); }
 #view-roadmap, #rmSheet { word-break:keep-all; color:var(--rm-ink); }
-.rm-majors { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; margin-bottom:.7rem; } @media (min-width:768px) { .rm-majors { grid-template-columns:repeat(6,minmax(0,1fr)); } } .rm-majors button { min-height:2.75rem; border-radius:.75rem; border:1px solid var(--rm-off); background:var(--rm-card); color:var(--rm-sub); font-size:.85rem; font-weight:700; } .rm-majors button[aria-pressed="true"] { background:#1e1b4b; border-color:#1e1b4b; color:#fff; } html.dark .rm-majors button[aria-pressed="true"] { background:#4b50b8; border-color:#4b50b8; }
+.rm-majors { display:flex; gap:.4rem; margin:0 -1rem .7rem; padding:0 1rem; overflow-x:auto; scrollbar-width:none; } .rm-majors::-webkit-scrollbar { display:none; } @media (min-width:768px) { .rm-majors { flex-wrap:wrap; margin:0 0 .7rem; padding:0; overflow:visible; } } .rm-majors button { flex:none; padding:0 1rem; white-space:nowrap; min-height:2.75rem; border-radius:.75rem; border:1px solid var(--rm-off); background:var(--rm-card); color:var(--rm-sub); font-size:.85rem; font-weight:700; } .rm-majors button[aria-pressed="true"] { background:#1e1b4b; border-color:#1e1b4b; color:#fff; } html.dark .rm-majors button[aria-pressed="true"] { background:#4b50b8; border-color:#4b50b8; }
 .rm-tracks { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.75rem; }
 .rm-tracks button { display:flex; align-items:center; gap:.4rem; min-height:2.25rem; padding:0 .75rem; border-radius:99px; border:1px solid var(--rm-line); background:var(--rm-card); font-size:.78rem; font-weight:700; color:var(--rm-ink); }
 .rm-tracks button i { width:.9rem; height:.32rem; border-radius:3px; background:var(--c); } .rm-tracks button[aria-pressed="true"] { background:var(--cbg); border-color:var(--c); }
