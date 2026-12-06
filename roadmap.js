@@ -701,6 +701,7 @@
   };
 
   const MAJORS = [CHEM, SC, EE, MS, ME, PH, CS, EL, IC, IE];
+  const SHORT = { chem: ['화공', 'ChemE'], sc: ['반도체', 'Semicon'], ee: ['전자', 'Electron.'], ms: ['신소재', 'Material'], me: ['기계', 'Mech.'], ph: ['물리', 'Physics'], cs: ['화학', 'Chem.'], el: ['전기', 'Electric.'], ic: ['정보통신', 'ICT'], ie: ['산업', 'Industry'] };
 
   const CSS = `
 #view-roadmap { --rm-ink:#0f172a; --rm-sub:#475569; --rm-line:#e2e8f0; --rm-card:#ffffff; --rm-soft:#f1f5f9; --rm-off:#d6dbe6; }
@@ -709,7 +710,7 @@ html.dark #view-roadmap, html.dark #rmSheet { --rm-ink:#f1f5f9; --rm-sub:#b6c2d4
 .rm-ta { --c:#b45309; --cbg:#fef3c7; } .rm-tb { --c:#0f766e; --cbg:#ccfbf1; } .rm-tc { --c:#be185d; --cbg:#fce7f3; } .rm-td { --c:#4338ca; --cbg:#e0e7ff; } .rm-te { --c:#334155; --cbg:#e2e8f0; }
 html.dark .rm-ta { --c:#fbbf24; --cbg:rgba(251,191,36,.16); } html.dark .rm-tb { --c:#2dd4bf; --cbg:rgba(45,212,191,.15); } html.dark .rm-tc { --c:#f472b6; --cbg:rgba(244,114,182,.16); } html.dark .rm-td { --c:#a5b4fc; --cbg:rgba(129,140,248,.2); } html.dark .rm-te { --c:#a8b6cc; --cbg:rgba(148,163,184,.18); }
 #view-roadmap, #rmSheet { word-break:keep-all; color:var(--rm-ink); }
-.rm-majors { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.7rem; } .rm-majors button { flex:1 1 auto; padding:0 .7rem; white-space:nowrap; min-height:2.75rem; border-radius:.75rem; border:1px solid var(--rm-off); background:var(--rm-card); color:var(--rm-sub); font-size:.85rem; font-weight:700; } .rm-majors button[aria-pressed="true"] { background:#1e1b4b; border-color:#1e1b4b; color:#fff; } html.dark .rm-majors button[aria-pressed="true"] { background:#4b50b8; border-color:#4b50b8; }
+.rm-majors { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.35rem; margin-bottom:.7rem; } .rm-majors button { min-height:2.6rem; padding:0 .15rem; border-radius:.7rem; border:1px solid var(--rm-off); background:var(--rm-card); color:var(--rm-sub); font-size:.8rem; font-weight:700; white-space:nowrap; } .rm-majors .f { display:none; } @media (max-width:380px) { .rm-majors button { font-size:.74rem; } } @media (min-width:768px) { .rm-majors { display:flex; flex-wrap:wrap; } .rm-majors button { padding:0 1rem; font-size:.85rem; } .rm-majors .s { display:none; } .rm-majors .f { display:inline; } } .rm-majors button[aria-pressed="true"] { background:#1e1b4b; border-color:#1e1b4b; color:#fff; } html.dark .rm-majors button[aria-pressed="true"] { background:#4b50b8; border-color:#4b50b8; }
 .rm-tracks { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.75rem; }
 .rm-tracks button { display:flex; align-items:center; gap:.4rem; min-height:2.25rem; padding:0 .75rem; border-radius:99px; border:1px solid var(--rm-line); background:var(--rm-card); font-size:.78rem; font-weight:700; color:var(--rm-ink); }
 .rm-tracks button i { width:.9rem; height:.32rem; border-radius:3px; background:var(--c); } .rm-tracks button[aria-pressed="true"] { background:var(--cbg); border-color:var(--c); }
@@ -772,7 +773,7 @@ body.rm-lock { overflow:hidden; }
     const sel = subject(C.sel()), keys = Object.keys(major.tracks);
     const on = sel ? sel[1] : track;
     let h = '';
-    if (MAJORS.length > 1) h += '<div class="rm-majors">' + MAJORS.map((m) => '<button type="button" data-major="' + m.id + '" aria-pressed="' + (m === major) + '">' + E(L(m.name)) + '</button>').join('') + '</div>';
+    if (MAJORS.length > 1) h += '<div class="rm-majors">' + MAJORS.map((m) => '<button type="button" data-major="' + m.id + '" aria-pressed="' + (m === major) + '" aria-label="' + E(L(m.name)) + '" title="' + E(L(m.name)) + '"><span class="s">' + E(L(SHORT[m.id])) + '</span><span class="f">' + E(L(m.name)) + '</span></button>').join('') + '</div>';
     h += '<div class="rm-tracks">' + keys.map((k) => '<button type="button" class="rm-t' + k + '" data-track="' + k + '" aria-pressed="' + (track === k) + '"><i></i>' + E(L(major.tracks[k])) + '</button>').join('') + '</div>';
     h += '<div class="rm-map"><div class="rm-grid" style="grid-template-rows:2.1rem repeat(' + keys.length + ',4.85rem)">';
     h += SEM.map((s, i) => '<div class="rm-sem" style="grid-column:' + (i + 1) + '">' + E(L(s)) + '</div>').join('');
