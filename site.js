@@ -950,7 +950,7 @@
     const courseDef = () => COURSES.find(c => c.id === (pathState.course || 'all')) || COURSES[0];
     function hcStart(id) { pathState.course = id === 'all' ? '' : id; pathState.plan = null; pathOpen = null; pathSave(); ptOpen(); }
     function renderCoursesDOM() {
-      renderBreadcrumb(); const box = document.getElementById('learningContainer'); box.className = 'flex flex-col gap-3'; box.innerHTML = '';
+      renderBreadcrumb(); const box = document.getElementById('learningContainer'); box.className = 'flex flex-col gap-2.5'; box.innerHTML = '';
       const units = pathBuild();
       if (!units) {
         if (!courseData && !courseFailed) loadCourse().then(() => { if (currentViewId === 'view-learning' && learnState.level === 'courses') renderCoursesDOM(); });
