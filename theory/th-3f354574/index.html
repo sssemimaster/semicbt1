@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=18"></script>
+  <script src="../../i18n.js?v=19"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -1344,6 +1344,13 @@ html.dark #view-flow { --fj-ink:#f1f5f9; --fj-sub:#cbd5e1; --fj-mute:#94a3b8; --
   --fj-si:#8aa0bd; --fj-mask:#cbd5e1; --fj-ild:#475569; --fj-probe:#e2e8f0; --fj-mold:#64748b; --fj-ball:#cbd5e1; }
 
 /* 로비 입구 */
+.jf-entry { display:flex; align-items:center; gap:.8rem; width:100%; padding:.85rem 1rem; margin-top:.75rem; border-radius:1rem; border:1px solid #c7d2fe; background:#eef2ff; color:#4f46e5; text-align:left; }
+.jf-entry svg { width:2.4rem; height:2.4rem; flex:none; }
+.jf-entry span { min-width:0; } .jf-entry b { display:block; color:#0f172a; font-weight:800; letter-spacing:-.02em; } .jf-entry small { display:block; font-size:.78rem; color:#64748b; margin-top:.1rem; }
+.jf-entry i { margin-left:auto; font-style:normal; font-size:1.2rem; }
+.jf-entry.jf-map { margin:0 0 .75rem; }
+html.dark .jf-entry { background:#111a33; border-color:rgba(255,255,255,.1); color:#a5b4fc; } html.dark .jf-entry b { color:#fff; } html.dark .jf-entry small { color:#94a3b8; }
+a.mn-row { text-decoration:none; }
 .fj-entry { display:flex; align-items:center; gap:1rem; width:100%; text-align:left; padding:1rem 1.25rem; border-radius:1rem; border:1px solid #c7d2fe; background:linear-gradient(120deg,#eef2ff 0%,#ecfeff 100%); transition:transform .15s, box-shadow .15s, border-color .15s; }
 .fj-entry:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(79,70,229,.12); border-color:#818cf8; }
 html.dark .fj-entry { background:linear-gradient(120deg,#111b33 0%,#0d2230 100%); border-color:rgba(255,255,255,.1); }
@@ -2148,6 +2155,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <button type="button" class="am-it am-violet" onclick="navTo('view-experience')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v5a3 3 0 01-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 01-3-3zM8 11.5h.01M16 11.5h.01"/></svg></span><span class="am-tx">직무 체험</span></button>
           <button type="button" class="am-it am-sky" onclick="navTo('view-subjects')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="am-tx">학습 통계</span></button>
         </div>
+        <a class="jf-entry jf-home" href="../../job-test/" data-jobtest><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="13" y="13" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="21" y="13" width="6.5" height="6.5" rx="1.5"/><rect x="29" y="13" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="13" y="21" width="6.5" height="6.5" rx="1.5"/><rect x="21" y="21" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="29" y="21" width="6.5" height="6.5" rx="1.5" opacity=".6"/><rect x="13" y="29" width="6.5" height="6.5" rx="1.5" opacity=".6"/><rect x="21" y="29" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="29" y="29" width="6.5" height="6.5" rx="1.5"/></g></svg><span><b>직무 성향 테스트</b><small>10문항으로 어울리는 반도체 직무를 찾아봐요</small></span><i aria-hidden="true">›</i></a>
       </div>
 
       <!-- 오늘의 루틴 + 웨이퍼 -->
@@ -2200,6 +2208,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">반도체 직무 지도</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5">건물을 눌러 그곳에서 일하는 직무를 찾아보세요 · 회사 유형별 국내 예시도 있어요</span></span>
           <span class="ml-auto shrink-0 text-sm font-bold text-emerald-700 dark:text-emerald-400">탐색하기 →</span>
         </button>
+        <a class="jf-entry jf-pc" href="../../job-test/" data-jobtest><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="13" y="13" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="21" y="13" width="6.5" height="6.5" rx="1.5"/><rect x="29" y="13" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="13" y="21" width="6.5" height="6.5" rx="1.5"/><rect x="21" y="21" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="29" y="21" width="6.5" height="6.5" rx="1.5" opacity=".6"/><rect x="13" y="29" width="6.5" height="6.5" rx="1.5" opacity=".6"/><rect x="21" y="29" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="29" y="29" width="6.5" height="6.5" rx="1.5"/></g></svg><span><b>직무 성향 테스트</b><small>10문항으로 어울리는 반도체 직무를 찾아봐요</small></span><i aria-hidden="true">›</i></a>
       </section>
 
       <section>
@@ -2374,6 +2383,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">건물을 누르면 노란 불이 켜지고 그곳에서 일하는 직무가 나와요. 직무는 회사와 상관없이 보편적인 내용이고, 회사는 유형별 국내 예시로만 보여 줘요.</p>
       </div>
 
+      <a class="jf-entry jf-map" href="../../job-test/" data-jobtest><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="13" y="13" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="21" y="13" width="6.5" height="6.5" rx="1.5"/><rect x="29" y="13" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="13" y="21" width="6.5" height="6.5" rx="1.5"/><rect x="21" y="21" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="29" y="21" width="6.5" height="6.5" rx="1.5" opacity=".6"/><rect x="13" y="29" width="6.5" height="6.5" rx="1.5" opacity=".6"/><rect x="21" y="29" width="6.5" height="6.5" rx="1.5" opacity=".3"/><rect x="29" y="29" width="6.5" height="6.5" rx="1.5"/></g></svg><span><b>직무 성향 테스트</b><small>10문항으로 어울리는 반도체 직무를 찾아봐요</small></span><i aria-hidden="true">›</i></a>
       <div id="cmBox">
         <button type="button" class="cm-bar" onclick="cmToggle()" aria-expanded="false" aria-controls="cmPanel"><span>🎓 <b style="display:inline">내 전공으로 직무 찾기</b><em id="cmSub">전공을 고르면 잘 맞는 직무를 보여 줘요</em></span><i class="cm-chev">▼</i></button>
         <div id="cmPanel" class="cm-panel"></div>
@@ -2657,6 +2667,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         <button type="button" class="am-it am-rose" onclick="guideOpen()"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 110 18 9 9 0 010-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="am-tx">사이트 가이드</span></button>
       </div>
       <div class="mn-card mn-list">
+        <a class="mn-row" href="../../job-test/" data-jobtest><span>직무 성향 테스트</span><em>›</em></a>
+      </div>
+      <div class="mn-card mn-list">
         <button type="button" class="mn-row" onclick="toggleTheme(); renderMenu()" role="switch" id="mnDark"><span>다크 모드</span><i class="mn-sw"></i></button>
         <button type="button" class="mn-row" onclick="setLang(window.LANG==='en'?'ko':'en')"><span>언어</span><em data-noi18n id="mnLang"></em></button>
         <button type="button" class="mn-row hidden" id="mnPwa" onclick="installApp()"><span>앱으로 설치하기</span><em>›</em></button>
@@ -2801,7 +2814,7 @@ $$</p>
   </nav>
 
 
-  <script src="../../site.js?v=21"></script>
+  <script src="../../site.js?v=22"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

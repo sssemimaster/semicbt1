@@ -781,10 +781,16 @@
     // 스크립트 전체가 끝난 뒤에 실행한다 (여기서 바로 부르면 아래쪽에서 선언되는 acct 등을 아직 못 읽어 사이트 전체가 멈춘다)
     setTimeout(() => { try { payHandleReturn(); } catch (e) {} }, 0);
 
-    // ===== 이론 정적 페이지(theory/…)에서 넘어오는 딥링크: ?theory=ID[&go=quiz|interview] =====
+    // ===== 딥링크: 이론 정적 페이지의 ?theory=ID[&go=quiz|interview], 직무 성향 테스트의 ?job= ?jx= ?lab= =====
     function handleDeepLink() {
-      const p = new URLSearchParams(location.search), id = p.get('theory'); if (!id) return;
+      const p = new URLSearchParams(location.search), id = p.get('theory');
+      const job = p.get('job'), jx = p.get('jx'), lab = p.get('lab');   // 직무 성향 테스트(job-test/)에서 넘어오는 주소
+      if (!id && !job && !jx && !lab) return;
       try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {}   // 주소창을 깔끔하게
+      if (job) return openCareerJob(job);
+      if (jx && EXP_JX[jx]) return jxOpen(jx);
+      if (lab && LABS[lab]) return labOpen(lab);
+      if (!id) return;
       const t = allTheories.find(x => x.id === id); if (!t) return;
       const go = p.get('go');
       if (go === 'quiz' && matchItems(allQuizData, t.title).length) return startMiniQuiz(t.title);

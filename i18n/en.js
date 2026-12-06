@@ -17230,3 +17230,9 @@ Object.assign(window.I18N_EN, {
 "이력 격자에서 후보를 좁히고, 웨이퍼를 나눠 처리하는 실험까지 짜요.": "Narrow suspects on the history grid, then design a split-wafer run.",
 "의심 로트를 홀드하고, 직접 재어 경계를 찾고, 웨이퍼 단위로 처분해요.": "Hold suspect lots, measure to find the boundary, and disposition by wafer."
 });
+
+/* job fit test entry */
+Object.assign(window.I18N_EN, {
+"직무 성향 테스트": "Job fit test",
+"10문항으로 어울리는 반도체 직무를 찾아봐요": "Ten questions to find a chip job that suits you"
+});
