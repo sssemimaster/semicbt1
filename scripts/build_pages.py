@@ -154,7 +154,7 @@ def make_shell(tpl, *, title, desc, canonical, ld, root, depth, boot_js, contain
     # (못 불러오면 앱이 데이터를 읽는 도중 멈춰 미리 넣어 둔 글만 남는다 → 심화 이론이 새로고침하면 기초 이론 모양으로 보임)
     h = must_replace(h, '<script src="i18n.js?v=21"></script>', f'<script src="{root}i18n.js?v=21"></script>', "i18n.js 스크립트")
     # 본 스크립트(site.js)도 같은 이유로 root 를 붙인다. (index.html 이 1MB 를 넘지 않게 따로 뺀 파일)
-    h = must_replace(h, '<script src="site.js?v=24"></script>', f'<script src="{root}site.js?v=24"></script>', "site.js 스크립트")
+    h = must_replace(h, '<script src="site.js?v=25"></script>', f'<script src="{root}site.js?v=24"></script>', "site.js 스크립트")
     if 'href="job-test/" data-jobtest' not in h:
         sys.exit("index.html 에서 '직무 성향 테스트 링크' 자리를 찾지 못했습니다.")
     h = h.replace('href="job-test/" data-jobtest', f'href="{root}job-test/" data-jobtest')   # 홈·직무 지도·더보기 여러 곳
