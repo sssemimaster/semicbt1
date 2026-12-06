@@ -22058,7 +22058,7 @@
     function rmLoad() {
       if (window.RM) return Promise.resolve();
       if (rmLoading) return rmLoading;
-      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=5'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
+      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=6'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
       return rmLoading;
     }
     function rmCtx() {
