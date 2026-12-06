@@ -781,10 +781,18 @@
     // 스크립트 전체가 끝난 뒤에 실행한다 (여기서 바로 부르면 아래쪽에서 선언되는 acct 등을 아직 못 읽어 사이트 전체가 멈춘다)
     setTimeout(() => { try { payHandleReturn(); } catch (e) {} }, 0);
 
-    // ===== 이론 정적 페이지(theory/…)에서 넘어오는 딥링크: ?theory=ID[&go=quiz|interview] =====
+    // ===== 딥링크: 이론 정적 페이지의 ?theory=ID[&go=quiz|interview], 직무 성향 테스트의 ?job= ?jx= ?lab= =====
     function handleDeepLink() {
-      const p = new URLSearchParams(location.search), id = p.get('theory'); if (!id) return;
+      const p = new URLSearchParams(location.search), id = p.get('theory');
+      const job = p.get('job'), jx = p.get('jx'), lab = p.get('lab');   // 직무 성향 테스트(job-test/)에서 넘어오는 주소
+      const rm = p.get('roadmap');   // 전공 로드맵 바로 열기 (?roadmap=1)
+      if (!id && !job && !jx && !lab && !rm) return;
       try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {}   // 주소창을 깔끔하게
+      if (rm) return navTo('view-roadmap');
+      if (job) return openCareerJob(job);
+      if (jx && EXP_JX[jx]) return jxOpen(jx);
+      if (lab && LABS[lab]) return labOpen(lab);
+      if (!id) return;
       const t = allTheories.find(x => x.id === id); if (!t) return;
       const go = p.get('go');
       if (go === 'quiz' && matchItems(allQuizData, t.title).length) return startMiniQuiz(t.title);
@@ -814,6 +822,7 @@
       navIdx = i;
       if (s && s.v === 'view-glossary' && currentViewId === 'view-glossary' && glPopSheet(s.l)) return;
       if (s && s.v === 'view-careers' && currentViewId === 'view-careers') { learnState = { ...s.l }; csSheetSync(); return; }
+      if (s && s.v === 'view-roadmap' && currentViewId === 'view-roadmap') { learnState = { ...s.l }; rmSync(); return; }
       if (!s) { applyState('view-lobby', learnState); return; }
       learnState = { ...s.l };
       let v = s.v;
@@ -845,7 +854,7 @@
       const c = returnCtx; if (!c) return;
       const p = prevNav(); if (p && p.v === c.view) history.back(); else navTo(c.view);
     }
-    const RETURN_LABEL = { 'view-quiz': '풀던 문제로 돌아가기', 'view-interview': '풀던 면접으로 돌아가기', 'view-result': '결과로 돌아가기', 'view-exam': '시험으로 돌아가기', 'view-note': '오답 노트로 돌아가기', 'view-search': '검색 결과로 돌아가기', 'view-careers': '직무 지도로 돌아가기', 'view-flow': '한눈에 보기로 돌아가기', 'view-lab': '체험으로 돌아가기', 'view-glossary': '단어장으로 돌아가기', 'view-path': '학습 코스로 돌아가기' };
+    const RETURN_LABEL = { 'view-quiz': '풀던 문제로 돌아가기', 'view-interview': '풀던 면접으로 돌아가기', 'view-result': '결과로 돌아가기', 'view-exam': '시험으로 돌아가기', 'view-note': '오답 노트로 돌아가기', 'view-search': '검색 결과로 돌아가기', 'view-careers': '직무 지도로 돌아가기', 'view-flow': '한눈에 보기로 돌아가기', 'view-lab': '체험으로 돌아가기', 'view-glossary': '단어장으로 돌아가기', 'view-path': '학습 코스로 돌아가기', 'view-roadmap': '전공 로드맵으로 돌아가기' };
     // 이론을 읽을 때 글을 가리지 않게: 아래로 스크롤하면 숨고, 위로 올리면 다시 나타난다. ✕를 누르면 ↩ 아이콘만 남는다(다음에도 기억).
     let retMini = false; try { retMini = localStorage.getItem('semiCbtRetMini') === '1'; } catch (e) {}
     function returnMini(on) { retMini = !!on; try { localStorage.setItem('semiCbtRetMini', on ? '1' : '0'); } catch (e) {} updateReturnBtn(); }
@@ -861,7 +870,7 @@
       ly = y;
     }, { passive: true }); })();
     function applyState(viewId, state) {
-      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap'].forEach(id => document.getElementById(id).classList.add('hidden'));
       const vEl = document.getElementById(viewId); vEl.classList.remove('hidden'); currentViewId = viewId; vEl.classList.remove('view-enter'); void vEl.offsetWidth; vEl.classList.add('view-enter');
       if (viewId !== 'view-exam') stopExamTimer();
       if (viewId !== 'view-learning') returnCtx = null;
@@ -882,6 +891,8 @@
       if (viewId === 'view-guide') enterGuide();
       if (viewId === 'view-subjects') renderHomeSubjects();
       if (viewId === 'view-menu') renderMenu();
+      if (viewId === 'view-roadmap') enterRoadmap(); else delete learnState.rm;
+      rmSync();
       if (viewId === 'view-search') { const si = document.getElementById('globalSearchInput'); runGlobalSearch(); setTimeout(() => si.focus(), 50); }
       if (viewId === 'view-learning') {
         document.getElementById('theorySearchInput').value = '';
@@ -21517,8 +21528,8 @@
     }
     idle(acctInit, 3000);
     function updateNav() {
-      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
-      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'experience', 'note', 'subjects'].includes(map[v])))));
+      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
+      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'experience', 'note', 'subjects'].includes(map[v])))));
       document.body.dataset.view = v; document.body.dataset.lvl = learnState.level;   // 모바일 화면 조정용 (하단 탭 숨김, 이론 머리글 숨김)
     }
     // 모바일 '더보기' 탭
@@ -22041,6 +22052,53 @@
       if (intro) mk('입문 이론 보기 →', 'main', () => fjLearn({ level: 'subject', category: intro.category, subject: intro.subject }));
       mk('이론 백과사전', '', () => fjLearn({ level: 'home' }));
       mk('문제 풀어 보기', '', () => openSetup('quiz'));
+    }
+    // ===== 🧭 전공 로드맵: 화면을 처음 열 때만 roadmap.js 를 불러온다 =====
+    let rmLoading = null;
+    function rmLoad() {
+      if (window.RM) return Promise.resolve();
+      if (rmLoading) return rmLoading;
+      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=1'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
+      return rmLoading;
+    }
+    function rmCtx() {
+      return {
+        en: window.LANG === 'en', esc: escH, title: (s) => T(s),
+        sel: () => (currentViewId === 'view-roadmap' && learnState.rm) || '',
+        theory: (id) => allTheories.find((t) => t.id === id),
+        interview: (id) => allInterviewData.find((q) => q.id === id),
+        lock: (id) => pmLk(id),
+        labTitle: (k) => (LABS[k] ? T(LABS[k].title) : ''),
+        jxTitle: (k) => T((JX_META['jx-' + k] || {}).t || '직무 체험'),
+        open: rmOpenSheet, close: rmCloseSheet, openTheory, openLab: labOpen, openJx: jxOpen, practice: rmPractice
+      };
+    }
+    function enterRoadmap() {
+      const root = document.getElementById('rmRoot');
+      if (!window.RM) root.innerHTML = '<div class="jx-load">' + escH(T('로드맵을 불러오는 중…')) + '</div>';
+      rmLoad().then(() => { if (currentViewId === 'view-roadmap') { window.RM.show(root, rmCtx()); rmSync(); } })
+        .catch(() => { root.innerHTML = '<div class="jx-load">' + escH(T('로드맵을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.')) + '</div>'; });
+    }
+    // 과목 상세는 아래에서 올라오는 창. 방문 기록에 한 칸 쌓아서 뒤로가기로 닫히고, 이론·체험을 보고 돌아오면 다시 열린다.
+    function rmOpenSheet(id) {
+      if (learnState.rm === id) return rmSync();
+      if (learnState.rm) { learnState = { ...learnState, rm: id }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; return rmSync(); }   // 창 안에서 다른 과목으로: 기록을 더 쌓지 않는다
+      if (navLog[navIdx]) navLog[navIdx].y = window.scrollY;
+      learnState = { ...learnState, rm: id }; pushNav('view-roadmap'); rmSync();
+    }
+    function rmCloseSheet() {
+      const p = prevNav(); if (p && p.v === 'view-roadmap' && !p.l.rm) return history.back();
+      delete learnState.rm; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; rmSync();
+    }
+    function rmSync() {
+      const on = currentViewId === 'view-roadmap';
+      document.body.classList.toggle('rm-lock', on && !!learnState.rm);
+      if (!window.RM) return;
+      if (on) window.RM.sync(); else window.RM.hide();
+    }
+    function rmPractice(id) {   // 로드맵에서 고른 면접 문항 하나만 연습
+      const q = allInterviewData.find((x) => x.id === id); if (!q) return;
+      currentKeyword = ''; filteredSession = [q]; currentIndex = 0; correctCount = 0; currentMode = 'interview'; navTo('view-interview'); renderInterview();
     }
     // ===== 🎮 직무 체험(현장·설계): 화면을 처음 열 때만 jx.js 를 불러온다 =====
     // 체험 4가지(알람 콘솔·SPC 운영실·파형 디버거·타이밍 ECO)는 #view-jx-run 한 화면을 함께 쓴다.
