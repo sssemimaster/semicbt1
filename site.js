@@ -20932,11 +20932,10 @@
       const { svg } = waferSVG(info);
       const btn = doneToday ? `<button disabled class="wf-btn bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-300 cursor-default">✅ 오늘의 회로를 새겼어요</button>`
         : ready ? `<button onclick="attendToday()" class="wf-btn pbtn shadow-lg hover:opacity-90 transition">✨ 오늘의 회로 새기기</button>`
-        : `<button onclick="homeGo()" class="wf-btn pbtn shadow-lg hover:opacity-90 transition">오늘 이어서 학습하기 →</button>`;
+        : `<button onclick="homeGo()" class="wf-btn hm-skip pbtn shadow-lg hover:opacity-90 transition">오늘 이어서 학습하기 →</button>`;
       const st = streakNow(), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)), tk = dateStr();
       const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)); return `<span class="${attendDays.includes(d) ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
       const sc = Math.min(DAILY_GOAL, t.pts);
-      const score = `<div class="hm-sc hm-only" aria-label="오늘 학습 점수 ${sc} / ${DAILY_GOAL}"><span>오늘 학습 점수</span><b>${sc}<small> / ${DAILY_GOAL}</small></b><div class="hm-sg">${Array.from({ length: DAILY_GOAL }, (_, i) => `<i class="${i < sc ? 'on' : ''}"></i>`).join('')}</div></div>`;
       panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
           <div><p class="font-mono text-[10px] tracking-[.2em] text-indigo-500 dark:text-cyan-200/70 font-bold">THIS MONTH · WAFER #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
@@ -20946,8 +20945,9 @@
         <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="새긴 패턴을 눌러 날짜별 학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${svg}</div>
         <div class="wf-week" aria-label="이번 주 출석">${week}</div>
         <p class="wf-meta">총 ${N}일${st > 1 ? ` · 🔥 ${st}일 연속` : ''}</p>
-        <div class="wf-info">${btn}</div>
-        ${score}<div class="hm-pane hm-only" id="hmPane" role="tabpanel"></div></div>
+        <div class="hm-sc hm-only" aria-label="오늘 학습 점수 ${sc} / ${DAILY_GOAL}"><span>오늘 학습 점수</span><b>${sc}<small> / ${DAILY_GOAL}</small></b><div class="hm-sg">${Array.from({ length: DAILY_GOAL }, (_, i) => `<i class="${i < sc ? 'on' : ''}"></i>`).join('')}</div></div>
+        <div class="hm-pane hm-only" id="hmPane" role="tabpanel"></div>
+        <div class="wf-info">${btn}</div></div>
         <div class="hm-rail hm-only" id="hmRail" role="tablist" aria-label="오늘의 메뉴"></div></div>`;
       hmRender();
     }
