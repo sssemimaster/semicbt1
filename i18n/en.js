@@ -17233,7 +17233,6 @@ Object.assign(window.I18N_EN, {
 
 /* job fit test entry */
 Object.assign(window.I18N_EN, {
-"직무 성향 테스트": "Job fit test",
 "10문항으로 어울리는 반도체 직무를 찾아봐요": "Ten questions to find a chip job that suits you"
 });
 /* major roadmap */
