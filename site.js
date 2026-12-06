@@ -936,7 +936,23 @@
         container.appendChild(btn);
       }
       container.insertAdjacentHTML('beforeend', `<button onclick="fjOpen()" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">🧭</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">처음이세요?</b> 모래에서 칩이 되기까지 8단계 여정을 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">여정 보기 →</span></button>`);
-      container.insertAdjacentHTML('beforeend', `<button onclick="glOpenView()" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">📖</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">용어가 막히나요?</b> 반도체 용어 단어장에서 폴더별로 찾아보세요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">단어장 →</span></button>`);
+      container.insertAdjacentHTML('beforeend', `<section id="hcWrap" class="hc-wrap col-span-full"></section>`); hcRender();
+    }
+
+    function hcGo(id) { pathOpen = id; ptOpen(); }
+    // 이론 백과사전 첫 화면의 학습 코스: 뭐부터 할지 모르는 사람이 순서대로 따라가도록 전체 코스와 단원을 보여 준다
+    function hcRender() {
+      const w = document.getElementById('hcWrap'); if (!w) return;
+      const c = pathCur();
+      if (!c) {
+        if (!courseData && !courseFailed) loadCourse().then(() => { if (document.getElementById('hcWrap') === w) hcRender(); });
+        w.innerHTML = `<div class="hc-hd"><h3>학습 코스</h3></div><p class="hc-sub">${courseFailed && !courseData ? '학습 코스를 불러오지 못했어요.' : '학습 코스를 불러오는 중이에요…'}</p>`; return;
+      }
+      const rd = pathState.read, pct = c.total ? Math.round(c.doneN / c.total * 100) : 0, nextU = (c.flat.find(x => !rd[x.t.id]) || {}).u;
+      const go = (id) => `hcGo('${jsq(id || '')}')`;
+      w.innerHTML = `<div class="hc-hd"><h3>학습 코스</h3></div><p class="hc-sub">뭐부터 할지 모르겠다면 순서대로 따라가 보세요</p>
+        <button type="button" class="hc-all" onclick="${go(nextU ? nextU.id : '')}"><span class="hc-ai" aria-hidden="true">🧭</span><span class="hc-at"><b>전체 코스</b><em>${c.doneN >= c.total ? '모두 읽었어요' : nextU ? `<span>다음 ·</span> <span>${escH(nextU.title)}</span>` : '처음부터 시작해요'}</em><i class="hc-bar"><u style="width:${pct}%"></u></i></span><span class="hc-ap">${c.doneN}/${c.total}</span></button>
+        <div class="hc-grid">${c.units.map(u => { const n = u.items.filter(x => rd[x.id]).length; return `<button type="button" class="hc-u${n === u.items.length ? ' done' : ''}${nextU && nextU.id === u.id ? ' cur' : ''}" onclick="${go(u.id)}"><span class="hc-ui" aria-hidden="true">${escH(u.icon)}</span><span class="hc-ut"><b>${escH(u.title)}</b><em>${n}/${u.items.length}개</em></span></button>`; }).join('')}</div>`;
     }
 
     // 기본 이론: 심화 이론을 뺀 분류들. 분류마다 폴더 카드 하나 (심화 이론의 폴더 카드와 같은 크기)
@@ -20450,6 +20466,7 @@
       sel.innerHTML = COUNT_OPTIONS[mode].map(n => `<option value="${n}" ${n === COUNT_DEFAULT[mode] ? 'selected' : ''}>${n}개</option>`).join('');
       const ex = document.getElementById('examRow'); document.getElementById('examToggle').checked = !!preExam && mode === 'quiz';
       ex.classList.toggle('hidden', mode !== 'quiz'); ex.classList.toggle('flex', mode === 'quiz');
+      const gr = document.getElementById('rvGear'); if (gr) gr.classList.toggle('hidden', mode !== 'quiz');
       document.getElementById('select-subject').value = 'ALL'; setupSubs.clear();
       updateSetupHint();
       navTo('view-setup');
@@ -20479,9 +20496,16 @@
     document.getElementById('countChips').addEventListener('click', (e) => { const b = e.target.closest('[data-cnt]'); if (b) { document.getElementById('select-count').value = b.dataset.cnt; updateSetupHint(); } });
     function startSession() {
       const cnt = parseInt(document.getElementById('select-count').value) || COUNT_DEFAULT[currentMode];
-      filteredSession = setupPool();
+      filteredSession = setupPool(); mixReview = null;
       if (filteredSession.length === 0) return alert("선택한 과목에 등록된 문항이 없습니다.");
-      filteredSession = filteredSession.sort(() => Math.random() - 0.5).slice(0, cnt);
+      const exam = currentMode === 'quiz' && document.getElementById('examToggle').checked, shuf = a => a.sort(() => Math.random() - 0.5);
+      if (currentMode === 'quiz' && !exam) {   // 복습 문제와 새 문제를 설정한 비율로 섞는다. 복습할 문제가 모자라면 새 문제로 채운다.
+        const pool = filteredSession, ids = new Set(pool.map(q => q.id)), want = Math.round(cnt * rvShare() / 100);
+        const rv = shuf(srsDue().filter(q => ids.has(q.id))).slice(0, want), have = new Set(rv.map(q => q.id));
+        const rest = pool.filter(q => !have.has(q.id)), fresh = shuf(rest.filter(q => !wrongNotes[q.id])), old = shuf(rest.filter(q => wrongNotes[q.id]));
+        filteredSession = shuf(rv.concat(fresh, old).slice(0, cnt).sort(() => 0));
+        const pickedRv = new Set(rv.map(q => q.id)); mixReview = { ref: filteredSession, ids: pickedRv };
+      } else filteredSession = shuf(filteredSession).slice(0, cnt);
       currentKeyword = null; currentIndex = 0; correctCount = 0; sessionLog = [];
       if (currentMode === 'quiz' && document.getElementById('examToggle').checked) return startExam();
       navTo(currentMode === 'quiz' ? 'view-quiz' : 'view-interview');
@@ -20581,7 +20605,19 @@
     //  - 상태는 오답 노트 항목(wrongNotes)에 함께 저장되어 로그인 동기화에도 따라간다: box(단계) · due(다음 복습일) · done(익힘)
     // =====================================================
     const SRS_DAYS = [1, 3, 7, 14, 30], SRS_DAILY = 5;
-    let reviewCtx = null;
+    let reviewCtx = null, mixReview = null;
+    // 문제 풀이 설정의 톱니바퀴: 복습 문제와 새 문제의 비율 (기본 7:3, 이 기기에 저장)
+    const RV_KEY = 'semiCbtRvShare';
+    function rvShare() { try { const v = parseInt(localStorage.getItem(RV_KEY)); if (v >= 0 && v <= 100) return v; } catch (e) {} return 30; }
+    function rvSet(v) { v = Math.max(0, Math.min(100, Math.round(v / 10) * 10)); try { localStorage.setItem(RV_KEY, String(v)); } catch (e) {} rvRender(); }
+    function rvOpen() { rvRender(); const s = document.getElementById('rvSheet'); if (s.parentNode !== document.body) document.body.appendChild(s); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.add('on')); }
+    function rvClose() { const s = document.getElementById('rvSheet'); s.classList.remove('on'); setTimeout(() => s.classList.add('hidden'), 200); }
+    function rvRender() {
+      const v = rvShare(), el = id => document.getElementById(id); if (!el('rvRange')) return;
+      el('rvRange').value = v; el('rvRange').style.setProperty('--p', v + '%'); el('rvVal').textContent = `복습 ${v}% · 새 문제 ${100 - v}%`;
+      document.querySelectorAll('#rvPresets [data-v]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === v)));
+      el('rvDue').textContent = `지금 복습할 수 있는 문제 ${srsDue().length}개`;
+    }
     const addDays = (ds, k) => { const [y, m, d] = ds.split('-').map(Number); return dateStr(new Date(y, m - 1, d + k)); };
     function srsUpdate(n, ok) {
       const today = dateStr();
@@ -20617,7 +20653,7 @@
     function gradeRecord(q, ok) {
       const n = wrongNotes[q.id] || (ok ? null : { wrong: 0, right: 0, memo: '' });
       if (n) { if (ok) n.right = (n.right || 0) + 1; else n.wrong = (n.wrong || 0) + 1; srsUpdate(n, ok); n.last = Date.now(); wrongNotes[q.id] = n; saveWrong(); }
-      if (reviewCtx && reviewCtx.ref === filteredSession) srsCount();
+      if ((reviewCtx && reviewCtx.ref === filteredSession) || (mixReview && mixReview.ref === filteredSession && mixReview.ids.has(q.id))) srsCount();
       recordStat(q, ok); addPoints(1, null, { k: 'q', cat: q.category, label: q.topic, id: q.id });
     }
     // 🔗 문제 → 관련 이론 (theory_id 우선, 옛 문제는 주제명이 제목에 들어간 이론)
@@ -20936,54 +20972,22 @@
       const st = streakNow(), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)), tk = dateStr();
       const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)); return `<span class="${attendDays.includes(d) ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
       const sc = Math.min(DAILY_GOAL, t.pts);
+      const wi = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+      const win = (k, fn, ico, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}"><b>${wi(ico)}${name}</b><small>${sub}</small></button>`;
       panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
           <div><p class="font-mono text-[10px] tracking-[.2em] text-indigo-500 dark:text-cyan-200/70 font-bold">THIS MONTH · WAFER #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
           <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
         </div>
-        <div class="wf-body flex-1">
+        <div class="wf-body flex-1"><div class="hw"><div class="hw-g">
+        ${win(0, 'glOpenView()', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', '단어장', '용어 10개씩')}${win(1, "navTo('view-learning',{level:'home'})", 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', '이론 백과사전', '개념 한눈에')}
         <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="새긴 패턴을 눌러 날짜별 학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${svg}</div>
+        ${win(2, "openSetup('quiz')", 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', '문제 풀이', '새 문제 + 복습')}${win(3, "openSetup('interview')", 'M4 5h16v11H9l-5 4z', '면접 연습', '직무 질문 연습')}
+        </div></div>
         <div class="wf-week" aria-label="이번 주 출석">${week}</div>
         <p class="wf-meta">총 ${N}일${st > 1 ? ` · 🔥 ${st}일 연속` : ''}</p>
         <div class="hm-sc hm-only" aria-label="오늘 학습 점수 ${sc} / ${DAILY_GOAL}"><span>오늘 학습 점수</span><b>${sc}<small> / ${DAILY_GOAL}</small></b><div class="hm-sg">${Array.from({ length: DAILY_GOAL }, (_, i) => `<i class="${i < sc ? 'on' : ''}"></i>`).join('')}</div></div>
-        <div class="hm-pane hm-only" id="hmPane" role="tabpanel"></div>
-        <div class="wf-info">${btn}</div></div>
-        <div class="hm-rail hm-only" id="hmRail" role="tablist" aria-label="오늘의 메뉴"></div></div>`;
-      hmRender();
-    }
-
-    // ---------- 휴대폰 홈: 웨이퍼 오른쪽의 오늘의 메뉴 ----------
-    // 내용은 renderRoutine 이 만든 오늘의 루틴(hmData)을 그대로 쓴다. 고른 탭이 없으면 아직 안 한 첫 항목을 보여 준다.
-    // 탭을 누르면 막대만 갈아 끼우지 않고, 탭 색과 안쪽 내용이 부드럽게 바뀐다.
-    let hmData = null, hmSel = '', hmTok = 0;
-    const HM_ICON = ['M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5', 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z'];
-    function hmPick(k) { if (k === hmSel) return; hmSel = k; hmRender(true); }
-    function hmRender(anim) {
-      const rail = document.getElementById('hmRail'), pane = document.getElementById('hmPane'); if (!rail || !pane || !hmData) return;
-      const list = hmData, cur = list.find(x => x.k === hmSel) || list.find(x => x.todo) || list[1], ci = list.indexOf(cur);
-      const rh = list.map((x, i) => `<button type="button" role="tab" data-k="${x.k}" class="hm-tab hm-k${i}${x.opt ? ' opt' : ''}" onclick="hmPick('${x.k}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HM_ICON[i]}"/></svg><span>${x.tab}</span>${x.done ? '<i>✓</i>' : ''}</button>`).join('');
-      if (rail._h !== rh) { rail.innerHTML = rh; rail._h = rh; }
-      rail.querySelectorAll('.hm-tab').forEach(b => { const on = b.dataset.k === cur.k; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
-      const sub = cur.more ? `<button type="button" class="hm-more" onclick="${cur.more.fn}"><span>${cur.more.label}</span> · <span>${escH(cur.more.name)}</span> →</button>` : '';
-      const html = `<b>${cur.title}${cur.opt ? `<u>${cur.opt}</u>` : ''}</b><em>${cur.sub}</em>${sub}<button type="button" class="hm-go" onclick="${cur.fn}"><span>${cur.go}</span> →</button>`;
-      const prev = +pane.dataset.i; pane.dataset.i = ci; pane.className = `hm-pane hm-only hm-k${ci}`;
-      if (pane._h === html) return;
-      const swap = () => { pane.innerHTML = html; pane._h = html; };
-      const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!anim || calm || !pane.animate || !pane._h) return swap();
-      const tok = ++hmTok, dy = ci > prev ? 10 : -10;
-      pane.getAnimations().forEach(a => a.cancel());
-      pane.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${-dy}px)` }], { duration: 120, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
-        if (tok !== hmTok) return; swap();
-        pane.getAnimations().forEach(a => a.cancel());
-        pane.animate([{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
-      }).catch(() => { if (tok === hmTok) swap(); });
-    }
-    // 심화 이론 글을 날짜에 따라 하나씩 돌려 가며 추천한다 (토큰이 필요한 글은 이미 연 것을 먼저)
-    function hmAdv() {
-      const all = allTheories.filter(t => t.category === ADV_CAT); if (!all.length) return null;
-      const open = all.filter(t => !t.premium || (typeof PRM !== 'undefined' && PRM.unlocked && PRM.unlocked.has(t.id))), list = open.length ? open : all;
-      const d = new Date(); return list[Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) % list.length];
+        <div class="wf-info">${btn}</div></div></div>`;
     }
 
     // ---------- 날짜별 기록 보기 ----------
@@ -22789,16 +22793,11 @@ ${skyHTML}
       const hasNotes = allQuizData.some(q => wrongNotes[q.id]), sr = srsToday();
       const row = (done, title, sub, act, fn) => `<button type="button" class="pt-row${done ? ' read' : ''}" onclick="${fn}"><span class="ck">${done ? '✓' : ''}</span><span class="nm"><b>${title}</b><em>${sub}</em></span><span class="rt">${act}</span></button>`;
       let rows = [], head = '', n = 0, k = 0;
-      const menu = {
-        review: { k: 'review', tab: '복습', title: '오늘의 복습', sub: '틀린 문제가 생기면 여기서 복습해요', go: '문제 풀기', fn: "openSetup('quiz')" },
-        theory: { k: 'theory', tab: '이론', title: '오늘의 이론', sub: '백과사전에서 오늘 볼 이론을 골라요', go: '이론 읽기', fn: "navTo('view-learning',{level:'home'})", todo: true }
-      };
       // 1) 복습: 새로 배우기 전에 어제 틀린 문제부터 (오답이 한 번도 없으면 이 단계는 보이지 않는다)
       if (hasNotes) {
         const left = Math.max(0, sr.target - sr.rv);
         const sub = sr.due === 0 ? `복습할 문제를 모두 마쳤어요${sr.tomorrow ? ` · 내일 ${sr.tomorrow}개` : ''}` : sr.done ? `오늘 목표를 채웠어요 · ${sr.due}개 더 복습할 수 있어요` : `${left}문제 복습 · 대기 ${sr.due}개`;
         rows.push(row(sr.done, '오늘의 복습', sub, sr.due ? (sr.done ? '더 하기' : '복습 →') : '', sr.due ? 'srsStart()' : "navTo('view-note')")); n++; if (sr.done) k++;
-        Object.assign(menu.review, { sub, done: sr.done, todo: !sr.done && !!sr.due, go: sr.due ? '복습 시작' : '오답 노트 보기', fn: sr.due ? 'srsStart()' : "navTo('view-note')" });
       }
       if (!c) {
         head = `<span class="pt-day">TODAY</span><b>오늘 할 일</b>`;
@@ -22806,7 +22805,6 @@ ${skyHTML}
       } else if (c.doneN >= c.total) {
         head = `<span class="pt-day">코스 완주</span><b>오늘 할 일</b>`;
         rows.push(row(false, '실전 점검', '모의고사 방식으로 풀어 보세요', '풀기 →', "openSetup('quiz', true)"));
-        Object.assign(menu.theory, { title: '실전 점검', sub: '모의고사 방식으로 풀어 보세요', go: '모의고사 풀기', fn: "openSetup('quiz', true)" });
       } else {
         const byId = new Map(c.flat.map(x => [x.t.id, x])), pl = c.plan.ids.map(id => byId.get(id)).filter(Boolean);
         const read = pl.filter(x => pathState.read[x.t.id]).length, allRead = pl.length > 0 && read === pl.length;
@@ -22814,19 +22812,12 @@ ${skyHTML}
         head = `<span class="pt-day">DAY ${c.dayNo}</span><b>오늘 할 일</b>`;
         rows.push(row(allRead, '오늘의 이론', allRead ? `이론 ${pl.length}개를 모두 읽었어요` : `${read}/${pl.length}개 읽음 · ${escH(next ? next.t.title : '')}`, allRead ? '다시 보기' : '읽기 →', 'ptOpen()'));
         n += 1; k += allRead ? 1 : 0;
-        Object.assign(menu.theory, { sub: allRead ? `이론 ${pl.length}개를 모두 읽었어요` : `${read}/${pl.length}개 읽음 · ${escH(next ? next.t.title : '')}`, done: allRead, todo: !allRead, go: allRead ? '다시 보기' : '이론 읽기', fn: 'ptOpen()' });
       }
       {   // 단어장: 오늘 외웠는지 / 복습할 용어가 몇 개인지 (용어 파일을 안 불러도 저장된 기록만으로 계산)
         const today = dateStr(), vs = Object.values((gmState && gmState.t) || {});
         const studied = vs.some(v => v && v.l && dateStr(new Date(v.l)) === today), due = vs.filter(v => v && !v.m && (v.d || today) <= today).length;
         rows.push(row(studied, '오늘의 단어', studied ? '오늘 용어를 외웠어요' : due ? `복습할 용어 ${due}개 · 새 용어도 외워 봐요` : '반도체 용어를 가려 놓고 10개씩 외워요', studied ? '더 하기' : '외우기 →', 'glOpenView()')); n++; if (studied) k++;
-        menu.word = { k: 'word', tab: '단어', title: '오늘의 단어', sub: studied ? '오늘 용어를 외웠어요' : due ? `복습할 용어 ${due}개 · 새 용어도 외워 봐요` : '반도체 용어를 가려 놓고 10개씩 외워요', done: studied, todo: !studied, go: studied ? '더 외우기' : '단어 외우기', fn: 'glOpenView()' };
       }
-      {   // 직무·심화: 회로를 새기는 조건(5점)에 들어가지 않는, 더 나아가고 싶을 때 하는 선택 항목. 완료 표시도 없다
-        const adv = hmAdv();
-        menu.job = { k: 'job', tab: '직무·심화', opt: '선택', title: '더 나아가기', sub: '회로 새기기와 별개 · 더 해 보고 싶을 때', go: '직무 체험 하기', fn: "navTo('view-experience')", more: adv ? { label: '심화 이론', name: adv.title, fn: `openTheory('${jsq(adv.id)}')` } : null };
-      }
-      hmData = [menu.review, menu.theory, menu.word, menu.job]; hmRender();
       if (!n) n = 0;
       const left = DAILY_GOAL - pts;
       box.innerHTML = `<div class="pt-card"><div class="rt-head">${head}${st > 0 ? `<span class="rt-streak">🔥 ${st}일 연속</span>` : ''}${n ? `<span class="rt-n">${k}/${n}</span>` : ''}</div>${rows.join('')}
