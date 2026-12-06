@@ -17245,3 +17245,22 @@ Object.assign(window.I18N_EN, {
 "로드맵을 불러오는 중…": "Loading the roadmap…",
 "로드맵을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.": "Could not load the roadmap. Check your connection and open it again."
 });
+Object.assign(window.I18N_EN, {
+"지금 어떤 상황이세요?": "What's your situation?",
+"반도체가 처음이에요": "New to semiconductors",
+"면접을 앞두고 있어요": "Interview coming up",
+"내 전공이 어디에 쓰일까요": "Where my major fits",
+"직무를 고르는 중이에요": "Choosing a job role",
+"처음이라면 이 순서가 좋아요": "If you're new, this order works well",
+"사이트 둘러보기, 기초 이론, 용어 외우기, 퀴즈 순서로 하루 한 걸음씩 가요.": "Tour the site, read the basics, memorize terms, then take quizzes, one step a day.",
+"사이트 한눈에 보기": "See the site at a glance",
+"학습 코스 시작": "Start the study course",
+"면접 질문부터 풀어 보세요": "Start with interview questions",
+"질문마다 모범 답안과 꼬리 질문이 있어요. 직무 체험으로 실제 하는 일도 미리 볼 수 있어요.": "Each question has a model answer and follow-ups. Job experience previews the real work.",
+"면접 질문 풀기": "Practice interview questions",
+"전공 과목이 쓰이는 공정을 찾아봐요": "Find where your courses are used",
+"10개 전공의 과목을 반도체 공정에 연결해 보여 줘요. 과목마다 면접 질문도 있어요.": "Courses from 10 majors are linked to semiconductor processes, each with interview questions.",
+"하는 일을 비교하고 미리 해 봐요": "Compare roles and try the work",
+"직무 지도에서 직무별 역할을 비교하고, 직무 체험으로 실제 업무를 따라 해 볼 수 있어요.": "Compare roles on the job map, then follow real tasks in job experience.",
+"오늘 이어서 학습하기 →": "Keep studying →",
+});

@@ -20916,13 +20916,32 @@
     }
 
     // ---------- 홈의 웨이퍼 패널 ----------
+    // 홈 맨 위 버튼: 오늘 아직 안 읽은 이론이 있으면 학습 코스로, 아니면 문제로
+    function homeGo() {
+      const c = pathCur();
+      if (!c) return navTo('view-learning', { level: 'home' });
+      if (c.doneN < c.total) {
+        const byId = new Map(c.flat.map(x => [x.t.id, x]));
+        if (c.plan.ids.map(id => byId.get(id)).filter(Boolean).some(x => !pathState.read[x.t.id])) return ptOpen();
+      }
+      openSetup('quiz');
+    }
+    // 홈 '지금 어떤 상황이세요?': 고른 길을 기억해 두었다가 다음에도 보여 준다
+    const HOME_PICK_KEY = 'semiCbtHomePick';
+    function homePickSet(k, save) {
+      const box = document.getElementById('homePick'); if (!box) return;
+      box.querySelectorAll('.hp-b').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === k)));
+      box.querySelectorAll('.hp-p').forEach(p => p.classList.toggle('on', +p.dataset.k === k));
+      if (save !== false) { try { localStorage.setItem(HOME_PICK_KEY, String(k)); } catch (e) { } }
+    }
+    (function () { let k = 0; try { const v = parseInt(localStorage.getItem(HOME_PICK_KEY), 10); if (v >= 0 && v <= 3) k = v; } catch (e) { } homePickSet(k, false); })();
     function renderWaferPanel() {
       const panel = document.getElementById('waferPanel'); if (!panel) return;
       const N = attendDays.length, info = waferInfo(N), t = todayData(), doneToday = attendDays.includes(dateStr()), ready = t.pts >= DAILY_GOAL;
       const { svg } = waferSVG(info);
       const btn = doneToday ? `<button disabled class="wf-btn bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-300 cursor-default">✅ 오늘의 회로를 새겼어요</button>`
         : ready ? `<button onclick="attendToday()" class="wf-btn pbtn shadow-lg hover:opacity-90 transition">✨ 오늘의 회로 새기기</button>`
-        : `<button disabled class="wf-btn bg-slate-100 text-slate-400 dark:bg-white/10 cursor-not-allowed">오늘의 회로 새기기</button>`;
+        : `<button onclick="homeGo()" class="wf-btn pbtn shadow-lg hover:opacity-90 transition">오늘 이어서 학습하기 →</button>`;
       const st = streakNow(), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)), tk = dateStr();
       const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)); return `<span class="${attendDays.includes(d) ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
       panel.innerHTML = `<div class="rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
