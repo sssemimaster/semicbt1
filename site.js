@@ -20242,7 +20242,7 @@
       }
       if (locked && !PRM.unlocked.has(t0.id)) { try { pmGateMaybe(t0.id, 'theory'); } catch (e) {} }   // 들어올 때 해금 팝업
       if (locked) t = Object.assign({}, t0, { content: '' });   // 해금 전에는 본문을 한 줄도 그리지 않는다(제목·분량·잠금 카드만)
-      if (!locked) { addPoints(2, theoryId, { k: 'th', cat: t.category, label: t.title, id: theoryId }); pathMarkRead(theoryId); }
+      if (!locked) { addPoints(t.category === ADV_CAT ? 0 : 2, theoryId, { k: 'th', cat: t.category, label: t.title, id: theoryId }); pathMarkRead(theoryId); }   // 심화 이론은 '더 나아가기'라 오늘의 회로 점수에 넣지 않는다
       renderBreadcrumb();
       const container = document.getElementById('learningContainer'); container.className = "flex flex-col space-y-4"; container.innerHTML = '';
       const adv = t.category === ADV_CAT;
@@ -20800,7 +20800,7 @@
     const dateStr = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
     function saveAttend() { try { localStorage.setItem(WAFER_KEY, JSON.stringify({ days: attendDays })); } catch (e) {} }
     function todayData() { let t = null; try { t = JSON.parse(localStorage.getItem(TODAY_KEY)); } catch (e) {} const d = dateStr(); return (t && t.date === d) ? t : { date: d, pts: 0, theories: [] }; }
-    // 오늘의 학습 점수: 문제 1개 +1 · 면접 문항 확인 +1 · 이론 1개 읽기 +2 (목표 5점)
+    // 오늘의 학습 점수: 문제 1개 +1 · 면접 문항 확인 +1 · 이론 1개 읽기 +2 (목표 5점). 심화 이론·직무 체험은 점수에 넣지 않는다
     function addPoints(n, theoryId, meta) {
       const t = todayData();
       if (theoryId) { if (t.theories.includes(theoryId)) return; t.theories.push(theoryId); }
@@ -20926,25 +20926,17 @@
       }
       openSetup('quiz');
     }
-    // 홈 '지금 어떤 상황이세요?': 고른 길을 기억해 두었다가 다음에도 보여 준다
-    const HOME_PICK_KEY = 'semiCbtHomePick';
-    function homePickSet(k, save) {
-      const box = document.getElementById('homePick'); if (!box) return;
-      box.querySelectorAll('.hp-b').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === k)));
-      box.querySelectorAll('.hp-p').forEach(p => p.classList.toggle('on', +p.dataset.k === k));
-      if (save !== false) { try { localStorage.setItem(HOME_PICK_KEY, String(k)); } catch (e) { } }
-    }
-    (function () { let k = 0; try { const v = parseInt(localStorage.getItem(HOME_PICK_KEY), 10); if (v >= 0 && v <= 3) k = v; } catch (e) { } homePickSet(k, false); })();
     function renderWaferPanel() {
       const panel = document.getElementById('waferPanel'); if (!panel) return;
       const N = attendDays.length, info = waferInfo(N), t = todayData(), doneToday = attendDays.includes(dateStr()), ready = t.pts >= DAILY_GOAL;
       const { svg } = waferSVG(info);
       const btn = doneToday ? `<button disabled class="wf-btn bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-300 cursor-default">✅ 오늘의 회로를 새겼어요</button>`
         : ready ? `<button onclick="attendToday()" class="wf-btn pbtn shadow-lg hover:opacity-90 transition">✨ 오늘의 회로 새기기</button>`
-        : `<button onclick="homeGo()" class="wf-btn pbtn shadow-lg hover:opacity-90 transition">오늘 이어서 학습하기 →</button>`;
+        : `<button onclick="homeGo()" class="wf-btn hm-skip pbtn shadow-lg hover:opacity-90 transition">오늘 이어서 학습하기 →</button>`;
       const st = streakNow(), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)), tk = dateStr();
       const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)); return `<span class="${attendDays.includes(d) ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
-      panel.innerHTML = `<div class="rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
+      const sc = Math.min(DAILY_GOAL, t.pts);
+      panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
           <div><p class="font-mono text-[10px] tracking-[.2em] text-indigo-500 dark:text-cyan-200/70 font-bold">THIS MONTH · WAFER #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
           <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
@@ -20953,7 +20945,45 @@
         <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="새긴 패턴을 눌러 날짜별 학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${svg}</div>
         <div class="wf-week" aria-label="이번 주 출석">${week}</div>
         <p class="wf-meta">총 ${N}일${st > 1 ? ` · 🔥 ${st}일 연속` : ''}</p>
-        <div class="wf-info">${btn}</div></div></div>`;
+        <div class="hm-sc hm-only" aria-label="오늘 학습 점수 ${sc} / ${DAILY_GOAL}"><span>오늘 학습 점수</span><b>${sc}<small> / ${DAILY_GOAL}</small></b><div class="hm-sg">${Array.from({ length: DAILY_GOAL }, (_, i) => `<i class="${i < sc ? 'on' : ''}"></i>`).join('')}</div></div>
+        <div class="hm-pane hm-only" id="hmPane" role="tabpanel"></div>
+        <div class="wf-info">${btn}</div></div>
+        <div class="hm-rail hm-only" id="hmRail" role="tablist" aria-label="오늘의 메뉴"></div></div>`;
+      hmRender();
+    }
+
+    // ---------- 휴대폰 홈: 웨이퍼 오른쪽의 오늘의 메뉴 ----------
+    // 내용은 renderRoutine 이 만든 오늘의 루틴(hmData)을 그대로 쓴다. 고른 탭이 없으면 아직 안 한 첫 항목을 보여 준다.
+    // 탭을 누르면 막대만 갈아 끼우지 않고, 탭 색과 안쪽 내용이 부드럽게 바뀐다.
+    let hmData = null, hmSel = '', hmTok = 0;
+    const HM_ICON = ['M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5', 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z'];
+    function hmPick(k) { if (k === hmSel) return; hmSel = k; hmRender(true); }
+    function hmRender(anim) {
+      const rail = document.getElementById('hmRail'), pane = document.getElementById('hmPane'); if (!rail || !pane || !hmData) return;
+      const list = hmData, cur = list.find(x => x.k === hmSel) || list.find(x => x.todo) || list[1], ci = list.indexOf(cur);
+      const rh = list.map((x, i) => `<button type="button" role="tab" data-k="${x.k}" class="hm-tab hm-k${i}${x.opt ? ' opt' : ''}" onclick="hmPick('${x.k}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HM_ICON[i]}"/></svg><span>${x.tab}</span>${x.done ? '<i>✓</i>' : ''}</button>`).join('');
+      if (rail._h !== rh) { rail.innerHTML = rh; rail._h = rh; }
+      rail.querySelectorAll('.hm-tab').forEach(b => { const on = b.dataset.k === cur.k; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+      const sub = cur.more ? `<button type="button" class="hm-more" onclick="${cur.more.fn}"><span>${cur.more.label}</span> · <span>${escH(cur.more.name)}</span> →</button>` : '';
+      const html = `<b>${cur.title}${cur.opt ? `<u>${cur.opt}</u>` : ''}</b><em>${cur.sub}</em>${sub}<button type="button" class="hm-go" onclick="${cur.fn}"><span>${cur.go}</span> →</button>`;
+      const prev = +pane.dataset.i; pane.dataset.i = ci; pane.className = `hm-pane hm-only hm-k${ci}`;
+      if (pane._h === html) return;
+      const swap = () => { pane.innerHTML = html; pane._h = html; };
+      const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!anim || calm || !pane.animate || !pane._h) return swap();
+      const tok = ++hmTok, dy = ci > prev ? 10 : -10;
+      pane.getAnimations().forEach(a => a.cancel());
+      pane.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${-dy}px)` }], { duration: 120, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
+        if (tok !== hmTok) return; swap();
+        pane.getAnimations().forEach(a => a.cancel());
+        pane.animate([{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      }).catch(() => { if (tok === hmTok) swap(); });
+    }
+    // 심화 이론 글을 날짜에 따라 하나씩 돌려 가며 추천한다 (토큰이 필요한 글은 이미 연 것을 먼저)
+    function hmAdv() {
+      const all = allTheories.filter(t => t.category === ADV_CAT); if (!all.length) return null;
+      const open = all.filter(t => !t.premium || (typeof PRM !== 'undefined' && PRM.unlocked && PRM.unlocked.has(t.id))), list = open.length ? open : all;
+      const d = new Date(); return list[Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) % list.length];
     }
 
     // ---------- 날짜별 기록 보기 ----------
@@ -22759,11 +22789,16 @@ ${skyHTML}
       const hasNotes = allQuizData.some(q => wrongNotes[q.id]), sr = srsToday();
       const row = (done, title, sub, act, fn) => `<button type="button" class="pt-row${done ? ' read' : ''}" onclick="${fn}"><span class="ck">${done ? '✓' : ''}</span><span class="nm"><b>${title}</b><em>${sub}</em></span><span class="rt">${act}</span></button>`;
       let rows = [], head = '', n = 0, k = 0;
+      const menu = {
+        review: { k: 'review', tab: '복습', title: '오늘의 복습', sub: '틀린 문제가 생기면 여기서 복습해요', go: '문제 풀기', fn: "openSetup('quiz')" },
+        theory: { k: 'theory', tab: '이론', title: '오늘의 이론', sub: '백과사전에서 오늘 볼 이론을 골라요', go: '이론 읽기', fn: "navTo('view-learning',{level:'home'})", todo: true }
+      };
       // 1) 복습: 새로 배우기 전에 어제 틀린 문제부터 (오답이 한 번도 없으면 이 단계는 보이지 않는다)
       if (hasNotes) {
         const left = Math.max(0, sr.target - sr.rv);
         const sub = sr.due === 0 ? `복습할 문제를 모두 마쳤어요${sr.tomorrow ? ` · 내일 ${sr.tomorrow}개` : ''}` : sr.done ? `오늘 목표를 채웠어요 · ${sr.due}개 더 복습할 수 있어요` : `${left}문제 복습 · 대기 ${sr.due}개`;
         rows.push(row(sr.done, '오늘의 복습', sub, sr.due ? (sr.done ? '더 하기' : '복습 →') : '', sr.due ? 'srsStart()' : "navTo('view-note')")); n++; if (sr.done) k++;
+        Object.assign(menu.review, { sub, done: sr.done, todo: !sr.done && !!sr.due, go: sr.due ? '복습 시작' : '오답 노트 보기', fn: sr.due ? 'srsStart()' : "navTo('view-note')" });
       }
       if (!c) {
         head = `<span class="pt-day">TODAY</span><b>오늘 할 일</b>`;
@@ -22771,6 +22806,7 @@ ${skyHTML}
       } else if (c.doneN >= c.total) {
         head = `<span class="pt-day">코스 완주</span><b>오늘 할 일</b>`;
         rows.push(row(false, '실전 점검', '모의고사 방식으로 풀어 보세요', '풀기 →', "openSetup('quiz', true)"));
+        Object.assign(menu.theory, { title: '실전 점검', sub: '모의고사 방식으로 풀어 보세요', go: '모의고사 풀기', fn: "openSetup('quiz', true)" });
       } else {
         const byId = new Map(c.flat.map(x => [x.t.id, x])), pl = c.plan.ids.map(id => byId.get(id)).filter(Boolean);
         const read = pl.filter(x => pathState.read[x.t.id]).length, allRead = pl.length > 0 && read === pl.length;
@@ -22778,12 +22814,19 @@ ${skyHTML}
         head = `<span class="pt-day">DAY ${c.dayNo}</span><b>오늘 할 일</b>`;
         rows.push(row(allRead, '오늘의 이론', allRead ? `이론 ${pl.length}개를 모두 읽었어요` : `${read}/${pl.length}개 읽음 · ${escH(next ? next.t.title : '')}`, allRead ? '다시 보기' : '읽기 →', 'ptOpen()'));
         n += 1; k += allRead ? 1 : 0;
+        Object.assign(menu.theory, { sub: allRead ? `이론 ${pl.length}개를 모두 읽었어요` : `${read}/${pl.length}개 읽음 · ${escH(next ? next.t.title : '')}`, done: allRead, todo: !allRead, go: allRead ? '다시 보기' : '이론 읽기', fn: 'ptOpen()' });
       }
       {   // 단어장: 오늘 외웠는지 / 복습할 용어가 몇 개인지 (용어 파일을 안 불러도 저장된 기록만으로 계산)
         const today = dateStr(), vs = Object.values((gmState && gmState.t) || {});
         const studied = vs.some(v => v && v.l && dateStr(new Date(v.l)) === today), due = vs.filter(v => v && !v.m && (v.d || today) <= today).length;
         rows.push(row(studied, '오늘의 단어', studied ? '오늘 용어를 외웠어요' : due ? `복습할 용어 ${due}개 · 새 용어도 외워 봐요` : '반도체 용어를 가려 놓고 10개씩 외워요', studied ? '더 하기' : '외우기 →', 'glOpenView()')); n++; if (studied) k++;
+        menu.word = { k: 'word', tab: '단어', title: '오늘의 단어', sub: studied ? '오늘 용어를 외웠어요' : due ? `복습할 용어 ${due}개 · 새 용어도 외워 봐요` : '반도체 용어를 가려 놓고 10개씩 외워요', done: studied, todo: !studied, go: studied ? '더 외우기' : '단어 외우기', fn: 'glOpenView()' };
       }
+      {   // 직무·심화: 회로를 새기는 조건(5점)에 들어가지 않는, 더 나아가고 싶을 때 하는 선택 항목. 완료 표시도 없다
+        const adv = hmAdv();
+        menu.job = { k: 'job', tab: '직무·심화', opt: '선택', title: '더 나아가기', sub: '회로 새기기와 별개 · 더 해 보고 싶을 때', go: '직무 체험 하기', fn: "navTo('view-experience')", more: adv ? { label: '심화 이론', name: adv.title, fn: `openTheory('${jsq(adv.id)}')` } : null };
+      }
+      hmData = [menu.review, menu.theory, menu.word, menu.job]; hmRender();
       if (!n) n = 0;
       const left = DAILY_GOAL - pts;
       box.innerHTML = `<div class="pt-card"><div class="rt-head">${head}${st > 0 ? `<span class="rt-streak">🔥 ${st}일 연속</span>` : ''}${n ? `<span class="rt-n">${k}/${n}</span>` : ''}</div>${rows.join('')}

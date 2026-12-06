@@ -17264,3 +17264,29 @@ Object.assign(window.I18N_EN, {
 "직무 지도에서 직무별 역할을 비교하고, 직무 체험으로 실제 업무를 따라 해 볼 수 있어요.": "Compare roles on the job map, then follow real tasks in job experience.",
 "오늘 이어서 학습하기 →": "Keep studying →",
 });
+/* 휴대폰 홈: 웨이퍼 오른쪽 오늘의 메뉴 · 바로가기 카드 */
+Object.assign(window.I18N_EN, {
+  "단어": "Terms",
+  "직무·심화": "Job · Adv.",
+  "오늘의 메뉴": "Today's menu",
+  "더 나아가기": "Go further",
+  "선택": "Optional",
+  "회로 새기기와 별개 · 더 해 보고 싶을 때": "Separate from carving · when you want more",
+  "틀린 문제가 생기면 여기서 복습해요": "Missed questions will show up here for review",
+  "복습 시작": "Start review",
+  "오답 노트 보기": "Open wrong-answer notes",
+  "모의고사 풀기": "Take a mock exam",
+  "단어 외우기": "Memorize terms",
+  "더 외우기": "Memorize more",
+  "직무 체험 하기": "Try job experience",
+  "공부하기": "Study",
+  "점검하고 키우기": "Review & grow",
+  "백과사전에서 개념을 읽어요": "Read concepts in the encyclopedia",
+  "용어를 가리고 10개씩 외워요": "Memorize terms 10 at a time",
+  "과목별로 골라 풀어요": "Pick a subject and practice",
+  "직무 면접 질문을 연습해요": "Practice job interview questions",
+  "틀린 문제만 모아 다시 봐요": "Review only the ones you missed",
+  "직무별로 하는 일을 알아봐요": "See what each job does",
+  "알람·장비를 직접 조작해요": "Handle alarms and tools hands-on",
+  "과목별 정답률을 확인해요": "Check accuracy by subject"
+});
