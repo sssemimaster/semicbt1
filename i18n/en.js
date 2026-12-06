@@ -17290,3 +17290,29 @@ Object.assign(window.I18N_EN, {
   "알람·장비를 직접 조작해요": "Handle alarms and tools hands-on",
   "과목별 정답률을 확인해요": "Check accuracy by subject"
 });
+/* 휴대폰 홈 v3: 웨이퍼 주변 네 개의 창 · 학습 코스 · 복습 비율 */
+Object.assign(window.I18N_EN, {
+  "용어 10개씩": "10 terms at a time",
+  "개념 한눈에": "Concepts at a glance",
+  "새 문제 + 복습": "New + review",
+  "직무 질문 연습": "Job questions",
+  "회로 새기기와 별개예요 · 하고 싶을 때만 해 보세요": "Separate from carving · only when you want to",
+  "점검하기": "Check-up",
+  "틀린 문제와 내 기록": "Missed questions and your records",
+  "뭐부터 할지 모르겠다면 순서대로 따라가 보세요": "Not sure where to start? Follow it step by step",
+  "전체 코스": "Full course",
+  "모두 읽었어요": "All read",
+  "처음부터 시작해요": "Start from the beginning",
+  "다음 ·": "Next ·",
+  "{0}/{1}개": "{0}/{1}",
+  "학습 코스를 불러오는 중이에요…": "Loading the study course…",
+  "학습 코스를 불러오지 못했어요.": "Couldn't load the study course.",
+  "복습 문제 비율": "Review ratio",
+  "복습 문제 비율 설정": "Set review ratio",
+  "복습 비율": "Review ratio",
+  "한 번에 푸는 문제 중 복습 문제를 얼마나 섞을지 정해요. 복습할 문제가 모자라면 새 문제로 채워요.": "Choose how many review questions to mix into each set. If you don't have enough to review, new questions fill in.",
+  "복습 {0}% · 새 문제 {1}%": "Review {0}% · New {1}%",
+  "새 문제만": "New only",
+  "복습만": "Review only",
+  "지금 복습할 수 있는 문제 {0}개": "{0} questions ready to review now"
+});
