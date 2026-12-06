@@ -17316,3 +17316,22 @@ Object.assign(window.I18N_EN, {
   "복습만": "Review only",
   "지금 복습할 수 있는 문제 {0}개": "{0} questions ready to review now"
 });
+/* 학습 코스 고르기 */
+Object.assign(window.I18N_EN, {
+  "뭐부터 할지 모르겠다면 골라서 따라가요": "Not sure where to start? Pick one and follow along",
+  "입문 코스": "Intro course", "소자 코스": "Device course", "공정 코스": "Process course", "첨단 기술 코스": "Advanced tech course",
+  "처음부터 끝까지 한 번에 순서대로": "From start to finish, in order",
+  "반도체가 뭔지부터 한눈에": "What a semiconductor is, at a glance",
+  "트랜지스터와 메모리의 원리": "How transistors and memory work",
+  "8대 공정을 순서대로 따라가요": "Follow the 8 core processes in order",
+  "차세대 소자와 어드밴스드 패키징": "Next-gen devices and advanced packaging",
+  "{0}편 · 약 {1}분": "{0} lessons · ~{1} min",
+  "{0}편 · 약 {1}시간 {2}분": "{0} lessons · ~{1} h {2} min",
+  "{0}편 · 약 {1}시간": "{0} lessons · ~{1} h",
+  "이어하기 →": "Continue →", "시작 →": "Start →", "다시 보기 →": "Review →",
+  "진행도": "progress"
+});
+Object.assign(window.I18N_EN, {
+  "내 전공이 쓰이는 곳을 눌러 봐요": "See where your major is used",
+  "알람 대응·장비 조작을 직접 해 보며 현장 일을 미리 겪어 봐요": "Handle alarms and tools hands-on to preview real fab work"
+});
