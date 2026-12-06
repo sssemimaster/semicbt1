@@ -20974,12 +20974,14 @@
       const sc = Math.min(DAILY_GOAL, t.pts);
       const wi = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
       const win = (k, fn, ico, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}"><b>${wi(ico)}${name}</b><small>${sub}</small></button>`;
+      const cn = [[24.5, 17, 0], [75.5, 17, 1], [24.5, 85, 2], [75.5, 85, 3]].map(([x, y, k]) => { const nx = 50 + (x < 50 ? -1 : 1) * 19.8, ny = 51 + (y < 50 ? -1 : 1) * 19.8, d = `M${x} ${y}C${x} ${y + (ny - y) * .6} ${nx + (x < 50 ? -6 : 6)} ${ny - (ny - y) * .45} ${nx} ${ny}`;
+        return `<path class="ln k${k}" d="${d}"/><path class="fl k${k}" d="${d}"/><circle class="nd k${k}" cx="${nx}" cy="${ny}" r="1.3"/>`; }).join('');
       panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
           <div><p class="font-mono text-[10px] tracking-[.2em] text-indigo-500 dark:text-cyan-200/70 font-bold">THIS MONTH · WAFER #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
           <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
         </div>
-        <div class="wf-body flex-1"><div class="hw"><div class="hw-g">
+        <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 102" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
         ${win(0, 'glOpenView()', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', '단어장', '용어 10개씩')}${win(1, "navTo('view-learning',{level:'home'})", 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', '이론 백과사전', '개념 한눈에')}
         <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="새긴 패턴을 눌러 날짜별 학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${svg}</div>
         ${win(2, "openSetup('quiz')", 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', '문제 풀이', '새 문제 + 복습')}${win(3, "openSetup('interview')", 'M4 5h16v11H9l-5 4z', '면접 연습', '직무 질문 연습')}
