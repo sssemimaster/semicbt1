@@ -22058,7 +22058,7 @@
     function rmLoad() {
       if (window.RM) return Promise.resolve();
       if (rmLoading) return rmLoading;
-      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=1'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
+      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=2'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
       return rmLoading;
     }
     function rmCtx() {
@@ -22069,7 +22069,7 @@
         interview: (id) => allInterviewData.find((q) => q.id === id),
         lock: (id) => pmLk(id),
         labTitle: (k) => (LABS[k] ? T(LABS[k].title) : ''),
-        jxTitle: (k) => T((JX_META['jx-' + k] || {}).t || '직무 체험'),
+        jxTitle: (k) => T((EXP_JX[k] || {}).t || '직무 체험'),
         open: rmOpenSheet, close: rmCloseSheet, openTheory, openLab: labOpen, openJx: jxOpen, practice: rmPractice
       };
     }

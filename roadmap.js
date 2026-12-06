@@ -6,12 +6,12 @@
 (function () {
   const SEM = [['1학년', 'Year 1'], ['2-1', '2-1'], ['2-2', '2-2'], ['3-1', '3-1'], ['3-2', '3-2'], ['4학년', 'Year 4']];
   const SEM_LONG = [['1학년', 'year 1'], ['2학년 1학기', 'year 2, 1st term'], ['2학년 2학기', 'year 2, 2nd term'], ['3학년 1학기', 'year 3, 1st term'], ['3학년 2학기', 'year 3, 2nd term'], ['4학년', 'year 4']];
-  const PROCS = [['웨이퍼', 'Wafer'], ['산화', 'Oxidation'], ['포토', 'Litho'], ['식각', 'Etch'], ['증착·이온', 'Depo·Ion'], ['배선', 'Metal'], ['테스트', 'Test'], ['패키징', 'Packaging'], ['유틸리티', 'Utility']];
+  const PROCS = [['웨이퍼', 'Wafer'], ['산화', 'Oxidation'], ['포토', 'Litho'], ['식각', 'Etch'], ['증착·이온', 'Depo·Ion'], ['배선', 'Metal'], ['테스트', 'Test'], ['패키징', 'Packaging'], ['유틸리티', 'Utility'], ['설계', 'Design']];
   const LEVEL = [null, ['알아두기', 'Good to know'], ['중요', 'Important'], ['핵심', 'Core']];
 
   // s: [id, 계열, 학기(0~5), 중요도(1~3), 이름, 배우는 것, 공정, 중요도 이유, 쓰임[[어디, 설명]], 면접[이론문항 id 또는 예시 문장], 이론 id, 체험]
-  const MAJORS = [{
-    id: 'chem', name: ['화학공학', 'Chemical Eng.'],
+  const CHEM = {
+    id: 'chem', name: ['화학공학', 'Chemical Eng.'], procs: [0, 1, 2, 3, 4, 5, 6, 7, 8],
     tracks: {
       a: ['열·평형', 'Thermo'], b: ['이동현상', 'Transport'], c: ['반응·소재', 'Reaction·Materials'], d: ['수학·제어·설계', 'Math·Control·Design'], e: ['안전·반도체', 'Safety·Chips']
     },
@@ -112,7 +112,193 @@
         [[['전체 흐름', 'Full flow'], ['앞에서 배운 과목이 어느 공정에 들어가는지 하나로 이어져요', 'It connects your earlier subjects to each process step']]],
         ['INT-9c45336d'], 'TH-920f76bf', null]
     ]
-  }];
+  };
+
+  const pick = (id, nid, tr, sem) => { const s = CHEM.subjects.find((x) => x[0] === id).slice(); s[0] = nid; s[1] = tr; s[2] = sem; return s; };
+
+  const EE = {
+    id: 'ee', name: ['전자공학', 'Electronic Eng.'], procs: [9, 0, 1, 2, 3, 4, 5, 6, 7, 8],
+    tracks: { a: ['회로·신호', 'Circuits·Signals'], b: ['소자·공정', 'Devices·Process'], c: ['디지털·설계', 'Digital·Design'], d: ['수학·전자기', 'Math·EM'] },
+    subjects: [
+      pick('phys', 'ee_phys', 'b', 0),
+      ['ee_prog', 'c', 0, 1, ['프로그래밍', 'Programming'], ['C·파이썬 기초, 자료구조', 'C and Python basics, data structures'], [9, 6],
+        ['분석·설계 직무에서 도구로 쓰여요', 'Used as a tool in analysis and design roles'],
+        [[['수율 분석', 'Yield analysis'], ['측정 데이터를 정리하고 불량이 몰린 곳을 찾아요', 'You organize test data and find where failures cluster']],
+          [['설계 자동화', 'Design automation'], ['반복되는 설계·검증 작업을 스크립트로 줄여요', 'Scripts cut down repetitive design and verification work']]],
+        [['Python으로 공정 데이터에서 이상 로트를 찾는다면 어떻게 하겠어요?', 'How would you find an abnormal lot in process data using Python?']], 'TH-7448ae6d', ['jx', 'wmap']],
+      ['ee_circ', 'a', 1, 2, ['회로이론', 'Circuit Theory'], ['키르히호프 법칙, RC 과도응답, 임피던스', 'Kirchhoff’s laws, RC transient response, impedance'], [5, 6],
+        ['배선 지연과 측정 장비를 이해하는 바탕이에요', 'The base for wire delay and test equipment'],
+        [[['배선', 'Interconnect'], ['배선의 저항과 용량이 신호를 늦추는 RC 지연을 만들어요', 'Wire resistance and capacitance create RC delay']],
+          [['웨이퍼 테스트', 'Wafer test'], ['프로브 접촉 저항이 측정값에 주는 오차를 따져요', 'You account for the error that probe contact resistance adds to measurements']]],
+        ['INT-11070b3e'], 'TH-9f899ba0', ['lab', 'probe']],
+      ['ee_math', 'd', 1, 1, ['공학수학', 'Engineering Math'], ['라플라스·푸리에 변환, 행렬, 미분방정식', 'Laplace and Fourier transforms, matrices, differential equations'], [9, 1, 4],
+        ['직접 묻기보다 회로·소자 계산의 도구예요', 'More a calculation tool for circuits and devices than a direct topic'],
+        [[['확산 계산', 'Diffusion'], ['도핑 원자가 퍼지는 분포를 확산 방정식으로 구해요', 'The diffusion equation gives dopant profiles']],
+          [['회로 해석', 'Circuit analysis'], ['라플라스·푸리에 변환으로 회로의 응답을 계산해요', 'Laplace and Fourier transforms give a circuit’s response']],
+          [['소자 시뮬레이션', 'Device simulation'], ['연립 방정식을 수치로 풀어 소자 동작을 예측해요', 'Coupled equations are solved numerically to predict device behavior']]],
+        ['INT-6bcd5124'], 'TH-c9ab4d6b', null],
+      ['ee_logic', 'c', 1, 2, ['논리회로', 'Logic Circuits'], ['조합·순차 회로, 상태 머신, 플립플롭', 'Combinational and sequential logic, state machines, flip-flops'], [9, 6],
+        ['디지털 설계와 테스트 직무의 기초예요', 'The basics of digital design and test roles'],
+        [[['칩 설계', 'Chip design'], ['RTL로 쓰는 모든 디지털 회로의 기본 구성이에요', 'These are the building blocks of every digital circuit written in RTL']],
+          [['스캔 테스트', 'Scan test'], ['플립플롭을 한 줄로 이어 불량 위치를 찾아요', 'Flip-flops are chained into a line to locate faults']],
+          [['SRAM 셀', 'SRAM cell'], ['인버터 두 개를 맞물린 래치로 값을 저장해요', 'Two cross-coupled inverters form a latch that holds the value']]],
+        [['플립플롭의 setup time과 hold time을 설명하고, 위반하면 어떻게 되는지 말해 보세요.', 'Explain setup and hold time of a flip-flop and what happens when they are violated.']], 'TH-71944c8d', ['jx', 'wave']],
+      ['ee_amp', 'a', 2, 3, ['전자회로', 'Electronic Circuits'], ['다이오드, BJT·MOSFET 증폭기, 바이어스, 주파수 응답', 'Diodes, BJT and MOSFET amplifiers, biasing, frequency response'], [9],
+        ['아날로그·회로 설계 면접의 중심이에요', 'The center of analog and circuit design interviews'],
+        [[['증폭기', 'Amplifiers'], ['공통 소스 증폭기의 이득을 트랜지스터 크기와 전류로 정해요', 'Transistor size and current set the gain of a common-source amplifier']],
+          [['바이어스', 'Biasing'], ['전류원과 전류 거울로 트랜지스터를 알맞은 동작점에 둬요', 'Current sources and mirrors hold transistors at the right operating point']],
+          [['주파수 응답', 'Frequency response'], ['기생 용량 때문에 높은 주파수에서 이득이 떨어져요', 'Parasitic capacitance makes gain fall at high frequency']]],
+        [['공통 소스 증폭기의 이득을 높이려면 어떤 설계 변수를 조절하겠어요?', 'Which design variables would you adjust to raise the gain of a common-source amplifier?']], 'TH-0525b7c9', null],
+      ['ee_semiphys', 'b', 2, 3, ['반도체물리', 'Semiconductor Physics'], ['에너지 밴드, 캐리어 농도, 드리프트·확산, PN 접합', 'Energy bands, carrier concentration, drift and diffusion, PN junction'], [0, 4],
+        ['소자·공정 면접 질문의 출발점이에요', 'The starting point of device and process interview questions'],
+        [[['도핑', 'Doping'], ['불순물로 전자와 정공의 수를 정해요', 'Impurities set the number of electrons and holes']],
+          [['PN 접합', 'PN junction'], ['이온 주입으로 반대 종류 영역을 맞붙여 만들어요', 'Ion implantation forms regions of opposite type that meet at a junction']],
+          [['웨이퍼', 'Wafer'], ['실리콘의 밴드갭이 소자가 동작하는 온도 범위를 정해요', 'The bandgap of silicon sets the temperature range where devices work']]],
+        ['INT-5768f33b'], 'TH-cde4e3c7', ['lab', 'ion']],
+      ['ee_em', 'd', 2, 2, ['전자기학', 'Electromagnetics'], ['맥스웰 방정식, 전송선, 전자기파', 'Maxwell’s equations, transmission lines, electromagnetic waves'], [3, 5, 7],
+        ['플라즈마, 배선 신호, 패키지 설계에서 만나요', 'Shows up in plasma, signal wiring and package design'],
+        [[['플라즈마', 'Plasma'], ['RF 전력을 챔버에 넣을 때 임피던스를 맞춰 반사를 줄여요', 'When RF power enters the chamber, impedance matching reduces reflection']],
+          [['고속 배선', 'High-speed wiring'], ['선이 길고 신호가 빠르면 끝에서 신호가 반사돼요', 'Long lines with fast signals reflect at their ends']],
+          [['패키지', 'Package'], ['신호선과 전원선 사이의 전자기 간섭을 줄여요', 'You reduce electromagnetic interference between signal and power lines']]],
+        [['RF 플라즈마 장비에서 반사 전력이 커지면 무엇을 의심하겠어요?', 'In an RF plasma tool, what would you suspect when reflected power rises?']], 'TH-f680dfa8', ['lab', 'etch']],
+      ['ee_arch', 'c', 2, 2, ['컴퓨터구조', 'Computer Architecture'], ['CPU 구조, 파이프라인, 메모리 계층', 'CPU structure, pipelines, memory hierarchy'], [9],
+        ['칩의 종류와 메모리 계층을 이해할 때 써요', 'Used to understand chip types and the memory hierarchy'],
+        [[['시스템 반도체', 'System chips'], ['CPU와 GPU가 명령을 어떻게 처리하는지 알아요', 'You learn how CPUs and GPUs process instructions']],
+          [['메모리 계층', 'Memory hierarchy'], ['캐시는 SRAM, 메인 메모리는 DRAM, 저장은 NAND를 쓰는 이유가 여기서 나와요', 'This is why caches use SRAM, main memory DRAM and storage NAND']],
+          [['설계 목표', 'Design goals'], ['속도, 전력, 면적을 함께 따져요', 'Speed, power and area are weighed together']]],
+        [['캐시에는 SRAM을, 메인 메모리에는 DRAM을 쓰는 이유를 설명해 보세요.', 'Explain why caches use SRAM and main memory uses DRAM.']], 'TH-5a3b5410', null],
+      ['ee_sig', 'a', 3, 1, ['신호및시스템', 'Signals & Systems'], ['푸리에 변환, 샘플링, 필터', 'Fourier transform, sampling, filters'], [9],
+        ['RF·아날로그 설계 직무라면 중요도가 올라가요', 'Matters more for RF and analog design roles'],
+        [[['ADC·DAC', 'ADC·DAC'], ['샘플링 이론으로 신호를 잃지 않는 읽기 속도를 정해요', 'Sampling theory sets how fast you must read to keep the signal']],
+          [['필터', 'Filters'], ['원하지 않는 잡음을 걸러 내는 회로를 설계해요', 'You design circuits that filter out unwanted noise']]],
+        [['샘플링 주파수를 신호 최고 주파수의 두 배보다 낮추면 어떤 일이 생기나요?', 'What happens if the sampling frequency is below twice the highest signal frequency?']], 'TH-728d20cb', null],
+      ['ee_dev', 'b', 3, 3, ['반도체소자', 'Semiconductor Devices'], ['PN 다이오드, MOS 커패시터, MOSFET, 누설 전류', 'PN diodes, MOS capacitors, MOSFETs, leakage current'], [1, 4],
+        ['소자 직무의 핵심이고, 공정 직무도 자주 물어봐요', 'Core for device roles and often asked in process roles too'],
+        [[['게이트 산화막', 'Gate oxide'], ['열산화로 만든 얇은 산화막이 소자의 문턱 전압에 영향을 줘요', 'The thin thermal oxide affects the transistor threshold voltage']],
+          [['문턱 전압 조정', 'Threshold tuning'], ['이온 주입의 양으로 원하는 문턱 전압에 맞춰요', 'The implant dose tunes the threshold voltage']],
+          [['미세화', 'Scaling'], ['채널이 짧아질수록 누설이 늘어서 공정으로 대책을 세워요', 'Shorter channels leak more, so process changes are needed']]],
+        ['INT-2c535e03'], 'TH-d16eb481', null],
+      ['ee_hdl', 'c', 3, 2, ['디지털시스템설계', 'Digital System Design'], ['Verilog/HDL, 상태 머신 설계, 시뮬레이션', 'Verilog/HDL, state machine design, simulation'], [9],
+        ['설계·검증 직무에서 직접 쓰는 과목이에요', 'Used directly in design and verification roles'],
+        [[['RTL', 'RTL'], ['회로를 코드로 써서 동작을 정의해요', 'You define behavior by writing the circuit as code']],
+          [['검증', 'Verification'], ['테스트벤치로 설계가 의도대로 동작하는지 확인해요', 'Testbenches check that the design behaves as intended']],
+          [['합성', 'Synthesis'], ['코드가 게이트로 바뀌어 실제 회로가 돼요', 'The code is turned into gates, which become the real circuit']]],
+        [['조합회로를 Verilog로 쓸 때 의도하지 않은 래치가 생기는 이유를 설명해 보세요.', 'Explain why an unintended latch can appear when you write combinational logic in Verilog.']], 'TH-2ba865bf', null],
+      ['ee_prob', 'd', 3, 2, ['확률및통계', 'Probability & Statistics'], ['확률변수, 정규분포, 가설검정', 'Random variables, normal distribution, hypothesis testing'], [6],
+        ['수율과 품질 관리에서 쓰여요', 'Used in yield and quality control'],
+        [[['수율', 'Yield'], ['칩 불량을 확률로 보고 수율을 예측해요', 'Defects are treated as probabilities to predict yield']],
+          [['SPC', 'SPC'], ['평균과 산포로 공정이 벗어났는지 잡아요', 'Mean and spread tell you when a process drifts']],
+          [['조건 비교', 'Comparing conditions'], ['가설검정으로 조건을 바꾼 효과가 우연인지 판단해요', 'Hypothesis tests judge whether a change had a real effect']]],
+        [['공정 조건을 바꾼 뒤 측정값이 달라졌을 때 우연인지 효과인지 어떻게 판단하겠어요?', 'After changing a process condition, how would you tell chance from a real effect?']], 'TH-7448ae6d', ['jx', 'spc']],
+      ['ee_proc', 'b', 4, 3, ['반도체공정', 'Semiconductor Processing'], ['8대 공정, 소자 제작 흐름', 'The main process steps and how a device is built'], [0, 1, 2, 3, 4, 5, 6, 7],
+        ['면접의 중심이 되는 과목이에요', 'The center of most interviews'],
+        [[['전체 흐름', 'Full flow'], ['소자와 회로가 어떤 공정을 거쳐 만들어지는지 하나로 이어져요', 'It connects devices and circuits to the steps that build them']]],
+        ['INT-9c45336d'], 'TH-920f76bf', null],
+      ['ee_vlsi', 'c', 4, 2, ['VLSI설계', 'VLSI Design'], ['레이아웃, 타이밍, 전력, 설계 규칙', 'Layout, timing, power, design rules'], [9, 2, 5],
+        ['설계 직무에서 핵심이에요', 'Core for design roles'],
+        [[['타이밍', 'Timing'], ['신호가 정해진 시간 안에 도착하는지가 칩의 속도를 정해요', 'Whether signals arrive in time sets the chip’s speed']],
+          [['배치·배선', 'Place and route'], ['배선 지연과 혼잡을 보고 블록을 놓고 선을 이어요', 'Blocks are placed and wired with wire delay and congestion in mind']],
+          [['설계 규칙', 'Design rules'], ['공정이 만들 수 있는 최소 폭과 간격을 지켜서 그려요', 'Layouts keep to the minimum width and spacing the process can make']]],
+        [['타이밍 위반이 났을 때 고칠 수 있는 방법을 말해 보세요.', 'Name ways to fix a timing violation.']], 'TH-12a1f01a', ['jx', 'eco']],
+      ['ee_aic', 'a', 5, 2, ['아날로그집적회로', 'Analog IC Design'], ['연산증폭기, 전류 거울, PLL, ADC', 'Op-amps, current mirrors, PLL, ADC'], [9],
+        ['아날로그 설계 직무에서 핵심이에요', 'Core for analog design roles'],
+        [[['전원 회로', 'Power'], ['LDO가 칩 안에서 전원을 안정하게 만들어요', 'An LDO keeps the on-chip supply stable']],
+          [['클록', 'Clock'], ['PLL이 기준 클록을 곱해 빠른 클록을 만들어요', 'A PLL multiplies a reference clock into a fast one']],
+          [['매칭', 'Matching'], ['소자 크기와 배치를 맞춰 오차를 줄여요', 'Matching size and placement reduces error']]],
+        [['두 트랜지스터가 서로 매칭되게 레이아웃할 때 신경 쓸 점을 말해 보세요.', 'What should you watch for when laying out two transistors to match?']], 'TH-9b894589', null]
+    ]
+  };
+
+  const MS = {
+    id: 'ms', name: ['신소재공학', 'Materials Sci.'], procs: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    tracks: { a: ['구조·분석', 'Structure·Analysis'], b: ['열·확산', 'Thermo·Diffusion'], c: ['물성', 'Properties'], d: ['박막·공정', 'Film·Process'], e: ['소재군', 'Material Classes'] },
+    subjects: [
+      pick('gchem', 'ms_gchem', 'a', 0),
+      pick('phys', 'ms_phys', 'c', 0),
+      ['ms_sci', 'a', 1, 3, ['재료과학', 'Materials Science'], ['결정 구조, 점결함·전위, 원자 결합', 'Crystal structure, point defects and dislocations, atomic bonding'], [0, 4],
+        ['결정과 결함은 소재 면접의 출발점이에요', 'Crystals and defects are where materials interviews start'],
+        [[['웨이퍼', 'Wafer'], ['실리콘은 다이아몬드 구조의 단결정이라 방향마다 성질이 달라요', 'Silicon is a single crystal with a diamond structure, so properties depend on direction']],
+          [['결함', 'Defects'], ['전위나 빈자리가 누설 전류를 늘리고 수율을 떨어뜨려요', 'Dislocations and vacancies raise leakage and lower yield']],
+          [['이온 주입 뒤', 'After implant'], ['주입으로 깨진 결정을 열처리로 되돌려요', 'Heat treatment repairs the crystal damaged by implantation']]],
+        ['INT-7ad7cdcf'], 'TH-74292fee', null],
+      ['ms_math', 'b', 1, 1, ['공학수학', 'Engineering Math'], ['미분방정식, 행렬, 통계 기초', 'Differential equations, matrices, basic statistics'], [1, 4, 6],
+        ['직접 묻기보다 확산 계산의 도구로 쓰여요', 'More a tool for diffusion calculations than a direct topic'],
+        [[['확산 계산', 'Diffusion'], ['도핑 원자가 퍼지는 분포를 확산 방정식으로 구해요', 'The diffusion equation gives dopant profiles']],
+          [['산화 모델', 'Oxide model'], ['산화막 성장식을 풀어 공정 시간을 정해요', 'Solving the growth equation sets the process time']],
+          [['수율·품질', 'Yield·quality'], ['평균과 산포로 공정 상태를 판단해요', 'Mean and spread show the state of a process']]],
+        ['INT-6bcd5124'], 'TH-7448ae6d', null],
+      ['ms_phase', 'a', 2, 2, ['상평형·상태도', 'Phase Equilibria'], ['상태도, 고용체, 공정(共晶) 반응', 'Phase diagrams, solid solutions, eutectic reactions'], [0, 5, 7],
+        ['단결정 성장, 합금, 솔더를 이해해요', 'Helps you understand crystal growth, alloys and solder'],
+        [[['단결정 성장', 'Crystal growth'], ['굳을 때 불순물이 어느 쪽으로 몰리는지 상태도로 읽어요', 'The phase diagram shows which side impurities favor as the melt solidifies']],
+          [['금속 접합', 'Metal contact'], ['금속과 실리콘이 만드는 화합물이 접촉 저항을 정해요', 'The compound a metal forms with silicon sets contact resistance']],
+          [['솔더', 'Solder'], ['합금 조성에 따라 녹는점이 달라져요', 'The alloy composition sets the melting point']]],
+        ['INT-283439a0'], 'TH-3f354574', null],
+      ['ms_thermo', 'b', 2, 2, ['재료열역학', 'Materials Thermodynamics'], ['자유에너지, 상 안정성, 화학 퍼텐셜', 'Free energy, phase stability, chemical potential'], [1, 4, 5],
+        ['반응이 일어날 조건과 계면 반응을 판단해요', 'Used to judge when reactions happen and how interfaces react'],
+        [[['실리사이드', 'Silicide'], ['금속과 실리콘이 반응해 화합물을 만들 수 있는지 판단해요', 'You judge whether a metal and silicon can react to form a compound']],
+          [['산화', 'Oxidation'], ['실리콘이 산화막으로 바뀌기 쉬운 조건을 따져요', 'You work out the conditions where silicon readily oxidizes']],
+          [['배선 계면', 'Interconnect interface'], ['구리와 주변 재료가 서로 반응하지 않게 막을 골라요', 'You choose layers that keep copper from reacting with its surroundings']]],
+        ['INT-b0f543e0'], 'TH-e60ec1a1', null],
+      ['ms_elec', 'c', 2, 3, ['전자재료', 'Electronic Materials'], ['밴드 구조, 전도, 유전, 자성', 'Band structure, conduction, dielectrics, magnetism'], [0, 4, 5],
+        ['소자 재료를 고르는 근거예요', 'The basis for choosing device materials'],
+        [[['반도체', 'Semiconductors'], ['도핑으로 전도도를 조절해요', 'Doping tunes conductivity']],
+          [['절연체', 'Insulators'], ['유전율이 커패시터와 게이트 성능을 정해요', 'Permittivity sets capacitor and gate performance']],
+          [['금속', 'Metals'], ['저항과 전자 이동을 따져 배선 재료를 골라요', 'Resistance and electromigration guide the choice of wiring metal']]],
+        ['INT-173f47a7'], 'TH-cde4e3c7', null],
+      ['ms_kin', 'b', 3, 2, ['재료속도론', 'Kinetics of Materials'], ['확산, 활성화 에너지, 핵생성', 'Diffusion, activation energy, nucleation'], [1, 4, 5],
+        ['도핑, 산화, 배선 속의 확산을 설명해요', 'Explains diffusion in doping, oxidation and wiring'],
+        [[['도핑', 'Doping'], ['열처리 때 불순물이 퍼지는 거리를 계산해요', 'You calculate how far impurities spread during heat treatment']],
+          [['산화', 'Oxidation'], ['두꺼워질수록 확산이 속도를 정해요(Deal-Grove)', 'As the oxide thickens, diffusion sets the rate (Deal-Grove)']],
+          [['구리 확산', 'Copper diffusion'], ['배리어 메탈이 구리가 절연막으로 퍼지는 것을 막아요', 'A barrier metal stops copper from diffusing into the insulator']]],
+        ['INT-a5a2d520'], 'TH-262a617f', ['lab', 'furn']],
+      ['ms_mech', 'c', 3, 1, ['재료의 기계적 성질', 'Mechanical Properties'], ['응력·변형, 파괴, 피로, 크리프', 'Stress and strain, fracture, fatigue, creep'], [4, 7],
+        ['패키지·박막 신뢰성 직무라면 중요도가 올라가요', 'Matters more for package and film reliability roles'],
+        [[['박막 응력', 'Film stress'], ['막이 휘거나 갈라지지 않게 두께와 온도를 맞춰요', 'Thickness and temperature are tuned so films neither bend nor crack']],
+          [['패키지 휨', 'Package warpage'], ['온도가 변할 때 재료마다 줄어드는 정도가 달라 휘어요', 'Materials shrink by different amounts as temperature changes, so packages warp']],
+          [['신뢰성', 'Reliability'], ['열 사이클이 반복되면 범프와 솔더가 피로로 깨질 수 있어요', 'Repeated thermal cycles can fatigue bumps and solder until they crack']]],
+        ['INT-c4b5e05c'], 'TH-dfd15a32', null],
+      ['ms_surf', 'd', 3, 2, ['표면·계면', 'Surfaces & Interfaces'], ['표면 에너지, 젖음, 흡착, 접착', 'Surface energy, wetting, adsorption, adhesion'], [0, 4, 7],
+        ['세정, 증착 초기, 접합을 설명해요', 'Explains cleaning, early film growth and bonding'],
+        [[['세정', 'Cleaning'], ['오염이 표면에 붙는 이유와 떼어 내는 방법을 알아요', 'You learn why contaminants stick and how to remove them']],
+          [['박막 성장 초기', 'Early film growth'], ['표면에서 핵이 생기는 방식이 막의 균일성을 정해요', 'How nuclei form on the surface decides film uniformity']],
+          [['접합', 'Bonding'], ['표면이 깨끗하고 평평해야 맞붙어요(하이브리드 본딩)', 'Surfaces must be clean and flat to bond (hybrid bonding)']]],
+        [['증착한 막이 아래 층에서 잘 떨어진다면 계면에서 무엇을 확인하겠어요?', 'If a deposited film peels from the layer below, what would you check at the interface?']], 'TH-331f30c3', null],
+      ['ms_anal', 'a', 4, 2, ['재료분석', 'Materials Analysis'], ['XRD, SEM·TEM, 표면 분석', 'XRD, SEM and TEM, surface analysis'], [3, 4, 6],
+        ['불량 분석과 계측 직무에서 핵심이에요', 'Core for failure analysis and metrology roles'],
+        [[['계측', 'Metrology'], ['CD-SEM으로 패턴 크기를 재요', 'A CD-SEM measures pattern dimensions']],
+          [['단면 분석', 'Cross-section'], ['TEM으로 박막 두께와 계면 상태를 봐요', 'TEM shows film thickness and interface condition']],
+          [['불량 분석', 'Failure analysis'], ['불량 위치를 찾고 단면으로 원인을 확인해요', 'You locate the failure and confirm the cause in cross-section']]],
+        ['INT-8d08e6a5'], 'TH-5a3e7f53', ['lab', 'met']],
+      ['ms_trans', 'b', 4, 2, ['상변태', 'Phase Transformations'], ['응고, 석출, 재결정, 결정립 성장', 'Solidification, precipitation, recrystallization, grain growth'], [1, 5, 7],
+        ['열처리로 재료 상태가 바뀌는 이유를 설명해요', 'Explains why heat treatment changes a material'],
+        [[['어닐링', 'Annealing'], ['열처리로 결정립이 자라고 결함이 줄어요', 'Heat treatment grows grains and reduces defects']],
+          [['구리 배선', 'Copper wiring'], ['도금한 구리가 열처리에서 재결정되며 저항이 내려가요', 'Plated copper recrystallizes during anneal and its resistance drops']],
+          [['솔더', 'Solder'], ['굳을 때 생기는 조직이 접합 강도를 정해요', 'The microstructure formed on solidifying sets joint strength']]],
+        ['INT-03fabda1'], 'TH-c43c6705', null],
+      ['ms_film', 'd', 4, 3, ['박막공학', 'Thin Film Engineering'], ['핵생성·성장, PVD·CVD·ALD, 막 응력', 'Nucleation and growth, PVD, CVD and ALD, film stress'], [4, 5],
+        ['증착 직무 면접의 중심이에요', 'The center of deposition interviews'],
+        [[['증착 방법', 'Deposition methods'], ['PVD, CVD, ALD의 장단점을 비교해 고르는 일이에요', 'You compare PVD, CVD and ALD and pick the right one']],
+          [['단차 피복', 'Step coverage'], ['깊은 홈 안까지 막을 고르게 입혀요', 'The film must coat deep trenches evenly']],
+          [['막 특성', 'Film properties'], ['두께, 밀도, 응력을 증착 조건으로 조절해요', 'Thickness, density and stress are tuned through deposition conditions']]],
+        ['INT-967a60d3'], 'TH-1b001cd2', ['lab', 'pvd']],
+      pick('semi', 'ms_semi', 'd', 5),
+      ['ms_semimat', 'e', 3, 2, ['반도체재료', 'Semiconductor Materials'], ['실리콘, 화합물 반도체(SiC·GaN), 유전체', 'Silicon, compound semiconductors (SiC, GaN), dielectrics'], [0, 4],
+        ['재료·소재 직무에서 특히 중요해요', 'Especially important for materials roles'],
+        [[['실리콘 웨이퍼', 'Silicon wafer'], ['순도와 결정 품질이 소자 수율을 정해요', 'Purity and crystal quality set device yield']],
+          [['화합물 반도체', 'Compound semiconductors'], ['전력과 고주파 소자에는 SiC, GaN을 써요', 'SiC and GaN are used in power and high-frequency devices']],
+          [['게이트 절연막', 'Gate dielectric'], ['High-k 재료로 누설을 줄이면서 성능을 지켜요', 'High-k materials cut leakage while keeping performance']]],
+        ['INT-32fc4415'], 'TH-7de81ff2', null],
+      ['ms_ceram', 'e', 4, 2, ['세라믹재료', 'Ceramic Materials'], ['산화물·질화물, 유전체, 소결', 'Oxides and nitrides, dielectrics, sintering'], [1, 4, 5],
+        ['절연막과 장비 부품 소재를 이해해요', 'Helps you understand insulating films and tool parts'],
+        [[['절연막', 'Insulating films'], ['SiO2, SiN 같은 세라믹 막이 소자 사이를 막아요', 'Ceramic films such as SiO2 and SiN isolate devices']],
+          [['Low-k', 'Low-k'], ['유전율을 낮추면 배선 지연은 줄지만 막이 기계적으로 약해져요', 'Lower permittivity cuts wire delay but weakens the film mechanically']],
+          [['장비 부품', 'Tool parts'], ['챔버 안 부품은 플라즈마에 잘 견디는 세라믹을 써요', 'Parts inside chambers use ceramics that resist plasma']]],
+        ['INT-37f6f7cf'], 'TH-5ecb8601', null],
+      pick('poly', 'ms_poly', 'e', 5)
+    ]
+  };
+
+  const MAJORS = [CHEM, EE, MS];
 
   const CSS = `
 #view-roadmap { --rm-ink:#0f172a; --rm-sub:#475569; --rm-line:#e2e8f0; --rm-card:#ffffff; --rm-soft:#f1f5f9; --rm-off:#d6dbe6; }
@@ -126,7 +312,7 @@ html.dark .rm-ta { --c:#fbbf24; --cbg:rgba(251,191,36,.16); } html.dark .rm-tb {
 .rm-tracks button { display:flex; align-items:center; gap:.4rem; min-height:2.25rem; padding:0 .75rem; border-radius:99px; border:1px solid var(--rm-line); background:var(--rm-card); font-size:.78rem; font-weight:700; color:var(--rm-ink); }
 .rm-tracks button i { width:.9rem; height:.32rem; border-radius:3px; background:var(--c); } .rm-tracks button[aria-pressed="true"] { background:var(--cbg); border-color:var(--c); }
 .rm-map { overflow-x:auto; border:1px solid var(--rm-line); border-radius:1.1rem; background:var(--rm-card); scrollbar-width:none; } .rm-map::-webkit-scrollbar { display:none; }
-.rm-grid { display:grid; grid-template-columns:repeat(6,7rem); grid-template-rows:2.1rem repeat(5,4.85rem); padding:.2rem .5rem .5rem; min-width:100%; width:max-content; box-sizing:border-box; }
+.rm-grid { display:grid; grid-template-columns:repeat(6,7rem); padding:.2rem .5rem .5rem; min-width:100%; width:max-content; box-sizing:border-box; }
 @media (min-width:768px) { .rm-grid { width:100%; grid-template-columns:repeat(6,minmax(0,1fr)); } }
 .rm-sem { grid-row:1; align-self:center; margin:0 .35rem; padding-bottom:.3rem; text-align:center; font-size:.72rem; font-weight:800; color:var(--rm-sub); border-bottom:2px solid var(--rm-line); }
 .rm-line { align-self:center; height:6px; border-radius:3px; background:var(--c); opacity:.5; transition:opacity .15s; }
@@ -141,7 +327,7 @@ html.lang-en .rm-node { font-size:.7rem; }
 .rm-key .rm-swipe { flex:none; white-space:nowrap; }
 @media (min-width:768px) { .rm-key .rm-swipe { display:none; } }
 .rm-ps { scroll-margin-bottom:5rem; } .rm-pt { margin:1rem 0 .5rem; font-size:.85rem; font-weight:800; }
-.rm-procs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.35rem; } @media (min-width:768px) { .rm-procs.rm-wide { grid-template-columns:repeat(9,minmax(0,1fr)); } }
+.rm-procs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.35rem; } @media (min-width:768px) { .rm-procs.rm-wide { grid-template-columns:repeat(var(--n,9),minmax(0,1fr)); } }
 .rm-procs span { display:flex; align-items:center; justify-content:center; min-height:2.25rem; padding:.15rem; border-radius:.6rem; background:var(--rm-soft); color:var(--rm-sub); font-size:.72rem; font-weight:800; text-align:center; line-height:1.2; }
 .rm-procs span.lit { background:var(--c,#1e1b4b); color:#fff; } html.dark .rm-procs span.lit { color:#0b1020; }
 .rm-note { margin-top:.6rem; font-size:.72rem; line-height:1.6; color:var(--rm-sub); }
@@ -173,7 +359,7 @@ body.rm-lock { overflow:hidden; }
   const E = (s) => C.esc(s);
   const cells = (n) => '<span class="rm-cells" aria-hidden="true">' + [0, 1, 2].map((i) => '<i class="' + (i < n ? 'f' : '') + '"></i>').join('') + '</span>';
   const subject = (id) => major.subjects.find((s) => s[0] === id);
-  const procs = (lit, wide) => '<div class="rm-procs' + (wide ? ' rm-wide' : '') + '">' + PROCS.map((p, i) => '<span class="' + (lit.has(i) ? 'lit' : '') + '">' + E(L(p)) + '</span>').join('') + '</div>';
+  const procs = (lit, wide) => '<div class="rm-procs' + (wide ? ' rm-wide' : '') + '" style="--n:' + major.procs.length + '">' + major.procs.map((i) => '<span class="' + (lit.has(i) ? 'lit' : '') + '">' + E(L(PROCS[i])) + '</span>').join('') + '</div>';
 
   function styles() {
     if (document.getElementById('rmCss')) return;
@@ -186,7 +372,7 @@ body.rm-lock { overflow:hidden; }
     let h = '';
     if (MAJORS.length > 1) h += '<div class="rm-majors">' + MAJORS.map((m) => '<button type="button" data-major="' + m.id + '" aria-pressed="' + (m === major) + '">' + E(L(m.name)) + '</button>').join('') + '</div>';
     h += '<div class="rm-tracks">' + keys.map((k) => '<button type="button" class="rm-t' + k + '" data-track="' + k + '" aria-pressed="' + (track === k) + '"><i></i>' + E(L(major.tracks[k])) + '</button>').join('') + '</div>';
-    h += '<div class="rm-map"><div class="rm-grid">';
+    h += '<div class="rm-map"><div class="rm-grid" style="grid-template-rows:2.1rem repeat(' + keys.length + ',4.85rem)">';
     h += SEM.map((s, i) => '<div class="rm-sem" style="grid-column:' + (i + 1) + '">' + E(L(s)) + '</div>').join('');
     keys.forEach((k, r) => {
       const cols = major.subjects.filter((s) => s[1] === k).map((s) => s[2]), a = Math.min(...cols), b = Math.max(...cols), n = b - a + 1;
