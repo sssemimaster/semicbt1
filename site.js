@@ -20622,6 +20622,18 @@
     let reviewCtx = null, mixReview = null;
     // 문제 풀이 설정의 톱니바퀴: 복습 문제와 새 문제의 비율 (기본 7:3, 이 기기에 저장)
     // 단어장·면접 연습의 설정 시트 (문제 풀이의 복습 비율 시트와 같은 모양). 값은 이 기기에 저장한다.
+    // 설정 시트를 아래로 끌어내려 닫기 (슬라이더 위에서 시작한 드래그는 무시)
+    function sheetSwipe(s, close) {
+      if (s._sw) return; s._sw = 1;
+      const box = s.querySelector('.rv-box'); let y0 = 0, dy = 0, on = false, t0 = 0;
+      s.addEventListener('touchstart', e => { if (!box.contains(e.target) || e.target.closest('input[type=range]')) return; y0 = e.touches[0].clientY; dy = 0; on = true; t0 = Date.now(); box.style.transition = 'none'; }, { passive: true });
+      s.addEventListener('touchmove', e => { if (!on) return; dy = Math.max(0, e.touches[0].clientY - y0); box.style.transform = `translateY(${dy}px)`; if (dy > 0 && e.cancelable) e.preventDefault(); }, { passive: false });
+      const end = () => {
+        if (!on) return; on = false; box.style.transition = '';
+        if (dy > 90 || (dy > 30 && dy / Math.max(1, Date.now() - t0) > .6)) { box.style.transform = 'translateY(100%)'; close(); setTimeout(() => { box.style.transform = ''; }, 280); } else box.style.transform = '';
+      };
+      s.addEventListener('touchend', end); s.addEventListener('touchcancel', end);
+    }
     const ST_KEY = 'semiCbtSet';
     function stGet() { try { return JSON.parse(localStorage.getItem(ST_KEY)) || {}; } catch (e) { return {}; } }
     function stPut(k, v) { const o = stGet(); o[k] = v; try { localStorage.setItem(ST_KEY, JSON.stringify(o)); } catch (e) {} }
@@ -20639,14 +20651,14 @@
     let stKind = '';
     function stRender() {
       const d = ST_DEFS[stKind], s = document.getElementById('stSheet'); if (!d || !s) return;
-      s.querySelector('.rv-box').innerHTML = `<div class="rv-grab" aria-hidden="true"></div><h3 id="stTitle">${d.title}</h3><p class="rv-note">${d.note}</p>`
+      s.querySelector('.rv-box').innerHTML = `<div class="rv-grab" aria-hidden="true"></div><button type="button" class="rv-x" onclick="stClose()" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="stTitle">${d.title}</h3><p class="rv-note">${d.note}</p>`
         + d.rows.map((r, ri) => `<p class="st-lb">${r.lb}</p><div class="rv-presets st-seg" role="group" aria-label="${r.lb}" style="grid-template-columns:repeat(${r.opts.length},1fr)">${r.opts.map((o, oi) => `<button type="button" aria-pressed="${String(r.get()) === String(o[0])}" onclick="stPick(${ri},${oi})">${o[1]}</button>`).join('')}</div>`).join('')
         + `<button type="button" class="rv-ok" onclick="stClose()">확인</button>`;
     }
     function stPick(ri, oi) { const r = ST_DEFS[stKind].rows[ri]; r.set(r.opts[oi][0]); stRender(); }
     function stOpen(kind) {
       stKind = kind; let s = document.getElementById('stSheet');
-      if (!s) { s = document.createElement('div'); s.id = 'stSheet'; s.className = 'rv-sheet hidden'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-labelledby', 'stTitle'); s.onclick = e => { if (e.target === s) stClose(); }; s.innerHTML = '<div class="rv-box"></div>'; document.body.appendChild(s); }
+      if (!s) { s = document.createElement('div'); s.id = 'stSheet'; s.className = 'rv-sheet hidden'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-labelledby', 'stTitle'); s.onclick = e => { if (e.target === s) stClose(); }; s.innerHTML = '<div class="rv-box"></div>'; document.body.appendChild(s); sheetSwipe(s, stClose); }
       stRender(); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.add('on'));
     }
     function stClose() { const s = document.getElementById('stSheet'); if (!s) return; s.classList.remove('on'); setTimeout(() => s.classList.add('hidden'), 200); }
@@ -20654,7 +20666,7 @@
     const RV_KEY = 'semiCbtRvShare';
     function rvShare() { try { const v = parseInt(localStorage.getItem(RV_KEY)); if (v >= 0 && v <= 100) return v; } catch (e) {} return 30; }
     function rvSet(v) { v = Math.max(0, Math.min(100, Math.round(v / 10) * 10)); try { localStorage.setItem(RV_KEY, String(v)); } catch (e) {} rvRender(); }
-    function rvOpen() { rvRender(); const s = document.getElementById('rvSheet'); if (s.parentNode !== document.body) document.body.appendChild(s); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.add('on')); }
+    function rvOpen() { rvRender(); const s = document.getElementById('rvSheet'); if (s.parentNode !== document.body) document.body.appendChild(s); sheetSwipe(s, rvClose); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.add('on')); }
     function rvClose() { const s = document.getElementById('rvSheet'); s.classList.remove('on'); setTimeout(() => s.classList.add('hidden'), 200); }
     function rvRender() {
       const v = rvShare(), el = id => document.getElementById(id); if (!el('rvRange')) return;
