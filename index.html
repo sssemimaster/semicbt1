@@ -159,6 +159,8 @@
     .rv-sheet { position: fixed; inset: 0; z-index: 140; display: flex; align-items: flex-end; justify-content: center; background: rgba(2,6,23,0); transition: background .2s; } .rv-sheet.hidden { display: none; } .rv-sheet.on { background: rgba(2,6,23,.55); }
     .rv-box { width: 100%; max-width: 440px; padding: .7rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #fff; transform: translateY(100%); transition: transform .24s cubic-bezier(.2,.8,.2,1); } .rv-sheet.on .rv-box { transform: none; }
     html.dark .rv-box { background: #0f1729; border-top: 1px solid rgba(255,255,255,.1); }
+    .rv-box { position: relative; } .rv-x { position: absolute; top: .8rem; right: .9rem; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #64748b; background: rgba(100,116,139,.12); -webkit-tap-highlight-color: transparent; } .rv-x:active { background: rgba(100,116,139,.28); } .rv-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+    html.dark .rv-x { color: #cbd5e1; background: rgba(255,255,255,.08); }
     .rv-grab { width: 40px; height: 4px; border-radius: 2px; background: #cbd5e1; margin: 0 auto .9rem; } html.dark .rv-grab { background: rgba(255,255,255,.2); }
     .rv-box h3 { font-size: 1.15rem; font-weight: 800; color: #0f172a; } html.dark .rv-box h3 { color: #fff; }
     .rv-note { margin: .3rem 0 1rem; font-size: 12.5px; line-height: 1.55; color: #64748b; } html.dark .rv-note { color: #94a3b8; }
@@ -2338,6 +2340,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
     <div id="rvSheet" class="rv-sheet hidden" onclick="if(event.target===this) rvClose()" role="dialog" aria-modal="true" aria-labelledby="rvTitle">
       <div class="rv-box">
         <div class="rv-grab" aria-hidden="true"></div>
+        <button type="button" class="rv-x" onclick="rvClose()" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h3 id="rvTitle">복습 문제 비율</h3>
         <p class="rv-note">한 번에 푸는 문제 중 복습 문제를 얼마나 섞을지 정해요. 복습할 문제가 모자라면 새 문제로 채워요.</p>
         <p id="rvVal" class="rv-val"></p>
@@ -2887,7 +2890,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="site.js?v=35"></script>
+  <script src="site.js?v=36"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
