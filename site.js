@@ -936,7 +936,7 @@
         container.appendChild(btn);
       }
       container.insertAdjacentHTML('beforeend', `<button onclick="fjOpen()" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">🧭</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">처음이세요?</b> 모래에서 칩이 되기까지 8단계 여정을 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">여정 보기 →</span></button>`);
-      container.insertAdjacentHTML('beforeend', `<button type="button" class="hc-all col-span-full" onclick="navTo('view-learning',{level:'courses'})"><span class="hc-ai" aria-hidden="true">🧭</span><span class="hc-at"><b>학습 코스</b><em>뭐부터 할지 모르겠다면 순서대로 따라가 보세요</em></span><span class="hc-ap">→</span></button>`);
+      container.insertAdjacentHTML('beforeend', `<button onclick="navTo('view-learning',{level:'courses'})" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">📚</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">학습 코스</b> 뭐부터 할지 모르겠다면 순서대로 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">코스 보기 →</span></button>`);
     }
 
     // 학습 코스 고르기: 전체 코스와, 단원을 묶은 짧은 코스들. 고른 코스가 오늘의 학습·코스 지도에 쓰인다 (읽은 기록은 코스와 상관없이 공유).
@@ -20479,7 +20479,7 @@
       sel.innerHTML = COUNT_OPTIONS[mode].map(n => `<option value="${n}" ${n === COUNT_DEFAULT[mode] ? 'selected' : ''}>${n}개</option>`).join('');
       const ex = document.getElementById('examRow'); document.getElementById('examToggle').checked = !!preExam && mode === 'quiz';
       ex.classList.toggle('hidden', mode !== 'quiz'); ex.classList.toggle('flex', mode === 'quiz');
-      const gr = document.getElementById('rvGear'); if (gr) gr.classList.toggle('hidden', mode !== 'quiz');
+      const gr = document.getElementById('rvGear'); if (gr) { gr.classList.remove('hidden'); gr.setAttribute('aria-label', mode === 'quiz' ? '복습 문제 비율 설정' : '면접 설정'); }
       document.getElementById('select-subject').value = 'ALL'; setupSubs.clear();
       updateSetupHint();
       navTo('view-setup');
@@ -20518,7 +20518,8 @@
         const rest = pool.filter(q => !have.has(q.id)), fresh = shuf(rest.filter(q => !wrongNotes[q.id])), old = shuf(rest.filter(q => wrongNotes[q.id]));
         filteredSession = shuf(rv.concat(fresh, old).slice(0, cnt).sort(() => 0));
         const pickedRv = new Set(rv.map(q => q.id)); mixReview = { ref: filteredSession, ids: pickedRv };
-      } else filteredSession = shuf(filteredSession).slice(0, cnt);
+      } else if (currentMode === 'interview' && stGet().ivOrder === 'seq') filteredSession = filteredSession.slice(0, cnt);
+      else filteredSession = shuf(filteredSession).slice(0, cnt);
       currentKeyword = null; currentIndex = 0; correctCount = 0; sessionLog = [];
       if (currentMode === 'quiz' && document.getElementById('examToggle').checked) return startExam();
       navTo(currentMode === 'quiz' ? 'view-quiz' : 'view-interview');
@@ -20597,8 +20598,8 @@
       document.getElementById('iRevealBtn').classList.add('hidden'); document.getElementById('iExpBox').classList.remove('hidden'); saveResume(); addPoints(1, null, { k: 'iv', cat: i.category, id: i.id }); document.getElementById('iBar').style.width = ((currentIndex + 1) / filteredSession.length * 100) + '%';
       document.getElementById('iKeywords').innerHTML = (i.key_points||[]).map(k=>`<span class="bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 px-2 py-1 rounded text-xs font-bold">#${k}</span>`).join('');
       document.getElementById('iAnsText').innerText = i.interview_answer;
-      const fw = document.getElementById('iFollow'); fw.classList.toggle('hidden', !i.follow_up); fw.classList.remove('iv-pop'); void fw.offsetWidth; if (i.follow_up) fw.classList.add('iv-pop');
-      if (i.follow_up) { document.getElementById('iFollowQ').innerText = i.follow_up; document.getElementById('iFollowA').innerText = i.follow_up_answer || ''; }
+      const fu = i.follow_up && stGet().ivFollow !== 0, fw = document.getElementById('iFollow'); fw.classList.toggle('hidden', !fu); fw.classList.remove('iv-pop'); void fw.offsetWidth; if (fu) fw.classList.add('iv-pop');
+      if (fu) { document.getElementById('iFollowQ').innerText = i.follow_up; document.getElementById('iFollowA').innerText = i.follow_up_answer || ''; }
       const nxt = document.getElementById('iNextBtn');
       if(currentIndex === filteredSession.length-1) { nxt.innerText = "종료"; nxt.onclick = () => showResult('interview'); } else { nxt.innerText = "다음"; nxt.onclick = ()=>{currentIndex++; renderInterview();} }
       applyMathRendering();
@@ -20620,6 +20621,36 @@
     const SRS_DAYS = [1, 3, 7, 14, 30], SRS_DAILY = 5;
     let reviewCtx = null, mixReview = null;
     // 문제 풀이 설정의 톱니바퀴: 복습 문제와 새 문제의 비율 (기본 7:3, 이 기기에 저장)
+    // 단어장·면접 연습의 설정 시트 (문제 풀이의 복습 비율 시트와 같은 모양). 값은 이 기기에 저장한다.
+    const ST_KEY = 'semiCbtSet';
+    function stGet() { try { return JSON.parse(localStorage.getItem(ST_KEY)) || {}; } catch (e) { return {}; } }
+    function stPut(k, v) { const o = stGet(); o[k] = v; try { localStorage.setItem(ST_KEY, JSON.stringify(o)); } catch (e) {} }
+    const ST_DEFS = {
+      word: { title: '단어장 설정', note: '카드로 외울 때와 목록에서 보는 방식을 정해요.', rows: [
+        { lb: '카드 방향', opts: [['td', '용어 → 뜻'], ['dt', '뜻 → 용어']], get: () => gmDir, set: v => gmSetDir(v) },
+        { lb: '한 번에 외울 개수', opts: [[0, '자동'], [10, '10개'], [20, '20개'], [30, '30개']], get: () => stGet().gmN || 0, set: v => stPut('gmN', v) },
+        { lb: '목록 가리기', opts: [['', '모두 보기'], ['d', '뜻 가리기'], ['t', '용어 가리기']], get: () => glHide, set: v => glSetHide(v) },
+        { lb: '목록 정렬', opts: [['cat', '기본순'], ['abc', '가나다순'], ['shuf', '섞기']], get: () => glSort, set: v => glSetSort(v) }] },
+      interview: { title: '면접 설정', note: '면접 질문이 나오는 순서와 보여 주는 방식을 정해요.', rows: [
+        { lb: '질문 순서', opts: [['rand', '섞어서'], ['seq', '순서대로']], get: () => stGet().ivOrder || 'rand', set: v => stPut('ivOrder', v) },
+        { lb: '꼬리 질문', opts: [[1, '보기'], [0, '숨기기']], get: () => stGet().ivFollow === 0 ? 0 : 1, set: v => stPut('ivFollow', v) },
+        { lb: '면접 연출', opts: [[1, '켜기'], [0, '끄기']], get: () => ivPref() ? 1 : 0, set: v => { try { localStorage.setItem('ivAnim', v ? 'on' : 'off'); } catch (e) {} updateIvToggle(); } }] }
+    };
+    let stKind = '';
+    function stRender() {
+      const d = ST_DEFS[stKind], s = document.getElementById('stSheet'); if (!d || !s) return;
+      s.querySelector('.rv-box').innerHTML = `<div class="rv-grab" aria-hidden="true"></div><h3 id="stTitle">${d.title}</h3><p class="rv-note">${d.note}</p>`
+        + d.rows.map((r, ri) => `<p class="st-lb">${r.lb}</p><div class="rv-presets st-seg" role="group" aria-label="${r.lb}" style="grid-template-columns:repeat(${r.opts.length},1fr)">${r.opts.map((o, oi) => `<button type="button" aria-pressed="${String(r.get()) === String(o[0])}" onclick="stPick(${ri},${oi})">${o[1]}</button>`).join('')}</div>`).join('')
+        + `<button type="button" class="rv-ok" onclick="stClose()">확인</button>`;
+    }
+    function stPick(ri, oi) { const r = ST_DEFS[stKind].rows[ri]; r.set(r.opts[oi][0]); stRender(); }
+    function stOpen(kind) {
+      stKind = kind; let s = document.getElementById('stSheet');
+      if (!s) { s = document.createElement('div'); s.id = 'stSheet'; s.className = 'rv-sheet hidden'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-labelledby', 'stTitle'); s.onclick = e => { if (e.target === s) stClose(); }; s.innerHTML = '<div class="rv-box"></div>'; document.body.appendChild(s); }
+      stRender(); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.add('on'));
+    }
+    function stClose() { const s = document.getElementById('stSheet'); if (!s) return; s.classList.remove('on'); setTimeout(() => s.classList.add('hidden'), 200); }
+    function setupGear() { if (currentMode === 'quiz') rvOpen(); else stOpen('interview'); }
     const RV_KEY = 'semiCbtRvShare';
     function rvShare() { try { const v = parseInt(localStorage.getItem(RV_KEY)); if (v >= 0 && v <= 100) return v; } catch (e) {} return 30; }
     function rvSet(v) { v = Math.max(0, Math.min(100, Math.round(v / 10) * 10)); try { localStorage.setItem(RV_KEY, String(v)); } catch (e) {} rvRender(); }
@@ -20987,17 +21018,17 @@
       const sc = Math.min(DAILY_GOAL, t.pts);
       const wi = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
       const win = (k, fn, ico, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}"><b>${wi(ico)}${name}</b><small>${sub}</small></button>`;
-      const cn = [[24.5, 17, 0], [75.5, 17, 1], [24.5, 85, 2], [75.5, 85, 3]].map(([x, y, k]) => { const nx = 50 + (x < 50 ? -1 : 1) * 19.8, ny = 51 + (y < 50 ? -1 : 1) * 19.8, d = `M${x} ${y}C${x} ${y + (ny - y) * .6} ${nx + (x < 50 ? -6 : 6)} ${ny - (ny - y) * .45} ${nx} ${ny}`;
+      const cn = [[24.5, 21, 0], [75.5, 21, 1], [24.5, 89, 2], [75.5, 89, 3]].map(([x, y, k]) => { const nx = 50 + (x < 50 ? -1 : 1) * 19.8, ny = 55 + (y < 50 ? -1 : 1) * 19.8, d = `M${x} ${y}C${x} ${y + (ny - y) * .6} ${nx + (x < 50 ? -6 : 6)} ${ny - (ny - y) * .45} ${nx} ${ny}`;
         return `<path class="ln k${k}" d="${d}"/><path class="fl k${k}" d="${d}"/><circle class="nd k${k}" cx="${nx}" cy="${ny}" r="1.3"/>`; }).join('');
       panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
           <div><p class="font-mono text-[10px] tracking-[.2em] text-indigo-500 dark:text-cyan-200/70 font-bold">THIS MONTH · WAFER #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
           <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
         </div>
-        <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 102" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
-        ${win(0, 'glOpenView()', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', '단어장', '용어 10개씩')}${win(1, "navTo('view-learning',{level:'home'})", 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', '이론 백과사전', '개념 한눈에')}
+        <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
+        ${win(0, 'glOpenView()', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', '단어장', '용어를 가리고 10개씩 외워요')}${win(1, "navTo('view-learning',{level:'home'})", 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', '이론 백과사전', '백과사전에서 개념을 읽어요')}
         <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="새긴 패턴을 눌러 날짜별 학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${svg}</div>
-        ${win(2, "openSetup('quiz')", 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', '문제 풀이', '새 문제 + 복습')}${win(3, "openSetup('interview')", 'M4 5h16v11H9l-5 4z', '면접 연습', '직무 질문 연습')}
+        ${win(2, "openSetup('quiz')", 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', '문제 풀이', '과목별로 골라 풀어요')}${win(3, "openSetup('interview')", 'M4 5h16v11H9l-5 4z', '면접 연습', '직무 면접 질문을 연습해요')}
         </div></div>
         <div class="wf-week" aria-label="이번 주 출석">${week}</div>
         <p class="wf-meta">총 ${N}일${st > 1 ? ` · 🔥 ${st}일 연속` : ''}</p>
@@ -23203,7 +23234,7 @@ ${skyHTML}
     const gmAddDays = (ds, k) => { const [y, m, d] = ds.split('-').map(Number); return dateStr(new Date(y, m - 1, d + k)); };
     function gmSave() { try { localStorage.setItem(GM_KEY, JSON.stringify(gmState)); } catch (e) {} }
     const gmSt = (i) => gmState.t[glData.terms[i].t];
-    const gmLimit = () => (glPos().p === 'list' ? 40 : 20);   // 묶음 하나는 통째로, 넓은 범위는 20개씩
+    const gmLimit = () => stGet().gmN > 0 ? stGet().gmN : (glPos().p === 'list' ? 40 : 20);   // 묶음 하나는 통째로, 넓은 범위는 20개씩
     const gmShuf = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
     const gmIsDue = (i, today) => { const s = gmSt(i); return !!(s && !s.m && (s.d || today) <= today); };
     const gmIsWeak = (i) => { const s = gmSt(i); return !!(s && !s.m && s.b === 0); };
