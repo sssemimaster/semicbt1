@@ -17335,3 +17335,18 @@ Object.assign(window.I18N_EN, {
   "내 전공이 쓰이는 곳을 눌러 봐요": "See where your major is used",
   "알람 대응·장비 조작을 직접 해 보며 현장 일을 미리 겪어 봐요": "Handle alarms and tools hands-on to preview real fab work"
 });
+/* 단어장·면접 설정 시트, 학습 코스 입구 */
+Object.assign(window.I18N_EN, {
+  "단어장 설정": "Word list settings", "면접 설정": "Interview settings",
+  "카드로 외울 때와 목록에서 보는 방식을 정해요.": "Choose how cards and the list work.",
+  "면접 질문이 나오는 순서와 보여 주는 방식을 정해요.": "Choose the question order and how they're shown.",
+  "카드 방향": "Card direction", "용어 → 뜻": "Term → meaning", "뜻 → 용어": "Meaning → term",
+  "한 번에 외울 개수": "Cards per round", "자동": "Auto",
+  "목록 가리기": "Hide in list", "목록 정렬": "List order",
+  "질문 순서": "Question order", "섞어서": "Shuffled", "순서대로": "In order",
+  "꼬리 질문": "Follow-up questions", "보기": "Show", "숨기기": "Hide",
+  "면접 연출": "Interviewer animation",
+  "코스 보기 →": "View courses →",
+  "뭐부터 할지 모르겠다면 순서대로 따라가 봐요": "Not sure where to start? Follow it step by step"
+});
+
