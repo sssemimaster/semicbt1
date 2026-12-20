@@ -20437,6 +20437,7 @@
 
       if (fromReview) set('resultSub', '맞힌 문제는 간격을 늘려 다시, 틀린 문제는 내일 다시 나와요.');
       if (mode === 'quiz') renderReview(); else document.getElementById('resultReview').classList.add('hidden');
+      renderInsight(mode);
       const wrongN = mode === 'quiz' ? sessionLog.filter(r => r && !r.ok).length : 0;
       const retryBtn = wrongN ? `<button onclick="retryWrong()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-md transition">🔁 틀린 ${wrongN}문제만 다시 풀기</button>` : '';
       const nextLabel = other === 'interview' ? '🗣️ 실무 면접 대비로 이어가기' : '📝 실전 문제로 이어가기';
@@ -20850,6 +20851,29 @@
       const wrong = sessionLog.filter(r => r && !r.ok).map(r => r.q); if (!wrong.length) return;
       filteredSession = wrong.sort(() => Math.random() - 0.5);
       currentIndex = 0; correctCount = 0; sessionLog = []; currentMode = 'quiz'; navTo('view-quiz'); renderQuiz();
+    }
+    // 결과 화면 '영역별 결과': 영역(카테고리)별 정답률, 가장 약한 영역, 틀린 문제와 이어진 이론
+    function renderInsight(mode) {
+      const box = document.getElementById('resultInsight'); if (!box) return;
+      const rows = mode === 'quiz' ? sessionLog.filter(Boolean) : [];
+      if (!rows.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      const by = {};
+      rows.forEach(r => { const c = r.q.category || '기타', o = by[c] || (by[c] = { n: 0, ok: 0 }); o.n++; if (r.ok) o.ok++; });
+      const cats = Object.keys(by).sort((x, y) => by[y].n - by[x].n);
+      const bars = cats.map(c => { const o = by[c], pct = Math.round(o.ok / o.n * 100), col = pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#f43f5e';
+        return `<div><div class="flex items-center justify-between text-xs mb-1"><span class="font-bold text-slate-700 dark:text-slate-200">${escH(c)}</span><span class="font-bold text-slate-500 dark:text-slate-400">${o.ok}/${o.n}</span></div><div class="h-2 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:${col}"></div></div></div>`; }).join('');
+      const cand = cats.filter(c => by[c].n >= 2).sort((x, y) => (by[x].ok / by[x].n) - (by[y].ok / by[y].n) || (by[y].n - by[y].ok) - (by[x].n - by[x].ok));
+      const weak = cand[0] && by[cand[0]].ok < by[cand[0]].n ? cand[0] : null;
+      const wrong = rows.filter(r => !r.ok), seen = new Set(), ths = [];
+      wrong.forEach(r => { const t = theoryFor(r.q); if (t && !seen.has(t.id)) { seen.add(t.id); ths.push(t); } });
+      const head = weak
+        ? `<p class="text-sm text-slate-600 dark:text-slate-300 mb-4"><span class="font-bold">가장 약한 영역</span> · <span class="font-bold text-rose-500 dark:text-rose-400">${escH(weak)}</span> <span class="text-xs text-slate-400">${by[weak].ok}/${by[weak].n}</span></p>`
+        : (wrong.length ? '' : `<p class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mb-4">틀린 문제가 없어요. 모든 영역이 탄탄해요!</p>`);
+      const thBtns = ths.slice(0, 3).map(t => `<button type="button" onclick="openTheory('${t.id}')" class="w-full text-left text-sm font-semibold text-indigo-700 dark:text-cyan-300 bg-indigo-50 dark:bg-white/5 hover:bg-indigo-100 dark:hover:bg-white/10 rounded-xl px-3 py-2.5 transition truncate">📖 ${escH(t.title)}</button>`).join('');
+      const small = rows.length < 10 ? `<p class="text-[11px] text-slate-400 dark:text-slate-500 mt-4">문제 수가 적어서 참고용이에요. 문항을 늘리면 더 정확해져요.</p>` : '';
+      box.innerHTML = `<h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">영역별 결과</h3>${head}<div class="space-y-3">${bars}</div>`
+        + (thBtns ? `<h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-5 mb-2">다시 보면 좋은 이론</h4><div class="space-y-2">${thBtns}</div>` : '') + small;
+      box.classList.remove('hidden');
     }
     function renderReview() {
       const box = document.getElementById('resultReview'), list = document.getElementById('reviewList');
