@@ -114,8 +114,7 @@
       { id: 'lab', name: '분석·품질 랩', x: 1080, w: 160, h: 300, z: 1, tag: 'top', win: 'grid', one: '왜 불량이 났는지 밝히고, 오래 써도 괜찮은지 검증하고, 품질 기준을 지켜요.',
         parts: [{ dx: 25, dy: -34, w: 110, h: 34, k: 'dome' }] }
     ];
-    // 회사 유형 + 국내 대표 회사 예시(ex). 예시는 일부일 뿐이고 순서는 순위와 무관하다. 2026년 11월 기준으로 정리.
-    const CAREER_EX_ASOF = '2026년 11월';
+    // 회사 유형 + 국내 대표 회사 예시(ex). 예시는 일부일 뿐이고 순서는 순위와 무관하다.
     const CAREER_TYPES = [
       { id: 'all', label: '전체', blurb: '칩 하나가 태어나는 단지 전체예요. 회사 유형을 고르면 그 유형에 있는 건물에 파란 테두리가 생겨요. 어느 유형이든 직무 이름은 같아요.', has: null },
       { id: 'fabless', label: '팹리스', blurb: '설계만 하고 제조와 후공정은 맡겨요. 그래서 설계 중심의 건물에만 파란 테두리가 생겨요.', has: ['design', 'lab', 'it', 'hq'],
@@ -291,7 +290,7 @@
       if (ex) {
         const enX = window.LANG === 'en' && ty.ex_en, exList = enX ? ty.ex_en : ty.ex, exNote = enX ? ty.note_en : ty.note;
         ex.innerHTML = exList ? `<div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">${enX ? 'Examples' : '국내 예시'}</span>${exList.map(x => `<span class="text-xs font-semibold px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200">${escH(x)}</span>`).join('')}</div>
-          <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500 mt-2">${enX ? `These are just well-known examples, not a full list, and the order isn't a ranking. Each company's business scope differs.${exNote ? ' ' + escH(exNote) : ''} (as of November 2026)` : `대표적인 예시일 뿐 전체 목록이 아니고, 순서는 순위와 무관해요. 회사마다 사업 범위가 달라요.${exNote ? ' ' + escH(exNote) : ''} (${CAREER_EX_ASOF} 기준)`}</p>` : '';
+          <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500 mt-2">${enX ? `These are just well-known examples, not a full list, and the order isn't a ranking. Each company's business scope differs.${exNote ? ' ' + escH(exNote) : ''}` : `대표적인 예시일 뿐 전체 목록이 아니고, 순서는 순위와 무관해요. 회사마다 사업 범위가 달라요.${exNote ? ' ' + escH(exNote) : ''}`}</p>` : '';
         ex.classList.toggle('hidden', !ty.ex);
       }
       renderCareerChips();
@@ -461,7 +460,7 @@
         <div class="bg-slate-50 dark:bg-[#0f2233] p-5 md:p-6 border-t border-slate-200 dark:border-[#1e3a5f]">
           ${iv ? `<p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">📌 이어서 연습하기</p><div class="mb-4">${iv}</div>` : ''}
           ${src ? `<p class="text-[11px] font-bold text-slate-400 dark:text-slate-500 mb-1">참고한 자료</p><ul class="text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5 mb-3">${src}</ul>` : ''}
-          <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">회사마다 직무 이름과 업무 범위는 다를 수 있어요. 여기 적힌 내용은 여러 곳에서 공통으로 쓰이는 일반적인 설명이에요.${j.asof ? ` (정리 기준일 ${escH(j.asof)})` : ''}</p>
+          <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">회사마다 직무 이름과 업무 범위는 다를 수 있어요. 여기 적힌 내용은 여러 곳에서 공통으로 쓰이는 일반적인 설명이에요. AI로 정리하고 사이트에서 검수한 내용이에요.</p>
         </div>`;
     }
     // 이론 화면 아래: 이 이론의 지식이 쓰이는 직무
