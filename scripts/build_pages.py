@@ -86,6 +86,8 @@ def render_markdown(src):
                lambda m: f'\n\n<details class="th-toggle"><summary>{esc(m.group(1).strip())}</summary><div class="th-tg-body">{inline_md(m.group(2))}</div></details>\n\n', t, flags=re.M)
     t = re.sub(r"^[ \t]*\{\{\s*diagram:([a-z0-9-]+)(?:\|([^}\n]*))?\}\}[ \t]*$",
                lambda m: f'\n\n<figure class="dg" data-dg="{m.group(1)}" data-cap="{esc((m.group(2) or "").strip())}"></figure>\n\n', t, flags=re.M)
+    t = re.sub(r"^[ \t]*\{\{\s*try:(lab|jx):([a-z0-9-]+)\|([^|}\n]+)(?:\|([^}\n]*))?\}\}[ \t]*$",
+               lambda m: f'\n\n<div class="th-try"><p><strong>{"직무 체험" if m.group(1) == "jx" else "장비 체험"}</strong>: {esc(m.group(3).strip())}{(" — " + esc(m.group(4).strip())) if m.group(4) else ""}</p></div>\n\n', t, flags=re.M)
     def adv_block(cls, title, rows):   # 심화 이론의 상황별 대처 (앱은 같은 모양을 .adv-case 로 그린다)
         dl = "".join(f'<dt{" class=" + chr(34) + "act" + chr(34) if a else ""}>{k}</dt><dd{" class=" + chr(34) + "act" + chr(34) if a else ""}>{inline_md(v)}</dd>' for k, v, a in rows)
         return f'\n\n<div class="{cls}"><div class="adv-case-h">{inline_md(title)}</div><dl>{dl}</dl></div>\n\n'
@@ -150,9 +152,9 @@ def make_shell(tpl, *, title, desc, canonical, ld, root, depth, boot_js, contain
     h = must_replace(h, '<div id="learningContainer" class="grid grid-cols-1 gap-4"></div>', f'<div id="learningContainer" class="flex flex-col space-y-4">{container_html}</div>', "이론 영역(learningContainer)")
     # i18n.js 는 사이트 맨 위에 있어서, theory/<id>/ 처럼 아래 주소에서는 root 를 붙여야 불러와진다.
     # (못 불러오면 앱이 데이터를 읽는 도중 멈춰 미리 넣어 둔 글만 남는다 → 심화 이론이 새로고침하면 기초 이론 모양으로 보임)
-    h = must_replace(h, '<script src="i18n.js?v=4"></script>', f'<script src="{root}i18n.js?v=4"></script>', "i18n.js 스크립트")
+    h = must_replace(h, '<script src="i18n.js?v=23"></script>', f'<script src="{root}i18n.js?v=21"></script>', "i18n.js 스크립트")
     # 본 스크립트(site.js)도 같은 이유로 root 를 붙인다. (index.html 이 1MB 를 넘지 않게 따로 뺀 파일)
-    h = must_replace(h, '<script src="site.js?v=1"></script>', f'<script src="{root}site.js?v=1"></script>', "site.js 스크립트")
+    h = must_replace(h, '<script src="site.js?v=36"></script>', f'<script src="{root}site.js?v=24"></script>', "site.js 스크립트")
     h = must_replace(h, 'id="theoryHubLink" href="theory/"', f'id="theoryHubLink" href="{root}theory/"', "푸터의 이론 목록 링크")
     h = must_replace(h, 'id="privacyFooterLink" href="privacy.html"', f'id="privacyFooterLink" href="{root}privacy.html"', "푸터의 개인정보 처리방침 링크")
     return h

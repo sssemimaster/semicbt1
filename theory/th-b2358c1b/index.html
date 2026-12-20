@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=4"></script>
+  <script src="../../i18n.js?v=21"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -32,6 +32,7 @@
   </script>
 
   
+  <script>(function(){try{var d=document.documentElement;if(location.search||location.hash||/\/theory\//.test(location.pathname)||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)||localStorage.getItem('semiCbtOnboard')==='1'||sessionStorage.getItem('semiCbtOnboardS')==='1')return;d.classList.add('onb-pre');setTimeout(function(){d.classList.remove('onb-pre')},3500)}catch(e){}})();</script>
   <script defer src="https://cdn.jsdelivr.net/npm/marked@18.2.0/lib/marked.umd.js" integrity="sha384-DDYDxilZ1LlqPSbaRHlrwh12h+3fUewuQj7HjscrZIWt5bGyQ+n0DHtIoZE3i3zU" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous"></script>
   
@@ -81,7 +82,7 @@
     /* --- 아이콘 (이모지 → 라인 SVG) --- */
     .ic { display: inline-flex; width: 1.15em; height: 1.15em; vertical-align: -.2em; flex-shrink: 0; }
     .ic svg { width: 100%; height: 100%; }
-    .custom-highlight-box::before { content: '💡' !important; font-size: 1.4rem; line-height: 1; flex: none; background: none !important; -webkit-mask: none !important; mask: none !important; width: auto; height: auto; }
+    .custom-highlight-box::before { content: '' !important; flex: none; width: 1.35rem; height: 1.35rem; background: currentColor !important; opacity: .65; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center / contain no-repeat !important; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center / contain no-repeat !important; }
     /* 팁 박스: 안의 글자·수식·굵은 글씨가 가로 칸으로 쪼개지지 않도록 flex 대신 아이콘만 왼쪽에 고정 */
     .custom-highlight-box { display: block; position: relative; padding-left: calc(1.5rem + 1.4rem + 12px); overflow-wrap: anywhere; }
     .custom-highlight-box::before { position: absolute; left: 1.5rem; top: 1.2rem; }
@@ -149,6 +150,52 @@
     .ibtn { transition: box-shadow .2s, border-color .2s, background-color .2s, transform .15s; } .ibtn:hover:not(:disabled), .ibtn:focus-visible { box-shadow: 0 0 0 3px rgba(79,70,229,.14), 0 0 16px rgba(99,102,241,.4); } .ibtn:active:not(:disabled) { transform: scale(.98); }
     html.dark .ibtn:hover:not(:disabled), html.dark .ibtn:focus-visible { border-color: #a5f3fc; box-shadow: 0 0 0 3px rgba(103,232,249,.16), 0 0 18px rgba(103,232,249,.5), inset 0 0 12px rgba(103,232,249,.1); }
     html.dark .hero .pbtn { background: linear-gradient(90deg, #22d3ee, #818cf8 58%, #e879f9); color: #0a1020; }
+    .hm-only { display: none; }
+    .gl-gear { margin-left: auto; flex: none; width: 2.4rem; height: 2.4rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--gl-sub, #64748b); } .gl-gear:active { background: var(--gl-soft); } .gl-gear svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .st-lb { margin: .1rem 0 .1rem; font-size: 12.5px; font-weight: 800; color: #475569; } html.dark .st-lb { color: #cbd5e1; } .st-seg { margin: .35rem 0 .9rem !important; }
+    .rv-gear { position: absolute; top: .9rem; right: .9rem; z-index: 2; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 1px solid #e2e8f0; background: rgba(255,255,255,.8); color: #475569; -webkit-tap-highlight-color: transparent; transition: transform .15s; } .rv-gear:active { transform: rotate(60deg) scale(.95); } .rv-gear.hidden { display: none; }
+    .rv-gear svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    html.dark .rv-gear { border-color: rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: #cbd5e1; }
+    .rv-sheet { position: fixed; inset: 0; z-index: 140; display: flex; align-items: flex-end; justify-content: center; background: rgba(2,6,23,0); transition: background .2s; } .rv-sheet.hidden { display: none; } .rv-sheet.on { background: rgba(2,6,23,.55); }
+    .rv-box { width: 100%; max-width: 440px; padding: .7rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #fff; transform: translateY(100%); transition: transform .24s cubic-bezier(.2,.8,.2,1); } .rv-sheet.on .rv-box { transform: none; }
+    html.dark .rv-box { background: #0f1729; border-top: 1px solid rgba(255,255,255,.1); }
+    .rv-box { position: relative; } .rv-x { position: absolute; top: .8rem; right: .9rem; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #64748b; background: rgba(100,116,139,.12); -webkit-tap-highlight-color: transparent; } .rv-x:active { background: rgba(100,116,139,.28); } .rv-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+    html.dark .rv-x { color: #cbd5e1; background: rgba(255,255,255,.08); }
+    .rv-grab { width: 40px; height: 4px; border-radius: 2px; background: #cbd5e1; margin: 0 auto .9rem; } html.dark .rv-grab { background: rgba(255,255,255,.2); }
+    .rv-box h3 { font-size: 1.15rem; font-weight: 800; color: #0f172a; } html.dark .rv-box h3 { color: #fff; }
+    .rv-note { margin: .3rem 0 1rem; font-size: 12.5px; line-height: 1.55; color: #64748b; } html.dark .rv-note { color: #94a3b8; }
+    .rv-val { text-align: center; font-size: 1.05rem; font-weight: 800; color: #4f46e5; margin-bottom: .6rem; } html.dark .rv-val { color: #67e8f9; }
+    .rv-range { width: 100%; height: 6px; border-radius: 3px; appearance: none; -webkit-appearance: none; background: linear-gradient(90deg, #6366f1 var(--p, 30%), #e2e8f0 var(--p, 30%)); } html.dark .rv-range { background: linear-gradient(90deg, #22d3ee var(--p, 30%), rgba(255,255,255,.14) var(--p, 30%)); }
+    .rv-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid #6366f1; box-shadow: 0 1px 4px rgba(0,0,0,.25); } html.dark .rv-range::-webkit-slider-thumb { border-color: #22d3ee; }
+    .rv-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #6366f1; }
+    .rv-ends { display: flex; justify-content: space-between; margin-top: .45rem; font-size: 11px; color: #94a3b8; }
+    .rv-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin: 1rem 0 .8rem; }
+    .rv-presets button { padding: .6rem .2rem; border-radius: 12px; font-size: 12.5px; font-weight: 700; line-height: 1.25; border: 1px solid #e2e8f0; color: #475569; background: transparent; } .rv-presets button u { display: block; text-decoration: none; font-size: 10px; color: #6366f1; }
+    html.dark .rv-presets button { border-color: rgba(255,255,255,.14); color: #cbd5e1; } html.dark .rv-presets button u { color: #67e8f9; }
+    .rv-presets button[aria-pressed="true"] { border-color: #6366f1; color: #4f46e5; background: rgba(99,102,241,.1); } html.dark .rv-presets button[aria-pressed="true"] { border-color: #67e8f9; color: #67e8f9; background: rgba(103,232,249,.1); }
+    .rv-due { text-align: center; font-size: 12px; color: #64748b; margin-bottom: .9rem; } html.dark .rv-due { color: #94a3b8; }
+    .rv-ok { width: 100%; height: 46px; border-radius: 12px; font-weight: 800; color: #fff; background: #4f46e5; } html.dark .rv-ok { background: linear-gradient(90deg, #22d3ee, #818cf8); color: #0a1020; }
+    @media (prefers-reduced-motion: reduce) { .rv-box, .rv-sheet, .rv-gear { transition: none; } }
+  /* 이론 백과사전 첫 화면의 학습 코스 */
+  .hc-hd h3 { font-size: 1.1rem; font-weight: 800; color: #0f172a; } html.dark .hc-hd h3 { color: #fff; }
+  .hc-sub { margin: .15rem 0 .5rem; font-size: 12.5px; color: #64748b; } html.dark .hc-sub { color: #94a3b8; }
+  .hc-all { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left; margin-top: .6rem; padding: .85rem 1rem; border-radius: 16px; border: 1px solid rgba(99,102,241,.45); background: rgba(99,102,241,.07); -webkit-tap-highlight-color: transparent; transition: transform .12s; }
+  html.dark .hc-all { border-color: rgba(103,232,249,.4); background: rgba(103,232,249,.06); } .hc-all:active, .cs-card:active { transform: scale(.98); }
+  .hc-ai { font-size: 1.5rem; } .hc-at { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+  .hc-at b { font-size: 15px; font-weight: 800; color: #0f172a; } html.dark .hc-at b { color: #fff; }
+  .hc-at em { font-style: normal; font-size: 12px; color: #64748b; } html.dark .hc-at em { color: #a8b3c7; }
+  .hc-ap { font-size: 16px; font-weight: 800; color: #4f46e5; } html.dark .hc-ap { color: #67e8f9; }
+  /* 학습 코스 고르기 카드 */
+  .crs-card { --c: #34d399; display: block; width: 100%; text-align: left; padding: .8rem .95rem; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); background: color-mix(in srgb, var(--c) 6%, transparent); -webkit-tap-highlight-color: transparent; transition: transform .12s, border-color .2s; }
+  .crs-card.cur { border-color: var(--c); }
+  #learningContainer > .crs-card > .crs-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .crs-top b { flex: 1 1 auto; min-width: 0; white-space: nowrap; font-size: 15px; font-weight: 800; letter-spacing: -.02em; color: #0f172a; } html.dark .crs-top b { color: #fff; }
+  .crs-top u { text-decoration: none; flex: none; font-size: 11.5px; font-weight: 800; padding: .22rem .65rem; border-radius: 999px; border: 1px solid var(--c); color: color-mix(in srgb, var(--c) 78%, #0f172a); } html.dark .crs-top u { color: var(--c); }
+  .crs-d { display: block; margin: .3rem 0 .5rem; font-style: normal; font-size: 12.5px; color: #475569; } html.dark .crs-d { color: #cbd5e1; }
+  #learningContainer > .crs-card > .crs-bot { width: 100%; display: flex; align-items: center; gap: .5rem; font-size: 11.5px; color: #64748b; } html.dark .crs-bot { color: #94a3b8; }
+  .crs-m { flex: none; white-space: nowrap; } .crs-bar { flex: 1; min-width: 20px; height: 5px; border-radius: 3px; background: rgba(100,116,139,.22); overflow: hidden; } .crs-bar s { display: block; height: 100%; border-radius: 3px; background: var(--c); }
+  .crs-n { flex: none; font-weight: 800; color: color-mix(in srgb, var(--c) 78%, #0f172a); } html.dark .crs-n { color: var(--c); }
+    .hw, .hw-g { display: contents; } .hw-win, .hw-cn { display: none; }
     .wf-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem} .wf-svg{flex:none;width:190px;margin:.5rem 0 !important} .wf-info{width:100%}
     @media (min-width:1024px){
       #waferPanel > div { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto; column-gap: 2rem; align-content: center; align-items: center; }
@@ -156,6 +203,8 @@
       #waferPanel > div > div:first-child { grid-column: 2; grid-row: 1; margin-bottom: .6rem; }
       #waferPanel .wf-week { grid-column: 2; grid-row: 2; max-width: none; margin: .4rem 0 .5rem; } #waferPanel .wf-meta { grid-column: 2; grid-row: 3; margin: 0 0 1rem; } #waferPanel .wf-info { grid-column: 2; grid-row: 4; }
     }
+
+    #introSec { display: none; }
     .fbtn { transition: box-shadow .2s, border-color .2s, transform .15s; } .fbtn:active:not(:disabled) { transform: scale(.98); }
     .fbtn-q:hover:not(:disabled), .fbtn-q:focus-visible { box-shadow: 0 0 0 3px rgba(99,102,241,.12), 0 0 14px rgba(99,102,241,.35); } html.dark .fbtn-q:hover:not(:disabled), html.dark .fbtn-q:focus-visible { border-color: rgba(103,232,249,.7); box-shadow: 0 0 0 3px rgba(103,232,249,.14), 0 0 18px rgba(103,232,249,.45); }
     .fbtn-i:hover:not(:disabled), .fbtn-i:focus-visible { box-shadow: 0 0 0 3px rgba(244,63,94,.12), 0 0 14px rgba(244,63,94,.35); } html.dark .fbtn-i:hover:not(:disabled), html.dark .fbtn-i:focus-visible { border-color: rgba(253,164,175,.8); box-shadow: 0 0 0 3px rgba(253,164,175,.14), 0 0 18px rgba(253,164,175,.45); }
@@ -303,7 +352,7 @@
     /* 상단 바의 뼈대는 Tailwind CDN 이 느린 환경에서 초반 클래스를 놓쳐도 무너지지 않게 일반 CSS 로도 한 번 더 고정해 둔다 */
     .app-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: 4rem; max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
     .app-l { display: flex; align-items: center; gap: .75rem; } .app-r { display: flex; align-items: center; gap: .5rem; }
-    @media (max-width: 430px) { .app-bar { gap: .4rem; padding: 0 .75rem; } .app-l { gap: .5rem; } .app-r { gap: .25rem; } #langBtn { width: 1.9rem; } html.lang-en #acctBtn.acct-off { padding: 0 .6rem; } html.lang-en .app-l span[style] { font-size: 18px; } }
+    @media (max-width: 430px) { .app-bar { gap: .3rem; padding: 0 .6rem; } .app-l { gap: .4rem; min-width: 0; } .app-r { gap: .2rem; flex-shrink: 0; } #navTokens, #navAttend { padding-left: .5rem; padding-right: .5rem; gap: .3rem; } #themeToggleBtn { width: 1.75rem; } #acctBtn, #langBtn { width: 2rem; height: 2rem; } .app-l span[style] { font-size: 19px !important; } .app-l svg.w-8 { width: 1.7rem; height: 1.7rem; } #langBtn { width: 1.9rem; } html.lang-en #acctBtn.acct-off { padding: 0 .6rem; } html.lang-en .app-l span[style] { font-size: 18px; } }
     @media (min-width: 1200px) { html.lang-en .nav-btn { padding: .55rem .62rem; font-size: .875rem; } html.lang-en .app-nav { gap: .2rem; } }
     .app-nav { display: none; } #navAttend { display: none; white-space: nowrap; }
     @media (min-width: 640px) { .app-bar { padding: 0 1.5rem; } #navAttend { display: flex; } }
@@ -315,7 +364,7 @@
     .nav-btn.active { background: #fff; color: #4338ca; font-weight: 700; box-shadow: 0 1px 2px rgba(15,23,42,.08), 0 0 0 1px rgba(15,23,42,.05); }
     html.dark .nav-btn { color: #cbd5e1; } html.dark .nav-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
     html.dark .nav-btn.active { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; }
-    @media (min-width: 1280px) { .nav-btn { padding: .6rem 1.1rem; } }
+    @media (min-width: 1440px) { .nav-btn, html.lang-en .nav-btn { padding: .55rem .55rem; font-size: .875rem; } .app-nav, html.lang-en .app-nav { gap: .1rem; } }
     .logo-disc { fill: #eef2ff; } html.dark .logo-disc { fill: #101a33; }
     .logo-dies { fill: #6366f1; fill-opacity: .14; } html.dark .logo-dies { fill: #fff; fill-opacity: .1; }
     .logo-notch { fill: #fff; } html.dark .logo-notch { fill: #0a1020; }
@@ -385,6 +434,8 @@
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
     .th-term:hover, .th-term[aria-expanded="true"] { background: rgba(99,102,241,.12); border-radius: 3px; } html.dark .th-term:hover, html.dark .th-term[aria-expanded="true"] { background: rgba(103,232,249,.14); }
     .th-tip { position: fixed; z-index: 120; max-width: min(300px, calc(100vw - 16px)); padding: .65rem .85rem; border-radius: .8rem; font-size: 13px; line-height: 1.65; background: #0f172a; color: #f1f5f9; box-shadow: 0 10px 28px rgba(15,23,42,.35); border: 1px solid rgba(255,255,255,.08); } html.dark .th-tip { background: #1e293b; border-color: rgba(103,232,249,.3); }
+    .th-tip-go { display: block; margin-top: .55rem; padding: .3rem 0 0; background: none; border: 0; font: inherit; font-weight: 800; color: #a5b4fc; cursor: pointer; } html.dark .th-tip-go { color: #67e8f9; }
+    html .th-term.th-auto, html .adv-doc .th-term.th-auto { color: inherit; cursor: pointer; }   /* 본문 속 단어장 용어: 글자색은 그대로, 점선 밑줄만 */
     .th-tip b { display: block; font-size: 11.5px; color: #a5b4fc; margin-bottom: .15rem; } html.dark .th-tip b { color: #67e8f9; }
     .th-toggle { margin: 1rem 0; border: 1px solid rgba(100,116,139,.28); border-radius: .85rem; background: rgba(99,102,241,.05); overflow: hidden; } html.dark .th-toggle { background: rgba(103,232,249,.05); border-color: rgba(103,232,249,.22); }
     .th-toggle > summary { cursor: pointer; padding: .7rem .95rem; font-weight: 700; font-size: .93rem; list-style: none; display: flex; align-items: center; gap: .55rem; -webkit-tap-highlight-color: transparent; } .th-toggle > summary::-webkit-details-marker { display: none; }
@@ -415,6 +466,23 @@
     .dg-p { fill: #f87171; fill-opacity: .2; } .dg-n { fill: #60a5fa; fill-opacity: .25; } .dg-ox { fill: #a78bfa; fill-opacity: .3; } .dg-met { fill: #fbbf24; fill-opacity: .45; }
     .dg-fsub { fill: currentColor; fill-opacity: .1; } .dg-si { fill: #94a3b8; fill-opacity: .35; } .dg-ch { fill: var(--badge-fg); fill-opacity: .55; }
     .dg-hk { fill: #38bdf8; fill-opacity: .42; }
+    .dg-new { stroke: #22d3ee; stroke-width: 1.8; }
+    /* ===== 이론 ↔ 체험 바로가기 ===== */
+    .exp-rel { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: 16px; border: 1px solid var(--tbl-border); background: var(--tbl-bg); color: var(--tbl-text); }
+    .exp-h { margin: 0 0 .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .02em; opacity: .75; }
+    .exp-row { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .exp-b { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; text-align: left; padding: .65rem .8rem; border-radius: 12px; border: 1px solid var(--badge-fg); background: var(--badge-bg); color: var(--badge-fg); cursor: pointer; transition: transform .12s; }
+    .exp-b:hover { transform: translateY(-1px); }
+    .exp-b b { font-size: .88rem; line-height: 1.35; word-break: keep-all; } .exp-b span { font-size: .74rem; opacity: .8; word-break: keep-all; line-height: 1.4; color: inherit; }
+    .exp-b.exp-th { border-color: var(--tbl-border); background: transparent; color: inherit; } .exp-b.exp-th b { color: var(--heading); }
+    .jx-guide { display: inline-block; align-self: flex-start; max-width: 100%; margin: 0 0 .9rem; padding: .5rem .85rem; border-radius: 6px; border: 1px solid var(--pt-line); border-left: 3px solid #f5b942; background: var(--pt-card); color: var(--pt-ink); font-size: .82rem; font-weight: 700; text-align: left; cursor: pointer; word-break: keep-all; }
+    .jx-guide:hover { border-color: var(--pt-acc); border-left-color: #f5b942; }
+    .th-try { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: 1.2rem 0; padding: .75rem .9rem; border-radius: 14px; border: 1px dashed var(--badge-fg); background: var(--badge-bg); }
+    .th-try p { margin: 0 !important; flex: 1 1 200px; font-size: .8rem; line-height: 1.55; opacity: .85; word-break: keep-all; }
+    .th-go { display: inline-flex; align-items: center; gap: .5rem; font-size: .86rem; font-weight: 800; padding: .45rem .85rem; border-radius: 999px; border: 0; background: var(--badge-fg); color: var(--tbl-bg); cursor: pointer; }
+    .th-go::after { content: '→'; }
+    .th-go-k { font-size: .66rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.25); }
+    html.dark .th-go-k { background: rgba(0,0,0,.22); }
     .dg-pr { fill: #f472b6; fill-opacity: .4; } .dg-prx { fill: #f472b6; fill-opacity: .15; stroke: #f472b6; stroke-dasharray: 3 3; } .dg-film { fill: #34d399; fill-opacity: .4; }
     .dg-cu { fill: #f59e0b; fill-opacity: .65; } .dg-mask { fill: currentColor; fill-opacity: .7; } .dg-void { fill: var(--tbl-bg); } .dg-deplf { fill: currentColor; fill-opacity: .1; }
     .dg-depl { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-dasharray: 4 4; opacity: .7; } .dg-melt { fill: #fb923c; fill-opacity: .4; } .dg-heat { fill: #f87171; fill-opacity: .5; }
@@ -577,6 +645,7 @@
     .adv-tx { min-width: 0; flex: 1; } .adv-tx b { display: block; font-size: .92rem; font-weight: 800; color: var(--adv-h); line-height: 1.4; word-break: keep-all; }
     .adv-tx em { display: block; margin-top: .1rem; font: 600 .72rem var(--adv-mono); font-style: normal; color: var(--adv-dim); }
     .adv-go { flex: none; font: 700 .75rem var(--adv-mono); color: var(--adv-dim); transition: color .15s, transform .15s; }
+    .jx-soon { opacity: .72; }
     .adv-it.soon { cursor: default; opacity: .6; } .adv-it.soon:hover { background: transparent; } .adv-it.soon .adv-mo { color: var(--adv-dim); border-color: var(--adv-line); background: transparent; }
     .adv-it .pm-lk { margin-left: .4rem; }
     @media (max-width: 640px) {
@@ -587,7 +656,7 @@
     /* 이론 백과사전 첫 화면·기본 이론 폴더 카드: 심화 이론의 폴더 카드(.adv-folder/.adv-sub)와 같은 크기, 테마는 일반(인디고) */
     .bs-fd { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left; cursor: pointer; padding: 1.15rem 1.3rem; color: #0f172a; background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid #6366f1; border-radius: 6px; box-shadow: 0 1px 2px rgba(15,23,42,.05); transition: border-color .15s, transform .15s, box-shadow .15s; }
     .bs-fd:hover { border-color: #a5b4fc; border-left-color: #4f46e5; box-shadow: 0 6px 24px rgba(79,70,229,.14); transform: translateY(-1px); }
-    .bs-fd-ic { flex: none; width: 3.1rem; height: 3.1rem; display: grid; place-items: center; font-size: 1.5rem; border: 1px solid #c7d2fe; border-radius: 4px; background: #eef2ff; }
+    .bs-fd-ic { flex: none; width: 3.1rem; height: 3.1rem; display: grid; place-items: center; font-size: 1.5rem; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; background: #eef2ff; }
     .bs-fd-tk { display: flex; align-items: center; gap: .55rem; min-height: 1.35rem; font: 700 .7rem/1 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: .06em; color: #4338ca; text-transform: uppercase; }
     .bs-fd-tk i { width: 8px; height: 8px; background: #6366f1; box-shadow: 0 0 0 3px #e0e7ff; flex: none; }
     .bs-fd h3 { margin: .55rem 0 .25rem; font-size: 1.15rem; font-weight: 800; color: #0f172a; line-height: 1.3; letter-spacing: -.02em; }
@@ -595,7 +664,7 @@
     .bs-fd-n { flex: none; font: 700 .78rem 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Consolas, monospace; color: #4f46e5; white-space: nowrap; }
     html.dark .bs-fd { color: #e2e8f0; background: #0f1729; border-color: rgba(255,255,255,.1); border-left-color: #22d3ee; box-shadow: none; }
     html.dark .bs-fd:hover { border-color: #1e3a5f; border-left-color: #67e8f9; box-shadow: 0 6px 24px rgba(8,16,36,.45); }
-    html.dark .bs-fd-ic { background: #0f2233; border-color: #1e3a5f; }
+    html.dark .bs-fd-ic { color: #67e8f9; background: #0f2233; border-color: #1e3a5f; }
     html.dark .bs-fd-tk { color: #67e8f9; } html.dark .bs-fd-tk i { background: #22d3ee; box-shadow: 0 0 0 3px rgba(34,211,238,.15); }
     html.dark .bs-fd h3 { color: #fff; } html.dark .bs-fd p { color: #94a3b8; } html.dark .bs-fd-n { color: #67e8f9; }
     @media (max-width: 640px) { .bs-fd { padding: 1rem; gap: .8rem; } .bs-fd-n { display: none; } }
@@ -664,12 +733,14 @@
     .adv-rm > .tk-key { margin: -.55rem 0 0; }
     .tk-key { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .5rem; margin: .35rem 0 0; font-size: .74rem; color: #64748b; }
     html.dark .tk-key { color: #94a3b8; }
-    /* 심화 이론 > 현장 직무 · 설계 직무: 장비 사용 가이드와 같은 도면 디자인에 테마색만 바꾼다 (.fd-o 주황 · .fd-v 보라). 바탕은 도면의 남색/흰색 그대로 둔다 */
+    /* 심화 이론 > 현장 직무 · 설계 직무: 장비 사용 가이드와 같은 도면 디자인에 테마색만 바꾼다 (.fd-o 주황 · .fd-v 보라 · .fd-t 청록). 바탕은 도면의 남색/흰색 그대로 둔다 */
     .adv-rm.fd-o, .adv-hero.fd-o, .adv-doc.fd-o { --adv-am: #ea580c; --adv-cy: #c2410c; --adv-strong: #9a3412; --adv-amt: rgba(234,88,12,.07); --adv-cyt: rgba(234,88,12,.07); --adv-grid: rgba(100,116,139,.07); }
     html.dark .adv-rm.fd-o, html.dark .adv-hero.fd-o, html.dark .adv-doc.fd-o { --adv-am: #fb923c; --adv-cy: #fdba74; --adv-strong: #fdba74; --adv-amt: rgba(251,146,60,.08); --adv-cyt: rgba(251,146,60,.08); --adv-grid: rgba(148,163,184,.05); }
     .adv-rm.fd-v, .adv-hero.fd-v, .adv-doc.fd-v { --adv-am: #7c3aed; --adv-cy: #6d28d9; --adv-strong: #5b21b6; --adv-amt: rgba(124,58,237,.07); --adv-cyt: rgba(124,58,237,.07); --adv-grid: rgba(100,116,139,.07); }
     html.dark .adv-rm.fd-v, html.dark .adv-hero.fd-v, html.dark .adv-doc.fd-v { --adv-am: #a78bfa; --adv-cy: #c4b5fd; --adv-strong: #c4b5fd; --adv-amt: rgba(167,139,250,.08); --adv-cyt: rgba(167,139,250,.08); --adv-grid: rgba(148,163,184,.05); }
-    .fd-o .adv-it.soon, .fd-v .adv-it.soon { opacity: .82; } .fd-o .adv-st.soon .adv-nd, .fd-v .adv-st.soon .adv-nd { color: var(--adv-am); border-color: var(--adv-am); }
+    .adv-rm.fd-t, .adv-hero.fd-t, .adv-doc.fd-t { --adv-am: #0d9488; --adv-cy: #0f766e; --adv-strong: #115e59; --adv-amt: rgba(13,148,136,.07); --adv-cyt: rgba(13,148,136,.07); --adv-grid: rgba(100,116,139,.07); }
+    html.dark .adv-rm.fd-t, html.dark .adv-hero.fd-t, html.dark .adv-doc.fd-t { --adv-am: #2dd4bf; --adv-cy: #5eead4; --adv-strong: #5eead4; --adv-amt: rgba(45,212,191,.08); --adv-cyt: rgba(45,212,191,.08); --adv-grid: rgba(148,163,184,.05); }
+    .fd-o .adv-it.soon, .fd-v .adv-it.soon, .fd-t .adv-it.soon { opacity: .82; } .fd-o .adv-st.soon .adv-nd, .fd-v .adv-st.soon .adv-nd, .fd-t .adv-st.soon .adv-nd { color: var(--adv-am); border-color: var(--adv-am); }
     .fd-tl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
     .fd-tl > div { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: 'dp tx pr' 'tm tm tm'; align-items: center; gap: .35rem .7rem; padding: .75rem .9rem .6rem; border: 1px solid var(--adv-line); border-radius: 4px; background: var(--adv-panel); }
     .fd-tl .tk-dp { grid-area: dp; } .fd-tl .fd-tn { grid-area: tx; min-width: 0; } .fd-tl .tk-pr { grid-area: pr; } .fd-tl .fd-tm { grid-area: tm; }
@@ -678,7 +749,7 @@
     .fd-tm { padding-top: .4rem; border-top: 1px dashed var(--adv-line); font: 600 .68rem var(--adv-mono); color: var(--adv-dim); }
     .fd-rt { flex: none; font: 600 .7rem var(--adv-mono); color: var(--adv-dim); white-space: nowrap; }
     .fd-sn { flex: none; font: 700 .68rem var(--adv-mono); color: var(--adv-dim); padding: .15rem .45rem; border: 1px dashed var(--adv-line); border-radius: 3px; white-space: nowrap; }
-    @media (max-width: 640px) { .fd-tl { grid-template-columns: 1fr; } .fd-o .adv-it .fd-rt, .fd-o .adv-it .fd-sn, .fd-v .adv-it .fd-rt, .fd-v .adv-it .fd-sn { margin-left: 4.2rem; } .fd-o .adv-it .fd-sn, .fd-v .adv-it .fd-sn { margin-left: auto; } }
+    @media (max-width: 640px) { .fd-tl { grid-template-columns: 1fr; } .fd-o .adv-it .fd-rt, .fd-o .adv-it .fd-sn, .fd-v .adv-it .fd-rt, .fd-v .adv-it .fd-sn, .fd-t .adv-it .fd-rt, .fd-t .adv-it .fd-sn { margin-left: 4.2rem; } .fd-o .adv-it .fd-sn, .fd-v .adv-it .fd-sn, .fd-t .adv-it .fd-sn { margin-left: auto; } }
     .adv-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 2rem; border-top: 1px solid var(--adv-line); background: linear-gradient(90deg, var(--adv-amt), transparent 70%); }
     .adv-cta b { color: var(--adv-h); font-size: 1.02rem; }
     .adv-cta p { margin: .25rem 0 0; font-size: .86rem; color: var(--adv-dim); word-break: keep-all; }
@@ -851,8 +922,8 @@ html.dark .cm-tag { background:rgba(251,191,36,.18); color:#fcd34d; } html.dark 
 </style>
 <style id="glossaryCss">
 /* 📖 반도체 용어 단어장 — gl- 접두 전용 CSS */
-#view-glossary { --gl-ink:#0f172a; --gl-sub:#475569; --gl-mute:#64748b; --gl-line:#e2e8f0; --gl-card:#ffffff; --gl-soft:#f1f5f9; --gl-acc:#4f46e5; --gl-accbg:#eef2ff; --gl-hl:#fefce8; }
-html.dark #view-glossary { --gl-ink:#f1f5f9; --gl-sub:#cbd5e1; --gl-mute:#94a3b8; --gl-line:rgba(255,255,255,.1); --gl-card:#0f1729; --gl-soft:#0a1020; --gl-acc:#67e8f9; --gl-accbg:rgba(103,232,249,.1); --gl-hl:rgba(250,204,21,.08); }
+#view-glossary, #glDock, #glSheet, #glStage { --gl-ink:#0f172a; --gl-sub:#475569; --gl-mute:#64748b; --gl-line:#e2e8f0; --gl-card:#ffffff; --gl-soft:#f1f5f9; --gl-acc:#4f46e5; --gl-accbg:#eef2ff; --gl-btn:#4f46e5; --gl-hl:#fefce8; --gl-page:#f8fafc; }
+html.dark :is(#view-glossary, #glDock, #glSheet, #glStage) { --gl-ink:#e2e8f0; --gl-sub:#b6c2d4; --gl-mute:#8391a8; --gl-line:rgba(255,255,255,.08); --gl-card:#121a2c; --gl-soft:#1a2338; --gl-acc:#a5b4fc; --gl-accbg:rgba(129,140,248,.14); --gl-btn:#4b50b8; --gl-hl:rgba(250,204,21,.08); --gl-page:#0a1020; }
 .gl-entry { display:inline-flex; align-items:center; gap:.5rem; margin-top:.55rem; padding:.45rem .85rem; border-radius:999px; border:1px solid #e2e8f0; background:#fff; font-size:.8rem; font-weight:700; color:#475569; transition:border-color .15s,color .15s; }
 .gl-entry:hover { border-color:#818cf8; color:#4338ca; } .gl-entry em { font-style:normal; color:#4338ca; }
 /* ===== 학습 코스 ===== */
@@ -1065,7 +1136,7 @@ html.dark #view-path, html.dark #routineBox, html.dark #view-experience, html.da
     /* 5. 시작 */
     /* 가이드 정리: 모바일에서 간격·칩·통계를 가지런히 */
     @media (max-width: 640px) {
-      .gd-ch { padding: 2.4rem 0; }
+      .gd-ch:not(.gd-hero) { padding-top: 2.4rem; padding-bottom: 2.4rem; }
       .gd-hero .gd-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1rem; margin-top: 1.6rem; }
       .gd-tys { flex-wrap: nowrap; overflow-x: auto; margin-right: -1rem; padding: .2rem 1rem .5rem 0; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; } .gd-tys::-webkit-scrollbar { display: none; }
       .gd-tyb { flex: none; white-space: nowrap; scroll-snap-align: start; }
@@ -1094,6 +1165,7 @@ html.dark #view-path, html.dark #routineBox, html.dark #view-experience, html.da
       .gd-die { opacity: .85; } .gd-log > span { opacity: 1; transform: none; animation: none !important; } .gd-spc .ln { stroke-dashoffset: 0; animation: none !important; } .gd-spc .pt { opacity: 1; } .gd-flow::before { transform: none !important; transition: none; } .gd-mrow.swp * { animation: none !important; }
     }
     /* ===== 첫 화면 온보딩 팝업 (가이드 내용을 풀스크린으로) ===== */
+    html.onb-pre main, html.onb-pre footer, html.onb-pre #mTabs { visibility: hidden; }
     .onb { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: #f8fafc; animation: onb-in .45s cubic-bezier(.2,.7,.2,1) both; }
     html.dark .onb { background: #070d1c; }
     .onb.out { animation: onb-out .22s ease both; }
@@ -1125,8 +1197,8 @@ html.dark #view-path, html.dark #routineBox, html.dark #view-experience, html.da
 .rt-foot { margin-top:auto; padding-top:.7rem; } .rt-foot .l { display:flex; justify-content:space-between; font-size:.74rem; font-weight:700; color:var(--pt-sub); margin-bottom:.35rem; }
 .pt-note { font-size:.78rem; color:var(--pt-mute); margin-top:.5rem; word-break:keep-all; }
 .cm-title { display:flex; align-items:baseline; justify-content:space-between; gap:.6rem; margin:1.6rem 0 .2rem; } .cm-title b { font-size:1.05rem; font-weight:800; color:var(--pt-ink); } .cm-title span { font-size:.76rem; color:var(--pt-mute); }
-.cm-part { --c:#6366f1; --cbg:rgba(99,102,241,.1); } .cm-c1 { --c:#0ea5e9; --cbg:rgba(14,165,233,.1); } .cm-c2 { --c:#f59e0b; --cbg:rgba(245,158,11,.12); } .cm-c3 { --c:#a855f7; --cbg:rgba(168,85,247,.1); }
-html.dark .cm-part { --c:#818cf8; --cbg:rgba(129,140,248,.14); } html.dark .cm-c1 { --c:#38bdf8; --cbg:rgba(56,189,248,.13); } html.dark .cm-c2 { --c:#fbbf24; --cbg:rgba(251,191,36,.12); } html.dark .cm-c3 { --c:#c084fc; --cbg:rgba(192,132,252,.13); }
+.cm-part { --c:#6366f1; --cbg:rgba(99,102,241,.1); } .cm-c1 { --c:#0ea5e9; --cbg:rgba(14,165,233,.1); } .cm-c2 { --c:#f59e0b; --cbg:rgba(245,158,11,.12); } .cm-c3 { --c:#a855f7; --cbg:rgba(168,85,247,.1); } .cm-c4 { --c:#059669; --cbg:rgba(5,150,105,.1); }
+html.dark .cm-part { --c:#818cf8; --cbg:rgba(129,140,248,.14); } html.dark .cm-c1 { --c:#38bdf8; --cbg:rgba(56,189,248,.13); } html.dark .cm-c2 { --c:#fbbf24; --cbg:rgba(251,191,36,.12); } html.dark .cm-c3 { --c:#c084fc; --cbg:rgba(192,132,252,.13); } html.dark .cm-c4 { --c:#34d399; --cbg:rgba(52,211,153,.13); }
 .cm-ph { display:flex; align-items:center; gap:.55rem; margin:1.3rem 0 .75rem; } .cm-ph span { font-size:.66rem; font-weight:900; letter-spacing:.12em; color:var(--c); background:var(--cbg); padding:.2rem .55rem; border-radius:999px; } .cm-ph b { font-size:.92rem; font-weight:800; color:var(--pt-ink); } .cm-ph em { margin-left:auto; font-style:normal; font-size:.74rem; font-weight:700; color:var(--pt-mute); }
 .cm-list { list-style:none; margin:0; padding:0; }
 .cm-st { position:relative; padding:0 0 .8rem 3.6rem; }
@@ -1143,77 +1215,171 @@ html.dark .cm-part { --c:#818cf8; --cbg:rgba(129,140,248,.14); } html.dark .cm-c
 .cm-cv { flex:none; color:var(--pt-mute); transition:transform .2s; } .cm-st.open .cm-cv { transform:rotate(180deg); }
 .cm-bd { display:none; padding:0 .75rem .65rem; } .cm-st.open .cm-bd { display:block; } .cm-ud { font-size:.78rem; color:var(--pt-sub); margin:0 .2rem .5rem; word-break:keep-all; }
 .cm-it { display:flex; align-items:center; gap:.6rem; width:100%; text-align:left; padding:.5rem .45rem; border-radius:.6rem; font-size:.85rem; color:var(--pt-sub); font-weight:600; } .cm-it:hover { background:var(--pt-soft); }
-.cm-it .ck { flex:none; width:1.25rem; height:1.25rem; border-radius:50%; border:1.5px solid var(--pt-line); font-size:.62rem; font-weight:800; color:var(--pt-mute); display:flex; align-items:center; justify-content:center; } .cm-it.read .ck { background:var(--pt-ok); border-color:var(--pt-ok); color:#fff; } .cm-it.read { color:var(--pt-mute); }
+.cm-it .ck { flex:none; width:1.25rem; height:1.25rem; border-radius:50%; border:1.5px solid var(--pt-line); font-size:.62rem; font-weight:800; color:var(--pt-mute); display:flex; align-items:center; justify-content:center; } .cm-it.read .ck { background:var(--pt-ok); border-color:var(--pt-ok); color:#fff; } html.dark .cm-it.read .ck, html.dark .cm-st.done .cm-node::after, html.dark .pt-row .ck { color:#0a1020; } .cm-it.read { color:var(--pt-mute); }
 .cm-it .tt { min-width:0; word-break:keep-all; } .cm-it .tg { margin-left:auto; flex:none; font-size:.66rem; font-weight:800; color:var(--c); background:var(--cbg); padding:.1rem .45rem; border-radius:999px; }
 
 html.dark .gl-entry { background:#0f1729; border-color:rgba(255,255,255,.1); color:#cbd5e1; } html.dark .gl-entry:hover, html.dark .gl-entry em { color:#67e8f9; border-color:#67e8f9; }
-.gl-sw { position:relative; margin-bottom:1rem; }
-.gl-sw svg { position:absolute; left:.95rem; top:50%; width:1.1rem; height:1.1rem; transform:translateY(-50%); fill:none; stroke:var(--gl-mute); stroke-width:2; stroke-linecap:round; pointer-events:none; }
-.gl-search { width:100%; height:2.9rem; border-radius:.9rem; border:1px solid var(--gl-line); background:var(--gl-card); color:var(--gl-ink); padding:0 1rem 0 2.6rem; font-size:.95rem; outline:none; transition:border-color .15s; }
+/* 앱처럼: 위 머리줄 → (첫 화면) 오늘의 학습·바로가기·분야 → (분야) 묶음 → (묶음) 단어 목록 */
+#view-glossary { max-width:40rem; padding-bottom:.5rem; }
+.gl-appbar { position:sticky; top:var(--gl-top,0px); z-index:6; display:flex; align-items:center; gap:.35rem; margin:-.4rem 0 .6rem; padding:.4rem 0; background:var(--gl-page); }
+.gl-back { flex:none; width:2.4rem; height:2.4rem; margin-left:-.6rem; border-radius:50%; font-size:1.7rem; line-height:1; color:var(--gl-ink); }
+.gl-back:active { background:var(--gl-soft); }
+#glTitle { font-size:1.25rem; font-weight:800; letter-spacing:-.03em; color:var(--gl-ink); word-break:keep-all; }
+.gl-sw { position:relative; margin-bottom:.8rem; }
+.gl-sw svg { position:absolute; left:.95rem; top:50%; width:1.05rem; height:1.05rem; transform:translateY(-50%); fill:none; stroke:var(--gl-mute); stroke-width:2; stroke-linecap:round; pointer-events:none; }
+.gl-search { width:100%; height:2.75rem; border-radius:999px; border:1px solid transparent; background:var(--gl-soft); color:var(--gl-ink); padding:0 1rem 0 2.6rem; font-size:.92rem; outline:none; }
 .gl-search:focus { border-color:var(--gl-acc); }
-.gl-crumb { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; font-size:.82rem; color:var(--gl-mute); margin-bottom:.9rem; font-weight:600; }
-.gl-crumb button { color:var(--gl-acc); font-weight:800; } .gl-crumb b { color:var(--gl-ink); }
-.gl-folder { background:var(--gl-card); border:1px solid var(--gl-line); border-radius:1.1rem; padding:1rem 1.05rem; margin-bottom:.8rem; }
-.gl-fh { display:flex; align-items:center; gap:.75rem; margin-bottom:.8rem; }
-.gl-fi { width:2.6rem; height:2.6rem; flex:none; border-radius:.8rem; background:var(--gl-accbg); display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
-.gl-fn { font-weight:800; color:var(--gl-ink); letter-spacing:-.02em; } .gl-fs { font-size:.78rem; color:var(--gl-mute); margin-top:.1rem; }
-.gl-subs { display:grid; grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr)); gap:.45rem; }
-.gl-sub { display:flex; align-items:center; justify-content:space-between; gap:.4rem; padding:.6rem .75rem; border-radius:.7rem; border:1px solid var(--gl-line); background:var(--gl-soft); font-size:.84rem; font-weight:700; color:var(--gl-sub); text-align:left; transition:border-color .15s,color .15s; }
-.gl-sub:hover { border-color:var(--gl-acc); color:var(--gl-ink); }
-.gl-sub i { font-style:normal; font-size:.72rem; font-weight:600; color:var(--gl-mute); flex:none; }
-.gl-card { background:var(--gl-card); border:1px solid var(--gl-line); border-radius:1rem; margin-bottom:.6rem; overflow:hidden; transition:border-color .2s,background .2s; }
-.gl-card.hl { border-color:var(--gl-acc); background:var(--gl-hl); }
-.gl-path { padding:.7rem 1rem 0; font-size:.7rem; font-weight:700; color:var(--gl-mute); }
-.gl-head { display:block; width:100%; text-align:left; padding:.8rem 1rem .85rem; }
-.gl-top { display:flex; align-items:baseline; flex-wrap:wrap; gap:.15rem .55rem; }
-.gl-name { font-weight:800; font-size:1.02rem; color:var(--gl-ink); letter-spacing:-.02em; }
-.gl-en { font-size:.74rem; color:var(--gl-mute); font-family:'JetBrains Mono',ui-monospace,monospace; }
-.gl-chev { margin-left:auto; color:var(--gl-mute); font-size:.8rem; transition:transform .2s; }
-.gl-card.open .gl-chev { transform:rotate(180deg); }
-.gl-d { display:block; margin-top:.3rem; font-size:.9rem; line-height:1.65; color:var(--gl-sub); word-break:keep-all; }
-.gl-more { display:none; padding:.8rem 1rem 1rem; border-top:1px dashed var(--gl-line); }
-.gl-card.open .gl-more { display:block; }
-/* ===== 단어장 암기 모드 ===== */
-#view-glossary.gm-on .gl-sw { display:none; }
-.gm-card { background:var(--gl-card); border:1px solid var(--gl-line); border-radius:1.1rem; padding:1rem 1.05rem; margin-bottom:.9rem; }
-.gm-h { display:flex; align-items:center; gap:.75rem; } .gm-ic { flex:none; width:2.6rem; height:2.6rem; border-radius:.8rem; background:var(--gl-accbg); display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
-.gm-t { font-weight:800; color:var(--gl-ink); letter-spacing:-.02em; } .gm-s { font-size:.78rem; color:var(--gl-mute); margin-top:.1rem; word-break:keep-all; }
-.gm-prog { display:flex; align-items:center; gap:.7rem; margin:.8rem 0 .7rem; font-size:.74rem; font-weight:700; color:var(--gl-mute); }
-.gm-bar { flex:1; height:.42rem; border-radius:999px; background:var(--gl-soft); overflow:hidden; } .gm-bar i { display:block; height:100%; background:var(--gl-acc); border-radius:999px; transition:width .3s; }
-.gm-chips { display:grid; grid-template-columns:repeat(2,1fr); gap:.45rem; }
-@media (min-width:640px) { .gm-chips { grid-template-columns:repeat(4,1fr); } }
-.gm-chip { display:flex; align-items:center; justify-content:space-between; gap:.4rem; padding:.65rem .8rem; border-radius:.8rem; border:1px solid var(--gl-line); background:var(--gl-soft); color:var(--gl-ink); font-size:.84rem; transition:border-color .15s; }
-.gm-chip b { font-weight:800; } .gm-chip span { font-size:.78rem; font-weight:800; color:var(--gl-acc); background:var(--gl-accbg); border-radius:999px; padding:.05rem .5rem; }
-.gm-chip:hover:not([disabled]) { border-color:var(--gl-acc); } .gm-chip[disabled] { opacity:.45; }
-.gm-top { display:flex; align-items:center; gap:.7rem; margin-bottom:.8rem; font-size:.82rem; font-weight:800; color:var(--gl-sub); }
-.gm-top .gm-bar { flex:1; } .gm-x { font-size:.8rem; font-weight:800; color:var(--gl-mute); padding:.25rem .55rem; border-radius:.6rem; border:1px solid var(--gl-line); }
-.gm-dir { display:flex; gap:.4rem; margin-bottom:.8rem; } .gm-dir button { padding:.3rem .75rem; border-radius:999px; border:1px solid var(--gl-line); font-size:.76rem; font-weight:800; color:var(--gl-sub); background:var(--gl-card); }
-.gm-dir button.on { border-color:var(--gl-acc); color:var(--gl-acc); background:var(--gl-accbg); }
-.gm-face { background:var(--gl-card); border:1px solid var(--gl-line); border-radius:1.2rem; padding:1.5rem 1.2rem; text-align:center; min-height:11rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; width:100%; }
+#view-glossary.gl-deep .gl-sw { display:none; }
+.gm-bar { display:block; flex:1; height:.35rem; border-radius:999px; background:var(--gl-soft); overflow:hidden; } .gm-bar i { display:block; height:100%; background:var(--gl-acc); border-radius:999px; transition:width .3s; }
+.gl-btn { display:flex; align-items:center; justify-content:center; gap:.45rem; width:100%; min-height:3rem; padding:.7rem 1rem; border-radius:.9rem; font-weight:800; font-size:.95rem; border:1px solid transparent; }
+.gl-btn.primary { background:var(--gl-btn); color:#fff; } .gl-btn.ghost { background:var(--gl-soft); color:var(--gl-ink); }
+.gl-btn em { font-style:normal; font-size:.76rem; font-weight:700; opacity:.7; }
+.gl-btn:active, .gl-nav:active, .gl-tile:active { transform:scale(.98); }
+/* 첫 화면 */
+/* 첫 화면 머리 카드: 오늘 할 일 · 이번 주 기록 (옅은 남색 기운만) */
+.gh { border-radius:1.4rem; padding:1.15rem 1.1rem 1.1rem; color:var(--gl-ink); border:1px solid color-mix(in srgb,#6366f1 24%,var(--gl-line)); background:linear-gradient(170deg,color-mix(in srgb,#6366f1 9%,var(--gl-card)),var(--gl-card) 60%); }
+.gh-top { display:flex; align-items:center; justify-content:space-between; gap:.8rem; } .gh-top > b { font-size:1.1rem; font-weight:800; letter-spacing:-.02em; }
+.gh-streak { display:flex; align-items:center; gap:.3rem; padding:.28rem .6rem; border-radius:999px; background:var(--gl-soft); color:var(--gl-sub); font-size:.74rem; font-weight:800; } .gh-streak .ic { width:.95rem; height:.95rem; color:#f59e0b; }
+.gh-nums { display:grid; grid-template-columns:repeat(3,1fr); margin-top:1rem; } .gh-nums > div + div { border-left:1px solid var(--gl-line); padding-left:.9rem; }
+.gh-nums b { display:block; font-size:1.8rem; line-height:1.15; font-weight:800; letter-spacing:-.04em; } .gh-nums small { display:block; margin-top:.15rem; font-size:.74rem; font-weight:700; color:var(--gl-mute); word-break:keep-all; }
+.gh-week { display:grid; grid-template-columns:repeat(7,1fr); margin-top:1rem; padding-top:.8rem; border-top:1px solid var(--gl-line); }
+.gh-week span { display:flex; flex-direction:column; align-items:center; gap:.3rem; } .gh-week i { display:grid; place-items:center; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--gl-soft); font-style:normal; font-size:.7rem; font-weight:900; }
+.gh-week em { font-style:normal; font-size:.68rem; font-weight:700; color:var(--gl-mute); } .gh-week .on i { background:var(--gl-accbg); color:var(--gl-acc); } .gh-week .now i { box-shadow:0 0 0 1.5px var(--gl-acc); } .gh-week .now em { color:var(--gl-ink); }
+.gh-go { display:block; width:100%; min-height:3rem; margin-top:.9rem; border-radius:.9rem; background:var(--gl-btn); color:#fff; font-size:.96rem; font-weight:800; } .gh-go:active, .gh-cat:active { transform:scale(.98); }
+.gh-stat { margin-top:.65rem; padding:.9rem 1rem .35rem; border-radius:1.25rem; background:var(--gl-card); border:1px solid var(--gl-line); }
+.gh-prog { display:flex; align-items:baseline; gap:.5rem; margin-bottom:.5rem; } .gh-prog b { font-size:.9rem; font-weight:800; color:var(--gl-ink); } .gh-prog span { font-size:.76rem; font-weight:700; color:var(--gl-mute); } .gh-prog em { margin-left:auto; font-style:normal; font-size:.9rem; font-weight:800; color:var(--gl-acc); }
+.gh-stat > .gm-bar { flex:none; height:.4rem; }
+.gh-cats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; } .gh-cats > :last-child:nth-child(odd) { grid-column:1 / -1; }
+.gh-cat { --c:#6366f1; display:flex; flex-direction:column; align-items:flex-start; gap:.15rem; min-width:0; padding:.9rem; border-radius:1.2rem; text-align:left; border:1px solid var(--gl-line); background:var(--gl-card); }
+.gh-cat.c1 { --c:#10b981; } .gh-cat.c2 { --c:#f59e0b; } .gh-cat.c3 { --c:#ec4899; } .gh-cat.c4 { --c:#0ea5e9; }
+.gh-cat .gl-ic { margin-bottom:.45rem; } .gh-cat b { font-size:.96rem; font-weight:800; color:var(--gl-ink); word-break:keep-all; } .gh-cat small { font-size:.73rem; color:var(--gl-mute); } .gh-cat .gm-bar { flex:none; width:100%; margin-top:.4rem; } .gh-cat .gm-bar i { background:var(--c); }
+.gl-ring { flex:none; display:flex; align-items:center; justify-content:center; width:3.4rem; height:3.4rem; border-radius:50%; background:conic-gradient(var(--gl-acc) var(--p,0%), var(--gl-soft) 0); }
+.gl-ring i { display:flex; align-items:center; justify-content:center; width:2.7rem; height:2.7rem; border-radius:50%; background:var(--gl-card); font-style:normal; font-size:.72rem; font-weight:800; color:var(--gl-sub); }
+.gl-ring.sm { width:2.6rem; height:2.6rem; } .gl-ring.sm i { width:2.1rem; height:2.1rem; }
+.gl-tiles { display:grid; grid-template-columns:repeat(3,1fr); margin-top:.6rem; }
+.gl-tile { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.1rem .35rem; padding:.55rem .2rem; text-align:center; } .gl-tile + .gl-tile { border-left:1px solid var(--gl-line); }
+.gl-tile b { font-size:1.05rem; font-weight:800; color:var(--gl-ink); } .gl-tile small { width:100%; font-size:.72rem; font-weight:700; color:var(--gl-mute); word-break:keep-all; }
+.gl-tile > span { display:flex; } .gl-tile > span .ic { width:1.1rem; height:1.1rem; } .gl-tile.star > span { color:#f59e0b; } .gl-tile.weak > span { color:#f472b6; } .gl-tile.done > span { color:#10b981; }
+.gl-label { margin:1.2rem .2rem .5rem; font-size:.8rem; font-weight:800; color:var(--gl-mute); }
+.gl-group { background:var(--gl-card); border:1px solid var(--gl-line); border-radius:1.25rem; overflow:hidden; }
+.gl-group > * + * { border-top:1px solid var(--gl-line); }
+.gl-nav { display:flex; align-items:center; gap:.85rem; width:100%; padding:.85rem 1rem; text-align:left; }
+.gl-ic { flex:none; display:flex; align-items:center; justify-content:center; width:2.4rem; height:2.4rem; border-radius:.75rem; font-size:1.2rem; color:var(--c, #6366f1); background:color-mix(in srgb, var(--c, #6366f1) 15%, transparent); } .gl-ic .ic { width:1.35rem; height:1.35rem; }
+:is(.gl-ic, .gm-face).c1 { --c:#10b981; } :is(.gl-ic, .gm-face).c2 { --c:#f59e0b; } :is(.gl-ic, .gm-face).c3 { --c:#ec4899; } :is(.gl-ic, .gm-face).c4 { --c:#0ea5e9; } html.dark :is(.gl-ic, .gm-face).c0 { --c:#a5b4fc; } html.dark :is(.gl-ic, .gm-face).c1 { --c:#6ee7b7; } html.dark :is(.gl-ic, .gm-face).c2 { --c:#fcd34d; } html.dark :is(.gl-ic, .gm-face).c3 { --c:#f9a8d4; } html.dark :is(.gl-ic, .gm-face).c4 { --c:#7dd3fc; }
+.gl-nav-m { display:flex; flex-direction:column; gap:.15rem; flex:1; min-width:0; } .gl-nav-m b { font-weight:800; font-size:.96rem; color:var(--gl-ink); word-break:keep-all; } .gl-nav-m small { font-size:.74rem; color:var(--gl-mute); }
+.gl-nav-m .gm-bar { flex:none; margin-top:.2rem; }
+.gl-arrow { flex:none; font-size:1.3rem; color:var(--gl-mute); }
+.gl-sum { margin:0 .2rem .55rem; font-size:.8rem; font-weight:700; color:var(--gl-mute); }
+/* 단어 목록 */
+.gl-seg { display:grid; grid-template-columns:repeat(3,1fr); gap:.2rem; padding:.2rem; border-radius:.85rem; background:var(--gl-soft); }
+.gl-seg button { padding:.45rem .2rem; border-radius:.65rem; font-size:.78rem; font-weight:800; color:var(--gl-mute); }
+.gl-seg button.on { background:var(--gl-card); color:var(--gl-ink); box-shadow:0 1px 3px rgba(15,23,42,.14); } html.dark .gl-seg button.on { background:var(--gl-accbg); color:var(--gl-acc); box-shadow:none; }
+.gl-filter { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.55rem 0; }
+.gl-tab { flex:none; padding:.32rem .75rem; border-radius:999px; border:1px solid var(--gl-line); color:var(--gl-mute); font-size:.76rem; font-weight:800; }
+.gl-tab.on { background:var(--gl-accbg); border-color:transparent; color:var(--gl-acc); }
+.gl-sel { margin-left:auto; padding:.32rem 1.45rem .32rem .5rem; border:0; background-color:transparent; color:var(--gl-sub); font-size:.76rem; font-weight:800; -webkit-appearance:none; appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--gl-mute) 50%),linear-gradient(135deg,var(--gl-mute) 50%,transparent 50%); background-position:calc(100% - .8rem) 52%,calc(100% - .5rem) 52%; background-size:.3rem .3rem; background-repeat:no-repeat; }
+.gl-sel option { background:var(--gl-card); }
+.gl-it { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; scroll-margin:8rem; }
+.gl-main { display:block; min-width:0; text-align:left; padding:.7rem .2rem; }
+.gl-path { display:block; font-size:.68rem; font-weight:700; color:var(--gl-mute); margin-bottom:.2rem; }
+.gl-top { display:flex; align-items:baseline; flex-wrap:wrap; gap:.1rem .45rem; border-radius:.4rem; }
+.gl-name { font-weight:800; font-size:.98rem; color:var(--gl-ink); letter-spacing:-.02em; word-break:keep-all; }
+.gl-en { font-size:.7rem; color:var(--gl-mute); font-family:'JetBrains Mono',ui-monospace,monospace; }
+.gl-d { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; margin-top:.15rem; font-size:.82rem; line-height:1.55; color:var(--gl-sub); word-break:break-all; border-radius:.35rem; }
+.gl-list.hide-d .gl-it:not(.shown) .gl-d { color:transparent; background:var(--gl-soft); user-select:none; }
+.gl-list.hide-t .gl-it:not(.shown) .gl-top { background:var(--gl-soft); user-select:none; } .gl-list.hide-t .gl-it:not(.shown) :is(.gl-name,.gl-en) { color:transparent; }
+.gl-star { flex:none; width:2.6rem; height:2.8rem; font-size:1.2rem; line-height:1; color:var(--gl-mute); } .gl-star[aria-pressed="true"] { color:#f59e0b; }
+.gl-chk { flex:none; width:1.5rem; height:1.5rem; margin:0 .65rem 0 .85rem; border-radius:50%; border:1.5px solid var(--gl-mute); font-size:.7rem; font-weight:900; color:transparent; opacity:.55; }
+.gl-chk[aria-pressed="true"] { background:#0f9f6e; border-color:#0f9f6e; color:#fff; opacity:1; }
+.gl-next { display:flex; align-items:center; gap:.6rem; width:100%; margin-top:.7rem; padding:.85rem 1rem; border-radius:1.1rem; border:1px dashed var(--gl-line); text-align:left; }
+.gl-next small { font-size:.72rem; font-weight:700; color:var(--gl-mute); } .gl-next b { flex:1; font-size:.9rem; color:var(--gl-ink); } .gl-next span { color:var(--gl-mute); font-size:1.2rem; }
+/* 아래 고정 학습 버튼 */
+#glDock, #glSheet, #glStage { display:none; }
+body[data-view="view-glossary"] #glDock { display:flex; position:fixed; left:50%; transform:translateX(-50%); bottom:1rem; z-index:33; width:min(40rem,100%); gap:.55rem; padding:.6rem 1rem; background:var(--gl-page); border-top:1px solid var(--gl-line); }
+#glDock .ghost { flex:0 0 36%; }
+body[data-view="view-glossary"].gl-hasdock { padding-bottom:5rem; }
+@media (max-width:767px) { body[data-view="view-glossary"] #glDock { bottom:calc(56px + env(safe-area-inset-bottom)); } body[data-view="view-glossary"].gl-hasdock { padding-bottom:calc(60px + 4.4rem + env(safe-area-inset-bottom)); } }
+body[data-view="view-glossary"].gl-lock { overflow:hidden; }
+/* 단어 상세: 아래에서 올라오는 창 */
+body[data-view="view-glossary"] #glSheet { display:flex; position:fixed; inset:0; z-index:46; align-items:flex-end; justify-content:center; }
+.gl-dim { position:absolute; inset:0; background:rgba(4,8,18,.55); }
+.gl-panel { position:relative; display:flex; flex-direction:column; width:min(36rem,100%); max-height:86vh; max-height:86dvh; border-radius:1.5rem 1.5rem 0 0; background:var(--gl-card); transition:transform .15s; }
+#glSheet.in .gl-dim { animation:glFade .2s both; } #glSheet.in .gl-panel { animation:glUp .26s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes glFade { from { opacity:0; } } @keyframes glUp { from { transform:translateY(100%); } }
+.gl-grab { position:relative; flex:none; height:2.6rem; touch-action:none; } .gl-grab i { position:absolute; top:.6rem; left:50%; width:2.5rem; height:.28rem; margin-left:-1.25rem; border-radius:999px; background:var(--gl-mute); opacity:.45; }
+.gl-close { position:absolute; right:.6rem; top:.35rem; width:2.2rem; height:2.2rem; border-radius:50%; color:var(--gl-mute); font-size:.9rem; }
+.gl-panel-b { overflow-y:auto; overscroll-behavior:contain; padding:0 1.25rem 1.1rem; }
+.gl-big { font-size:1.55rem; font-weight:900; letter-spacing:-.03em; color:var(--gl-ink); word-break:keep-all; }
+.gl-def { margin:.7rem 0 .85rem; font-size:1rem; font-weight:700; line-height:1.7; color:var(--gl-ink); word-break:keep-all; }
+.gl-panel-f { display:grid; grid-template-columns:3rem 1fr 1fr 3rem; gap:.4rem; flex:none; padding:.65rem .8rem calc(.65rem + env(safe-area-inset-bottom)); border-top:1px solid var(--gl-line); }
+.gl-panel-f button { min-height:2.85rem; border-radius:.85rem; background:var(--gl-soft); color:var(--gl-ink); font-size:.82rem; font-weight:800; } .gl-panel-f button[disabled] { opacity:.35; }
+.gl-panel-f > button:first-child, .gl-panel-f > button:last-child { font-size:1.4rem; }
+.gl-panel-f .gl-act-star[aria-pressed="true"] { color:#f59e0b; } .gl-panel-f .gl-act-done[aria-pressed="true"] { background:#0f9f6e; color:#fff; }
+/* ===== 학습 화면: 화면 전체를 덮는다 (카드 · 퀴즈) ===== */
+body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0; z-index:45; justify-content:center; background:var(--gl-page); }
+.gm-in { display:flex; flex-direction:column; width:min(36rem,100%); height:100%; padding:calc(.7rem + env(safe-area-inset-top)) 1rem calc(.8rem + env(safe-area-inset-bottom)); }
+.gm-top { display:flex; align-items:center; gap:.7rem; flex:none; margin-bottom:.8rem; font-size:.8rem; font-weight:800; color:var(--gl-mute); }
+.gm-x { width:2.2rem; height:2.2rem; margin-left:-.4rem; border-radius:50%; font-size:1rem; color:var(--gl-sub); }
+.gm-mid { display:flex; flex-direction:column; flex:1; min-height:0; overflow-y:auto; }
+.gm-foot { flex:none; padding-top:.7rem; } .gm-foot .gl-btn + .gl-btn { margin-top:.5rem; }
+.gm-dir { display:flex; align-items:center; gap:.4rem; flex:none; margin-bottom:.6rem; } .gm-dir .gl-star { margin-left:auto; }
+.gm-seg { display:flex; gap:.15rem; padding:.2rem; border-radius:999px; background:var(--gl-soft); } .gm-seg button { padding:.35rem .75rem; border-radius:999px; font-size:.76rem; font-weight:800; color:var(--gl-mute); } .gm-seg button.on { color:var(--gl-acc); background:var(--gl-card); box-shadow:0 1px 3px rgba(15,23,42,.12); }
+#gmSwipe { display:flex; flex-direction:column; flex:1 0 auto; touch-action:pan-y; } #gmSwipe.yes .gm-face { border-color:#10b981; background:rgba(16,185,129,.12); } #gmSwipe.nope .gm-face { border-color:#f43f5e; background:rgba(244,63,94,.1); }
+.gm-face { display:flex; flex:1 0 auto; flex-direction:column; align-items:center; justify-content:center; gap:.45rem; width:100%; min-height:11rem; padding:1.5rem 1.25rem; border-radius:1.5rem; border:1px solid var(--gl-line); background:var(--gl-card); text-align:center; animation:glCard .22s ease-out both; }
+@keyframes glCard { from { opacity:0; transform:scale(.97); } }
+.gm-face.quiz { flex:none; min-height:8rem; }
+/* 단어 카드: 분야 색을 옅게 두르고, 뒤에 남은 카드가 겹쳐 보인다 */
+.gm-face.card { --c:#6366f1; position:relative; padding-top:4.6rem; padding-bottom:3.6rem; border-color:color-mix(in srgb,var(--c) 30%,var(--gl-line)); background:linear-gradient(180deg,color-mix(in srgb,var(--c) 11%,var(--gl-card)),var(--gl-card) 42%); }
+.gm-face.card.deck { margin-bottom:.9rem; box-shadow:0 .45rem 0 -.2rem var(--gl-page), 0 .45rem 0 calc(-.2rem + 1px) color-mix(in srgb,var(--c) 34%,var(--gl-page)), 0 .9rem 0 -.55rem var(--gl-page), 0 .9rem 0 calc(-.55rem + 1px) color-mix(in srgb,var(--c) 22%,var(--gl-page)); }
+.gm-face.card.back { padding-bottom:1.5rem; }
+.gm-head { position:absolute; left:1rem; right:1rem; top:1rem; display:flex; align-items:center; gap:.6rem; text-align:left; }
+.gm-head .gm-path { display:flex; flex-direction:column; min-width:0; word-break:keep-all; } .gm-head .gm-path b { font-size:.84rem; font-weight:800; color:var(--gl-ink); }
+.gm-state { margin-left:auto; flex:none; padding:.2rem .6rem; border-radius:999px; font-size:.7rem; font-weight:800; color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); }
+.gm-face.card:not(.back) .gm-term::after { content:''; display:block; width:2rem; height:.22rem; margin:.55rem auto .1rem; border-radius:999px; background:var(--c); opacity:.8; }
+.gm-face.card .gm-hint.tap { position:absolute; left:0; right:0; bottom:1.2rem; }
 .gm-path { font-size:.7rem; font-weight:700; color:var(--gl-mute); }
-.gm-term { font-size:1.7rem; font-weight:900; color:var(--gl-ink); letter-spacing:-.03em; word-break:keep-all; } .gm-en { font-size:.85rem; color:var(--gl-mute); font-family:'JetBrains Mono',ui-monospace,monospace; }
-.gm-def { font-size:1.08rem; font-weight:700; line-height:1.7; color:var(--gl-ink); word-break:keep-all; }
-.gm-hint { font-size:.76rem; color:var(--gl-mute); margin-top:.5rem; }
-.gm-ans { background:var(--gl-soft); border:1px solid var(--gl-line); border-radius:1.1rem; padding:1rem 1.05rem; margin-top:.7rem; }
-.gm-ans .gl-row:last-child { margin-bottom:0; }
-.gm-ans .a { font-size:1.02rem; font-weight:800; color:var(--gl-ink); line-height:1.7; margin-bottom:.7rem; word-break:keep-all; }
-.gm-btns { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; margin-top:.8rem; }
-.gm-btns button, .gm-main { padding:.85rem 1rem; border-radius:.9rem; font-weight:800; font-size:.95rem; border:1px solid var(--gl-line); background:var(--gl-card); color:var(--gl-ink); }
-.gm-btns .no { border-color:#fda4af; color:#e11d48; } .gm-btns .ok { background:var(--gl-acc); border-color:var(--gl-acc); color:#fff; } html.dark .gm-btns .ok { color:#0f172a; } html.dark .gm-btns .no { border-color:rgba(251,113,133,.5); color:#fb7185; }
-.gm-main { width:100%; margin-top:.8rem; background:var(--gl-acc); border-color:var(--gl-acc); color:#fff; } html.dark .gm-main { color:#0f172a; }
-.gm-main.ghost { background:var(--gl-card); color:var(--gl-acc); } html.dark .gm-main.ghost { color:var(--gl-acc); }
-.gm-res { text-align:center; padding:1.2rem 0 .4rem; } .gm-res .big { font-size:2.2rem; font-weight:900; color:var(--gl-ink); } .gm-res p { font-size:.86rem; color:var(--gl-sub); margin-top:.3rem; }
+.gm-term { font-size:1.75rem; font-weight:900; color:var(--gl-ink); letter-spacing:-.03em; word-break:keep-all; } .gm-en { font-size:.85rem; color:var(--gl-mute); font-family:'JetBrains Mono',ui-monospace,monospace; }
+.gm-def { font-size:1.06rem; font-weight:700; line-height:1.7; color:var(--gl-ink); word-break:keep-all; } .gm-face.back .gm-def { margin-top:.8rem; }
+.gm-more { width:100%; margin-top:.8rem; padding-top:.9rem; border-top:1px solid var(--gl-line); text-align:left; }
+.gm-hint { font-size:.76rem; color:var(--gl-mute); } .gm-hint.tap { margin-top:1.2rem; }
+.gm-ans { flex:none; margin-top:.7rem; padding:1rem; border-radius:1.1rem; background:var(--gl-card); border:1px solid var(--gl-line); } .gm-ans .gl-row:last-child, .gm-more .gl-row:last-child { margin-bottom:0; }
+.gm-swipehint { margin-bottom:.5rem; text-align:center; font-size:.72rem; color:var(--gl-mute); word-break:keep-all; } @media (hover:hover) { .gm-swipehint { display:none; } }
+.gm-btns { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
+.gm-btns button { display:flex; align-items:center; justify-content:center; gap:.5rem; min-height:3.1rem; border-radius:.9rem; font-weight:800; font-size:.95rem; }
+.gm-btns .no { background:rgba(244,63,94,.12); color:#e11d48; } .gm-btns .ok { background:var(--gl-btn); color:#fff; } html.dark .gm-btns .no { color:#fda4af; }
+.gm-opts { display:grid; flex:none; gap:.45rem; margin-top:.7rem; }
+.gm-opts button { display:flex; align-items:center; gap:.65rem; width:100%; text-align:left; padding:.75rem .85rem; border-radius:.95rem; border:1px solid var(--gl-line); background:var(--gl-card); color:var(--gl-ink); font-weight:800; font-size:.92rem; word-break:keep-all; }
+.gm-opts i { flex:none; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--gl-soft); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:.74rem; color:var(--gl-mute); }
+.gm-opts button.ok { border-color:#10b981; background:rgba(16,185,129,.12); } .gm-opts button.ok i { background:#0f9f6e; color:#fff; }
+.gm-opts button.no { border-color:#f43f5e; background:rgba(244,63,94,.1); } .gm-opts button.no i { background:#e11d48; color:#fff; } .gm-opts button.off { opacity:.5; }
+/* 학습 결과: 점수 링이 차오르고 배지·수치가 차례로 나타난다 */
+.gm-res { --gm-c:var(--gl-acc); text-align:center; padding:1.2rem 0 .4rem; } .gm-res.perfect { --gm-c:#f59e0b; }
+.gm-ring { position:relative; width:11rem; height:11rem; margin:0 auto; }
+.gm-ring > svg { display:block; width:100%; height:100%; transform:rotate(-90deg); fill:none; stroke-width:10; } .gm-ring .bg { stroke:var(--gl-soft); } .gm-ring .fg { stroke:var(--gm-c); stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:calc(100 - var(--p)); }
+.gm-score { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05; } .gm-score b { font-size:3.3rem; font-weight:900; letter-spacing:-.04em; color:var(--gl-ink); } .gm-score span { font-size:.95rem; font-weight:800; color:var(--gl-mute); }
+.gm-badge { position:absolute; left:calc(50% - 1.45rem); bottom:-.8rem; display:grid; place-items:center; width:2.9rem; height:2.9rem; border-radius:50%; border:4px solid var(--gl-page); background:#10b981; color:#fff; } .perfect .gm-badge { background:#f59e0b; } .gm-badge .ic { width:1.4rem; height:1.4rem; }
+.gm-res > h4 { margin-top:1.5rem; font-size:1.6rem; font-weight:900; letter-spacing:-.03em; color:var(--gl-ink); } .gm-kind { display:block; font-size:.82rem; font-weight:800; color:var(--gl-mute); }
+.gm-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; margin-top:1.1rem; }
+.gm-stats > div { --c:#10b981; display:flex; flex-direction:column; align-items:center; gap:.1rem; padding:.75rem .3rem; border-radius:1rem; border:1px solid color-mix(in srgb,var(--c) 28%,var(--gl-line)); background:color-mix(in srgb,var(--c) 8%,var(--gl-card)); } .gm-stats .no { --c:#f43f5e; } .gm-stats .fire { --c:#f59e0b; }
+.gm-stats .ic { width:1.25rem; height:1.25rem; color:var(--c); } .gm-stats b { font-size:1.4rem; font-weight:900; color:var(--gl-ink); } .gm-stats small { font-size:.7rem; font-weight:700; color:var(--gl-mute); word-break:keep-all; }
+.gm-res .gh-week { margin-top:.5rem; padding:.75rem .4rem .6rem; border:1px solid var(--gl-line); border-radius:1rem; background:var(--gl-card); }
+.gm-res p { margin-top:.8rem; font-size:.86rem; color:var(--gl-sub); word-break:keep-all; }
+.gm-res.play .fg { animation:gmDraw 1s .1s cubic-bezier(.3,.7,.2,1) both; } @keyframes gmDraw { from { stroke-dashoffset:100; } }
+.gm-res.play .gm-badge { animation:gmPop .5s .95s cubic-bezier(.3,1.7,.4,1) both; } @keyframes gmPop { from { opacity:0; transform:scale(0) rotate(-40deg); } }
+.gm-res.play .gm-ring::before, .gm-res.play .gm-ring::after { content:''; position:absolute; inset:.3rem; border-radius:50%; border:2px solid var(--gm-c); opacity:0; pointer-events:none; animation:gmRipple 1s 1.05s ease-out; } .gm-res.play .gm-ring::after { animation-delay:1.3s; } @keyframes gmRipple { from { opacity:.6; transform:scale(1); } to { opacity:0; transform:scale(1.28); } }
+.gm-res.play > h4, .gm-res.play .gm-kind, .gm-res.play .gm-stats > div, .gm-res.play .gh-week, .gm-res.play p { animation:gmUp .45s var(--d,.35s) ease-out both; } .gm-res.play .gh-week { --d:.86s; } .gm-res.play p { --d:.98s; } @keyframes gmUp { from { opacity:0; transform:translateY(14px); } }
+.gm-res.play .gh-week .now i { animation:gmStamp .45s 1.4s cubic-bezier(.3,1.6,.4,1) both; } @keyframes gmStamp { from { opacity:0; transform:scale(2.4); } }
+@media (max-height:700px) { .gm-ring { width:9rem; height:9rem; } .gm-score b { font-size:2.7rem; } }
+@media (prefers-reduced-motion: reduce) { .gm-res.play .gm-ring::before, .gm-res.play .gm-ring::after { display:none; } }
 .gm-miss { margin-top:1rem; } .gm-miss h4 { font-size:.82rem; font-weight:800; color:var(--gl-sub); margin-bottom:.5rem; }
-.gm-miss div { padding:.6rem .8rem; border:1px solid var(--gl-line); border-radius:.8rem; margin-bottom:.4rem; background:var(--gl-card); } .gm-miss b { color:var(--gl-ink); font-size:.9rem; } .gm-miss span { display:block; font-size:.8rem; color:var(--gl-sub); margin-top:.15rem; word-break:keep-all; }
-
+.gm-miss div { padding:.65rem .85rem; border:1px solid var(--gl-line); border-radius:.9rem; margin-bottom:.4rem; background:var(--gl-card); } .gm-miss b { color:var(--gl-ink); font-size:.9rem; } .gm-miss span { display:block; font-size:.8rem; color:var(--gl-sub); margin-top:.15rem; word-break:keep-all; }
 .gl-row { font-size:.86rem; line-height:1.7; color:var(--gl-sub); margin-bottom:.6rem; word-break:keep-all; }
 .gl-row b { display:inline-block; font-size:.7rem; font-weight:800; color:var(--gl-acc); background:var(--gl-accbg); border-radius:999px; padding:.05rem .55rem; margin-right:.45rem; }
 .gl-rel { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.15rem 0 .75rem; }
 .gl-rel > b { font-size:.7rem; font-weight:800; color:var(--gl-mute); margin-right:.1rem; }
 .gl-chip { padding:.25rem .65rem; border-radius:999px; border:1px solid var(--gl-line); background:var(--gl-soft); font-size:.78rem; font-weight:700; color:var(--gl-sub); }
 .gl-chip:hover { border-color:var(--gl-acc); color:var(--gl-ink); }
-.gl-th { display:inline-flex; align-items:center; gap:.3rem; padding:.5rem .9rem; border-radius:.7rem; background:var(--gl-acc); color:#fff; font-size:.82rem; font-weight:800; }
-html.dark .gl-th { color:#0a1020; }
+.gl-th { display:inline-flex; align-items:center; gap:.3rem; padding:.5rem .9rem; border-radius:.7rem; background:var(--gl-accbg); color:var(--gl-acc); font-size:.82rem; font-weight:800; }
 .gl-empty { text-align:center; padding:2.5rem 1rem; color:var(--gl-mute); font-size:.9rem; }
 .gl-count { font-size:.78rem; color:var(--gl-mute); margin-bottom:.6rem; font-weight:600; }
 </style>
@@ -1226,6 +1392,14 @@ html.dark #view-flow { --fj-ink:#f1f5f9; --fj-sub:#cbd5e1; --fj-mute:#94a3b8; --
   --fj-si:#8aa0bd; --fj-mask:#cbd5e1; --fj-ild:#475569; --fj-probe:#e2e8f0; --fj-mold:#64748b; --fj-ball:#cbd5e1; }
 
 /* 로비 입구 */
+.jf-entry { display:flex; align-items:center; gap:.8rem; width:100%; padding:.85rem 1rem; margin-top:.75rem; border-radius:1rem; border:1px solid #c7d2fe; background:#eef2ff; color:#4f46e5; text-align:left; }
+.jf-entry svg { width:2.4rem; height:2.4rem; flex:none; }
+.jf-entry span { min-width:0; } .jf-entry b { display:block; color:#0f172a; font-weight:800; letter-spacing:-.02em; } .jf-entry small { display:block; font-size:.78rem; color:#64748b; margin-top:.1rem; }
+.jf-entry i { margin-left:auto; font-style:normal; font-size:1.2rem; }
+.jf-entry.jf-map { margin:0 0 .75rem; }
+#view-roadmap .page-title + p { max-width:40rem; }
+html.dark .jf-entry { background:#111a33; border-color:rgba(255,255,255,.1); color:#a5b4fc; } html.dark .jf-entry b { color:#fff; } html.dark .jf-entry small { color:#94a3b8; }
+a.mn-row { text-decoration:none; }
 .fj-entry { display:flex; align-items:center; gap:1rem; width:100%; text-align:left; padding:1rem 1.25rem; border-radius:1rem; border:1px solid #c7d2fe; background:linear-gradient(120deg,#eef2ff 0%,#ecfeff 100%); transition:transform .15s, box-shadow .15s, border-color .15s; }
 .fj-entry:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(79,70,229,.12); border-color:#818cf8; }
 html.dark .fj-entry { background:linear-gradient(120deg,#111b33 0%,#0d2230 100%); border-color:rgba(255,255,255,.1); }
@@ -1287,6 +1461,9 @@ button.fj-chip { cursor:pointer; transition:border-color .15s,color .15s; } butt
 
 @media (max-width:760px) {
   .fj-stage { grid-template-columns:minmax(0,1fr); }
+  .fj-canvas { height:auto; }
+  .fj-info .fj-ctl-main { order:-1; margin:0 0 .9rem; padding-top:0; }   /* 단계 버튼은 그림 바로 아래 */
+  .fj-rail { scrollbar-width:none; } .fj-rail::-webkit-scrollbar { display:none; }
   .fj-base { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .fj-step { flex-basis:4rem; font-size:.68rem; }
   .fj-info h3 { font-size:1.2rem; }
@@ -1406,7 +1583,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   .lab-mtop { display:flex; align-items:stretch; gap:.35rem; flex:none; }
   .lab-mback { flex:none; width:2.4rem; border-radius:.6rem; border:1px solid var(--lb-line); background:var(--lb-card); color:var(--lb-ink); font-size:1.05rem; font-weight:800; }
   .lab-mtop .lab-hud { position:static; flex:1; min-width:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.25rem; }
-  .lab-mtop .lab-hud > div { min-width:0; padding:.2rem .4rem; background:var(--lb-card); border-color:var(--lb-line); }
+  .lab-mtop .lab-hud > div { min-width:0; padding:.08rem .4rem; line-height:1.2; background:var(--lb-card); border-color:var(--lb-line); }
   .lab-mtop .lab-hud span { font-size:.56rem; color:var(--lb-mute); white-space:nowrap; } .lab-mtop .lab-hud b { font-size:.74rem; color:var(--lb-ink); white-space:nowrap; }
   .lab-grid { display:flex; flex-direction:column; align-items:stretch; gap:.45rem; flex:1; min-height:0; }
   .lab-stage { position:relative; top:auto; flex:1 1 auto; height:auto; min-height:150px; margin:0; }
@@ -1436,7 +1613,35 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   .lab-wzrow { margin-top:.55rem; } .lab-wzrow .lab-btn { padding:.7rem .9rem; }
   .lab-wzsum { gap:.2rem; margin:.15rem 0 .3rem; } .lab-wzsum li { padding:.28rem .55rem; font-size:.78rem; grid-template-columns:5rem 1fr auto; }
   .lab-report { padding:.8rem .9rem; }
+  /* 머리글을 숨겨 세로 공간을 벌어요(돌아가기 버튼은 수치 줄에 있어요) */
+  body[data-view="view-lab"] header { display:none; }
+  body[data-view="view-lab"] #view-lab { top:0; padding-top:calc(.45rem + env(safe-area-inset-top)); }
+  /* 선택지 설명은 고른 항목만, 예상 수치는 잘리지 않게 줄바꿈, 이전·다음 버튼은 항상 보이게 */
+  .lab-gas:not(.on) span { display:none; }
+  .lab-est { flex-wrap:wrap; gap:.2rem; } .lab-est span { font-size:.6rem; padding:.12rem .38rem; }
+  .lab-wzrow { position:sticky; bottom:0; z-index:2; background:var(--lb-card); padding:.35rem 0; }
+  /* 아래는 새 체험 코드(lab2d.js)가 .lab-v2 를 붙였을 때만 적용돼요 */
+  .lab-v2 #labMission .lab-mission:not(.full):not(.open):not(:has(.lab-msel)) { display:flex; align-items:center; }
+  .lab-v2 #labMission .lab-mission:not(.full):not(.open):not(:has(.lab-msel)) > b { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; cursor:pointer; }
+  .lab-v2 #labMission .lab-mission > b { cursor:pointer; }
+  /* 장비 영역은 레시피·진행·결과 화면에서 같은 크기로 고정해요. 아래 패널만 스크롤돼요 */
+  .lab-v2.lab-tall { --lab-sh:min(calc((100vw - 20px) * 1.07), 52vh); }
+  .lab-v2.lab-tall.lab-nocap { --lab-sh:calc(min(calc((100vw - 20px) * 1.07), 52vh) - 48px); }   /* 설명 띠를 뺀 만큼(48px) 장비 영역을 줄여요. 장비 그림 크기는 그대로예요 */
+  .lab-v2.lab-tall .lab-stage { flex:0 0 var(--lab-sh); min-height:0; }
+  .lab-v2.lab-tall:has(.lab-strip) .lab-stage { flex-basis:calc(var(--lab-sh) - 56px); }
+  .lab-v2.lab-tall .lab-side { flex:1 1 0; min-height:0; max-height:none; }
+  .lab-v2.lab-tall .lab-side .lab-go[data-lab=go] { position:sticky; bottom:0; z-index:2; }
+  .lab-v2.lab-wiz .lab-strip { display:none; }
+  .lab-stage.tall #labTags, .lab-stage.tall .lab-miniwrap { display:none; }
+  .lab-stage.tall .lab-partinfo { top:.45rem; max-width:calc(100% - .9rem); }
+  .lab-stage.tall .lab-cap { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; line-height:1.35; padding:.25rem .55rem; }
+  .lab-stage.tall .lab-cap:empty { display:none; }
+  .lab-strip { flex:none; display:flex; align-items:center; gap:.6rem; padding:.3rem .5rem; border-radius:.8rem; border:1px solid var(--lb-line); background:#0b1220; }
+  .lab-strip canvas { flex:none; border-radius:.4rem; }
+  .lab-strip > div { min-width:0; } .lab-strip b { display:block; font-size:.72rem; color:#67e8f9; margin-bottom:.2rem; }
+  .lab-strip .lab-legend { flex-direction:row; flex-wrap:wrap; gap:.15rem .6rem; background:none; padding:0; }
   @media (max-height:700px) { .lab-now p { display:none; } .lab-wzd { display:none; } .lab-gas span { display:none; } .lab-wzsum li { padding:.18rem .5rem; } }
+  @media (min-height:620px) and (max-height:700px) { .lab-v2.lab-nocap .lab-now p { display:block; } }   /* 설명 띠를 없애 아래 창이 커졌으니 단계 설명은 다시 보여 줘요 */
 }
 
 </style>
@@ -1579,6 +1784,153 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   #learningContainer > div.rounded-2xl, #cFrame, #cBuilding, #cJobs, #cDetail, #view-careers > .rounded-2xl.p-4 { margin-left: -1.5rem; margin-right: -1.5rem; }
   #cBldChips { margin-left: -1.5rem; margin-right: -1.5rem; padding-left: 1.5rem; padding-right: 1.5rem; }
 }
+</style>
+  <style id="appCss">
+/* ===== 📱 바로가기·더보기 ===== */
+#appMenuWrap { display: none; }
+.am-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem .25rem; padding: 1.1rem .5rem; border-radius: 1rem; border: 1px solid #e2e8f0; background: #fff; } html.dark .am-grid { border-color: rgba(255,255,255,.1); background: #0f1729; }
+#view-menu .am-grid { display: grid; }
+/* 홈 바로가기: 아이콘 + 이름 + 한 줄 설명이 있는 카드 (더보기 탭의 아이콘 격자는 그대로 둔다) */
+#appMenuWrap .am-hd { display: flex; align-items: center; gap: .5rem; } #appMenuWrap .am-opt { font-size: 10.5px; font-weight: 800; padding: .08rem .5rem; border-radius: 999px; color: #7c3aed; border: 1px solid rgba(124,58,237,.4); } html.dark #appMenuWrap .am-opt { color: #c4b5fd; border-color: rgba(196,181,253,.5); }
+#appMenuWrap .am-note { margin: .15rem 0 .65rem; font-size: 12px; color: #64748b; } html.dark #appMenuWrap .am-note { color: #94a3b8; }
+#appMenuWrap .am-dash .am-it { border-style: dashed; margin-bottom: 0; }
+#appMenuWrap .jf-home { margin-top: .5rem; }
+#appMenuWrap .am-sub { margin: .85rem 0 .45rem; font-size: 12px; font-weight: 800; letter-spacing: .02em; color: #64748b; } html.dark #appMenuWrap .am-sub { color: #94a3b8; }
+#appMenuWrap .am-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: 0; border: 0; background: none; }
+#appMenuWrap .am-it { flex-direction: row; align-items: center; gap: .7rem; padding: .7rem .75rem; text-align: left; border-radius: .95rem; border: 1px solid #e2e8f0; background: #fff; transition: transform .12s, border-color .2s, box-shadow .2s; }
+html.dark #appMenuWrap .am-it { border-color: rgba(255,255,255,.1); background: #0f1729; }
+#appMenuWrap .am-it:active { transform: scale(.97); border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent); }
+#appMenuWrap .am-it:active .am-ic { transform: none; }
+#appMenuWrap .am-ic { flex: none; width: 2.6rem; height: 2.6rem; border-radius: .8rem; }
+#appMenuWrap .am-tx { display: block; flex: 1; min-width: 0; text-align: left; }
+#appMenuWrap .am-tx b { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.02em; color: #0f172a; } html.dark #appMenuWrap .am-tx b { color: #fff; }
+#appMenuWrap .am-tx small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .12rem; font-size: 11.5px; line-height: 1.35; font-weight: 600; color: #64748b; } html.dark #appMenuWrap .am-tx small { color: #94a3b8; }
+.am-it { display: flex; flex-direction: column; align-items: center; gap: .45rem; min-width: 0; -webkit-tap-highlight-color: transparent; }
+.am-it:active .am-ic { transform: scale(.92); }
+.am-ic { position: relative; width: 3.1rem; height: 3.1rem; border-radius: .95rem; display: grid; place-items: center; color: var(--c, #4f46e5); background: color-mix(in srgb, var(--c, #4f46e5) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c, #4f46e5) 28%, transparent); transition: transform .12s; }
+.am-ic svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.am-teal { --c: #0d9488; } .am-amber { --c: #d97706; } .am-green { --c: #059669; } .am-indigo { --c: #4f46e5; } .am-rose { --c: #e11d48; } .am-orange { --c: #ea580c; } .am-sky { --c: #0284c7; } .am-violet { --c: #7c3aed; }
+html.dark .am-teal { --c: #5eead4; } html.dark .am-amber { --c: #fcd34d; } html.dark .am-green { --c: #6ee7b7; } html.dark .am-indigo { --c: #a5b4fc; } html.dark .am-rose { --c: #fda4af; } html.dark .am-orange { --c: #fdba74; } html.dark .am-sky { --c: #7dd3fc; } html.dark .am-violet { --c: #c4b5fd; }
+.am-ic em { position: absolute; top: -.3rem; right: -.35rem; min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem; border-radius: 999px; background: #e11d48; color: #fff; font-size: 10px; font-style: normal; font-weight: 800; display: grid; place-items: center; } .am-ic em.hidden { display: none; }
+.am-tx { font-size: 12px; font-weight: 700; color: #334155; text-align: center; line-height: 1.25; word-break: keep-all; } html.dark .am-tx { color: #cbd5e1; }
+#view-menu { max-width: 32rem; margin: 0 auto; gap: .75rem; } #view-menu.hidden { display: none; }
+.mn-title { font-size: 22px; font-weight: 800; letter-spacing: -.03em; padding: 0 .25rem; color: #0f172a; } html.dark .mn-title { color: #fff; }
+.mn-card { border-radius: 1rem; border: 1px solid #e2e8f0; background: #fff; overflow: hidden; } html.dark .mn-card { border-color: rgba(255,255,255,.1); background: #0f1729; }
+.mn-me { display: flex; align-items: center; gap: .8rem; width: 100%; padding: 1rem 1.1rem; text-align: left; border-bottom: 1px solid rgba(100,116,139,.16); } .mn-me.hidden { display: none; }
+.mn-av { width: 2.75rem; height: 2.75rem; border-radius: 50%; overflow: hidden; display: grid; place-items: center; color: #4f46e5; background: rgba(99,102,241,.14); font-size: 1.2rem; flex: none; } .mn-av img { width: 100%; height: 100%; }
+.mn-who { min-width: 0; flex: 1; } .mn-who b { display: block; font-size: 15px; font-weight: 800; color: #0f172a; } html.dark .mn-who b { color: #fff; } .mn-who small { display: block; font-size: 12px; color: #64748b; margin-top: .1rem; } html.dark .mn-who small { color: #94a3b8; }
+.mn-me i { font-style: normal; font-size: 1.3rem; color: #94a3b8; }
+.mn-kpi { display: grid; grid-template-columns: repeat(3, 1fr); padding: .8rem 0; } .mn-kpi button { display: flex; flex-direction: column; align-items: center; gap: .15rem; } .mn-kpi button + button { border-left: 1px solid rgba(100,116,139,.16); }
+.mn-kpi button:nth-child(1) b { color: #d97706 !important; } .mn-kpi button:nth-child(2) b { color: #4f46e5 !important; } .mn-kpi button:nth-child(3) b { color: #e11d48 !important; } html.dark .mn-kpi button:nth-child(1) b { color: #fbbf24 !important; } html.dark .mn-kpi button:nth-child(2) b { color: #a5b4fc !important; } html.dark .mn-kpi button:nth-child(3) b { color: #fda4af !important; } .mn-kpi b { font-size: 19px; font-weight: 800; color: #0f172a; } html.dark .mn-kpi b { color: #fff; } .mn-kpi small { font-size: 11.5px; font-weight: 700; color: #64748b; } html.dark .mn-kpi small { color: #94a3b8; }
+.mn-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3.25rem; padding: 0 1.1rem; font-size: 14.5px; font-weight: 700; color: #1e293b; text-align: left; } .mn-row.hidden { display: none; } html.dark .mn-row { color: #e2e8f0; }
+.mn-list .mn-row + .mn-row { border-top: 1px solid rgba(100,116,139,.16); }
+.mn-row em { font-style: normal; font-size: 13px; color: #64748b; } html.dark .mn-row em { color: #94a3b8; }
+.mn-sw { width: 2.6rem; height: 1.55rem; border-radius: 999px; background: #cbd5e1; position: relative; transition: background .15s; flex: none; } .mn-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: calc(1.55rem - 6px); height: calc(1.55rem - 6px); border-radius: 50%; background: #fff; transition: transform .15s; }
+#mBack, #mTitle { display: none; }
+html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { background: #6366f1; } .mn-row[aria-checked="true"] .mn-sw::after { transform: translateX(1.05rem); }
+@media (max-width: 767px) {
+  /* 상단 바: 메뉴·테마 버튼은 '더보기' 탭으로 옮긴다 */
+  header .app-burger, header #themeToggleBtn { display: none !important; }
+  .mt-btn { font-size: 11px; }
+  /* 홈: 원래 모습 그대로 두고, 큰 소개 카드 대신 맨 아래에 바로가기를 둔다 */
+  #appMenuWrap { display: block; order: 5; } #appMenuWrap h3 { margin-bottom: .2rem; } #appMenuWrap .am-grid { display: grid; }
+  #view-lobby > section:nth-of-type(3), #view-lobby > section:nth-of-type(4), #view-lobby > section:nth-of-type(5) { display: none; }
+  /* 홈 순서: 인사·검색 → 웨이퍼 → 오늘의 루틴 → 처음이세요? → 바로가기 */
+  #view-lobby > .grid > section:last-child { order: 2; } #view-lobby > .grid > section:first-child { order: 4; }
+  #view-lobby > section:nth-of-type(2) { order: 5; } #appMenuWrap { order: 6; }
+  #waferPanel > div { padding: .85rem .95rem; }
+  #waferPanel .wf-body { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: .85rem; align-items: center; }
+  #waferPanel .wf-svg { grid-column: 1; grid-row: 1 / 4; width: 112px; margin: 0 !important; }
+  #waferPanel .wf-week { grid-column: 2; grid-row: 1; max-width: none; margin: 0 0 .35rem; } #waferPanel .wf-meta { grid-column: 2; grid-row: 2; margin: 0 0 .5rem; } #waferPanel .wf-info { grid-column: 2; grid-row: 3; }
+  #view-lobby > .grid > section:last-child > .mb-3 { margin-bottom: .5rem; }
+
+  /* --- 홈: 기울어진 웨이퍼 + 네 개의 창 (단어장·이론 백과사전·문제 풀이·면접 연습). .hm-card 가 있을 때만 적용 → 예전 캐시 스크립트면 예전 화면 그대로 --- */
+  #view-lobby > .grid:has(.hm-card) > section:first-child { display: none; }            /* 오늘의 루틴 목록은 창들이 대신한다 */
+  #view-lobby > .grid:has(.hm-card) > section:last-child > div:first-child { display: none; }
+  #waferPanel > div.hm-card { padding: .9rem .9rem 1rem; overflow: hidden; }
+  #waferPanel .hm-card .wf-body { display: flex; flex-direction: column; align-items: center; }
+  .hm-card .hw { display: block; width: 100%; max-width: 400px; margin: .6rem auto .2rem; container-type: inline-size; }
+  .hm-card .hw-g { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 21cqw 62cqw 21cqw; gap: 3cqw 2cqw; --hw0: #d97706; --hw1: #0891b2; --hw2: #4f46e5; --hw3: #db2777; }
+  html.dark .hm-card .hw-g { --hw0: #fcd34d; --hw1: #a5f3fc; --hw2: #a5b4fc; --hw3: #f9a8d4; }
+  #waferPanel .hm-card .hw-g > .wf-svg { grid-column: 1 / -1; grid-row: 2; justify-self: center; align-self: center; width: 62cqw; height: 62cqw; max-width: none; margin: 0 !important; }
+  .hm-card .hw-win { display: flex; position: relative; z-index: 1; flex-direction: column; justify-content: center; gap: .1rem; min-width: 0; padding: .3rem .75rem; border-radius: 14px; text-align: left; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); background: rgba(255,255,255,.85); -webkit-tap-highlight-color: transparent; transition: transform .12s, border-color .2s; }
+  html.dark .hw-win { background: rgba(12,19,40,.9); }
+  .hw-win:active { transform: scale(.97); border-color: var(--c); }
+  .hw-win b { display: flex; align-items: center; gap: .35rem; font-size: 13.5px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; color: #0f172a; } html.dark .hw-win b { color: #fff; }
+  .hw-win b svg { width: 18px; height: 18px; flex: none; color: var(--c); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hw-win small { font-size: 11px; line-height: 1.3; word-break: keep-all; color: #64748b; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } html.dark .hw-win small { color: #a8b3c7; }
+  .hw-k0 { grid-column: 1; grid-row: 1; --c: var(--hw0); } .hw-k1 { grid-column: 2; grid-row: 1; --c: var(--hw1); } .hw-k2 { grid-column: 1; grid-row: 3; --c: var(--hw2); } .hw-k3 { grid-column: 2; grid-row: 3; --c: var(--hw3); }
+  /* 창에서 웨이퍼 가장자리의 점까지 이어지는 휘어진 회로선 (뷰박스 1단위 = 가로폭의 1%) */
+  .hm-card .hw-cn { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .hw-cn .ln { fill: none; stroke: currentColor; stroke-width: .4; stroke-linecap: round; opacity: .4; }
+  .hw-cn .fl { fill: none; stroke: currentColor; stroke-width: .5; stroke-linecap: round; stroke-dasharray: 1 2.4; animation: hwflow 2.4s linear infinite; }
+  .hw-cn .nd { fill: #f8fafc; stroke: currentColor; stroke-width: .45; } html.dark .hw-cn .nd { fill: #060a16; }
+  .hw-cn .k0 { color: var(--hw0); } .hw-cn .k1 { color: var(--hw1); } .hw-cn .k2 { color: var(--hw2); } .hw-cn .k3 { color: var(--hw3); }
+  @keyframes hwflow { to { stroke-dashoffset: -3.4; } }
+  #waferPanel .hm-card .wf-week { display: none; }                                    /* 요일 점은 휴대폰 홈에서 뺀다 */
+  #waferPanel .hm-card .wf-meta { margin: .3rem 0 .6rem; }
+  .hm-card .hm-sc { display: flex; width: 100%; align-items: center; gap: .55rem; margin: 0 0 .5rem; font-size: 11.5px; font-weight: 700; color: #64748b; } html.dark .hm-sc { color: #94a3b8; }
+  .hm-sc b { order: 3; font-size: 13px; font-weight: 800; color: #0f172a; } .hm-sc b small { font-size: 11px; font-weight: 700; color: #94a3b8; } html.dark .hm-sc b { color: #f1f5f9; }
+  .hm-sg { order: 2; flex: 1; display: flex; gap: 3px; } .hm-sg i { flex: 1; height: 6px; border-radius: 3px; background: #e2e8f0; transition: background .4s; } .hm-sg i.on { background: linear-gradient(90deg, #6366f1, #22d3ee); }
+  html.dark .hm-sg i { background: rgba(255,255,255,.12); } html.dark .hm-sg i.on { background: linear-gradient(90deg, #22d3ee, #818cf8); }
+  #waferPanel .hm-card .wf-info { width: 100%; margin-top: .4rem; }
+  #waferPanel .hm-card .wf-info:has(.hm-skip) { display: none; }                      /* 점수가 차기 전엔 새기기 버튼을 숨기고, 5점이 되면 나타난다 */
+  .hm-card .wf-btn[disabled] { white-space: normal; line-height: 1.25; }
+  @media (prefers-reduced-motion: reduce) { .hw-cn .fl { animation: none; } .hw-win { transition: none; } }
+
+  /* --- 하위 화면: 상단 바에 뒤로 버튼, 내려 읽으면 화면 제목 --- */
+  body.m-sub #mBack { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; margin-left: -.7rem; border-radius: 50%; color: #4f46e5; }
+  body.m-sub #mBack:active { background: rgba(99,102,241,.14); }
+  html.dark body.m-sub #mBack { color: #67e8f9; }
+  #mBack svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  body.m-sub .app-bar { padding-left: 1rem; }
+  body.m-sub .app-l { min-width: 0; flex: 1; gap: .25rem; }
+  body.m-titled .app-l > button:not(#mBack) { display: none; }
+  body.m-titled #mTitle { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 17px; font-weight: 800; letter-spacing: -.03em; color: #0f172a; animation: mtIn .18s ease-out; }
+  html.dark body.m-titled #mTitle { color: #fff; }
+  body.m-sub main .back-link, body[data-view="view-learning"][data-lvl="home"] #view-learning > .back-link { display: none; }
+  /* 법적 안내는 홈과 더보기에서만 */
+  body[data-view]:not([data-view="view-lobby"]):not([data-view="view-menu"]) > footer { display: none; }
+
+  #learningContainer > .col-span-full > div > button { min-width: 0; white-space: normal; }   /* 영어에서 두 버튼이 화면을 넘지 않게 */
+
+  /* --- 주 버튼은 화면 아래에 고정 --- */
+  .view-enter { animation-fill-mode: backwards; }   /* 끝난 뒤 transform 이 남으면 fixed 가 화면에 붙지 않는다 */
+  .m-dock { position: fixed; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); z-index: 33; margin: 0 !important; padding: .6rem 1rem; background: rgba(255,255,255,.96); border-top: 1px solid #e2e8f0; }
+  html.dark .m-dock { background: rgba(10,16,32,.96); border-top-color: rgba(255,255,255,.1); }
+  .m-dock > button { min-height: 3rem; font-size: 15px; border-radius: .85rem; }
+  #view-quiz .m-dock, #view-interview .m-dock, #view-exam .m-dock { bottom: 0; padding-bottom: calc(.6rem + env(safe-area-inset-bottom)); }
+  body[data-view="view-quiz"] main, body[data-view="view-interview"] main, body[data-view="view-exam"] main { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  /* 면접: 질문 때는 카드가 화면을 채워 면접관·질문은 가운데, 답 확인 칸은 아래. 답을 열면 겹친 상자를 걷고 좌우를 넓게 */
+  #view-interview .qcard { display: flex; flex-direction: column; margin-inline: -.5rem; padding: 1.1rem .9rem 1rem; }
+  #view-interview .iv-chat, #view-interview #iAnsText, #view-interview #iFollow, #view-interview .iv-stack { word-break: keep-all; overflow-wrap: anywhere; }
+  #view-interview:has(#iExpBox.hidden) .qcard { min-height: calc(100dvh - 7rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  body[data-view="view-interview"] main:has(#iExpBox.hidden) { padding-bottom: .5rem; }
+  #view-interview .iv-chat { flex-direction: column; align-items: center; gap: .9rem; margin: auto 0; padding: 1rem 0; }
+  #view-interview .iv-avatar { width: 76px; height: 76px; }
+  #view-interview .iv-bubble { flex: none; width: 100%; border-radius: 16px; padding: 1rem 1.05rem 1.15rem; text-align: center; }
+  #view-interview .iv-bubble::before { left: calc(50% - 6px); top: -6px; }
+  #view-interview .iv-dots { justify-content: center; }
+  #view-interview #iRevealBtn { padding-block: 2.5rem; }
+  #view-interview:has(#iExpBox:not(.hidden)) .iv-chat { margin: 0 0 1rem; padding: 0; }
+  #view-interview:has(#iExpBox:not(.hidden)) .iv-avatar, #view-interview:has(#iExpBox:not(.hidden)) .iv-bubble::before { display: none; }
+  #view-interview:has(#iExpBox:not(.hidden)) .iv-bubble { text-align: left; }
+  #view-interview:has(#iExpBox:not(.hidden)) .iv-bubble h2, #view-interview:has(#iExpBox:not(.hidden)) .iv-ghost { font-size: 1.05rem; }
+  #view-interview #iExpBox { margin-top: 0; padding: 0 .15rem; border: 0; background: transparent; }
+  #view-interview #iKeywords { gap: .35rem; margin-bottom: .75rem; }
+  #view-interview #iFollow { margin-bottom: 0; padding: .85rem .8rem; }
+
+  /* --- 장비 심화 이론: 긴 왼쪽 세로줄 대신 위쪽 색 띠 --- */
+  .adv-doc .adv-case { border-left-width: 1px; border-left-color: var(--adv-line); border-top: 3px solid var(--adv-am); border-radius: .8rem; }
+  .adv-doc .custom-highlight-box.adv-note { border-left-width: 1px; border-left-color: var(--adv-line); border-top: 3px solid var(--adv-cy); border-radius: .8rem; }
+  .adv-doc .custom-highlight-box.adv-note-tip { border-left-color: var(--adv-line) !important; border-top-color: var(--adv-am); }
+  .adv-doc .custom-highlight-box.adv-note-warn { border-left-color: var(--adv-line) !important; border-top-color: var(--adv-rd); }
+}
+@media (max-width: 560px) {
+  .adv-doc .adv-case dl > dt { padding: .7rem 1rem 0; }
+  .adv-doc .adv-case dl > dd { padding: .2rem 1rem .75rem !important; }
+}
+@keyframes mtIn { from { opacity: 0; transform: translateY(5px); } }
 </style>
 <style id="premiumCss">
   /* 잠금 배지 + 해금 팝업 */
@@ -1754,6 +2106,48 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   .ac-tk{display:inline-flex;align-items:center;gap:.4rem} .ac-tk .ic.tk{font-size:1.15rem} .ac-tk small{font-size:11px;font-weight:600;opacity:.7;margin-left:.2rem}
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
+<style id="careerAppCss">
+/* 💼 직무 지도 폰 화면: 큰 지도를 좌우로 밀고, 건물은 3×3 타일, 직무 상세는 아래에서 올라오는 창 */
+#cSheet, .cb-ic { display:none; }
+@media (max-width: 767px) {
+  #view-careers #cFrame { overflow-x:auto; overflow-y:hidden; scrollbar-width:none; } #cFrame::-webkit-scrollbar { display:none; }
+  #cFrame .cs-stage { height:530px; } #cFrame .cs-ground { height:90px; }
+  #cFrame .cs-lb { font-size:20px; line-height:1.2; padding:3px 0; word-break:keep-all; } #cFrame .cs-lb:not(.top) { top:472px !important; }
+  #view-careers .flex-wrap.gap-x-5 { display:none; }
+  #view-careers > .rounded-2xl.p-4 { padding-block:.65rem; } #view-careers > .rounded-2xl.p-4 > div:first-child { display:none; } #view-careers #cBlurb.is-all { display:none; }
+  #view-careers #cBldChips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem; margin:0; padding:0; overflow:visible; }
+  #view-careers #cBldChips > button { --c:#6366f1; position:relative; display:flex; flex-direction:column; align-items:center; gap:.35rem; padding:.7rem .2rem .6rem; border-radius:1rem; border:1.5px solid #e2e8f0; background:#fff; color:#0f172a; font-size:.74rem; font-weight:800; line-height:1.25; white-space:normal; word-break:keep-all; text-align:center; }
+  html.dark #view-careers #cBldChips > button { border-color:rgba(255,255,255,.09); background:#0f1729; color:#e2e8f0; }
+  #cBldChips > [data-b="rnd"] { --c:#8b5cf6 !important; } #cBldChips > [data-b="fab"] { --c:#f59e0b !important; } #cBldChips > [data-b="hq"] { --c:#64748b !important; }
+  #cBldChips > [data-b="sub"] { --c:#0ea5e9 !important; } #cBldChips > [data-b="pkg"] { --c:#10b981 !important; } #cBldChips > [data-b="supply"] { --c:#f97316 !important; }
+  #cBldChips > [data-b="it"] { --c:#06b6d4 !important; } #cBldChips > [data-b="lab"] { --c:#ec4899 !important; }
+  #view-careers #cBldChips > button[aria-pressed="true"] { border-color:var(--c); background:color-mix(in srgb,var(--c) 13%,#fff); box-shadow:0 0 0 1px var(--c); }
+  html.dark #view-careers #cBldChips > button[aria-pressed="true"] { border-color:var(--c); background:color-mix(in srgb,var(--c) 18%,#0f1729); }
+  #view-careers #cBldChips > button.cb-dim:not([aria-pressed="true"]) { opacity:.4; }
+  #view-careers #cBldChips > button.cb-mem { border-color:#6366f1; } html.dark #view-careers #cBldChips > button.cb-mem { border-color:#67e8f9; }
+  .cb-ic { display:grid; place-items:center; width:2.4rem; height:2.4rem; border-radius:.8rem; color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); }
+  .cb-ic svg { width:1.35rem; height:1.35rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  #cBldChips .cb-n { position:absolute; top:.35rem; right:.4rem; min-width:1.15rem; padding:0 .25rem; border-radius:999px; font-size:.65rem; line-height:1.15rem; background:rgba(100,116,139,.16); }
+  #cBldChips .cb-dot { display:none; } #cBldChips .cb-star { position:absolute; top:.3rem; left:.45rem; }
+  #view-careers .grid.mt-5 { gap:.7rem; }
+  #view-careers #cBuilding, #view-careers #cJobs { margin:0; padding:1rem; border-width:1px; border-radius:1.1rem; }
+  #view-careers #cBuilding .c-own { display:none; }
+  #view-careers #cJobs > button[type="button"]:not(.self-start) { position:relative; padding:.8rem 2rem .8rem .9rem; border-color:#e2e8f0; background:transparent; }
+  html.dark #view-careers #cJobs > button[type="button"]:not(.self-start) { border-color:rgba(255,255,255,.1); }
+  #view-careers #cJobs > button[type="button"]:not(.self-start)::after { content:'›'; position:absolute; right:.8rem; top:50%; transform:translateY(-52%); font-size:1.4rem; color:#94a3b8; }
+  #view-careers #cDetail { display:none; }
+  body.cs-lock { overflow:hidden; }
+  #cSheet.on { display:flex; position:fixed; inset:0; z-index:46; align-items:flex-end; background:rgba(2,6,23,.55); }
+  .cs-sh { display:flex; flex-direction:column; width:100%; height:92dvh; border-radius:1.4rem 1.4rem 0 0; background:#fff; overflow:hidden; animation:csUp .28s cubic-bezier(.2,.7,.2,1); } html.dark .cs-sh { background:#0f1729; }
+  @keyframes csUp { from { transform:translateY(100%); } }
+  .cs-sh-bar { position:relative; flex:none; display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:1.1rem .8rem .5rem 1.25rem; border-bottom:1px solid rgba(100,116,139,.2); color:#475569; font-size:.86rem; } html.dark .cs-sh-bar { color:#cbd5e1; }
+  .cs-sh-bar::before { content:''; position:absolute; left:calc(50% - 1.25rem); top:.5rem; width:2.5rem; height:.28rem; border-radius:999px; background:rgba(100,116,139,.45); }
+  .cs-sh-bar button { width:2.5rem; height:2.5rem; border-radius:50%; font-size:1rem; }
+  #cSheetBody { flex:1; overflow-y:auto; overscroll-behavior:contain; padding-bottom:env(safe-area-inset-bottom); word-break:keep-all; overflow-wrap:anywhere; }
+  #cSheetBody > .p-5 { padding:1.1rem 1.15rem 1.25rem; } #cSheetBody .page-title { font-size:1.4rem; }
+  #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PVD(스퍼터링) 장비 사용 가이드", "description": "해금하면 읽을 수 있는 심화 가이드입니다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2026-11-20", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-b2358c1b/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "PVD(스퍼터링) 장비 사용 가이드"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
@@ -1781,6 +2175,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
       <button type="button" data-nav="theory" onclick="navTo('view-learning', {level:'home'}); toggleSidebar()" class="sb-it sb-c1"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5z"/><path d="M12 6v13.5"/></svg></span><span class="sb-tx">이론 백과사전</span></button>
       <button type="button" data-nav="glossary" onclick="glOpenView(); toggleSidebar()" class="sb-it sb-c2"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 10h9M7.5 14h5"/></svg></span><span class="sb-tx">용어 단어장</span></button>
       <button type="button" data-nav="careers" onclick="navTo('view-careers'); toggleSidebar()" class="sb-it sb-c3"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><span class="sb-tx">직무 지도</span></button>
+      <button type="button" data-nav="roadmap" onclick="navTo('view-roadmap'); toggleSidebar()" class="sb-it sb-c4"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h5l6 6h5M4 18h5l2-2M14 8l1-2h5M4 6h.01M20 12h.01M4 18h.01M20 6h.01"/></svg></span><span class="sb-tx">전공 로드맵</span></button>
       <button type="button" data-nav="experience" onclick="navTo('view-experience'); toggleSidebar()" class="sb-it sb-c8"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a3 3 0 0 1-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 0 1-3-3z"/><path d="M8 11.5h.01M16 11.5h.01"/></svg></span><span class="sb-tx">직무 체험</span></button>
       <button type="button" data-nav="quiz" onclick="openSetup('quiz'); toggleSidebar()" class="sb-it sb-c4"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="sb-tx">문제 풀기</span></button>
       <button type="button" data-nav="interview" onclick="openSetup('interview'); toggleSidebar()" class="sb-it sb-c5"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg></span><span class="sb-tx">면접 대비</span></button>
@@ -1797,6 +2192,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0a1020]/95 border-b border-slate-200 dark:border-white/10 text-slate-800 dark:text-white">
     <div class="app-bar max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="app-l flex items-center gap-3">
+        <button id="mBack" type="button" onclick="mBack()" aria-label="돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg></button>
         <button onclick="toggleSidebar()" aria-label="메뉴" class="app-burger lg:hidden text-2xl hover:text-indigo-600 dark:hover:text-cyan-300 transition outline-none">☰</button>
         <button onclick="navTo('view-lobby')" class="flex items-center gap-2.5 outline-none" aria-label="반도체 새김 홈">
           <svg viewBox="0 0 36 36" class="w-8 h-8" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
@@ -1805,12 +2201,14 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
             <path d="M8.5 19.5h6v-5h5v9h8" fill="none" stroke="url(#lg1)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="23.5" r="1.6" fill="#67e8f9"/><circle class="logo-notch" cx="18" cy="34" r="2.4"/></svg>
           <span class="text-[21px] leading-none tracking-[-.05em] text-slate-900 dark:text-white" style="white-space:nowrap"><span class="font-medium">반도체</span> <span class="font-extrabold text-indigo-600 dark:text-cyan-300">새김</span></span>
         </button>
+        <b id="mTitle"></b>
       </div>
       <nav class="app-nav hidden lg:flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-white/[.06]" aria-label="주 메뉴">
         <button data-nav="home" onclick="navTo('view-lobby')" class="nav-btn">홈</button>
         <button data-nav="theory" onclick="navTo('view-learning', {level:'home'})" class="nav-btn">이론</button>
         <button data-nav="glossary" onclick="glOpenView()" class="nav-btn">단어장</button>
         <button data-nav="careers" onclick="navTo('view-careers')" class="nav-btn">직무 지도</button>
+        <button data-nav="roadmap" onclick="navTo('view-roadmap')" class="nav-btn">로드맵</button>
         <button data-nav="experience" onclick="navTo('view-experience')" class="nav-btn">직무 체험</button>
         <button data-nav="quiz" onclick="openSetup('quiz')" class="nav-btn">문제</button>
         <button data-nav="interview" onclick="openSetup('interview')" class="nav-btn">면접</button>
@@ -1851,6 +2249,24 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
           <span class="go">둘러보기 →</span>
         </button>
       </section>
+
+
+      <!-- 모바일 홈 아래쪽 바로가기 (PC 에서는 위의 카드들이 대신한다) -->
+      <div id="appMenuWrap">
+        <div class="am-hd"><h3 class="text-lg font-bold text-slate-900 dark:text-white">더 나아가기</h3><span class="am-opt">선택</span></div>
+        <p class="am-note">회로 새기기와 별개예요 · 하고 싶을 때만 해 보세요</p>
+        <div class="am-grid am-dash">
+          <button type="button" class="am-it am-green" onclick="navTo('view-careers')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zM9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg></span><span class="am-tx"><b>직무 지도</b><small>직무별로 하는 일을 알아봐요</small></span></button>
+          <button type="button" class="am-it am-indigo" onclick="navTo('view-roadmap')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 18h5l4-4h5"/><circle cx="5" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="19" cy="6" r="1.4"/><circle cx="19" cy="14" r="1.4"/><circle cx="5" cy="18" r="1.4"/></svg></span><span class="am-tx"><b>전공 로드맵</b><small>내 전공이 쓰이는 곳을 눌러 봐요</small></span></button>
+        </div>
+        <button type="button" class="jf-entry jf-home" onclick="navTo('view-experience')"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v5a3 3 0 01-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 01-3-3zM8 11.5h.01M16 11.5h.01"/></svg><span><b>직무 체험</b><small>알람 대응·장비 조작을 직접 해 보며 현장 일을 미리 겪어 봐요</small></span><i aria-hidden="true">›</i></button>
+        <div class="am-hd" style="margin-top:1.4rem"><h3 class="text-lg font-bold text-slate-900 dark:text-white">점검하기</h3></div>
+        <p class="am-note">틀린 문제와 내 기록</p>
+        <div id="appMenu" class="am-grid">
+          <button type="button" class="am-it am-orange" onclick="navTo('view-note')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM9 3v18M12 8h4M12 12h4"/></svg><em id="amNoteN" class="hidden"></em></span><span class="am-tx"><b>오답 노트</b><small>틀린 문제만 모아 다시 봐요</small></span></button>
+          <button type="button" class="am-it am-sky" onclick="navTo('view-subjects')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="am-tx"><b>학습 통계</b><small>과목별 정답률을 확인해요</small></span></button>
+        </div>
+      </div>
 
       <!-- 오늘의 루틴 + 웨이퍼 -->
       <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-6 items-stretch">
@@ -1902,6 +2318,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
           <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">반도체 직무 지도</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5">건물을 눌러 그곳에서 일하는 직무를 찾아보세요 · 회사 유형별 국내 예시도 있어요</span></span>
           <span class="ml-auto shrink-0 text-sm font-bold text-emerald-700 dark:text-emerald-400">탐색하기 →</span>
         </button>
+        <button type="button" class="jf-entry jf-pc" onclick="navTo('view-roadmap')"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17h24"/><path d="M12 31h9l8-7h7" opacity=".55"/></g><g fill="currentColor"><circle cx="13" cy="17" r="3.2"/><circle cx="24" cy="17" r="3.2"/><circle cx="35" cy="17" r="3.2"/><circle cx="13" cy="31" r="3.2"/><circle cx="35" cy="24" r="3.2"/></g></svg><span><b>전공 로드맵</b><small>내 전공 과목이 반도체 어디에 쓰이는지 눌러 봐요</small></span><i aria-hidden="true">›</i></button>
       </section>
 
       <section>
@@ -1921,10 +2338,30 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
     </div>
 
     <!-- ⚙️ 공통 설정 화면 -->
+    <div id="rvSheet" class="rv-sheet hidden" onclick="if(event.target===this) rvClose()" role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+      <div class="rv-box">
+        <div class="rv-grab" aria-hidden="true"></div>
+        <button type="button" class="rv-x" onclick="rvClose()" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <h3 id="rvTitle">복습 문제 비율</h3>
+        <p class="rv-note">한 번에 푸는 문제 중 복습 문제를 얼마나 섞을지 정해요. 복습할 문제가 모자라면 새 문제로 채워요.</p>
+        <p id="rvVal" class="rv-val"></p>
+        <input id="rvRange" class="rv-range" type="range" min="0" max="100" step="10" oninput="rvSet(this.value)" aria-label="복습 비율">
+        <div class="rv-ends"><span>새 문제만</span><span>복습만</span></div>
+        <div id="rvPresets" class="rv-presets">
+          <button type="button" data-v="0" onclick="rvSet(0)" aria-pressed="false">새 문제만</button>
+          <button type="button" data-v="30" onclick="rvSet(30)" aria-pressed="false">7:3 <u>추천</u></button>
+          <button type="button" data-v="50" onclick="rvSet(50)" aria-pressed="false">5:5</button>
+          <button type="button" data-v="100" onclick="rvSet(100)" aria-pressed="false">복습만</button>
+        </div>
+        <p id="rvDue" class="rv-due"></p>
+        <button type="button" class="rv-ok" onclick="rvClose()">확인</button>
+      </div>
+    </div>
     <div id="view-setup" class="hidden w-full flex flex-col">
       <button onclick="goBack()" class="back-link mb-5">← 뒤로</button>
       <div class="qcard bg-white dark:bg-[#0f1729] rounded-2xl border border-slate-200 dark:border-white/10 p-6 sm:p-8">
         <div class="qbar-wrap" style="margin:-2rem -2rem 1.6rem"><div class="qbar" style="width:34%"></div></div>
+        <button type="button" id="rvGear" class="rv-gear hidden" onclick="setupGear()" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
         <p id="setupEyebrow" class="eyebrow mb-2">PRACTICE</p>
         <h2 id="setupTitle" class="page-title text-slate-900 dark:text-white mb-1">설정</h2>
         <p class="text-sm text-slate-500 dark:text-slate-400 mb-7">과목과 문항 수를 고르면 바로 시작할 수 있어요.</p>
@@ -1961,7 +2398,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
           <div id="qStatus" class="font-bold text-sm mb-2"></div>
           <div id="qExpText" class="mb-4"></div>
           <button id="qTheoryBtn" class="hidden w-full mb-3 bg-indigo-50 dark:bg-[#0f2233] border border-indigo-200 dark:border-emerald-900/60 text-indigo-700 dark:text-[#67e8f9] py-2.5 rounded-lg text-sm font-bold">📖 관련 이론 보기</button>
-          <div class="flex gap-2">
+          <div class="flex gap-2 m-dock">
             <button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button>
             <button id="qNextBtn" onclick="nextQuiz()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button>
           </div>
@@ -1991,7 +2428,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
           <div id="iKeywords" class="flex flex-wrap gap-2 mb-4"></div>
           <p id="iAnsText" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5 whitespace-pre-line"></p>
           <div id="iFollow" class="hidden mb-5 rounded-xl border border-dashed border-rose-200 dark:border-white/15 p-4"><p class="eyebrow mb-1.5" style="color:#f43f5e">FOLLOW-UP · 꼬리 질문</p><p id="iFollowQ" class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-2"></p><p id="iFollowA" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p></div>
-          <div class="flex gap-2"><button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button><button id="iNextBtn" onclick="nextInterview()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button></div>
+          <div class="flex gap-2 m-dock"><button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button><button id="iNextBtn" onclick="nextInterview()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button></div>
         </div>
         <div id="iIntro" class="iv-intro hidden" aria-hidden="true">
           <div class="iv-floor"></div>
@@ -2016,6 +2453,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
         <p id="scoreDetail" class="mb-8 text-sm text-slate-600 dark:text-slate-300"></p>
         <div id="resultActions" class="space-y-3"></div>
       </div>
+      <div id="resultInsight" class="hidden mt-4 bg-white dark:bg-[#0f1729] rounded-2xl border border-slate-200 dark:border-white/10 p-5 shadow-sm"></div>
       <div id="resultReview" class="hidden mt-4 bg-white dark:bg-[#0f1729] rounded-2xl border border-slate-200 dark:border-white/10 p-5 shadow-sm">
         <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">문항별 복습 <span class="text-xs font-medium text-slate-400">탭하면 해설이 열려요</span></h3>
         <div id="reviewList" class="space-y-2"></div>
@@ -2052,7 +2490,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
         </div>
         <h2 id="exTitle" class="text-lg font-bold dark:text-white mb-6"></h2>
         <div id="exOptions" class="space-y-3"></div>
-        <div class="grid grid-cols-2 gap-2 mt-6">
+        <div class="grid grid-cols-2 gap-2 mt-6 m-dock">
           <button id="exPrev" onclick="examGo(-1)" class="border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-40">← 이전</button>
           <button id="exNext" onclick="examGo(1)" class="border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-40">다음 →</button>
         </div>
@@ -2162,18 +2600,23 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
       <div class="mb-5">
         <p class="eyebrow mb-1.5">JOB EXPERIENCE</p>
         <h2 class="page-title text-slate-900 dark:text-white">직무 체험</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5" style="word-break:keep-all">현장·설계 직무를 직접 해 보고, 공정 장비를 조작해 현장을 경험해 보세요. 일부는 무료 맛보기고, 나머지는 토큰으로 열어요. 토큰은 매일 학습하고 출석하면 무료로 모을 수 있어요.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5" style="word-break:keep-all">현장·분석·설계 직무를 직접 해 보고, 공정 장비를 조작해 현장을 경험해 보세요. 일부는 무료 맛보기고, 나머지는 토큰으로 열어요. 토큰은 매일 학습하고 출석하면 무료로 모을 수 있어요.</p>
       </div>
       <div class="grid grid-cols-1 gap-3">
         <button onclick="navTo('view-equip')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
           <span class="w-11 h-11 shrink-0 rounded-xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-100 dark:border-cyan-500/20 flex items-center justify-center lab-mono" aria-hidden="true">LAB</span>
-          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">공정 장비 체험</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5">반도체가 만들어지는 순서대로 장비 11대를 직접 조작해 봐요</span></span>
+          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">공정 장비 체험</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5">반도체가 만들어지는 순서대로 장비 15대를 직접 조작해 봐요</span></span>
           <span class="ml-auto shrink-0 text-sm font-bold text-cyan-700 dark:text-cyan-300">열기 →</span>
         </button>
         <button onclick="navTo('view-jx-field')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
           <span class="w-11 h-11 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 flex items-center justify-center lab-mono" aria-hidden="true">FLD</span>
-          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">현장 직무 체험</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5">알람 대응과 SPC 운영을 직접 해 봐요</span></span>
+          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">현장 직무 체험</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5">알람 대응을 직접 해 봐요</span></span>
           <span class="ml-auto shrink-0 text-sm font-bold text-emerald-700 dark:text-emerald-300">열기 →</span>
+        </button>
+        <button onclick="navTo('view-jx-quality')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <span class="w-11 h-11 shrink-0 rounded-xl bg-teal-50 dark:bg-teal-500/10 border border-teal-100 dark:border-teal-500/20 flex items-center justify-center lab-mono" aria-hidden="true">QA</span>
+          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">분석·품질 직무 체험</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5">SPC 관리도와 웨이퍼 맵을 읽고 판단해 봐요</span></span>
+          <span class="ml-auto shrink-0 text-sm font-bold text-teal-700 dark:text-teal-300">열기 →</span>
         </button>
         <button onclick="navTo('view-jx-design')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
           <span class="w-11 h-11 shrink-0 rounded-xl bg-violet-50 dark:bg-violet-500/10 border border-violet-100 dark:border-violet-500/20 flex items-center justify-center lab-mono" aria-hidden="true">DSN</span>
@@ -2193,13 +2636,49 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
       <div class="grid grid-cols-1 gap-3">
         <button onclick="jxOpen('alarm')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
           <span class="w-11 h-11 shrink-0 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-100 dark:border-rose-500/20 flex items-center justify-center lab-mono" aria-hidden="true">ALM</span>
-          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">알람 대응 콘솔</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5" style="word-break:keep-all">알람을 읽고 지금 할 행동을 골라요</span><span class="jx-lk" data-jx="alarm"></span><span class="jx-prog" data-jx="alarm"></span></span>
+          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">알람 대응 콘솔</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5" style="word-break:keep-all">알람을 읽고 장비 앞에서 직접 움직여요</span><span class="jx-lk" data-jx="alarm"></span><span class="jx-prog" data-jx="alarm"></span></span>
           <span class="ml-auto shrink-0 text-sm font-bold text-rose-700 dark:text-rose-300">시작 →</span>
         </button>
+        <button onclick="jxOpen('vac')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <span class="w-11 h-11 shrink-0 rounded-xl bg-sky-50 dark:bg-sky-500/10 border border-sky-100 dark:border-sky-500/20 flex items-center justify-center lab-mono" aria-hidden="true">VAC</span>
+          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">진공 누설 찾기</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5" style="word-break:keep-all">설비를 직접 조작해 새는 곳을 찾고 고쳐요</span><span class="jx-lk" data-jx="vac"></span><span class="jx-prog" data-jx="vac"></span></span>
+          <span class="ml-auto shrink-0 text-sm font-bold text-sky-700 dark:text-sky-300">시작 →</span>
+        </button>
+        <button onclick="jxOpen('log')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <span class="w-11 h-11 shrink-0 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 flex items-center justify-center lab-mono" aria-hidden="true">LOG</span>
+          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">인수인계 일지 쓰기</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5" style="word-break:keep-all">현장을 둘러보고 인수인계 일지를 써요</span><span class="jx-lk" data-jx="log"></span><span class="jx-prog" data-jx="log"></span></span>
+          <span class="ml-auto shrink-0 text-sm font-bold text-amber-700 dark:text-amber-300">시작 →</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="view-jx-quality" class="hidden w-full flex flex-col max-w-4xl mx-auto">
+      <button onclick="goBack()" class="back-link mb-5">← 돌아가기</button>
+      <div class="mb-5">
+        <p class="eyebrow mb-1.5">QUALITY &amp; ANALYSIS JOB EXPERIENCE</p>
+        <h2 class="page-title text-slate-900 dark:text-white">분석·품질 직무 체험</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5" style="word-break:keep-all">숫자와 맵에서 이상을 읽고 원인을 좁혀 봐요.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-3">
         <button onclick="jxOpen('spc')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
           <span class="w-11 h-11 shrink-0 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 flex items-center justify-center lab-mono" aria-hidden="true">SPC</span>
           <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">SPC 관리도 운영실</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5" style="word-break:keep-all">관리도에서 이상한 점을 잡아 장비를 멈춰요</span><span class="jx-lk" data-jx="spc"></span><span class="jx-prog" data-jx="spc"></span></span>
           <span class="ml-auto shrink-0 text-sm font-bold text-amber-700 dark:text-amber-300">시작 →</span>
+        </button>
+        <button onclick="jxOpen('wmap')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <span class="w-11 h-11 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 flex items-center justify-center lab-mono" aria-hidden="true">MAP</span>
+          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">웨이퍼 맵 읽기</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5" style="word-break:keep-all">맵을 넘겨 보고 자료로 원인을 좁혀요</span><span class="jx-lk" data-jx="wmap"></span><span class="jx-prog" data-jx="wmap"></span></span>
+          <span class="ml-auto shrink-0 text-sm font-bold text-emerald-700 dark:text-emerald-300">시작 →</span>
+        </button>
+        <button onclick="jxOpen('com')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <span class="w-11 h-11 shrink-0 rounded-xl bg-violet-50 dark:bg-violet-500/10 border border-violet-100 dark:border-violet-500/20 flex items-center justify-center lab-mono" aria-hidden="true">COM</span>
+          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">범인 장비 찾기</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5" style="word-break:keep-all">이력에서 후보를 좁히고 실험으로 확인해요</span><span class="jx-lk" data-jx="com"></span><span class="jx-prog" data-jx="com"></span></span>
+          <span class="ml-auto shrink-0 text-sm font-bold text-violet-700 dark:text-violet-300">시작 →</span>
+        </button>
+        <button onclick="jxOpen('hld')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <span class="w-11 h-11 shrink-0 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-100 dark:border-rose-500/20 flex items-center justify-center lab-mono" aria-hidden="true">HLD</span>
+          <span class="min-w-0"><span class="block font-bold text-slate-900 dark:text-white">이상 로트 처리</span><span class="block text-sm text-slate-500 dark:text-slate-400 mt-0.5" style="word-break:keep-all">로트를 잡고, 직접 재고, 처분을 정해요</span><span class="jx-lk" data-jx="hld"></span><span class="jx-prog" data-jx="hld"></span></span>
+          <span class="ml-auto shrink-0 text-sm font-bold text-rose-700 dark:text-rose-300">시작 →</span>
         </button>
       </div>
     </div>
@@ -2242,20 +2721,36 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
           <li class="cm-st"><span class="cm-node" style="--p:0"><span>4</span></span><div class="cm-card"><div class="ex-hd"><b>식각</b><em>패턴대로 깎아 내요</em></div><div class="ex-body"><button type="button" onclick="labOpen('etch')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">RIE</span><span class="ex-tx"><b>RIE 식각 장비</b><em>가스·압력·파워를 직접 정해 웨이퍼를 깎아 봐요</em></span></button></div></div></li>
           <li class="cm-st"><span class="cm-node" style="--p:0"><span>5</span></span><div class="cm-card"><div class="ex-hd"><b>이온 주입</b><em>불순물을 넣어 전기가 통하는 영역을 만들어요</em></div><div class="ex-body"><button type="button" onclick="labOpen('ion')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">ION</span><span class="ex-tx"><b>이온 주입 장비</b><em>이온의 종류·에너지·양을 정해 실리콘에 불순물을 박아 넣어 봐요</em></span></button></div></div></li>
         </ol></section>
-        <section class="cm-part cm-c2"><div class="cm-ph"><span>PART 2</span><b>막 쌓고 배선 잇기</b><em>공정 3단계 · 장비 5대</em></div><ol class="cm-list">
+        <section class="cm-part cm-c2"><div class="cm-ph"><span>PART 2</span><b>막 쌓고 배선 잇기</b><em>공정 3단계 · 장비 6대</em></div><ol class="cm-list">
           <li class="cm-st"><span class="cm-node" style="--p:0"><span>6</span></span><div class="cm-card"><div class="ex-hd"><b>박막 증착</b><em>절연막·반도체막을 얇게 쌓아요</em></div><div class="ex-body"><button type="button" onclick="labOpen('lpcvd')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">LPCVD</span><span class="ex-tx"><b>LPCVD 장비</b><em>웨이퍼 50장을 한 번에 넣고, 앞뒤 두께가 같도록 온도 기울기를 맞춰 봐요</em></span></button><button type="button" onclick="labOpen('pecvd')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">PECVD</span><span class="ex-tx"><b>PECVD 장비</b><em>플라즈마로 낮은 온도에서 배선 위에 절연막을 쌓아 봐요</em></span></button><button type="button" onclick="labOpen('ald')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">ALD</span><span class="ex-tx"><b>ALD 장비</b><em>두 가스를 번갈아 넣어 원자 한 층씩, 깊은 구멍 바닥까지 덮어 봐요</em></span></button></div></div></li>
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>7</span></span><div class="cm-card"><div class="ex-hd"><b>금속 배선</b><em>금속막을 입혀 회로를 이어요</em></div><div class="ex-body"><button type="button" onclick="labOpen('pvd')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">PVD</span><span class="ex-tx"><b>PVD 장비</b><em>아르곤 플라즈마로 금속 원자를 떼어 내 깊은 구멍 속까지 막을 입혀 봐요</em></span></button></div></div></li>
+          <li class="cm-st"><span class="cm-node" style="--p:0"><span>7</span></span><div class="cm-card"><div class="ex-hd"><b>금속 배선</b><em>금속막을 입혀 회로를 이어요</em></div><div class="ex-body"><button type="button" onclick="labOpen('pvd')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">PVD</span><span class="ex-tx"><b>PVD 장비</b><em>아르곤 플라즈마로 금속 원자를 떼어 내 깊은 구멍 속까지 막을 입혀 봐요</em></span></button><button type="button" onclick="labOpen('ecp')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">ECP</span><span class="ex-tx"><b>ECP 장비</b><em>구리 약액에 담가 좁은 트렌치를 바닥부터 빈틈없이 채워 봐요</em></span></button></div></div></li>
           <li class="cm-st"><span class="cm-node" style="--p:0"><span>8</span></span><div class="cm-card"><div class="ex-hd"><b>평탄화</b><em>울퉁불퉁한 표면을 평평하게 갈아요</em></div><div class="ex-body"><button type="button" onclick="labOpen('cmp')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">CMP</span><span class="ex-tx"><b>CMP 장비</b><em>슬러리와 패드로 구리 배선 표면을 평평하게 갈아 봐요</em></span></button></div></div></li>
         </ol></section>
-        <section class="cm-part cm-c3"><div class="cm-ph"><span>PART 3</span><b>검사</b><em>공정 1단계 · 장비 1대</em></div><ol class="cm-list">
+        <section class="cm-part cm-c3"><div class="cm-ph"><span>PART 3</span><b>검사</b><em>공정 3단계 · 장비 3대</em></div><ol class="cm-list">
           <li class="cm-st"><span class="cm-node" style="--p:0"><span>9</span></span><div class="cm-card"><div class="ex-hd"><b>계측</b><em>만든 패턴이 설계대로인지 재요</em></div><div class="ex-body"><button type="button" onclick="labOpen('met')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">SEM</span><span class="ex-tx"><b>CD-SEM 계측 장비</b><em>전자빔으로 선폭을 재고, 이상 웨이퍼를 놓치지 않는 측정법을 찾아 봐요</em></span></button></div></div></li>
+          <li class="cm-st"><span class="cm-node" style="--p:0"><span>10</span></span><div class="cm-card"><div class="ex-hd"><b>결함 검사</b><em>입자와 패턴 이상을 찾아 정체를 확인해요</em></div><div class="ex-body"><button type="button" onclick="labOpen('insp')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">INSP</span><span class="ex-tx"><b>결함 검사 장비</b><em>광학 검사로 이상한 자리를 찾고 리뷰 SEM으로 정체를 확인해 봐요</em></span></button></div></div></li>
+          <li class="cm-st"><span class="cm-node" style="--p:0"><span>11</span></span><div class="cm-card"><div class="ex-hd"><b>웨이퍼 테스트</b><em>칩마다 전기를 넣어 합격과 불량을 가려요</em></div><div class="ex-body"><button type="button" onclick="labOpen('probe')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">EDS</span><span class="ex-tx"><b>프로버·테스터</b><em>바늘을 패드에 맞대 칩 600개를 검사하고 웨이퍼 맵을 만들어 봐요</em></span></button></div></div></li>
+        </ol></section>
+        <section class="cm-part cm-c4"><div class="cm-ph"><span>PART 4</span><b>패키징</b><em>공정 1단계 · 장비 1대</em></div><ol class="cm-list">
+          <li class="cm-st"><span class="cm-node" style="--p:0"><span>12</span></span><div class="cm-card"><div class="ex-hd"><b>칩 접합</b><em>얇은 칩을 열과 압력으로 이어 쌓아요</em></div><div class="ex-body"><button type="button" onclick="labOpen('tcb')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">TCB</span><span class="ex-tx"><b>TC 본더</b><em>칩을 정렬해 열과 압력으로 접합하고 여러 단을 쌓아 봐요</em></span></button></div></div></li>
         </ol></section>
       </div>
     </div>
 
+    <!-- 🧭 전공 로드맵. roadmap.js 는 이 화면을 처음 열 때만 불러온다 -->
+    <div id="view-roadmap" class="hidden w-full flex flex-col max-w-5xl mx-auto">
+      <button onclick="goBack()" class="back-link mb-5">← 돌아가기</button>
+      <div class="mb-4">
+        <p class="eyebrow mb-1.5">MAJOR ROADMAP</p>
+        <h2 class="page-title text-slate-900 dark:text-white">전공 로드맵</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5" style="word-break:keep-all">전공 과목이 반도체 어디에 쓰이는지 눌러 보세요. 위에서 전공을 바꿀 수 있어요.</p>
+      </div>
+      <div id="rmRoot" data-noi18n></div>
+    </div>
     <!-- 🎮 직무 체험 실행 화면: 현장·설계 체험 4가지가 이 화면을 함께 쓴다. jx.js 는 이 화면을 처음 열 때만 불러온다 -->
     <div id="view-jx-run" class="hidden w-full flex flex-col max-w-5xl mx-auto">
       <button onclick="goBack()" class="back-link mb-4">← 돌아가기</button>
+      <button type="button" id="jxGuideBtn" class="jx-guide hidden" onclick="jxGuide()"></button>
       <div id="jxRoot" class="jx-root"><div class="jx-load">체험을 불러오는 중…</div></div>
     </div>
 
@@ -2290,6 +2785,36 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
       </div>
     </div>
 
+    <!-- 📱 더보기 (모바일 하단 탭) -->
+    <div id="view-menu" class="hidden w-full flex flex-col">
+      <h2 class="mn-title">더보기</h2>
+      <div class="mn-card">
+        <button type="button" id="mnAcct" class="mn-me hidden" onclick="openAcct()"><span class="mn-av" id="mnAv">👤</span><span class="mn-who"><b id="mnName" data-noi18n></b><small id="mnSub"></small></span><i>›</i></button>
+        <div class="mn-kpi">
+          <button type="button" onclick="payOpen()"><b id="mnTok">0</b><small>보유 토큰</small></button>
+          <button type="button" onclick="mnWafer()"><b id="mnDays">0</b><small>출석일</small></button>
+          <button type="button" onclick="navTo('view-note')"><b id="mnWrong">0</b><small>오답</small></button>
+        </div>
+      </div>
+      <div class="am-grid">
+        <button type="button" class="am-it am-amber" onclick="glOpenView()"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9A2.5 2.5 0 015.5 5zM7.5 10h9M7.5 14h5"/></svg></span><span class="am-tx">단어장</span></button>
+        <button type="button" class="am-it am-green" onclick="navTo('view-careers')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zM9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg></span><span class="am-tx">직무 지도</span></button>
+        <button type="button" class="am-it am-violet" onclick="navTo('view-experience')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v5a3 3 0 01-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 01-3-3zM8 11.5h.01M16 11.5h.01"/></svg></span><span class="am-tx">직무 체험</span></button>
+        <button type="button" class="am-it am-orange" onclick="navTo('view-note')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM9 3v18M12 8h4M12 12h4"/></svg></span><span class="am-tx">오답 노트</span></button>
+        <button type="button" class="am-it am-sky" onclick="navTo('view-subjects')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="am-tx">학습 통계</span></button>
+        <button type="button" class="am-it am-indigo" onclick="ptOpen()"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></span><span class="am-tx">학습 코스</span></button>
+        <button type="button" class="am-it am-teal" onclick="navTo('view-search')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 110 14 7 7 0 010-14zM20 20l-3.5-3.5"/></svg></span><span class="am-tx">검색</span></button>
+        <button type="button" class="am-it am-rose" onclick="guideOpen()"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 110 18 9 9 0 010-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="am-tx">사이트 가이드</span></button>
+      </div>
+      <div class="mn-card mn-list">
+        <button type="button" class="mn-row" onclick="navTo('view-roadmap')"><span>전공 로드맵</span><em>›</em></button>
+      </div>
+      <div class="mn-card mn-list">
+        <button type="button" class="mn-row" onclick="toggleTheme(); renderMenu()" role="switch" id="mnDark"><span>다크 모드</span><i class="mn-sw"></i></button>
+        <button type="button" class="mn-row" onclick="setLang(window.LANG==='en'?'ko':'en')"><span>언어</span><em data-noi18n id="mnLang"></em></button>
+        <button type="button" class="mn-row hidden" id="mnPwa" onclick="installApp()"><span>앱으로 설치하기</span><em>›</em></button>
+      </div>
+    </div>
     <!-- 📖 반도체 용어 단어장 -->
     <div id="view-subjects" class="hidden w-full flex flex-col">
       <button onclick="backOrLobby()" class="back-link mb-5">← 돌아가기</button>
@@ -2313,12 +2838,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
       <div id="ptBody"></div>
     </div>
     <div id="view-glossary" class="hidden w-full flex flex-col">
-      <button onclick="glBack()" class="back-link mb-5">← 돌아가기</button>
-      <div class="mb-5">
-        <p class="eyebrow mb-1.5">GLOSSARY</p>
-        <h2 class="page-title text-slate-900 dark:text-white">반도체 용어 단어장</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" style="word-break:keep-all">공정·소자·차세대 기술 용어를 폴더별로 모았어요. 어느 공정에서 쓰는 말인지 같이 확인해 보세요.</p>
-      </div>
+      <div class="gl-appbar"><button type="button" class="gl-back" onclick="glBack()" aria-label="돌아가기">‹</button><h2 id="glTitle">단어장</h2><button type="button" class="gl-gear" onclick="stOpen('word')" aria-label="단어장 설정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
       <div class="gl-sw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="glSearch" class="gl-search" type="text" placeholder="용어 검색 (예: 식각, EUV, 문턱 전압)" autocomplete="off" oninput="glRender()"></div>
       <div id="glBody"></div>
     </div>
@@ -2354,18 +2874,25 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
     <details id="bizBox" class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 -mt-3 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500"><summary class="biz-sum cursor-pointer select-none font-bold">사업자 정보</summary><div id="bizInfo" class="mt-1.5"></div></details>
   </footer>
 
+  <!-- 💼 폰: 직무 상세 창 -->
+  <div id="cSheet" role="dialog" aria-modal="true" aria-labelledby="cSheetTitle" onclick="if (event.target === this) csCloseSheet()">
+    <div class="cs-sh">
+      <div class="cs-sh-bar"><b id="cSheetTitle"></b><button type="button" onclick="csCloseSheet()" aria-label="닫기">✕</button></div>
+      <div id="cSheetBody"></div>
+    </div>
+  </div>
+
   <!-- 📱 모바일 하단 탭 바 (767px 이하에서만 보임) -->
   <nav id="mTabs" aria-label="하단 메뉴">
     <button data-nav="home" onclick="navTo('view-lobby')" class="mt-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>홈</button>
     <button data-nav="theory" onclick="navTo('view-learning', {level:'home'})" class="mt-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5z"/><path d="M12 6v13.5"/></svg>이론</button>
     <button data-nav="quiz" onclick="openSetup('quiz')" class="mt-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>문제</button>
     <button data-nav="interview" onclick="openSetup('interview')" class="mt-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg>면접</button>
-    <button data-nav="careers" onclick="navTo('view-careers')" class="mt-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>직무 지도</button>
-    <button data-nav="experience" onclick="navTo('view-experience')" class="mt-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a3 3 0 0 1-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 0 1-3-3z"/><path d="M8 11.5h.01M16 11.5h.01"/></svg>체험</button>
+    <button data-nav="menu" onclick="navTo('view-menu')" class="mt-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/></svg>더보기</button>
   </nav>
 
 
-  <script src="../../site.js?v=1"></script>
+  <script src="../../site.js?v=24"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

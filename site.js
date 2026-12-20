@@ -57,9 +57,9 @@
     const CATEGORY_TREE = {
       "반도체 기초 이론": ["입문 · 한눈에 보기", "반도체 물리"],
       "반도체 소자": ["트랜지스터 소자", "메모리 반도체"],
-      "반도체 8대 공정": ["1. 웨이퍼 제조 공정", "2. 산화 공정 (Oxidation)", "3. 포토 공정 (Photo)", "4. 식각 공정 (Etching)", "5. 박막 증착 공정 (Deposition)", "6. 금속 배선 공정 (Metallization)", "7. EDS 공정 (Testing)", "8. 패키징 공정 (Packaging)"],
+      "반도체 8대 공정": ["1. 웨이퍼 제조 공정", "2. 산화 공정 (Oxidation)", "3. 포토 공정 (Photo)", "4. 식각 공정 (Etching)", "5. 박막 증착 공정 (Deposition)", "6. 금속 배선 공정 (Metallization)", "7. EDS 공정 (Testing)", "8. 패키징 공정 (Packaging)", "9. 공정 통합 (Integration)"],
       "차세대 첨단 기술": ["차세대 소자 기술", "어드밴스드 패키징"],
-      [ADV_CAT]: ["장비 사용", "현장 직무", "설계 직무"]
+      [ADV_CAT]: ["장비 사용", "현장 직무", "분석·품질 직무", "설계 직무"]
     };
     const FIXED_SUBJECTS = Object.values(CATEGORY_TREE).flat().concat(["일반"]);
     
@@ -93,9 +93,9 @@
       window.addEventListener('load', () => { navigator.serviceWorker.register(ROOT + 'sw.js').catch(() => {}); });
     }
     let installEvt = null;
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; const b = document.getElementById('pwaInstall'); if (b) b.classList.remove('hidden'); });
-    window.addEventListener('appinstalled', () => { installEvt = null; const b = document.getElementById('pwaInstall'); if (b) b.classList.add('hidden'); });
-    function installApp() { if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; const b = document.getElementById('pwaInstall'); if (b) b.classList.add('hidden'); }); }
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; ['pwaInstall', 'mnPwa'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.remove('hidden'); }); });
+    window.addEventListener('appinstalled', () => { installEvt = null; ['pwaInstall', 'mnPwa'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.add('hidden'); }); });
+    function installApp() { if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; ['pwaInstall', 'mnPwa'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.add('hidden'); }); }); }
     let theoryPages = {};   // 이론 id -> 정적 페이지 주소 조각 (data/theory_pages.json). 이론을 읽는 동안 주소창이 그 이론의 고유 주소가 된다.
     function urlForState() {
       try {
@@ -125,8 +125,7 @@
       { id: 'lab', name: '분석·품질 랩', x: 1080, w: 160, h: 300, z: 1, tag: 'top', win: 'grid', one: '왜 불량이 났는지 밝히고, 오래 써도 괜찮은지 검증하고, 품질 기준을 지켜요.',
         parts: [{ dx: 25, dy: -34, w: 110, h: 34, k: 'dome' }] }
     ];
-    // 회사 유형 + 국내 대표 회사 예시(ex). 예시는 일부일 뿐이고 순서는 순위와 무관하다. 2026년 11월 기준으로 정리.
-    const CAREER_EX_ASOF = '2026년 11월';
+    // 회사 유형 + 국내 대표 회사 예시(ex). 예시는 일부일 뿐이고 순서는 순위와 무관하다.
     const CAREER_TYPES = [
       { id: 'all', label: '전체', blurb: '칩 하나가 태어나는 단지 전체예요. 회사 유형을 고르면 그 유형에 있는 건물에 파란 테두리가 생겨요. 어느 유형이든 직무 이름은 같아요.', has: null },
       { id: 'fabless', label: '팹리스', blurb: '설계만 하고 제조와 후공정은 맡겨요. 그래서 설계 중심의 건물에만 파란 테두리가 생겨요.', has: ['design', 'lab', 'it', 'hq'],
@@ -194,13 +193,34 @@
         const j = (careersData || []).find(x => x.id === id); if (!j) return;
         careerState = { ...careerState, sel: j.building, job: j.id, type: 'all', hover: null };
         navTo('view-careers');
+        if (csPhone()) csOpenSheet(j.id);
       });
+    }
+    // 폰: 직무 상세는 아래에서 올라오는 창. 방문 기록에 한 칸 쌓아서 뒤로가기로 닫히고, 이론을 보고 돌아오면 다시 열린다.
+    function csOpenSheet(id) {
+      if (learnState.cj === id) return csSheetSync();
+      if (navLog[navIdx]) navLog[navIdx].y = window.scrollY;
+      learnState = { ...learnState, cj: id }; pushNav('view-careers'); csSheetSync();
+    }
+    function csCloseSheet() {
+      const p = prevNav(); if (p && p.v === 'view-careers' && !p.l.cj) return history.back();
+      delete learnState.cj; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; csSheetSync();
+    }
+    function csSheetSync() {
+      const el = document.getElementById('cSheet'); if (!el) return;
+      const j = currentViewId === 'view-careers' && learnState.cj && (careersData || []).find(x => x.id === learnState.cj);
+      el.classList.toggle('on', !!j); document.body.classList.toggle('cs-lock', !!j);
+      if (!j) { el.dataset.id = ''; return; }
+      if (el.dataset.id === j.id) return;
+      el.dataset.id = j.id;
+      document.getElementById('cSheetTitle').textContent = careerBld(j.building).name;
+      const body = document.getElementById('cSheetBody'); body.innerHTML = careerDetailHtml(j); body.scrollTop = 0;
     }
 
     function enterCareers() {
       if (!careerBuilt) buildCareerStage();
-      fitCareerStage(); paintCareerStage(); renderCareerTypes(); renderCareerPanels(); cmEnter();
-      loadCareers().then(() => { if (currentViewId === 'view-careers') { renderCareerPanels(); renderCareerChips(); } });
+      fitCareerStage(); careerCenter(); paintCareerStage(); renderCareerTypes(); renderCareerPanels(); cmEnter();
+      loadCareers().then(() => { if (currentViewId === 'view-careers') { renderCareerPanels(); renderCareerChips(); csSheetSync(); } });
     }
     let careerEls = null, careerLastW = 0;
     function buildCareerStage() {
@@ -239,8 +259,17 @@
     function fitCareerStage() {
       const f = document.getElementById('cFrame'), s = document.getElementById('cStage'); if (!f || !s || !f.clientWidth) return;
       if (f.clientWidth === careerLastW) return; careerLastW = f.clientWidth;   // 폭이 그대로면 다시 계산하지 않음
-      const sc = Math.min(1, f.clientWidth / 1280);
-      s.style.transform = `scale(${sc})`; f.style.height = Math.round(500 * sc) + 'px'; f.style.setProperty('--sc', sc.toFixed(3)); f.classList.toggle('cs-nolabel', sc < 0.62);
+      // 폰에서는 화면에 맞춰 줄이지 않고 건물 이름이 읽히는 크기로 두고 좌우로 민다 (위쪽 빈 하늘은 잘라 낸다)
+      const phone = csPhone(), sc = phone ? .56 : Math.min(1, f.clientWidth / 1280);
+      s.style.transform = phone ? `translateY(${-40 * sc}px) scale(${sc})` : `scale(${sc})`; f.style.height = Math.round((phone ? 490 : 500) * sc) + 'px';
+      f.style.setProperty('--sc', sc.toFixed(3)); f.classList.toggle('cs-nolabel', !phone && sc < 0.62);
+      careerCenter();
+    }
+    const csPhone = () => window.matchMedia('(max-width: 767px)').matches;
+    function careerCenter(smooth) {
+      const f = document.getElementById('cFrame'); if (!f || !csPhone()) return;
+      const b = careerBld(careerState.sel);
+      f.scrollTo({ left: (b.x + b.w / 2) * .56 - f.clientWidth / 2, behavior: smooth ? 'smooth' : 'auto' });
     }
     // 표시 규칙 (두 가지를 서로 다른 모양으로 보여 줘서 헷갈리지 않게 한다)
     //  · 노란 불(lit)  = '지금 보고 있는 건물'. 마우스를 올리면 그 건물, 아니면 고른 건물. 직무는 이 건물 것이 아래에 나온다.
@@ -267,32 +296,49 @@
       }).join('');
       const ty = careerType();
       document.getElementById('cBlurb').textContent = ty.blurb;
+      document.getElementById('cBlurb').classList.toggle('is-all', ty.id === 'all');   // 폰에서는 '전체' 설명을 접는다
       const ex = document.getElementById('cEx');
       if (ex) {
         const enX = window.LANG === 'en' && ty.ex_en, exList = enX ? ty.ex_en : ty.ex, exNote = enX ? ty.note_en : ty.note;
         ex.innerHTML = exList ? `<div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">${enX ? 'Examples' : '국내 예시'}</span>${exList.map(x => `<span class="text-xs font-semibold px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200">${escH(x)}</span>`).join('')}</div>
-          <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500 mt-2">${enX ? `These are just well-known examples, not a full list, and the order isn't a ranking. Each company's business scope differs.${exNote ? ' ' + escH(exNote) : ''} (as of November 2026)` : `대표적인 예시일 뿐 전체 목록이 아니고, 순서는 순위와 무관해요. 회사마다 사업 범위가 달라요.${exNote ? ' ' + escH(exNote) : ''} (${CAREER_EX_ASOF} 기준)`}</p>` : '';
+          <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500 mt-2">${enX ? `These are just well-known examples, not a full list, and the order isn't a ranking. Each company's business scope differs.${exNote ? ' ' + escH(exNote) : ''}` : `대표적인 예시일 뿐 전체 목록이 아니고, 순서는 순위와 무관해요. 회사마다 사업 범위가 달라요.${exNote ? ' ' + escH(exNote) : ''}`}</p>` : '';
         ex.classList.toggle('hidden', !ty.ex);
       }
       renderCareerChips();
     }
+    // 폰의 건물 타일 아이콘 (선 아이콘)
+    const CAREER_ICON = {
+      design: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+      rnd: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',
+      fab: '<path d="M3 21V11l6 4v-4l6 4V5h6v16zM7 18h2M13 18h2"/>',
+      hq: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
+      sub: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/><path d="M9.500 15a2.500 2.500 0 0 0 2.500 2.500"/>',
+      pkg: '<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
+      supply: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+      it: '<rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/>',
+      lab: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>'
+    };
     function renderCareerChips() {
       const box = document.getElementById('cBldChips'); if (!box) return;
       const typed = careerType().has !== null;
       box.innerHTML = CAREER_BLD.map(b => {
         const on = careerState.sel === b.id, n = careersData ? careerJobs(b.id).length : null, mem = typed && careerInType(b.id);
-        return `<button type="button" onclick="selectCareerBuilding('${b.id}', true)" aria-pressed="${on}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border-2 transition ${on ? 'bg-amber-400 border-amber-400 text-slate-900' : 'bg-slate-100 dark:bg-white/[0.07] border-slate-300 dark:border-white/25 text-slate-800 dark:text-slate-100 hover:border-amber-500'}">${escH(b.name)}${n ? ` <span class="opacity-70">${n}</span>` : ''}${mem ? ' <span class="inline-block w-2 h-2 rounded-full bg-indigo-600 dark:bg-cyan-300 align-middle" title="고른 회사 유형에 있는 건물"></span>' : ''}${cmBld(b.id) ? ' <span class="text-amber-500" title="내 전공에 잘 맞는 직무가 있는 건물">★</span>' : ''}</button>`;
+        return `<button type="button" onclick="selectCareerBuilding('${b.id}', true)" aria-pressed="${on}" data-b="${b.id}" class="${typed ? (mem ? 'cb-mem ' : 'cb-dim ') : ''}px-3 py-1.5 rounded-lg text-xs font-semibold border-2 transition ${on ? 'bg-amber-400 border-amber-400 text-slate-900' : 'bg-slate-100 dark:bg-white/[0.07] border-slate-300 dark:border-white/25 text-slate-800 dark:text-slate-100 hover:border-amber-500'}"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${CAREER_ICON[b.id]}</svg></span>${escH(b.name)}${n ? ` <span class="cb-n opacity-70">${n}</span>` : ''}${mem ? ' <span class="cb-dot inline-block w-2 h-2 rounded-full bg-indigo-600 dark:bg-cyan-300 align-middle" title="고른 회사 유형에 있는 건물"></span>' : ''}${cmBld(b.id) ? ' <span class="cb-star text-amber-500" title="내 전공에 잘 맞는 직무가 있는 건물">★</span>' : ''}</button>`;
       }).join('');
     }
     function pickCareerType(id) { careerState.type = id; careerState.hover = null; paintCareerStage(); renderCareerTypes(); renderCareerBuilding(); }
     function selectCareerBuilding(id, fromChip) {
       careerState.sel = id; careerState.job = null; careerState.hover = null;
       paintCareerStage(); renderCareerChips(); renderCareerPanels();
-      if (window.innerWidth < 1024) { const n = document.getElementById('cBuilding'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      const n = document.getElementById('cBuilding'); if (!n) return;
+      if (csPhone()) {   // 지도·타일은 그대로 보이게 두고, 직무가 화면 밖일 때만 조금 올린다
+        careerCenter(true);
+        const over = n.getBoundingClientRect().top - window.innerHeight * .5; if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });
+      } else if (window.innerWidth < 1024) n.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function selectCareerJob(id) {
       careerState.job = id; renderCareerPanels();
-      if (window.innerWidth < 1024) { const n = document.getElementById('cDetail'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (csPhone()) csOpenSheet(id); else if (window.innerWidth < 1024) { const n = document.getElementById('cDetail'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
 
     function renderCareerBuilding() {
@@ -303,8 +349,8 @@
         <p class="eyebrow">${b.no ? `칩의 여정 ${b.no}단계` : '지원 조직'}</p>
         <h3 class="text-xl font-bold text-slate-900 dark:text-white">${escH(b.name)}</h3>
         <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">${escH(b.one)}</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">이 건물이 있는 회사 유형</p>
-        <div class="flex flex-wrap gap-1.5">${owners}</div>${here}
+        <p class="c-own text-xs text-slate-500 dark:text-slate-400 mt-1">이 건물이 있는 회사 유형</p>
+        <div class="c-own flex flex-wrap gap-1.5">${owners}</div>${here}
         ${b.bays ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">클린룸 안의 공정 구역</p><div class="flex flex-wrap gap-1.5">${b.bays.map(x => `<span class="text-[11px] px-2.5 py-1 rounded-md bg-amber-50 dark:bg-white/5 text-amber-800 dark:text-amber-200">${escH(x)}</span>`).join('')}</div>` : ''}`;
     }
 
@@ -362,6 +408,7 @@
       const j = (careersData || []).find(x => x.id === jid); if (!j) return;
       careerState.sel = j.building; careerState.job = j.id; careerState.hover = null;
       paintCareerStage(); renderCareerChips(); renderCareerPanels();
+      if (csPhone()) { careerCenter(); csOpenSheet(j.id); return; }
       const n = document.getElementById('cDetail'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function cmMore() { cmWide = !cmWide; cmRender(); }
@@ -424,7 +471,7 @@
         <div class="bg-slate-50 dark:bg-[#0f2233] p-5 md:p-6 border-t border-slate-200 dark:border-[#1e3a5f]">
           ${iv ? `<p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">📌 이어서 연습하기</p><div class="mb-4">${iv}</div>` : ''}
           ${src ? `<p class="text-[11px] font-bold text-slate-400 dark:text-slate-500 mb-1">참고한 자료</p><ul class="text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5 mb-3">${src}</ul>` : ''}
-          <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">회사마다 직무 이름과 업무 범위는 다를 수 있어요. 여기 적힌 내용은 여러 곳에서 공통으로 쓰이는 일반적인 설명이에요.${j.asof ? ` (정리 기준일 ${escH(j.asof)})` : ''}</p>
+          <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">회사마다 직무 이름과 업무 범위는 다를 수 있어요. 여기 적힌 내용은 여러 곳에서 공통으로 쓰이는 일반적인 설명이에요. AI로 정리하고 사이트에서 검수한 내용이에요.</p>
         </div>`;
     }
     // 이론 화면 아래: 이 이론의 지식이 쓰이는 직무
@@ -436,7 +483,7 @@
         const box = document.createElement('div');
         box.className = 'bg-white dark:bg-[#0f1729] rounded-2xl border border-slate-200 dark:border-white/10 p-5';
         box.innerHTML = `<p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">💼 이 지식이 쓰이는 직무</p><div class="flex flex-wrap gap-2">${jobs.map(j => `<button type="button" onclick="openCareerJob('${jsq(j.id)}')" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-indigo-300 dark:border-cyan-300/50 text-indigo-700 dark:text-cyan-300 hover:bg-indigo-50 dark:hover:bg-white/5">${escH(j.name)} <span class="opacity-60">· ${escH(careerBld(j.building).name)}</span></button>`).join('')}</div>`;
-        card.after(box);
+        const ex = card.nextElementSibling; (ex && ex.classList.contains('exp-rel') ? ex : card).after(box);   // 체험 버튼 묶음이 있으면 그 뒤에 둔다
       });
     }
 
@@ -471,6 +518,7 @@
           const raw = window.i18nOverlay(await tRes.json(), tEn, 'theories');
           allTheories = raw.filter(t => !String(t.content || '').includes('채워질 예정')).map((t, idx) => ({ ...t, id: t.id || "T-" + idx, category: t.category || "기타", subject: t.subject || "일반" }));
         }
+        gdLate();
         // 이론 페이지(theory/<id>/)로 들어왔으면 그 이론을, 이론 목록(theory/)이면 백과사전 첫 화면을 바로 연다. 그 외에는 홈.
         const boot = window.BOOT_THEORY && allTheories.find(x => x.id === window.BOOT_THEORY);
         if (boot || window.BOOT_HUB) {
@@ -550,7 +598,7 @@
           <button type="button" class="pay-open" onclick="payOpen()">${TK()} 토큰 충전하기</button></div>
         <p class="earn-free">${ico('unlock')}<span><b>무료 맛보기</b> · 플라즈마 식각(RIE) 이론과 식각 장비 체험은 토큰 없이, 로그인만 하면 바로 볼 수 있어요</span></p>
         <div class="pay-sec"><span class="pmg-tick"><i></i>PRICE</span></div>
-        <ul class="earn-price"><li><span>심화 이론 1편</span><b>${TK()}${PRICE_HINT.theory}</b></li><li><span>장비 체험 1개</span><b>${TK()}${PRICE_HINT.lab}</b></li><li><span>이론 + 장비 묶음</span><b>${TK()}${PRICE_HINT.bundle}</b></li></ul>
+        <ul class="earn-price"><li><span>심화 이론 1편</span><b>${TK()}${PRICE_HINT.theory}</b></li><li><span>장비 체험 1개</span><b>${TK()}${PRICE_HINT.lab}</b></li><li><span>직무 체험 1개</span><b>${TK()}${PRICE_HINT.jx}</b></li><li><span>이론 + 체험 묶음</span><b>${TK()}${PRICE_HINT.bundle}</b></li></ul>
         <div class="pay-sec"><span class="pmg-tick"><i></i>GOOD TO KNOW</span></div>
         <ul class="pmg-pts pay-pts"><li>해금은 한 번이면 <b>계정에 영구</b> 적용돼요</li><li>무료 토큰은 <b>최대 30개</b>까지 모을 수 있어요. 가득 차면 출석 보상이 그만큼만 들어와요</li><li>토큰을 쓸 때는 <b>무료 토큰이 먼저</b> 쓰여요</li><li>무료 토큰은 환불 대상이 아니고, <b>해금에 쓴 토큰은 환불되지 않아요</b></li></ul>
         ${in_ ? '' : '<button type="button" class="pmg-cta" onclick="earnClose();openAcct()">구글 로그인하고 시작하기</button>'}</div>`;
@@ -743,10 +791,18 @@
     // 스크립트 전체가 끝난 뒤에 실행한다 (여기서 바로 부르면 아래쪽에서 선언되는 acct 등을 아직 못 읽어 사이트 전체가 멈춘다)
     setTimeout(() => { try { payHandleReturn(); } catch (e) {} }, 0);
 
-    // ===== 이론 정적 페이지(theory/…)에서 넘어오는 딥링크: ?theory=ID[&go=quiz|interview] =====
+    // ===== 딥링크: 이론 정적 페이지의 ?theory=ID[&go=quiz|interview], ?job= ?jx= ?lab= =====
     function handleDeepLink() {
-      const p = new URLSearchParams(location.search), id = p.get('theory'); if (!id) return;
+      const p = new URLSearchParams(location.search), id = p.get('theory');
+      const job = p.get('job'), jx = p.get('jx'), lab = p.get('lab');   // 공유·바로가기 주소
+      const rm = p.get('roadmap');   // 전공 로드맵 바로 열기 (?roadmap=1)
+      if (!id && !job && !jx && !lab && !rm) return;
       try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {}   // 주소창을 깔끔하게
+      if (rm) return navTo('view-roadmap');
+      if (job) return openCareerJob(job);
+      if (jx && EXP_JX[jx]) return jxOpen(jx);
+      if (lab && LABS[lab]) return labOpen(lab);
+      if (!id) return;
       const t = allTheories.find(x => x.id === id); if (!t) return;
       const go = p.get('go');
       if (go === 'quiz' && matchItems(allQuizData, t.title).length) return startMiniQuiz(t.title);
@@ -775,6 +831,9 @@
         stopExamTimer(); exam = null;
       }
       navIdx = i;
+      if (s && s.v === 'view-glossary' && currentViewId === 'view-glossary' && glPopSheet(s.l)) return;
+      if (s && s.v === 'view-careers' && currentViewId === 'view-careers') { learnState = { ...s.l }; csSheetSync(); return; }
+      if (s && s.v === 'view-roadmap' && currentViewId === 'view-roadmap') { learnState = { ...s.l }; rmSync(); return; }
       if (!s) { applyState('view-lobby', learnState); return; }
       learnState = { ...s.l };
       let v = s.v;
@@ -806,7 +865,7 @@
       const c = returnCtx; if (!c) return;
       const p = prevNav(); if (p && p.v === c.view) history.back(); else navTo(c.view);
     }
-    const RETURN_LABEL = { 'view-quiz': '풀던 문제로 돌아가기', 'view-interview': '풀던 면접으로 돌아가기', 'view-result': '결과로 돌아가기', 'view-exam': '시험으로 돌아가기', 'view-note': '오답 노트로 돌아가기', 'view-search': '검색 결과로 돌아가기', 'view-careers': '직무 지도로 돌아가기', 'view-flow': '한눈에 보기로 돌아가기', 'view-lab': '체험으로 돌아가기', 'view-glossary': '단어장으로 돌아가기', 'view-path': '학습 코스로 돌아가기' };
+    const RETURN_LABEL = { 'view-quiz': '풀던 문제로 돌아가기', 'view-interview': '풀던 면접으로 돌아가기', 'view-result': '결과로 돌아가기', 'view-exam': '시험으로 돌아가기', 'view-note': '오답 노트로 돌아가기', 'view-search': '검색 결과로 돌아가기', 'view-careers': '직무 지도로 돌아가기', 'view-flow': '한눈에 보기로 돌아가기', 'view-lab': '체험으로 돌아가기', 'view-glossary': '단어장으로 돌아가기', 'view-path': '학습 코스로 돌아가기', 'view-roadmap': '전공 로드맵으로 돌아가기' };
     // 이론을 읽을 때 글을 가리지 않게: 아래로 스크롤하면 숨고, 위로 올리면 다시 나타난다. ✕를 누르면 ↩ 아이콘만 남는다(다음에도 기억).
     let retMini = false; try { retMini = localStorage.getItem('semiCbtRetMini') === '1'; } catch (e) {}
     function returnMini(on) { retMini = !!on; try { localStorage.setItem('semiCbtRetMini', on ? '1' : '0'); } catch (e) {} updateReturnBtn(); }
@@ -822,7 +881,7 @@
       ly = y;
     }, { passive: true }); })();
     function applyState(viewId, state) {
-      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap'].forEach(id => document.getElementById(id).classList.add('hidden'));
       const vEl = document.getElementById(viewId); vEl.classList.remove('hidden'); currentViewId = viewId; vEl.classList.remove('view-enter'); void vEl.offsetWidth; vEl.classList.add('view-enter');
       if (viewId !== 'view-exam') stopExamTimer();
       if (viewId !== 'view-learning') returnCtx = null;
@@ -833,22 +892,47 @@
       if (viewId !== 'view-lab') labStop();
       if (viewId !== 'view-jx-run') jxStop();
       if (viewId === 'view-jx-run') enterJx(state);
-      if (viewId === 'view-jx-field' || viewId === 'view-jx-design') jxMarkProgress();
+      if (viewId === 'view-jx-field' || viewId === 'view-jx-quality' || viewId === 'view-jx-design') jxMarkProgress();
       if (!(viewId === 'view-lab' || (viewId === 'view-learning' && state && state.level === 'detail'))) { pmGateId = null; pmGateClose(); }   // 유료 화면을 떠나면 해금 팝업도 닫는다
       if (viewId === 'view-lab') enterLab();
       if (viewId === 'view-flow') enterFlow();
       if (viewId === 'view-glossary') enterGlossary();
       if (viewId === 'view-path') enterPath();
-      if (viewId !== 'view-guide') guideStop();
+      if (viewId !== 'view-guide' && !(viewId === 'view-lobby' && document.getElementById('onbM'))) guideStop();   // 홈을 다시 그리는 중에는 떠 있는 첫 방문 안내를 닫지 않는다
       if (viewId === 'view-guide') enterGuide();
       if (viewId === 'view-subjects') renderHomeSubjects();
+      if (viewId === 'view-menu') renderMenu();
+      if (viewId === 'view-roadmap') enterRoadmap(); else delete learnState.rm;
+      rmSync();
       if (viewId === 'view-search') { const si = document.getElementById('globalSearchInput'); runGlobalSearch(); setTimeout(() => si.focus(), 50); }
       if (viewId === 'view-learning') {
         document.getElementById('theorySearchInput').value = '';
-        if (state.level === 'home') renderHomeDOM(); else if (state.level === 'basic') renderBasicDOM(); else if (state.level === 'category') renderSubjectsDOM(state.category); else if (state.level === 'subject') renderTitlesDOM(state.category, state.subject); else if (state.level === 'detail') renderDetailDOM(state.theoryId);
+        if (state.level === 'home') renderHomeDOM(); else if (state.level === 'courses') renderCoursesDOM(); else if (state.level === 'basic') renderBasicDOM(); else if (state.level === 'category') renderSubjectsDOM(state.category); else if (state.level === 'subject') renderTitlesDOM(state.category, state.subject); else if (state.level === 'detail') renderDetailDOM(state.theoryId);
       } else if (viewId === 'view-note') renderNoteDOM();
-      updateReturnBtn(); applyMathRendering();
+      if (viewId !== 'view-careers') delete learnState.cj;
+      csSheetSync();
+      updateReturnBtn(); applyMathRendering(); mBarSync();
     }
+    // 폰: 하위 화면의 뒤로 버튼·제목을 상단 바에 둔다. 뒤로 버튼은 그 화면의 .back-link 를 대신 눌러 준다.
+    function mBack() { const l = document.querySelector('#' + currentViewId + ' > .back-link'); if (l) l.click(); }
+    function mBarSync() {
+      const v = currentViewId, el = document.getElementById(v), t = document.getElementById('mTitle'); if (!el || !t) return;
+      const sub = !!el.querySelector(':scope > .back-link') && v !== 'view-lab' && !(v === 'view-learning' && learnState.level === 'home');
+      const fixed = { 'view-quiz': '문제 풀이', 'view-interview': '면접 연습', 'view-exam': '모의고사' }[v];
+      const titled = sub && (!!fixed || window.scrollY > 64);
+      document.body.classList.toggle('m-sub', sub); document.body.classList.toggle('m-titled', titled);
+      if (!titled) return;
+      let txt = fixed;
+      if (!txt) {
+        const q = v === 'view-learning' && learnState.level === 'detail' ? '#learningContainer h1, #learningContainer h2' : '.page-title';
+        const crumb = v === 'view-learning' && learnState.level !== 'detail' && document.querySelector('#breadcrumbContainer > :last-child');   // 폴더 안에서는 지금 폴더 이름
+        const h = crumb || [...el.querySelectorAll(q)].find(e => e.offsetParent);
+        txt = h ? h.textContent.trim() : '';
+      }
+      if (!txt) { document.body.classList.remove('m-titled'); return; }
+      if (t.dataset.k !== txt) { t.dataset.k = txt; t.textContent = txt; }
+    }
+    window.addEventListener('scroll', mBarSync, { passive: true });
 
     // 📖 백과사전 뷰 (max-w-2xl 사이즈에 맞춘 레이아웃)
     function renderHomeDOM() {
@@ -859,11 +943,39 @@
       if (CATEGORY_TREE[ADV_CAT] || nAdv) {   // 심화 이론: 어두운 기술 문서 테마의 넓은 카드
         const btn = document.createElement('button');
         btn.className = 'adv-folder'; btn.onclick = () => navTo('view-learning', { level: 'category', category: ADV_CAT });
-        btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">⚙</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>ADVANCED<span class="pm-lk">${ico('lock')} 토큰 해금</span></span><h3>${escH(ADV_CAT)}</h3><p>장비 사용 · 레시피 설정 · 트러블슈팅 · 현장 직무 · 설계 직무. 장비 체험에 들어가기 전에 읽는 현장 가이드예요.</p></div><span class="adv-folder-n">${nAdv}편 →</span>`;
+        btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">⚙</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>ADVANCED<span class="pm-lk">${ico('lock')} 토큰 해금</span></span><h3>${escH(ADV_CAT)}</h3><p>장비 사용 · 레시피 설정 · 트러블슈팅 · 현장 직무 · 분석·품질 직무 · 설계 직무. 장비 체험에 들어가기 전에 읽는 현장 가이드예요.</p></div><span class="adv-folder-n">${nAdv}편 →</span>`;
         container.appendChild(btn);
       }
-      container.insertAdjacentHTML('beforeend', `<button onclick="fjOpen()" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl">🧭</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">처음이세요?</b> 모래에서 칩이 되기까지 8단계 여정을 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">여정 보기 →</span></button>`);
-      container.insertAdjacentHTML('beforeend', `<button onclick="glOpenView()" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl">📖</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">용어가 막히나요?</b> 반도체 용어 단어장에서 폴더별로 찾아보세요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">단어장 →</span></button>`);
+      container.insertAdjacentHTML('beforeend', `<button onclick="fjOpen()" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">🧭</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">처음이세요?</b> 모래에서 칩이 되기까지 8단계 여정을 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">여정 보기 →</span></button>`);
+      container.insertAdjacentHTML('beforeend', `<button onclick="navTo('view-learning',{level:'courses'})" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">📚</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">학습 코스</b> 뭐부터 할지 모르겠다면 순서대로 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">코스 보기 →</span></button>`);
+    }
+
+    // 학습 코스 고르기: 전체 코스와, 단원을 묶은 짧은 코스들. 고른 코스가 오늘의 학습·코스 지도에 쓰인다 (읽은 기록은 코스와 상관없이 공유).
+    const COURSES = [
+      { id: 'all', title: '전체 코스', desc: '처음부터 끝까지 한 번에 순서대로', units: null, c: '#34d399' },
+      { id: 'intro', title: '입문 코스', desc: '반도체가 뭔지부터 한눈에', units: ['intro', 'physics'], c: '#22d3ee' },
+      { id: 'device', title: '소자 코스', desc: '트랜지스터와 메모리의 원리', units: ['transistor', 'memory'], c: '#fbbf24' },
+      { id: 'process', title: '공정 코스', desc: '8대 공정을 순서대로 따라가요', units: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'], c: '#818cf8' },
+      { id: 'adv', title: '첨단 기술 코스', desc: '차세대 소자와 어드밴스드 패키징', units: ['nextdev', 'advpkg'], c: '#f472b6' }
+    ];
+    const courseDef = () => COURSES.find(c => c.id === (pathState.course || 'all')) || COURSES[0];
+    function hcStart(id) { pathState.course = id === 'all' ? '' : id; pathState.plan = null; pathOpen = null; pathSave(); ptOpen(); }
+    function renderCoursesDOM() {
+      renderBreadcrumb(); const box = document.getElementById('learningContainer'); box.className = 'flex flex-col gap-2.5'; box.innerHTML = '';
+      const units = pathBuild();
+      if (!units) {
+        if (!courseData && !courseFailed) loadCourse().then(() => { if (currentViewId === 'view-learning' && learnState.level === 'courses') renderCoursesDOM(); });
+        box.innerHTML = `<p class="hc-sub">${courseFailed && !courseData ? '학습 코스를 불러오지 못했어요.' : '학습 코스를 불러오는 중이에요…'}</p>`; return;
+      }
+      const rd = pathState.read, cur = courseDef().id;
+      box.insertAdjacentHTML('beforeend', `<div class="hc-hd"><h3>학습 코스</h3><p class="hc-sub">뭐부터 할지 모르겠다면 골라서 따라가요</p></div>`);
+      COURSES.forEach(cs => {
+        const us = cs.units ? units.filter(x => cs.units.includes(x.id)) : units, items = us.flatMap(x => x.items), N = items.length; if (!N) return;
+        const n = items.filter(x => rd[x.id]).length, m = N * 5, h = Math.floor(m / 60), r = m % 60;
+        const tm = m < 60 ? `${N}편 · 약 ${m}분` : r ? `${N}편 · 약 ${h}시간 ${r}분` : `${N}편 · 약 ${h}시간`;
+        const lb = n >= N ? '다시 보기' : n ? '이어하기' : '시작';
+        box.insertAdjacentHTML('beforeend', `<button type="button" class="crs-card${cs.id === cur ? ' cur' : ''}" style="--c:${cs.c}" onclick="hcStart('${cs.id}')"><span class="crs-top"><b>${cs.title}</b><u>${lb} →</u></span><em class="crs-d">${cs.desc}</em><span class="crs-bot"><span class="crs-m">${tm}</span><i class="crs-bar"><s style="width:${Math.round(n / N * 100)}%"></s></i><span class="crs-n">${n}/${N}</span></span></button>`);
+      });
     }
 
     // 기본 이론: 심화 이론을 뺀 분류들. 분류마다 폴더 카드 하나 (심화 이론의 폴더 카드와 같은 크기)
@@ -899,7 +1011,7 @@
         if (category === ADV_CAT) {
           const n = allTheories.filter(t => t.category === category && t.subject === sub).length, fld = !!JOB_CFG[sub], fN = fld ? jobTotal(sub) : 0;
           btn.className = 'adv-sub'; btn.onclick = () => navTo('view-learning', { level: 'subject', category: category, subject: sub });
-          btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">▣</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>FOLDER<span class="pm-lk">${fld ? '무료 · 토큰' : ico('lock') + ' 토큰 해금'}</span></span><h3>${escH(sub)}</h3><p>${fld ? JOB_CFG[sub].folder : '장비마다 개요 · 구조 · 레시피 · 트러블슈팅을 한 편에 담았어요.'}</p></div><span class="adv-folder-n">${fld ? (n ? `${n}/${fN}편 →` : '준비 중 →') : `${n}편 →`}</span>`;
+          btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">📂</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>FOLDER<span class="pm-lk">${fld ? '무료 · 토큰' : ico('lock') + ' 토큰 해금'}</span></span><h3>${escH(sub)}</h3><p>${fld ? JOB_CFG[sub].folder : '장비마다 개요 · 구조 · 레시피 · 트러블슈팅을 한 편에 담았어요.'}</p></div><span class="adv-folder-n">${fld ? (n ? `${n}/${fN}편 →` : '준비 중 →') : `${n}편 →`}</span>`;
           container.appendChild(btn); return;
         }
         btn.className = "group bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 hover:border-indigo-400 dark:hover:border-[#67e8f9] hover:shadow-md p-5 rounded-2xl text-left transition flex items-center gap-4 shadow-sm";
@@ -953,18 +1065,19 @@
       { t: '생산 흐름 읽기', d: '웨이퍼가 현장에서 움직이는 방식과 쓰는 말', items: [
         ['l', '생산 용어 (Lot · WIP · Recipe · Cycle time)', '현장 대화에 나오는 말을 한 번에 정리'],
         ['l', 'MES와 설비 상태', 'Run · Idle · Down 상태와 작업 지시의 흐름'],
-        ['l', '교대와 인수인계', '일지에 꼭 남겨야 할 내용']] },
+        ['l', 'FOUP와 웨이퍼 반송', '웨이퍼가 장비 앞까지 오는 길과 다루는 방법'],
+        ['l', '교대와 인수인계', '일지에 꼭 남겨야 할 내용'],
+        ['l', '작업 표준서(SOP)와 변경 관리', '절차를 지키는 방법과 바꿀 때의 규칙']] },
       { t: '설비 다루기', d: '장비가 돌아가는 바탕 원리와 정비의 기본', items: [
+        ['m', '서브팹과 유틸리티 기초', '장비 아래에서 가스 · 전력 · 냉각수를 대는 곳'],
         ['m', '진공과 펌프 기초', '저진공에서 고진공까지 펌프가 맡는 구간'],
         ['m', '가스 · 유량(MFC) · RF 파워 기초', '공정 조건을 만드는 세 가지 손잡이'],
-        ['m', '예방정비(PM)와 누설 점검', 'PM이 하는 일과 누설을 찾는 순서']] },
-      { t: '품질과 수율', d: '이상을 알아채고 원인을 좁히는 방법', items: [
-        ['d', 'SPC 관리도 읽기', '관리 한계와 쏠림 판정, 직접 판단해 보는 연습'],
-        ['m', 'FDC와 OCAP', '설비 데이터가 경고하는 방식과 대응 절차'],
-        ['d', '알람 대응 시나리오', '알람이 뜬 상황에서 확인 순서를 고르는 연습'],
-        ['m', '5-Why와 불량 보고서', '원인을 파고드는 질문법과 보고서 구성'],
-        ['d', '수율과 결함 밀도', '수율 모델과 결함이 수율을 깎는 방식']] }];
-    const FLD_PARTS = [{ t: '현장 기본기', from: 0, to: 3 }, { t: '설비와 품질', from: 3, to: 5 }];
+        ['m', '예방정비(PM)와 누설 점검', 'PM이 하는 일과 누설을 찾는 순서'],
+        ['m', '정비 후 복귀: 시운전과 시즈닝', '정비를 마친 장비를 생산으로 돌려보내는 순서']] },
+      { t: '이상 대응하기', d: '알람이 울린 순간의 확인 순서와 알리는 방법', items: [
+        ['m', '설비 에러 코드와 로그 읽기', '알람 뒤에 남은 기록에서 원인의 실마리를 찾는 법'],
+        ['d', '알람 대응 시나리오', '알람이 뜬 상황에서 확인 순서를 고르는 연습']] }];
+    const FLD_PARTS = [{ t: '현장 기본기', from: 0, to: 3 }, { t: '설비와 대응', from: 3, to: 5 }];
     // 심화 이론 > 설계 직무: 현장 직무와 같은 구조·같은 디자인에 보라색 테마(.fd-v)만 입혔다. 칩이 스펙에서 웨이퍼로 가는 순서대로 묶는다
     const DSN_SUB = '설계 직무';
     const DSN_MAP = [
@@ -1001,9 +1114,34 @@
       { t: '양산으로 넘기기', d: '테이프아웃 뒤에 일어나는 일', items: [
         ['m', '테이프아웃에서 포스트 실리콘 디버그까지', '칩이 돌아온 뒤 확인하고 고치는 순서']] }];
     const DSN_PARTS = [{ t: '설계 기본기', from: 0, to: 2 }, { t: '디지털 설계와 검증', from: 2, to: 4 }, { t: '물리설계와 공정 접점', from: 4, to: 7 }, { t: '아날로그와 메모리', from: 7, to: 9 }, { t: '테스트와 출하', from: 9, to: 11 }];
+    // 심화 이론 > 분석·품질 직무: 이상을 알아채고(SPC·FDC) 수율에서 확인하고 원인을 밝혀(불량 분석) 재발을 막는(5-Why) 순서로 묶었다. 청록 테마(.fd-t)
+    const QA_SUB = '분석·품질 직무';
+    const QA_MAP = [
+      { t: '분석·품질 들어서기', d: '분석·품질 직무가 하는 일과 쓰는 말', items: [
+        ['l', '반도체 분석·품질 직무 한눈에 보기', '수율 · 품질 · 불량 분석 · 신뢰성이 각각 하는 일'],
+        ['l', '품질 용어와 지표 (Cpk · DPPM · Excursion)', '품질 대화에 나오는 말을 한 번에 정리']] },
+      { t: '숫자 읽는 기초', d: '숫자를 믿고 읽기 위한 통계와 측정의 기본', items: [
+        ['l', '품질 통계 기초 (평균 · 산포 · 정규분포)', '관리도와 Cpk 밑에 깔린 통계를 짧게 복습'],
+        ['m', '측정을 믿는 법 (Gauge R&R)', '측정값의 흔들림이 공정 탓인지 측정 탓인지 가리는 방법']] },
+      { t: '이상 알아채기', d: '평소와 다른 점을 숫자로 먼저 잡는 방법', items: [
+        ['d', 'SPC 관리도 읽기', '관리 한계와 쏠림 판정, 직접 판단해 보는 연습'],
+        ['m', 'FDC와 OCAP', '설비 데이터가 경고하는 방식과 대응 절차']] },
+      { t: '이상 다루기', d: '이상이 보인 뒤 로트를 어떻게 잡고 처리하는지', items: [
+        ['m', 'Excursion 대응: Hold · 영향 범위 · 처분', '이상 로트를 잡고, 퍼진 범위를 찾고, 처리 방법을 정하는 순서']] },
+      { t: '수율 읽기', d: '어디서 얼마나 잃었는지 숫자와 맵으로 보는 방법', items: [
+        ['d', '수율과 결함 밀도', '수율 모델과 결함이 수율을 깎는 방식'],
+        ['d', '공통점 분석: 어느 장비가 범인인가', '불량 로트의 이력에서 겹치는 장비를 찾는 방법']] },
+      { t: '원인 찾기', d: '불량 칩을 들여다보고 원인을 밝혀 기록하는 방법', items: [
+        ['d', '불량 분석: 맵에서 단면까지', '맵에서 SEM · FIB · EDS로 좁혀 들어가는 순서'],
+        ['m', '5-Why와 불량 보고서', '원인을 파고드는 질문법과 보고서 구성'],
+        ['m', '고객 불량 대응: RMA와 8D 보고서', '고객이 돌려보낸 불량품을 분석하고 답하는 순서']] },
+      { t: '오래 써도 괜찮은지', d: '시간이 지나면서 생기는 열화를 미리 확인하는 방법', items: [
+        ['m', '신뢰성 시험과 열화 (BTI · HCI · TDDB)', '가속 시험으로 수명을 미리 확인하는 방법']] }];
+    const QA_PARTS = [{ t: '품질 기본기', from: 0, to: 2 }, { t: '이상 알아채고 다루기', from: 2, to: 4 }, { t: '수율과 원인 분석', from: 4, to: 6 }, { t: '신뢰성', from: 6, to: 7 }];
     // 직무 폴더마다 다른 것만 모아 둔다 (지도 · 부 구분 · 테마 · 문구). 그리는 코드는 모두 같다
     const JOB_CFG = {
-      [FLD_SUB]: { map: FLD_MAP, parts: FLD_PARTS, cls: 'fd-o', tick: 'ON SITE · FIELD GUIDE', flow: '현장의 하루 흐름 순서대로 읽어 보세요', intro: '생산 · 설비 현장에서 바로 쓰는 지식을 출근부터 퇴근까지의 하루 흐름 순서로 묶었어요. 위에서부터 차례대로 읽으면 현장 면접과 입사 첫 달에 필요한 말과 판단 기준이 잡혀요.', folder: '안전 · 생산 용어 · 설비 · 품질까지, 현장의 하루 흐름 순서로 담았어요.' },
+      [FLD_SUB]: { map: FLD_MAP, parts: FLD_PARTS, cls: 'fd-o', tick: 'ON SITE · FIELD GUIDE', flow: '현장의 하루 흐름 순서대로 읽어 보세요', intro: '생산 · 설비 현장에서 바로 쓰는 지식을 출근부터 퇴근까지의 하루 흐름 순서로 묶었어요. 위에서부터 차례대로 읽으면 현장 면접과 입사 첫 달에 필요한 말과 판단 기준이 잡혀요.', folder: '안전 · 생산 용어 · 설비 · 알람 대응까지, 현장의 하루 흐름 순서로 담았어요.' },
+      [QA_SUB]: { map: QA_MAP, parts: QA_PARTS, cls: 'fd-t', tick: 'QUALITY · ANALYSIS GUIDE', flow: '이상을 알아채고 원인을 밝히는 순서대로 읽어 보세요', intro: '수율 · 품질 · 불량 분석에서 쓰는 지식을 이상 신호에서 재발 방지까지의 흐름 순서로 묶었어요. 위에서부터 차례대로 읽으면 분석·품질 직무 면접과 입사 첫 달에 필요한 말과 판단 기준이 잡혀요.', folder: '이상 신호 · 수율 · 불량 분석 · 재발 방지까지, 원인을 찾는 순서대로 담았어요.' },
       [DSN_SUB]: { map: DSN_MAP, parts: DSN_PARTS, cls: 'fd-v', tick: 'DESIGN · CHIP GUIDE', flow: '칩이 만들어지는 설계 흐름 순서대로 읽어 보세요', intro: '칩 설계에서 쓰는 지식을 스펙에서 테이프아웃까지의 흐름 순서로 묶었어요. 위에서부터 차례대로 읽으면 설계 직무 면접과 입사 첫 달에 필요한 말과 판단 기준이 잡혀요.', folder: '설계 흐름 · 디지털 · 검증 · 물리설계 · 아날로그 · 테스트까지, 설계 순서대로 담았어요.' }
     };
     const jobTotal = (sub) => JOB_CFG[sub].map.reduce((a, g) => a + g.items.length, 0);
@@ -1052,10 +1190,14 @@
         { t: '이온 주입', d: '불순물을 넣어 전기가 통하는 영역을 만들어요', labs: [['ion', 'ION', '이온 주입 장비']] }] },
       { n: 2, c: 'cm-c2', t: '막 쌓고 배선 잇기', steps: [
         { t: '박막 증착', d: '절연막·반도체막을 얇게 쌓아요', labs: [['lpcvd', 'LPCVD', 'LPCVD 장비'], ['pecvd', 'PECVD', 'PECVD 장비'], ['ald', 'ALD', 'ALD 장비']] },
-        { t: '금속 배선', d: '금속막을 입혀 회로를 이어요', labs: [['pvd', 'PVD', 'PVD 장비']] },
+        { t: '금속 배선', d: '금속막을 입혀 회로를 이어요', labs: [['pvd', 'PVD', 'PVD 장비'], ['ecp', 'ECP', 'ECP 장비']] },
         { t: '평탄화', d: '울퉁불퉁한 표면을 평평하게 갈아요', labs: [['cmp', 'CMP', 'CMP 장비']] }] },
       { n: 3, c: 'cm-c3', t: '검사', steps: [
-        { t: '계측', d: '만든 패턴이 설계대로인지 재요', labs: [['met', 'SEM', 'CD-SEM 계측 장비']] }] }];
+        { t: '계측', d: '만든 패턴이 설계대로인지 재요', labs: [['met', 'SEM', 'CD-SEM 계측 장비']] },
+        { t: '결함 검사', d: '입자와 패턴 이상을 찾아 정체를 확인해요', labs: [['insp', 'INSP', '결함 검사 장비']] },
+        { t: '웨이퍼 테스트', d: '칩마다 전기를 넣어 합격과 불량을 가려요', labs: [['probe', 'EDS', '프로버·테스터']] }] },
+      { n: 4, c: 'cm-c4', t: '패키징', steps: [
+        { t: '칩 접합', d: '얇은 칩을 열과 압력으로 이어 쌓아요', labs: [['tcb', 'TCB', 'TC 본더']] }] }];
     function renderAdvRoadmap(list, container) {
       const byLab = {}; list.forEach((t) => { if (t.lab) byLab[t.lab] = t; });
       const pad = (n) => String(n).padStart(2, '0');
@@ -1114,6 +1256,7 @@
     // 그림은 사람이 만든 SVG 라서 AI 가 쓰는 글과 달리 틀릴 일이 없다. 새 그림은 DIAGRAMS 에 항목을 추가하고, scripts/generate_all.py 의 DIAGRAMS 목록에도 같은 id 를 적는다.
     const DG_RE = /^[ \t]*\{\{\s*diagram:([a-z0-9-]+)(?:\|([^}\n]*))?\}\}[ \t]*$/gm;
     const PR_RE = /^[ \t]*\{\{\s*practice:([a-z0-9-]+)(?:\|([^}\n]*))?\}\}[ \t]*$/gm;   // 집중 연습 글의 체험 칸
+    const TRY_RE = /^[ \t]*\{\{\s*try:(lab|jx):([a-z0-9-]+)\|([^|}\n]+)(?:\|([^}\n]*))?\}\}[ \t]*$/gm;   // 이론 글 속 '직접 해 보기' 버튼 (장비 체험 또는 직무 체험으로 바로가기)
     // 용어 풀이·접는 설명: 비전문가가 모를 말이나 본문에 넣기엔 애매한 곁가지 설명을 눌러서 보게 한다.
     //   문장 속 어디서나  {{term:용어|풀이}}   /   한 줄로  {{toggle:제목|내용}}
     const TERM_RE = /\{\{\s*term:([^|}\n]+)\|([^}\n]+)\}\}/g, TOGGLE_RE = /^[ \t]*\{\{\s*toggle:([^|}\n]+)\|([^}\n]+)\}\}[ \t]*$/gm;
@@ -1123,7 +1266,11 @@
       hideThTip();
       tip = document.createElement('div'); tip.id = 'thTip'; tip.className = 'th-tip'; tip.setAttribute('role', 'tooltip'); tip._for = btn;
       const h = document.createElement('b'); h.textContent = btn.textContent; const p = document.createElement('span'); p.textContent = btn.dataset.def || '';
-      tip.append(h, p); document.body.appendChild(tip); btn.setAttribute('aria-expanded', 'true');
+      tip.append(h, p);
+      const gi = btn.dataset.gl != null ? +btn.dataset.gl : glFind(btn.textContent);
+      if (btn.dataset.gl != null && glData) p.textContent = glData.terms[gi].d;
+      if (gi >= 0) { const go = document.createElement('button'); go.type = 'button'; go.className = 'th-tip-go'; go.textContent = '단어장에서 보기 →'; go.onclick = (e) => { e.stopPropagation(); glFromTheory(gi); }; tip.append(go); }
+      document.body.appendChild(tip); btn.setAttribute('aria-expanded', 'true');
       const r = btn.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
       let top = r.bottom + 8; if (top + hgt > innerHeight - 8 && r.top - hgt - 8 > 8) top = r.top - hgt - 8;
       tip.style.top = Math.max(8, top) + 'px'; tip.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
@@ -1865,6 +2012,111 @@
             ${dgT(240, 30, '전원 (VDD)', 'dg-sub', 'start')}${dgT(240, 278, '접지 (0 V)', 'dg-sub', 'start')}
             ${dgT(20, 138, '입력 A', 'dg-sub', 'start')}${dgT(20, 172, '= ' + a, 'dg-volt', 'start')}${dgT(308, 138, '출력 Y', 'dg-sub', 'start')}${dgT(308, 172, '= ' + (1 - a), 'dg-volt', 'start')}
             ${dgT(200, 314, s.q, 'dg-volt')}`, '0 0 400 324');
+        }
+      },
+      // ---------- CMOS 인버터를 8대 공정으로 한 층씩 쌓기 (옆에서 본 단면) ----------
+      'cmos-build': {
+        title: 'CMOS 인버터가 만들어지는 순서',
+        states: [
+          { id: 'wafer', label: '① 웨이퍼', k: 0, used: [0], q: '바탕은 아무것도 없는 p형 실리콘 판',
+            desc: '출발점은 불순물을 조금 섞은 p형 실리콘 웨이퍼다. 표면은 거울처럼 매끈하고 아직 회로는 없다. 여기에 NMOS와 PMOS 한 쌍을 나란히 만들어 인버터 하나를 완성해 볼 것이다.' },
+          { id: 'sti', label: '② 소자 분리', k: 1, used: [1, 2, 3, 4], q: '트랜지스터 사이에 절연 벽(STI) 세우기',
+            desc: '산화막과 질화막을 입히고, 포토로 틀을 만들고, 식각으로 얕은 홈을 판 뒤, 홈을 절연막으로 채워 평평하게 간다. 이 절연 벽(STI)이 트랜지스터끼리 전기가 새지 않게 막아 준다. 벽 사이의 섬이 트랜지스터가 들어설 자리(활성 영역)다.' },
+          { id: 'well', label: '③ 웰', k: 2, used: [2, 4], q: 'PMOS 자리만 n형으로 바꾸기',
+            desc: '기판은 p형이어서 NMOS는 그대로 만들 수 있지만, PMOS는 n형 바닥이 필요하다. 포토로 PMOS 자리만 열어 두고 이온 주입으로 n형 영역(n-well)을 만든다. 열처리로 불순물을 퍼뜨려 깊고 고르게 자리 잡게 한다.' },
+          { id: 'gate', label: '④ 게이트', k: 3, used: [1, 4, 2, 3], q: '얇은 산화막 위에 게이트 올리기',
+            desc: '먼저 열산화로 아주 얇은 게이트 산화막을 키운다. 그 위에 폴리실리콘을 증착하고, 포토와 식각으로 게이트 모양만 남긴다. 두 트랜지스터의 게이트는 입력(Vin)을 받는 스위치 손잡이가 된다.' },
+          { id: 'sd', label: '⑤ 소스·드레인', k: 4, used: [2, 4], q: '게이트 양옆에 전류가 드나드는 문 만들기',
+            desc: '포토로 NMOS 쪽만 열고 n형 불순물(인·비소)을 박아 n+ 소스·드레인을 만든다. 다음엔 PMOS 쪽만 열고 p형 불순물(붕소)로 p+ 소스·드레인을 만든다. 게이트가 가린 바로 아래는 불순물이 닿지 않아 채널 자리로 남는다. 이후 열처리로 결정 손상을 고친다.' },
+          { id: 'ct', label: '⑥ 콘택', k: 5, used: [4, 2, 3], q: '절연막을 덮고 구멍을 뚫어 금속 기둥 세우기',
+            desc: '트랜지스터 전체를 절연막으로 덮은 뒤, 소스·드레인과 게이트 위에 포토와 식각으로 가는 구멍을 뚫는다. 구멍을 텅스텐으로 채우고 CMP로 평평하게 갈면 위쪽 배선과 닿는 금속 기둥(콘택)이 된다.' },
+          { id: 'wire', label: '⑦ 배선', k: 6, used: [5, 2, 3, 4], q: '금속선으로 NMOS와 PMOS를 인버터로 묶기',
+            desc: '금속 1층에서 NMOS 소스는 접지(GND)로, PMOS 소스는 전원(VDD)으로, 두 드레인은 서로 이어 출력(Vout)으로 묶는다. 두 게이트는 위층(금속 2층)으로 올라가 입력(Vin) 하나로 합친다. 이렇게 이어야 비로소 회로(인버터)가 된다.' },
+          { id: 'test', label: '⑧ 검사·포장', k: 7, used: [6, 7], q: '웨이퍼째 검사한 뒤 잘라서 포장',
+            desc: '웨이퍼에는 같은 칩이 수백~수천 개 찍혀 있다. EDS에서 프로브 카드의 바늘을 칩의 패드에 대 전기 신호를 넣고 합격·불량을 가린다. 이후 합격한 칩만 잘라 포장(패키징)해 외부와 연결되는 부품으로 만든다.' }
+        ],
+        svg(s) {
+          const k = s.k, S = 190;
+          const R = (x, y, w, h, c, st, ex = '') => st <= k ? `<rect class="${c}${st === k && k < 7 ? ' dg-new' : ''}" x="${x}" y="${y}" width="${w}" height="${h}" ${ex}/>` : '';
+          const L = (st, x, y, t, c = 'dg-sub') => st === k ? dgT(x, y, t, c) : '';
+          const Lk = (from, x, y, t, c = 'dg-sub') => k >= from ? dgT(x, y, t, c) : '';
+          const NF = 'style="fill:#60a5fa;fill-opacity:.62"', PF = 'style="fill:#f87171;fill-opacity:.55"', WF = 'style="fill:#64748b;fill-opacity:.9"', GF = 'style="fill:#fb923c;fill-opacity:.6"';
+          const ILD = 'style="fill:#a78bfa;fill-opacity:.12"', MF = 'style="fill:#fbbf24;fill-opacity:.8"';
+          const gx = [102, 266], cx = [79, 117, 155, 244, 281, 318];
+          let o = '';
+          o += R(20, S, 360, 62, 'dg-si', 0);
+          o += R(200, S, 162, 48, 'dg-n', 2, 'style="fill-opacity:.3"');
+          o += [22, 188, 350].map(x => R(x, S, 24, 26, 'dg-ox', 1, 'style="fill-opacity:.55"')).join('');
+          o += R(52, S, 54, 14, '', 4, NF) + R(128, S, 54, 14, '', 4, NF) + R(218, S, 52, 14, '', 4, PF) + R(292, S, 52, 14, '', 4, PF);
+          o += gx.map(x => R(x, S - 4, 30, 4, 'dg-ox', 3, 'style="fill-opacity:.95"') + R(x, S - 22, 30, 18, '', 3, GF)).join('');
+          o += R(20, S - 60, 360, 60, '', 5, ILD);
+          o += cx.map((x, i) => (i === 1 || i === 4) ? R(x - 5, S - 60, 10, 38, '', 5, WF) : R(x - 5, S - 60, 10, 60, '', 5, WF)).join('');
+          o += R(20, S - 108, 360, 48, '', 6, ILD);
+          o += R(64, S - 72, 30, 12, '', 6, MF) + R(105, S - 72, 24, 12, '', 6, MF) + R(143, S - 72, 113, 12, '', 6, MF) + R(269, S - 72, 24, 12, '', 6, MF) + R(303, S - 72, 30, 12, '', 6, MF);
+          o += R(112, S - 90, 10, 18, '', 6, WF) + R(276, S - 90, 10, 18, '', 6, WF) + R(105, S - 102, 188, 12, '', 6, MF);
+          if (k < 5) o += `<rect x="20" y="82" width="360" height="${S - 82 - (k >= 3 ? 24 : 2)}" rx="4" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="4 5"/>`;   // 앞으로 막과 배선이 쌓일 빈 자리
+          // 이름표
+          o += L(0, 200, S + 34, 'p형 실리콘 웨이퍼');
+          o += Lk(2, 281, S + 36, 'n-well', 'dg-sub') + (k >= 1 ? dgT(110, S + 48, 'p형 기판', 'dg-sub') : '');
+          o += L(1, 34, S - 8, 'STI') + L(1, 200, S - 8, 'STI') + L(1, 362, S - 8, 'STI');
+          o += L(3, 117, S - 28, '게이트') + L(3, 281, S - 28, '게이트');
+          o += (k >= 4 && k < 6 ? dgT(79, S + 11, 'n+', 'dg-sub') + dgT(155, S + 11, 'n+', 'dg-sub') + dgT(244, S + 11, 'p+', 'dg-sub') + dgT(318, S + 11, 'p+', 'dg-sub') : '');
+          o += L(4, 79, S + 30, '소스') + L(4, 155, S + 30, '드레인') + L(4, 244, S + 30, '드레인') + L(4, 318, S + 30, '소스');
+          o += L(4, 117, S - 8, 'NMOS') + L(4, 281, S - 8, 'PMOS');
+          o += L(5, 200, S - 66, '텅스텐 콘택', 'dg-volt');
+          o += (k < 5 ? dgT(200, 130, k < 3 ? '위쪽은 아직 비어 있다' : '이 위에 절연막과 배선이 쌓일 자리', 'dg-sub') : '');
+          o += (k >= 6 ? dgT(79, S - 78, 'GND') + dgT(200, S - 78, 'Vout', 'dg-volt') + dgT(318, S - 78, 'VDD') : '') + (k === 6 ? dgT(199, S - 114, 'Vin', 'dg-volt') : '');
+          if (k === 7) {
+            o += `<rect class="dg-fsub" x="140" y="36" width="120" height="16" rx="3"/>${dgT(200, 48, '프로브 카드', 'dg-sub')}<path class="dg-line" d="M199 52 V${S - 102}"/><path d="M199 ${S - 100} l-4 -8 h8 Z" fill="currentColor"/>${dgT(270, 48, 'EDS', 'dg-volt', 'start')}${dgT(330, 64, '합격', 'dg-on')}`;
+          }
+          // 이 단계에서 쓰인 8대 공정
+          const nm = ['웨이퍼', '산화', '포토', '식각', '증착·주입', '배선', 'EDS', '패키징'], w = [44, 40, 40, 40, 58, 40, 40, 48];
+          let x = (400 - (w.reduce((a, b) => a + b, 0) + 35)) / 2, chips = '';
+          nm.forEach((n, i) => {
+            const on = s.used.includes(i);
+            chips += `<g opacity="${on ? 1 : .42}"><rect x="${x.toFixed(1)}" y="262" width="${w[i]}" height="18" rx="9" style="${on ? 'fill:#22d3ee;fill-opacity:.25;stroke:#22d3ee' : 'fill:currentColor;fill-opacity:.07;stroke:none'}"/>${dgT((x + w[i] / 2).toFixed(1), 274.5, n, '').replace('class="dg-t "', `class="dg-t" style="font-size:10px;${on ? 'font-weight:700' : ''}"`)}</g>`;
+            x += w[i] + 5;
+          });
+          return dgSvg('CMOS 인버터 단면: ' + s.label, o + chips + dgT(200, 296, s.q, 'dg-volt').replace('<text ', '<text data-fit-done="1" style="font-size:12.5px" '), '0 28 400 276');
+        }
+      },
+      // ---------- 같은 인버터를 위에서 본 모습: 마스크 한 장이 층 하나 ----------
+      'cmos-topview': {
+        title: '위에서 본 CMOS 인버터: 마스크 한 장 = 층 하나',
+        states: [
+          { id: 'act', label: '① 활성 영역', k: 0, q: '마스크 1: 트랜지스터가 들어설 섬 정하기',
+            desc: '위에서 보면 트랜지스터가 놓일 자리는 절연 벽(STI)에 둘러싸인 가로 띠 두 개다. 위쪽이 PMOS 자리, 아래쪽이 NMOS 자리다. 이 모양은 첫 번째 포토 마스크에 그려져 있다.' },
+          { id: 'well', label: '② n-well', k: 1, q: '마스크 2: PMOS 쪽을 n형 바닥으로 지정',
+            desc: '위쪽 절반을 열어 n형 웰을 만든다. 마스크의 파란 영역만 이온이 들어가고 나머지는 감광막이 막는다.' },
+          { id: 'poly', label: '③ 게이트', k: 2, q: '마스크 3: 두 띠를 세로로 가로지르는 게이트',
+            desc: '세로로 선 폴리실리콘 한 줄이 두 띠를 가로지른다. 게이트가 활성 영역을 가로지르는 자리가 곧 트랜지스터의 채널 자리다. 이 선의 폭이 채널 길이이고, 미세화는 이 폭을 줄이는 일이다.' },
+          { id: 'sd', label: '④ 소스·드레인', k: 3, q: '마스크 4·5: 게이트 양옆에만 불순물 주입',
+            desc: '게이트가 막아 준 덕분에 게이트 양옆의 띠에만 불순물이 들어간다. 위쪽은 p+(빨강), 아래쪽은 n+(파랑)이다. 게이트가 마스크 역할도 하므로 소스·드레인이 게이트에 자동으로 맞춰진다(자기 정렬).' },
+          { id: 'ct', label: '⑤ 콘택', k: 4, q: '마스크 6: 위층과 닿을 구멍의 위치',
+            desc: '소스·드레인 4곳과 게이트 1곳에 작은 사각형 구멍이 뚫린다. 이 구멍이 텅스텐으로 채워져 금속 배선과 닿는다.' },
+          { id: 'm1', label: '⑥ 금속 1', k: 5, q: '마스크 7: 선을 그어 회로 완성',
+            desc: '위쪽 소스는 전원(VDD), 아래쪽 소스는 접지(GND)로, 두 드레인은 세로선으로 이어 출력(Vout)이 된다. 게이트는 입력(Vin) 선과 닿는다. 마스크를 한 장씩 쌓아 올린 결과가 인버터 한 개다.' }
+        ],
+        svg(s) {
+          const k = s.k;
+          const R = (x, y, w, h, c, st, ex = '') => st <= k ? `<rect class="${c}${st === k ? ' dg-new' : ''}" x="${x}" y="${y}" width="${w}" height="${h}" ${ex}/>` : '';
+          const NF = 'style="fill:#60a5fa;fill-opacity:.6"', PF = 'style="fill:#f87171;fill-opacity:.55"', WF = 'style="fill:#64748b;fill-opacity:.95"', GF = 'style="fill:#fb923c;fill-opacity:.65"', MF = 'style="fill:#fbbf24;fill-opacity:.7"';
+          let o = '';
+          o += `<rect class="dg-fsub" x="40" y="30" width="320" height="226" rx="6"/>`;
+          o += R(40, 30, 320, 112, 'dg-n', 1, 'style="fill-opacity:.22"');
+          o += R(70, 62, 260, 40, 'dg-si', 0, 'style="fill-opacity:.55"') + R(70, 176, 260, 40, 'dg-si', 0, 'style="fill-opacity:.55"');
+          o += R(70, 62, 120, 40, '', 3, PF) + R(210, 62, 120, 40, '', 3, PF) + R(70, 176, 120, 40, '', 3, NF) + R(210, 176, 120, 40, '', 3, NF);
+          o += R(190, 44, 20, 186, '', 2, GF);
+          o += [[100, 82], [300, 82], [100, 196], [300, 196]].map(([x, y]) => R(x - 6, y - 6, 12, 12, '', 4, WF)).join('') + R(194, 130, 12, 12, '', 4, WF);
+          o += R(60, 40, 280, 12, '', 5, MF) + R(94, 40, 12, 52, '', 5, MF) + R(60, 222, 280, 12, '', 5, MF) + R(94, 186, 12, 48, '', 5, MF);
+          o += R(294, 76, 12, 126, '', 5, MF) + R(150, 124, 56, 24, '', 5, MF);
+          const t = (st, x, y, a, c) => st <= k ? dgT(x, y, a, c || 'dg-sub') : '';
+          o += t(0, 380, 86, 'PMOS', 'dg-sub').replace('text-anchor="middle"', 'text-anchor="end"') + t(0, 380, 200, 'NMOS', 'dg-sub').replace('text-anchor="middle"', 'text-anchor="end"');
+          o += t(1, 60, 128, 'n-well', 'dg-sub').replace('text-anchor="middle"', 'text-anchor="start"');
+          o += (k >= 2 && k < 5 ? t(2, 200, 244, '게이트', 'dg-volt') : '');
+          o += (k >= 3 ? dgT(130, 90, 'p+', 'dg-sub') + dgT(270, 90, 'p+', 'dg-sub') + dgT(130, 204, 'n+', 'dg-sub') + dgT(270, 204, 'n+', 'dg-sub') : '');
+          o += t(5, 60, 34, 'VDD', 'dg-volt').replace('text-anchor="middle"', 'text-anchor="start"') + t(5, 60, 252, 'GND', 'dg-volt').replace('text-anchor="middle"', 'text-anchor="start"') + t(5, 330, 144, 'Vout', 'dg-volt') + t(5, 128, 142, 'Vin', 'dg-volt');
+          return dgSvg('위에서 본 CMOS 인버터: ' + s.label, o + dgT(200, 276, s.q, 'dg-volt').replace('<text ', '<text data-fit-done="1" style="font-size:12.5px" '), '0 14 400 276');
         }
       },
       'memory-compare': {
@@ -4059,6 +4311,1395 @@
           o += dgArrow(100, 150, 140, 150) + dgArrow(180, 150, 140, 150) + pvdTx(140, 142, '압축 응력', { a: 'middle', st: 'font-size:10px;opacity:.9;font-weight:700' });
           o += pvdTx(200, 226, '막 속 응력이 접착력보다 크면 가장자리부터 벗겨진다', { a: 'middle', st: 'font-size:10px;opacity:.85' });
           return dgSvg('불량 단면: ' + s.label, o, '0 80 400 168');
+        }
+      },
+    });
+
+    // ===== ECP(구리 전해도금) 장비 사용 가이드 전용 그림: 원리·다마신 흐름·장비 배치·도금 셀 단면·슈퍼필링·전류 파형·단자 효과·약액 순환·불량 =====
+    // ===== ECP 가이드용 그림 (pvd* 도우미를 같이 쓴다) =====
+    const ecDefs = (p) => pvdDefs(p) + `<defs>
+      <linearGradient id="${p}Sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".16"/><stop offset="1" stop-color="#2563eb" stop-opacity=".28"/></linearGradient>
+      <linearGradient id="${p}Ox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity=".38"/><stop offset="1" stop-color="#2dd4bf" stop-opacity=".26"/></linearGradient>
+    </defs>`;
+    const ecC = (x, y, r, fill, o = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" opacity="${o}"/>`;
+    const ecB = (x, y, t, c) => pvdTx(x, y, t, { a: 'middle', st: 'font-size:10px;font-weight:700;opacity:1' + (c ? ';fill:' + c : '') });
+    const ecS = (x, y, t, a = 'middle') => pvdTx(x, y, t, { a, st: 'font-size:9.5px;opacity:.78' });
+    const ecIon = (x, y) => `<circle cx="${x}" cy="${y}" r="6.2" fill="rgba(245,158,11,.2)" stroke="#f59e0b" stroke-width="1.5"/><text class="dg-t dg-lb" x="${x}" y="${y + 3}" text-anchor="middle" style="font-size:8px;fill:#f59e0b;font-weight:800">2+</text>`;
+    /* 홈(트렌치) 단면 하나: x 왼쪽 위 모서리, top 표면 높이, w 폭, d 깊이, f(u) = 깊이 u(0 입구~1 바닥)에서 한쪽 옆벽에 쌓인 두께, b = 바닥에서 차오른 높이, over = 표면 위 두께, mound = 홈 위 솟음 */
+    function ecTrench(p, x, top, w, d, o) {
+      const L = x - (o.pad || 26), R = x + w + (o.pad || 26), base = top + d, f = o.side || (() => 0), b = Math.min(d, o.bottom || 0), over = o.over || 0, m = o.mound || 0;
+      let s = `<path d="M${L} ${top} H${x} V${base} H${x + w} V${top} H${R} V${base + 20} H${L} Z" style="fill:url(#${p}Ox);stroke:currentColor;stroke-opacity:.55"/>`;
+      // 시드
+      s += `<path d="M${L} ${top} H${x} V${base} H${x + w} V${top} H${R}" fill="none" stroke="#b45309" stroke-width="2.2"/>`;
+      if (o.full) {
+        s += `<path d="M${L} ${top - over} H${x - 6} C${x + w * .2} ${top - over - m} ${x + w * .8} ${top - over - m} ${x + w + 6} ${top - over} H${R} V${top} H${x + w} V${base} H${x} V${top} H${L} Z" style="fill:url(#${p}Cu)"/>`;
+      } else {
+        const N = 10, pts = [], rpts = [], hb = base - b;
+        for (let i = 0; i <= N; i++) { const u = i / N, y = top + (hb - top) * u, t = Math.min(w / 2, f((y - top) / d)); pts.push(`${(x + t).toFixed(1)} ${y.toFixed(1)}`); rpts.unshift(`${(x + w - t).toFixed(1)} ${y.toFixed(1)}`); }
+        s += `<path d="M${L} ${top - over} H${x - 2} L${pts.join(' L')} L${rpts.join(' L')} L${x + w + 2} ${top - over} H${R} V${top} H${x + w} V${base} H${x} V${top} H${L} Z" style="fill:url(#${p}Cu)"/>`;
+      }
+      return s;
+    }
+
+    Object.assign(DIAGRAMS, {
+      // ---------- 1. 전해도금 원리 ----------
+      'ecp-principle': {
+        title: '전해도금: 구리 이온이 전자를 받아 쌓인다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 회로', desc: '황산구리 약액 속에 웨이퍼와 구리 양극을 마주 놓고 전원을 연결한다. 웨이퍼가 음극, 구리가 양극이다. 전자는 도선으로, 이온은 약액으로 움직여 회로가 이어진다. 진공도 플라즈마도 필요 없다.' },
+          { id: 'anode', label: '① 양극', focus: ['an'], desc: '양극에서는 구리가 전자를 내놓고 Cu²⁺ 이온이 되어 녹아 나온다. 석출로 줄어든 이온을 이렇게 보충한다. 녹지 않는 양극을 쓰는 장비는 구리를 약액에 따로 넣어 준다.' },
+          { id: 'ion', label: '② 이온 이동', focus: ['ion'], desc: 'Cu²⁺ 이온은 전기장과 약액의 흐름, 확산을 타고 웨이퍼 쪽으로 간다. 웨이퍼 바로 앞의 얇은 층에서는 확산이 공급을 맡는다. 그래서 흐름과 회전이 도금 속도의 한계를 정한다.' },
+          { id: 'cath', label: '③ 석출', focus: ['ca'], desc: '웨이퍼 표면에 닿은 Cu²⁺는 전자 2개를 받아 금속 구리가 된다. 흘린 전하량이 많을수록 구리가 많이 쌓인다. 전자는 얇은 시드층을 타고 가장자리에서 중심으로 흐른다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('ec1');
+          o += `<path d="M62 62 V232 Q62 244 74 244 H286 Q298 244 298 232 V62" fill="url(#ec1Sol)" stroke="currentColor" stroke-opacity=".6" stroke-width="1.6"/>`;
+          o += pvdG(f, ['ca'], pvdR(92, 74, 176, 11, 'url(#ec1Si)') + pvdR(92, 85, 176, 4, '#b45309', { sw: .5 }) + pvdR(92, 89, 176, 5, 'url(#ec1Cu)', { sw: .5 }) + ecB(180, 68, '웨이퍼 = 음극 (−)') + ecS(180, 108, '시드 위에 구리가 자란다')
+            + (hot(['ca']) ? [120, 180, 240].map(x => dgArrow(x, 126, x, 100)).join('') : ''));
+          o += pvdG(f, ['an'], pvdR(92, 214, 176, 18, 'url(#ec1Cu)') + ecB(180, 227, '구리 양극 (+)', '#1f2937') + (hot(['an']) ? [130, 180, 230].map(x => dgArrow(x, 210, x, 188)).join('') : ecS(180, 207, '구리가 녹아 나온다')));
+          o += pvdG(f, ['ion'], [[112, 140], [150, 176], [188, 134], [224, 168], [252, 142], [128, 190], [206, 188]].map(([x, y]) => ecIon(x, y)).join('') + [96, 138, 238, 268].map(x => (hot(['ion']) ? dgFlow(`M${x} 196 V120`) : '')).join('') + ecS(180, 158, 'Cu²⁺ 구리 이온'));
+          // 전원과 도선
+          o += pvdG(f, ['ca', 'an'], pvdR(326, 118, 52, 56, 'rgba(245,158,11,.18)', { rx: 7, so: .85 }) + ecB(352, 142, '전원') + ecS(352, 158, 'DC') + pvdL('M268 79 H352 V118', { c: '#38bdf8', sw: 2, so: .95 }) + pvdL('M268 223 H352 V174', { c: '#f87171', sw: 2, so: .95 })
+            + ecB(342, 110, '−', '#38bdf8') + ecB(342, 188, '+', '#f87171') + dgArrow(352, 108, 352, 92) + ecS(376, 74, 'e⁻') );
+          o += pvdTx(180, 264, hot(['an']) ? 'Cu → Cu²⁺ + 2e⁻' : hot(['ca']) ? 'Cu²⁺ + 2e⁻ → Cu' : '황산구리 약액', { a: 'middle', st: 'font-size:11px;font-weight:800;opacity:1' });
+          return dgSvg('전해도금 원리: ' + s.label, o, '0 48 400 226');
+        }
+      },
+      // ---------- 2. 듀얼 다마신 흐름 ----------
+      'ecp-flow': {
+        title: '구리 듀얼 다마신 흐름',
+        wide: true,
+        states: [
+          { id: 'etch', label: '① 홈 파기', desc: '절연막에 아래층과 이어지는 비아(좁은 구멍)와 배선이 될 트렌치(넓은 홈)를 판다. 두 모양을 이어서 파고 한 번에 채우기 때문에 듀얼 다마신이라 부른다.' },
+          { id: 'seed', label: '② 배리어·시드', desc: '구리가 절연막으로 번지지 않도록 배리어(Ta/TaN 계열)를 입히고, 그 위에 전류가 흐를 얇은 구리 시드를 PVD로 입힌다. 시드가 끊긴 곳은 도금이 자라지 못한다.' },
+          { id: 'plate', label: '③ 전해도금', desc: '약액 속에서 전류를 흘려 비아와 트렌치를 바닥부터 채우고, 표면 위로 오버버든을 더 쌓는다. 이 글의 주인공인 ECP 장비가 맡는 단계다.' },
+          { id: 'anneal', label: '④ 열처리', desc: '갓 도금한 구리의 작은 결정립을 크게 키운다. 면저항이 낮아지고 상태가 안정되어, 다음 CMP에서 제거 속도가 고르게 나온다.' },
+          { id: 'cmp', label: '⑤ CMP', desc: '홈 밖의 구리와 배리어를 갈아내면 홈 안에만 구리가 남는다. 이렇게 배선 한 층이 완성되고, 위에 절연막을 덮어 다음 층을 반복한다.' },
+        ],
+        svg(s) {
+          const k = ['etch', 'seed', 'plate', 'anneal', 'cmp'].indexOf(s.id);
+          let o = ecDefs('ec2');
+          const shape = 'M24 78 H110 V138 H176 V196 H216 V138 H290 V78 H376';
+          o += `<path d="${shape} V214 H24 Z" style="fill:url(#ec2Ox);stroke:currentColor;stroke-opacity:.6"/>`;
+          o += pvdR(24, 214, 352, 22, 'url(#ec2Si)') + pvdR(150, 214, 92, 22, 'url(#ec2Cu)') + ecS(88, 229, '아래층') + ecB(196, 229, '아래 배선', '#1f2937');
+          if (k === 1) o += `<path d="${shape}" fill="none" stroke="#2dd4bf" stroke-width="5"/><path d="${shape}" fill="none" stroke="#b45309" stroke-width="2" transform="translate(0 -3)"/>` + ecB(60, 62, '배리어 + 시드');
+          if (k === 2 || k === 3) { o += `<path d="M24 ${k === 2 ? 56 : 56} H112 C150 56 150 44 200 44 C250 44 250 56 288 56 H376 V78 H290 V138 H216 V196 H176 V138 H110 V78 H24 Z" style="fill:url(#ec2Cu);stroke:#b45309;stroke-width:1.4"/>` + `<path d="${shape}" fill="none" stroke="#2dd4bf" stroke-width="3"/>`; }
+          if (k === 4) { o += `<path d="M110 78 H290 V138 H216 V196 H176 V138 H110 Z" style="fill:url(#ec2Cu)"/><path d="M110 78 V138 H176 V196 H216 V138 H290 V78" fill="none" stroke="#2dd4bf" stroke-width="3"/>` + pvdL('M24 78 H376', { sw: 1.8, so: .9 }) + ecS(200, 66, '평평해진 표면'); }
+          if (k === 2) { const g = [[[168, 128], [168, 104]], [[232, 128], [232, 104]], [[196, 180], [196, 152]]]; o += g.map(([a, b]) => dgArrow(a[0], a[1], b[0], b[1])).join('') + ecB(200, 36, '오버버든') + ecB(200, 94, '바닥부터 채움', '#1f2937'); }
+          if (k === 3) { o += pvdL('M120 62 L142 92 L130 118 M142 92 L184 84 L206 112 L196 132 M184 84 L196 56 M206 112 L250 96 L278 112 M250 96 L262 56 M196 132 L190 190 M60 56 L74 78 M330 56 L318 78', { sw: 1.1, so: .55, c: '#7c2d12' }) + ecB(200, 36, '커진 결정립'); }
+          if (k === 0) o += ecB(200, 116, '트렌치') + ecB(196, 170, '비아') + ecS(62, 130, '절연막');
+          if (k === 4) o += ecB(200, 112, '구리 배선', '#1f2937');
+          return dgSvg('다마신 흐름: ' + s.label, o, '0 22 400 222');
+        }
+      },
+      // ---------- 3. 장비 배치 (위에서 본 모습) ----------
+      'ecp-cluster': {
+        title: 'ECP 장비 (위에서 본 모습)',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 배치', desc: '로드 포트, 이송 로봇, 사전 적심, 도금 셀 여러 개, 세정·EBR 모듈, 열처리 모듈이 한 장비 안에 모여 있다. 약액 공급 장치는 장비 옆이나 아래층에 따로 있다. 배치와 모듈 수는 장비마다 다르다.' },
+          { id: 'path', label: '웨이퍼 경로', focus: ['path'], desc: '웨이퍼는 로드 포트 → 사전 적심 → 도금 셀 → 세정·EBR → 열처리 → 로드 포트 순으로 지나간다. 도금 시간이 가장 길어서 도금 셀을 여러 개 두고 동시에 돌린다.' },
+          { id: 'bath', label: '약액 공급', focus: ['bath'], desc: '탱크의 약액이 펌프로 각 도금 셀에 갔다가 돌아온다. 같은 탱크를 여러 셀이 함께 쓰면 약액 상태가 모든 셀의 결과에 영향을 준다.' },
+          { id: 'post', label: '후처리', focus: ['post'], desc: '도금 직후 웨이퍼를 헹구고 가장자리 구리를 없앤 뒤 말린다. 열처리는 장비에 붙은 모듈이나 별도 장비에서 한다. 이 단계를 거쳐야 CMP로 보낼 수 있다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          const box = (x, y, w, h, c, t, sub) => pvdR(x, y, w, h, `rgba(${c},.18)`, { rx: 7, so: .8 }) + ecB(x + w / 2, y + h / 2 + (sub ? -2 : 4), t) + (sub ? ecS(x + w / 2, y + h / 2 + 11, sub) : '');
+          let o = pvdR(20, 22, 360, 188, 'rgba(148,163,184,.07)', { rx: 12, so: .45 });
+          o += pvdG(f, ['path'], [34, 96, 158].map(y => box(28, y, 54, 40, '148,163,184', 'FOUP')).join(''));
+          o += pvdG(f, ['path'], pvdR(94, 34, 44, 164, 'rgba(45,212,191,.1)', { rx: 8, dash: '3 4', so: .6 }) + `<circle cx="116" cy="116" r="12" style="fill:rgba(45,212,191,.35);stroke:currentColor;stroke-opacity:.7"/>` + pvdL('M116 116 L100 84 L112 62', { sw: 3, so: .75 }) + ecB(116, 186, '로봇'));
+          o += pvdG(f, ['path'], box(148, 34, 66, 44, '56,189,248', '사전 적심'));
+          o += pvdG(f, ['path', 'bath'], [0, 1, 2].map(i => box(148 + i * 76, 88, 68, 52, '245,158,11', '도금 셀', '' + (i + 1))).join(''));
+          o += pvdG(f, ['path', 'post'], box(224, 34, 72, 44, '167,139,250', '세정·EBR') + box(304, 34, 68, 44, '167,139,250', '세정·EBR') + box(148, 150, 144, 48, '248,113,113', '열처리 모듈', '환원 분위기'));
+          o += pvdG(f, ['bath'], box(150, 232, 150, 42, '56,189,248', '약액 공급 장치', '탱크·필터·분석') + [182, 258, 334].map(x => pvdL(`M${x} 140 V220 H225 V232`, { c: '#38bdf8', sw: 2, so: .7, dash: '4 3' })).join(''));
+          if (f && pvdOn(f, ['path'])) o += [[82, 34, 1], [214, 34, 2], [148, 88, 3], [284, 34, 4], [148, 150, 5], [82, 158, 6]].map(([x, y, n]) => pvdNum(x, y, n, '#f59e0b')).join('');
+          return dgSvg('ECP 장비 배치: ' + s.label, o, '0 14 400 268');
+        }
+      },
+      // ---------- 4. 도금 셀 단면 (핵심 구조도) ----------
+      'ecp-cell': {
+        title: 'ECP 도금 셀 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '위에는 웨이퍼를 도금할 면이 아래로 향하게 물고 돌리는 홀더, 아래에는 구리 양극이 있다. 약액은 아래에서 올라와 웨이퍼에 닿고 둘레의 둑을 넘어 탱크로 돌아간다. 번호는 아래 본문의 부품 설명과 같다.' },
+          { id: 'holder', label: '홀더·씰·접점', focus: ['hd'], desc: '콘이 웨이퍼를 컵에 눌러 고정한다. 컵 안쪽의 립 씰이 약액을 막고, 그 바깥의 접점이 가장자리 시드에 전류를 넣는다. 접점이 있는 자리는 항상 말라 있어야 한다. 홀더는 기울이고 돌리며 약액에 들어간다.' },
+          { id: 'elec', label: '전류의 길', focus: ['el'], desc: '정류기의 + 쪽은 구리 양극에, − 쪽은 홀더의 접점에 연결된다. 약액 속에서는 전류가 이온으로 흘러 멤브레인과 가상 양극판의 구멍을 지나 웨이퍼에 닿는다. 가장자리 둘레의 보조 음극이 몰리는 전류를 일부 가져간다.' },
+          { id: 'flow', label: '약액 순환', focus: ['fl'], desc: '탱크의 약액은 펌프, 열교환기, 필터를 거쳐 셀로 올라가고 둑을 넘어 다시 탱크로 돌아간다. 분석 장치가 성분을 재고 모자란 첨가제와 성분을 보충한다. 멤브레인 아래의 양극실 약액은 따로 관리한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('ec4');
+          // 약액과 셀 벽
+          o += pvdG(f, ['fl', 'el'], `<path d="M74 112 H326 V352 H74 Z" fill="url(#ec4Sol)"/>`);
+          o += pvdG(f, ['fl'], pvdR(66, 116, 8, 246, 'url(#ec4Mt)') + pvdR(326, 116, 8, 246, 'url(#ec4Mt)') + pvdR(66, 352, 268, 10, 'url(#ec4Mt)') + pvdL('M74 112 H90 M310 112 H326', { c: '#38bdf8', sw: 1.6, so: .9 }));
+          // 회전 모터와 스핀들
+          o += pvdG(f, ['hd'], pvdR(174, 8, 52, 30, 'url(#ec4Mt)', { rx: 5 }) + ecS(200, 27, '모터') + pvdR(192, 38, 16, 42, 'url(#ec4Mt)') + pvdL('M214 52 q14 10 -2 18', { c: 'var(--hl-accent)', sw: 1.8, so: hot(['hd']) ? 1 : .6 }) + pvdL('M212 70 l8 -1 M212 70 l3 -7', { c: 'var(--hl-accent)', sw: 1.6, so: hot(['hd']) ? 1 : .6 }));
+          // 콘 + 웨이퍼 + 컵 + 립 씰 + 접점
+          o += pvdG(f, ['hd'], pvdR(104, 80, 192, 20, 'url(#ec4Mt)', { rx: 6 }) + ecS(200, 94, '콘')
+            + pvdR(112, 102, 176, 8, 'url(#ec4Si)') + pvdR(112, 110, 176, 3, 'url(#ec4Cu)', { sw: .4 })
+            + `<path d="M92 92 H104 V116 H116 V124 H92 Z M308 92 H296 V116 H284 V124 H308 Z" style="fill:url(#ec4Mt);stroke:currentColor;stroke-opacity:.75"/>`
+            + `<path d="M108 116 L122 113 V119 Z M292 116 L278 113 V119 Z" fill="#fb7185"/>` + pvdR(105, 108, 9, 5, '#facc15', { sw: .8 }) + pvdR(286, 108, 9, 5, '#facc15', { sw: .8 }));
+          // 보조 음극
+          o += pvdG(f, ['el'], pvdR(90, 134, 18, 8, 'url(#ec4Cu)', { rx: 2 }) + pvdR(292, 134, 18, 8, 'url(#ec4Cu)', { rx: 2 }));
+          // 가상 양극판 (구멍 많은 절연판)
+          o += pvdG(f, ['el'], pvdR(92, 164, 216, 14, 'rgba(148,163,184,.55)', { rx: 3 }) + Array.from({ length: 20 }, (_, i) => pvdL(`M${100 + i * 10.5} 166 V176`, { c: 'var(--tbl-bg)', sw: 3, so: 1 })).join(''));
+          // 멤브레인
+          o += pvdG(f, ['el', 'fl'], pvdL('M74 262 Q200 246 326 262', { c: '#2dd4bf', sw: 3, dash: '7 4', so: .95 }) + ecS(200, 275, '양극실'));
+          // 양극
+          o += pvdG(f, ['el'], pvdR(112, 310, 176, 24, 'url(#ec4Cu)', { rx: 3 }) + ecB(200, 326, '구리 양극', '#1f2937'));
+          // 흐름 화살표
+          o += pvdG(f, ['fl'], [150, 200, 250].map(x => hot(['fl']) ? dgFlow(`M${x} 238 V128`) : dgArrow(x, 226, x, 190)).join('') + (hot(['fl']) ? dgFlow('M118 128 H80 V108 H62 V124') + dgFlow('M282 128 H320 V108 H340 V130') : dgArrow(104, 127, 76, 127) + dgArrow(296, 127, 324, 127)));
+          // 순환 계통: 둑 → 탱크 → 펌프 → 열교환기 → 필터 → 셀
+          o += pvdG(f, ['fl'], pvdL('M334 128 H343 V392 H312', { c: '#38bdf8', sw: 3, so: .6 }) + pvdR(250, 380, 62, 46, 'url(#ec4Sol)', { rx: 5 }) + ecS(281, 408, '탱크')
+            + pvdL('M250 404 H236', { c: '#38bdf8', sw: 3, so: .6 }) + `<circle cx="222" cy="404" r="14" style="fill:url(#ec4Mt);stroke:currentColor;stroke-opacity:.75"/><path d="M216 397 L232 404 L216 411 Z" fill="currentColor" opacity=".6"/>` + ecS(222, 434, '펌프')
+            + pvdL('M208 404 H196', { c: '#38bdf8', sw: 3, so: .6 }) + pvdR(168, 392, 28, 24, 'rgba(248,113,113,.16)', { rx: 3 }) + pvdL('M171 410 l5 -12 l5 12 l5 -12 l5 12', { c: '#f87171', so: .85 }) + ecS(182, 434, '열교환')
+            + pvdL('M168 404 H156', { c: '#38bdf8', sw: 3, so: .6 }) + pvdR(128, 392, 28, 24, 'url(#ec4Mt)', { rx: 3 }) + [134, 140, 146, 150].map(x => pvdL(`M${x} 395 V413`, { so: .55 })).join('') + ecS(142, 434, '필터')
+            + pvdL('M128 404 H100 V372 H200 V362', { c: '#38bdf8', sw: 3, so: .6 }) + (hot(['fl']) ? dgFlow('M128 404 H100 V372 H200 V352') + dgFlow('M343 150 V392 H314') : ''));
+          o += pvdG(f, ['fl'], pvdR(330, 408, 62, 30, 'rgba(52,211,153,.18)', { rx: 5 }) + ecB(361, 427, '분석·보충') + pvdL('M330 423 H312', { c: '#34d399', sw: 2, so: .9, dash: '3 3' }));
+          // 정류기와 배선
+          o += pvdG(f, ['el', 'hd'], pvdR(338, 14, 56, 40, 'rgba(245,158,11,.2)', { rx: 5, so: .9 }) + ecB(366, 38, '정류기')
+            + pvdL('M338 24 H291 V108', { c: '#38bdf8', sw: 1.8, so: .95 }) + ecB(330, 20, '−', '#38bdf8'));
+          o += pvdG(f, ['el'], pvdL('M366 54 V96 H356 V322 H288', { c: '#f87171', sw: 1.8, so: .95 }) + ecB(374, 66, '+', '#f87171')
+            + (hot(['el']) ? dgFlow('M130 306 V120', false) + dgFlow('M270 306 V120', false) + dgFlow('M104 306 C92 220 96 170 99 142') : ''));
+          // 번호
+          const call = (g, n, c, mx, my, px, py, t, tx, ty, a) => pvdG(f, g, pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + ecC(px, py, 2, 'currentColor', .7) + pvdNum(mx, my, n, c) + (t ? [].concat(t).map((v, i) => pvdTx(tx, ty + i * 12, v, { a: a || 'start', st: 'font-size:10px;font-weight:700;opacity:.95' })).join('') : ''));
+          o += call(['hd'], '1', '#34d399', 50, 66, 110, 84, '홀더', 8, 52);
+          o += call(['hd'], '2', '#fb7185', 50, 106, 112, 116, '립 씰', 8, 92);
+          o += call(['hd'], '3', '#facc15', 146, 62, 108, 108, '접점', 158, 66);
+          o += pvdG(f, ['el', 'hd'], pvdNum(322, 36, '4', '#f59e0b'));
+          o += call(['el'], '5', '#a78bfa', 46, 170, 94, 170, ['가상', '양극판'], 8, 190);
+          o += call(['el'], '5', '#a78bfa', 46, 142, 94, 138, '', 0, 0) + pvdG(f, ['el'], ecS(30, 126, '보조 음극'));
+          o += call(['el', 'fl'], '6', '#2dd4bf', 46, 258, 92, 260, '멤브레인', 8, 278);
+          o += call(['el'], '7', '#f59e0b', 46, 322, 114, 322, '양극', 8, 342);
+          o += pvdG(f, ['fl'], pvdNum(112, 428, '8', '#38bdf8') + pvdNum(378, 394, '9', '#34d399'));
+          return dgSvg('도금 셀 단면: ' + s.label, o, '0 0 400 444');
+        }
+      },
+      // ---------- 5. 채움의 세 가지 모양 ----------
+      'ecp-superfill': {
+        title: '홈이 채워지는 세 가지 모양',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 가지 비교', desc: '같은 홈이라도 어디가 빨리 자라느냐에 따라 결과가 다르다. 입구가 빠르면 속에 빈 구멍이 갇히고, 모든 면이 같으면 가운데에 틈(심)이 남고, 바닥이 빠르면 빈틈없이 찬다.' },
+          { id: 'pinch', label: '입구 막힘', desc: '전류와 이온이 닿기 쉬운 입구가 먼저 두꺼워지면 양쪽 벽이 입구에서 만나고, 아래에 빈 구멍(보이드)이 갇힌다. 첨가제가 없거나 입구 오버행이 심할 때 생긴다.' },
+          { id: 'conf', label: '균일 성장', desc: '모든 면이 같은 속도로 자라면 양쪽 벽이 가운데에서 만나며 세로 틈(심)이 남는다. 틈은 저항과 신뢰성 문제를 일으킨다.' },
+          { id: 'super', label: '바닥 우선', desc: '억제제가 입구와 표면을 덮고 가속제가 바닥에 몰리면 바닥이 훨씬 빨리 올라온다. 이를 슈퍼필링이라 한다. 다 찬 뒤 솟는 둔덕은 평탄제가 누른다.' },
+        ],
+        svg(s) {
+          let o = ecDefs('ec5');
+          const MODE = {
+            pinch: [{ side: (u) => 5 + 8 * Math.max(0, 1 - u * 3), bottom: 7 }, { side: (u) => 9 + 16 * Math.max(0, 1 - u * 3), bottom: 14 }, { side: (u) => u < .18 ? 22 : 11, bottom: 18, over: 14 }],
+            conf: [{ side: () => 7, bottom: 8 }, { side: () => 14, bottom: 18 }, { side: () => 21.2, bottom: 30, over: 14 }],
+            super: [{ side: () => 4, bottom: 26 }, { side: () => 6, bottom: 66 }, { full: true, over: 14, mound: 12 }],
+          };
+          const NAME = { pinch: '보이드', conf: '심(틈)', super: '빈틈 없음' };
+          const draw = (m, i, x, top, w, d) => {
+            const q = Object.assign({ pad: 18 }, MODE[m][i]);
+            let g = ecTrench('ec5', x, top, w, d, q);
+            if (m === 'pinch' && i === 2) g += `<ellipse cx="${x + w / 2}" cy="${top + d * .55}" rx="10" ry="${d * .27}" style="fill:var(--tbl-bg);stroke:#f87171;stroke-width:1.6"/>`;
+            if (m === 'conf' && i === 2) g += pvdL(`M${x + w / 2} ${top} V${top + d - 30}`, { c: '#f87171', sw: 2.4, so: 1 });
+            return g;
+          };
+          if (s.id === 'all') {
+            ['pinch', 'conf', 'super'].forEach((m, k) => { const x = 40 + k * 136; o += draw(m, 2, x, 60, 48, 120) + ecB(x + 24, 28, ['입구 막힘', '균일 성장', '바닥 우선'][k]) + ecB(x + 24, 218, NAME[m], k === 2 ? '#34d399' : '#f87171'); });
+          } else {
+            const m = s.id;
+            [0, 1, 2].forEach((i) => { const x = 40 + i * 136; o += draw(m, i, x, 60, 48, 120) + ecB(x + 24, 28, ['시작', '중간', '끝'][i]); if (i < 2) o += dgArrow(x + 80, 128, x + 102, 128); });
+            o += ecB(334, 218, NAME[m], m === 'super' ? '#34d399' : '#f87171');
+            if (m === 'super') {
+              [0, 1].forEach((i) => { const x = 40 + i * 136, yb = 180 - MODE.super[i].bottom - 4; for (let j = 0; j < (i ? 7 : 4); j++) o += ecC(x + 8 + j * (i ? 5.4 : 10.5), yb, 2.6, '#34d399'); [-14, -6, 54, 62].forEach((dx) => o += ecC(x + dx, 54, 3, '#a78bfa')); });
+              o += ecC(322, 38, 2.8, '#f472b6') + ecC(334, 36, 2.8, '#f472b6') + ecC(346, 38, 2.8, '#f472b6');
+              o += ecC(22, 218, 4, '#a78bfa') + ecS(30, 222, '억제제', 'start') + ecC(94, 218, 4, '#34d399') + ecS(102, 222, '가속제', 'start') + ecC(166, 218, 4, '#f472b6') + ecS(174, 222, '평탄제', 'start');
+            }
+          }
+          return dgSvg('채움 모양: ' + s.label, o, '0 14 400 216');
+        }
+      },
+      // ---------- 6. 다단 전류 파형 ----------
+      'ecp-waveform': {
+        title: '다단 전류 파형과 홈의 모습',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 파형', desc: '가로축은 시간, 세로축은 전류밀도다. 전압을 건 채 담그고, 낮은 전류로 홈을 채운 다음, 높은 전류로 오버버든을 쌓는다. 곡선 아래 넓이가 전하량이고 쌓인 구리의 양이다. 실제 단계 수와 값은 레시피마다 다르다.' },
+          { id: 'entry', label: '① 입수', focus: ['en'], desc: '웨이퍼가 약액에 닿기 전에 전압을 걸어 두면(핫 엔트리) 닿는 순간 음극이 되어 얇은 시드가 녹지 않는다. 이 몇 초 동안의 속도·기울기·회전이 방울과 첨가제 흡착에 영향을 준다.' },
+          { id: 'fill', label: '② 채움', focus: ['fi'], desc: '낮은 전류로 천천히 도금한다. 홈 안의 이온이 모자라지 않고, 가속제가 바닥에 자리 잡을 시간이 생긴다. 좁은 홈은 이 단계에서 바닥부터 찬다.' },
+          { id: 'bulk', label: '③ 벌크', focus: ['bu'], desc: '홈이 다 찬 뒤에는 높은 전류로 빠르게 오버버든을 쌓는다. 한계 전류에 너무 가까우면 거칠어지므로 회전과 유량을 함께 맞춘다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, ON = (g) => !f || f.includes(g);
+          let o = ecDefs('ec6');
+          o += pvdL('M44 16 V132 H380', { so: .8, sw: 1.4 }) + pvdTx(40, 22, 'J', { a: 'end', st: 'font-size:11px;font-weight:700;opacity:.9' }) + ecS(380, 147, '시간', 'end');
+          const band = (x, w, g, c, t) => `<g opacity="${ON(g) ? 1 : .22}"><rect x="${x}" y="22" width="${w}" height="110" fill="${c}" opacity=".1"/>` + ecB(x + w / 2, 147, t) + '</g>';
+          o += band(44, 46, 'en', '#38bdf8', '입수') + band(90, 112, 'fi', '#34d399', '채움') + band(202, 170, 'bu', '#f59e0b', '벌크');
+          o += pvdL('M44 132 H58 V96 H72 V112 H202 V84 H250 V44 H356 V132', { c: '#f59e0b', sw: 2.6, so: 1 });
+          o += ecS(146, 105, '낮은 전류') + ecS(303, 36, '높은 전류');
+          const cur = s.id === 'entry' ? 0 : s.id === 'fill' ? 1 : 2;
+          const draw = (x, k) => ecTrench('ec6', x, 186, 36, 58, k === 0 ? { side: () => 1.5, bottom: 2, pad: 24 } : k === 1 ? { side: () => 4, bottom: 40, pad: 24 } : { full: true, over: 18, mound: 7, pad: 24 });
+          if (s.id === 'all') [0, 1, 2].forEach((k) => o += draw([62, 172, 282][k], k));
+          else o += draw(182, cur) + ecB(200, 284, ['시드만 있는 상태', '바닥부터 차오름', '오버버든이 쌓임'][cur]);
+          return dgSvg('전류 파형: ' + s.label, o, '0 8 400 284');
+        }
+      },
+      // ---------- 7. 단자 효과 ----------
+      'ecp-terminal': {
+        title: '단자 효과와 두께 모양',
+        wide: true,
+        states: [
+          { id: 'edge', label: '보정 없음', desc: '전류는 가장자리 접점에서 들어와 얇은 시드를 타고 중심으로 간다. 시드 저항 때문에 가장자리에 전류가 몰려 가장자리가 두껍고 중심이 얇아진다.' },
+          { id: 'fix', label: '보정 적용', desc: '웨이퍼 앞의 가상 양극판이 큰 저항을 더하고, 보조 음극이 가장자리 전류를 일부 가져간다. 전류가 고르게 나뉘어 두께가 평평해진다.' },
+          { id: 'over', label: '과한 보정', desc: '보조 음극이 전류를 너무 많이 가져가면 이번에는 가장자리가 얇아진다. 보정은 두께 맵을 보며 맞추고, 막이 두꺼워지는 시간에 따라 바꾼다.' },
+        ],
+        svg(s) {
+          const k = s.id === 'edge' ? 0 : s.id === 'fix' ? 1 : 2;
+          let o = ecDefs('ec7');
+          o += pvdR(50, 40, 300, 10, 'url(#ec7Si)') + pvdR(50, 50, 300, 3, '#b45309', { sw: .4 }) + pvdR(36, 46, 14, 8, '#facc15') + pvdR(350, 46, 14, 8, '#facc15') + ecS(43, 34, '접점') + ecS(357, 34, '접점') + ecB(200, 32, '시드가 얇은 웨이퍼 (아래가 도금면)');
+          const xs = [66, 100, 138, 176, 200, 224, 262, 300, 334];
+          const lens = [[44, 36, 28, 23, 22, 23, 28, 36, 44], [32, 32, 32, 32, 32, 32, 32, 32, 32], [22, 28, 33, 35, 36, 35, 33, 28, 22]][k];
+          o += xs.map((x, i) => dgArrow(x, 60 + lens[i] + 10, x, 62)).join('') + ecS(200, 134, '전류');
+          if (k) o += pvdR(26, 66, 20, 8, 'url(#ec7Cu)', { rx: 2 }) + pvdR(354, 66, 20, 8, 'url(#ec7Cu)', { rx: 2 }) + ecS(34, 90, '보조') + ecS(34, 101, '음극') + dgArrow(58, 90, 46, 74) + (k === 2 ? dgArrow(342, 90, 354, 74) : '') + pvdR(54, 112, 292, 8, 'rgba(148,163,184,.55)', { dash: '5 3' }) + ecS(358, 120, 'HRVA', 'start');
+          // 두께 곡선
+          o += pvdL('M50 214 H350', { so: .8 }) + pvdL('M50 140 V214', { so: .8 }) + ecS(46, 148, '두께', 'end') + ecS(50, 228, '가장자리', 'start') + ecS(200, 228, '중심') + ecS(350, 228, '가장자리', 'end');
+          o += pvdL('M50 180 H350', { dash: '4 4', so: .5 }) + ecS(354, 183, '목표', 'start');
+          const path = ['M50 148 C90 168 130 200 200 202 C270 200 310 168 350 148', 'M50 181 C100 178 150 180 200 180 C250 180 300 178 350 181', 'M50 202 C90 184 140 168 200 167 C260 168 310 184 350 202'][k];
+          o += `<path d="${path} V214 H50 Z" fill="rgba(245,158,11,.22)"/>` + pvdL(path, { c: '#f59e0b', sw: 2.6, so: 1 });
+          o += ecB(200, 246, ['가장자리 두꺼움', '평평함', '가장자리 얇음'][k], k === 1 ? '#34d399' : '#f87171');
+          return dgSvg('단자 효과: ' + s.label, o, '0 20 400 234');
+        }
+      },
+      // ---------- 8. 약액 순환과 관리 ----------
+      'ecp-bath': {
+        title: '약액 순환과 성분 관리',
+        wide: true,
+        states: [
+          { id: 'all', label: '계통 전체', desc: '큰 탱크를 중심으로 약액이 셀을 돌고, 분석 결과에 따라 보충과 일부 교체를 한다. 약액이 흔들리면 같은 레시피라도 채움과 두께가 달라진다.' },
+          { id: 'circ', label: '순환', focus: ['ci'], desc: '펌프가 약액을 열교환기와 필터로 보내 온도를 맞추고 입자를 거른 뒤 셀에 공급한다. 필터 앞뒤의 압력 차가 커지면 막힌 것이다.' },
+          { id: 'ana', label: '분석', focus: ['an'], desc: '시료를 뽑아 구리·산·염소는 적정 등으로, 유기 첨가제는 CVS로 잰다. CVS는 백금 전극에 도금했다 녹이는 반응이 첨가제에 따라 달라지는 것을 이용한다.' },
+          { id: 'dose', label: '보충', focus: ['do'], desc: '모자란 성분을 정해진 양만큼 넣는다. 첨가제는 가속제·억제제·평탄제를 따로 관리하고, 보충량과 시각을 기록한다.' },
+          { id: 'bleed', label: '일부 교체', focus: ['bl'], desc: '첨가제가 분해되며 생긴 물질은 보충으로 없어지지 않는다. 약액 일부를 버리고 새 약액을 넣어(블리드 앤 피드) 쌓이는 양을 일정하게 묶는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('ec8');
+          const box = (g, x, y, w, h, c, t, sub) => pvdG(f, g, pvdR(x, y, w, h, `rgba(${c},.18)`, { rx: 7, so: .8 }) + ecB(x + w / 2, y + h / 2 + (sub ? -2 : 4), t) + (sub ? ecS(x + w / 2, y + h / 2 + 11, sub) : ''));
+          o += pvdG(f, ['ci', 'bl', 'do'], pvdR(140, 130, 120, 76, 'url(#ec8Sol)', { rx: 8, so: .85 }) + pvdL('M140 148 q15 -6 30 0 t30 0 t30 0 t30 0', { c: '#38bdf8', so: .8 }) + ecB(200, 172, '약액 탱크'));
+          o += box(['ci'], 20, 30, 70, 40, '148,163,184', '펌프') + box(['ci'], 108, 30, 76, 40, '248,113,113', '열교환기') + box(['ci'], 202, 30, 62, 40, '148,163,184', '필터') + box(['ci'], 292, 30, 88, 40, '245,158,11', '도금 셀들');
+          o += pvdG(f, ['ci'], pvdL('M140 160 H55 V70', { c: '#38bdf8', sw: 2.6, so: .7 }) + pvdL('M90 50 H108 M184 50 H202 M264 50 H292', { c: '#38bdf8', sw: 2.6, so: .7 }) + pvdL('M336 70 V108 H232 V130', { c: '#38bdf8', sw: 2.6, so: .7 }) + (hot(['ci']) ? dgFlow('M140 160 H55 V72') + dgFlow('M92 50 H106') + dgFlow('M186 50 H200') + dgFlow('M266 50 H290') + dgFlow('M336 72 V108 H232 V128') : dgArrow(268, 50, 290, 50)));
+          o += box(['an'], 292, 130, 88, 40, '52,211,153', '분석 장치', '적정·CVS') + pvdG(f, ['an'], pvdL('M260 150 H292', { c: '#34d399', sw: 2, dash: '4 3', so: .9 }) + (hot(['an']) ? dgFlow('M262 150 H290') : ''));
+          o += box(['do'], 292, 196, 88, 44, '167,139,250', '보충 장치', '첨가제·성분') + pvdG(f, ['do'], pvdL('M336 170 V196', { dash: '3 3', so: .7 }) + pvdL('M292 218 H276 V192 H260', { c: '#a78bfa', sw: 2, so: .9 }) + (hot(['do']) ? dgFlow('M292 218 H276 V192 H262') : dgArrow(276, 192, 262, 192)));
+          o += box(['bl'], 22, 196, 78, 44, '56,189,248', '새 약액') + pvdG(f, ['bl'], pvdL('M100 210 H122 V192 H140', { c: '#38bdf8', sw: 2, so: .9 }) + (hot(['bl']) ? dgFlow('M102 210 H122 V192 H138') : dgArrow(122, 192, 138, 192)) + pvdL('M200 206 V232', { c: '#f87171', sw: 2.4, so: .9 }) + (hot(['bl']) ? dgFlow('M200 208 V232') : dgArrow(200, 214, 200, 234)) + ecB(200, 248, '일부 배출', '#f87171'));
+          return dgSvg('약액 관리: ' + s.label, o, '0 20 400 238');
+        }
+      },
+      // ---------- 9. 대표 불량 ----------
+      'ecp-defects': {
+        title: '전해도금의 대표 불량',
+        wide: true,
+        states: [
+          { id: 'void', label: '바닥 보이드', desc: '비아 바닥이나 옆벽 아래가 비어 있다. 시드가 얇거나 끊긴 곳, 대기 중에 산화되거나 입수 때 녹은 시드에서 자주 생긴다.' },
+          { id: 'seam', label: '중앙 심', desc: '홈 가운데에 세로 틈이 남는다. 바닥이 충분히 빠르지 않았다는 뜻이므로 첨가제 균형과 채움 전류를 본다.' },
+          { id: 'pit', label: '피트', desc: '표면에 구리가 빠진 작은 구멍이 생긴다. 입수 때 갇힌 방울이나 오염된 시드 때문에 그 자리가 늦게 또는 전혀 자라지 않은 것이다.' },
+          { id: 'mound', label: '둔덕', desc: '좁은 배선이 밀집한 곳 위가 크게 솟는다. 가속제가 남아 계속 빠르게 자란 것이며, 평탄제가 모자라면 심해지고 CMP 부담이 커진다.' },
+          { id: 'edge', label: '가장자리 두꺼움', desc: '웨이퍼 가장자리가 두껍고 중심이 얇다. 단자 효과 보정이 부족하거나 시드가 얇아진 경우다. CMP 뒤에 중심은 파이고 가장자리에는 구리가 남을 수 있다.' },
+        ],
+        svg(s) {
+          let o = ecDefs('ec9');
+          if (s.id === 'edge') {
+            o += pvdR(40, 150, 320, 22, 'url(#ec9Si)') + `<path d="M40 150 V92 C80 118 140 130 200 131 C260 130 320 118 360 92 V150 Z" style="fill:url(#ec9Cu);stroke:currentColor;stroke-opacity:.6"/>`;
+            o += pvdL('M40 118 H360', { dash: '5 4', so: .7 }) + ecS(200, 112, '목표 두께') + ecB(58, 82, '두꺼움', '#f87171') + ecB(200, 146, '얇음', '#1f2937') + ecB(342, 82, '두꺼움', '#f87171') + ecS(200, 190, '웨이퍼 지름 방향');
+          } else if (s.id === 'mound') {
+            o += `<path d="M30 110 ${[0, 1, 2, 3, 4].map(i => `H${150 + i * 22} V158 H${162 + i * 22} V110`).join(' ')} H370 V186 H30 Z" style="fill:url(#ec9Ox);stroke:currentColor;stroke-opacity:.55"/>`;
+            o += `<path d="M30 96 H128 C158 96 160 50 206 50 C252 50 254 96 284 96 H370 V110 ${[4, 3, 2, 1, 0].map(i => `H${162 + i * 22} V158 H${150 + i * 22} V110`).join(' ')} H30 Z" style="fill:url(#ec9Cu);stroke:#b45309"/>`;
+            o += ecB(206, 40, '솟은 둔덕', '#f87171') + ecS(206, 176, '좁은 배선이 밀집한 곳') + ecS(74, 86, '보통 높이');
+          } else {
+            const x = 164, top = 64, w = 72, d = 112;
+            o += ecTrench('ec9', x, top, w, d, { full: true, over: 18, mound: 4, pad: 120 });
+            if (s.id === 'void') o += `<path d="M${x + 3} ${top + d - 3} C${x + 10} ${top + d - 34} ${x + 44} ${top + d - 30} ${x + 46} ${top + d - 3} Z" style="fill:var(--tbl-bg);stroke:#f87171;stroke-width:2"/>` + dgArrow(112, 150, x + 12, top + d - 14) + ecB(86, 148, '보이드', '#f87171');
+            if (s.id === 'seam') o += pvdL(`M${x + w / 2} ${top + 4} l-3 18 l5 18 l-5 20 l4 20 l-3 18`, { c: 'var(--tbl-bg)', sw: 7, so: 1 }) + pvdL(`M${x + w / 2} ${top + 4} l-3 18 l5 18 l-5 20 l4 20 l-3 18`, { c: '#f87171', sw: 2, so: 1 }) + dgArrow(286, 128, x + w / 2 + 8, 126) + ecB(314, 131, '심(틈)', '#f87171');
+            if (s.id === 'pit') o += `<path d="M${x + 12} ${top - 22} Q${x + 34} ${top + 26} ${x + 58} ${top - 22} Z" style="fill:var(--tbl-bg);stroke:#f87171;stroke-width:2"/>` + dgArrow(106, 40, x + 24, top - 6) + ecB(80, 38, '빠진 구리', '#f87171');
+          }
+          return dgSvg('불량: ' + s.label, o, '0 24 400 174');
+        }
+      },
+    });
+
+    // ===== 프로버·테스터(웨이퍼 테스트) 가이드 전용 그림: 흐름·테스트 셀·프로버 단면·프로브 카드·접촉·테스터·검사 순서·정렬·멀티 사이트·맵 (pvd*·ec* 도우미를 같이 쓴다) =====
+    /* 원형 웨이퍼 위 다이 칸 목록: 중심 (cx,cy), 반지름 R, 칸 크기 w×h */
+    function prbDies(cx, cy, R, w, h) {
+      const out = [], nx = Math.ceil(R / w), ny = Math.ceil(R / h);
+      for (let j = -ny; j < ny; j++) for (let i = -nx; i < nx; i++) {
+        const x = cx + i * w, y = cy + j * h;
+        const far = Math.max(...[[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => Math.hypot(a - cx, b - cy)));
+        if (far <= R - 1.5) out.push({ x, y, i: i + nx, j: j + ny, d: Math.hypot(x + w / 2 - cx, y + h / 2 - cy) / R });
+      }
+      return out;
+    }
+    const prbWafer = (cx, cy, R, w, h, col) => `<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:rgba(148,163,184,.2);stroke:currentColor;stroke-opacity:.6"/>`
+      + prbDies(cx, cy, R, w, h).map(d => `<rect x="${d.x + .7}" y="${d.y + .7}" width="${w - 1.4}" height="${h - 1.4}" rx="1" style="fill:${col(d)}"/>`).join('')
+      + `<path d="M${cx - 4} ${cy + R} L${cx} ${cy + R - 5} L${cx + 4} ${cy + R}" style="fill:var(--tbl-bg);stroke:currentColor;stroke-opacity:.5"/>`;
+    const PRB_OK = 'rgba(52,211,153,.8)', PRB_NG = '#f87171', PRB_DIE = 'rgba(148,163,184,.55)';
+
+    Object.assign(DIAGRAMS, {
+      // ---------- 1. 웨이퍼 테스트 흐름 ----------
+      'prb-flow': {
+        title: '웨이퍼 테스트의 흐름',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '전공정을 마친 웨이퍼를 다이마다 전기로 검사해 맵을 만들고, 합격한 다이만 골라 패키징한다. 겉으로는 똑같은 다이를 전기 신호로 가려내는 일이다.' },
+          { id: 'wafer', label: '① 웨이퍼', focus: ['wf'], desc: '전공정이 끝난 웨이퍼에는 같은 칩이 바둑판처럼 늘어서 있다. 칩마다 바깥과 이어지는 전극(패드나 범프)이 드러나 있다.' },
+          { id: 'test', label: '② 접촉 검사', focus: ['tt'], desc: '프로버가 웨이퍼를 옮겨 패드를 탐침 끝에 맞대고, 테스터가 전원과 신호를 넣어 응답을 잰다. 웨이퍼를 한 칸씩 옮기며 반복한다.' },
+          { id: 'map', label: '③ 웨이퍼 맵', focus: ['mp'], desc: '다이 위치마다 합격·불량과 빈 번호를 기록한다. 불량이 모인 모양은 어느 공정이나 장비가 문제인지 좁히는 단서가 된다.' },
+          { id: 'pick', label: '④ 절단·패키징', focus: ['pk'], desc: '웨이퍼를 다이 단위로 자른 뒤, 맵을 읽어 합격한 다이만 집어 패키지로 보낸다. 불량 다이에 패키지 재료와 시간을 쓰지 않는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('pr1');
+          o += pvdG(f, ['wf'], prbWafer(100, 78, 54, 13, 13, () => PRB_DIE) + ecB(100, 152, '① 가공 끝난 웨이퍼'));
+          o += pvdG(f, ['tt'], pvdR(244, 30, 112, 14, 'rgba(52,211,153,.3)', { rx: 3 }) + ecB(300, 24, '프로브 카드')
+            + [266, 282, 318, 334].map((x, i) => pvdL(`M${x + (i < 2 ? -8 : 8)} 44 L${x} 68 V86`, { sw: 2, so: .9 })).join('')
+            + pvdR(254, 87, 92, 5, '#facc15', { sw: .6 }) + pvdR(250, 92, 100, 11, 'url(#pr1Si)') + pvdR(240, 103, 120, 20, 'url(#pr1Mt)', { rx: 3 }) + ecS(300, 117, '척')
+            + dgArrow(374, 118, 374, 92) + ecB(300, 152, '② 접촉 검사'));
+          o += pvdG(f, ['mp'], prbWafer(300, 238, 54, 13, 13, d => [3, 17, 26, 27, 34, 41].includes(d.i * 7 + d.j) || d.d > .8 && (d.i + d.j) % 3 === 0 ? PRB_NG : PRB_OK) + ecB(300, 312, '③ 웨이퍼 맵'));
+          o += pvdG(f, ['pk'], [0, 1, 2, 3].map(i => pvdR(42 + i * 31, 270, 27, 10, i === 2 ? 'rgba(248,113,113,.75)' : 'url(#pr1Si)', { sw: .7 })).join('')
+            + pvdR(36, 280, 132, 5, 'rgba(56,189,248,.35)', { sw: .6 }) + pvdR(73, 230, 27, 10, 'url(#pr1Si)') + pvdL('M86 200 V214 M76 214 H96 L92 228 H80 Z', { sw: 2, so: .85 }) + dgArrow(116, 262, 116, 224)
+            + ecS(152, 238, '합격 다이만') + ecB(100, 312, '④ 절단·패키징'));
+          o += dgArrow(166, 78, 228, 78) + dgArrow(300, 162, 300, 178) + dgArrow(232, 250, 178, 250);
+          return dgSvg('검사 흐름: ' + s.label, o, '0 8 400 312');
+        }
+      },
+      // ---------- 2. 테스트 셀 옆모습 ----------
+      'prb-cell': {
+        title: '테스트 셀: 옆에서 본 모습',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 구성', desc: '왼쪽의 테스터 본체, 프로버 위에 얹힌 테스트 헤드, 그 사이를 잇는 연결부와 프로브 카드, 아래의 척과 웨이퍼가 한 몸으로 움직인다. 신호는 위에서 아래로 내려갔다가 같은 길로 돌아온다.' },
+          { id: 'tester', label: '테스터', focus: ['ts'], desc: '본체에는 전원과 계측 보드가 들어 있고, 웨이퍼와 가까워야 하는 회로는 테스트 헤드에 담는다. 헤드는 무거워서 전용 지지 장치(매니퓰레이터)로 옮겨 결합한다.' },
+          { id: 'if', label: '연결부·카드', focus: ['if'], desc: '성능 보드와 포고 타워(스프링 핀 묶음)가 테스트 헤드의 수많은 채널을 프로브 카드까지 잇는다. 제품이 바뀌면 이 부분과 카드를 맞춰 바꾼다.' },
+          { id: 'prober', label: '프로버', focus: ['pb'], desc: '프로버는 웨이퍼를 척에 잡고 온도를 맞춘 뒤, 스테이지로 정확히 옮겨 탐침에 맞댄다. 전기 검사는 하지 않고 위치와 접촉을 책임진다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('pr2');
+          // 테스터 본체
+          o += pvdG(f, ['ts'], pvdR(10, 116, 74, 214, 'url(#pr2Mt)', { rx: 7 }) + [0, 1, 2, 3, 4, 5].map(i => pvdR(18, 150 + i * 26, 58, 18, 'rgba(15,23,42,.18)', { rx: 2, so: .4 }) + ecC(68, 159 + i * 26, 2.4, i % 3 ? '#34d399' : '#f59e0b')).join('') + ecB(47, 134, '테스터 본체', '#1f2937')
+            + pvdL('M47 116 C47 54 100 66 146 66', { c: '#a78bfa', sw: 7, so: .7 }) + ecS(70, 52, '케이블'));
+          // 프로버 몸체
+          o += pvdG(f, ['pb'], pvdR(150, 196, 214, 134, 'rgba(148,163,184,.14)', { rx: 8, so: .85 }) + pvdR(150, 190, 52, 10, 'url(#pr2Mt)') + pvdR(312, 190, 52, 10, 'url(#pr2Mt)') + ecB(185, 322, '프로버')
+            + pvdR(172, 296, 170, 12, 'url(#pr2Mt)') + pvdR(196, 276, 122, 18, 'url(#pr2Mt)', { rx: 3 }) + pvdR(214, 258, 86, 16, 'url(#pr2Mt)', { rx: 3 }) + pvdR(240, 238, 34, 20, 'url(#pr2Mt)') + ecS(257, 288, 'XYZθ 스테이지'));
+          o += pvdG(f, ['pb', 'if'], pvdR(206, 222, 102, 16, 'url(#pr2Mt)', { rx: 3 }) + pvdR(212, 216, 90, 6, 'url(#pr2Si)', { sw: .7 }));
+          // 테스트 헤드와 지지 장치
+          o += pvdG(f, ['ts'], pvdR(146, 44, 222, 82, 'url(#pr2Mt)', { rx: 12 }) + Array.from({ length: 13 }, (_, i) => pvdR(160 + i * 15.4, 80, 9, 38, 'rgba(15,23,42,.2)', { rx: 1.5, so: .35 })).join('') + ecB(257, 66, '테스트 헤드', '#1f2937')
+            + pvdL('M368 84 H386 V330 M376 330 H396', { sw: 6, so: .55 }) + ecS(397, 36, '지지 장치', 'end'));
+          // 연결부 + 카드
+          o += pvdG(f, ['if'], pvdR(180, 126, 154, 10, 'rgba(167,139,250,.5)', { rx: 2 }) + pvdR(196, 136, 18, 34, 'url(#pr2Mt)') + pvdR(300, 136, 18, 34, 'url(#pr2Mt)')
+            + Array.from({ length: 9 }, (_, i) => pvdL(`M${221 + i * 9} 137 V170`, { c: '#facc15', sw: 2, so: .95 })).join('')
+            + pvdR(190, 170, 134, 12, 'rgba(52,211,153,.45)', { rx: 2 })
+            + [232, 244, 270, 282].map((x, i) => pvdL(`M${x + (i < 2 ? -9 : 9)} 182 L${x} 202 V216`, { sw: 1.8, so: .95 })).join(''));
+          if (f && hot(['if'])) o += dgFlow('M257 130 V170') + dgFlow('M232 184 V214') + dgFlow('M282 184 V214');
+          // 지시선 이름
+          const lb = (g, y, t, x2, y2) => pvdG(f, g, pvdL(`M132 ${y - 3} L${x2} ${y2}`, { so: .45, sw: 1 }) + ecC(x2, y2, 2, 'currentColor', .8) + pvdTx(130, y, t, { a: 'end', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+          o += lb(['if'], 134, '성능 보드', 182, 131) + lb(['if'], 154, '포고 타워', 196, 154) + lb(['if'], 178, '프로브 카드', 192, 176) + lb(['pb', 'if'], 214, '웨이퍼', 214, 219) + lb(['pb'], 236, '척', 208, 230);
+          return dgSvg('테스트 셀: ' + s.label, o, '0 28 400 312');
+        }
+      },
+      // ---------- 3. 프로버 내부 단면 (핵심 구조도) ----------
+      'prb-prober': {
+        title: '프로버 내부 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '위에는 프로브 카드를 단단히 잡는 헤드 플레이트, 아래에는 웨이퍼를 얹은 척과 스테이지가 있다. 탐침은 가만히 있고 웨이퍼가 움직여 닿는다. 번호는 아래 본문의 부품 설명과 같다.' },
+          { id: 'card', label: '카드 고정', focus: ['cd'], desc: '헤드 플레이트가 프로브 카드를 수평으로 잡는다. 수많은 탐침을 누르는 힘이 합쳐지면 크기 때문에, 플레이트와 카드가 휘지 않아야 접촉이 고르다.' },
+          { id: 'stage', label: '척·스테이지', focus: ['st'], desc: '척은 진공으로 웨이퍼를 잡고 온도를 맞춘다. XYZθ 스테이지는 다이 간격만큼 옮기고(인덱스), 정해진 높이까지 올려 접촉시킨다.' },
+          { id: 'cam', label: '두 카메라', focus: ['cm'], desc: '위 카메라는 웨이퍼의 패턴을, 척 옆의 아래 카메라는 탐침 끝을 읽는다. 두 결과를 합쳐 어느 패드를 어느 탐침 아래로 가져갈지 계산한다.' },
+          { id: 'clean', label: '탐침 세정', focus: ['cl'], desc: '스테이지가 세정 패드를 탐침 아래로 가져와 몇 번 눌렀다 뗀다. 탐침 끝에 붙은 산화물과 찌꺼기를 없애 접촉 저항을 되돌린다.' },
+          { id: 'load', label: '로더', focus: ['ld'], desc: '로더의 팔이 FOUP에서 웨이퍼를 꺼내 번호를 읽고 대략 방향을 맞춘 뒤 척에 올린다. 검사가 끝나면 다시 가져다 넣는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('pr3');
+          o += pvdR(8, 30, 384, 296, 'rgba(148,163,184,.06)', { rx: 10, so: .4 });
+          // 석정반
+          o += pvdR(96, 286, 284, 28, 'rgba(100,116,139,.4)', { rx: 4 }) + ecS(238, 304, '받침 석정반');
+          // 헤드 플레이트 + 카드 + 바늘
+          o += pvdG(f, ['cd'], pvdR(92, 92, 88, 16, 'url(#pr3Mt)', { rx: 2 }) + pvdR(300, 92, 84, 16, 'url(#pr3Mt)', { rx: 2 })
+            + pvdR(168, 80, 144, 13, 'rgba(52,211,153,.45)', { rx: 2 }) + pvdR(208, 66, 64, 14, 'url(#pr3Mt)', { rx: 3 }) + ecS(240, 61, '보강재')
+            + pvdR(206, 93, 14, 8, 'rgba(251,146,60,.5)', { sw: .8 }) + pvdR(260, 93, 14, 8, 'rgba(251,146,60,.5)', { sw: .8 })
+            + [[196, 228], [200, 234], [284, 252], [280, 246]].map(([a, b]) => pvdL(`M${a} 93 L${b} 148 V161`, { sw: 1.5, so: .95 })).join(''));
+          // 스테이지 층
+          o += pvdG(f, ['st'], pvdR(118, 270, 246, 12, 'url(#pr3Mt)') + [140, 186, 300, 340].map(x => ecC(x, 268, 4, 'currentColor', .45)).join('')
+            + pvdR(132, 246, 218, 18, 'url(#pr3Mt)', { rx: 3 }) + [160, 208, 276, 324].map(x => ecC(x, 244, 4, 'currentColor', .45)).join('')
+            + pvdR(150, 222, 182, 18, 'url(#pr3Mt)', { rx: 3 }) + pvdR(212, 198, 56, 24, 'url(#pr3Mt)', { rx: 3 }) + ecS(240, 214, 'Z·θ')
+            + pvdR(182, 180, 116, 18, 'url(#pr3Mt)', { rx: 3 }) + pvdL('M192 191 H288', { c: '#f87171', dash: '5 4', so: .9, sw: 1.6 }) + ecS(172, 262, 'X', 'middle') + ecS(172, 235, 'Y', 'middle'));
+          o += pvdG(f, ['st', 'cd'], pvdR(188, 170, 104, 6, 'url(#pr3Si)', { sw: .7 }) + [204, 222, 240, 258, 272].map(x => pvdR(x, 168, 10, 2.5, '#facc15', { sw: 0 })).join(''));
+          o += pvdG(f, ['st'], pvdR(188, 176, 104, 4, 'url(#pr3Mt)', { sw: .6 }));
+          if (hot(['st'])) o += dgArrow(240, 168, 240, 150) + dgArrow(344, 232, 372, 232) + dgArrow(138, 232, 112, 232);
+          // 세정 패드
+          o += pvdG(f, ['cl'], pvdR(152, 200, 24, 22, 'url(#pr3Mt)') + pvdR(150, 189, 28, 11, 'rgba(251,146,60,.7)', { rx: 2 }));
+          // 아래 카메라 (척 옆, 위를 본다)
+          o += pvdG(f, ['cm'], pvdR(304, 196, 24, 26, 'rgba(56,189,248,.4)', { rx: 3 }) + pvdR(309, 186, 14, 10, 'url(#pr3Mt)') + (hot(['cm']) ? dgFlow('M316 184 V140', true) : pvdL('M316 184 V160', { c: '#38bdf8', dash: '3 3', so: .9 })));
+          // 위 카메라 (아래를 본다)
+          o += pvdG(f, ['cm'], pvdL('M340 108 V118', { sw: 5, so: .6 }) + pvdR(328, 118, 24, 28, 'rgba(56,189,248,.4)', { rx: 3 }) + pvdR(333, 146, 14, 10, 'url(#pr3Mt)') + (hot(['cm']) ? dgFlow('M340 158 V176') : pvdL('M340 158 V174', { c: '#38bdf8', dash: '3 3', so: .9 })));
+          // 로더
+          o += pvdG(f, ['ld'], pvdR(18, 196, 66, 92, 'rgba(148,163,184,.2)', { rx: 5, so: .85 }) + [0, 1, 2, 3, 4].map(i => pvdR(26, 210 + i * 14, 50, 3, 'url(#pr3Si)', { sw: .4 })).join('') + ecB(51, 302, 'FOUP')
+            + pvdR(88, 174, 14, 112, 'url(#pr3Mt)', { rx: 4 }) + pvdL('M95 178 L70 154 H120', { sw: 5, so: .7 }) + pvdR(108, 146, 52, 5, 'url(#pr3Si)', { sw: .6 }) + ecC(95, 178, 4, 'currentColor', .7) + (hot(['ld']) ? dgArrow(122, 136, 168, 156) : ''));
+          // 번호
+          const call = (g, n, c, mx, my, px, py, t, tx, ty, a) => pvdG(f, g, pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + ecC(px, py, 2, 'currentColor', .7) + pvdNum(mx, my, n, c) + pvdTx(tx, ty, t, { a: a || 'start', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+          o += call(['cd'], '1', '#34d399', 106, 60, 118, 94, '헤드 플레이트', 119, 64);
+          o += call(['cd'], '2', '#fb923c', 322, 46, 292, 82, '프로브 카드', 312, 50, 'end');
+          o += call(['cm'], '5', '#38bdf8', 372, 72, 346, 120, '위 카메라', 384, 60, 'end');
+          o += call(['st'], '3', '#facc15', 128, 126, 196, 172, '척·웨이퍼', 40, 130);
+          o += call(['cm'], '6', '#38bdf8', 368, 188, 328, 204, '아래 카메라', 384, 174, 'end');
+          o += call(['st'], '4', '#a78bfa', 372, 246, 348, 255, '스테이지', 390, 228, 'end');
+          o += call(['cl'], '7', '#fb7185', 122, 208, 153, 196, '세정 패드', 126, 231, 'middle');
+          o += call(['ld'], '8', '#34d399', 30, 150, 72, 156, '로더', 22, 172);
+          return dgSvg('프로버 단면: ' + s.label, o, '0 24 400 308');
+        }
+      },
+      // ---------- 4. 프로브 카드 세 가지 ----------
+      'prb-card': {
+        title: '프로브 카드 단면: 캔틸레버·수직형·MEMS',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 가지 비교', desc: '모두 위는 테스터와 만나는 인쇄 회로 기판(PCB), 맨 아래는 다이의 전극에 닿는 탐침이다. 탐침의 모양과 그 사이 구조가 다르다.' },
+          { id: 'cant', label: '캔틸레버', focus: ['ca'], desc: '링에 수지로 고정한 바늘이 비스듬히 뻗어 끝이 아래로 꺾인다. 누르면 바늘이 휘며 패드를 긁는다. 가장자리에 패드가 있는 제품에 알맞다.' },
+          { id: 'vert', label: '수직형', focus: ['ve'], desc: '가는 선 모양 탐침이 두 장의 가이드 판 구멍에 서 있고, 눌리면 가운데가 살짝 휜다. 칩 면 전체의 범프에 닿을 수 있다.' },
+          { id: 'mems', label: 'MEMS', focus: ['me'], desc: '반도체 공정으로 만든 작은 스프링 탐침을 공간 변환기 위에 심는다. 모양과 높이가 고르고 핀 수를 크게 늘릴 수 있다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('pr4');
+          const pcb = (y, hole) => hole ? pvdR(40, y, 118, 13, 'rgba(52,211,153,.45)', { rx: 2 }) + pvdR(242, y, 118, 13, 'rgba(52,211,153,.45)', { rx: 2 }) : pvdR(40, y, 320, 13, 'rgba(52,211,153,.45)', { rx: 2 });
+          const die = (y) => pvdR(122, y, 156, 14, 'url(#pr4Si)');
+          const nm = (x, y, t, a) => pvdTx(x, y, t, { a: a || 'start', st: 'font-size:10px;font-weight:600;opacity:.9' });
+          // 캔틸레버
+          let g = pvdTx(8, 14, '캔틸레버', { st: 'font-size:11.5px;font-weight:800;opacity:1' }) + pcb(22, true) + pvdR(136, 35, 22, 13, 'rgba(251,146,60,.5)', { rx: 2 }) + pvdR(242, 35, 22, 13, 'rgba(251,146,60,.5)', { rx: 2 });
+          g += [-1, 1].map(k => [0, 9].map(d => pvdL(`M${200 + k * (92 - d)} 35 L${200 + k * (52 - d * .6)} 52 L${200 + k * (40 - d)} 72 V${80}`, { sw: 1.6, so: .95 })).join('')).join('');
+          g += die(86) + [148, 160, 232, 244].map(x => pvdR(x, 81, 9, 5, '#facc15', { sw: .5 })).join('') + nm(40, 52, 'PCB') + nm(296, 66, '고정 링') + nm(110, 66, '바늘', 'end');
+          o += pvdG(f, ['ca'], g);
+          // 수직형
+          g = pvdTx(8, 122, '수직형', { st: 'font-size:11.5px;font-weight:800;opacity:1' }) + pcb(130) + pvdR(110, 143, 180, 14, 'rgba(167,139,250,.45)', { rx: 2 });
+          g += pvdR(122, 163, 156, 5, 'url(#pr4Mt)') + pvdR(122, 188, 156, 5, 'url(#pr4Mt)') + pvdL('M126 168 V188 M274 168 V188', { sw: 4, so: .5 });
+          g += Array.from({ length: 8 }, (_, i) => { const x = 140 + i * 17; return pvdL(`M${x} 157 V168 Q${x + 7} 178 ${x} 188 V201`, { sw: 1.6, so: .95 }); }).join('');
+          g += die(210) + Array.from({ length: 8 }, (_, i) => ecC(140 + i * 17, 206, 4.5, '#facc15')).join('') + nm(40, 160, 'PCB') + nm(296, 154, '공간 변환기') + nm(284, 178, '가이드 판') + nm(114, 182, '바늘', 'end');
+          o += pvdG(f, ['ve'], g);
+          // MEMS
+          g = pvdTx(8, 244, 'MEMS', { st: 'font-size:11.5px;font-weight:800;opacity:1' }) + pcb(252) + pvdL('M130 265 V272 M165 265 V272 M200 265 V272 M235 265 V272 M270 265 V272', { c: '#facc15', sw: 4, so: .95 }) + pvdR(104, 272, 192, 20, 'rgba(167,139,250,.45)', { rx: 2 })
+            + pvdL('M130 272 L144 282 L146 292 M200 272 V282 L196 292 M270 272 L256 282 L254 292', { c: '#facc15', sw: 1, so: .8 });
+          g += Array.from({ length: 12 }, (_, i) => { const x = 134 + i * 12; return pvdL(`M${x} 292 V298 L${x + 6} 303 L${x} 308 L${x + 2} 313`, { sw: 1.5, so: .95 }); }).join('');
+          g += die(318) + Array.from({ length: 12 }, (_, i) => pvdR(132 + i * 12, 314, 7, 4, '#facc15', { sw: .4 })).join('') + nm(40, 282, 'PCB') + nm(302, 286, '공간 변환기') + nm(284, 308, '스프링 탐침');
+          o += pvdG(f, ['me'], g);
+          o += ecS(200, 345, '아래 회색: 다이, 노란색: 전극(패드·범프)');
+          return dgSvg('프로브 카드: ' + s.label, o, '0 2 400 350');
+        }
+      },
+      // ---------- 5. 접촉과 오버드라이브 ----------
+      'prb-contact': {
+        title: '오버드라이브와 탐침 자국',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 가지 비교', desc: '위는 옆에서 본 탐침과 패드, 아래는 위에서 본 패드에 남은 자국이다. 웨이퍼를 처음 닿는 높이보다 얼마나 더 올리느냐가 접촉을 정한다.' },
+          { id: 'weak', label: '부족', focus: ['w'], desc: '탐침 끝이 산화막을 뚫지 못해 접촉 저항이 높고 불안정하다. 좋은 칩이 불량으로 판정된다. 자국이 희미하거나 없다.' },
+          { id: 'good', label: '적정', focus: ['g'], desc: '탐침이 살짝 미끄러지며 산화막을 긁어 아래 금속에 닿는다. 짧고 얕은 자국이 패드 안에 남는다.' },
+          { id: 'over', label: '과함', focus: ['o'], desc: '접촉은 되지만 힘이 지나쳐 자국이 길고 깊다. 패드 밖을 긁거나 아래 절연막을 다치게 하고, 나중에 본딩 불량을 만든다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('pr5');
+          const col = [
+            { g: 'w', t: '부족', c: '#f59e0b', tip: 'M20 26 L52 62 L56 100', sink: 0, len: 6, w: 2, note: '접촉 불안정' },
+            { g: 'g', t: '적정', c: '#34d399', tip: 'M20 30 L56 66 L62 108', sink: 5, len: 22, w: 5, note: '안정된 접촉' },
+            { g: 'o', t: '과함', c: '#f87171', tip: 'M20 40 L68 70 L76 115', sink: 12, len: 54, w: 8, note: '패드 손상' },
+          ];
+          col.forEach((q, k) => {
+            const X = 6 + k * 132;
+            let g = ecB(X + 62, 14, q.t, q.c);
+            // 패드 단면: 절연막 - 알루미늄 패드 - 산화막
+            g += `<g transform="translate(${X} 0)">` + pvdR(8, 104, 108, 30, 'url(#pr5Ox)', { sw: .8 }) + pvdR(18, 104, 88, 12, 'url(#pr5Mt)', { sw: .8 }) + pvdL('M18 102.5 H106', { c: '#a78bfa', sw: 3, so: .95 });
+            if (q.sink) g += `<path d="M${q.sink === 5 ? 50 : 52} 101 L${q.sink === 5 ? 63 : 78} ${101 + q.sink + 3} L${q.sink === 5 ? 68 : 82} 101 Z" style="fill:var(--tbl-bg)"/>`;
+            if (q.g === 'o') g += pvdL('M76 118 l-8 6 l6 5 l-7 6', { c: '#f87171', sw: 1.8, so: 1 });
+            g += pvdL(q.tip, { sw: 4.5, so: .85 }) + '</g>';
+            // 위에서 본 패드와 자국
+            g += pvdR(X + 24, 164, 76, 76, 'url(#pr5Mt)', { rx: 3 });
+            const mx = X + 62 - q.len / 2 + (q.g === 'o' ? 16 : 0);
+            g += `<rect x="${mx}" y="${202 - q.w / 2}" width="${q.len}" height="${q.w}" rx="${q.w / 2}" style="fill:${q.g === 'w' ? 'rgba(15,23,42,.3)' : 'rgba(15,23,42,.72)'};stroke:${q.c};stroke-width:1.4"/>`;
+            g += ecB(X + 62, 258, q.note, q.c);
+            o += pvdG(f, [q.g], g);
+          });
+          o += ecS(8, 150, '▲ 옆모습 (보라색: 산화막)', 'start') + ecS(392, 150, '▼ 위에서 본 패드', 'end');
+          return dgSvg('접촉: ' + s.label, o, '0 2 400 264');
+        }
+      },
+      // ---------- 6. 테스터 구성 ----------
+      'prb-tester': {
+        title: '테스터 안의 장치 구성',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 구성', desc: '제어 컴퓨터가 테스트 프로그램대로 각 보드를 부리고, 보드들은 프로브 카드를 거쳐 대상 칩(DUT)의 전원 핀과 신호 핀에 연결된다.' },
+          { id: 'dps', label: '전원 장치', focus: ['dp'], desc: 'DPS는 칩의 전원 핀에 전압을 주고 흐르는 전류를 잰다. 대기 전류와 동작 전류 검사에 쓴다.' },
+          { id: 'pmu', label: '정밀 측정', focus: ['pm'], desc: 'PMU는 핀 하나에 전압을 주고 전류를 재거나, 전류를 흘리고 전압을 잰다. 느리지만 정확해서 단선·단락과 누설 전류에 쓴다.' },
+          { id: 'pe', label: '핀 회로', focus: ['pe'], desc: '핀 회로의 드라이버가 0과 1 신호를 보내고, 비교기가 돌아온 전압이 규격 안인지 판정한다. 핀 수만큼 채널이 필요하다.' },
+          { id: 'pg', label: '패턴·타이밍', focus: ['pg'], desc: '패턴 발생기가 어떤 신호를 어느 순간에 보낼지와 기대값을 정한다. 타이밍 발생기가 신호의 시각을 맞춘다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('pr6');
+          const box = (g, x, y, w, h, c, t, sub) => pvdG(f, g, pvdR(x, y, w, h, `rgba(${c},.18)`, { rx: 7, so: .8 }) + ecB(x + w / 2, y + h / 2 + (sub ? -2 : 4), t) + (sub ? ecS(x + w / 2, y + h / 2 + 11, sub) : ''));
+          o += pvdR(100, 14, 168, 244, 'rgba(148,163,184,.06)', { rx: 10, so: .35, dash: '5 4' }) + ecS(184, 272, '테스터');
+          o += box(['pg', 'pe', 'pm', 'dp'], 8, 108, 72, 54, '148,163,184', '제어 컴퓨터', '프로그램');
+          o += box(['pg'], 116, 28, 136, 42, '167,139,250', '패턴 발생기', '타이밍·기대값');
+          o += box(['pe'], 116, 90, 136, 48, '56,189,248', '핀 회로 (PE)', '드라이버·비교기');
+          o += box(['pm'], 116, 152, 136, 42, '52,211,153', '정밀 측정 (PMU)', '전압·전류');
+          o += box(['dp'], 116, 208, 136, 42, '245,158,11', '전원 장치 (DPS)', '전원·소비 전류');
+          // 대상 칩
+          o += pvdR(316, 92, 66, 158, 'url(#pr6Si)', { rx: 6 }) + ecB(349, 168, '대상 칩', '#0f172a') + ecB(349, 183, 'DUT', '#0f172a') + [104, 124, 150, 172, 218, 238].map(y => pvdR(308, y - 3, 8, 6, '#facc15', { sw: .5 })).join('');
+          o += pvdG(f, ['pg', 'pe', 'pm', 'dp'], pvdL('M80 135 H98 M98 49 V229 M98 49 H116 M98 114 H116 M98 173 H116 M98 229 H116', { so: .5, dash: '3 3' }));
+          o += pvdG(f, ['pg'], pvdL('M184 70 V90', { c: '#a78bfa', sw: 2.4, so: .95 }) + dgArrow(184, 72, 184, 89) + (hot(['pg']) ? dgFlow('M184 70 V88') : ''));
+          o += pvdG(f, ['pe'], pvdL('M252 104 H308 M252 124 H308', { c: '#38bdf8', sw: 2.4, so: .95 }) + dgArrow(278, 104, 306, 104) + dgArrow(284, 124, 254, 124) + ecS(280, 98, '보냄') + ecS(280, 139, '받음') + (hot(['pe']) ? dgFlow('M254 104 H306') + dgFlow('M306 124 H254') : ''));
+          o += pvdG(f, ['pm'], pvdL('M252 173 H308', { c: '#34d399', sw: 2.4, so: .95 }) + ecS(280, 167, '측정 채널') + (hot(['pm']) ? dgFlow('M254 173 H306') : ''));
+          o += pvdG(f, ['dp'], pvdL('M252 220 H308 M252 238 H308', { c: '#f59e0b', sw: 4, so: .9 }) + ecS(280, 213, '전원') + ecS(280, 253, '접지') + (hot(['dp']) ? dgFlow('M254 220 H306') : ''));
+          o += pvdL('M300 24 V256', { so: .45, dash: '2 4' }) + ecS(304, 28, '프로브 카드', 'start') + ecS(304, 41, '경유', 'start');
+          return dgSvg('테스터 구성: ' + s.label, o, '0 8 400 272');
+        }
+      },
+      // ---------- 7. 검사 순서와 빈 ----------
+      'prb-sequence': {
+        title: '검사 순서와 빈 분류',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순서', desc: '빠르고 치명적인 항목부터 검사한다. 어느 단계에서든 불량이면 그 다이는 해당 빈 번호를 받고 다음 다이로 넘어간다. 빈 번호는 예시이며 제품마다 다르다.' },
+          { id: 'os', label: '① 접촉', focus: ['s0'], desc: '핀의 보호 다이오드 전압으로 탐침이 제대로 닿았는지, 단선이나 단락이 없는지 확인한다.' },
+          { id: 'dc', label: '② 직류', focus: ['s1'], desc: '누설 전류, 대기 전류, 출력 전압처럼 전압과 전류 값을 잰다.' },
+          { id: 'fn', label: '③ 기능', focus: ['s2'], desc: '패턴을 넣고 응답을 기대값과 비교한다. 논리 회로와 메모리 셀이 제대로 동작하는지 본다.' },
+          { id: 'ac', label: '④ 속도', focus: ['s3'], desc: '주파수와 전압을 바꾸며 타이밍 규격과 최고 속도를 확인한다. 속도에 따라 등급을 나누기도 한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('pr7');
+          const ST = [['① 접촉 (단선·단락)', '보호 다이오드 전압', '빈 5', '접촉·단선 불량'], ['② 직류 검사', '누설·대기 전류', '빈 4', '전류 불량'], ['③ 기능 검사', '패턴·스캔·BIST', '빈 3', '기능 불량'], ['④ 속도 검사', '타이밍·주파수', '빈 2', '속도 미달']];
+          ST.forEach((q, k) => {
+            const y = 10 + k * 68;
+            let g = pvdR(30, y, 172, 44, 'rgba(56,189,248,.16)', { rx: 8, so: .85 }) + ecB(116, y + 19, q[0]) + ecS(116, y + 35, q[1]);
+            g += dgArrow(204, y + 22, 262, y + 22) + ecS(232, y + 16, '불량');
+            g += pvdR(266, y + 3, 108, 38, 'rgba(248,113,113,.18)', { rx: 8, so: .8 }) + ecB(320, y + 19, q[2], '#f87171') + ecS(320, y + 33, q[3]);
+            g += dgArrow(116, y + 46, 116, y + 66) + ecS(124, y + 60, '합격', 'start');
+            o += pvdG(f, ['s' + k], g);
+          });
+          o += pvdR(50, 282, 132, 36, 'rgba(52,211,153,.24)', { rx: 8, so: .9 }) + ecB(116, 298, '빈 1', '#34d399') + ecS(116, 311, '합격');
+          return dgSvg('검사 순서: ' + s.label, o, '0 2 400 322');
+        }
+      },
+      // ---------- 8. 정렬과 열 어긋남 ----------
+      'prb-align': {
+        title: '두 카메라 정렬과 온도에 따른 어긋남',
+        wide: true,
+        states: [
+          { id: 'up', label: '① 웨이퍼 읽기', desc: '척이 위 카메라 아래로 가서 웨이퍼의 여러 지점 패턴을 읽는다. 회전과 위치, 다이 간격을 계산한다.' },
+          { id: 'low', label: '② 탐침 읽기', desc: '아래 카메라가 프로브 카드 밑으로 가서 기준 탐침 몇 개의 끝 위치와 높이를 읽는다.' },
+          { id: 'match', label: '③ 접촉', desc: '두 좌표를 합쳐 패드가 탐침 바로 아래에 오도록 옮긴 뒤 척을 올린다. 첫 자국을 보고 남은 오차를 보정한다.' },
+          { id: 'temp', label: '④ 열 어긋남', desc: '고온에서는 척의 열이 카드로 올라가 카드가 천천히 늘어난다. 열이 안정되기 전에 맞추면 검사하는 동안 자국이 한쪽으로 밀려간다.' },
+        ],
+        svg(s) {
+          let o = ecDefs('pr8');
+          if (s.id === 'temp') {
+            o += pvdR(60, 24, 280, 16, 'rgba(52,211,153,.45)', { rx: 3 }) + ecB(200, 18, '프로브 카드 (열로 늘어남)') + dgArrow(118, 52, 66, 52) + dgArrow(282, 52, 334, 52);
+            o += [120, 160, 240, 280].map((x) => { const k = x < 200 ? -1 : 1; return pvdL(`M${x} 40 V94`, { sw: 1.4, so: .35, dash: '3 3' }) + pvdL(`M${x + k * 5} 40 L${x + k * 12} 94`, { sw: 2.2, so: .95 }); }).join('');
+            o += pvdR(94, 96, 212, 7, 'url(#pr8Si)') + pvdR(84, 103, 232, 16, 'url(#pr8Mt)', { rx: 3 }) + ecS(200, 115, '뜨거운 척');
+            o += [150, 200, 250].map(x => pvdL(`M${x} 92 q-6 -8 0 -16 q6 -8 0 -16`, { c: '#f87171', so: .85 })).join('');
+            const pad = (x, dx, c, t, sub) => pvdR(x, 140, 74, 74, 'url(#pr8Mt)', { rx: 3 }) + `<rect x="${x + 27 + dx}" y="174" width="20" height="6" rx="3" style="fill:rgba(15,23,42,.72);stroke:${c};stroke-width:1.4"/>` + ecB(x + 37, 232, t, c) + ecS(x + 37, 247, sub);
+            o += pad(44, 0, '#34d399', '정렬 직후', '자국이 가운데') + pad(164, 16, '#f59e0b', '몇 분 뒤', '한쪽으로 밀림') + pad(284, 32, '#f87171', '그대로 두면', '패드 밖으로') + dgArrow(124, 177, 156, 177) + dgArrow(244, 177, 276, 177);
+            return dgSvg('열 어긋남: ' + s.label, o, '0 4 400 250');
+          }
+          const k = ['up', 'low', 'match'].indexOf(s.id), cx = [112, 300, 212][k], up = k === 2 ? 14 : 0;
+          o += pvdR(30, 66, 118, 12, 'url(#pr8Mt)') + pvdR(272, 66, 98, 12, 'url(#pr8Mt)') + pvdR(144, 54, 132, 12, 'rgba(52,211,153,.45)', { rx: 2 }) + ecB(210, 48, '프로브 카드');
+          o += [188, 200, 224, 236].map((x, i) => pvdL(`M${x + (i < 2 ? -10 : 10)} 66 L${x} 104 V122`, { sw: 1.8, so: .95 })).join('');
+          // 위 카메라
+          o += `<g opacity="${k === 0 ? 1 : .35}">` + pvdL('M70 20 V34', { sw: 5, so: .6 }) + pvdR(54, 34, 32, 30, 'rgba(56,189,248,.45)', { rx: 4 }) + pvdR(62, 64, 16, 12, 'url(#pr8Mt)') + ecB(70, 14, '위 카메라') + (k === 0 ? `<path d="M64 78 L46 ${160 - up} H94 L76 78 Z" fill="#38bdf8" opacity=".22"/>` : '') + '</g>';
+          // 척 + 웨이퍼 + 아래 카메라 (같이 움직인다)
+          const wx = cx - 66, wy = 162 - (k === 2 ? 38 : 0);
+          const cam = k === 1 ? 134 : cx + 78;
+          o += pvdR(wx, wy, 132, 6, 'url(#pr8Si)', { sw: .8 }) + [20, 52, 66, 80, 112].map(d => pvdR(wx + d - 5, wy - 2.5, 10, 2.5, '#facc15', { sw: 0 })).join('') + pvdR(wx - 8, wy + 6, 148, 18, 'url(#pr8Mt)', { rx: 3 }) + pvdR(cx - 22, wy + 24, 44, 214 - wy - 24, 'url(#pr8Mt)');
+          const lx = k === 1 ? 198 : wx + 146, ly = k === 1 ? 160 : wy + 4;
+          o += `<g opacity="${k === 1 ? 1 : .35}">` + pvdR(lx, ly, 26, 28, 'rgba(56,189,248,.45)', { rx: 4 }) + pvdR(lx + 6, ly - 10, 14, 10, 'url(#pr8Mt)') + (k === 1 ? `<path d="M${lx + 7} ${ly - 12} L${lx - 10} 124 H${lx + 36} L${lx + 19} ${ly - 12} Z" fill="#38bdf8" opacity=".22"/>` : '') + ecS(lx + 13, ly + 42, '아래 카메라') + '</g>';
+          o += pvdR(24, 214, 352, 14, 'url(#pr8Mt)', { rx: 3 }) + ecS(200, 225, '스테이지');
+          if (k === 2) o += dgArrow(130, 196, 130, 164) + ecS(124, 182, '척 상승', 'end');
+          o += ecB(200, 250, ['웨이퍼 좌표를 잰다', '탐침 좌표를 잰다', '두 좌표를 합쳐 맞댄다'][k]);
+          return dgSvg('정렬: ' + s.label, o, '0 4 400 250');
+        }
+      },
+      // ---------- 9. 멀티 사이트 ----------
+      'prb-multisite': {
+        title: '동시 검사 수와 터치다운',
+        wide: true,
+        states: [
+          { id: 's1', label: '1 사이트', desc: '한 번 닿을 때 다이 하나를 검사한다. 터치다운 수가 다이 수와 같아 가장 오래 걸리지만 카드가 단순하다.' },
+          { id: 's2', label: '2 사이트', desc: '나란한 두 다이를 함께 검사한다. 터치다운이 절반 가까이로 줄지만 가장자리에서는 한쪽이 웨이퍼 밖에 걸린다.' },
+          { id: 's4', label: '4 사이트', desc: '2×2 네 다이를 함께 검사한다. 터치다운이 크게 줄어드는 대신 가장자리 빈 자리가 늘고, 탐침 수와 누르는 힘이 네 배가 된다.' },
+        ],
+        svg(s) {
+          const n = s.id === 's4' ? 4 : s.id === 's2' ? 2 : 1, W = n > 1 ? 2 : 1, H = n === 4 ? 2 : 1;
+          const R = 108, cx = 130, cy = 126, d = 18;
+          const dies = prbDies(cx, cy, R, d, d);
+          const blocks = new Map();
+          dies.forEach(q => { const key = Math.floor(q.i / W) + ',' + Math.floor(q.j / H); if (!blocks.has(key)) blocks.set(key, { bx: q.x - (q.i % W) * d, by: q.y - (q.j % H) * d, n: 0 }); blocks.get(key).n++; });
+          const list = [...blocks.values()];
+          let o = ecDefs('pr9') + prbWafer(cx, cy, R, d, d, () => 'rgba(148,163,184,.4)');
+          o += list.map(b => `<rect x="${b.bx + .5}" y="${b.by + .5}" width="${W * d - 1}" height="${H * d - 1}" fill="none" style="stroke:${b.n < n ? '#f59e0b' : '#38bdf8'};stroke-width:1.3;stroke-opacity:.85"/>`).join('');
+          const cur = list.filter(b => b.n === n)[Math.floor(list.filter(b => b.n === n).length * .4)];
+          if (cur) o += `<rect x="${cur.bx}" y="${cur.by}" width="${W * d}" height="${H * d}" rx="2" style="fill:rgba(56,189,248,.55);stroke:#38bdf8;stroke-width:2.4"/>` + Array.from({ length: W * H }, (_, k) => ecB(cur.bx + (k % W) * d + d / 2, cur.by + Math.floor(k / W) * d + d / 2 + 4, '' + (k + 1))).join('');
+          const stat = (y, t, v, c) => ecS(322, y, t) + pvdTx(322, y + 22, v, { a: 'middle', st: 'font-size:17px;font-weight:800;opacity:1' + (c ? ';fill:' + c : '') });
+          o += stat(44, '이 그림의 다이', '' + dies.length) + stat(96, '터치다운', '' + list.length, '#38bdf8') + stat(148, '빈 자리', '' + (list.length * n - dies.length), '#f59e0b');
+          o += pvdR(268, 196, 12, 12, 'rgba(56,189,248,.55)', { sw: .8 }) + ecS(285, 206, '지금 닿은 곳', 'start') + `<rect x="268" y="216" width="12" height="12" fill="none" stroke="#f59e0b" stroke-width="1.6"/>` + ecS(285, 226, '빈 자리 있음', 'start');
+          return dgSvg('멀티 사이트: ' + s.label, o, '0 12 400 230');
+        }
+      },
+      // ---------- 10. 웨이퍼 맵으로 보는 문제 ----------
+      'prb-maps': {
+        title: '웨이퍼 맵의 대표 모양',
+        wide: true,
+        states: [
+          { id: 'all', label: '다섯 모양', desc: '초록은 합격, 빨강은 불량이다. 불량의 개수보다 모여 있는 모양이 원인을 좁혀 준다.' },
+          { id: 'rand', label: '흩어진 불량', desc: '특별한 규칙 없이 흩어진다. 파티클처럼 전공정에서 무작위로 생기는 결함일 때가 많다.' },
+          { id: 'streak', label: '연속 불량', desc: '어느 순간부터 이어서 불량이 난다. 탐침 오염, 접촉 높이, 카드 손상처럼 검사 쪽을 먼저 의심한다.' },
+          { id: 'site', label: '특정 사이트', desc: '여러 다이를 함께 검사할 때 한 자리만 일정한 간격으로 불량이 반복된다. 그 사이트의 탐침이나 테스터 채널을 본다.' },
+          { id: 'edge', label: '가장자리', desc: '웨이퍼 둘레에 불량이 몰린다. 전공정의 가장자리 균일도 문제일 수도, 척 평탄도나 카드 기울기 같은 접촉 문제일 수도 있다.' },
+          { id: 'scratch', label: '긁힘 모양', desc: '선이나 호를 따라 불량이 이어진다. 이송이나 CMP 같은 공정에서 생긴 기계적 긁힘을 의심한다.' },
+        ],
+        svg(s) {
+          const NAME = { rand: '흩어진 불량', streak: '연속 불량', site: '특정 사이트', edge: '가장자리', scratch: '긁힘 모양' };
+          const WHERE = { rand: '전공정 파티클 등', streak: '탐침 오염·접촉', site: '해당 탐침·채널', edge: '균일도 또는 접촉', scratch: '이송·CMP 긁힘' };
+          const map = (m, cx, cy, R, d) => prbWafer(cx, cy, R, d, d, (q) => {
+            const h = (q.i * 73 + q.j * 151 + q.i * q.j * 17) % 29, rows = Math.round(2 * R / d), mid = rows / 2;
+            const x = (q.x + d / 2 - cx) / R, y = (q.y + d / 2 - cy) / R;
+            let ng = h === 3;
+            if (m === 'rand') ng = h % 9 === 2 || h === 7;
+            if (m === 'streak') ng = ng || q.j > mid + 1 || (q.j === Math.floor(mid) + 1 && q.i > mid);
+            if (m === 'site') ng = ng || (q.i % 2 === 1 && q.j % 2 === 0);
+            if (m === 'edge') ng = ng || q.d > .72;
+            if (m === 'scratch') ng = ng || Math.abs(y - (.55 * x * x + .5 * x - .25)) < d / R * .62;
+            return ng ? PRB_NG : PRB_OK;
+          });
+          let o = ecDefs('pr10');
+          if (s.id === 'all') {
+            const keys = Object.keys(NAME);
+            keys.forEach((m, k) => { const cx = k < 3 ? 68 + k * 132 : 134 + (k - 3) * 132, cy = k < 3 ? 66 : 204; o += map(m, cx, cy, 52, 9.5) + ecB(cx, cy + 68, NAME[m]); });
+            return dgSvg('맵 모양: ' + s.label, o, '0 6 400 272');
+          }
+          o += map(s.id, 200, 122, 108, 14) + ecB(200, 252, NAME[s.id]) + ecS(200, 268, WHERE[s.id]);
+          return dgSvg('맵 모양: ' + s.label, o, '0 6 400 272');
+        }
+      },
+    });
+
+    // ===== 결함 검사(광학·리뷰 SEM) 가이드 전용 그림: 흐름·검사 장비 단면·다이 비교·명암시야·문턱값·SEM 단면·자동 리뷰·결함 종류·전압 대비·맵 (pvd*·ec*·prb* 도우미를 같이 쓴다) =====
+    /* 0~1 난수 비슷한 값(그림이 매번 같게) */
+    const inspRnd = (i, k) => { const x = Math.sin((i + 1) * (12.9898 + (k || 0) * 7.31)) * 43758.5453; return x - Math.floor(x); };
+    const inspSpot = (x, y, r = 3) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f87171"/>`;
+    /* 배선 무늬 한 칸: kind = ok | particle | bridge | open | scratch | hole | residue */
+    function inspPattern(x, y, w, h, kind) {
+      let o = pvdR(x, y, w, h, 'rgba(15,23,42,.55)', { rx: 4, so: .6 });
+      const n = 5, gap = w / n;
+      if (kind === 'hole') {
+        for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) {
+          const cx = x + w * (i + .5) / 4, cy = y + h * (j + .5) / 3;
+          o += (i === 2 && j === 1) ? `<circle cx="${cx}" cy="${cy}" r="${w / 14}" style="fill:none;stroke:#f87171;stroke-width:1.6;stroke-dasharray:3 3"/>` : ecC(cx, cy, w / 14, '#cbd5e1', .9);
+        }
+        return o;
+      }
+      for (let i = 0; i < n; i++) {
+        const lx = x + gap * i + gap * .22, lw = gap * .52;
+        if (kind === 'open' && i === 2) o += pvdR(lx, y + 4, lw, h * .38, '#94a3b8', { sw: 0 }) + pvdR(lx, y + h * .62, lw, h * .38 - 4, '#94a3b8', { sw: 0 });
+        else o += pvdR(lx, y + 4, lw, h - 8, '#94a3b8', { sw: 0 });
+      }
+      if (kind === 'bridge') o += pvdR(x + gap * 1.72, y + h * .44, gap * .52, h * .14, '#fbbf24', { sw: 0 });
+      if (kind === 'particle') o += `<path d="M${x + w * .52} ${y + h * .4} l${w * .09} ${-h * .05} l${w * .08} ${h * .08} l${-w * .03} ${h * .12} l${-w * .12} ${h * .02} l${-w * .05} ${-h * .09} z" fill="#fb923c"/>`;
+      if (kind === 'scratch') o += pvdL(`M${x + 6} ${y + h * .78} Q${x + w * .45} ${y + h * .5} ${x + w - 6} ${y + h * .18}`, { c: '#f87171', sw: 2.6, so: .95 }) + [.28, .55, .76].map((t) => ecC(x + w * t, y + h * (.82 - t * .66), 2.4, '#fca5a5')).join('');
+      if (kind === 'residue') o += `<path d="M${x + w * .2} ${y + h * .55} q${w * .1} ${-h * .22} ${w * .32} ${-h * .14} q${w * .3} ${-h * .02} ${w * .24} ${h * .18} q${-w * .04} ${h * .2} ${-w * .3} ${h * .14} q${-w * .24} ${h * .06} ${-w * .26} ${-h * .18} z" fill="rgba(52,211,153,.55)"/>`;
+      return o;
+    }
+    /* 결함 점이 찍힌 웨이퍼 */
+    function inspWafer(cx, cy, R, pts) {
+      return `<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:rgba(148,163,184,.2);stroke:currentColor;stroke-opacity:.6"/>`
+        + pts.map(([x, y]) => inspSpot(cx + x * R, cy + y * R, Math.max(1.6, R * .035))).join('')
+        + `<path d="M${cx - 4} ${cy + R} L${cx} ${cy + R - 5} L${cx + 4} ${cy + R}" style="fill:var(--tbl-bg);stroke:currentColor;stroke-opacity:.5"/>`;
+    }
+    const INSP_PTS = [[-.5, -.35], [.2, -.6], [.45, -.1], [-.15, .12], [.1, .55], [-.6, .3], [.62, .4], [-.28, -.65]];
+
+    Object.assign(DIAGRAMS, {
+      // ---------- 1. 검사 → 리뷰 → 조치 흐름 ----------
+      'insp-flow': {
+        title: '결함 검사의 흐름',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '공정 중인 웨이퍼를 꺼내 광학 장비로 이상한 자리를 찾고, 그 좌표를 리뷰 SEM이 받아 정체를 확인한 뒤, 원인 장비를 조치한다.' },
+          { id: 'wafer', label: '① 웨이퍼', focus: ['wf'], desc: '공정을 마친 층 위에 입자나 패턴 이상이 있을 수 있지만, 눈으로는 보이지 않고 어디에 있는지도 모른다.' },
+          { id: 'optic', label: '② 광학 검사', focus: ['op'], desc: '웨이퍼 전체를 빠르게 훑어 이웃 다이와 다른 곳을 찾는다. 결과는 결함 좌표 목록과 결함 지도다.' },
+          { id: 'review', label: '③ 리뷰 SEM', focus: ['rv'], desc: '목록에서 고른 좌표로 찾아가 전자 현미경 사진을 찍고, 종류를 분류하고, 필요하면 성분을 분석한다.' },
+          { id: 'action', label: '④ 원인 조치', focus: ['ac'], desc: '결함 수와 종류의 추세, 지도 모양을 보고 의심 장비를 점검하고, 영향받은 로트를 판정한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('is1');
+          o += pvdG(f, ['wf'], inspWafer(100, 78, 54, []) + [-2, -1, 0, 1, 2].map(i => pvdL(`M${100 + i * 18} 30 V126`, { so: .25, sw: .8 }) + pvdL(`M52 ${78 + i * 18} H148`, { so: .25, sw: .8 })).join('') + ecB(100, 152, '① 공정 중 웨이퍼'));
+          o += pvdG(f, ['op'], pvdR(274, 20, 52, 18, 'url(#is1Mt)', { rx: 3 }) + pvdL('M284 38 L292 62 M316 38 L308 62', { so: .9, sw: 1.6 }) + `<path d="M292 62 L308 62 L304 84 L296 84 Z" fill="rgba(250,204,21,.5)"/>`
+            + inspWafer(300, 98, 40, INSP_PTS) + ecB(300, 152, '② 광학 검사: 어디에?'));
+          o += pvdG(f, ['rv'], pvdR(290, 180, 20, 28, 'url(#is1Mt)', { rx: 3 }) + `<path d="M294 208 L306 208 L301 224 L299 224 Z" fill="rgba(103,232,249,.7)"/>` + inspPattern(262, 228, 76, 60, 'particle') + ecB(300, 306, '③ 리뷰 SEM: 무엇이?'));
+          o += pvdG(f, ['ac'], pvdL('M46 200 V282 H158', { so: .8 }) + pvdL('M46 228 H158', { c: '#f87171', dash: '5 4', so: .9 })
+            + pvdL('M54 266 L68 260 L82 270 L96 258 L110 264 L124 214 L138 258 L152 262', { c: '#38bdf8', sw: 2.2, so: .95 }) + inspSpot(124, 214, 4) + ecS(52, 222, '관리 한계', 'start') + ecB(100, 306, '④ 원인 추적·조치'));
+          o += dgArrow(166, 82, 244, 82) + dgArrow(300, 162, 300, 176) + dgArrow(248, 252, 172, 252);
+          return dgSvg('결함 검사 흐름: ' + s.label, o, '0 8 400 308');
+        }
+      },
+      // ---------- 2. 광학 검사 장비 단면 ----------
+      'insp-tool': {
+        title: '광학 검사 장비 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '광원에서 나온 빛이 조명 광학계와 빔 분할기를 거쳐 대물렌즈로 내려가고, 돌아온 빛이 위의 센서에 상을 맺는다. 웨이퍼는 아래 스테이지에서 일정한 속도로 움직인다. 번호는 본문의 부품표와 같다.' },
+          { id: 'illum', label: '조명', focus: ['il'], desc: '광원의 빛에서 쓸 파장, 각도, 편광을 골라 보낸다. 층마다 잘 보이는 조건이 다르므로 여기서 고르는 값이 감도를 좌우한다.' },
+          { id: 'collect', label: '수광', focus: ['co'], desc: '대물렌즈가 모은 빛에서 반복 패턴의 성분을 공간 필터로 덜어 내고, TDI 센서에 상을 맺는다.' },
+          { id: 'stage', label: '스테이지·초점', focus: ['st'], desc: '스테이지는 흔들림 없이 일정한 속도로 움직이고, 자동 초점은 웨이퍼 높이 변화를 따라 거리를 맞춘다.' },
+          { id: 'image', label: '영상 처리', focus: ['im'], desc: '센서의 신호를 실시간으로 받아 이웃 다이와 빼 보고, 문턱값을 넘는 자리를 결함 후보로 기록한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('is2');
+          o += pvdR(8, 22, 384, 306, 'rgba(148,163,184,.06)', { rx: 10, so: .4 });
+          o += pvdR(96, 296, 262, 24, 'rgba(100,116,139,.4)', { rx: 4 }) + ecS(300, 312, '석정반·제진대');
+          // 스테이지·척·웨이퍼
+          o += pvdG(f, ['st'], pvdR(138, 278, 176, 16, 'url(#is2Mt)') + pvdR(160, 262, 126, 16, 'url(#is2Mt)', { rx: 3 }) + pvdR(164, 252, 118, 10, 'url(#is2Mt)') + pvdR(168, 246, 110, 6, 'url(#is2Si)', { sw: .7 }));
+          if (hot(['st'])) o += dgArrow(152, 270, 118, 270) + dgArrow(296, 270, 330, 270);
+          // 로더
+          o += pvdR(18, 226, 56, 78, 'rgba(148,163,184,.2)', { rx: 5, so: .85 }) + [0, 1, 2, 3].map(i => pvdR(25, 238 + i * 13, 42, 3, 'url(#is2Si)', { sw: .4 })).join('') + ecB(46, 316, 'FOUP')
+            + pvdL('M84 292 V252 H128', { sw: 5, so: .6 }) + pvdR(104, 244, 48, 5, 'url(#is2Si)', { sw: .5 }) + ecS(98, 236, '로더');
+          // 대물렌즈
+          o += pvdG(f, ['co', 'il'], `<path d="M200 190 H250 L240 228 H210 Z" style="fill:url(#is2Mt);stroke:currentColor;stroke-opacity:.7"/>` + `<ellipse cx="225" cy="198" rx="19" ry="4" style="fill:rgba(56,189,248,.55)"/><ellipse cx="225" cy="217" rx="13" ry="3.5" style="fill:rgba(56,189,248,.55)"/>`);
+          o += pvdG(f, ['co', 'il'], `<path d="M214 228 L225 246 L236 228 Z" fill="rgba(250,204,21,.45)"/>`);
+          // 빔 분할기
+          o += pvdG(f, ['co', 'il'], pvdR(208, 150, 34, 30, 'rgba(56,189,248,.18)', { rx: 2 }) + pvdL('M208 180 L242 150', { so: .85, sw: 1.6 }));
+          // 광원·조명 광학계
+          o += pvdG(f, ['il'], pvdR(24, 146, 52, 38, 'url(#is2Mt)', { rx: 6 }) + ecC(50, 165, 9, '#fde68a') + ecC(50, 165, 15, '#facc15', .3)
+            + [104, 132, 160].map(x => `<ellipse cx="${x}" cy="165" rx="4.5" ry="17" style="fill:rgba(56,189,248,.5);stroke:currentColor;stroke-opacity:.5"/>`).join('')
+            + pvdL('M76 165 H225 V190', { c: '#facc15', sw: 3, so: .75 }));
+          if (hot(['il'])) o += dgFlow('M78 165 H224') + dgFlow('M225 168 V244');
+          // 공간 필터
+          o += pvdG(f, ['co'], pvdR(196, 126, 22, 6, '#475569') + pvdR(232, 126, 22, 6, '#475569') + pvdR(222, 126, 6, 6, '#475569'));
+          // 관 렌즈 + 센서
+          o += pvdG(f, ['co'], `<ellipse cx="225" cy="104" rx="26" ry="5" style="fill:rgba(56,189,248,.5);stroke:currentColor;stroke-opacity:.5"/>` + pvdL('M225 150 V68', { c: '#facc15', sw: 2.4, so: .55 }));
+          o += pvdG(f, ['co', 'im'], pvdR(196, 50, 58, 18, 'url(#is2Mt)', { rx: 3 }) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => pvdR(201 + i * 6, 62, 4.4, 6, '#34d399', { sw: 0 })).join(''));
+          if (hot(['co'])) o += dgFlow('M225 226 V70', true);
+          // 자동 초점
+          o += pvdG(f, ['st'], pvdR(306, 206, 30, 20, 'rgba(251,146,60,.45)', { rx: 3 }) + pvdL('M306 218 L258 246 M258 246 L284 262', { c: '#fb923c', dash: '4 3', so: .9, sw: 1.5 }));
+          // 영상 컴퓨터
+          o += pvdG(f, ['im'], pvdR(306, 40, 72, 62, 'url(#is2Mt)', { rx: 5 }) + pvdR(314, 48, 56, 34, 'rgba(15,23,42,.75)', { rx: 2 }) + inspSpot(330, 60, 2.4) + inspSpot(352, 70, 2.4) + inspSpot(344, 55, 2.4) + pvdL('M254 58 H306', { c: '#34d399', sw: 3, so: .8 }));
+          if (hot(['im'])) o += dgFlow('M256 58 H304');
+          const call = (g, n, c, mx, my, px, py, t, tx, ty, a) => pvdG(f, g, pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + ecC(px, py, 2, 'currentColor', .7) + pvdNum(mx, my, n, c) + pvdTx(tx, ty, t, { a: a || 'start', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+          o += call(['il'], '1', '#facc15', 34, 104, 46, 146, '광원', 46, 108);
+          o += call(['il'], '2', '#fb923c', 98, 124, 120, 150, '조명 광학계', 110, 128);
+          o += call(['co', 'il'], '3', '#38bdf8', 168, 204, 206, 204, '대물렌즈', 158, 208, 'end');
+          o += call(['st'], '4', '#a78bfa', 348, 252, 288, 256, '척·스테이지', 386, 274, 'end');
+          o += call(['co'], '5', '#fb7185', 268, 130, 254, 129, '공간 필터', 280, 134);
+          o += call(['co'], '6', '#34d399', 172, 40, 198, 54, 'TDI 센서', 162, 44, 'end');
+          o += call(['st'], '7', '#fb923c', 348, 194, 332, 208, '자동 초점', 386, 182, 'end');
+          o += call(['im'], '8', '#34d399', 364, 124, 350, 102, '영상 컴퓨터', 386, 150, 'end');
+          return dgSvg('검사 장비 단면: ' + s.label, o, '0 16 400 316');
+        }
+      },
+      // ---------- 3. 다이 비교 ----------
+      'insp-compare': {
+        title: '다이 비교로 결함 찾기',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 과정', desc: '검사 영상에서 이웃 다이의 기준 영상을 빼면 같은 패턴은 사라지고 다른 부분만 남는다. 남은 값이 문턱값을 넘으면 결함 후보다.' },
+          { id: 'test', label: '① 검사 영상', focus: ['t'], desc: '지금 보고 있는 다이의 영상이다. 배선 사이에 이상이 하나 있지만, 이 영상만으로는 정상인지 판단할 기준이 없다.' },
+          { id: 'ref', label: '② 기준 영상', focus: ['r'], desc: '이웃 다이의 같은 자리를 찍은 영상이다. 같은 설계이므로 정상이라면 똑같아야 한다.' },
+          { id: 'diff', label: '③ 차이 영상', focus: ['d'], desc: '두 영상을 픽셀마다 뺀 결과다. 배선은 지워지고 결함이 밝게 남는다. 막 두께 얼룩이나 선 거칠기 때문에 바탕도 완전히 0은 아니다.' },
+          { id: 'judge', label: '④ 문턱값 판정', focus: ['j'], desc: '차이 값을 한 줄로 그려 보면 바탕의 잔잔한 흔들림 위로 결함이 솟아 있다. 문턱값을 넘는 곳만 결함으로 기록한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('is3');
+          o += pvdG(f, ['t'], inspPattern(24, 26, 150, 108, 'bridge') + ecB(99, 150, '① 검사 영상'));
+          o += pvdG(f, ['r'], inspPattern(226, 26, 150, 108, 'ok') + ecB(301, 150, '② 기준 영상 (이웃 다이)'));
+          let noise = pvdR(24, 178, 150, 108, 'rgba(15,23,42,.8)', { rx: 4 });
+          for (let i = 0; i < 80; i++) noise += ecC(30 + inspRnd(i, 1) * 138, 184 + inspRnd(i, 2) * 96, 1.2, '#cbd5e1', .1 + inspRnd(i, 3) * .3);
+          o += pvdG(f, ['d'], noise + pvdR(24 + 150 / 5 * 1.72, 178 + 108 * .44, 150 / 5 * .52, 108 * .14, '#f8fafc', { sw: 0 }) + ecB(99, 302, '③ 차이 영상'));
+          const pts = []; for (let i = 0; i <= 36; i++) pts.push(`${232 + i * 4} ${i === 14 ? 190 : i === 13 || i === 15 ? 228 : 262 - inspRnd(i, 4) * 14}`);
+          o += pvdG(f, ['j'], pvdL('M232 180 V276 H380', { so: .8 }) + pvdL('M232 220 H380', { c: '#f87171', dash: '5 4', so: .95, sw: 1.6 }) + pvdL('M' + pts.join(' L'), { c: '#38bdf8', sw: 2, so: .95 })
+            + inspSpot(288, 190, 4) + ecS(380, 214, '문턱값', 'end') + ecS(298, 189, '결함', 'start') + ecB(301, 302, '④ 문턱값 판정'));
+          o += pvdTx(200, 86, '−', { a: 'middle', xs: 0, st: 'font-size:22px;font-weight:800' }) + dgArrow(99, 156, 99, 172) + dgArrow(180, 232, 222, 232);
+          return dgSvg('다이 비교: ' + s.label, o, '0 14 400 298');
+        }
+      },
+      // ---------- 4. 명시야와 암시야 ----------
+      'insp-field': {
+        title: '명시야와 암시야',
+        wide: true,
+        states: [
+          { id: 'all', label: '두 방식 비교', desc: '명시야는 거울처럼 되돌아오는 빛까지 받아 평평한 곳이 밝고, 암시야는 흩어진 빛만 받아 평평한 곳이 어둡다.' },
+          { id: 'bf', label: '명시야', focus: ['bf'], desc: '위에서 비추고 위에서 받는다. 평평한 면은 밝게, 결함은 빛을 흩뜨려 어둡거나 다른 밝기로 보인다. 패턴 모양의 이상에 강하다.' },
+          { id: 'df', label: '암시야', focus: ['df'], desc: '비스듬히 비추면 평평한 면에서 반사된 빛은 렌즈를 비켜 간다. 결함이 흩뜨린 빛만 들어와 어두운 바탕에 밝은 점이 된다. 입자와 긁힘에 강하다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('is4');
+          const lens = (cx) => pvdR(cx - 36, 40, 72, 14, 'url(#is4Mt)', { rx: 3 }) + `<ellipse cx="${cx}" cy="58" rx="32" ry="6" style="fill:rgba(56,189,248,.5);stroke:currentColor;stroke-opacity:.5"/>`;
+          const wafer = (cx) => pvdR(cx - 82, 158, 164, 16, 'url(#is4Si)') + ecC(cx, 154, 5.5, '#fb923c');
+          // 명시야
+          o += pvdG(f, ['bf'], lens(100) + wafer(100)
+            + pvdL('M84 64 L84 157', { c: '#facc15', sw: 2.4, so: .9 }) + pvdL('M116 157 L116 64', { c: '#facc15', sw: 2.4, so: .9 })
+            + pvdL('M97 150 L58 112 M103 150 L144 112', { c: '#fb923c', sw: 1.6, dash: '3 3', so: .95 })
+            + ecS(100, 28, '위에서 비추고 받음') + ecS(40, 106, '흩어진 빛', 'middle'));
+          if (hot(['bf'])) o += dgFlow('M84 66 V154') + dgFlow('M116 154 V66');
+          o += pvdG(f, ['bf'], pvdR(58, 196, 84, 64, '#cbd5e1', { rx: 4 }) + ecC(100, 228, 8, '#334155') + ecB(100, 278, '명시야: 밝은 바탕') + ecS(100, 292, '결함은 어둡게'));
+          // 암시야
+          o += pvdG(f, ['df'], lens(300) + wafer(300)
+            + pvdR(210, 104, 30, 15, 'url(#is4Mt)', { rx: 3 }) + pvdL('M238 118 L297 155', { c: '#facc15', sw: 2.4, so: .9 }) + pvdL('M305 156 L378 112', { c: '#facc15', sw: 2.4, so: .55 })
+            + pvdL('M298 148 L282 66 M300 148 L300 66 M302 148 L318 66', { c: '#fb923c', sw: 1.6, dash: '3 3', so: .95 })
+            + ecS(300, 28, '비스듬히 비춤') + ecS(394, 100, '반사광은 밖으로', 'end'));
+          if (hot(['df'])) o += dgFlow('M240 119 L294 153') + dgFlow('M300 146 V68');
+          o += pvdG(f, ['df'], pvdR(258, 196, 84, 64, '#0b1220', { rx: 4 }) + ecC(300, 228, 12, '#fde68a', .35) + ecC(300, 228, 6, '#fef3c7') + ecB(300, 278, '암시야: 어두운 바탕') + ecS(300, 292, '결함만 밝게'));
+          o += pvdL('M200 24 V296', { so: .3, dash: '4 5' });
+          return dgSvg('조명 방식: ' + s.label, o, '0 14 400 288');
+        }
+      },
+      // ---------- 5. 문턱값 ----------
+      'insp-threshold': {
+        title: '문턱값과 검출 결과',
+        wide: true,
+        states: [
+          { id: 'mid', label: '적정', desc: '바탕 흔들림은 대부분 문턱값 아래에 남고, 치명 결함은 대부분 위로 넘는다. 약간의 헛검출과 아주 약한 결함의 누락은 남는다.' },
+          { id: 'low', label: '낮게', desc: '약한 결함까지 모두 잡히지만, 바탕 흔들림의 꼬리까지 결함으로 기록된다. 헛검출이 급격히 늘어 리뷰 시간을 잡아먹는다.' },
+          { id: 'high', label: '높게', desc: '목록은 깨끗해지지만 신호가 약한 작은 결함이 문턱값 아래에 묻힌다. 알람이 없어도 놓치고 있는 상태다.' },
+        ],
+        svg(s) {
+          let o = ecDefs('is5');
+          const th = s.id === 'low' ? 116 : s.id === 'high' ? 262 : 168;
+          const X0 = 40, Y0 = 226;
+          const noise = (x) => 160 * Math.exp(-Math.pow((x - 86) / 34, 2)) + 14 * Math.exp(-Math.pow((x - 140) / 40, 2));
+          let d = `M${X0} ${Y0}`; for (let x = X0; x <= 232; x += 4) d += ` L${x} ${(Y0 - noise(x)).toFixed(1)}`; d += ` L232 ${Y0} Z`;
+          o += `<path d="${d}" style="fill:rgba(148,163,184,.35);stroke:currentColor;stroke-opacity:.6"/>`;
+          const defect = [[142, 1], [160, 1], [182, 2], [200, 3], [214, 2], [232, 3], [250, 3], [270, 2], [290, 2], [316, 2], [344, 1]];
+          let hit = 0, miss = 0;
+          defect.forEach(([x, n]) => { for (let k = 0; k < n; k++) { const on = x > th; if (on) hit++; else miss++; o += `<circle cx="${x}" cy="${Y0 - 8 - k * 14}" r="6" style="fill:${on ? '#f87171' : 'none'};stroke:#f87171;stroke-width:1.6"/>`; } });
+          o += pvdL(`M${X0} 40 V${Y0} H378`, { so: .85, sw: 1.4 });
+          o += pvdL(`M${th} 42 V${Y0}`, { c: '#38bdf8', sw: 2.6, so: 1 }) + ecB(th, 34, '문턱값', '#38bdf8');
+          o += `<rect x="${th}" y="42" width="${378 - th}" height="${Y0 - 42}" fill="rgba(56,189,248,.07)"/>`;
+          o += ecS(86, 56, '바탕 흔들림') + ecS(310, 158, '결함 신호') + ecS(378, 242, '차이 값 →', 'end') + ecS(34, 46, '개수', 'end');
+          const nui = s.id === 'low' ? '많음' : s.id === 'high' ? '거의 없음' : '조금';
+          o += pvdR(40, 256, 104, 40, 'rgba(248,113,113,.16)', { rx: 6 }) + ecS(92, 271, '잡은 결함') + ecB(92, 289, hit + ' / ' + (hit + miss));
+          o += pvdR(156, 256, 104, 40, 'rgba(148,163,184,.16)', { rx: 6 }) + ecS(208, 271, '헛검출') + ecB(208, 289, nui);
+          o += pvdR(272, 256, 104, 40, 'rgba(250,204,21,.16)', { rx: 6 }) + ecS(324, 271, '놓친 결함') + ecB(324, 289, String(miss));
+          return dgSvg('문턱값: ' + s.label, o, '0 18 400 286');
+        }
+      },
+      // ---------- 6. 리뷰 SEM 단면 ----------
+      'insp-sem': {
+        title: '리뷰 SEM 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '위의 전자총에서 나온 전자가 렌즈를 지나며 가늘어지고, 주사 코일이 시료 위를 훑게 한다. 전체가 진공이다. 번호는 본문의 부품표와 같다.' },
+          { id: 'beam', label: '전자빔 만들기', focus: ['bm'], desc: '전자총이 전자를 뽑아 가속하고, 집속 렌즈가 자기장으로 빔을 가늘게 모은다.' },
+          { id: 'scan', label: '훑고 초점 맞추기', focus: ['sc'], desc: '주사 코일이 빔을 조금씩 꺾어 한 줄씩 훑고, 대물 렌즈가 표면에 초점을 맞춘다. 훑는 폭을 좁히면 배율이 높아진다.' },
+          { id: 'det', label: '신호 받기', focus: ['dt'], desc: '빔을 맞은 점에서 2차 전자와 후방 산란 전자, X선이 나온다. 전자는 영상으로, X선 에너지는 원소 분석으로 쓴다.' },
+          { id: 'stage', label: '스테이지·진공', focus: ['st'], desc: '로드락을 거쳐 진공 챔버에 들어온 웨이퍼를 스테이지가 결함 좌표로 옮긴다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('is6');
+          // 칼럼과 챔버 벽
+          o += pvdR(150, 24, 100, 202, 'rgba(148,163,184,.1)', { rx: 8, so: .8 });
+          o += pvdG(f, ['st'], pvdR(104, 226, 224, 82, 'rgba(148,163,184,.14)', { rx: 8, so: .85 }));
+          // 전자총
+          o += pvdG(f, ['bm'], pvdR(180, 34, 40, 20, 'url(#is6Mt)', { rx: 4 }) + `<path d="M192 54 L208 54 L200 70 Z" fill="#fde68a"/>`);
+          const coil = (y, h, w) => pvdR(156, y, w, h, 'rgba(251,146,60,.55)', { rx: 2 }) + pvdR(244 - w, y, w, h, 'rgba(251,146,60,.55)', { rx: 2 });
+          o += pvdG(f, ['bm'], coil(90, 22, 28));
+          o += pvdG(f, ['sc'], coil(134, 12, 20) + coil(150, 12, 20) + coil(180, 30, 36));
+          // 빔
+          o += pvdL('M200 68 L194 101 L200 128 L200 140 L203 160 L196 196 L204 248', { c: '#67e8f9', sw: 2.2, so: .95 });
+          if (hot(['bm', 'sc'])) o += dgFlow('M200 70 L195 101 L200 132 L203 160 L196 196 L204 246');
+          // 시료·스테이지
+          o += pvdG(f, ['st'], pvdR(150, 249, 106, 6, 'url(#is6Si)', { sw: .7 }) + pvdR(160, 255, 86, 12, 'url(#is6Mt)') + pvdR(144, 267, 118, 12, 'url(#is6Mt)', { rx: 2 }) + pvdR(132, 279, 142, 12, 'url(#is6Mt)', { rx: 2 }));
+          // 로드락·펌프
+          o += pvdG(f, ['st'], pvdR(24, 232, 72, 46, 'url(#is6Mt)', { rx: 6 }) + pvdR(34, 254, 52, 5, 'url(#is6Si)', { sw: .5 }) + pvdR(96, 242, 8, 26, '#64748b') + ecS(60, 296, '로드락')
+            + pvdR(292, 308, 28, 20, 'url(#is6Mt)', { rx: 4 }) + ecS(328, 322, '진공 펌프', 'start'));
+          // 검출기
+          o += pvdG(f, ['dt'], `<path d="M276 228 L296 236 L282 252 L268 242 Z" style="fill:rgba(52,211,153,.6);stroke:currentColor;stroke-opacity:.7"/>` + pvdR(180, 216, 14, 6, '#34d399') + pvdR(206, 216, 14, 6, '#34d399')
+            + `<path d="M124 228 L148 240 L141 252 L117 240 Z" style="fill:rgba(167,139,250,.65);stroke:currentColor;stroke-opacity:.7"/>`
+            + pvdL('M208 245 Q238 228 270 240 M203 244 L188 223', { c: '#34d399', dash: '3 3', so: .95, sw: 1.5 }) + pvdL('M198 246 L146 242', { c: '#a78bfa', dash: '3 3', so: .95, sw: 1.5 }));
+          const call = (g, n, c, mx, my, px, py, t, tx, ty, a) => pvdG(f, g, pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + ecC(px, py, 2, 'currentColor', .7) + pvdNum(mx, my, n, c) + pvdTx(tx, ty, t, { a: a || 'start', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+          o += call(['bm'], '1', '#facc15', 286, 40, 220, 44, '전자총', 298, 44);
+          o += call(['bm'], '2', '#fb923c', 286, 100, 242, 101, '집속 렌즈', 298, 104);
+          o += call(['sc'], '3', '#fb7185', 286, 146, 242, 146, '주사 코일', 298, 150);
+          o += call(['sc'], '4', '#38bdf8', 286, 192, 242, 195, '대물 렌즈', 298, 196);
+          o += call(['dt'], '5', '#34d399', 346, 222, 290, 238, '전자 검출기', 390, 204, 'end');
+          o += call(['dt'], '6', '#a78bfa', 82, 202, 126, 236, 'EDS 검출기', 94, 206);
+          o += call(['st'], '7', '#facc15', 346, 274, 268, 274, '스테이지', 390, 256, 'end');
+          o += call(['st'], '8', '#34d399', 100, 322, 118, 304, '진공 챔버', 112, 326);
+          return dgSvg('리뷰 SEM 단면: ' + s.label, o, '0 16 400 318');
+        }
+      },
+      // ---------- 7. 자동 결함 리뷰 ----------
+      'insp-adr': {
+        title: '자동 결함 리뷰 순서',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순서', desc: '좌표로 이동한 뒤 넓게 찍어 위치를 다시 찾고, 가운데에 놓고 크게 찍어 분류한다. 결함 하나에 몇 초가 걸린다.' },
+          { id: 'move', label: '① 좌표 이동', focus: ['m'], desc: '검사 장비가 넘긴 좌표로 스테이지를 옮긴다. 두 장비의 좌표는 몇 µm 어긋날 수 있다.' },
+          { id: 'low', label: '② 저배율 찾기', focus: ['l'], desc: '넓은 시야로 찍어 이웃 다이의 같은 자리와 비교한다. 다른 곳이 결함의 실제 위치다.' },
+          { id: 'high', label: '③ 고배율 촬영', focus: ['h'], desc: '찾은 위치를 가운데에 두고 배율을 높여 모양을 또렷하게 찍는다.' },
+          { id: 'class', label: '④ 분류', focus: ['c'], desc: '자동 분류 프로그램이 모양과 밝기로 종류를 나누고, 애매한 것은 사람이 확인한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('is7');
+          o += pvdG(f, ['m'], inspWafer(99, 82, 58, INSP_PTS) + pvdL('M99 62 V102 M79 82 H119', { c: '#38bdf8', so: .0 }) + `<circle cx="125" cy="76" r="12" style="fill:none;stroke:#38bdf8;stroke-width:2"/>` + pvdL('M125 58 V68 M125 84 V94 M107 76 H117 M133 76 H143', { c: '#38bdf8', sw: 2, so: 1 }) + ecB(99, 156, '① 좌표로 이동'));
+          o += pvdG(f, ['l'], inspPattern(226, 28, 150, 108, 'ok') + ecC(344, 54, 4, '#fb923c') + pvdR(330, 42, 28, 24, 'none', { dash: '3 3', so: 1 }) + pvdR(286, 70, 30, 24, 'none', { so: .35, dash: '2 4' }) + ecB(301, 156, '② 낮은 배율로 위치 찾기'));
+          o += pvdG(f, ['h'], inspPattern(226, 182, 150, 108, 'particle') + ecB(301, 308, '③ 높은 배율 촬영'));
+          o += pvdG(f, ['c'], [['입자', 1], ['패턴 붙음', 0], ['긁힘', 0], ['헛검출', 0]].map(([t, on], i) => pvdR(40, 184 + i * 27, 120, 22, on ? 'rgba(52,211,153,.3)' : 'rgba(148,163,184,.12)', { rx: 5, so: on ? .95 : .4 }) + ecS(92, 199 + i * 27, t) + (on ? pvdL(`M136 ${195 + i * 27} l5 5 l10 -11`, { c: '#34d399', sw: 2.4, so: 1 }) : '')).join('') + ecB(99, 308, '④ 자동 분류'));
+          o += dgArrow(168, 82, 216, 82) + dgArrow(301, 164, 301, 178) + dgArrow(218, 236, 168, 236);
+          return dgSvg('자동 리뷰: ' + s.label, o, '0 14 400 302');
+        }
+      },
+      // ---------- 8. 결함 종류 ----------
+      'insp-defects': {
+        title: '위에서 본 대표 결함',
+        wide: true,
+        states: [
+          { id: 'all', label: '한눈에', desc: '위에서 내려다본 배선(회색)과 접촉 구멍의 모습이다. 같은 결함이라도 놓인 자리에 따라 치명적일 수도, 아닐 수도 있다.' },
+          { id: 'particle', label: '입자', desc: '패턴 위나 사이에 얹힌 덩어리다. 성분 분석으로 어느 부품이나 막에서 나왔는지 좁힐 수 있다.' },
+          { id: 'bridge', label: '붙음', desc: '이웃 배선이 이어졌다. 전기가 새는 단락이 된다. 노광·식각 조건이나 입자 가림이 원인이다.' },
+          { id: 'open', label: '끊어짐', desc: '배선이 중간에 없어 신호가 가지 못한다. 과식각이나 감광막 결함을 의심한다.' },
+          { id: 'scratch', label: '긁힘', desc: '여러 패턴을 가로질러 파인 자국이다. 연마 공정이나 반송 중 접촉에서 생기며 여러 다이를 함께 망친다.' },
+          { id: 'hole', label: '구멍 막힘', desc: '있어야 할 접촉 구멍이 열리지 않았다. 위아래 층이 이어지지 않는다.' },
+          { id: 'residue', label: '잔여막', desc: '없어져야 할 막이 얇게 남았다. 누설이나 접착 불량의 원인이 된다.' },
+        ],
+        svg(s) {
+          const NAME = { particle: '입자', bridge: '패턴 붙음', open: '패턴 끊어짐', scratch: '긁힘', hole: '구멍 막힘', residue: '잔여막' };
+          let o = ecDefs('is8');
+          if (s.id === 'all') {
+            Object.keys(NAME).forEach((k, i) => { const x = 14 + (i % 3) * 128, y = 14 + Math.floor(i / 3) * 128; o += inspPattern(x, y, 116, 92, k) + ecB(x + 58, y + 108, NAME[k]); });
+            return dgSvg('결함 종류: ' + s.label, o, '0 6 400 260');
+          }
+          o += inspPattern(80, 16, 240, 200, s.id) + ecB(200, 238, NAME[s.id]);
+          return dgSvg('결함 종류: ' + s.label, o, '0 6 400 244');
+        }
+      },
+      // ---------- 9. 전압 대비 ----------
+      'insp-vc': {
+        title: '전압 대비: 이어진 구멍과 끊어진 구멍',
+        wide: true,
+        states: [
+          { id: 'all', label: '두 경우', desc: '위에서 보면 두 접촉은 똑같지만, 아래가 이어졌는지에 따라 표면에 남는 전하가 달라 밝기가 다르게 보인다.' },
+          { id: 'ok', label: '정상 접촉', focus: ['ok'], desc: '바닥까지 이어진 접촉은 전자가 보충되어 전하가 쌓이지 않는다. 2차 전자가 잘 빠져나와 밝게 보인다(양전하 대전 조건의 예).' },
+          { id: 'bad', label: '끊어진 접촉', focus: ['bad'], desc: '바닥에 얇은 막이 남으면 접촉이 떠 있게 되어 양전하가 쌓인다. 나오던 2차 전자가 다시 끌려가 어둡게 보인다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('is9');
+          o += pvdR(30, 96, 340, 100, 'url(#is9Ox)') + pvdR(30, 196, 340, 30, 'url(#is9Si)') + ecS(200, 150, '산화막') + ecS(200, 215, '실리콘 (접지)');
+          const beam = (x) => pvdL(`M${x} 30 V90`, { c: '#67e8f9', sw: 2.4, so: .95 }) + `<path d="M${x - 5} 84 L${x} 95 L${x + 5} 84 Z" fill="#67e8f9"/>`;
+          o += pvdG(f, ['ok'], beam(110) + pvdR(90, 96, 40, 100, 'url(#is9Cu)') + [[-34, 44], [-18, 34], [20, 34], [36, 44]].map(([dx, y]) => pvdL(`M110 94 Q${110 + dx * .4} ${y + 18} ${110 + dx} ${y}`, { c: '#34d399', so: 1, sw: 1.8 }) + ecC(110 + dx, y, 3, '#34d399')).join('')
+            + dgArrow(110, 196, 110, 222) + ecS(66, 78, '전자가 빠져나감', 'middle'));
+          o += pvdG(f, ['bad'], beam(290) + pvdR(270, 96, 40, 88, 'url(#is9Cu)') + pvdR(270, 184, 40, 12, '#fb7185') + [278, 290, 302].map(x => ecC(x, 106, 6, '#f87171') + pvdTx(x, 109.5, '+', { a: 'middle', xs: 0, st: 'font-size:11px;font-weight:800;fill:#0b1220' })).join('')
+            + pvdL('M296 94 C300 56 338 62 316 94', { c: '#34d399', so: .9, sw: 1.8, dash: '4 3' }) + ecS(348, 190, '남은 막', 'middle'));
+          o += pvdR(60, 244, 280, 66, '#334155', { rx: 6 });
+          o += pvdG(f, ['ok'], ecC(110, 277, 20, '#f1f5f9')) + pvdG(f, ['bad'], ecC(290, 277, 20, '#0b1220'));
+          o += pvdG(f, ['ok'], ecB(110, 330, '밝게 보임')) + pvdG(f, ['bad'], ecB(290, 330, '어둡게 보임')) + pvdTx(200, 281, '전자 영상', { a: 'middle', st: 'fill:#e2e8f0;font-size:10px' });
+          return dgSvg('전압 대비: ' + s.label, o, '0 22 400 316');
+        }
+      },
+      // ---------- 10. 결함 맵 모양 ----------
+      'insp-maps': {
+        title: '결함 맵 모양',
+        wide: true,
+        states: [
+          { id: 'all', label: '한눈에', desc: '결함 좌표를 웨이퍼에 찍어 보면 모양이 원인을 알려 준다. 흩어진 점은 평소의 입자, 뚜렷한 모양은 특정 장비를 의심한다.' },
+          { id: 'rand', label: '무작위', desc: '특별한 모양 없이 흩어진다. 평소 수준의 입자다. 개수가 늘면 챔버나 반송의 청정 상태를 본다.' },
+          { id: 'scratch', label: '긁힘', desc: '선이나 호를 따라 이어진다. 연마 공정의 큰 입자나 패드 이상, 반송 접촉을 의심한다.' },
+          { id: 'center', label: '중심 몰림', desc: '가운데에 모인다. 가스나 플라즈마가 몰리는 위치, 회전 처리의 중심부 문제를 본다.' },
+          { id: 'ring', label: '가장자리 고리', desc: '바깥 둘레를 따라 생긴다. 포커스 링 같은 챔버 부품의 부산물이나 가장자리 막 벗겨짐을 본다.' },
+          { id: 'repeat', label: '샷 반복', desc: '노광 샷 간격마다 같은 자리에 반복된다. 마스크의 결함이나 오염이 가장 먼저 의심된다.' },
+        ],
+        svg(s) {
+          const NAME = { rand: '무작위', scratch: '긁힘', center: '중심 몰림', ring: '가장자리 고리', repeat: '샷 반복' };
+          const pts = (m) => {
+            const out = [];
+            if (m === 'rand') for (let i = 0; i < 30; i++) { const r = Math.sqrt(inspRnd(i, 1)) * .9, a = inspRnd(i, 2) * Math.PI * 2; out.push([r * Math.cos(a), r * Math.sin(a)]); }
+            if (m === 'scratch') { for (let i = 0; i < 30; i++) { const t = -.7 + i * .047; out.push([t, .5 * t * t + .35 * t - .25 + (inspRnd(i, 3) - .5) * .03]); } for (let i = 0; i < 6; i++) out.push([(inspRnd(i, 4) - .5) * 1.2, (inspRnd(i, 5) - .5) * 1.2]); }
+            if (m === 'center') { for (let i = 0; i < 34; i++) { const r = Math.pow(inspRnd(i, 1), 1.3) * .36, a = inspRnd(i, 2) * Math.PI * 2; out.push([r * Math.cos(a), r * Math.sin(a)]); } for (let i = 0; i < 5; i++) out.push([(inspRnd(i, 4) - .5) * 1.3, (inspRnd(i, 5) - .5) * 1.3]); }
+            if (m === 'ring') for (let i = 0; i < 46; i++) { const r = .8 + inspRnd(i, 1) * .12, a = i / 46 * Math.PI * 2; out.push([r * Math.cos(a), r * Math.sin(a)]); }
+            if (m === 'repeat') { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) out.push([i * .46 + .1, j * .46 - .08]); for (let i = 0; i < 4; i++) out.push([(inspRnd(i, 6) - .5) * 1.3, (inspRnd(i, 7) - .5) * 1.3]); }
+            return out;
+          };
+          const grid = (cx, cy, R) => [-.69, -.23, .23, .69].map(v => pvdL(`M${cx + v * R} ${cy - R * .72} V${cy + R * .72}`, { so: .28, sw: .8 }) + pvdL(`M${cx - R * .72} ${cy + v * R} H${cx + R * .72}`, { so: .28, sw: .8 })).join('');
+          let o = ecDefs('is10');
+          if (s.id === 'all') {
+            Object.keys(NAME).forEach((m, k) => { const cx = k < 3 ? 68 + k * 132 : 134 + (k - 3) * 132, cy = k < 3 ? 66 : 204; o += inspWafer(cx, cy, 52, pts(m)) + (m === 'repeat' ? grid(cx, cy, 52) : '') + ecB(cx, cy + 68, NAME[m]); });
+            return dgSvg('결함 맵: ' + s.label, o, '0 6 400 272');
+          }
+          o += inspWafer(200, 124, 112, pts(s.id)) + (s.id === 'repeat' ? grid(200, 124, 112) : '') + ecB(200, 258, NAME[s.id]);
+          return dgSvg('결함 맵: ' + s.label, o, '0 6 400 260');
+        }
+      },
+    });
+
+    // ===== TC 본더(열압착 접합) 가이드 전용 그림: 흐름·접합 방식·접합 순서·장비 단면·솔더 접합·온도 프로파일·정렬·적층·불량 (pvd*·ec* 도우미를 같이 쓴다) =====
+    const TCB_SOL = '#cbd5e1', TCB_NI = '#64748b', TCB_CU = '#d97706', TCB_FILM = 'rgba(52,211,153,.3)';
+    /* 다이(실리콘) 한 장 */
+    const tcbDie = (p, x, y, w, h) => pvdR(x, y, w, h, `url(#${p}Si)`, { rx: 1.5, so: .75, sw: 1 });
+    /* 다이 아래쪽으로 매달린 작은 범프 줄 (구리 기둥 + 솔더) */
+    function tcbBumps(x, y, w, n, o = {}) {
+      let s = '';
+      const g = w / n, bw = o.bw || g * .46, cu = o.cu || 5, so = o.sol == null ? 3.4 : o.sol;
+      for (let i = 0; i < n; i++) {
+        const cx = x + g * (i + .5);
+        s += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y}" width="${bw.toFixed(1)}" height="${cu}" fill="${TCB_CU}"/>`
+          + `<ellipse cx="${cx.toFixed(1)}" cy="${(y + cu + so * .5).toFixed(1)}" rx="${(bw * .56).toFixed(1)}" ry="${so}" fill="${TCB_SOL}" stroke="currentColor" stroke-opacity=".55" stroke-width=".7"/>`;
+      }
+      return s;
+    }
+    const tcbPads = (x, y, w, n, h = 4) => Array.from({ length: n }, (_, i) => { const g = w / n; return `<rect x="${(x + g * (i + .5) - g * .27).toFixed(1)}" y="${y}" width="${(g * .54).toFixed(1)}" height="${h}" fill="${TCB_CU}"/>`; }).join('');
+    /* 본딩 헤드(작은 그림용): 아래 면이 y */
+    const tcbHead = (p, cx, y, w, hot) => pvdR(cx - w * .22, y - 26, w * .44, 14, `url(#${p}Mt)`, { rx: 2 }) + pvdR(cx - w / 2, y - 12, w, 6, hot ? '#fb7185' : '#fdba74', { sw: .8 }) + pvdR(cx - w * .46, y - 6, w * .92, 6, '#475569', { sw: .8 });
+    const tcbDown = (x, y1, y2, c = '#38bdf8') => pvdL(`M${x} ${y1} V${y2 - 5}`, { c, sw: 2.4, so: 1 }) + `<path d="M${x} ${y2} l-4.5 -7 h9 z" fill="${c}"/>`;
+    const tcbHeat = (x, y) => pvdL(`M${x} ${y} q4 -4 0 -8 q-4 -4 0 -8`, { c: '#f87171', sw: 1.8, so: .95 });
+    /* 접합 한 곳의 단면: 위 다이·범프·필름·아래 패드. stage = approach | contact | melt | cool */
+    function tcbJointPanel(p, x, y, stage) {
+      const W = 182, cx = x + W / 2, base = y + 106;
+      const drop = stage === 'approach' ? 0 : stage === 'contact' ? 18 : stage === 'melt' ? 24 : 24;
+      const topY = y + 10 + drop;
+      let o = '';
+      // 필름 (패드보다 먼저 그려 금속 색이 흐려지지 않게)
+      if (stage === 'approach') o += pvdR(x + 8, topY + 20, W - 16, 22, TCB_FILM, { so: .35, sw: .8 });
+      else o += pvdR(x + 8, topY + 20, W - 16, base - topY - 20, TCB_FILM, { so: .25, sw: .6 });
+      // 아래 다이와 패드
+      o += pvdR(x + 8, base, W - 16, 20, `url(#${p}Si)`, { rx: 2, sw: 1 });
+      o += pvdR(cx - 24, base - 12, 48, 12, TCB_CU, { sw: .8 }) + pvdR(cx - 24, base - 17, 48, 5, TCB_NI, { sw: .6 });
+      // 위 다이·구리 기둥·니켈
+      o += pvdR(x + 8, topY, W - 16, 20, `url(#${p}Si)`, { rx: 2, sw: 1 });
+      o += pvdR(cx - 18, topY + 20, 36, 22, TCB_CU, { sw: .8 }) + pvdR(cx - 18, topY + 42, 36, 5, TCB_NI, { sw: .6 });
+      // 솔더
+      const sy = topY + 47, gap = base - 17 - sy;
+      if (stage === 'approach') o += `<path d="M${cx - 18} ${sy} h36 q0 18 -18 18 q-18 0 -18 -18 z" fill="${TCB_SOL}" stroke="currentColor" stroke-opacity=".6"/>`;
+      else if (stage === 'contact') o += `<path d="M${cx - 18} ${sy} h36 q-1 ${gap} -14 ${gap} h-8 q-13 0 -14 ${-gap} z" fill="${TCB_SOL}" stroke="currentColor" stroke-opacity=".6"/>`;
+      else {
+        o += `<path d="M${cx - 18} ${sy} h36 C${cx + 30} ${sy + 3} ${cx + 28} ${sy + gap - 2} ${cx + 24} ${sy + gap} H${cx - 24} C${cx - 28} ${sy + gap - 2} ${cx - 30} ${sy + 3} ${cx - 18} ${sy} z" fill="${stage === 'melt' ? '#fda4af' : TCB_SOL}" stroke="currentColor" stroke-opacity=".6"/>`;
+        if (stage === 'cool') o += pvdL(`M${cx - 18} ${sy + 1.4} H${cx + 18}`, { c: '#a855f7', sw: 2.8, so: 1 }) + pvdL(`M${cx - 24} ${sy + gap - 1.4} H${cx + 24}`, { c: '#a855f7', sw: 2.8, so: 1 });
+      }
+      if (stage === 'approach') o += tcbDown(x + 28, topY + 46, topY + 70);
+      if (stage === 'contact') o += pvdL(`M${cx - 30} ${base - 20} h-26`, { c: '#10b981', sw: 1.8, so: 1 }) + `<path d="M${cx - 62} ${base - 20} l8 -4 v8 z" fill="#10b981"/>` + pvdL(`M${cx + 30} ${base - 20} h26`, { c: '#10b981', sw: 1.8, so: 1 }) + `<path d="M${cx + 62} ${base - 20} l-8 -4 v8 z" fill="#10b981"/>`;
+      if (stage === 'melt') o += tcbHeat(x + 34, topY - 1) + tcbHeat(x + W - 38, topY - 1);
+      return o;
+    }
+    /* 불량 한 가지의 작은 단면 */
+    function tcbDefect(p, x, y, kind) {
+      const W = 120, g = 36, x0 = x + 6;
+      const off = kind === 'offset' ? 11 : 0, topY = y + 4, botY = y + 56;
+      let o = pvdR(x, topY, W, 16, `url(#${p}Si)`, { rx: 2, sw: 1 }) + pvdR(x, botY, W, 16, `url(#${p}Si)`, { rx: 2, sw: 1 });
+      o += pvdR(x, topY + 16, W, botY - topY - 16, TCB_FILM, { so: .2, sw: .5 });
+      for (let i = 0; i < 3; i++) {
+        const cx = x0 + g * (i + .5), tx = cx + off;
+        o += pvdR(tx - 8, topY + 16, 16, 11, TCB_CU, { sw: .6 }) + pvdR(cx - 8, botY - 7, 16, 7, TCB_CU, { sw: .6 });
+        const sy = topY + 27, ey = botY - 7;
+        if (kind === 'nonwet' && i === 1) o += `<ellipse cx="${cx}" cy="${sy + 6}" rx="8" ry="6.5" fill="${TCB_SOL}" stroke="#f87171" stroke-width="1.4"/>`;
+        else o += `<path d="M${tx - 8} ${sy} h16 q5 ${(ey - sy) / 2} 0 ${ey - sy} L${cx - 8} ${ey} Q${(cx + tx) / 2 - 13} ${(sy + ey) / 2} ${tx - 8} ${sy} z" fill="${TCB_SOL}" stroke="currentColor" stroke-opacity=".55" stroke-width=".8"/>`;
+        if (kind === 'particle' && i === 1) o += [-5, 0, 5].map((d) => `<rect x="${cx + d - 2.4}" y="${ey - 4}" width="4.8" height="4.8" transform="rotate(45 ${cx + d} ${ey - 1.6})" fill="#f87171"/>`).join('');
+      }
+      if (kind === 'bridge') o += `<ellipse cx="${x0 + g * 1}" cy="${y + 38}" rx="13" ry="6" fill="${TCB_SOL}" stroke="#f87171" stroke-width="1.6"/>`;
+      if (kind === 'void') o += [[x0 + g * 1, y + 36, 7], [x0 + g * 2, y + 44, 5], [x0 + g * 2 + 3, y + 30, 3]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="var(--tbl-bg)" stroke="#f87171" stroke-width="1.4"/>`).join('');
+      if (kind === 'offset') o += pvdL(`M${x0 + g * 1.5} ${botY + 22} h${off}`, { c: '#f87171', sw: 2, so: 1 }) + pvdL(`M${x0 + g * 1.5} ${botY + 17} v10 M${x0 + g * 1.5 + off} ${botY + 17} v10`, { c: '#f87171', sw: 1.4, so: 1 });
+      if (kind === 'crack') o += pvdL(`M${x + W - 22} ${topY} l5 6 l-4 4 l9 6`, { c: '#f87171', sw: 2.2, so: 1 });
+      return o;
+    }
+
+    Object.assign(DIAGRAMS, {
+      // ---------- 1. 전체 흐름 ----------
+      'tcb-flow': {
+        title: 'TC 본딩의 흐름',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '얇게 갈아 자른 칩을 한 개씩 집어 아래 칩의 자리에 맞추고, 눌러 가열해 접합한 뒤, 같은 일을 반복해 여러 단을 쌓는다.' },
+          { id: 'prep', label: '① 얇은 칩 준비', focus: ['p'], desc: '웨이퍼 뒷면을 갈아 얇게 만들고 테이프 위에서 낱개로 자른다. 시험에서 양품으로 확인한 칩만 쓴다.' },
+          { id: 'align', label: '② 집어서 정렬', focus: ['a'], desc: '칩을 뒤집어 본딩 헤드가 잡고, 위아래를 보는 카메라로 두 면의 표식을 읽어 위치와 회전을 맞춘다.' },
+          { id: 'bond', label: '③ 열·압력 접합', focus: ['b'], desc: '헤드가 칩을 누른 채 빠르게 가열해 범프 끝의 솔더를 녹이고, 식혀서 굳힌다.' },
+          { id: 'stack', label: '④ 여러 단 적층', focus: ['s'], desc: '접합한 칩 위에 다음 칩을 같은 방법으로 올린다. 한 단이라도 잘못되면 적층 전체를 잃는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc1');
+          // ① 테이프 위 다이
+          o += pvdG(f, ['p'], pvdR(40, 78, 124, 8, '#38bdf8', { rx: 2, sw: .6 }) + [0, 1, 2, 3].map((i) => tcbDie('tc1', 48 + i * 28, i === 2 ? 52 : 68, 24, 10)).join('') + pvdR(110, 82, 5, 20, 'url(#tc1Mt)', { rx: 2 }) + pvdL('M112 66 V78', { c: '#38bdf8', dash: '3 3', so: .9 }) + pvdR(36, 76, 8, 12, 'url(#tc1Mt)') + pvdR(160, 76, 8, 12, 'url(#tc1Mt)') + ecB(102, 124, '① 얇은 칩 준비'));
+          // ② 정렬
+          o += pvdG(f, ['a'], tcbHead('tc1', 298, 52, 60) + tcbDie('tc1', 274, 52, 48, 8) + tcbBumps(274, 60, 48, 5, { cu: 4, sol: 2.6 })
+            + pvdR(318, 74, 44, 14, 'url(#tc1Mt)', { rx: 3 }) + pvdL('M318 81 H298 M298 81 V68 M298 81 V92', { c: '#a78bfa', dash: '3 2', sw: 1.4, so: 1 })
+            + tcbPads(274, 96, 48, 5, 4) + tcbDie('tc1', 268, 100, 60, 9) + ecB(298, 124, '② 집어서 정렬'));
+          // ③ 접합
+          o += pvdG(f, ['b'], tcbDown(298, 156, 176) + tcbHead('tc1', 298, 204, 60, true) + tcbDie('tc1', 274, 204, 48, 8) + tcbBumps(274, 212, 48, 5, { cu: 4, sol: 3 })
+            + tcbPads(274, 221, 48, 5, 4) + tcbDie('tc1', 268, 225, 60, 9) + tcbHeat(254, 214) + tcbHeat(342, 214) + ecB(298, 252, '③ 열·압력 접합'));
+          // ④ 적층
+          let st = '';
+          for (let i = 0; i < 8; i++) st += tcbDie('tc1', 76, 219 - i * 9, 52, 6.4) + [0, 1, 2, 3, 4, 5].map((k) => ecC(81 + k * 8.4, 226.8 - i * 9, 1.7, '#d97706')).join('');
+          o += pvdG(f, ['s'], st + pvdR(66, 228, 72, 11, 'url(#tc1Mt)', { rx: 2 }) + ecS(146, 237, '베이스', 'start') + ecB(102, 252, '④ 여러 단 적층'));
+          o += dgArrow(178, 72, 244, 72) + dgArrow(298, 132, 298, 150) + dgArrow(244, 212, 160, 212);
+          return dgSvg('TC 본딩의 흐름: ' + s.label, o, '0 14 400 248');
+        }
+      },
+      // ---------- 2. 접합 방식 비교 ----------
+      'tcb-types': {
+        title: '접합 방식 비교',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 비교', desc: '여러 칩을 한꺼번에 녹일지, 한 개씩 눌러 녹일지, 빈틈을 언제 채울지, 범프를 쓸지에 따라 방식이 갈린다.' },
+          { id: 'mr', label: '매스 리플로', focus: ['mr'], desc: '칩을 올려 둔 기판째 오븐을 지나며 모두 함께 녹인다. 빠르지만 얇거나 큰 칩은 휘어 범프가 떨어질 수 있다.' },
+          { id: 'ncf', label: 'TC-NCF', focus: ['nc'], desc: '필름을 미리 붙인 칩을 한 개씩 눌러 가열한다. 접합과 빈틈 채움이 한 번에 끝난다.' },
+          { id: 'muf', label: 'MR-MUF', focus: ['mu'], desc: '칩을 가볍게 붙여 모두 쌓은 뒤 한 번에 녹이고, 빈틈과 바깥을 몰딩 재료로 함께 채운다.' },
+          { id: 'hb', label: '하이브리드 본딩', focus: ['hb'], desc: '범프 없이 평평하게 갈아 낸 구리와 산화막 면을 직접 맞붙인다. 간격을 가장 좁힐 수 있지만 표면 청정이 매우 까다롭다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc2');
+          const box = (x, y) => pvdR(x, y, 188, 140, 'rgba(148,163,184,.05)', { rx: 10, so: .28, sw: 1 });
+          // 매스 리플로
+          o += pvdG(f, ['mr'], box(8, 14) + pvdR(24, 30, 156, 14, '#fb7185', { rx: 4, so: .5 }) + [44, 74, 104, 134, 162].map((x) => tcbHeat(x, 66)).join('')
+            + [34, 84, 134].map((x) => tcbDie('tc2', x, 80, 36, 9) + tcbBumps(x, 89, 36, 4, { cu: 4, sol: 2.8 })).join('') + tcbDie('tc2', 24, 99, 156, 9)
+            + ecB(102, 128, '매스 리플로(MR)') + ecS(102, 143, '모두 함께 녹임'));
+          // TC-NCF
+          o += pvdG(f, ['nc'], box(204, 14) + tcbDown(298, 20, 36) + tcbHead('tc2', 298, 64, 76, true) + tcbDie('tc2', 268, 64, 60, 9) + pvdR(268, 73, 60, 10, TCB_FILM, { so: .4, sw: .6 }) + tcbBumps(268, 73, 60, 6, { cu: 5, sol: 3 })
+            + tcbDie('tc2', 262, 87, 72, 8) + tcbDie('tc2', 262, 99, 72, 9) + ecB(298, 128, 'TC-NCF') + ecS(298, 143, '한 단씩 눌러 접합'));
+          // MR-MUF
+          o += pvdG(f, ['mu'], box(8, 164) + `<path d="M56 246 V184 q0 -8 8 -8 H140 q8 0 8 8 V246 z" fill="rgba(51,65,85,.38)" stroke="currentColor" stroke-opacity=".55"/>`
+            + [0, 1, 2, 3].map((i) => tcbDie('tc2', 70, 186 + i * 15, 64, 8) + [0, 1, 2, 3, 4, 5, 6].map((k) => ecC(75 + k * 9, 197.5 + i * 15, 2.2, TCB_SOL)).join('')).join('')
+            + tcbDie('tc2', 40, 246, 124, 9) + pvdL('M24 224 H50', { c: '#38bdf8', sw: 2.4, so: 1 }) + '<path d="M56 224 l-8 -4.5 v9 z" fill="#38bdf8"/>'
+            + ecB(102, 272, 'MR-MUF') + ecS(102, 287, '쌓고 한 번에 녹여 채움'));
+          // 하이브리드
+          const pads = (y) => [0, 1, 2, 3, 4, 5, 6].map((k) => pvdR(250 + k * 14.5, y, 7, 11, TCB_CU, { sw: .5 })).join('');
+          o += pvdG(f, ['hb'], box(204, 164) + tcbDie('tc2', 240, 182, 116, 14) + pvdR(240, 196, 116, 17, 'url(#tc2Ox)', { sw: .8 }) + pads(202) + pvdR(240, 213, 116, 17, 'url(#tc2Ox)', { sw: .8 }) + pads(213) + tcbDie('tc2', 240, 230, 116, 14)
+            + pvdL('M232 213 H364', { c: '#a855f7', dash: '4 3', sw: 1.4, so: 1 }) + ecS(372, 216, '접합면', 'middle').replace('x="372"', 'x="378"')
+            + ecB(298, 272, '하이브리드 본딩') + ecS(298, 287, '범프 없이 직접 접합'));
+          return dgSvg('접합 방식 비교: ' + s.label, o, '0 8 400 304');
+        }
+      },
+      // ---------- 3. 접합 순서 ----------
+      'tcb-cycle': {
+        title: '칩 한 개의 접합 순서',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순서', desc: '칩 하나를 접합할 때마다 이 여섯 동작을 되풀이한다. 앞의 셋은 위치를, 뒤의 셋은 접합 품질을 좌우한다.' },
+          { id: 'eject', label: '① 떼어 내기', focus: ['c1'], desc: '테이프 아래의 이젝터 핀이 칩을 밀어 올리고, 위에서 진공 콜릿이 집는다.' },
+          { id: 'flip', label: '② 뒤집어 넘기기', focus: ['c2'], desc: '플립 유닛이 칩을 뒤집어 범프가 아래를 보게 한 뒤 본딩 헤드에 넘긴다.' },
+          { id: 'align', label: '③ 정렬', focus: ['c3'], desc: '위아래를 동시에 보는 광학계가 칩과 아래 면의 표식을 읽고, 위치와 회전을 보정한다.' },
+          { id: 'touch', label: '④ 접촉', focus: ['c4'], desc: '천천히 내려가 힘 센서로 닿는 순간을 감지하고, 정한 힘까지 올린다.' },
+          { id: 'press', label: '⑤ 가열·압착', focus: ['c5'], desc: '빠르게 가열해 솔더를 녹인다. 녹는 순간부터는 힘 대신 높이를 붙잡는다.' },
+          { id: 'cool', label: '⑥ 냉각·분리', focus: ['c6'], desc: '녹는점 아래로 식힌 뒤 진공을 풀고 헤드를 올린다. 다음 칩으로 넘어간다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc3');
+          const box = (i) => { const x = 6 + (i % 3) * 131, y = 14 + Math.floor(i / 3) * 142; return [x, y, pvdR(x, y, 126, 134, 'rgba(148,163,184,.05)', { rx: 9, so: .28, sw: 1 })]; };
+          const cell = (i, g, cap, draw) => { const [x, y, b] = box(i); return pvdG(f, [g], b + draw(x + 63, y) + ecB(x + 63, y + 124, cap)); };
+          o += cell(0, 'c1', '① 떼어 내기', (cx, y) => pvdR(cx - 52, y + 78, 104, 6, '#38bdf8', { sw: .6 }) + tcbDie('tc3', cx - 48, y + 70, 28, 8) + tcbDie('tc3', cx + 20, y + 70, 28, 8) + tcbDie('tc3', cx - 15, y + 56, 30, 8)
+            + pvdR(cx - 11, y + 28, 22, 22, 'url(#tc3Mt)', { rx: 3 }) + pvdR(cx - 13, y + 50, 26, 6, '#475569') + pvdL(`M${cx - 6} ${y + 104} V${y + 80} M${cx + 6} ${y + 104} V${y + 80}`, { sw: 2.6, so: .85 }) + pvdR(cx - 18, y + 100, 36, 10, 'url(#tc3Mt)', { rx: 2 }) + tcbDown(cx + 34, y + 40, y + 20).replace(/<path d="M[^"]*l-4.5 -7 h9 z"[^>]*>/, `<path d="M${cx + 34} ${y + 18} l-4.5 7 h9 z" fill="#38bdf8"/>`));
+          o += cell(1, 'c2', '② 뒤집어 넘기기', (cx, y) => ecC(cx - 12, y + 76, 9, '#94a3b8', .8) + pvdL(`M${cx - 12} ${y + 76} L${cx - 40} ${y + 90} M${cx - 12} ${y + 76} L${cx + 22} ${y + 56}`, { sw: 5, so: .5 }) + tcbDie('tc3', cx + 8, y + 44, 32, 8) + tcbBumps(cx + 8, y + 52, 32, 3, { cu: 3, sol: 2 })
+            + pvdL(`M${cx - 38} ${y + 70} C${cx - 38} ${y + 36} ${cx - 8} ${y + 26} ${cx + 6} ${y + 34}`, { c: '#38bdf8', sw: 2, so: 1, dash: '4 3' }) + `<path d="M${cx + 12} ${y + 38} l-9.5 -0.5 l4.5 -7.5 z" fill="#38bdf8"/>` + tcbHead('tc3', cx + 24, y + 32, 40));
+          o += cell(2, 'c3', '③ 위아래 정렬', (cx, y) => tcbHead('tc3', cx - 8, y + 34, 54) + tcbDie('tc3', cx - 30, y + 34, 44, 7) + tcbBumps(cx - 30, y + 41, 44, 4, { cu: 3, sol: 2 })
+            + pvdR(cx + 10, y + 58, 44, 18, 'url(#tc3Mt)', { rx: 3 }) + pvdL(`M${cx + 10} ${y + 67} H${cx - 8} M${cx - 8} ${y + 67} V${y + 52} M${cx - 8} ${y + 67} V${y + 84}`, { c: '#a78bfa', dash: '3 2', sw: 1.5, so: 1 })
+            + tcbPads(cx - 30, y + 88, 44, 4, 4) + tcbDie('tc3', cx - 38, y + 92, 60, 8) + ecC(cx - 8, y + 67, 3, '#a78bfa'));
+          const joint = (cx, y, drop, sol) => tcbDie('tc3', cx - 24, y + drop, 48, 8) + tcbBumps(cx - 24, y + drop + 8, 48, 4, { cu: 4, sol }) ;
+          o += cell(3, 'c4', '④ 접촉', (cx, y) => tcbDown(cx - 44, y + 34, y + 62) + tcbHead('tc3', cx, y + 68, 58) + joint(cx, y, 68, 3) + tcbPads(cx - 24, y + 82, 48, 4, 5) + tcbDie('tc3', cx - 34, y + 87, 68, 10) + ecS(cx + 46, y + 56, '힘'));
+          o += cell(4, 'c5', '⑤ 가열·압착', (cx, y) => tcbDown(cx, y + 14, y + 40) + tcbHead('tc3', cx, y + 70, 58, true) + joint(cx, y, 70, 2.2) + tcbPads(cx - 24, y + 83, 48, 4, 4) + tcbDie('tc3', cx - 34, y + 87, 68, 10) + tcbHeat(cx - 40, y + 76) + tcbHeat(cx + 40, y + 76));
+          o += cell(5, 'c6', '⑥ 냉각·분리', (cx, y) => tcbHead('tc3', cx, y + 46, 58) + pvdL(`M${cx - 44} ${y + 62} V${y + 34}`, { c: '#38bdf8', sw: 2.4, so: 1 }) + `<path d="M${cx - 44} ${y + 28} l-4.5 8 h9 z" fill="#38bdf8"/>` + joint(cx, y, 70, 2.2) + tcbPads(cx - 24, y + 83, 48, 4, 4) + tcbDie('tc3', cx - 34, y + 87, 68, 10)
+            + [[-18, 60], [0, 56], [18, 60]].map(([dx, dy]) => pvdL(`M${cx + dx} ${y + dy - 5} v10 M${cx + dx - 4.3} ${y + dy - 2.5} l8.6 5 M${cx + dx + 4.3} ${y + dy - 2.5} l-8.6 5`, { c: '#38bdf8', sw: 1.2, so: 1 })).join(''));
+          return dgSvg('접합 순서: ' + s.label, o, '0 8 400 290');
+        }
+      },
+      // ---------- 4. 장비 단면 ----------
+      'tcb-tool': {
+        title: 'TC 본더 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '왼쪽에서 칩을 공급하고 오른쪽에서 접합한다. 플립 유닛이 둘 사이를 잇고, 무거운 석정반 위에서 헤드가 정밀하게 움직인다. 번호는 본문의 부품표와 같다.' },
+          { id: 'supply', label: '칩 공급', focus: ['su'], desc: '웨이퍼 테이블이 다음 칩을 이젝터 위로 옮기면, 이젝터가 밀어 올리고 플립 유닛이 집어 뒤집는다.' },
+          { id: 'head', label: '본딩 헤드', focus: ['hd'], desc: '위에서부터 승강축, 기울기 조정 기구, 힘 센서, 냉각 유로, 히터, 본딩 툴이 겹쳐 있다. 온도·힘·평행도가 모두 여기서 정해진다.' },
+          { id: 'align', label: '정렬 카메라', focus: ['al'], desc: '접합 직전에 칩과 아래 면 사이로 들어가 위아래를 함께 보고, 접합할 때는 옆으로 빠진다.' },
+          { id: 'stage', label: '스테이지·구동', focus: ['st'], desc: '본드 스테이지는 아래 칩을 진공으로 잡고 미리 데운다. 갠트리와 석정반이 위치의 반복성을 책임지고, 로더가 기판을 드나든다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, hot = (g) => f && pvdOn(f, g);
+          let o = ecDefs('tc4');
+          o += pvdR(8, 22, 384, 306, 'rgba(148,163,184,.06)', { rx: 10, so: .4 });
+          // 석정반·갠트리
+          o += pvdG(f, ['st'], pvdR(18, 296, 364, 24, 'rgba(100,116,139,.4)', { rx: 4 }) + pvdR(120, 42, 264, 18, 'url(#tc4Mt)', { rx: 3 }) + pvdR(368, 60, 14, 236, 'url(#tc4Mt)') + pvdL('M128 46 H376', { so: .5, sw: 2 }));
+          // 웨이퍼 테이블 + 테이프 + 다이
+          o += pvdG(f, ['su'], pvdR(24, 252, 14, 44, 'url(#tc4Mt)') + pvdR(116, 252, 14, 44, 'url(#tc4Mt)') + pvdR(20, 244, 22, 8, '#475569') + pvdR(112, 244, 22, 8, '#475569') + pvdR(38, 244, 78, 4, '#38bdf8', { sw: .5 })
+            + [0, 1, 3].map((i) => tcbDie('tc4', 41 + i * 18, 238, 16, 6)).join('') + tcbDie('tc4', 77, 226, 16, 6));
+          // 이젝터
+          o += pvdG(f, ['su'], pvdR(71, 268, 28, 28, 'url(#tc4Mt)', { rx: 3 }) + pvdL('M80 268 V248 M90 268 V248', { sw: 2.4, so: .85 }));
+          // 플립 유닛
+          o += pvdG(f, ['su'], pvdR(140, 232, 14, 64, 'url(#tc4Mt)') + ecC(147, 222, 12, '#94a3b8', .85) + pvdL('M147 222 L95 214', { sw: 6, so: .5 }) + pvdR(78, 211, 17, 8, '#475569') + pvdL('M147 222 L180 196', { sw: 6, so: .25, dash: '5 4' })
+            + pvdL('M106 196 C122 170 152 166 174 180', { c: '#38bdf8', sw: 1.8, so: 1, dash: '4 3' }) + '<path d="M180 185 l-10 -1 l5 -8 z" fill="#38bdf8"/>');
+          // 본딩 헤드
+          const hx = 262;
+          o += pvdG(f, ['hd'], pvdR(hx - 20, 60, 40, 42, 'url(#tc4Mt)', { rx: 4 }) + pvdL(`M${hx} 66 V98`, { so: .5, dash: '3 3' }) + pvdR(hx - 9, 102, 18, 22, 'url(#tc4Mt)')
+            + pvdR(hx - 26, 124, 52, 10, '#64748b', { rx: 4 }) + pvdR(hx - 16, 134, 32, 10, '#a78bfa', { rx: 2 }) + pvdR(hx - 28, 144, 56, 11, '#38bdf8', { rx: 2, so: .6 }) + pvdR(hx - 28, 155, 56, 9, '#fb7185', { so: .6 }) + pvdR(hx - 24, 164, 48, 7, '#475569') + tcbDie('tc4', hx - 20, 171, 40, 5) + tcbBumps(hx - 20, 176, 40, 5, { cu: 3, sol: 2 }));
+          if (hot(['hd'])) o += dgArrow(hx + 42, 112, hx + 42, 146) + [hx - 12, hx + 12].map((x) => tcbHeat(x, 200)).join('');
+          // 정렬 카메라
+          o += pvdG(f, ['al'], pvdR(296, 198, 52, 24, 'url(#tc4Mt)', { rx: 4 }) + pvdR(348, 204, 20, 12, 'url(#tc4Mt)') + ecC(308, 210, 6, '#a78bfa', .8) + pvdL(`M302 210 H${hx} M${hx} 210 V188 M${hx} 210 V238`, { c: '#a78bfa', dash: '3 3', so: 1, sw: 1.5 }));
+          // 본드 스테이지
+          o += pvdG(f, ['st'], tcbPads(hx - 20, 242, 40, 5, 4) + tcbDie('tc4', hx - 24, 246, 48, 7) + pvdR(hx - 38, 253, 76, 12, 'url(#tc4Mt)') + pvdR(hx - 38, 265, 76, 8, '#fb923c', { so: .6 }) + pvdR(hx - 48, 273, 96, 23, 'url(#tc4Mt)', { rx: 3 }));
+          // 로더
+          o += pvdG(f, ['st'], pvdR(322, 244, 38, 52, 'rgba(148,163,184,.2)', { rx: 4, so: .85 }) + [0, 1, 2, 3].map((i) => pvdR(327, 252 + i * 11, 28, 3.4, '#34d399', { sw: .4 })).join('') + pvdL('M322 256 H304', { sw: 2, so: .7, dash: '3 3' }));
+          const call = (g, n, c, mx, my, px, py, t, tx, ty, a) => pvdG(f, g, pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + ecC(px, py, 2, 'currentColor', .7) + pvdNum(mx, my, n, c) + pvdTx(tx, ty, t, { a: a || 'start', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+          o += call(['su'], '1', '#38bdf8', 34, 180, 44, 240, '웨이퍼 테이블', 20, 164);
+          o += call(['su'], '2', '#fb923c', 44, 280, 71, 280, '이젝터', 58, 312, 'middle').replace('x="58" y="312"', 'x="68" y="312"');
+          o += call(['su'], '3', '#34d399', 128, 150, 142, 213, '플립 유닛', 128, 136, 'middle');
+          o += call(['hd'], '4', '#fb7185', 180, 112, 234, 158, '본딩 헤드', 180, 98, 'middle');
+          o += call(['al'], '5', '#a78bfa', 330, 160, 322, 198, '정렬 카메라', 332, 146, 'middle');
+          o += call(['st'], '6', '#facc15', 186, 268, 226, 262, '본드 스테이지', 172, 290, 'middle');
+          o += call(['st'], '7', '#94a3b8', 340, 82, 340, 58, '갠트리·석정반', 330, 86, 'end');
+          o += call(['st'], '8', '#34d399', 344, 232, 342, 246, '로더', 330, 236, 'end');
+          return dgSvg('TC 본더 단면: ' + s.label, o, '0 16 400 316');
+        }
+      },
+      // ---------- 5. 솔더 접합 ----------
+      'tcb-joint': {
+        title: '마이크로 범프가 접합되는 과정',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 과정', desc: '필름을 밀어내며 닿고, 솔더가 녹아 아래 패드에 퍼진 뒤, 식으면서 경계에 금속간 화합물이 남는다.' },
+          { id: 'approach', label: '① 접근', focus: ['j1'], desc: '구리 기둥 끝의 니켈 층과 솔더 캡이 아래 패드를 향해 내려간다. 필름은 아직 칩에 붙어 있다.' },
+          { id: 'contact', label: '② 접촉', focus: ['j2'], desc: '데워진 필름이 묽어지며 범프 끝에서 옆으로 밀려나고, 솔더가 패드에 닿는다.' },
+          { id: 'melt', label: '③ 용융·젖음', focus: ['j3'], desc: '녹는점을 넘으면 솔더가 녹아 산화막이 제거된 패드 위로 퍼진다. 이때 높이가 접합 두께를 정한다.' },
+          { id: 'cool', label: '④ 냉각', focus: ['j4'], desc: '솔더가 굳고, 구리·니켈과 만난 경계에 얇은 금속간 화합물(보라색)이 생긴다. 필름은 굳어 틈을 지킨다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc5');
+          const cell = (g, x, y, stage, cap) => pvdG(f, [g], tcbJointPanel('tc5', x, y, stage) + ecB(x + 91, y + 142, cap));
+          o += cell('j1', 10, 8, 'approach', '① 접근') + cell('j2', 208, 8, 'contact', '② 접촉: 필름이 밀려남') + cell('j3', 10, 166, 'melt', '③ 용융·젖음') + cell('j4', 208, 166, 'cool', '④ 냉각: 화합물 형성');
+          const key = (x, c, t) => `<rect x="${x}" y="321" width="10" height="10" rx="2" fill="${c}" stroke="currentColor" stroke-opacity=".5" stroke-width=".7"/>` + pvdTx(x + 14, 330, t, { st: 'font-size:9.5px;opacity:.9' });
+          o += key(12, TCB_CU, '구리') + key(76, TCB_NI, '니켈') + key(140, TCB_SOL, '솔더') + key(212, 'rgba(52,211,153,.55)', '필름(NCF)') + key(304, '#a855f7', '화합물(IMC)');
+          return dgSvg('범프 접합: ' + s.label, o, '0 8 400 328');
+        }
+      },
+      // ---------- 6. 온도·힘·높이 프로파일 ----------
+      'tcb-profile': {
+        title: '접합 프로파일: 온도·힘·높이',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 곡선', desc: '위에서부터 헤드 온도, 누르는 힘, 칩 높이다. 시간 축을 맞춰 보면 녹는 순간에 높이가 내려앉고 제어 방식이 바뀌는 것이 보인다. 모양은 원리를 보이기 위한 예시다.' },
+          { id: 'temp', label: '온도', focus: ['t'], desc: '대기 온도에서 접촉한 뒤 빠르게 올려 녹는점 위에서 잠시 머물고, 녹는점 아래로 식힌 다음 분리한다.' },
+          { id: 'force', label: '힘', focus: ['f'], desc: '접촉을 감지하면 힘을 올려 유지한다. 솔더가 녹으면 저항이 사라지므로 힘 대신 높이를 붙잡는다.' },
+          { id: 'height', label: '높이', focus: ['h'], desc: '접근하며 내려오다 접촉에서 멈추고, 녹는 순간 조금 더 내려가 접합 두께가 정해진다. 그 높이를 식을 때까지 지킨다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc6');
+          const X = [58, 104, 146, 206, 278, 336, 386];
+          o += pvdR(X[3], 30, X[4] - X[3], 264, 'rgba(251,113,133,.09)', { so: .001 });
+          X.forEach((x) => { o += pvdL(`M${x} 30 V294`, { dash: '2 4', so: .28, sw: 1 }); });
+          ['①', '②', '③', '④', '⑤', '⑥'].forEach((t, i) => { o += pvdTx((X[i] + X[i + 1]) / 2, 25, t, { a: 'middle', st: 'font-size:11px;font-weight:800;opacity:.9' }); });
+          const axis = (y1, y2) => pvdL(`M58 ${y1} V${y2} H386`, { so: .55, sw: 1.1 });
+          // 온도
+          o += pvdG(f, ['t'], axis(36, 128) + pvdL('M58 70 H386', { c: '#fbbf24', dash: '5 4', so: .95 }) + pvdTx(62, 65, '녹는점 ≈ 217~221 ℃', { st: 'font-size:9px;font-weight:700;fill:#d97706;opacity:1' })
+            + pvdL('M58 106 H146 C164 104 188 48 206 46 H278 C298 48 314 100 336 106 H386', { c: '#f87171', sw: 2.6, so: 1 }) + pvdTx(8, 78, '온도(℃)', { st: 'font-size:10px;font-weight:800;opacity:1' }) + pvdTx(62, 120, '대기 온도', { st: 'font-size:9px;opacity:.8' }));
+          // 힘
+          o += pvdG(f, ['f'], axis(142, 210) + pvdL('M58 208 H108 C122 207 128 164 144 162 H206 C214 162 214 182 224 184 H336 C342 186 344 208 350 208 H386', { c: '#38bdf8', sw: 2.6, so: 1 }) + pvdTx(8, 180, '힘(N)', { st: 'font-size:10px;font-weight:800;opacity:1' })
+            + pvdTx(175, 156, '힘 제어', { a: 'middle', st: 'font-size:9px;font-weight:700;fill:#0ea5e9;opacity:1' }) + pvdTx(272, 178, '높이 제어', { a: 'middle', st: 'font-size:9px;font-weight:700;fill:#0ea5e9;opacity:1' }));
+          // 높이
+          o += pvdG(f, ['h'], axis(224, 294) + pvdL('M58 230 L104 262 H206 C214 262 214 280 224 280 H336 L386 232', { c: '#34d399', sw: 2.6, so: 1 }) + pvdTx(8, 262, '칩 높이', { st: 'font-size:10px;font-weight:800;opacity:1' })
+            + pvdTx(232, 273, '녹으며 내려앉음', { st: 'font-size:9px;font-weight:700;fill:#10b981;opacity:1' }) + pvdL('M386 232 L378 236', { c: '#34d399', so: 1 }));
+          o += pvdTx(386, 308, '시간 →', { a: 'end', st: 'font-size:9.5px;opacity:.8' });
+          o += pvdTx(8, 326, '① 접근  ② 접촉  ③ 승온', { st: 'font-size:10px;font-weight:700;opacity:.92' }) + pvdTx(212, 326, '④ 용융·유지  ⑤ 냉각  ⑥ 분리', { st: 'font-size:10px;font-weight:700;opacity:.92' });
+          return dgSvg('접합 프로파일: ' + s.label, o, '0 12 400 322');
+        }
+      },
+      // ---------- 7. 정렬·평행도 ----------
+      'tcb-align': {
+        title: '정렬 오차와 기울기',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 가지 오차', desc: '옆으로 밀린 것, 돌아간 것, 기울어진 것은 원인과 고치는 방법이 다르다.' },
+          { id: 'shift', label: '옆 어긋남', focus: ['s'], desc: '범프 중심이 패드와 어긋나면 닿는 넓이가 줄고, 심하면 옆 범프에 닿는다. 카메라 보정과 접촉 때의 미끄러짐을 본다.' },
+          { id: 'rot', label: '회전', focus: ['r'], desc: '같은 각도라도 중심에서 먼 가장자리일수록 크게 어긋난다. 양 끝의 표식 오차가 서로 반대면 회전이다.' },
+          { id: 'tilt', label: '기울기', focus: ['t'], desc: '툴과 스테이지가 평행하지 않으면 한쪽은 눌려 번지고 반대쪽은 닿지 않는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc7');
+          const box = (x) => pvdR(x, 14, 126, 190, 'rgba(148,163,184,.05)', { rx: 9, so: .28, sw: 1 });
+          // 옆 어긋남
+          o += pvdG(f, ['s'], box(6) + tcbDie('tc7', 28, 62, 96, 20) + tcbBumps(28, 82, 96, 4, { cu: 12, sol: 7, bw: 12 }) + tcbPads(15, 101, 96, 4, 10) + tcbDie('tc7', 15, 111, 96, 20)
+            + pvdL('M40 142 V154 M27 142 V154 M27 148 H40', { c: '#f87171', sw: 1.6, so: 1 }) + ecS(70, 152, 'Δx', 'start') + ecB(69, 180, '옆 어긋남') + ecS(69, 195, '위치(x, y)'));
+          // 회전 (위에서 본 모습)
+          let marks = '';
+          [[-30, -30], [30, -30], [-30, 30], [30, 30]].forEach(([dx, dy]) => { marks += `<circle cx="${200 + dx}" cy="${96 + dy}" r="4" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="1.2"/>`; const a = 11 * Math.PI / 180; marks += ecC((200 + dx * Math.cos(a) - dy * Math.sin(a)).toFixed(1), (96 + dx * Math.sin(a) + dy * Math.cos(a)).toFixed(1), 3, '#f87171'); });
+          o += pvdG(f, ['r'], box(137) + pvdR(160, 56, 80, 80, 'none', { so: .8, dash: '4 3' }) + `<rect x="160" y="56" width="80" height="80" transform="rotate(11 200 96)" style="fill:rgba(148,163,184,.22);stroke:#f87171;stroke-width:1.6"/>` + marks
+            + pvdL('M200 38 A58 58 0 0 1 222 43', { c: '#f87171', sw: 1.8, so: 1 }) + '<path d="M227 45 l-9.5 1 l4 -8 z" fill="#f87171"/>' + ecS(210, 32, 'θ', 'middle') + ecS(200, 154, '위에서 본 모습') + ecB(200, 180, '회전') + ecS(200, 195, '각도(θ)'));
+          // 기울기
+          o += pvdG(f, ['t'], box(268) + `<g transform="rotate(7 331 80)">` + pvdR(281, 56, 100, 12, '#475569') + tcbDie('tc7', 284, 68, 94, 14) + tcbBumps(284, 82, 94, 5, { cu: 9, sol: 5, bw: 9 }) + '</g>'
+            + tcbPads(284, 103, 94, 5, 8) + tcbDie('tc7', 281, 111, 100, 20)
+            + ecS(288, 146, '뜸', 'middle') + pvdL('M290 136 V103', { c: '#f87171', dash: '3 3', so: .8 }) + ecS(372, 146, '눌려 번짐', 'middle')
+            + ecS(331, 162, 'Δh ≈ L × θ') + ecB(331, 180, '기울기') + ecS(331, 195, '평행도'));
+          return dgSvg('정렬 오차: ' + s.label, o, '0 8 400 202');
+        }
+      },
+      // ---------- 8. 적층의 열과 휨 ----------
+      'tcb-stack': {
+        title: '적층할 때의 열 흐름과 휨',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '열은 헤드에서 아래 칩들을 지나 스테이지로 빠진다. 단이 늘면 접합되는 곳의 온도가 달라지고, 얇은 칩은 휘어 틈이 생긴다.' },
+          { id: 'heat', label: '열 흐름', focus: ['h'], desc: '접합부 온도는 헤드와 스테이지 사이에서 위아래 열저항의 비로 정해진다. 설정 온도가 같아도 몇 단째인지에 따라 달라진다.' },
+          { id: 'lower', label: '아래 층 재가열', focus: ['l'], desc: '위층을 접합할 때마다 아래 접합부도 다시 데워진다. 첫 단일수록 열을 여러 번 받아 화합물이 두꺼워진다.' },
+          { id: 'warp', label: '칩 휨', focus: ['w'], desc: '휜 칩은 가운데만 먼저 닿고 가장자리가 뜬다. 헤드가 평평하게 잡아 누른 채 식혀야 한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc8');
+          const cols = ['#ef4444', '#f97316', '#fb923c', '#fbbf24', '#facc15', '#a3e635'];
+          o += pvdG(f, ['h'], pvdR(54, 24, 112, 16, '#fb7185', { rx: 4 }) + pvdTx(110, 35.5, '본딩 헤드', { a: 'middle', st: 'font-size:9.5px;font-weight:800;opacity:1;fill:#0b1220' })
+            + pvdL('M36 40 V236', { c: '#f87171', sw: 3, so: .9 }) + '<path d="M36 246 l-6 -11 h12 z" fill="#f87171"/>' + pvdTx(21, 142, '열', { a: 'middle', st: 'font-size:10px;font-weight:800;fill:#f87171;opacity:1' }));
+          let st = '', low = '';
+          for (let i = 0; i < 6; i++) {
+            const y = 40 + i * 30;
+            st += tcbDie('tc8', 54, y, 112, 18);
+            let dots = ''; for (let k = 0; k < 8; k++) dots += `<ellipse cx="${61 + k * 14}" cy="${y + 24}" rx="4.6" ry="5.4" fill="${cols[i]}" stroke="currentColor" stroke-opacity=".5" stroke-width=".7"/>`;
+            low += dots;
+          }
+          o += pvdG(f, ['h', 'l'], st) + pvdG(f, ['h', 'l'], low);
+          o += pvdG(f, ['h'], pvdR(46, 220, 128, 16, 'url(#tc8Mt)') + pvdR(46, 236, 128, 14, '#fb923c', { so: .6 }) + pvdTx(110, 246.5, '스테이지(예열)', { a: 'middle', st: 'font-size:9.5px;font-weight:800;opacity:1;fill:#0b1220' }));
+          o += pvdG(f, ['h'], pvdL('M170 64 H182', { so: .8 }) + ecS(186, 67, '접합 중', 'start'));
+          o += pvdG(f, ['l'], pvdL('M170 100 h6 v116 h-6 M176 158 h6', { so: .8 }) + ecS(186, 155, '아래 층', 'start') + ecS(186, 169, '다시 데워짐', 'start'));
+          // 휨
+          o += pvdG(f, ['w'], pvdR(246, 24, 148, 226, 'rgba(148,163,184,.05)', { rx: 9, so: .28, sw: 1 })
+            + `<path d="M262 76 Q320 128 378 76 L378 90 Q320 142 262 90 z" fill="url(#tc8Si)" stroke="currentColor" stroke-opacity=".75"/>`
+            + [0, 1, 2, 3, 4, 5, 6].map((i) => { const t = (i + .5) / 7, x = 262 + 116 * t, y = 90 + 52 * 2 * t * (1 - t); return `<rect x="${(x - 4).toFixed(1)}" y="${(y - 1).toFixed(1)}" width="8" height="8" fill="${TCB_CU}"/><ellipse cx="${x.toFixed(1)}" cy="${(y + 9).toFixed(1)}" rx="5" ry="3.4" fill="${TCB_SOL}" stroke="currentColor" stroke-opacity=".55" stroke-width=".7"/>`; }).join('')
+            + tcbPads(262, 128, 116, 7, 8) + tcbDie('tc8', 258, 136, 124, 20)
+            + pvdL('M270 112 V126 M370 112 V126', { c: '#f87171', sw: 1.8, so: 1 }) + ecS(270, 172, '뜸') + ecS(370, 172, '뜸') + ecS(320, 172, '닿음') + ecB(320, 212, '휜 칩') + ecS(320, 228, '가장자리가 미접합'));
+          o += ecB(110, 272, '접합 중의 온도 분포') + ecS(110, 287, '(색 = 온도, 헤드 쪽이 높음)');
+          return dgSvg('적층의 열과 휨: ' + s.label, o, '0 16 400 278');
+        }
+      },
+      // ---------- 9. 접합 불량 ----------
+      'tcb-defects': {
+        title: '접합 불량의 단면',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 보기', desc: '두 칩 사이 단면을 단순화해 그렸다. 겉에서는 대부분 보이지 않아 X선·초음파·단면 관찰로 찾는다.' },
+          { id: 'nonwet', label: '미접합', focus: ['d1'], desc: '솔더가 아래 패드에 퍼지지 못하고 둥글게 남았다. 온도·시간 부족, 산화, 필름이 먼저 굳은 경우를 본다.' },
+          { id: 'bridge', label: '브리지', focus: ['d2'], desc: '솔더가 옆으로 밀려 이웃 범프를 이었다. 과도한 힘, 과압착, 정렬 오차를 본다.' },
+          { id: 'void', label: '필름 보이드', focus: ['d3'], desc: '필름 속에 빈 구멍이 남았다. 빠른 승온·경화, 갇힌 공기, 흡습을 본다.' },
+          { id: 'particle', label: '입자 끼임', focus: ['d4'], desc: '필름 속 충전 입자가 솔더와 패드 사이에 남았다. 접촉할 때 필름이 충분히 밀려났는지 본다.' },
+          { id: 'offset', label: '칩 어긋남', focus: ['d5'], desc: '위아래 범프 중심이 맞지 않는다. 정렬 보정과 접촉 때의 미끄러짐을 본다.' },
+          { id: 'crack', label: '칩 균열', focus: ['d6'], desc: '칩 모서리에 금이 갔다. 이젝터 충격, 과도한 힘, 툴의 이물, 절단 손상을 본다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = ecDefs('tc9');
+          const cell = (g, i, kind, name) => { const x = 6 + (i % 3) * 131, y = 14 + Math.floor(i / 3) * 124; return pvdG(f, [g], pvdR(x, y, 126, 116, 'rgba(148,163,184,.05)', { rx: 9, so: .28, sw: 1 }) + tcbDefect('tc9', x + 3, y + 8, kind) + ecB(x + 63, y + 108, name)); };
+          o += cell('d1', 0, 'nonwet', '미접합') + cell('d2', 1, 'bridge', '브리지') + cell('d3', 2, 'void', '필름 보이드') + cell('d4', 3, 'particle', '입자 끼임') + cell('d5', 4, 'offset', '칩 어긋남') + cell('d6', 5, 'crack', '칩 균열');
+          return dgSvg('접합 불량: ' + s.label, o, '0 8 400 252');
         }
       },
     });
@@ -10512,6 +12153,2394 @@
       },
     });
 
+    // ===== 'CMOS 인버터를 8대 공정으로 만들어 보기' 글 전용 그림: 장면마다 그 장면의 단면을 보여 준다 =====
+    const CXS = 190, CXC = { si: 'fill:#94a3b8;fill-opacity:.35', ox: 'fill:#a78bfa;fill-opacity:.55', ni: 'fill:#334155;fill-opacity:.7', pr: 'fill:#f472b6;fill-opacity:.5', nw: 'fill:#60a5fa;fill-opacity:.3', n: 'fill:#60a5fa;fill-opacity:.62', p: 'fill:#f87171;fill-opacity:.55', poly: 'fill:#fb923c;fill-opacity:.65', w: 'fill:#64748b;fill-opacity:.9', cu: 'fill:#f59e0b;fill-opacity:.85', ild: 'fill:#a78bfa;fill-opacity:.14', film: 'fill:#34d399;fill-opacity:.45', hole: 'fill:var(--tbl-bg)' };
+    const cxr = (x, y, w, h, c, ex = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="${CXC[c]}" ${ex}/>`;
+    const cxQ = (txt) => dgT(200, 290, txt, 'dg-volt').replace('<text ', '<text data-fit-done="1" style="font-size:12.5px" ');
+    const cxL = (x, y, t, c = 'dg-sub', a = 'middle') => dgT(x, y, t, c, a);
+    const cxN = (x, y, t, c = 'dg-sub') => dgT(x, y, t, c).replace('<text ', '<text data-fit-done="1" style="font-size:11.5px" ');   // 긴 설명 줄: 자동 축소를 끈다
+    const cxIons = (xs, y0, y1, col = '#22d3ee') => xs.map(x => `<path d="M${x} ${y0} V${y1}" fill="none" stroke-width="2" stroke-dasharray="3 4" class="dg-flow" style="stroke:${col}"/><path d="M${x} ${y1 + 5} l-4 -8 h8 Z" fill="${col}"/>`).join('');
+    const CX_STI = [22, 188, 350], CX_G = [102, 266], CX_C = [79, 117, 155, 244, 281, 318];
+    const cxBase = (o = {}) => cxr(20, CXS, 360, 62, 'si') + (o.well ? cxr(200, CXS, 162, 48, 'nw') : '') + (o.sti ? CX_STI.map(x => cxr(x, CXS, 24, 26, 'ox')).join('') : '');
+    const cxGates = (poly = true) => CX_G.map(x => cxr(x, CXS - 4, 30, 4, 'ox') + (poly ? cxr(x, CXS - 22, 30, 18, 'poly') : '')).join('');
+    const cxSD = (n, p) => (n ? cxr(52, CXS, 54, 14, 'n') + cxr(128, CXS, 54, 14, 'n') : '') + (p ? cxr(218, CXS, 52, 14, 'p') + cxr(292, CXS, 52, 14, 'p') : '');
+    const cxSvg = (label, body, q, vb = '0 64 400 236') => dgSvg(label, body + cxQ(q), vb);
+    Object.assign(DIAGRAMS, {
+      // ---------- 3박자: 막 → 틀 → 가공 → 틀 제거 ----------
+      'cmos-3beat': {
+        title: '어디를 만들든 되풀이되는 3박자',
+        states: [
+          { id: 'film', label: '① 막 깔기', q: '막 깔기: 산화 또는 증착', desc: '웨이퍼 위에 덮개가 될 막을 한 겹 입힌다. 실리콘 표면을 산화시키거나 막을 쌓아 올리는 증착으로 만든다.' },
+          { id: 'mask', label: '② 틀 만들기', q: '틀 만들기: 포토', desc: '막 위에 감광막을 바르고 빛으로 구멍 모양을 찍어, 가릴 곳과 열 곳을 정한다. 이 감광막이 스텐실(틀) 역할을 한다.' },
+          { id: 'etch', label: '③ 구멍만 깎기', q: '구멍 가공 ①: 식각', desc: '틀의 구멍으로 드러난 곳만 깎아 낸다. 감광막이 덮은 곳은 그대로 남아, 평면에 그린 모양이 막에 새겨진다.' },
+          { id: 'imp', label: '③′ 구멍만 주입', q: '구멍 가공 ②: 이온 주입', desc: '깎는 대신 틀의 구멍으로 불순물 이온을 쏘아 넣기도 한다. 구멍 아래 실리콘만 전기적 성질이 바뀌고, 겉모양은 그대로다.' },
+          { id: 'strip', label: '④ 틀 벗기기', q: '틀 제거 후 다음 장면으로', desc: '다 쓴 감광막을 벗겨 내면 한 장면이 끝난다. 다음 장면은 다시 막 깔기부터 같은 3박자로 시작한다.' }
+        ],
+        svg(s) {
+          const id = s.id, SY = 190;
+          let o = cxr(60, SY, 280, 50, 'si') + cxL(200, SY + 32, '실리콘 웨이퍼');
+          const hole = [[130, 40], [230, 40]];
+          if (id === 'film') o += cxr(60, SY - 24, 280, 24, 'film') + cxL(200, SY - 8, '막 (산화막·증착막)');
+          if (id === 'mask') o += cxr(60, SY - 24, 280, 24, 'film') + [[60, 70], [170, 60], [270, 70]].map(([x, w]) => cxr(x, SY - 52, w, 28, 'pr')).join('') + cxL(95, SY - 36, '감광막', 'dg-sub') + cxL(150, SY - 64, '구멍 = 열 곳', 'dg-volt');
+          if (id === 'etch') o += [[60, 70], [170, 60], [270, 70]].map(([x, w]) => cxr(x, SY - 24, w, 24, 'film') + cxr(x, SY - 52, w, 28, 'pr')).join('') + cxIons([150, 250], SY - 70, SY - 10, '#38bdf8') + cxN(200, SY - 80, '이온이 구멍으로만 내려와 막을 깎는다');
+          if (id === 'imp') o += [[60, 70], [170, 60], [270, 70]].map(([x, w]) => cxr(x, SY - 28, w, 28, 'pr')).join('') + hole.map(([x, w]) => cxr(x, SY, w, 14, 'n')).join('') + cxIons([140, 160, 240, 260], SY - 62, SY - 12) + cxN(200, SY - 74, '불순물 이온이 구멍으로만 들어간다');
+          if (id === 'strip') o += [[60, 70], [170, 60], [270, 70]].map(([x, w]) => cxr(x, SY - 24, w, 24, 'film')).join('') + cxL(150, SY - 36, '구멍이 남은 막', 'dg-volt');
+          return cxSvg('3박자: ' + s.label, o, s.q);
+        }
+      },
+      // ---------- 장면 2: 소자 분리(STI) ----------
+      'cmos-sti': {
+        title: '소자 분리(STI) 만들기',
+        states: [
+          { id: 'film', label: '① 덮개 막', q: '덮개 막: 산화막 + 질화막', desc: '실리콘 위에 얇은 산화막과 단단한 질화막을 차례로 깐다. 질화막은 활성 영역을 지키는 덮개이자, 나중에 연마를 멈추는 기준선이 된다.' },
+          { id: 'mask', label: '② 틀', q: '틀: 벽 자리만 열기', desc: '포토로 감광막을 만들어 트랜지스터가 들어설 섬은 가리고, 벽이 설 자리만 연다.' },
+          { id: 'trench', label: '③ 홈 식각', q: '홈 식각: 질화막·산화막·실리콘', desc: '열린 자리의 질화막, 산화막, 실리콘을 차례로 수직으로 깎아 얕은 홈을 판다. 식각이 끝나면 감광막은 벗겨 낸다.' },
+          { id: 'fill', label: '④ 절연막 채움', q: '채움: 홈과 그 위를 절연막으로', desc: '증착으로 홈을 절연막(산화막)으로 가득 채운다. 홈 위와 섬 위까지 넘치게 쌓인다.' },
+          { id: 'cmp', label: '⑤ CMP', q: 'CMP: 넘친 막을 갈아 평평하게', desc: '넘친 절연막을 CMP로 갈아 질화막 높이에서 멈춘다. 홈 안의 절연막만 남고 표면이 평평해진다.' },
+          { id: 'done', label: '⑥ 완성', q: '완성: 절연 벽 사이의 섬 = 활성 영역', desc: '덮개 역할을 한 질화막과 산화막을 벗기면 절연 벽(STI) 사이에 실리콘 섬이 드러난다. 트랜지스터는 이 섬에만 만들어진다.' }
+        ],
+        svg(s) {
+          const id = s.id, S = CXS, isl = [[46, 142], [212, 138]];
+          let o = '';
+          if (['film', 'mask'].includes(id)) o += cxr(20, S, 360, 62, 'si') + cxr(20, S - 3, 360, 3, 'ox') + cxr(20, S - 18, 360, 15, 'ni') + cxL(200, S + 34, '실리콘');
+          if (id === 'mask') o += isl.map(([x, w]) => cxr(x, S - 38, w, 20, 'pr')).join('') + cxL(117, S - 44, '감광막(섬을 가림)', 'dg-sub') + CX_STI.map(x => cxL(x + 12, S - 24, '열림', 'dg-volt')).join('');
+          if (id === 'film') o += cxL(200, S - 24, '질화막 · 얇은 산화막', 'dg-volt');
+          const sub = cxr(20, S + 26, 360, 36, 'si') + isl.map(([x, w]) => cxr(x, S, w, 26, 'si')).join('') + cxr(20, S, 2, 26, 'si') + cxr(374, S, 6, 26, 'si');
+          const caps = isl.map(([x, w]) => cxr(x, S - 3, w, 3, 'ox') + cxr(x, S - 18, w, 15, 'ni')).join('');
+          if (id === 'trench') o += sub + caps + CX_STI.map(x => cxL(x + 12, S + 18, '홈', 'dg-volt')).join('');
+          if (id === 'fill') o += sub + caps + CX_STI.map(x => cxr(x, S, 24, 26, 'ox')).join('') + cxr(20, S - 34, 360, 16, 'ox') + cxL(200, S - 40, '넘친 절연막', 'dg-volt');
+          if (id === 'cmp') o += sub + caps + CX_STI.map(x => cxr(x, S - 18, 24, 44, 'ox')).join('') + cxL(200, S - 28, '질화막 높이에서 멈춤', 'dg-volt') + `<path class="dg-line" d="M26 ${S - 20} H374" style="stroke-dasharray:4 4;opacity:.6"/>`;
+          if (id === 'done') o += cxBase({ sti: true }) + cxL(117, S + 36, '활성 영역', 'dg-volt') + cxL(281, S + 36, '활성 영역', 'dg-volt') + CX_STI.map(x => cxL(x + 12, S - 8, 'STI')).join('');
+          return cxSvg('소자 분리: ' + s.label, o, s.q);
+        }
+      },
+      // ---------- 장면 3: n-well ----------
+      'cmos-well': {
+        title: 'n-well 만들기',
+        states: [
+          { id: 'mask', label: '① 틀', q: '틀: PMOS 자리만 열기', desc: '포토로 NMOS 쪽은 감광막으로 가리고, PMOS가 앉을 자리만 연다.' },
+          { id: 'imp', label: '② 이온 주입', q: '이온 주입: 열린 곳에만 n형 불순물', desc: '인 같은 n형 불순물 이온을 가속해 쏘면, 열린 곳에서만 실리콘에 박힌다. 감광막 아래로는 이온이 들어가지 못한다.' },
+          { id: 'anneal', label: '③ 열처리', q: '열처리: 불순물이 퍼져 n-well 완성', desc: '열처리로 결정을 정돈하고 불순물을 깊고 고르게 퍼뜨리면 n형 영역(n-well)이 완성된다. 감광막도 이때 벗겨 낸다.' }
+        ],
+        svg(s) {
+          const id = s.id, S = CXS;
+          let o = cxBase({ sti: true });
+          if (id !== 'anneal') o += cxr(20, S - 26, 180, 26, 'pr') + cxL(110, S - 10, '감광막(NMOS 가림)', 'dg-sub') + (id === 'mask' ? cxL(281, S - 10, '열린 자리', 'dg-volt') : '');
+          if (id === 'imp') o += cxIons([230, 262, 296, 330], S - 62, S - 8) + cxIons([60, 110, 160], S - 62, S - 30, '#94a3b8') + [[225, 8], [250, 12], [270, 7], [292, 11], [315, 8], [338, 12], [236, 16], [305, 15]].map(([x, y]) => `<circle cx="${x}" cy="${S + y}" r="2.6" fill="#38bdf8"/>`).join('') + cxL(281, S - 70, 'n형 이온(인)', 'dg-volt') + cxL(110, S - 70, '막힘', 'dg-sub');
+          if (id === 'anneal') o += cxr(200, S, 162, 48, 'nw') + cxL(281, S + 36, 'n-well', 'dg-volt') + cxL(110, S + 36, 'p형 기판', 'dg-sub') + `<path class="dg-line" d="M230 ${S + 54} q10 -8 20 0 t20 0 t20 0 t20 0 t20 0" style="stroke:#f87171;opacity:.8"/>` + cxL(305, S + 70, '열처리', 'dg-sub');
+          return cxSvg('n-well: ' + s.label, o, s.q);
+        }
+      },
+      // ---------- 장면 4: 게이트 ----------
+      'cmos-gate': {
+        title: '게이트 만들기',
+        states: [
+          { id: 'ox', label: '① 게이트 산화막', q: '산화: 아주 얇은 게이트 산화막', desc: '노출된 실리콘 표면을 열산화해 두께 수 nm의 얇은 산화막을 키운다. 이 막의 품질이 트랜지스터의 수명과 누설을 좌우한다.' },
+          { id: 'poly', label: '② 폴리 증착', q: '증착: 게이트 재료(폴리실리콘)', desc: '그 위에 게이트가 될 폴리실리콘을 전체에 증착해 덮는다.' },
+          { id: 'mask', label: '③ 틀', q: '포토: 게이트 자리만 가리는 틀', desc: '게이트가 설 자리만 감광막으로 가린다. 이 줄의 폭이 곧 채널 길이다.' },
+          { id: 'etch', label: '④ 식각', q: '식각: 틀 밖의 폴리를 수직으로', desc: '틀 밖의 폴리실리콘을 수직으로 깎아 내면 게이트 줄만 남는다.' },
+          { id: 'cd', label: '⑤ 선폭 확인', q: '틀 제거 후 선폭(CD) 측정', desc: '감광막을 벗기고 게이트 줄의 폭(CD)을 잰다. 몇 nm만 틀어져도 속도와 누설이 달라지므로 이 값은 관리도(SPC)로 계속 감시한다.' }
+        ],
+        svg(s) {
+          const id = s.id, S = CXS, isl = [[46, 142], [212, 138]];
+          let o = cxBase({ sti: true, well: true });
+          if (id === 'ox' || id === 'poly') o += isl.map(([x, w]) => cxr(x, S - 4, w, 4, 'ox')).join('');
+          if (id === 'ox') o += cxL(117, S - 12, '게이트 산화막', 'dg-volt') + cxL(281, S - 12, '(수 nm)', 'dg-sub');
+          if (id === 'poly') o += cxr(20, S - 26, 360, 22, 'poly') + cxL(200, S - 12, '폴리실리콘', 'dg-volt');
+          if (['mask', 'etch'].includes(id)) o += cxGates(false);
+          if (id === 'mask') o += cxr(20, S - 26, 360, 22, 'poly') + CX_G.map(x => cxr(x, S - 48, 30, 22, 'pr')).join('') + cxL(117, S - 54, '감광막', 'dg-sub') + cxL(281, S - 54, '감광막', 'dg-sub');
+          if (id === 'etch') o += CX_G.map(x => cxr(x, S - 22, 30, 18, 'poly') + cxr(x, S - 44, 30, 22, 'pr')).join('') + cxIons([60, 160, 220, 340], S - 64, S - 24, '#38bdf8') + cxL(200, S - 74, '틀 밖만 깎인다', 'dg-volt');
+          if (id === 'cd') o += cxGates(true) + CX_G.map(x => `<path class="dg-line" d="M${x} ${S - 34} H${x + 30}" style="stroke-width:1.6"/><path d="M${x} ${S - 34} l7 -4 v8 Z M${x + 30} ${S - 34} l-7 -4 v8 Z" fill="currentColor"/>`).join('') + cxL(117, S - 42, '선폭', 'dg-volt') + cxL(281, S - 42, '선폭 = 채널 길이', 'dg-volt');
+          return cxSvg('게이트: ' + s.label, o, s.q);
+        }
+      },
+      // ---------- 장면 5: 소스·드레인 ----------
+      'cmos-sd': {
+        title: '소스·드레인 만들기',
+        states: [
+          { id: 'n1', label: '① NMOS 주입', q: 'PMOS는 가리고 NMOS 쪽에 n형 주입', desc: '포토로 PMOS 쪽을 감광막으로 가리고, NMOS 쪽에 비소나 인 같은 n형 불순물을 아주 진하게 쏜다. 게이트는 이온을 막아 주므로 그 아래로는 들어가지 못한다.' },
+          { id: 'n2', label: '② n+ 완성', q: 'n+ 소스·드레인 생성', desc: '게이트 양옆에 n+ 영역이 생겼다. 게이트가 가린 바로 아래는 불순물이 닿지 않아 채널 자리로 남는다.' },
+          { id: 'p1', label: '③ PMOS 주입', q: '이번엔 NMOS를 가리고 PMOS에 p형 주입', desc: '감광막을 벗기고 반대로 NMOS 쪽을 가린 뒤, PMOS 쪽에 붕소 같은 p형 불순물을 쏜다.' },
+          { id: 'done', label: '④ 열처리', q: '열처리: 불순물 활성화, 결정 복구', desc: '열처리로 주입 때 흐트러진 결정을 복구하고 불순물을 제 자리에서 작동하게 한다. 게이트가 마스크 역할을 한 덕분에 소스·드레인은 게이트에 자동으로 맞춰진다(자기 정렬).' }
+        ],
+        svg(s) {
+          const id = s.id, S = CXS;
+          let o = cxBase({ sti: true, well: true }) + cxGates(true);
+          if (id !== 'n1') o += cxSD(true, false);
+          if (id === 'done') o += cxSD(false, true);
+          if (id === 'n1') o += cxr(200, S - 46, 180, 46, 'pr') + cxL(290, S - 52, '감광막(PMOS 가림)', 'dg-sub') + cxIons([70, 92, 150, 170], S - 64, S - 8) + cxIons([117], S - 64, S - 30, '#94a3b8') + cxL(117, S - 72, 'n형 이온', 'dg-volt');
+          if (id === 'n2') o += cxr(200, S - 46, 180, 46, 'pr') + cxL(290, S - 52, '감광막(PMOS 가림)', 'dg-sub') + cxL(79, S + 11, 'n+') + cxL(155, S + 11, 'n+') + cxL(66, S + 30, '소스', 'dg-volt') + cxL(117, S + 30, '채널', 'dg-volt') + cxL(168, S + 30, '드레인', 'dg-volt');
+          if (id === 'p1') o += cxr(20, S - 46, 180, 46, 'pr') + cxL(110, S - 52, '감광막(NMOS 가림)', 'dg-sub') + cxIons([232, 255, 310, 332], S - 64, S - 8, '#f87171') + cxIons([281], S - 64, S - 30, '#94a3b8') + cxL(281, S - 72, 'p형 이온', 'dg-volt');
+          if (id === 'done') o += cxL(117, S + 30, '채널', 'dg-volt') + cxL(281, S + 30, '채널', 'dg-volt') + cxL(79, S + 11, 'n+') + cxL(155, S + 11, 'n+') + cxL(244, S + 11, 'p+') + cxL(318, S + 11, 'p+') + cxL(200, S - 40, '자기 정렬', 'dg-volt');
+          return cxSvg('소스·드레인: ' + s.label, o, s.q);
+        }
+      },
+      // ---------- 장면 6: 콘택 ----------
+      'cmos-contact': {
+        title: '콘택(금속 기둥) 만들기',
+        states: [
+          { id: 'ild', label: '① 절연막', q: '증착: 절연막으로 덮고 평탄화', desc: '트랜지스터 전체를 두꺼운 절연막으로 덮고, 울퉁불퉁한 표면은 CMP로 평평하게 간다.' },
+          { id: 'hole', label: '② 구멍', q: '포토·식각: 깊고 좁은 구멍', desc: '소스, 드레인, 게이트 위에 포토로 구멍 자리를 열고 절연막을 곧게 파 내려간다. 폭에 비해 깊이가 훨씬 큰 구멍이다.' },
+          { id: 'fill', label: '③ 텅스텐 채움', q: '증착: 텅스텐으로 구멍을 채움', desc: '구멍 안쪽 벽에 접착·배리어 막을 입힌 뒤 텅스텐으로 구멍을 가득 채운다. 위로도 넘치게 쌓인다. 좁고 깊은 구멍 바닥까지 막이 고르게 덮이는 것이 관건이다.' },
+          { id: 'cmp', label: '④ CMP', q: 'CMP: 넘친 금속을 갈아 기둥만 남김', desc: '넘친 텅스텐을 CMP로 갈아 내면 구멍 속에만 금속이 남아 위쪽 배선과 닿을 기둥(콘택)이 된다.' }
+        ],
+        svg(s) {
+          const id = s.id, S = CXS;
+          let o = cxBase({ sti: true, well: true }) + cxGates(true) + cxSD(true, true) + cxr(20, S - 60, 360, 60, 'ild');
+          const hh = (i) => (i === 1 || i === 4) ? 38 : 60;
+          if (id === 'hole') o += CX_C.map((x, i) => cxr(x - 5, S - 60, 10, hh(i), 'hole')).join('') + cxr(20, S - 72, 360, 12, 'pr') + CX_C.map(x => cxr(x - 5, S - 72, 10, 12, 'hole')).join('') + cxL(200, S - 80, '감광막 틀', 'dg-sub');
+          if (id === 'fill') o += CX_C.map((x, i) => cxr(x - 5, S - 60, 10, hh(i), 'w')).join('') + cxr(20, S - 68, 360, 8, 'w') + cxL(200, S - 76, '넘친 텅스텐', 'dg-volt');
+          if (id === 'cmp') o += CX_C.map((x, i) => cxr(x - 5, S - 60, 10, hh(i), 'w')).join('') + cxL(200, S - 68, '텅스텐 콘택', 'dg-volt');
+          if (id === 'ild') o += cxL(200, S - 68, '층간 절연막', 'dg-volt');
+          return cxSvg('콘택: ' + s.label, o, s.q);
+        }
+      },
+      // ---------- 장면 7: 배선(구리 다마신) ----------
+      'cmos-wire': {
+        title: '배선 만들기 (다마신)',
+        states: [
+          { id: 'imd', label: '① 절연막', q: '증착: 배선이 들어갈 절연막', desc: '콘택 위에 절연막을 한 층 더 쌓는다. 구리는 식각으로 깎기 어려워서, 선을 그릴 홈을 절연막에 먼저 판다.' },
+          { id: 'groove', label: '② 홈', q: '포토·식각: 선이 놓일 홈', desc: '포토와 식각으로 배선이 놓일 자리에 홈을 판다. 홈 바닥에는 콘택 윗면이 드러난다.' },
+          { id: 'cu', label: '③ 구리 채움', q: '증착: 배리어 + 구리 도금', desc: '구리 원자가 절연막으로 퍼지지 않게 배리어 막을 입히고, 구리로 홈을 가득 채운다. 위로도 넘치게 쌓인다.' },
+          { id: 'cmp', label: '④ CMP', q: 'CMP: 넘친 구리를 갈아 선만 남김', desc: '넘친 구리를 CMP로 갈아 내면 홈 속의 구리선만 남아 금속 1층 배선이 된다.' },
+          { id: 'up', label: '⑤ 위층 반복', q: '같은 과정을 위층에서 되풀이', desc: '금속 2층에서 같은 과정을 되풀이해 두 게이트를 입력(Vin) 하나로 합친다. NMOS 소스는 GND, PMOS 소스는 VDD, 두 드레인은 출력(Vout)으로 묶여 인버터가 완성된다.' }
+        ],
+        svg(s) {
+          const id = s.id, S = CXS, M = [[64, 30], [105, 24], [143, 113], [269, 24], [303, 30]];
+          let o = cxBase({ sti: true, well: true }) + cxGates(true) + cxSD(true, true) + cxr(20, S - 60, 360, 60, 'ild') + CX_C.map((x, i) => cxr(x - 5, S - 60, 10, (i === 1 || i === 4) ? 38 : 60, 'w')).join('');
+          const imd = cxr(20, S - 72, 360, 12, 'ild');
+          if (id === 'imd') o += imd + cxL(200, S - 80, '배선용 절연막', 'dg-volt');
+          if (id === 'groove') o += imd + M.map(([x, w]) => cxr(x, S - 72, w, 12, 'hole')).join('') + cxL(200, S - 80, '홈', 'dg-volt');
+          if (id === 'cu') o += imd + M.map(([x, w]) => cxr(x, S - 72, w, 12, 'cu')).join('') + cxr(20, S - 80, 360, 8, 'cu') + cxL(200, S - 88, '넘친 구리', 'dg-volt');
+          if (id === 'cmp') o += imd + M.map(([x, w]) => cxr(x, S - 72, w, 12, 'cu')).join('') + cxL(200, S - 80, '금속 1층 구리선', 'dg-volt');
+          if (id === 'up') o += cxr(20, S - 108, 360, 48, 'ild') + M.map(([x, w]) => cxr(x, S - 72, w, 12, 'cu')).join('') + cxr(112, S - 90, 10, 18, 'w') + cxr(276, S - 90, 10, 18, 'w') + cxr(105, S - 102, 188, 12, 'cu') + cxL(79, S - 78, 'GND') + cxL(200, S - 78, 'Vout', 'dg-volt') + cxL(318, S - 78, 'VDD') + cxL(199, S - 114, 'Vin', 'dg-volt');
+          return cxSvg('배선: ' + s.label, o, s.q, '0 54 400 246');
+        }
+      },
+      // ---------- 장면 8: 웨이퍼 → 칩 ----------
+      'cmos-wafer-chip': {
+        title: '웨이퍼에서 부품이 되기까지',
+        states: [
+          { id: 'grid', label: '① 웨이퍼 위 칩', q: '같은 칩이 격자로 찍혀 있음', desc: '지금까지 만든 인버터는 칩 안의 아주 작은 일부이고, 그런 칩이 웨이퍼 한 장에 수백~수천 개 같은 모양으로 찍혀 있다.' },
+          { id: 'eds', label: '② EDS 검사', q: 'EDS: 프로브 카드로 칩마다 검사', desc: '프로브 카드의 바늘을 칩 패드에 대고 신호를 넣어 합격과 불량을 가린다. 결과는 웨이퍼 위치별 지도로 남고, 불량이 몰린 곳은 공정 문제의 단서가 된다.' },
+          { id: 'dice', label: '③ 자르기', q: '다이싱: 잘라서 합격 칩만 골라냄', desc: '웨이퍼를 칩 단위로 자른 뒤 합격한 칩만 고른다. 불량 칩은 여기서 버려진다.' },
+          { id: 'pkg', label: '④ 패키징', q: '패키징: 칩을 보호하고 외부와 연결', desc: '골라낸 칩을 기판에 붙이고, 금속선으로 외부 단자와 잇고, 수지로 감싼다. 이렇게 해야 보드에 꽂을 수 있는 부품이 된다.' }
+        ],
+        svg(s) {
+          const id = s.id; let o = '';
+          const R = 96, cx = 200, cy = 130, d = 24, rnd = g4rnd(31);
+          const chips = [];
+          for (let y = cy - R; y + d <= cy + R; y += d) for (let x = cx - R; x + d <= cx + R; x += d) {
+            if (![[x, y], [x + d, y], [x, y + d], [x + d, y + d]].every(c => Math.hypot(c[0] - cx, c[1] - cy) <= R)) continue;
+            const r = rnd(), edge = Math.hypot(x + d / 2 - cx, y + d / 2 - cy) > R * 0.7; chips.push([x, y, r < (edge ? 0.3 : 0.07) ? 'bad' : 'ok']);
+          }
+          if (id === 'grid') o += `<circle cx="${cx}" cy="${cy}" r="${R}" class="dg-fsub"/>` + chips.map(([x, y]) => `<rect x="${x + 1}" y="${y + 1}" width="${d - 2}" height="${d - 2}" style="fill:#94a3b8;fill-opacity:.4"/>`).join('') + cxN(cx, 250, '칩 하나에 인버터 같은 회로가 가득 들어 있다');
+          if (id === 'eds') {
+            o += `<circle cx="${cx}" cy="${cy}" r="${R}" class="dg-fsub"/>` + chips.map(([x, y, k]) => `<rect x="${x + 1}" y="${y + 1}" width="${d - 2}" height="${d - 2}" style="fill:${k === 'bad' ? '#ef4444' : '#34d399'};fill-opacity:.6"/>`).join('');
+            o += `<rect class="dg-fsub" x="150" y="6" width="100" height="16" rx="3"/>` + cxL(200, 18, '프로브 카드', 'dg-sub') + `<path class="dg-line" d="M200 22 V62" style="stroke-width:1.8"/>` + cxL(318, 120, '■ 합격', 'dg-on', 'start') + cxL(318, 140, '■ 불량', 'dg-off', 'start');
+          }
+          if (id === 'dice') o += chips.map(([x, y, k], i) => { const dx = (x - cx) * 0.12, dy = (y - cy) * 0.12; return k === 'bad' ? `<rect x="${(x + 3 + dx).toFixed(1)}" y="${(y + 3 + dy).toFixed(1)}" width="${d - 6}" height="${d - 6}" style="fill:none;stroke:#ef4444;stroke-dasharray:2 2;opacity:.7"/>` : `<rect x="${(x + 3 + dx).toFixed(1)}" y="${(y + 3 + dy).toFixed(1)}" width="${d - 6}" height="${d - 6}" style="fill:#34d399;fill-opacity:.6"/>`; }).join('') + cxN(cx, 250, '점선은 버리는 불량 칩, 초록은 합격 칩');
+          if (id === 'pkg') {
+            o += `<rect x="90" y="150" width="220" height="64" rx="8" style="fill:#64748b;fill-opacity:.22;stroke:currentColor;stroke-opacity:.4"/>` + cxr(90, 214, 220, 12, 'ox') + cxr(150, 190, 100, 22, 'si', 'rx="2"') + cxr(150, 190, 100, 5, 'n') + [112, 288].map(x => cxr(x - 8, 210, 16, 4, 'w')).join('')
+              + `<path class="dg-line" d="M160 192 C 130 160, 118 175, 112 208 M240 192 C 270 160, 282 175, 288 208" style="stroke:#f59e0b;stroke-width:1.8"/>` + [120, 160, 200, 240, 280].map(x => `<circle cx="${x}" cy="238" r="7" fill="#94a3b8" fill-opacity=".8"/>`).join('')
+              + cxL(200, 207, '칩(다이)', 'dg-sub') + cxL(318, 190, '몰딩 수지', 'dg-sub', 'start') + cxL(318, 168, '금속선', 'dg-sub', 'start') + cxL(200, 262, '솔더 볼 (보드와 연결)', 'dg-sub');
+          }
+          return dgSvg('웨이퍼에서 부품까지: ' + s.label, o + cxQ(s.q), id === 'pkg' ? '0 100 400 200' : '0 0 400 300');
+        }
+      }
+    });
+
+    // ===== '반도체 종류와 산업 구조 한눈에 보기' 글 전용 그림 =====
+    const IXC = { des: '#a78bfa', fab: '#f59e0b', pkg: '#34d399', mem: '#60a5fa', sys: '#f472b6', hi: '#6366f1', gr: '#94a3b8' };
+    const ixT = (x, y, str, sz = 12, o = {}) => {
+      const tx = T(str), mw = o.mw || 380;   // 영어처럼 글이 길어지면 정해진 폭 안에 들어오게 글자 크기를 줄인다
+      const est = Array.from(tx).reduce((a, c) => a + (/[가-힣]/.test(c) ? 1 : .56), 0) * sz * (o.w >= 700 ? 1.06 : 1);
+      if (est > mw) sz = Math.max(8, Math.floor(sz * mw / est * 10) / 10);
+      return `<text data-fit-done="1" class="dg-t" x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" style="font-size:${sz}px;${o.w ? 'font-weight:' + o.w + ';' : ''}${o.fill ? 'fill:' + o.fill + ';' : ''}${o.op != null ? 'opacity:' + o.op + ';' : ''}">${escH(tx)}</text>`;
+    };
+    const ixR = (x, y, w, h, c, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx != null ? o.rx : 8}" style="fill:${o.nf ? 'none' : c};fill-opacity:${o.fo != null ? o.fo : .16};stroke:${c};stroke-width:${o.sw || 1.6};stroke-opacity:${o.so != null ? o.so : .9}${o.dash ? ';stroke-dasharray:4 3' : ''}${o.op != null ? ';opacity:' + o.op : ''}"/>`;
+    const ixQ = (txt, y) => ixT(200, y, txt, 12.5, { fill: 'var(--badge-fg)', w: 700 });
+    const ixA = (x1, y1, x2, y2, col = 'currentColor', op = .6) => { const a = Math.atan2(y2 - y1, x2 - x1), p = (t) => [x2 - 7 * Math.cos(a + t), y2 - 7 * Math.sin(a + t)], A = p(.5), B = p(-.5); return `<path d="M${x1} ${y1} L${x2} ${y2}" style="stroke:${col};stroke-width:2;opacity:${op};fill:none;stroke-linecap:round"/><path d="M${x2} ${y2} L${A[0]} ${A[1]} L${B[0]} ${B[1]} Z" style="fill:${col};opacity:${op}"/>`; };
+    Object.assign(DIAGRAMS, {
+      // ---------- 종류 지도: 메모리와 시스템 반도체 ----------
+      'ind-map': {
+        title: '반도체는 크게 두 갈래: 기억하는 칩과 나머지 모두',
+        states: [
+          { id: 'all', label: '전체 지도', q: '반도체의 종류: 메모리와 시스템 반도체', desc: '반도체는 데이터를 저장하는 메모리 반도체와, 계산하고 제어하고 감지하고 전력을 다루는 시스템 반도체(비메모리)로 나뉜다. 메모리가 아닌 칩은 모두 시스템 반도체에 들어간다.' },
+          { id: 'mem', label: '메모리', q: '메모리: 데이터를 저장하는 칩', desc: 'DRAM은 켜져 있는 동안 작업 중인 데이터를 빠르게 올려 두는 책상이고, NAND 플래시는 전원을 꺼도 파일을 보관하는 서랍이다. SRAM은 프로세서 안에서 쓰는 아주 빠른 소형 메모리(캐시)이다.' },
+          { id: 'sys', label: '시스템 반도체', q: '시스템 반도체: 계산·제어·감지·전력을 맡는 칩', desc: '두뇌 역할의 CPU·GPU·AP, 빛을 신호로 바꾸는 이미지 센서, 전기를 다루는 전력·아날로그 칩, 연결하고 제어하는 통신 칩과 MCU가 여기에 속한다. 종류가 매우 많고 쓰임새에 맞춰 설계가 달라진다.' }
+        ],
+        svg(s) {
+          const id = s.id, k = (g) => id === 'all' || id === g ? 1 : .2, ac = (g) => id === g ? 2.4 : 1.6;
+          let o = ixR(130, 6, 140, 30, IXC.gr, { fo: .14 }) + ixT(200, 26, '반도체', 14, { w: 800 });
+          o += `<path d="M200 36 V50 M105 50 H295 M105 50 V64 M295 50 V64" style="stroke:#94a3b8;stroke-width:1.6;fill:none;opacity:.7"/>`;
+          const head = (x, c, g, t1, t2) => `<g style="opacity:${k(g)}">` + ixR(x, 64, 170, 42, c, { fo: id === g ? .3 : .16, sw: ac(g) }) + ixT(x + 85, 83, t1, 13, { w: 800, mw: 160 }) + ixT(x + 85, 98, t2, 10.5, { op: .8, mw: 160 }) + '</g>';
+          o += head(20, IXC.mem, 'mem', '메모리 반도체', '데이터를 저장한다') + head(210, IXC.sys, 'sys', '시스템 반도체', '비메모리 · 나머지 전부');
+          const box = (x, y, w, h, c, g, t1, t2) => `<g style="opacity:${k(g)}">` + ixR(x, y, w, h, c, { fo: .12 }) + ixT(x + w / 2, y + (h > 40 ? 21 : 15), t1, 12.5, { w: 700, mw: 160 }) + ixT(x + w / 2, y + (h > 40 ? 38 : 29), t2, 10.5, { op: .8, mw: 160 }) + '</g>';
+          [['DRAM', '작업 책상 · HBM'], ['NAND 플래시', '저장 서랍 · SSD'], ['SRAM', '칩 안의 초고속 캐시']].forEach((r, i) => { o += box(20, 118 + i * 58, 170, 50, IXC.mem, 'mem', r[0], r[1]); });
+          [['CPU · GPU · AP', '연산 · 두뇌'], ['이미지 센서', '빛을 신호로 · 눈'], ['전력 · 아날로그', '전기를 다루는 칩'], ['통신 · MCU', '연결하고 제어한다']].forEach((r, i) => { o += box(210, 118 + i * 42, 170, 36, IXC.sys, 'sys', r[0], r[1]); });
+          return dgSvg('반도체 종류: ' + s.label, o + ixQ(s.q, 300), '0 0 400 308');
+        }
+      },
+      // ---------- 칩 속 모양: 같은 셀 반복 vs 서로 다른 블록 ----------
+      'ind-shape': {
+        title: '칩을 열어 보면: 같은 셀의 반복과 서로 다른 블록의 조합',
+        states: [
+          { id: 'mem', label: '메모리 칩', q: '메모리: 같은 셀을 끝없이 반복', desc: '메모리는 데이터 한 칸을 담는 셀을 수십억 개 규칙적으로 늘어놓은 구조다. 규격이 정해진 제품을 대량으로 만들기 때문에, 더 작고 더 싸게 많이 만드는 미세화와 수율이 곧 경쟁력이다.' },
+          { id: 'sys', label: '시스템 반도체 칩', q: '시스템 반도체: 기능이 다른 블록을 한 칩에', desc: '시스템 반도체는 연산, 그래픽, 인공지능, 저장, 입출력처럼 기능이 다른 블록을 한 칩에 배치한다. 고객이 원하는 기능에 맞춰 설계가 달라지므로 다품종으로 만들고, 어떤 기능을 얼마나 잘 설계하느냐가 경쟁력이다.' }
+        ],
+        svg(s) {
+          const mem = s.id === 'mem';
+          let o = ixR(60, 24, 280, 170, IXC.gr, { fo: .1, sw: 2, rx: 6 });
+          if (mem) {
+            for (let r = 0; r < 7; r++) for (let c = 0; c < 17; c++) o += `<rect x="${72 + c * 15.2}" y="${34 + r * 15}" width="11.5" height="11.5" rx="2" style="fill:${IXC.mem};fill-opacity:.42"/>`;
+            o += ixR(72, 146, 256, 36, IXC.gr, { fo: .18, rx: 4, dash: 1 }) + ixT(200, 168, '주변 회로 (읽고 쓰는 길)', 11, { op: .85 });
+            o += ixT(200, 216, '같은 셀 수십억 개를 규칙적으로 반복', 11.5) + ixT(200, 236, '규격이 정해진 제품을 대량으로 생산', 11.5, { op: .8 });
+          } else {
+            const blk = (x, y, w, h, c, t) => ixR(x, y, w, h, c, { fo: .26, rx: 4 }) + ixT(x + w / 2, y + h / 2 + 4, t, 11, { w: 700 });
+            o += blk(70, 34, 120, 64, IXC.des, 'CPU') + blk(196, 34, 134, 64, IXC.fab, 'GPU') + blk(70, 104, 70, 46, IXC.sys, 'NPU') + blk(146, 104, 64, 46, IXC.mem, '캐시') + blk(216, 104, 114, 46, IXC.pkg, '메모리 제어') + ixR(70, 156, 260, 28, IXC.gr, { fo: .2, rx: 4 }) + ixT(200, 175, '입출력 (I/O)', 11, { w: 700 });
+            o += ixT(200, 216, '기능이 다른 블록을 한 칩에 배치', 11.5) + ixT(200, 236, '고객이 원하는 기능에 맞춘 다품종 생산', 11.5, { op: .8 });
+          }
+          return dgSvg('칩 속 모양: ' + s.label, o + ixQ(s.q, 270), '0 0 400 280');
+        }
+      },
+      // ---------- 칩 하나가 거치는 세 단계와 회사 유형 ----------
+      'ind-chain': {
+        title: '설계 → 제조 → 포장: 어디까지 하느냐가 회사 유형을 가른다',
+        states: [
+          { id: 'fabless', label: '팹리스', q: '팹리스: 설계만 맡는 회사', who: '제조와 포장은 다른 회사에 맡긴다', ex: '예: NVIDIA, Qualcomm, LX세미콘', cov: [0], desc: '공장(팹)이 없는 회사다. 칩을 기획하고 설계하는 일에 집중하고, 만드는 일은 파운드리에, 포장과 테스트는 OSAT에 맡긴다.' },
+          { id: 'foundry', label: '파운드리', q: '파운드리: 남이 설계한 칩을 만드는 공장', who: '고객의 설계도를 받아 웨이퍼에 칩을 만든다', ex: '예: TSMC, 삼성전자 파운드리, DB하이텍', cov: [1], desc: '다른 회사가 설계한 칩을 위탁받아 생산하는 공장이다. 설계는 하지 않고, 더 미세하고 안정적으로 만드는 공정 기술과 생산 능력으로 경쟁한다.' },
+          { id: 'osat', label: 'OSAT', q: 'OSAT: 포장과 테스트를 맡는 회사', who: '다른 회사의 칩을 포장하고 시험한다', ex: '예: ASE, Amkor, 하나마이크론', cov: [2], desc: '웨이퍼에서 잘라 낸 칩을 포장하고 제대로 동작하는지 시험하는 후공정 전문 회사다. 칩을 쌓고 잇는 어드밴스드 패키징이 커지면서 역할이 커지고 있다.' },
+          { id: 'idm', label: 'IDM', q: 'IDM: 설계부터 포장까지 직접 하는 회사', who: '세 단계를 한 회사가 모두 한다', ex: '예: 삼성전자, SK하이닉스, Micron', cov: [0, 1, 2], desc: '설계, 제조, 포장을 모두 직접 하는 회사다. 설계와 공정을 함께 맞춰 최적화할 수 있어서, 칩 구조와 공정이 한 몸처럼 움직이는 메모리 회사 대부분이 이 유형이다.' }
+        ],
+        svg(s) {
+          const cols = [[IXC.des, '① 설계', '무엇을 만들지 정하고', '회로로 옮긴다'], [IXC.fab, '② 제조 (FAB)', '웨이퍼 위에 실제로', '회로를 만든다'], [IXC.pkg, '③ 포장·테스트', '잘라서 포장하고', '제대로 되는지 거른다']], X = [12, 146, 280];
+          let o = '';
+          cols.forEach((c, i) => {
+            const on = s.cov.indexOf(i) >= 0;
+            o += `<g style="opacity:${on ? 1 : .3}">` + ixR(X[i], 18, 108, 92, c[0], { fo: on ? .3 : .12, sw: on ? 2.4 : 1.4 }) + ixT(X[i] + 54, 42, c[1], 12.5, { w: 800, mw: 98 }) + ixT(X[i] + 54, 66, c[2], 10.5, { op: .9, mw: 98 }) + ixT(X[i] + 54, 82, c[3], 10.5, { op: .9, mw: 98 }) + '</g>';
+            if (i < 2) o += ixA(X[i] + 112, 64, X[i + 1] - 4, 64, 'currentColor', .45);
+            if (on) o += `<path d="M${X[i] + 54} 110 V132" style="stroke:${IXC.hi};stroke-width:2;fill:none"/>`;
+          });
+          const a = X[s.cov[0]], b = X[s.cov[s.cov.length - 1]] + 108;
+          o += ixR(a, 132, b - a, 34, IXC.hi, { fo: .3, sw: 2.2 }) + ixT((a + b) / 2, 154, s.label, 14, { w: 800 });
+          o += ixT(200, 196, s.who, 12) + ixT(200, 216, s.ex, 10.5, { op: .75 });
+          return dgSvg('산업 구조: ' + s.label, o + ixQ(s.q, 248), '0 0 400 258');
+        }
+      },
+      // ---------- 칩 한 개의 여정: 회사 사이를 오가는 길 ----------
+      'ind-journey': {
+        title: '팹리스가 만든 칩 한 개의 여정',
+        states: [
+          { id: 's1', label: '① 설계', q: '팹리스의 칩 설계와 검증', n: 1, note: '무엇을 만들지 정하고 회로로 옮긴 뒤, 오류가 없는지 확인한다', desc: '팹리스가 칩의 기능을 정하고 회로로 옮긴다. 제조를 시작하기 전에 설계가 맞는지 충분히 확인해야 하므로 검증에 시간을 많이 쓴다.' },
+          { id: 's2', label: '② 설계도 전달과 제조', q: '설계도 전달과 파운드리의 웨이퍼 제조', n: 2, note: '설계도를 넘기는 일을 테이프아웃이라 하고, 이후에는 고치기 어렵다', desc: '완성한 설계도를 파운드리에 넘기는 일을 테이프아웃이라 한다. 파운드리는 이 설계도로 마스크를 만들고 웨이퍼 위에 칩을 만든다. 한번 제조에 들어가면 설계를 고치기 어렵고 비용도 크다.' },
+          { id: 's3', label: '③ 포장·테스트', q: '웨이퍼가 OSAT로 넘어가 포장·시험', n: 3, note: '웨이퍼를 잘라 포장하고, 합격한 칩만 골라낸다', desc: '제조가 끝난 웨이퍼는 OSAT로 넘어가 칩 단위로 잘리고 포장된다. 포장한 뒤에도 시험을 해서 합격한 칩만 고른다.' },
+          { id: 's4', label: '④ 납품과 판매', q: '완성된 칩이 팹리스를 거쳐 고객에게', n: 4, note: '검수한 칩을 스마트폰·서버 같은 제품 회사에 공급한다', desc: '완성된 칩은 다시 팹리스로 돌아와 최종 확인을 거친 뒤, 스마트폰이나 서버를 만드는 고객 회사에 공급된다. 이 사이에 칩이 문제를 일으키면 책임을 가리는 일도 팹리스가 중심이 된다.' }
+        ],
+        svg(s) {
+          const lanes = [['팹리스', IXC.des], ['파운드리', IXC.fab], ['OSAT', IXC.pkg]], LY = [10, 74, 138], BX = [116, 186, 256, 326], BL = [0, 1, 2, 0], TXT = ['설계·검증', '웨이퍼 제조', '포장·테스트', '검수·판매'];
+          let o = '';
+          lanes.forEach((l, i) => { o += ixR(4, LY[i], 392, 58, l[1], { fo: .08, sw: 1, so: .5, rx: 8 }) + ixT(14, LY[i] + 34, l[0], 12.5, { a: 'start', w: 800, mw: 62 }); });
+          for (let i = 0; i < 4; i++) {
+            const on = i + 1 <= s.n, cur = i + 1 === s.n, cy = LY[BL[i]] + 22;
+            o += `<g style="opacity:${on ? 1 : .25}">` + `<circle cx="${BX[i]}" cy="${cy}" r="${cur ? 18 : 15}" style="fill:${lanes[BL[i]][1]};fill-opacity:${cur ? .55 : .25};stroke:${cur ? IXC.hi : lanes[BL[i]][1]};stroke-width:${cur ? 3 : 1.6}"/>` + ixT(BX[i], cy + 5, String(i + 1), 13, { w: 800 }) + ixT(BX[i], LY[BL[i]] + 53, TXT[i], 10.5, { w: 600, mw: 68 }) + '</g>';
+            if (i < 3) { const cy2 = LY[BL[i + 1]] + 22, on2 = i + 2 <= s.n; o += `<g style="opacity:${on2 ? 1 : .22}">` + ixA(BX[i] + 12, cy + (cy2 > cy ? 11 : cy2 < cy ? -11 : 0), BX[i + 1] - 12, cy2 + (cy2 > cy ? -11 : cy2 < cy ? 11 : 0), IXC.hi, .8) + '</g>'; }
+          }
+          return dgSvg('칩 한 개의 여정: ' + s.label, o + ixT(200, 224, s.note, 11, { op: .85 }) + ixQ(s.q, 252), '0 0 400 262');
+        }
+      },
+      // ---------- 세 유형의 강점과 부담 ----------
+      'ind-tradeoff': {
+        title: '팹리스, 파운드리, IDM의 강점과 부담',
+        states: [
+          { id: 'fabless', label: '팹리스', q: '팹리스: 가볍게 시작하는 대신 제조는 의존', g: [1, 5, 4], good: '공장 없이 설계에 집중하고 빠르게 새 칩을 낸다', bad: '제조 용량과 공정을 파운드리에 기대야 한다', desc: '공장 투자 없이 설계 역량만으로 시작할 수 있고 제품을 자유롭게 정한다. 대신 제조 능력은 파운드리에 기대므로 생산 용량을 확보하는 일과 제작 뒤 수정이 어려운 점이 부담이다.' },
+          { id: 'foundry', label: '파운드리', q: '파운드리: 여러 고객의 주문으로 채우는 공장', g: [5, 1, 3], good: '여러 고객 주문으로 공장을 채우고 공정 기술로 경쟁한다', bad: '막대한 설비 투자와 고객 주문 변동을 견뎌야 한다', desc: '고객이 많을수록 공장을 꽉 채울 수 있고, 더 앞선 공정을 개발해 고객을 모은다. 대신 설비 투자가 매우 크고, 어떤 칩을 만들지는 고객이 정하므로 주문 변동에 민감하다.' },
+          { id: 'idm', label: 'IDM', q: 'IDM: 설계와 공정을 함께 다듬는 구조', g: [5, 5, 2], good: '설계와 공정을 함께 맞춰 최적화한다', bad: '설계와 공장 모두에 큰 투자가 필요하다', desc: '설계와 공정을 같은 회사가 하므로 칩 구조와 공정을 함께 다듬을 수 있고 설계 정보를 밖으로 내보내지 않아도 된다. 대신 설계와 공장 양쪽에 투자해야 하고, 시장이 나쁠 때는 공장 가동률 부담이 커진다.' }
+        ],
+        svg(s) {
+          const rows = ['공장 설비 투자', '내 제품을 정하는 자유', '외부 회사에 기대는 정도'];
+          let o = ixT(200, 20, '개념도: 세 유형을 서로 견준 상대적 크기', 10.5, { op: .7 });
+          rows.forEach((r, i) => {
+            const y = 58 + i * 40;
+            o += ixT(14, y + 4, r, 12, { a: 'start', w: 600, mw: 205 });
+            for (let d = 0; d < 5; d++) o += `<circle cx="${232 + d * 30}" cy="${y}" r="10" style="fill:${d < s.g[i] ? IXC.hi : 'none'};fill-opacity:.55;stroke:${IXC.hi};stroke-width:1.6;stroke-opacity:${d < s.g[i] ? 1 : .35}"/>`;
+          });
+          o += ixR(14, 160, 372, 26, IXC.pkg, { fo: .14, sw: 1.2 }) + ixT(200, 177, T('강점') + '  ' + T(s.good), 11, { mw: 350 }) + ixR(14, 192, 372, 26, IXC.sys, { fo: .14, sw: 1.2 }) + ixT(200, 209, T('부담') + '  ' + T(s.bad), 11, { mw: 350 });
+          return dgSvg('유형별 강점과 부담: ' + s.label, o + ixQ(s.q, 246), '0 0 400 256');
+        }
+      },
+      // ---------- 실제 회사들은 어떻게 걸쳐 있나 ----------
+      'ind-cases': {
+        title: '대표 회사들이 맡는 구간',
+        states: [
+          { id: 'kr', label: '국내 회사', q: '국내 대표 회사가 맡는 구간', rows: [['SK하이닉스', 'IDM', [1, 1, 1]], ['삼성전자', 'IDM + 파운드리', [1, 1, 1]], ['DB하이텍', '파운드리', [0, 1, 0]], ['LX세미콘', '팹리스', [1, 0, 0]], ['하나마이크론', 'OSAT', [0, 0, 1]]], desc: '삼성전자는 메모리와 파운드리를 함께 운영하고 시스템 반도체 설계도 한다. 한 회사 안에서도 사업부마다 유형이 다를 수 있다. 예시는 일부일 뿐이고 순서는 순위와 무관하다.' },
+          { id: 'gl', label: '해외 회사', q: '해외 대표 회사가 맡는 구간', rows: [['NVIDIA', '팹리스', [1, 0, 0]], ['TSMC', '파운드리', [0, 1, 0]], ['Micron', 'IDM', [1, 1, 1]], ['Intel', 'IDM + 파운드리', [1, 1, 1]], ['ASE · Amkor', 'OSAT', [0, 0, 1]]], desc: 'TSMC는 설계 없이 제조만 하는 파운드리이고 NVIDIA는 설계만 하는 팹리스다. Intel은 자기 칩을 설계하고 만들면서 다른 회사의 칩을 위탁 생산하는 사업도 한다. 예시는 일부일 뿐이고 순서는 순위와 무관하다.' }
+        ],
+        svg(s) {
+          const CX = [214, 276, 338], CC = [IXC.des, IXC.fab, IXC.pkg], HD = ['설계', '제조', '포장'];
+          let o = '';
+          HD.forEach((h, i) => { o += ixT(CX[i], 24, h, 12, { w: 800, mw: 58 }); });
+          s.rows.forEach((r, j) => {
+            const y = 40 + j * 36;
+            o += ixT(12, y + 17, r[0], 12, { a: 'start', w: 700, mw: 86 }) + ixT(100, y + 17, r[1], 10, { a: 'start', op: .75, mw: 84 });
+            r[2].forEach((v, i) => { o += ixR(CX[i] - 28, y + 3, 56, 22, CC[i], { fo: v ? .5 : 0, nf: !v, dash: !v, sw: v ? 1.8 : 1, so: v ? 1 : .3, rx: 6 }); });
+          });
+          return dgSvg('대표 회사: ' + s.label, o + ixT(200, 236, '대표 예일 뿐이고 순서는 순위와 무관하다', 10.5, { op: .7 }) + ixQ(s.q, 262), '0 0 400 272');
+        }
+      },
+      // ---------- 회사 유형 → 직무 지도의 건물 ----------
+      'ind-jobmap': {
+        title: '회사 유형마다 있는 건물이 다르다',
+        states: [
+          { id: 'fabless', label: '팹리스', q: '팹리스에 있는 건물', desc: '설계센터가 중심이고, 제조와 후공정 건물은 없다. 설계, 검증, 제품 기획 같은 직무가 많다.' },
+          { id: 'foundry', label: '파운드리', q: '파운드리에 있는 건물', desc: '설계센터가 없고, 공정 개발(R&D)과 FAB, 서브팹이 중심이다. 공정, 설비, 수율 직무가 많다.' },
+          { id: 'idm', label: '메모리·IDM', q: '메모리·IDM에 있는 건물', desc: '장비·소재 구역만 외부 회사의 영역이고 나머지 건물은 모두 있다. 설계, 공정, 후공정 직무를 한 회사에서 찾을 수 있다.' },
+          { id: 'osat', label: 'OSAT', q: 'OSAT에 있는 건물', desc: '후공정동이 중심이다. 패키징과 테스트, 분석·품질 직무가 많다.' }
+        ],
+        svg(s) {
+          const ty = CAREER_TYPES.find(t => t.id === s.id), has = (ty && ty.has) || [];
+          const B = [['design', '설계센터', '칩 설계도'], ['rnd', 'R&D센터', '공정·마스크 개발'], ['fab', 'FAB', '웨이퍼 제조'], ['hq', '본사 사무동', '영업·기획·운영'], ['sub', '서브팹', '가스·전력·초순수'], ['pkg', '후공정동', '포장·테스트'], ['supply', '장비·소재', '외부 공급 회사'], ['it', 'IT·데이터센터', '자동화·데이터'], ['lab', '분석·품질 랩', '불량 분석·품질']];
+          let o = '';
+          B.forEach((b, i) => {
+            const x = 10 + (i % 3) * 130, y = 12 + Math.floor(i / 3) * 62, on = has.indexOf(b[0]) >= 0;
+            o += `<g style="opacity:${on ? 1 : .25}">` + ixR(x, y, 120, 52, on ? IXC.hi : IXC.gr, { fo: on ? .26 : .1, sw: on ? 2.4 : 1.2 }) + ixT(x + 60, y + 22, b[1], 12, { w: 800, mw: 110 }) + ixT(x + 60, y + 39, b[2], 10, { op: .85, mw: 110 }) + '</g>';
+          });
+          return dgSvg('회사 유형별 건물: ' + s.label, o + ixT(200, 214, '진한 테두리 = 이 유형에 있는 건물', 10.5, { op: .75 }) + ixT(200, 232, '직무 지도에서 건물을 누르면 그곳의 직무가 나온다', 10.5, { op: .75 }) + ixQ(s.q, 256), '0 0 400 266');
+        }
+      }
+    });
+
+    // ===== '불량 분석: 맵에서 단면까지' 글 전용 그림 =====
+    Object.assign(DIAGRAMS, {
+      // ---------- 점점 좁혀 들어가기 ----------
+      'fld-fa-funnel': {
+        title: '불량 분석은 웨이퍼에서 원자까지 점점 좁혀 들어가는 일',
+        states: [
+          { id: 'f1', n: 1, label: '① 웨이퍼 맵', q: '① 웨이퍼 맵에서 불량 다이를 고른다', desc: 'EDS 웨이퍼 맵에서 불량이 모인 자리와 그 다이를 고른다. 지름 300 mm 웨이퍼 한 장에서 분석할 칩 한 개를 정하는 단계이다.' },
+          { id: 'f2', n: 2, label: '② 다이', q: '② 칩 한 개에서 이상한 자리를 찾는다', desc: '불량 다이를 전기로 다시 동작시키고, 열이나 빛이 새는 곳을 찾아 후보 위치를 수 µm 안팎으로 줄인다.' },
+          { id: 'f3', n: 3, label: '③ 결함 자리', q: '③ 결함 후보를 현미경으로 본다', desc: '후보 자리를 광학 현미경과 SEM으로 위에서 살핀다. 긁힘, 입자, 끊긴 선처럼 겉으로 드러나는 것이 보이면 여기서 원인이 드러나기도 한다.' },
+          { id: 'f4', n: 4, label: '④ 단면', q: '④ FIB로 잘라 단면을 본다', desc: '겉으로 보이지 않으면 FIB로 그 자리를 잘라 단면을 만들고 SEM이나 TEM으로 본다. 막 두께, 구멍(보이드), 선이 끊긴 곳 같은 속 모양이 보인다.' },
+          { id: 'f5', n: 5, label: '⑤ 성분', q: '⑤ 성분을 확인하고 원인을 정한다', desc: '결함이 어떤 원소로 되어 있는지 EDS로 확인한다. 성분이 장비의 어느 부품이나 어느 재료에서 왔는지를 알려 주는 단서가 되어 원인이 정해진다.' }
+        ],
+        svg(s) {
+          const W = [200, 160, 120, 82, 44], N = [['① 웨이퍼 맵', '약 300 mm'], ['② 칩(다이)', '수 mm ~ 10 mm'], ['③ 결함 자리', '수 µm'], ['④ 단면', '수십 nm'], ['⑤ 성분', '원자 크기']], C = [IXC.gr, IXC.sys, IXC.fab, IXC.des, IXC.pkg];
+          let o = '';
+          for (let i = 0; i < 5; i++) {
+            const y = 14 + i * 50, on = i + 1 <= s.n, cur = i + 1 === s.n;
+            o += `<g style="opacity:${on ? 1 : .26}">` + ixR(120 - W[i] / 2, y, W[i], 40, C[i], { fo: cur ? .45 : .22, sw: cur ? 3 : 1.6 }) + ixT(120, y + 25, String(i + 1), 15, { w: 800 }) + ixT(238, y + 18, N[i][0], 12.5, { a: 'start', w: 800, mw: 150 }) + ixT(238, y + 34, N[i][1], 10.5, { a: 'start', op: .85, mw: 150 }) + '</g>';
+            if (i < 4) o += `<g style="opacity:${i + 2 <= s.n ? .9 : .2}">` + ixA(120, y + 42, 120, y + 49, 'currentColor', .6) + '</g>';
+          }
+          return dgSvg('불량 분석 단계: ' + s.label, o + ixQ(s.q, 284), '0 0 400 294');
+        }
+      },
+      // ---------- 도구마다 보이는 크기 ----------
+      'fld-fa-scale': {
+        title: '현미경과 가공 도구가 다루는 크기',
+        states: [
+          { id: 'om', label: '광학 현미경(OM)', q: '광학 현미경: 빠르게 겉모습부터', desc: '가시광으로 보기 때문에 수백 nm보다 작은 것은 구별하지 못한다. 대신 빠르고 값이 싸서 긁힘, 입자, 변색 같은 큰 결함을 먼저 확인하는 데 쓴다.' },
+          { id: 'sem', label: 'SEM', q: 'SEM: 전자로 수 nm까지', desc: '전자빔으로 표면을 훑어 수 nm까지 본다. 표면의 요철, 배선 모양, 단면을 입체감 있게 보여 주어 불량 분석에서 가장 많이 쓰인다.' },
+          { id: 'tem', label: 'TEM', q: 'TEM: 얇은 시편을 투과해 원자까지', desc: '전자가 통과할 만큼 얇게(수십~100 nm) 만든 시편을 투과시켜 원자 층까지 본다. 막 두께, 계면, 결정 결함처럼 가장 작은 것을 보지만 시편 준비가 어렵다.' },
+          { id: 'fib', label: 'FIB', q: 'FIB: 보고 싶은 자리만 자르는 도구', desc: '이온빔으로 깎는 정밀 칼이다. 원하는 자리에 단면을 만들고 TEM 시편을 떼어 낸다. 보는 도구라기보다 보이게 만드는 도구이다.' }
+        ],
+        svg(s) {
+          const lg = (nm) => 24 + (6 - Math.log10(nm)) * (352 / 7);
+          const R = [['om', 'OM', 1e6, 300, IXC.fab], ['sem', 'SEM', 1e5, 1.5, IXC.sys], ['tem', 'TEM', 1e3, .1, IXC.des], ['fib', 'FIB', 1e5, 10, IXC.pkg]];
+          let o = '';
+          [[6, '1 mm'], [4, '10 µm'], [2, '100 nm'], [0, '1 nm'], [-1, '0.1 nm']].forEach((t) => { const x = 24 + (6 - t[0]) * (352 / 7); o += `<path d="M${x} 28 V220" style="stroke:currentColor;stroke-width:1;opacity:.14;stroke-dasharray:3 3"/>` + ixT(x, 238, t[1], 10, { op: .7 }); });
+          o += ixT(30, 18, '← 큰 것', 10, { op: .6, a: 'start' }) + ixT(370, 18, '작은 것 →', 10, { op: .6, a: 'end' });
+          R.forEach((r, i) => {
+            const y = 38 + i * 46, x1 = lg(r[2]), x2 = lg(r[3]), on = r[0] === s.id;
+            o += `<g style="opacity:${on ? 1 : .3}">` + ixR(x1, y, x2 - x1, 34, r[4], { fo: on ? .5 : .22, sw: on ? 3 : 1.6, dash: r[0] === 'fib' }) + ixT(x1 + 10, y + 22, r[1], 13, { a: 'start', w: 800 }) + '</g>';
+          });
+          return dgSvg('도구가 다루는 크기: ' + s.label, o + ixT(200, 254, '범위는 장비마다 다른 대략의 값이다', 10, { op: .65 }) + ixQ(s.q, 276), '0 0 400 286');
+        }
+      },
+      // ---------- SEM이 보는 신호 ----------
+      'fld-fa-sem': {
+        title: 'SEM은 전자빔으로 표면을 훑으며 신호를 모은다',
+        states: [
+          { id: 'beam', label: '전자빔', q: '가늘게 모은 전자빔이 표면을 훑는다', desc: '진공 안에서 전자를 가늘게 모아 표면 위를 한 줄씩 훑는다. 빔이 닿는 자리마다 신호가 나오고, 이를 모아 점을 찍어 이미지를 만든다.' },
+          { id: 'se', label: '2차 전자', q: '2차 전자: 표면의 요철이 보인다', desc: '표면 가까이에서 튀어나온 2차 전자는 튀어나온 곳과 가장자리에서 더 많이 나와 밝게 보인다. 그래서 입자와 요철이 입체감 있게 보인다.' },
+          { id: 'bse', label: '후방산란 전자', q: '후방산란 전자: 재료 차이가 보인다', desc: '시료 안쪽에서 되튀어 나오는 후방산란 전자는 원자 번호가 큰 재료일수록 많이 나와 밝게 보인다. 모양이 비슷해도 다른 재료인 입자를 구분할 수 있다.' },
+          { id: 'xr', label: 'X선(EDS)', q: 'X선: 어떤 원소인지 알려 준다', desc: '전자가 부딪힌 원자는 원소마다 정해진 에너지의 X선을 낸다. 이를 EDS 검출기로 재면 결함이 어떤 원소로 이루어졌는지 알 수 있다.' }
+        ],
+        svg(s) {
+          const id = s.id;
+          let o = ixR(176, 8, 48, 24, IXC.gr, { fo: .2, rx: 5 }) + ixT(200, 24, '전자총', 10.5, { w: 700, mw: 44 }) + `<path d="M200 32 V${id === 'beam' ? 140 : 144}" style="stroke:${IXC.hi};stroke-width:3;opacity:.85"/>`;
+          if (id === 'beam') o += ixA(150, 150, 120, 150, IXC.hi, .8) + ixA(250, 150, 280, 150, IXC.hi, .8) + ixT(188, 66, '진공 속에서 가늘게 모은 빔', 10.5, { op: .85, a: 'end' });
+          o += ixR(40, 150, 320, 76, IXC.gr, { fo: .16, rx: 4 });
+          o += `<path d="M175 150 a25 18 0 0 1 50 0 Z" style="fill:${IXC.fab};fill-opacity:${id === 'se' ? .7 : .4};stroke:${IXC.fab};stroke-width:1.6"/>` + ixT(236, 144, '입자', 10, { op: .9, a: 'start' });
+          o += `<circle cx="285" cy="186" r="15" style="fill:${IXC.des};fill-opacity:${id === 'bse' || id === 'xr' ? .8 : .4};stroke:${IXC.des};stroke-width:1.6"/>` + ixT(285, 190, '중금속', 9.5, { w: 700, mw: 36 }) + ixT(120, 192, '실리콘 기판', 10.5, { op: .75 });
+          o += ixR(318, 64, 66, 26, IXC.pkg, { fo: .25, rx: 5 }) + ixT(351, 81, id === 'xr' ? 'EDS 검출기' : '검출기', 10, { w: 700, mw: 62 });
+          if (id === 'se') o += ixA(214, 138, 316, 80, IXC.pkg, .9) + ixA(186, 138, 120, 110, IXC.pkg, .5) + ixT(120, 104, '튀어나온 곳이 밝다', 10.5, { op: .9 });
+          if (id === 'bse') o += ixA(292, 178, 330, 96, IXC.des, .9) + ixT(188, 116, '무거운 원소일수록 밝다', 10.5, { op: .9, a: 'end' });
+          if (id === 'xr') o += ixA(290, 176, 336, 96, IXC.des, .9) + ixT(188, 116, '원소마다 정해진 X선', 10.5, { op: .9, a: 'end' });
+          return dgSvg('SEM 신호: ' + s.label, o + ixQ(s.q, 256), '0 0 400 266');
+        }
+      },
+      // ---------- FIB 단면 가공 ----------
+      'fld-fa-fib': {
+        title: 'FIB로 결함이 있는 자리만 잘라 내는 과정',
+        states: [
+          { id: 'p1', n: 1, label: '① 보호막', q: '① 자를 자리 위에 보호막을 덮는다', desc: '결함 위치를 정하고 그 위에 보호막(백금 등)을 얇게 덮는다. 이온빔이 표면을 거칠게 갈아 내는 것을 막아 단면이 깨끗하게 남는다.' },
+          { id: 'p2', n: 2, label: '② 양옆 파기', q: '② 양옆을 파서 얇은 벽을 남긴다', desc: '이온빔으로 결함 양옆을 깊이 파고, 가운데에 얇은 벽을 남긴다. 빔이 원자를 때려 날려 보내는 방식이라 원하는 곳만 깎을 수 있다.' },
+          { id: 'p3', n: 3, label: '③ 얇게 다듬기', q: '③ 벽을 더 얇게 다듬는다', desc: '빔 세기를 낮추며 벽을 더 얇게 다듬는다. 이 단계에서 단면 속에 숨은 구멍(보이드)이나 끊긴 곳이 드러난다.' },
+          { id: 'p4', n: 4, label: '④ 떼어 내기', q: '④ 100 nm 이하의 박편을 떼어 TEM으로 본다', desc: '두께 100 nm 이하로 얇아진 박편을 떼어 내 TEM으로 본다. 전자가 통과할 만큼 얇아야 원자 층까지 보인다.' }
+        ],
+        svg(s) {
+          const n = s.n;
+          let o = ixR(40, 150, 320, 70, IXC.gr, { fo: .18, rx: 3 }) + ixT(76, 214, '기판', 10, { op: .7 }) + ixR(40, 126, 320, 12, IXC.mem, { fo: .35, rx: 2 }) + ixR(40, 138, 320, 12, IXC.fab, { fo: .35, rx: 2 });
+          const thin = n >= 3 ? 14 : 30, dx = n >= 4 ? 0 : 0;
+          if (n >= 2) o += ixR(112, 124, 200 - thin - 112, 98, '#64748b', { fo: .6, sw: 1, rx: 2, dash: 1 }) + ixR(200 + thin, 124, 288 - (200 + thin), 98, '#64748b', { fo: .6, sw: 1, rx: 2, dash: 1 });
+          if (n >= 2 && n < 4) o += ixA(150, 70, 150, 118, IXC.hi, .85) + ixA(250, 70, 250, 118, IXC.hi, .85) + ixT(200, 58, 'Ga⁺ 이온빔', 11, { w: 700 });
+          if (n === 4) o += ixR(160, 22, 80, 54, IXC.pkg, { fo: .22, rx: 3, dash: 1 }) + `<circle cx="200" cy="52" r="5" style="fill:var(--jx-bd,#ef4444)"/>` + ixT(200, 18, '박편(100 nm 이하)', 10.5, { w: 700 }) + `<path d="M200 82 V124" style="stroke:currentColor;stroke-width:1.5;stroke-dasharray:3 3;opacity:.6"/>`;
+          if (n < 4) o += `<circle cx="200" cy="138" r="6" style="fill:#ef4444;fill-opacity:.85"/>` + ixT(200, 104, n === 1 ? '결함 위치' : '결함', 10.5, { op: .9 });
+          if (n === 1) o += ixR(170, 112, 60, 12, IXC.sys, { fo: .55, rx: 2 }) + ixT(262, 122, '보호막(Pt)', 10.5, { a: 'start', w: 700 });
+          if (n >= 2 && n < 4) o += ixR(200 - thin / 2 - 0, 124, thin, 26, IXC.sys, { fo: .5, rx: 1, sw: 1 });
+          if (n >= 3 && n < 4) o += ixT(200, 238, '벽 두께 100 nm 이하로', 10.5, { op: .85 });
+          return dgSvg('FIB 단면: ' + s.label, o + ixQ(s.q, 262), '0 0 400 272');
+        }
+      },
+      // ---------- 단계마다 묻는 질문 ----------
+      'fld-fa-gate': {
+        title: '단계마다 다음으로 갈 근거가 있는지 묻는다',
+        states: [
+          { id: 'g1', n: 1, label: '재현되는가', q: '불량이 다시 나오는가', desc: '칩을 다시 동작시켜 같은 불량이 나오는지 본다. 나오지 않으면 테스트 환경이나 접촉 문제일 수 있으므로 자르기 전에 의뢰한 쪽과 다시 확인한다.' },
+          { id: 'g2', n: 2, label: '자리가 좁혀졌는가', q: '후보 자리가 수 µm까지 줄었는가', desc: '열이나 빛으로 찾은 후보가 칩의 절반이면 아직 자를 수 없다. 수 µm 안팎까지 줄지 않으면 다른 방법을 겹쳐 쓴다.' },
+          { id: 'g3', n: 3, label: '겉에서 보이는가', q: '표면에서 원인이 보이는가', desc: '입자나 끊긴 선이 위에서 보이면 자르지 않고 성분 분석으로 넘어간다. 안 보이면 단면으로 간다.' },
+          { id: 'g4', n: 4, label: '속에서 보이는가', q: '단면에서 원인이 보이는가', desc: '단면에서도 보이지 않으면 자리가 틀렸거나 원인이 더 깊은 층에 있다. 한 층 더 파거나 다른 칩으로 다시 시도한다.' }
+        ],
+        svg(s) {
+          const N = [['재현', '재현되는가'], ['위치', '자리가 좁혀졌나'], ['표면', '겉에서 보이나'], ['단면', '속에서 보이나']];
+          let o = '';
+          N.forEach((nd, i) => {
+            const x = 14 + i * 94, on = i + 1 === s.n, past = i + 1 < s.n;
+            o += `<g style="opacity:${on ? 1 : past ? .55 : .3}">` + ixR(x, 40, 82, 50, on ? IXC.hi : IXC.gr, { fo: on ? .4 : .16, sw: on ? 3 : 1.4 }) + ixT(x + 41, 62, nd[0], 13, { w: 800, mw: 74 }) + ixT(x + 41, 79, nd[1], 9.5, { op: .85, mw: 76 }) + '</g>';
+            if (i < 3) o += ixA(x + 83, 65, x + 93, 65, 'currentColor', past || on ? .8 : .25);
+          });
+          const cx = 14 + (s.n - 1) * 94 + 41;
+          o += ixA(cx - 6, 94, 120, 140, IXC.pkg, .9) + ixR(60, 144, 120, 42, IXC.pkg, { fo: .22 }) + ixT(120, 161, '예', 11, { w: 800, fill: IXC.pkg }) + ixT(120, 177, s.n === 4 ? '원인 확정, 보고' : '다음 단계로', 11.5, { w: 800, mw: 108 });
+          o += ixA(cx + 6, 94, 280, 140, '#ef4444', .85) + ixR(220, 144, 120, 42, '#ef4444', { fo: .18 }) + ixT(280, 161, '아니오', 11, { w: 800, fill: '#ef4444' }) + ixT(280, 177, ['의뢰처와 재확인', '다른 방법을 겹침', '단면으로 이동', '다른 층·칩에서'][s.n - 1], 11, { w: 800, mw: 108 });
+          return dgSvg('불량 분석의 판단: ' + s.label, o + ixQ(s.q, 222), '0 0 400 236');
+        }
+      },
+      // ---------- 단락 · 개방 · 누설 ----------
+      'fld-fa-types': {
+        title: '전기적 불량은 단락, 개방, 누설로 나뉜다',
+        states: [
+          { id: 'short', label: '단락', q: '단락: 떨어져 있어야 할 선이 이어졌다', desc: '두 배선 사이를 입자나 금속 찌꺼기가 메워 전류가 흐른다. 정상이라면 흐르면 안 되는 길이 생긴 것이다. 식각 찌꺼기나 입자 오염을 의심한다.' },
+          { id: 'open', label: '개방', q: '개방: 이어져 있어야 할 선이 끊겼다', desc: '배선이나 비아 속에 구멍(보이드)이 있거나 덜 뚫려서 전류가 지나가지 못한다. 식각이 덜 되었거나 금속을 채우는 과정에 문제가 있었는지 본다.' },
+          { id: 'leak', label: '누설', q: '누설: 막아야 할 곳에서 전류가 샌다', desc: '얇아진 게이트 산화막이나 접합 부근의 결정 결함 때문에 막혀야 할 곳으로 작은 전류가 샌다. 대기 전류가 늘어나는 것으로 드러난다.' }
+        ],
+        svg(s) {
+          const id = s.id; let o = '';
+          o += ixR(30, 150, 340, 60, IXC.gr, { fo: .16, rx: 3 }) + ixT(60, 204, '기판 · 절연막', 10, { op: .65, a: 'start' });
+          if (id === 'short') {
+            o += ixR(70, 96, 70, 54, IXC.mem, { fo: .4, rx: 3 }) + ixR(260, 96, 70, 54, IXC.mem, { fo: .4, rx: 3 }) + ixT(105, 90, '배선 A', 11, { w: 700 }) + ixT(295, 90, '배선 B', 11, { w: 700 });
+            o += `<path d="M138 118 L168 108 L196 124 L226 106 L262 120 L262 140 L226 146 L196 140 L168 148 L138 142 Z" style="fill:#ef4444;fill-opacity:.7;stroke:#ef4444;stroke-width:1.6"/>` + ixT(200, 82, '입자가 두 선을 메움', 11, { w: 700, fill: '#ef4444' });
+            o += `<path d="M105 150 V176 H295 V150" style="stroke:#ef4444;stroke-width:2.4;stroke-dasharray:5 3;fill:none"/>` + ixT(200, 192, '전류가 흐르면 안 되는 길', 10.5, { op: .85 });
+          } else if (id === 'open') {
+            o += ixR(60, 118, 130, 32, IXC.mem, { fo: .4, rx: 3 }) + ixR(222, 118, 120, 32, IXC.mem, { fo: .4, rx: 3 }) + ixR(190, 118, 32, 32, '#ef4444', { fo: .1, rx: 3, dash: 1 });
+            o += ixR(236, 66, 18, 52, IXC.fab, { fo: .45, rx: 2 }) + `<ellipse cx="245" cy="104" rx="8" ry="10" style="fill:var(--bg,#fff);stroke:#ef4444;stroke-width:2"/>` + ixT(245, 56, '비아 속 구멍', 11, { w: 700, fill: '#ef4444' }) + ixT(206, 108, '끊김', 11, { w: 700, fill: '#ef4444' });
+            o += ixA(70, 176, 188, 176, 'currentColor', .6) + ixT(260, 180, '전류가 지나가지 못함', 10.5, { op: .85 });
+          } else {
+            o += ixR(70, 106, 260, 22, IXC.des, { fo: .22, rx: 3 }) + ixT(120, 100, '게이트', 11, { w: 700 }) + ixR(70, 128, 120, 12, IXC.pkg, { fo: .45, rx: 2 }) + ixR(220, 128, 110, 12, IXC.pkg, { fo: .45, rx: 2 }) + ixR(190, 128, 30, 5, '#ef4444', { fo: .5, rx: 1 }) + ixT(300, 160, '막이 얇은 자리', 11, { w: 700, fill: '#ef4444' });
+            [210, 204, 216].forEach((x, k) => { o += ixA(x, 138 + k * 3, x, 186, '#ef4444', .8); });
+            o += ixT(200, 202, '새는 작은 전류', 10.5, { op: .9 });
+          }
+          return dgSvg('전기적 불량: ' + s.label, o + ixQ(s.q, 230), '0 36 400 208');
+        }
+      },
+      // ---------- 위치 찾기 ----------
+      'fld-fa-isolate': {
+        title: '열, 빛, 레이저로 불량 자리를 찾는다',
+        states: [
+          { id: 'th', label: '열화상', q: '열화상: 새는 전류가 내는 열을 본다', desc: '새는 전류는 작은 열을 낸다. 적외선 카메라로 칩 표면의 온도가 오른 자리를 찾는다. 단락이나 큰 누설에 잘 맞지만 열이 퍼져 위치가 흐려지는 것이 한계이다.' },
+          { id: 'em', label: '발광(EMMI)', q: '발광 현미경: 누설 자리의 약한 빛을 모은다', desc: '산화막이나 접합에서 새는 전류가 있으면 아주 약한 빛이 난다. 이 빛을 모아 위치를 찾는다. 금속끼리의 단락은 빛이 나지 않아 찾지 못한다.' },
+          { id: 'ob', label: '레이저(OBIRCH)', q: '레이저 스캔: 저항이 바뀌는 자리를 찾는다', desc: '레이저로 칩을 훑으면 맞은 자리가 아주 조금 데워지며 저항이 바뀐다. 전류 변화가 큰 자리가 불량의 위치이다. 배선 단락이나 비아의 높은 저항을 찾는 데 강하다.' }
+        ],
+        svg(s) {
+          const id = s.id; let o = ixR(60, 20, 280, 170, IXC.gr, { fo: .14, rx: 4, sw: 2 });
+          for (let k = 1; k < 5; k++) o += `<path d="M60 ${20 + k * 34} H340" style="stroke:currentColor;stroke-width:.8;opacity:.12"/>`;
+          for (let k = 1; k < 7; k++) o += `<path d="M${60 + k * 40} 20 V190" style="stroke:currentColor;stroke-width:.8;opacity:.12"/>`;
+          const fx = 238, fy = 112;
+          if (id === 'th') {
+            [46, 32, 18].forEach((r, k) => { o += `<circle cx="${fx}" cy="${fy}" r="${r}" style="fill:#ef4444;fill-opacity:${.1 + k * .12};stroke:none"/>`; });
+            o += ixT(fx, fy - 54, '열이 퍼짐', 10.5, { op: .9 });
+          } else if (id === 'em') {
+            o += `<circle cx="${fx}" cy="${fy}" r="5" style="fill:#fde047;stroke:#fbbf24;stroke-width:1.6"/>`;
+            for (let a = 0; a < 8; a++) { const t = a * Math.PI / 4; o += `<path d="M${fx + 9 * Math.cos(t)} ${fy + 9 * Math.sin(t)} L${fx + 18 * Math.cos(t)} ${fy + 18 * Math.sin(t)}" style="stroke:#fbbf24;stroke-width:2;stroke-linecap:round"/>`; }
+            o += ixT(fx, fy - 28, '작은 점으로 빛남', 10.5, { op: .9 });
+          } else {
+            o += `<path d="M80 60 H320 M80 90 H320 M80 120 H320 M80 150 H320" style="stroke:${IXC.mem};stroke-width:1.2;stroke-dasharray:4 4;opacity:.5"/><path d="M${fx} 20 V${fy - 4}" style="stroke:${IXC.sys};stroke-width:3;opacity:.85"/><circle cx="${fx}" cy="${fy}" r="6" style="fill:${IXC.sys};fill-opacity:.7;stroke:${IXC.sys};stroke-width:1.6"/>` + ixT(fx + 12, fy - 18, '레이저가 훑는 선', 10.5, { a: 'start', op: .9 });
+          }
+          o += `<circle cx="${fx}" cy="${fy}" r="3" style="fill:#ef4444"/>` + ixT(fx + 12, fy + 26, '불량 자리', 10.5, { a: 'start', w: 700, fill: '#ef4444' }) + ixT(200, 206, '칩을 위에서 본 모습', 10, { op: .65 });
+          return dgSvg('위치 찾기: ' + s.label, o + ixQ(s.q, 232), '0 0 400 246');
+        }
+      },
+      // ---------- TEM 단면 읽기 ----------
+      'fld-fa-tem': {
+        title: 'TEM 단면은 층, 두께, 이상 세 가지를 읽는다',
+        states: [
+          { id: 'layer', label: '층 구분', q: '① 층이 무엇인지 밝기로 구분한다', desc: '재료마다 전자를 막는 정도가 달라서 층마다 밝기가 다르다. 무거운 원소의 층은 어둡고, 비어 있는 곳은 밝게 보인다.' },
+          { id: 'thick', label: '두께 재기', q: '② 층의 두께를 nm로 잰다', desc: '이미지에는 눈금자가 함께 들어 있어서 층의 두께를 nm 단위로 잰다. 게이트 산화막처럼 수 nm인 층은 원자 몇 층의 차이도 성능에 영향을 준다.' },
+          { id: 'bad', label: '이상 찾기', q: '③ 정상과 비교해 이상을 찾는다', desc: '같은 자리의 정상 칩 단면과 나란히 놓고 보아야 차이가 드러난다. 구멍이나 얇아진 막, 거칠어진 경계가 불량의 단서가 된다.' }
+        ],
+        svg(s) {
+          const id = s.id, L = [['금속', IXC.mem, 34, .5], ['절연막', IXC.gr, 40, .24], ['게이트 산화막', IXC.pkg, 14, .5], ['실리콘', IXC.des, 60, .34]]; let y = 22, o = '';
+          L.forEach((l, k) => {
+            const h = id === 'bad' && k === 2 ? 7 : l[2], on = id !== 'bad' || k === 2;
+            o += ixR(60, y, 200, h, l[1], { fo: id === 'layer' ? l[3] : .28, rx: 1, sw: 1.2, op: on ? 1 : .6 }) + ixT(272, y + Math.max(h / 2 + 4, 12), id === 'bad' && k === 2 ? '산화막: 정상보다 얇음' : l[0], 10.5, id === 'bad' && k === 2 ? { a: 'start', w: 700, fill: '#ef4444', mw: 120 } : { a: 'start', op: .85, mw: 110 });
+            if (id === 'thick' && (k === 0 || k === 2)) o += `<path d="M50 ${y} V${y + h} M46 ${y} H54 M46 ${y + h} H54" style="stroke:${IXC.hi};stroke-width:1.6"/>` + ixT(40, y + h / 2 + 4, k === 0 ? '100 nm' : '3 nm', 9.5, { a: 'end', w: 700, fill: IXC.hi });
+            y += h;
+          });
+          if (id === 'bad') o += `<ellipse cx="150" cy="68" rx="10" ry="6" style="fill:var(--bg,#fff);stroke:#ef4444;stroke-width:2"/>` + ixT(150, 52, '구멍', 10.5, { w: 700, fill: '#ef4444' });
+          return dgSvg('TEM 단면 읽기: ' + s.label, o + ixQ(s.q, 214), '0 0 400 228');
+        }
+      },
+      // ---------- 사례: 막 두께 비교 ----------
+      'fld-fa-case': {
+        title: '같은 층의 두께를 중앙과 가장자리에서 비교한다',
+        states: [
+          { id: 'ok', label: '정상 로트', q: '정상 로트: 중앙과 가장자리가 비슷하다', desc: '정상 로트에서는 막 두께가 웨이퍼 어느 자리에서도 규격 안에 있다. 이 모습이 비교의 기준이 된다. 숫자는 예시이다.' },
+          { id: 'bad', label: '불량 로트', q: '불량 로트: 가장자리가 규격보다 얇다', desc: '불량 로트에서는 가장자리로 갈수록 막이 얇아져 규격 아래로 내려간다. 같은 층을 정상과 나란히 재서야 이 차이가 증거가 된다.' },
+          { id: 'fix', label: '조치 후', q: '조치 후: 부품을 바꾸자 두께가 돌아왔다', desc: '막힌 가스 부품을 교체한 뒤에는 가장자리의 두께가 다시 규격 안으로 들어왔다. 원인이 맞았다는 확인이다.' }
+        ],
+        svg(s) {
+          const id = s.id, X0 = 52, X1 = 360, Y0 = 170, ay = (v) => Y0 - (v - 60) * 2.2;
+          let o = `<path d="M${X0} 26 V${Y0} H${X1}" style="fill:none;stroke:currentColor;stroke-width:1.4;opacity:.5"/>` + ixT(X0 - 6, ay(100) + 4, '100', 9.5, { a: 'end', op: .7 }) + ixT(X0 - 6, ay(80) + 4, '80', 9.5, { a: 'end', op: .7 }) + ixT(X0 - 6, ay(60) + 4, '60', 9.5, { a: 'end', op: .7 });
+          o += `<path d="M${X0} ${ay(90)} H${X1}" style="stroke:#ef4444;stroke-width:1.4;stroke-dasharray:5 4;opacity:.75"/>` + ixT(X1, ay(90) - 6, '규격 하한 90 nm', 10, { a: 'end', fill: '#ef4444' });
+          const prof = (t) => id === 'bad' ? 100 - 24 * Math.pow(t, 3) : 100 - 2 * Math.pow(t, 3);
+          let d = ''; for (let k = 0; k <= 20; k++) { const t = k / 20; d += (k ? 'L' : 'M') + (X0 + 20 + t * (X1 - X0 - 40)).toFixed(1) + ' ' + ay(prof(t)).toFixed(1); }
+          o += `<path d="${d}" style="fill:none;stroke:${id === 'bad' ? '#ef4444' : IXC.pkg};stroke-width:3.4;stroke-linecap:round"/>`;
+          o += ixT(X0 + 20, Y0 + 18, '중앙', 10.5, { op: .85 }) + ixT(X1 - 20, Y0 + 18, '가장자리', 10.5, { op: .85 }) + ixT(200, Y0 + 34, '웨이퍼 위치', 10, { op: .6 }) + ixT(X0 - 6, 20, '두께(nm)', 10, { a: 'end', op: .65 });
+          o += ixT(X1 - 20, ay(prof(1)) - 12, Math.round(prof(1)) + ' nm', 12, { w: 800, fill: id === 'bad' ? '#ef4444' : IXC.pkg });
+          return dgSvg('막 두께 비교: ' + s.label, o + ixQ(s.q, 222), '0 0 400 234');
+        }
+      },
+      // ---------- FDC가 보는 센서 ----------
+      'fld-fdc-var': {
+        title: '챔버에 달린 센서들과 각각이 알려 주는 이상',
+        states: [
+          { id: 'p', label: '압력', q: '압력: 누설과 배기 이상이 드러난다', desc: '챔버 압력은 누설이 있으면 올라가고, 배기가 막히면 느리게 내려간다. 진공 계통의 이상을 가장 먼저 보여 주는 변수이다.' },
+          { id: 'g', label: '가스 유량', q: '가스 유량: 설정과 다르면 공정이 달라진다', desc: '공정 가스가 설정한 양만큼 들어가는지 본다. 설정과 어긋나거나 출렁이면 막 두께와 식각 속도가 달라진다.' },
+          { id: 'rf', label: 'RF 파워', q: 'RF 파워와 반사: 플라즈마에 에너지가 제대로 들어가는가', desc: '넣은 파워 중 되돌아온 반사 파워가 늘면 정합이 흔들린다는 뜻이다. 플라즈마가 불안정해지는 신호이다.' },
+          { id: 't', label: '온도', q: '온도: 척과 챔버 벽의 온도가 목표에 있는가', desc: '웨이퍼를 올리는 척의 온도가 목표에서 벗어나면 반응 속도가 달라진다. 서서히 변하는 이상을 잡는 데 좋다.' }
+        ],
+        svg(s) {
+          const id = s.id, on = (k) => id === k, hl = (k) => on(k) ? 1 : .35;
+          let o = ixR(110, 40, 180, 130, IXC.gr, { fo: .14, rx: 8, sw: 2 }) + ixT(200, 62, '챔버', 11, { op: .7 });
+          o += ixR(150, 128, 100, 12, IXC.mem, { fo: .5, rx: 2 }) + ixT(200, 154, '웨이퍼를 올리는 척', 10, { op: .7 });
+          o += `<path d="M200 12 V40" style="stroke:${IXC.pkg};stroke-width:5;opacity:${hl('g')}"/>` + ixR(176, 76, 48, 6, IXC.sys, { fo: .5, rx: 2, op: hl('rf') }) + ixT(200, 96, '플라즈마', 10, { op: .8 });
+          o += `<path d="M200 170 V200" style="stroke:${IXC.hi};stroke-width:5;opacity:${hl('p')}"/>` + ixT(208, 196, '배기', 10, { a: 'start', op: .7 });
+          const S = [['g', 304, 30, '가스 유량', IXC.pkg, 208, 26], ['rf', 304, 80, 'RF 파워', IXC.sys, 228, 80], ['p', 304, 126, '압력', IXC.hi, 280, 118], ['t', 304, 168, '온도', IXC.fab, 250, 136]];
+          S.forEach((r) => { o += `<g style="opacity:${on(r[0]) ? 1 : .35}">` + ixR(r[1], r[2] - 12, 76, 26, r[4], { fo: on(r[0]) ? .45 : .2, sw: on(r[0]) ? 2.6 : 1.4, rx: 6 }) + ixT(r[1] + 38, r[2] + 5, r[3], 11, { w: 800, mw: 70 }) + `<path d="M${r[1]} ${r[2]} L${r[5]} ${r[6]}" style="stroke:${r[4]};stroke-width:2;fill:none;stroke-dasharray:4 3"/><circle cx="${r[5]}" cy="${r[6]}" r="3.4" style="fill:${r[4]}"/>` + '</g>'; });
+          return dgSvg('FDC 감시 변수: ' + s.label, o + ixQ(s.q, 232), '0 0 400 246');
+        }
+      },
+      // ---------- 파레토 ----------
+      'fld-why-pareto': {
+        title: '불량을 많은 순서로 세우면 적은 수의 원인이 대부분을 차지한다',
+        states: [
+          { id: 'all', label: '전체 보기', q: '막대는 개수, 선은 누적 비율', desc: '불량의 종류별 개수를 큰 것부터 막대로 세우고, 누적 비율을 선으로 이어 그렸다. 숫자는 예시이다.' },
+          { id: 'top', label: '상위 둘', q: '위의 둘이 전체의 약 62%를 차지한다', desc: '입자 불량과 선폭 불량 둘만으로 전체의 절반을 훨씬 넘는다. 5-Why를 시작할 곳은 이 둘이다.' },
+          { id: 'after', label: '대책 뒤', q: '입자 대책 뒤 다시 세어 본다', desc: '입자 대책을 적용한 뒤 다시 세어 보면 입자 막대가 크게 줄고, 순서가 바뀐 막대가 보인다. 그다음 팔 곳이 정해진다.' }
+        ],
+        svg(s) {
+          const id = s.id, N = ['입자', '선폭', '두께', '정렬', '기타'], V = id === 'after' ? [12, 24, 16, 12, 10] : [38, 24, 16, 12, 10];
+          const tot = V.reduce((a, b) => a + b, 0), X0 = 50, Y0 = 172, W = 44;
+          const ord = V.map((v, i) => [v, N[i]]).sort((a, b) => b[0] - a[0]);
+          let o = `<path d="M${X0} 26 V${Y0} H370" style="fill:none;stroke:currentColor;stroke-width:1.4;opacity:.5"/>`;
+          let cum = 0, d = '';
+          ord.forEach((r, i) => {
+            const h = r[0] / (id === 'after' ? 30 : 40) * 120, x = X0 + 14 + i * 62, hot = id === 'top' ? i < 2 : false;
+            cum += r[0];
+            o += ixR(x, Y0 - h, W, h, hot || (id !== 'top' && i === 0) ? IXC.sys : IXC.mem, { fo: id === 'top' && !hot ? .14 : .5, sw: 1.6, rx: 3, op: id === 'top' && !hot ? .5 : 1 }) + ixT(x + W / 2, Y0 + 15, r[1], 10.5, { w: 700 }) + ixT(x + W / 2, Y0 - 6, String(r[0]), 10.5, { op: .9, w: 700 });
+            d += (i ? 'L' : 'M') + (x + W / 2) + ' ' + (Y0 - cum / tot * 130);
+            o += `<circle cx="${x + W / 2}" cy="${Y0 - cum / tot * 130}" r="3.4" style="fill:${IXC.fab}"/>`;
+          });
+          o += `<path d="${d}" style="fill:none;stroke:${IXC.fab};stroke-width:2.4"/>` + ixT(X0 - 6, 40, '개수', 10, { a: 'end', op: .65 }) + ixT(366, 36, '누적 %', 10, { a: 'end', fill: IXC.fab });
+          if (id === 'top') o += ixR(X0 + 8, 16, 138, 154, IXC.sys, { fo: .06, rx: 6, dash: 1 });
+          return dgSvg('불량 파레토: ' + s.label, o + ixQ(s.q, 214), '0 0 400 226');
+        }
+      },
+      // ===== 현장 직무 무료글 보강용 도식 (청정도 비교, 정전기 전압, LOTO, 반송 경로, FOUP, 도킹, SOP, 변경 관리, 절차와 현실) =====
+      'fld-iso': {
+        title: '청정도 등급: 공기 1 m³당 허용되는 입자 수',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 비교', desc: '공기 1 m³ 안에 든 0.5 µm 이상 입자 수의 상한을 등급별로 놓았다. 눈금은 로그라서 한 단계 내려갈 때마다 입자 수가 10분의 1이 된다. 실외 공기와 공정 구역은 수천 배 차이가 난다.' },
+          { id: 'out', label: '실외 공기', focus: ['out'], desc: '도시의 바깥 공기는 대략 ISO 9 수준이어서 1 m³에 0.5 µm 이상 입자가 수천만 개 들어 있다. 클린룸은 이 공기를 여러 겹의 필터로 걸러 만든 공간이다.' },
+          { id: 'mid', label: 'ISO 8 · 7', focus: ['mid'], desc: '사람이 많이 지나다니는 복도나 가운실 같은 곳에 쓰는 정도의 등급이다. 어느 구역이 몇 등급인지는 회사와 공장마다 다르므로 사업장의 구역 표지를 따른다.' },
+          { id: 'proc', label: 'ISO 6 · 5', focus: ['proc'], desc: '웨이퍼가 공기에 드러나는 공정 구역에 가까운 등급이다. 가장 엄격한 ISO 5는 1 m³에 약 3,500개 이하로, 실외의 1만분의 1 수준이다. FOUP와 장비 안쪽은 방 전체보다 더 깨끗한 작은 구역으로 따로 관리하는 경우가 많다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          const bars = [['out', '실외 공기', '3,500만', 182, '#94a3b8'], ['mid', 'ISO 8', '350만', 142, '#fbbf24'], ['mid', 'ISO 7', '35만', 102, '#fbbf24'], ['proc', 'ISO 6', '3.5만', 62, '#34d399'], ['proc', 'ISO 5', '3,500', 22, '#34d399']];
+          let o = fdDefs() + fdTx(220, 22, '공기 1 m³당 0.5 µm 이상 입자 수의 상한', { s: 11, w: 800, c: fdAc });
+          o += pvdL('M36 240 H420', { so: .5 });
+          bars.forEach(([k, nm, cnt, h, c], i) => {
+            const x = 44 + i * 76;
+            o += pvdG(f, [k], fdRect(x, 240 - h, 56, h, { rx: 4, fill: c + '33', c, so: .95, sw: 1.6 }) + fdTx(x + 28, 240 - h - 7, cnt, { s: 11, w: 800, c }) + fdTx(x + 28, 258, nm, { s: 10.5, w: 800 }));
+            if (i < 4) o += fdTx(x + 66, 240 - (h + bars[i + 1][3]) / 2 - 3, '÷10', { s: 9, w: 700, op: .6 });
+          });
+          o += fdTx(220, 288, '눈금은 로그: 한 단계 내려갈 때마다 입자 수가 10분의 1', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('청정도 등급: ' + s.label, o, '0 0 440 300');
+        }
+      },
+      'fld-esd-v': {
+        title: '정전기 전압: 사람이 느끼는 전압과 소자가 견디는 전압',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 비교', desc: '네 가지 전압을 로그 눈금에 놓았다. 한 칸 올라갈 때마다 10배다. 소자가 손상되는 전압은 사람이 느끼는 전압보다 훨씬 아래에 있다. 숫자는 예시이며 소자, 습도, 바닥 재질에 따라 크게 달라진다.' },
+          { id: 'dmg', label: '소자 손상', focus: ['dmg'], desc: '정전기에 민감한 소자는 100 V 안팎에서도 손상될 수 있고, 더 약한 것은 그보다 낮은 전압에서도 망가진다. 얇은 게이트 산화막이 작은 전압에도 절연을 잃기 때문이다.' },
+          { id: 'feel', label: '사람이 느낌', focus: ['feel'], desc: '사람은 약 3,000 V를 넘어야 손끝이 따끔하다고 느낀다. 이 전압은 소자가 손상되는 전압의 약 30배다. 아무것도 느끼지 못한 방전도 소자에는 충분히 클 수 있다.' },
+          { id: 'walk', label: '걷기', focus: ['walk'], desc: '걷거나 의자에서 일어나기만 해도 몸에는 전하가 쌓인다. 습한 날은 천 V대, 건조한 날은 1만 V를 넘기도 한다. 그래서 클린룸은 습도를 일정하게 관리하고 접지띠와 접지 바닥을 쓴다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          const bars = [['dmg', '소자 손상', '약 100 V', 55, '#f87171'], ['walk', '걷기 · 습한 날', '약 1,500 V', 120, '#fbbf24'], ['feel', '사람이 느낌', '약 3,000 V', 136, '#60a5fa'], ['walk', '걷기 · 건조한 날', '1만 V 이상', 165, '#fbbf24']];
+          let o = fdDefs() + fdTx(220, 22, '정전기 전압 비교 (로그 눈금, 예시)', { s: 11, w: 800, c: fdAc });
+          o += pvdL('M36 230 H420', { so: .5 });
+          o += pvdG(f, ['dmg', 'feel'], pvdL('M36 175 H420', { c: '#f87161', sw: 1.4, so: .8, dash: '5 4' }) + fdTx(420, 169, '소자가 손상되는 선', { a: 'end', s: 9, w: 700, c: '#f87171' }));
+          bars.forEach(([k, nm, v, h, c], i) => {
+            const x = 52 + i * 92;
+            o += pvdG(f, [k], fdRect(x, 230 - h, 62, h, { rx: 4, fill: c + '33', c, so: .95, sw: 1.6 }) + fdTx(x + 31, 230 - h - 7, v, { s: 10.5, w: 800, c }) + fdTx(x + 31, 247, nm, { s: 10, w: 800 }));
+          });
+          o += pvdG(f, ['dmg', 'feel'], fdTx(220, 276, '사람이 느낄 때는 이미 소자가 손상되는 전압의 약 30배', { s: 10, w: 800, c: fdAc }));
+          return dgSvg('정전기 전압: ' + s.label, o, '0 0 440 290');
+        }
+      },
+      'fld-loto': {
+        title: 'LOTO: 정비 전에 에너지를 끊고 잠그는 여섯 걸음',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순서', desc: 'LOTO(Lock-Out/Tag-Out)는 정비하는 사람이 일하는 동안 아무도 장비를 켜지 못하도록 에너지를 끊고 자물쇠와 표지를 거는 절차다. 여섯 걸음을 순서대로 지킨다. 이 순서는 개념이며 실제 절차는 사업장 기준을 따른다.' },
+          { id: 'stop', label: '알리고 멈추기', focus: ['1', '2'], desc: '정비를 시작한다는 것을 관련자에게 알리고, 장비를 정해진 방법으로 정지시킨다. 로트가 안에 있으면 어떻게 처리할지도 이때 정한다.' },
+          { id: 'cut', label: '끊고 잠그기', focus: ['3', '4'], desc: '전원, 가스, 냉각수, 압축 공기 같은 에너지원을 차단하고 자물쇠와 표지를 건다. 열쇠는 정비하는 사람이 직접 갖는다. 표지가 걸린 장비는 누구도 켜지 않는다.' },
+          { id: 'chk', label: '남은 것 빼고 확인', focus: ['5', '6'], desc: '끊어도 배관 속 압력, 남은 가스, 콘덴서의 전하가 남아 있을 수 있다. 이를 빼낸 뒤 정말 꺼졌는지 확인하고 나서야 정비를 시작한다. 작업이 끝나면 잠근 사람이 직접 푼다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          const st = [['1', '알리고 준비', '관련자에게 알리고 어떤 에너지가 있는지 확인', '#60a5fa'], ['2', '정지', '정해진 방법으로 장비를 멈춘다', '#60a5fa'], ['3', '차단', '전원 · 가스 · 냉각수 · 공기 밸브를 닫는다', '#fbbf24'], ['4', '잠금 · 표지', '자물쇠와 표지를 걸고 열쇠는 내가 갖는다', '#fbbf24'], ['5', '남은 에너지 빼기', '배관 압력 · 잔류 가스 · 전하를 뺀다', '#34d399'], ['6', '정지 확인', '켜 보려는 시도로 정말 꺼졌는지 확인', '#34d399']];
+          let o = fdDefs();
+          st.forEach(([k, t, d, c], i) => {
+            const y = 10 + i * 48;
+            let g = fdRect(52, y, 376, 40, { rx: 7, fill: c + '1f', c, so: .9, sw: 1.5 }) + `<circle cx="30" cy="${y + 20}" r="13" style="fill:${c}"/>` + `<text class="dg-t dg-lb" x="30" y="${y + 25}" text-anchor="middle" style="fill:#0b1220;font-size:13px;font-weight:800">${k}</text>` + fdTx(66, y + 17, t, { a: 'start', s: 11, w: 800 }) + fdTx(66, y + 32, d, { a: 'start', s: 9.5, op: .9 });
+            if (k === '4') g += `<path d="M402 ${y + 20} v-4 a7 7 0 0 1 14 0 v4" style="fill:none;stroke:#fbbf24;stroke-width:2.2"/>` + fdRect(398, y + 20, 22, 14, { rx: 3, fill: '#fbbf24', c: '#92400e', so: .9, sw: 1.2 });
+            o += pvdG(f, [k], g);
+            if (i < 5) o += pvdG(f, [k, st[i + 1][0]], fdArr(30, y + 46, 'd', c));
+          });
+          return dgSvg('LOTO: ' + s.label, o, '0 0 440 300');
+        }
+      },
+      'fld-amhs': {
+        title: '웨이퍼가 장비 앞까지 오는 길: 스토커, 천장 반송, 로드포트',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 경로', desc: '웨이퍼는 FOUP에 담긴 채 사람 손을 거의 거치지 않고 장비 앞까지 온다. 스토커에서 꺼내 천장 반송 차량이 옮기고, 장비 앞 로드포트에 내려놓는다. 이 반송 설비 전체를 AMHS라 부른다.' },
+          { id: 'stk', label: '스토커', focus: ['stk'], desc: '스토커는 FOUP를 선반에 쌓아 보관하는 자동 창고다. 다음 공정을 기다리는 로트가 여기서 순서를 기다린다. 필요한 FOUP를 로봇이 꺼내 반송 설비에 넘긴다.' },
+          { id: 'oht', label: '천장 반송', focus: ['oht'], desc: 'OHT(Overhead Hoist Transport)는 천장 레일을 달리며 FOUP를 들어 옮기는 차량이다. 바닥을 비워 두어 사람과 부딪힐 일이 없고, 장비 앞에 와서 FOUP를 로드포트 위로 내려놓는다.' },
+          { id: 'lp', label: '로드포트', focus: ['lp'], desc: '로드포트는 장비 앞에 붙은 FOUP 받침이다. 내려놓은 FOUP를 고정하고 문을 열어 장비 안과 연결한다. 로트가 올려졌는지는 MES와 장비 화면에서 확인한다.' },
+          { id: 'eq', label: '장비 안', focus: ['eq'], desc: '장비 안에서는 로봇이 웨이퍼를 한 장씩 꺼내 챔버로 옮긴다. 처리가 끝나면 같은 길로 FOUP에 돌려놓는다. 웨이퍼가 사람 손이 닿지 않는 닫힌 길로만 움직인다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdG(f, ['oht'], pvdL('M14 40 H426', { sw: 4, so: .55 }) + fdTx(226, 26, '천장 레일 (OHT)', { s: 10, w: 800, c: fdAc }) + fdRect(176, 44, 60, 22, { rx: 4, fill: 'rgba(251,146,60,.28)', c: fdAc, so: .95 }) + pvdL('M206 66 V92', { so: .7 }) + fdRect(190, 92, 32, 28, { rx: 3, fill: 'rgba(96,165,250,.22)', c: '#60a5fa', so: .95 }) + fdTx(206, 134, 'FOUP', { s: 9, w: 700 }));
+          // 스토커
+          let st = fdRect(20, 76, 92, 150, { rx: 5, fill: 'rgba(148,163,184,.1)', so: .75 });
+          for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) st += fdRect(28 + c * 28, 86 + r * 34, 22, 26, { rx: 2, fill: ((r + c) % 3 === 0 ? 'rgba(96,165,250,.28)' : 'rgba(148,163,184,.12)'), c: '#60a5fa', so: .5, sw: 1 });
+          o += pvdG(f, ['stk'], st + fdTx(66, 244, '스토커', { s: 10.5, w: 800 }) + fdTx(66, 258, 'FOUP 보관 창고', { s: 9, op: .85 }));
+          // 경로
+          o += pvdG(f, ['oht', 'stk', 'lp'], pvdL('M66 76 V50 M66 40 H286 M286 40 V168', { c: fdAc, sw: 2, so: .85, dash: '6 4' }) + fdArr(286, 166, 'd', fdAc));
+          // 장비
+          o += pvdG(f, ['eq'], fdCab(322, 100, 104, 150) + fdRect(334, 124, 50, 54, { rx: 4, fill: 'rgba(148,163,184,.14)', so: .7 }) + pvdL('M346 160 L360 142 L376 150', { c: '#a78bfa', sw: 2.4, so: .95 }) + `<circle cx="346" cy="160" r="4" style="fill:#a78bfa"/>` + fdTx(359, 192, '로봇', { s: 9, w: 700 }) + fdRect(392, 130, 24, 24, { rx: 3, fill: 'rgba(52,211,153,.25)', c: '#34d399', so: .9 }) + fdRect(392, 162, 24, 24, { rx: 3, fill: 'rgba(52,211,153,.25)', c: '#34d399', so: .9 }) + fdTx(404, 210, '챔버', { s: 9, w: 700 }) + fdTx(374, 268, '장비', { s: 10.5, w: 800 }));
+          // 로드포트
+          o += pvdG(f, ['lp'], fdRect(256, 206, 70, 8, { rx: 2, fill: 'rgba(148,163,184,.3)', so: .8 }) + fdRect(268, 172, 36, 34, { rx: 3, fill: 'rgba(96,165,250,.22)', c: '#60a5fa', so: .95 }) + fdTx(286, 230, '로드포트', { s: 10.5, w: 800 }) + fdTx(286, 244, 'FOUP 받침', { s: 9, op: .85 }));
+          return dgSvg('반송 경로: ' + s.label, o, '0 0 440 280');
+        }
+      },
+      'fld-foup': {
+        title: 'FOUP 구조: 25장을 담는 밀폐 용기',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 구조', desc: 'FOUP(Front Opening Unified Pod)는 300 mm 웨이퍼를 보통 25장 담는 밀폐 용기다. 웨이퍼를 옆으로 눕혀 슬롯에 꽂고, 앞면의 문이 장비 쪽에서 열린다. 클린룸 안에서도 웨이퍼를 한 번 더 먼지에서 지킨다.' },
+          { id: 'slot', label: '슬롯', focus: ['slot'], desc: '안쪽 벽의 슬롯이 웨이퍼를 한 장씩 가장자리로 받쳐 층층이 놓는다. 웨이퍼끼리 닿지 않게 간격이 일정하다. 로봇 팔이 그 틈에 들어가 한 장씩 꺼낸다.' },
+          { id: 'door', label: '앞면 문', focus: ['door'], desc: 'FOUP의 문은 앞면에 있고 장비의 로드포트가 열어 준다. 평소에는 걸쇠와 패킹으로 닫혀 있어 먼지와 습기가 못 들어온다. 사람이 손으로 열지 않는다.' },
+          { id: 'top', label: '위쪽 손잡이', focus: ['top'], desc: '위쪽의 버섯 모양 손잡이를 천장 반송 차량이 잡고 들어 올린다. 사람이 옮길 때는 옆의 손잡이를 잡는다. 손잡이가 아닌 앞면 문이나 걸쇠 쪽을 잡고 들면 안 된다.' },
+          { id: 'base', label: '바닥 홈 · 태그', focus: ['base'], desc: '바닥의 세 군데 홈이 로드포트의 핀에 끼워져 위치가 정확히 맞는다. 옆면의 RFID 태그에는 FOUP 번호가 담겨 있어 어느 로트가 들어 있는지 MES가 읽는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          let body = fdRect(110, 70, 220, 160, { rx: 10, fill: 'rgba(148,163,184,.08)', so: .85, sw: 1.8 });
+          let wf = ''; for (let i = 0; i < 13; i++) wf += `<rect x="124" y="${84 + i * 11}" width="170" height="3.4" rx="1.4" style="fill:#60a5fa;fill-opacity:.7"/>` + pvdL(`M118 ${86 + i * 11} h8 M298 ${86 + i * 11} h8`, { so: .35, sw: 1 });
+          o += pvdG(f, ['slot'], body + wf + fdTx(210, 252, '슬롯 25칸 (일부만 그림)', { s: 9.5, w: 700, op: .85 }));
+          if (f && !f.includes('slot')) o += body;
+          o += pvdG(f, ['door'], fdRect(306, 74, 22, 152, { rx: 6, fill: 'rgba(251,146,60,.2)', c: fdAc, so: .95, sw: 1.8 }) + `<circle cx="317" cy="104" r="5" style="fill:${fdAc}"/><circle cx="317" cy="196" r="5" style="fill:${fdAc}"/>` + fdTx(360, 150, '앞면 문', { a: 'start', s: 10.5, w: 800, c: fdAc }) + fdTx(360, 164, '걸쇠 · 패킹', { a: 'start', s: 9, op: .85 }) + pvdL('M330 150 H356', { c: fdAc, so: .7, sw: 1.2 }));
+          o += pvdG(f, ['top'], fdRect(214, 56, 12, 16, { fill: 'rgba(251,191,36,.3)', c: '#fbbf24', so: .95, rx: 2 }) + fdRect(188, 44, 64, 12, { rx: 5, fill: 'rgba(251,191,36,.3)', c: '#fbbf24', so: .95, sw: 1.6 }) + fdTx(270, 52, '위쪽 손잡이', { a: 'start', s: 10.5, w: 800, c: '#fbbf24' }) + fdTx(270, 66, '천장 반송이 잡는 곳', { a: 'start', s: 9, op: .85 }));
+          o += pvdG(f, ['base'], [150, 220, 290].map((x) => `<path d="M${x - 8} 230 L${x} 242 L${x + 8} 230 Z" style="fill:#a78bfa;fill-opacity:.7;stroke:#a78bfa"/>`).join('') + fdRect(104, 138, 8, 28, { rx: 2, fill: 'rgba(52,211,153,.3)', c: '#34d399', so: .95 }) + fdTx(100, 150, 'RFID', { a: 'end', s: 10, w: 800, c: '#34d399' }) + fdTx(100, 164, '태그', { a: 'end', s: 9, op: .85 }) + fdTx(220, 266, '바닥 홈 세 곳', { s: 10, w: 800, c: '#a78bfa' }));
+          return dgSvg('FOUP: ' + s.label, o, '0 0 440 280');
+        }
+      },
+      'fld-dock': {
+        title: '로드포트 도킹: 놓기부터 웨이퍼 반출까지',
+        wide: true,
+        states: [
+          { id: 's1', label: '1 놓기', desc: '반송 차량이나 사람이 FOUP를 로드포트 위에 내려놓는다. 바닥 홈이 받침의 핀에 맞게 조심스럽게 놓는다. 아직 FOUP는 닫혀 있고 장비와 떨어져 있다.' },
+          { id: 's2', label: '2 도킹', desc: '로드포트가 FOUP를 장비 쪽 입구로 밀어 붙이고 바닥에서 고정한다. 이때부터 FOUP의 문과 장비 입구가 정확히 마주 본다. 로트 정보가 맞는지 MES가 확인한다.' },
+          { id: 's3', label: '3 문 열기', desc: '로드포트가 FOUP 문의 걸쇠를 풀고 문을 떼어 장비 안쪽 아래로 내린다. 장비 안의 깨끗한 공기와 FOUP 안이 닫힌 채로 이어진다. 사람이 문을 만지지 않는다.' },
+          { id: 's4', label: '4 매핑', desc: '센서가 FOUP 앞을 위아래로 훑으며 슬롯마다 웨이퍼가 있는지 확인한다. 빈 슬롯, 두 장이 겹친 슬롯, 비스듬히 꽂힌 웨이퍼가 있으면 장비가 알려 주고 멈춘다.' },
+          { id: 's5', label: '5 반출', desc: '매핑이 정상이면 로봇 팔이 슬롯 사이로 들어가 웨이퍼를 한 장씩 꺼내 챔버로 옮긴다. 처리가 끝나면 같은 슬롯으로 돌려놓고, 반대 순서로 문을 닫고 FOUP를 풀어 준다.' },
+        ],
+        svg(s) {
+          const n = +s.id[1];
+          let o = fdDefs();
+          ['놓기', '도킹', '문 열기', '매핑', '반출'].forEach((t, i) => {
+            const on = i + 1 === n;
+            o += fdRect(10 + i * 85, 10, 78, 24, { rx: 12, fill: on ? 'rgba(251,146,60,.3)' : 'rgba(148,163,184,.08)', c: on ? fdAc : 'currentColor', so: on ? .95 : .35, sw: on ? 1.8 : 1 }) + fdTx(49 + i * 85, 26, (i + 1) + ' ' + t, { s: 10, w: on ? 800 : 600, op: on ? 1 : .6 });
+          });
+          // 장비 벽과 입구
+          o += fdRect(310, 54, 120, 190, { rx: 6, fill: 'rgba(148,163,184,.1)', so: .8 }) + fdRect(310, 100, 12, 112, { rx: 2, fill: 'rgba(15,23,42,.35)', so: .5, sw: 1 }) + fdTx(372, 262, '장비', { s: 10.5, w: 800 }) + fdRect(130, 232, 190, 8, { rx: 2, fill: 'rgba(148,163,184,.3)', so: .8 }) + fdTx(200, 256, '로드포트', { s: 10, w: 700, op: .85 });
+          const fx = n === 1 ? 150 : 214;
+          let fo = fdRect(fx, 108, 96, 124, { rx: 8, fill: 'rgba(148,163,184,.08)', so: .85, sw: 1.7 });
+          const sl = [0, 1, 2, 3, 4, 5, 6, 7];
+          sl.forEach((i) => {
+            const y = 120 + i * 13, empty = n === 4 && i === 2, tilt = n === 4 && i === 5;
+            if (empty) return;
+            fo += tilt ? `<path d="M${fx + 12} ${y + 5} L${fx + 78} ${y - 3}" style="stroke:#ef4444;stroke-width:3.2;stroke-linecap:round"/>` : `<rect x="${fx + 12}" y="${y}" width="66" height="3.4" rx="1.4" style="fill:#60a5fa;fill-opacity:.7"/>`;
+          });
+          if (n < 3) fo += fdRect(fx + 86, 112, 8, 116, { rx: 3, fill: 'rgba(251,146,60,.25)', c: fdAc, so: .9, sw: 1.4 });
+          o += fo;
+          if (n >= 2) o += `<path d="M${fx + 8} 232 l-10 0 M${fx + 88} 232 l10 0" style="stroke:#a78bfa;stroke-width:3;stroke-linecap:round"/>`;
+          if (n >= 3) o += fdRect(312, 150, 8, 66, { rx: 3, fill: 'rgba(251,146,60,.25)', c: fdAc, so: .9, sw: 1.4 });
+          if (n === 3) o += pvdL('M316 118 V146', { c: fdAc, sw: 1.8, so: .8 }) + fdArr(316, 148, 'd', fdAc) + fdTx(372, 186, '문은 장비 안쪽으로', { s: 9, w: 700, c: fdAc });
+          if (n === 4) o += pvdL('M300 112 V226', { c: '#fbbf24', sw: 2.2, so: .9 }) + fdArr(300, 228, 'd', '#fbbf24') + fdTx(150, 88, '빈 슬롯', { s: 9.5, w: 800, c: '#fbbf24' }) + pvdL('M180 92 L208 144', { c: '#fbbf24', so: .6, sw: 1 }) + fdTx(150, 102, '비스듬함', { s: 9.5, w: 800, c: '#ef4444' }) + pvdL('M180 106 L220 186', { c: '#ef4444', so: .6, sw: 1 }) + fdTx(372, 120, '매핑 센서', { s: 9.5, w: 800, c: '#fbbf24' });
+          if (n === 5) o += pvdL('M372 214 L350 186 L318 176 L250 176', { c: '#a78bfa', sw: 3, so: .95 }) + `<circle cx="372" cy="214" r="5" style="fill:#a78bfa"/>` + fdTx(372, 130, '로봇 팔이 한 장씩', { s: 9.5, w: 800, c: '#a78bfa' });
+          return dgSvg('도킹: ' + s.label, o, '0 0 440 272');
+        }
+      },
+      'fld-sop': {
+        title: '작업 표준서(SOP) 한 장의 구성과 읽는 순서',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 구성', desc: 'SOP는 같은 일을 누가 해도 같은 결과가 나오도록 순서와 기준을 적은 문서다. 회사마다 양식은 다르지만 목적, 안전, 준비물, 절차, 판정, 이상 시 연락, 개정 이력이 들어 있는 경우가 많다.' },
+          { id: 'safe', label: '안전 · 주의', focus: ['safe'], desc: '절차보다 먼저 읽는 칸이다. 이 작업이 어떤 위험을 갖고 있는지, 어떤 보호구가 필요한지 적혀 있다. 급해도 건너뛰지 않는다.' },
+          { id: 'steps', label: '절차', focus: ['prep', 'steps'], desc: '준비물을 갖춘 뒤 번호 순서대로 따른다. 순서에는 이유가 있어서 앞뒤를 바꾸거나 한 단계를 건너뛰지 않는다. 헷갈리면 멈추고 확인한다.' },
+          { id: 'judge', label: '판정 · 연락', focus: ['judge'], desc: '결과가 합격인지 판단하는 기준과, 기준을 벗어났을 때 누구에게 알릴지가 적혀 있다. 판단하기 어려운 값은 혼자 정하지 않고 이 칸의 기준과 연락처를 따른다.' },
+          { id: 'rev', label: '개정 이력', focus: ['rev'], desc: '문서 번호, 개정 번호, 시행일, 승인자가 적힌 칸이다. 같은 문서라도 개정되면 내용이 달라진다. 반드시 최신 개정본으로 일한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs() + fdRect(14, 10, 240, 290, { rx: 6, fill: 'rgba(148,163,184,.07)', so: .7, sw: 1.5 });
+          const bands = [['head', 30, 30, '목적 · 적용 범위', '#94a3b8'], ['safe', 66, 38, '안전 · 주의', '#f87171'], ['prep', 110, 28, '준비물', '#60a5fa'], ['steps', 144, 70, '절차 1 · 2 · 3 …', '#60a5fa'], ['judge', 220, 36, '판정 기준 · 이상 시 연락', '#fbbf24'], ['rev', 262, 30, '개정 이력 · 승인', '#a78bfa']];
+          bands.forEach(([k, y, h, t, c]) => {
+            let g = fdRect(24, y, 220, h, { rx: 4, fill: c + '26', c, so: .9, sw: 1.4 }) + fdTx(36, k === 'steps' ? y + 17 : y + h / 2 + 4, t, { a: 'start', s: 10.5, w: 800 });
+            if (k === 'steps') for (let i = 0; i < 3; i++) g += fdTx(40, y + 35 + i * 13, (i + 1) + '. ' + ['준비 상태 확인', '순서대로 진행', '결과 기록'][i], { a: 'start', s: 9, op: .85 });
+            o += pvdG(f, [k], g);
+          });
+          o += fdTx(350, 30, '읽는 순서', { s: 11, w: 800, c: fdAc });
+          [['safe', '1', '안전 · 주의', '#f87171'], ['prep', '2', '준비물', '#60a5fa'], ['steps', '3', '절차', '#60a5fa'], ['judge', '4', '판정 · 연락', '#fbbf24'], ['rev', '5', '최신본인가?', '#a78bfa']].forEach(([k, n, t, c], i) => {
+            const y = 56 + i * 44;
+            o += pvdG(f, [k], `<circle cx="296" cy="${y}" r="12" style="fill:${c}"/><text class="dg-t dg-lb" x="296" y="${y + 4.5}" text-anchor="middle" style="fill:#0b1220;font-size:12px;font-weight:800">${n}</text>` + fdTx(318, y + 4, t, { a: 'start', s: 11, w: 800 }) + (i < 4 ? fdArr(296, y + 34, 'd', c) : ''));
+          });
+          return dgSvg('SOP: ' + s.label, o, '0 0 440 310');
+        }
+      },
+      'fld-moc': {
+        title: '변경 관리: 바꾸기 전에 거치는 일곱 걸음',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순서', desc: '절차, 레시피, 장비 설정을 바꿀 때는 요청부터 기록까지 정해진 순서를 거친다. 작은 변경이 다른 곳에 퍼지는 것을 막기 위해서다. 단계의 이름과 승인 범위는 회사마다 다르다.' },
+          { id: 'ask', label: '요청 · 검토', focus: ['1', '2'], desc: '왜 바꾸려는지, 무엇을 바꾸는지를 적어 요청한다. 공정, 설비, 품질, 안전 담당이 바꾸었을 때 다른 곳에 미치는 영향을 함께 검토한다.' },
+          { id: 'ok', label: '승인', focus: ['3'], desc: '검토를 거쳐 정해진 사람이 승인해야만 바꿀 수 있다. 승인 전에는 현장에서 먼저 바꾸지 않는다. 급하다고 말로만 승인받은 변경은 변경이 아니다.' },
+          { id: 'try', label: '시험', focus: ['4'], desc: '모든 로트에 바로 적용하지 않고 시험 로트나 일부 장비에서 먼저 해 본다. 결과가 기준 안인지 확인한 뒤에야 넓힌다.' },
+          { id: 'live', label: '교육 · 적용 · 기록', focus: ['5', '6', '7'], desc: '바뀐 내용을 작업자가 알아야 하므로 교육하고 서명을 받는다. 그다음 정식으로 적용하고, 문서를 개정해 기록으로 남긴다. 이 기록이 나중에 원인을 추적하는 근거가 된다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          const st = [['1', '변경 요청', '#94a3b8'], ['2', '영향 검토', '#60a5fa'], ['3', '승인', '#fbbf24'], ['4', '시험 적용', '#34d399'], ['5', '교육', '#a78bfa'], ['6', '정식 적용', '#a78bfa'], ['7', '기록 · 문서 개정', '#a78bfa']];
+          let o = fdDefs();
+          st.forEach(([k, t, c], i) => {
+            const row = i < 4 ? 0 : 1, col = i < 4 ? i : i - 4, x = 12 + col * 106, y = row ? 164 : 50;
+            let g = fdRect(x, y, 96, 62, { rx: 8, fill: c + '26', c, so: .95, sw: 1.7 }) + `<circle cx="${x + 14}" cy="${y + 14}" r="9" style="fill:${c}"/><text class="dg-t dg-lb" x="${x + 14}" y="${y + 18}" text-anchor="middle" style="fill:#0b1220;font-size:11px;font-weight:800">${k}</text>` + fdTx(x + 48, y + 46, t, { s: 10.5, w: 800 });
+            o += pvdG(f, [k], g);
+            if (i !== 3 && i < 6) o += pvdG(f, [k, st[i + 1][0]], pvdL(`M${x + 98} ${y + 31} H${x + 106}`, { c, sw: 2, so: .9 }) + fdArr(x + 108, y + 31, 'r', c));
+          });
+          o += pvdG(f, ['4', '5'], pvdL('M396 112 V138 H60 V160', { c: '#34d399', sw: 2, so: .8, dash: '5 4' }) + fdArr(60, 162, 'd', '#34d399'));
+          o += fdTx(220, 22, '승인 전에는 현장에서 먼저 바꾸지 않는다', { s: 11, w: 800, c: fdAc });
+          o += fdTx(220, 262, '변경 사실을 모르는 사람이 없도록 교육과 기록으로 끝낸다', { s: 10, w: 700, op: .85 });
+          return dgSvg('변경 관리: ' + s.label, o, '0 0 440 280');
+        }
+      },
+      'fld-gap': {
+        title: '절차가 현실과 다를 때: 먼저 묻는 세 가지',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '절차대로 하기 어렵거나 현장과 맞지 않다고 느낄 때는 순서대로 묻는다. 먼저 안전, 그다음 일시적인 예외인지 반복되는 문제인지다. 어느 쪽이든 임의로 고쳐서 하는 길은 없다.' },
+          { id: 'danger', label: '위험한가', focus: ['q1', 'a1'], desc: '사람이나 장비가 위험해질 것 같으면 작업을 멈추고 즉시 알린다. 절차를 끝까지 맞추려고 하지 않는다. 멈추는 것이 항상 허용된다.' },
+          { id: 'once', label: '이번 한 번', focus: ['q2', 'a2'], desc: '이번 한 번만 절차와 다르게 해야 한다면 담당자에게 임시 승인을 받고, 승인 내용과 한 일을 기록한 뒤에 한다. 말로만 받은 승인은 기록에 남지 않는다.' },
+          { id: 'keep', label: '계속 생기는 일', focus: ['q2', 'a3'], desc: '같은 불일치가 반복된다면 절차가 현장과 맞지 않는 것이다. 개선을 제안해 변경 관리 절차로 문서를 고치게 한다. 현장에서 조용히 다르게 하는 습관이 가장 위험하다.' },
+          { id: 'never', label: '하면 안 되는 것', focus: ['no'], desc: '내가 낫다고 판단해 절차를 임의로 바꿔 하면 같은 일을 하는 사람마다 결과가 달라진다. 문제가 생겨도 무엇이 원인인지 추적할 수 없다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdG(f, ['q1'], fdRect(100, 10, 240, 40, { rx: 8, fill: 'rgba(148,163,184,.12)', so: .8, sw: 1.5 }) + fdTx(220, 27, '절차대로 하기 어렵다', { s: 11, w: 800 }) + fdTx(220, 41, '현장과 맞지 않는 것 같다', { s: 9.5, op: .85 }));
+          o += pvdG(f, ['q1', 'a1'], pvdL('M220 50 V64', { so: .7 }) + fdArr(220, 66, 'd') + fdRect(110, 68, 220, 34, { rx: 17, fill: 'rgba(239,68,68,.16)', c: '#ef4444', so: .9, sw: 1.5 }) + fdTx(220, 89, '사람 · 장비가 위험한가?', { s: 10.5, w: 800 }));
+          o += pvdG(f, ['a1'], pvdL('M110 85 H64 V120', { c: '#ef4444', so: .9, sw: 2 }) + fdArr(64, 122, 'd', '#ef4444') + fdTx(80, 80, '예', { s: 10, w: 800, c: '#ef4444' }) + fdRect(10, 124, 108, 56, { rx: 8, fill: 'rgba(239,68,68,.2)', c: '#ef4444', so: .95, sw: 1.7 }) + fdTx(64, 146, '멈추고', { s: 11, w: 800 }) + fdTx(64, 162, '즉시 알린다', { s: 11, w: 800 }));
+          o += pvdG(f, ['q2'], pvdL('M330 85 H376 V116', { so: .7 }) + fdArr(376, 118, 'd') + fdTx(352, 80, '아니오', { s: 10, w: 800, op: .8 }) + fdRect(246, 120, 184, 36, { rx: 18, fill: 'rgba(251,191,36,.16)', c: '#fbbf24', so: .9, sw: 1.5 }) + fdTx(338, 142, '이번 한 번인가, 계속인가?', { s: 10.5, w: 800 }));
+          o += pvdG(f, ['a2'], pvdL('M290 156 V176 H246 V196', { c: '#34d399', so: .9, sw: 2 }) + fdArr(246, 198, 'd', '#34d399') + fdTx(262, 172, '이번 한 번', { a: 'end', s: 9.5, w: 800, c: '#34d399' }) + fdRect(150, 200, 150, 64, { rx: 8, fill: 'rgba(52,211,153,.18)', c: '#34d399', so: .95, sw: 1.7 }) + fdTx(225, 222, '임시 승인을 받고', { s: 10.5, w: 800 }) + fdTx(225, 238, '기록한 뒤 한다', { s: 10.5, w: 800 }) + fdTx(225, 254, '(말로만은 안 됨)', { s: 9, op: .85 }));
+          o += pvdG(f, ['a3'], pvdL('M386 156 V196 H380', { c: '#a78bfa', so: .9, sw: 2 }) + fdArr(380, 198, 'd', '#a78bfa') + fdTx(396, 172, '계속', { a: 'start', s: 9.5, w: 800, c: '#a78bfa' }) + fdRect(316, 200, 114, 64, { rx: 8, fill: 'rgba(167,139,250,.18)', c: '#a78bfa', so: .95, sw: 1.7 }) + fdTx(373, 222, '개선 · 개정을', { s: 10.5, w: 800 }) + fdTx(373, 238, '제안한다', { s: 10.5, w: 800 }) + fdTx(373, 254, '(변경 관리로)', { s: 9, op: .85 }));
+          o += pvdG(f, ['no'], fdRect(10, 218, 128, 46, { rx: 8, fill: 'rgba(239,68,68,.12)', c: '#ef4444', so: .9, sw: 1.5, dash: '5 4' }) + fdTx(74, 238, '임의로 바꿔서', { s: 10, w: 800, c: '#ef4444' }) + fdTx(74, 252, '하는 길은 없다', { s: 10, w: 800, c: '#ef4444' }));
+          return dgSvg('절차와 현실: ' + s.label, o, '0 0 440 276');
+        }
+      },
+        // ---------- 품질 통계 기초 글용 도식 ----------
+        'qa-meansd': {
+          title: '평균은 분포의 위치, 산포는 분포의 폭',
+          states: [
+            { id: 'base', label: '기준', q: '평균 100, 산포(σ) 2: 가운데에 좁게', desc: '평균은 분포의 가운데가 어디인지, 산포는 값이 평균에서 얼마나 흩어지는지를 말한다. 이 그림이 비교의 기준이다. 숫자는 예시이다.' },
+            { id: 'mean', label: '평균 이동', q: '평균이 100에서 104로 옮겨 갔다', desc: '폭은 그대로인데 분포 전체가 오른쪽으로 옮겨 갔다. 공정 조건이 한쪽으로 쏠렸다는 신호다. 조건을 되돌리면 해결되는 경우가 많다.' },
+            { id: 'sd', label: '산포 증가', q: '산포가 2에서 4로 두 배가 되었다', desc: '평균은 같지만 분포가 넓게 퍼졌다. 어떤 값은 아주 낮고 어떤 값은 아주 높다. 평균만 보면 변화를 놓친다. 변동의 원인을 찾아야 한다.' },
+            { id: 'both', label: '둘 다', q: '평균도 옮겨 가고 산포도 커졌다', desc: '평균과 산포가 함께 나빠졌다. 가장 나쁜 경우다. 그래서 숫자 하나가 아니라 평균과 산포를 늘 짝으로 본다.' }
+          ],
+          svg(s) {
+            const P = { base: [100, 2], mean: [104, 2], sd: [100, 4], both: [104, 4] }[s.id], X = (v) => 40 + (v - 88) * (320 / 24), Y0 = 172;
+            const g = (v, m, sg) => Math.exp(-Math.pow((v - m) / sg, 2) / 2) * 130 * (2 / sg);
+            const path = (m, sg) => { let d = `M${X(88)} ${Y0}`; for (let v = 88; v <= 112.01; v += .4) d += `L${X(v).toFixed(1)} ${(Y0 - g(v, m, sg)).toFixed(1)}`; return d + `L${X(112)} ${Y0}Z`; };
+            let o = '';
+            if (s.id !== 'base') o += `<path d="${path(100, 2)}" style="fill:none;stroke:currentColor;stroke-opacity:.4;stroke-width:1.6;stroke-dasharray:5 4"/>` + ixT(X(95.4), 128, '기준', 9.5, { a: 'end', op: .6 });
+            o += `<path d="${path(P[0], P[1])}" style="fill:${IXC.mem};fill-opacity:.3;stroke:${IXC.mem};stroke-width:2.4"/>`;
+            o += `<path d="M40 ${Y0} H360" style="stroke:currentColor;opacity:.5"/><path d="M${X(P[0])} ${Y0} V${Y0 - g(P[0], P[0], P[1]) - 6}" style="stroke:${IXC.fab};stroke-width:2;stroke-dasharray:4 3"/>`;
+            o += ixT(X(P[0]), Y0 + 16, '평균 ' + P[0], 10.5, { w: 700, fill: IXC.fab });
+            const hy = Y0 - g(P[0] + P[1], P[0], P[1]);
+            o += `<path d="M${X(P[0])} ${hy} H${X(P[0] + P[1])}" style="stroke:${IXC.sys};stroke-width:2.4"/>` + ixT(X(P[0] + P[1]) + 4, hy + 4, 'σ ' + P[1], 10.5, { a: 'start', w: 800, fill: IXC.sys });
+            return dgSvg('평균과 산포: ' + s.label, o + ixQ(s.q, 214), '0 0 400 226');
+          }
+        },
+        'qa-bell': {
+          title: '종 모양(정규분포): 평균에서 몇 σ 안에 얼마나 들어오나',
+          states: [
+            { id: 'one', label: '±1σ', q: '평균 ±1σ 안에 약 68%', desc: '평균에서 σ 하나 거리 안에 값의 약 3분의 2가 들어온다. 평균 100, σ 2라면 98에서 102 사이다. 숫자는 예시이다.' },
+            { id: 'two', label: '±2σ', q: '평균 ±2σ 안에 약 95%', desc: 'σ 두 개 거리 안에는 약 95%가 들어온다. 평균 100, σ 2라면 96에서 104 사이다. 20번 중 한 번쯤은 이 밖으로 나간다.' },
+            { id: 'three', label: '±3σ', q: '평균 ±3σ 안에 약 99.7%', desc: 'σ 세 개 거리 안에는 약 99.7%가 들어온다. 이 밖으로 나가는 값은 약 370번에 한 번이다. 관리도의 관리 한계가 바로 이 ±3σ 선이다.' },
+            { id: 'spec', label: '규격과 비교', q: '규격은 ±5σ 거리: Cpk = 5σ ÷ 3σ ≈ 1.67', desc: '규격 90에서 110은 평균에서 ±10, 곧 σ 2의 5배 거리다. ±3σ 선보다 한참 바깥이라 여유가 있다. 규격까지의 거리를 3σ로 나눈 값이 Cpk다.' }
+          ],
+          svg(s) {
+            const X = (v) => 40 + (v - 88) * (320 / 24), Y0 = 172, g = (v) => Math.exp(-Math.pow((v - 100) / 2, 2) / 2) * 130;
+            const k = { one: 1, two: 2, three: 3, spec: 3 }[s.id];
+            let d = `M${X(100 - 2 * k)} ${Y0}`; for (let v = 100 - 2 * k; v <= 100 + 2 * k + .01; v += .25) d += `L${X(v).toFixed(1)} ${(Y0 - g(v)).toFixed(1)}`; d += `L${X(100 + 2 * k)} ${Y0}Z`;
+            let all = `M${X(88)} ${Y0}`; for (let v = 88; v <= 112.01; v += .4) all += `L${X(v).toFixed(1)} ${(Y0 - g(v)).toFixed(1)}`;
+            let o = `<path d="${d}" style="fill:${IXC.mem};fill-opacity:.4"/><path d="${all}" style="fill:none;stroke:${IXC.mem};stroke-width:2.4"/><path d="M40 ${Y0} H360" style="stroke:currentColor;opacity:.5"/>`;
+            [-3, -2, -1, 0, 1, 2, 3].forEach((i) => { o += `<path d="M${X(100 + 2 * i)} ${Y0} v5" style="stroke:currentColor;opacity:.6"/>` + ixT(X(100 + 2 * i), Y0 + 17, i === 0 ? '평균' : (i > 0 ? '+' : '−') + Math.abs(i) + 'σ', 9.5, { op: .75 }); });
+            if (s.id === 'spec') { o += `<path d="M${X(90)} 30 V${Y0} M${X(110)} 30 V${Y0}" style="stroke:#ef4444;stroke-width:1.8;stroke-dasharray:5 4"/>` + ixT(X(90), 24, '규격 하한 90', 10, { w: 700, fill: '#ef4444' }) + ixT(X(110), 24, '규격 상한 110', 10, { w: 700, fill: '#ef4444' }); }
+            else o += ixT(352, 60, ['', '약 68%', '약 95%', '약 99.7%'][k], 20, { a: 'end', w: 800, fill: IXC.mem });
+            return dgSvg('종 모양: ' + s.label, o + ixQ(s.q, 214), '0 0 400 226');
+          }
+        },
+        'qa-hist': {
+          title: '값을 많이 모을수록 종 모양이 드러난다',
+          states: [
+            { id: 'n5', label: '5개', q: '5개만 모으면 모양을 알 수 없다', desc: '값 다섯 개로는 막대가 듬성듬성해서 어떤 모양인지, 평균이 어디인지 가늠하기 어렵다. 우연히 한쪽으로 몰려 보일 수도 있다.' },
+            { id: 'n25', label: '25개', q: '25개를 모으면 가운데가 높아진다', desc: '값이 늘자 가운데가 높고 양옆이 낮은 모양이 어렴풋이 보인다. 아직 들쭉날쭉하다. 점선은 이 공정의 실제 분포이다.' },
+            { id: 'n100', label: '100개', q: '100개를 모으면 종 모양이 뚜렷하다', desc: '막대가 점선에 가깝게 쌓였다. 표본이 많을수록 평균과 산포를 더 믿을 수 있다. 몇 개만 재서 판단할 때는 이 흔들림을 염두에 둔다.' }
+          ],
+          svg(s) {
+            const C = { n5: [0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0], n25: [0, 0, 1, 3, 4, 4, 6, 4, 2, 1, 0, 0], n100: [0, 2, 4, 9, 16, 18, 21, 14, 8, 5, 2, 1] }[s.id], N = { n5: 5, n25: 25, n100: 100 }[s.id];
+            const X = (i) => 40 + i * (320 / 12), Y0 = 172, K = 600, bw = 320 / 12;
+            let o = '';
+            C.forEach((c, i) => { if (c) o += `<rect x="${X(i) + 1.5}" y="${Y0 - c / N * K}" width="${bw - 3}" height="${c / N * K}" rx="2" style="fill:${IXC.mem};fill-opacity:.55;stroke:${IXC.mem};stroke-width:1.4"/>`; });
+            let d = ''; for (let v = 94; v <= 106.01; v += .25) { const y = Y0 - Math.exp(-Math.pow((v + 0 - 100) / 2, 2) / 2) / (2 * Math.sqrt(2 * Math.PI)) * K; d += (d ? 'L' : 'M') + (40 + (v - 94) * (320 / 12)).toFixed(1) + ' ' + y.toFixed(1); }
+            o += `<path d="${d}" style="fill:none;stroke:${IXC.fab};stroke-width:2;stroke-dasharray:5 4"/><path d="M40 ${Y0} H360" style="stroke:currentColor;opacity:.5"/>`;
+            [94, 97, 100, 103, 106].forEach((v) => { o += ixT(40 + (v - 94) * (320 / 12), Y0 + 15, '' + v, 9.5, { op: .75 }); });
+            o += ixT(340, 40, 'n = ' + N, 13, { a: 'end', w: 800, fill: IXC.mem });
+            return dgSvg('표본 크기: ' + s.label, o + ixQ(s.q, 214), '0 0 400 226');
+          }
+        },
+    });
+
+    Object.assign(DIAGRAMS, {
+      // ===== 설비 다루기: 서브팹과 유틸리티 기초 =====
+      'fld-subfab-layers': {
+        title: '팹의 단면: 위는 클린룸, 아래는 서브팹, 옆은 유틸리티 건물',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 단면', desc: '팹은 위아래로 층이 나뉜다. 웨이퍼를 처리하는 장비는 위층 클린룸에 서 있고, 장비를 돕는 펌프, 칠러, 스크러버는 바로 아래 서브팹에 있다. 전기, 물, 질소 같은 것은 옆 유틸리티 건물에서 만들어 보낸다.' },
+          { id: 'top', label: '클린룸', focus: ['top'], desc: '웨이퍼가 있는 곳이다. 공기를 가장 깨끗하게 지키려고 소음, 열, 진동이 큰 설비는 이곳에 두지 않는다. 장비의 몸체와 FOUP를 다루는 작업자만 이 층에 있다.' },
+          { id: 'sub', label: '서브팹', focus: ['sub'], desc: '장비 바로 아래층이다. 배관과 케이블이 장비 아래로 내려와 펌프, 칠러, 스크러버, 가스 캐비닛에 연결된다. 장비마다 짝이 되는 설비가 가까이 있어 배관이 짧을수록 응답이 빠르다.' },
+          { id: 'cub', label: '유틸리티 건물', focus: ['cub'], desc: '팹 옆의 별도 건물(CUB)이다. 전력 변압기, 냉각수 설비, 초순수 설비, 질소 설비가 있어 팹 전체가 쓸 양을 한꺼번에 만든다. 여기서 만든 것이 서브팹을 거쳐 각 장비에 나뉜다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          // 클린룸 층
+          let top = fdRect(10, 22, 312, 98, { rx: 6, fill: 'rgba(52,211,153,.07)', c: C.op, so: .8, sw: 1.4 }) + fdTx(22, 38, '클린룸', { a: 'start', s: 10.5, w: 800, c: C.op });
+          [34, 126, 218].forEach((x) => { top += fdCab(x, 52, 62, 60, {}); });
+          top += fdMan(106, 112, fdAc, .85) + fdMan(198, 112, fdAc, .85);
+                o += pvdG(f, ['top'], top);
+          // 바닥 슬래브
+          o += `<rect x="10" y="120" width="312" height="8" style="fill:rgba(148,163,184,.42)"/>`;
+          // 서브팹 층
+          let sub = fdRect(10, 128, 312, 112, { rx: 4, fill: 'rgba(96,165,250,.06)', c: C.eq, so: .8, sw: 1.4 }) + fdTx(316, 144, '서브팹', { a: 'end', s: 10.5, w: 800, c: C.eq });
+          // 펌프
+          sub += fdRect(30, 172, 48, 38, { rx: 4, fill: 'rgba(52,211,153,.22)', c: C.op, so: .95 }) + `<circle cx="54" cy="191" r="10" style="fill:none;stroke:${C.op};stroke-width:1.6"/>` + pvdL('M54 191 L61 186', { c: C.op, sw: 1.8 }) + fdTx(54, 223, '펌프', { s: 9, w: 700 });
+          // 칠러
+          sub += fdRect(104, 164, 58, 46, { rx: 4, fill: 'rgba(96,165,250,.24)', c: C.eq, so: .95 }) + pvdL('M114 186 H152 M114 176 H152 M114 196 H152', { c: C.eq, sw: 1.1, so: .6 }) + fdTx(133, 223, '칠러', { s: 9, w: 700 });
+          // 스크러버
+          sub += fdRect(184, 148, 40, 62, { rx: 5, fill: 'rgba(167,139,250,.24)', c: '#a78bfa', so: .95 }) + `<path d="M204 186 C196 176 206 170 204 160 C214 170 214 178 204 186 Z" style="fill:#fb923c;fill-opacity:.8"/>` + fdTx(204, 223, '스크러버', { s: 9, w: 700 });
+          // 가스 캐비닛
+          sub += fdRect(246, 158, 56, 52, { rx: 4, fill: 'rgba(251,191,36,.18)', c: C.pr, so: .95 }) + fdRect(254, 170, 12, 30, { rx: 5, fill: 'rgba(251,191,36,.4)', c: C.pr, so: .9, sw: 1 }) + fdRect(274, 170, 12, 30, { rx: 5, fill: 'rgba(251,191,36,.4)', c: C.pr, so: .9, sw: 1 }) + fdTx(274, 223, '가스 캐비닛', { s: 9, w: 700 });
+          o += pvdG(f, ['sub'], sub);
+          // 장비와 서브팹 설비를 잇는 배관
+          o += pvdG(f, ['sub', 'top'], pvdL('M54 128 V172', { c: C.op, sw: 3, so: .85 }) + pvdL('M133 112 V164', { c: C.eq, sw: 3, so: .85 }) + pvdL('M213 112 V148', { c: '#a78bfa', sw: 3, so: .85 }) + pvdL('M250 112 V158', { c: C.pr, sw: 3, so: .85 }));
+          // 유틸리티 건물
+          let cub = fdRect(344, 50, 88, 190, { rx: 6, fill: 'rgba(148,163,184,.1)', so: .85, sw: 1.5 }) + fdTx(388, 42, '유틸리티 건물', { s: 10, w: 800 });
+          cub += fdRect(354, 62, 68, 34, { rx: 4, fill: 'rgba(251,191,36,.2)', c: C.pr, so: .9 }) + `<path d="M391 68 L383 82 H390 L387 92 L398 76 H391 Z" style="fill:${C.pr}"/>` + fdTx(388, 108, '전력', { s: 9, w: 700 });
+          cub += fdRect(354, 118, 68, 34, { rx: 4, fill: 'rgba(96,165,250,.2)', c: C.eq, so: .9 }) + `<path d="M388 124 C380 136 380 146 388 146 C396 146 396 136 388 124 Z" style="fill:${C.eq};fill-opacity:.8"/>` + fdTx(388, 164, '냉각수 · 초순수', { s: 8.5, w: 700 });
+          cub += fdRect(354, 174, 68, 34, { rx: 4, fill: 'rgba(52,211,153,.2)', c: C.op, so: .9 }) + fdTx(388, 196, 'N₂', { s: 12, w: 800, c: C.op }) + fdTx(388, 220, '질소 · 압축공기', { s: 8.5, w: 700 });
+          o += pvdG(f, ['cub'], cub);
+          o += pvdG(f, ['cub', 'sub'], pvdL('M344 150 H322', { c: C.eq, sw: 3, so: .85 }) + pvdL('M344 168 H322', { c: C.op, sw: 3, so: .85 }) + pvdL('M344 132 H322', { c: C.pr, sw: 3, so: .85 }) + fdArr(324, 150, 'l', C.eq) + fdArr(324, 168, 'l', C.op) + fdArr(324, 132, 'l', C.pr));
+          return dgSvg('팹의 층 구조: ' + s.label, o, '0 0 440 250');
+        }
+      },
+      'fld-utility-map': {
+        title: '장비 한 대에 연결되는 유틸리티',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '장비 한 대는 전기, 물, 가스, 배기가 연결되어야 비로소 돌아간다. 하나라도 끊기면 장비가 멈추거나 공정이 흔들린다. 그래서 알람이 뜨면 장비 안만이 아니라 이 연결선도 함께 본다.' },
+          { id: 'elec', label: '전기', focus: ['elec'], desc: '장비 본체와 펌프, 칠러에 전원이 들어간다. 전압이 순간적으로 떨어지면 장비가 스스로 멈출 수 있어서 중요한 장비에는 비상 전원이 붙는다. 정비할 때는 이 선을 끊고 잠근다.' },
+          { id: 'water', label: '물', focus: ['water'], desc: '냉각수는 챔버와 전원부의 열을 식히고, 초순수는 세정 장비에서 웨이퍼를 씻는 데 쓴다. 온도와 유량이 정해진 범위 안에 있어야 한다. 부족하면 장비가 열을 견디지 못해 정지한다.' },
+          { id: 'gas', label: '가스', focus: ['gas'], desc: '공정 가스는 반응을 만들고, 질소는 퍼지와 보호에, 압축공기는 밸브와 문 같은 공기압 부품을 움직이는 데 쓴다. 각각의 압력이 정해진 범위에 있어야 장비가 시작한다.' },
+          { id: 'exh', label: '배기와 진공', focus: ['exh'], desc: '챔버의 가스는 진공 펌프가 뽑아내고, 처리 설비를 거쳐 덕트로 나간다. 장비 몸체의 열과 냄새를 빼는 배기도 따로 있다. 배기 압력이 떨어지면 안전을 위해 장비가 멈춘다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          o += fdCab(168, 84, 108, 136, {}) + fdTx(222, 150, '장비', { s: 12, w: 800 }) + fdRect(186, 104, 72, 36, { rx: 5, fill: 'rgba(52,211,153,.14)', c: C.op, so: .8 }) + fdTx(222, 126, '챔버', { s: 9.5, w: 700, c: C.op });
+          // 전기 (왼쪽 위)
+          o += pvdG(f, ['elec'], pvdL('M32 100 H168', { c: C.pr, sw: 3.2, so: .95 }) + fdArr(166, 100, 'r', C.pr) + `<path d="M42 82 L34 96 H41 L38 108 L49 92 H42 Z" style="fill:${C.pr}"/>` + fdTx(96, 90, '전원', { s: 10, w: 800, c: C.pr }) + fdTx(100, 118, '비상 전원이 붙는 장비도 있다', { s: 8.5, op: .8 }));
+          // 물 (왼쪽 아래)
+          o += pvdG(f, ['water'], pvdL('M32 156 H168', { c: C.eq, sw: 3.2, so: .95 }) + fdArr(166, 156, 'r', C.eq) + pvdL('M168 176 H32', { c: '#fb7185', sw: 3.2, so: .95 }) + fdArr(34, 176, 'l', '#fb7185') + fdTx(100, 148, '냉각수 공급', { s: 10, w: 800, c: C.eq }) + fdTx(100, 192, '냉각수 회수 (더워진 물)', { s: 9, w: 700, c: '#fb7185' }) + fdTx(100, 208, '초순수는 세정 장비에만', { s: 8.5, op: .8 }));
+          // 가스 (오른쪽)
+          o += pvdG(f, ['gas'], pvdL('M276 96 H408', { c: C.op, sw: 3.2, so: .95 }) + fdArr(278, 96, 'l', C.op) + pvdL('M276 124 H408', { c: '#2dd4bf', sw: 3.2, so: .95 }) + fdArr(278, 124, 'l', '#2dd4bf') + pvdL('M276 152 H408', { c: '#94a3b8', sw: 3.2, so: .95 }) + fdArr(278, 152, 'l', '#94a3b8') + fdTx(346, 88, '공정 가스', { s: 10, w: 800, c: C.op }) + fdTx(346, 116, '질소 (N₂)', { s: 10, w: 800, c: '#2dd4bf' }) + fdTx(346, 144, '압축공기 (CDA)', { s: 10, w: 800, c: '#94a3b8' }));
+          // 배기와 진공 (위와 아래)
+          o += pvdG(f, ['exh'], pvdL('M222 84 V30', { c: '#a78bfa', sw: 3.2, so: .95 }) + fdArr(222, 32, 'u', '#a78bfa') + fdTx(222, 22, '장비 배기 (열 · 냄새)', { s: 9.5, w: 800, c: '#a78bfa' }) + pvdL('M222 220 V250 H300', { c: '#a78bfa', sw: 3.2, so: .95 }) + fdRect(300, 236, 64, 30, { rx: 5, fill: 'rgba(167,139,250,.2)', c: '#a78bfa', so: .9 }) + fdTx(332, 255, '펌프', { s: 9.5, w: 800 }) + pvdL('M364 251 H410', { c: '#a78bfa', sw: 3.2, so: .95 }) + fdArr(410, 251, 'r', '#a78bfa') + fdTx(386, 240, '처리 설비로', { s: 8.5, op: .85 }));
+          return dgSvg('유틸리티 연결: ' + s.label, o, '0 0 440 280');
+        }
+      },
+      'fld-gas-path': {
+        title: '공정 가스가 장비까지 오는 길',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 경로', desc: '공정 가스는 실린더에서 나와 가스 캐비닛, 밸브 박스, 장비의 유량 조절기를 거쳐 챔버에 들어간다. 각 단계마다 압력을 낮추고 나누고 정밀하게 조절한다. 독성 가스일수록 배관을 이중으로 감싸고 감지기를 붙인다.' },
+          { id: 'store', label: '보관', focus: ['store'], desc: '가스 캐비닛은 실린더를 환기가 되는 닫힌 함에 보관한다. 실린더 교체는 훈련받은 담당자가 하고, 그동안 라인의 가스를 질소로 쓸어낸다. 누설이 나면 캐비닛의 배기가 가스를 안전하게 끌어간다.' },
+          { id: 'split', label: '분배', focus: ['split'], desc: '밸브 박스(VMB)는 한 가스 라인을 여러 장비로 나누는 곳이다. 장비마다 개별 밸브가 있어서 한 장비만 가스를 끊고 정비할 수 있다. 위험한 가스 배관은 바깥관이 한 겹 더 감싸는 이중 배관이다.' },
+          { id: 'tool', label: '장비 안', focus: ['tool'], desc: '장비로 들어온 가스는 유량 조절기(MFC)가 레시피가 정한 양으로 맞춘 뒤 챔버로 보낸다. MFC는 다음 글에서 자세히 본다. 여기서는 가스가 장비 안으로 들어오기까지의 길을 먼저 기억한다.' },
+          { id: 'watch', label: '감지와 차단', focus: ['watch'], desc: '캐비닛과 밸브 박스, 장비 근처에는 가스 감지기가 있다. 감지기가 기준을 넘는 가스를 느끼면 경보를 울리고 자동 차단 밸브가 해당 라인을 닫는다. 감지기와 밸브가 서로 이어져 있어 사람이 가기 전에 먼저 막는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          // 가스 캐비닛
+          let st = fdRect(16, 78, 108, 152, { rx: 6, fill: 'rgba(251,191,36,.07)', c: C.pr, so: .9, sw: 1.6 }) + fdTx(70, 248, '가스 캐비닛', { s: 10.5, w: 800 });
+          [30, 74].forEach((x) => { st += fdRect(x, 112, 24, 96, { rx: 10, fill: 'rgba(251,191,36,.32)', c: C.pr, so: .95 }) + fdRect(x + 7, 102, 10, 10, { rx: 2, fill: 'rgba(148,163,184,.4)', so: .8 }); });
+          st += pvdL('M42 102 V92 H128 M86 102 V92', { c: C.pr, sw: 2.4, so: .9 });
+          o += pvdG(f, ['store'], st);
+          // 캐비닛에서 밸브 박스까지: 이중 배관
+          o += pvdG(f, ['split', 'store'], pvdL('M124 92 H196', { c: C.pr, sw: 9, so: .22 }) + pvdL('M124 92 H196', { c: C.pr, sw: 3, so: .95 }) + fdTx(160, 80, '이중 배관', { s: 8.5, w: 700, op: .85 }));
+          // 자동 차단 밸브
+          o += pvdG(f, ['watch', 'split'], `<polygon points="150,84 158,92 150,100 142,92" style="fill:rgba(239,68,68,.45);stroke:#ef4444;stroke-width:1.4"/>` + fdTx(150, 114, '자동 차단', { s: 8.5, w: 800, c: '#ef4444' }));
+          // 밸브 박스
+          let vm = fdRect(196, 66, 84, 64, { rx: 5, fill: 'rgba(148,163,184,.12)', so: .85 }) + fdTx(238, 62, '밸브 박스 (VMB)', { s: 9.5, w: 800 });
+          [82, 98, 114].forEach((y) => { vm += pvdL(`M196 92 V${y} H280`, { c: C.pr, sw: 2, so: .85 }) + `<polygon points="226,${y - 4} 234,${y} 226,${y + 4} 218,${y}" style="fill:rgba(251,191,36,.5);stroke:${C.pr};stroke-width:1"/>`; });
+          o += pvdG(f, ['split'], vm + fdTx(238, 146, '장비마다 개별 밸브', { s: 8.5, op: .85 }));
+          o += pvdG(f, ['split', 'tool'], pvdL('M280 98 H330', { c: C.pr, sw: 3, so: .95 }) + fdArr(330, 98, 'r', C.pr));
+          // 장비
+          let tl = fdCab(330, 60, 100, 178, {}) + fdRect(340, 82, 34, 22, { rx: 3, fill: 'rgba(96,165,250,.22)', c: C.eq, so: .95 }) + fdTx(357, 97, 'MFC', { s: 9, w: 800, c: C.eq }) + pvdL('M374 93 H388', { c: C.pr, sw: 2.6, so: .95 }) + fdRect(388, 74, 36, 52, { rx: 6, fill: 'rgba(52,211,153,.2)', c: C.op, so: .95 }) + fdTx(406, 104, '챔버', { s: 9, w: 800, c: C.op }) + fdTx(380, 254, '장비', { s: 10.5, w: 800 });
+          o += pvdG(f, ['tool'], tl);
+          // 감지기
+          let dt = '';
+          [[66, 66], [296, 146], [344, 52]].forEach((p) => { dt += `<circle cx="${p[0]}" cy="${p[1]}" r="8" style="fill:rgba(239,68,68,.22);stroke:#ef4444;stroke-width:1.6"/>` + pvdL(`M${p[0] - 3} ${p[1]} H${p[0] + 3} M${p[0]} ${p[1] - 3} V${p[1] + 3}`, { c: '#ef4444', sw: 1.4, so: 1 }); });
+          dt += fdTx(66, 54, '가스 감지기', { s: 8.5, w: 800, c: '#ef4444' }) + pvdL('M72 62 L136 90', { c: '#ef4444', sw: 1.2, so: .6, dash: '3 3' }) + pvdL('M289 143 L156 100', { c: '#ef4444', sw: 1.2, so: .6, dash: '3 3' });
+          o += pvdG(f, ['watch'], dt);
+          return dgSvg('가스 경로: ' + s.label, o, '0 0 440 262');
+        }
+      },
+      'fld-chiller-loop': {
+        title: '냉각수 순환: 칠러가 장비의 열을 가져간다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 순환', desc: '칠러가 일정한 온도의 찬 물을 장비에 보내고, 장비의 열을 먹어 더워진 물을 다시 받아 식힌다. 이 물은 닫힌 고리를 돌기 때문에 온도, 유량, 압력이 항상 정해진 범위를 지켜야 한다.' },
+          { id: 'cold', label: '찬 물', focus: ['cold'], desc: '칠러에서 나온 찬 물이 배관을 타고 장비로 간다. 온도를 일정하게 지키는 것이 칠러의 일이다. 정전척이나 챔버 벽의 온도가 공정 결과에 영향을 주기 때문이다.' },
+          { id: 'hot', label: '더워진 물', focus: ['hot'], desc: '장비에서 열을 받아 따뜻해진 물이 칠러로 돌아온다. 돌아오는 물의 온도가 평소보다 높다면 장비가 더 많은 열을 내고 있다는 뜻일 수 있다.' },
+          { id: 'hx', label: '열을 넘기기', focus: ['hx'], desc: '칠러는 받은 열을 건물의 시설 냉각수에 넘겨 식힌다. 시설 냉각수가 부족하거나 더우면 칠러가 아무리 일해도 온도를 못 지킨다. 그래서 같은 건물의 여러 장비가 동시에 온도 알람을 낸다.' },
+          { id: 'watch', label: '감시', focus: ['watch'], desc: '배관에는 온도(T), 유량(F), 압력(P) 센서가 달려 있다. 유량이 모자라거나 온도가 벗어나면 인터락이 걸려 장비가 스스로 멈춘다. 냉각 없이 계속 돌리면 부품이 상하기 때문이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          // 칠러
+          let ch = fdRect(24, 70, 104, 120, { rx: 6, fill: 'rgba(96,165,250,.14)', c: C.eq, so: .95, sw: 1.8 }) + fdTx(76, 62, '칠러', { s: 11, w: 800, c: C.eq });
+          ch += pvdL('M42 110 H110 M42 126 H110 M42 142 H110 M42 158 H110', { c: C.eq, sw: 1.2, so: .5 }) + fdRect(48, 168, 56, 14, { rx: 3, fill: 'rgba(52,211,153,.25)', c: C.op, so: .9 }) + fdTx(76, 179, '온도 설정', { s: 8, w: 700 });
+          o += pvdG(f, ['cold', 'hot', 'hx', 'watch'], ch);
+          // 장비
+          let tl = fdCab(312, 66, 108, 128, {}) + fdRect(328, 92, 72, 44, { rx: 5, fill: 'rgba(52,211,153,.14)', c: C.op, so: .85 }) + fdTx(364, 118, '챔버', { s: 10, w: 800, c: C.op }) + fdTx(366, 212, '장비', { s: 11, w: 800 });
+          tl += `<path d="M360 86 C354 78 366 74 360 66" style="fill:none;stroke:#fb7185;stroke-width:1.8;stroke-linecap:round"/><path d="M374 86 C368 78 380 74 374 66" style="fill:none;stroke:#fb7185;stroke-width:1.8;stroke-linecap:round"/>`;
+          o += pvdG(f, ['cold', 'hot', 'watch'], tl);
+          // 공급 (파랑) 과 회수 (붉은색)
+          o += pvdG(f, ['cold', 'watch'], pvdL('M128 100 H312', { c: C.eq, sw: 4, so: .95 }) + fdFlow('M128 100 H312', C.eq, 2) + fdArr(310, 100, 'r', C.eq) + fdTx(220, 90, '찬 물', { s: 10, w: 800, c: C.eq }));
+          o += pvdG(f, ['hot', 'watch'], pvdL('M312 160 H128', { c: '#fb7185', sw: 4, so: .95 }) + fdFlow('M312 160 H128', '#fb7185', 2) + fdArr(130, 160, 'l', '#fb7185') + fdTx(220, 180, '더워진 물', { s: 10, w: 800, c: '#fb7185' }));
+          // 센서
+          let sn = '';
+          [['T', 170, 100], ['F', 220, 100], ['P', 270, 100]].forEach((p) => { sn += `<circle cx="${p[1]}" cy="${p[2]}" r="9" style="fill:var(--tbl-bg);stroke:${fdAc};stroke-width:1.8"/>` + fdTx(p[1], p[2] + 3.6, p[0], { s: 10, w: 800, c: fdAc }); });
+          sn += fdTx(220, 124, '온도 · 유량 · 압력 감시', { s: 9, w: 800, c: fdAc }) + fdRect(176, 206, 88, 28, { rx: 6, fill: 'rgba(239,68,68,.14)', c: '#ef4444', so: .9 }) + fdTx(220, 224, '범위를 벗어나면 정지', { s: 9, w: 800, c: '#ef4444' }) + pvdL('M220 134 V206', { c: '#ef4444', sw: 1.2, so: .6, dash: '3 3' });
+          o += pvdG(f, ['watch'], sn);
+          // 시설 냉각수
+          let hx = fdRect(24, 216, 104, 44, { rx: 6, fill: 'rgba(148,163,184,.12)', so: .8 }) + fdTx(76, 244, '시설 냉각수', { s: 9.5, w: 800 }) + pvdL('M50 216 V190', { c: C.eq, sw: 3, so: .9 }) + pvdL('M102 190 V216', { c: '#fb7185', sw: 3, so: .9 }) + fdArr(50, 192, 'u', C.eq) + fdArr(102, 214, 'd', '#fb7185') + fdTx(76, 206, '열을 넘긴다', { s: 8.5, op: .85 });
+          o += pvdG(f, ['hx'], hx);
+          return dgSvg('냉각수 순환: ' + s.label, o, '0 0 440 272');
+        }
+      },
+      'fld-exhaust': {
+        title: '쓰고 난 가스의 길: 챔버에서 펌프, 스크러버, 덕트까지',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 경로', desc: '공정에 쓰고 남은 가스는 진공 펌프가 챔버에서 뽑아내고, 스크러버가 독성과 가연성을 없앤 뒤, 종류별 덕트를 따라 건물 밖의 중앙 처리 설비로 간다. 어느 한 곳이 막혀도 위험해서 단계마다 압력을 감시한다.' },
+          { id: 'pump', label: '펌프', focus: ['pump'], desc: '진공 펌프는 챔버의 가스를 뽑아 서브팹으로 내보낸다. 펌프를 지난 가스에는 아직 반응성이 남아 있다. 펌프가 멈추면 챔버의 압력이 올라가므로 장비도 함께 멈춘다.' },
+          { id: 'scrub', label: '스크러버', focus: ['scrub'], desc: '스크러버는 장비 옆에서 배기 가스를 태우거나 물로 씻거나 흡착해 해로운 성분을 걷어 낸다. 가스 종류에 맞는 방식을 쓴다. 스크러버가 멈추면 해당 가스를 쓰는 레시피는 시작되지 않게 막는 경우가 많다.' },
+          { id: 'duct', label: '덕트', focus: ['duct'], desc: '처리된 가스는 건물의 덕트를 따라 중앙 처리 설비로 간다. 산, 알칼리, 유기 용제 배기는 서로 섞이면 반응하므로 덕트를 따로 쓴다. 덕트 속 압력이 일정해야 모든 장비가 같은 힘으로 배기된다.' },
+          { id: 'fail', label: '막히면', focus: ['fail'], desc: '배기 압력이 떨어지거나 덕트가 막히면 가스가 거꾸로 밀려 나올 수 있다. 그래서 배기 압력 센서가 이상을 알리면 장비가 인터락으로 멈추고 가스 공급을 끊는다. 이 알람은 장비 문제가 아닐 때가 많다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          // 장비와 챔버
+          let tl = fdCab(20, 22, 100, 98, {}) + fdRect(38, 44, 64, 40, { rx: 5, fill: 'rgba(52,211,153,.16)', c: C.op, so: .9 }) + fdTx(70, 69, '챔버', { s: 10, w: 800, c: C.op }) + fdTx(70, 138, '장비', { s: 10.5, w: 800 });
+          o += pvdG(f, ['pump'], tl);
+          // 서브팹 바닥
+          o += `<rect x="10" y="150" width="420" height="6" style="fill:rgba(148,163,184,.4)"/>`;
+          o += pvdG(f, ['pump'], pvdL('M70 120 V190 H154', { c: C.op, sw: 3.2, so: .95 }) + fdFlow('M70 120 V190 H154', C.op, 2) + fdRect(154, 168, 64, 44, { rx: 5, fill: 'rgba(52,211,153,.22)', c: C.op, so: .95 }) + `<circle cx="186" cy="190" r="11" style="fill:none;stroke:${C.op};stroke-width:1.6"/>` + pvdL('M186 190 L194 184', { c: C.op, sw: 1.8 }) + fdTx(186, 226, '진공 펌프', { s: 9.5, w: 800 }));
+          // 스크러버
+          let sc = pvdL('M218 190 H262', { c: C.op, sw: 3.2, so: .95 }) + fdArr(262, 190, 'r', C.op) + fdRect(262, 154, 56, 76, { rx: 6, fill: 'rgba(167,139,250,.22)', c: '#a78bfa', so: .95 }) + `<path d="M290 214 C276 198 296 190 290 172 C306 188 306 202 290 214 Z" style="fill:#fb923c;fill-opacity:.85"/>` + fdTx(290, 246, '스크러버', { s: 9.5, w: 800 }) + fdTx(290, 146, '태우기 · 씻기 · 흡착', { s: 8, op: .85 });
+          o += pvdG(f, ['scrub'], sc);
+          // 덕트
+          let du = pvdL('M318 190 H336 V52', { c: '#a78bfa', sw: 3.2, so: .95 }) + fdFlow('M318 190 H336 V52', '#a78bfa', 2);
+          [[52, '산 배기', '#fb7185'], [78, '알칼리 배기', '#34d399'], [104, '유기 배기', '#fbbf24']].forEach((d) => { du += pvdL(`M336 ${d[0]} H430`, { c: d[2], sw: 5, so: .9 }) + fdTx(386, d[0] - 8, d[1], { s: 9, w: 800, c: d[2] }); });
+          du += fdArr(430, 52, 'r', '#fb7185') + fdArr(430, 78, 'r', '#34d399') + fdArr(430, 104, 'r', '#fbbf24') + fdTx(390, 126, '중앙 처리 설비로', { s: 8.5, op: .85 });
+          o += pvdG(f, ['duct'], du);
+          // 이상
+          let fl = fdRect(150, 20, 150, 44, { rx: 8, fill: 'rgba(239,68,68,.14)', c: '#ef4444', so: .95, sw: 1.6 }) + fdTx(225, 38, '배기 압력 저하', { s: 10, w: 800, c: '#ef4444' }) + fdTx(225, 54, '인터락: 가스 차단 · 장비 정지', { s: 8.5, w: 700, c: '#ef4444' }) + pvdL('M300 42 H336', { c: '#ef4444', sw: 1.4, so: .7, dash: '3 3' });
+          o += pvdG(f, ['fail'], fl);
+          return dgSvg('배기 경로: ' + s.label, o, '0 0 440 256');
+        }
+      },
+      'fld-power-dip': {
+        title: '순간 전압 강하: 아주 짧은 흔들림에도 장비가 멈춘다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 보기', desc: '전기는 늘 같은 전압이 아니다. 번개나 인근 설비의 기동으로 전압이 아주 짧게 떨어지는 일이 있고, 장비마다 버티는 한계가 정해져 있다. 한계 아래로 내려가면 장비는 스스로를 지키려고 멈춘다.' },
+          { id: 'norm', label: '평소', focus: ['norm'], desc: '평소 전압은 허용 범위 안에서 일정하다. 장비는 전원 이상을 의식하지 않고 돌아간다.' },
+          { id: 'dip', label: '순간 강하', focus: ['dip'], desc: '전압이 눈 깜짝할 사이에 떨어진다. 사람 눈에는 불이 깜빡이는 정도인데, 허용 범위 아래로 내려가면 장비는 전원 이상으로 보고 정지한다. 여러 장비가 같은 시각에 멈추는 것이 특징이다.' },
+          { id: 'ride', label: '버티기', focus: ['ride'], desc: 'UPS나 전원 보강 장치가 있으면 짧은 흔들림 동안 대신 전력을 보내 장비가 모르고 지나가게 한다. 중요한 장비일수록 이런 보강이 붙어 있다. 모든 장비에 있는 것은 아니다.' },
+          { id: 'back', label: '멈춘 뒤', focus: ['back'], desc: '멈춘 장비는 로트 상태와 챔버 상태를 확인하고 정해진 절차로 복귀해야 한다. 바로 시작 버튼을 누르지 않는다. 같은 시각에 멈춘 장비가 여럿이면 장비 문제가 아니라 전원 문제일 가능성이 높다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const X0 = 50, X1 = 420, Y0 = 36, Y1 = 196;
+          let ax = pvdL(`M${X0} ${Y0} V${Y1} H${X1}`, { sw: 1.6, so: .7 }) + fdTx(X0 + 4, Y0 - 8, '전압', { a: 'start', s: 9.5, w: 700, op: .9 }) + fdTx(X1, Y1 + 16, '시간 →', { a: 'end', s: 9.5, w: 700, op: .9 });
+          ax += fdRect(X0, 80, X1 - X0, 40, { rx: 0, fill: 'rgba(52,211,153,.09)', c: fdC.op, so: .5, sw: 1, dash: '4 3' }) + fdTx(X0 + 6, 76, '허용 범위', { a: 'start', s: 9, w: 800, c: fdC.op });
+          o += ax;
+          o += pvdG(f, ['norm', 'dip', 'ride', 'back'], pvdL(`M${X0} 100 H190 L198 100`, { c: fdC.eq, sw: 3, so: .95 }) + pvdL('M268 100 H410', { c: fdC.eq, sw: 3, so: .95 }));
+          o += pvdG(f, ['dip', 'back'], pvdL('M198 100 L206 168 H252 L268 100', { c: '#ef4444', sw: 3, so: 1 }) + fdTx(230, 188, '순간 강하', { s: 10, w: 800, c: '#ef4444' }) + `<polygon points="214,128 222,142 206,142" style="fill:#ef4444"/>`);
+          o += pvdG(f, ['ride'], pvdL('M198 100 H268', { c: fdC.op, sw: 3, so: 1, dash: '6 4' }) + fdTx(233, 92, 'UPS가 대신 공급', { s: 9.5, w: 800, c: fdC.op }));
+          o += pvdG(f, ['dip', 'back'], fdRect(272, 124, 142, 38, { rx: 8, fill: 'rgba(239,68,68,.12)', c: '#ef4444', so: .9, sw: 1.5 }) + fdTx(343, 140, '허용 범위 밑으로', { s: 9.5, w: 800, c: '#ef4444' }) + fdTx(343, 154, '장비가 스스로 정지', { s: 9.5, w: 800, c: '#ef4444' }));
+          o += pvdG(f, ['back'], fdRect(272, 166, 142, 28, { rx: 8, fill: 'rgba(251,146,60,.14)', c: fdAc, so: .9, sw: 1.5 }) + fdTx(343, 184, '확인 후 절차대로 복귀', { s: 9.5, w: 800, c: fdAc }));
+          return dgSvg('전원 흔들림: ' + s.label, o, '0 0 440 222');
+        }
+      },
+    });
+
+    Object.assign(DIAGRAMS, {
+      // ===== 설비 다루기: 정비 후 복귀 (시운전과 시즈닝) =====
+      'fld-return-gate': {
+        title: '정비를 마친 장비가 생산으로 돌아오는 여섯 계단',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 계단', desc: '정비가 끝났다고 바로 생산에 쓰지 않는다. 닫고 확인하고, 움직여 보고, 벽을 길들이고, 시험 웨이퍼로 결과를 확인한 뒤 승인을 받는 여섯 계단을 오른다. 한 계단이라도 통과하지 못하면 앞 계단으로 돌아간다.' },
+          { id: 'a', label: '닫고 확인', focus: ['a'], desc: '첫 두 계단은 기본이다. 열었던 곳이 모두 제자리에 닫혔는지, 공구와 잠금이 정리됐는지 보고, 펌프다운과 누설 점검으로 챔버가 새지 않는지 확인한다.' },
+          { id: 'b', label: '시운전', focus: ['b'], desc: '웨이퍼 없이 장비를 움직여 본다. 반송 로봇, 문, 가스, RF, 인터락이 정해진 대로 동작하는지 하나씩 확인한다. 웨이퍼를 걸기 전에 기계가 제 할 일을 하는지 보는 단계다.' },
+          { id: 'c', label: '길들이고 확인', focus: ['c'], desc: '시즈닝으로 챔버 벽을 평소 상태에 가깝게 만들고, 시험 웨이퍼로 두께, 균일도, 파티클을 잰다. 정비 직후 챔버는 평소와 달라서 이 두 계단이 있어야 결과를 믿을 수 있다.' },
+          { id: 'd', label: '생산 허가', focus: ['d'], desc: '시험 결과가 기준 안에 들어오면 정해진 사람이 생산 복귀를 승인한다. 승인 뒤에도 첫 로트는 평소보다 눈여겨 본다. 허가는 복귀의 끝이 아니라 감시 시작이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          const st = [
+            { g: 'a', c: C.eq, t: '마무리 확인', d: '조립 · 공구' },
+            { g: 'a', c: C.eq, t: '펌프다운', d: '새는 곳 확인' },
+            { g: 'b', c: '#a78bfa', t: '시운전', d: '웨이퍼 없이' },
+            { g: 'c', c: C.op, t: '시즈닝', d: '벽을 길들임' },
+            { g: 'c', c: C.op, t: '시험 웨이퍼', d: '결과 측정' },
+            { g: 'd', c: fdAc, t: '생산 허가', d: '승인 후 투입' },
+          ];
+          st.forEach((p, i) => {
+            const x = 12 + i * 70, y = 190 - i * 28, h = 250 - y;
+            o += pvdG(f, [p.g], fdRect(x, y, 66, h, { rx: 5, fill: 'rgba(148,163,184,.1)', c: p.c, so: .9, sw: 1.5 }) + pvdNum(x + 14, y + 16, i + 1, p.c) + fdTx(x + 33, y + 38, p.t, { s: 9.5, w: 800 }) + fdTx(x + 33, y + 52, p.d, { s: 8, op: .85 }));
+          });
+          o += pvdG(f, ['a', 'b', 'c', 'd'], pvdL('M30 176 L102 148 L172 120 L242 92 L312 64 L382 36', { c: fdAc, sw: 1.6, so: .55, dash: '5 4' }));
+          o += pvdG(f, ['d'], pvdL('M404 26 V8 M404 8 L428 14 L404 20', { c: fdAc, sw: 2, so: 1 }) + fdTx(400, 38, '생산', { s: 9, w: 800, c: fdAc, a: 'end' }));
+          o += pvdG(f, ['a', 'b', 'c'], fdTx(220, 272, '통과하지 못하면 앞 계단으로 돌아간다', { s: 9, w: 700, op: .8 }));
+          return dgSvg('복귀 계단: ' + s.label, o, '0 0 440 280');
+        }
+      },
+      'fld-warmup': {
+        title: '펌프다운과 온도 안정화: 둘 다 가라앉아야 다음으로 간다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 곡선', desc: '정비 뒤에는 압력이 목표까지 내려가고, 히터가 설정 온도에 닿아 안정되기까지 시간이 걸린다. 두 곡선이 모두 가라앉아야 다음 단계로 간다. 하나라도 흔들리고 있으면 서두르지 않는다.' },
+          { id: 'pump', label: '압력', focus: ['pump'], desc: '펌프다운으로 압력이 목표까지 내려간다. 처음엔 빠르게 내려가다가 벽에서 나오는 수분 때문에 완만해진다. 정비 직후는 평소보다 오래 걸린다. 곡선의 모양이 평소와 같은지 본다.' },
+          { id: 'heat', label: '온도', focus: ['heat'], desc: '히터와 냉각수가 챔버와 부품을 설정 온도로 데운다. 설정 온도를 넘었다가 내려와 안정되는 것이 보통이다. 온도가 덜 안정되면 같은 레시피도 결과가 달라진다.' },
+          { id: 'ready', label: '둘 다 안정', focus: ['ready'], desc: '압력이 목표에 닿고 온도가 설정값 근처에서 움직이지 않으면 다음 단계로 간다. 이 시점에서 시운전이나 시즈닝을 시작한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          o += pvdL('M50 36 V196 H424', { sw: 1.6, so: .7 }) + fdTx(424, 212, '시간 →', { a: 'end', s: 9.5, w: 700, op: .9 });
+          o += pvdG(f, ['ready'], fdRect(330, 40, 88, 156, { rx: 4, fill: 'rgba(52,211,153,.12)', c: C.op, so: .6, sw: 1.2, dash: '4 3' }) + fdTx(374, 54, '둘 다 안정', { s: 9.5, w: 800, c: C.op }));
+          o += pvdG(f, ['pump', 'ready'], pvdL('M50 160 H418', { c: C.eq, sw: 1.1, so: .5, dash: '4 3' }) + fdTx(58, 152, '목표 압력', { a: 'start', s: 8.5, w: 700, c: C.eq }) + pvdL('M50 52 C72 112 112 146 170 157 S300 164 418 165', { c: C.eq, sw: 3, so: 1 }) + fdTx(100, 82, '압력 (내려간다)', { a: 'start', s: 10, w: 800, c: C.eq }));
+          o += pvdG(f, ['heat', 'ready'], pvdL('M50 92 H418', { c: fdAc, sw: 1.1, so: .5, dash: '4 3' }) + fdTx(322, 84, '설정 온도', { a: 'end', s: 8.5, w: 700, c: fdAc }) + pvdL('M50 184 C100 182 142 138 196 100 C222 82 246 80 262 88 C282 98 300 94 330 92 H418', { c: fdAc, sw: 3, so: 1 }) + fdTx(236, 124, '온도 (올라간다)', { a: 'start', s: 10, w: 800, c: fdAc }));
+          return dgSvg('안정화: ' + s.label, o, '0 0 440 224');
+        }
+      },
+      'fld-dryrun': {
+        title: '시운전: 웨이퍼 없이 장비를 움직여 보는 여덟 곳',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 점검', desc: '시운전은 웨이퍼 없이 장비를 돌려 보는 단계다. 장비 위에서 본 모습에서 번호 순서대로 반송, 가스와 냉각, RF와 온도, 안전 장치를 확인한다. 웨이퍼를 걸기 전에 기계 쪽 문제를 먼저 걸러 낸다.' },
+          { id: 'move', label: '반송', focus: ['move'], desc: '로드포트의 문이 열리고 닫히는지, 로봇이 정해진 위치로 움직이는지, 로드락이 대기와 진공을 오가는 동작이 매끄러운지 본다. 정비 때 건드린 로봇은 위치가 어긋났는지 특히 확인한다.' },
+          { id: 'gas', label: '가스와 냉각', focus: ['gas'], desc: '웨이퍼 없이 가스를 흘려 유량이 레시피대로 나오는지, 냉각수 유량과 온도가 정상인지 확인한다. 가스 라인을 열었다면 새는 곳이 없는지도 함께 본다.' },
+          { id: 'rf', label: 'RF와 온도', focus: ['rf'], desc: 'RF를 켜서 반사 전력이 기준 안인지, 히터가 설정 온도에 닿는지 본다. 반사 전력이 크면 매칭이나 연결이 정비 중에 틀어진 것일 수 있다.' },
+          { id: 'safe', label: '안전', focus: ['safe'], desc: '문 열림 같은 인터락이 실제로 동작하는지, 알람 기록에 정비 이전과 다른 알람이 남지 않았는지 확인한다. 인터락 시험은 정해진 절차로만 한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          o += fdTx(16, 20, '장비를 위에서 본 모습', { a: 'start', s: 9, w: 700, op: .8 });
+          // 로드포트와 대기 반송부
+          o += pvdG(f, ['move'], fdRect(14, 94, 28, 80, { rx: 4, fill: 'rgba(96,165,250,.22)', c: C.eq, so: .95 }) + fdTx(28, 190, '로드포트', { s: 8.5, w: 700 }) + fdRect(48, 78, 58, 112, { rx: 4, fill: 'rgba(148,163,184,.1)', so: .8 }) + fdTx(77, 206, '대기 반송부', { s: 8.5, w: 700 }) + pvdL('M62 140 L84 120', { c: '#a78bfa', sw: 2.4, so: .95 }) + `<circle cx="62" cy="140" r="3.6" style="fill:#a78bfa"/>`);
+          // 로드락
+          o += pvdG(f, ['move'], fdRect(112, 112, 34, 44, { rx: 4, fill: 'rgba(251,191,36,.2)', c: C.pr, so: .95 }) + fdTx(129, 170, '로드락', { s: 8.5, w: 700 }));
+          // 진공 반송부
+          o += pvdG(f, ['move'], `<polygon points="190,100 226,100 246,118 246,152 226,170 190,170 170,152 170,118" style="fill:rgba(148,163,184,.12);stroke:currentColor;stroke-width:1.3;stroke-opacity:.8"/>` + fdTx(208, 190, '진공 반송부', { s: 8.5, w: 700 }) + pvdL('M208 135 L236 122', { c: '#a78bfa', sw: 2.6, so: .95 }) + `<circle cx="208" cy="135" r="4" style="fill:#a78bfa"/>`);
+          // 챔버
+          o += pvdG(f, ['gas', 'rf'], fdRect(262, 40, 84, 62, { rx: 6, fill: 'rgba(52,211,153,.16)', c: C.op, so: .95 }) + fdTx(304, 74, '챔버 A', { s: 10, w: 800, c: C.op }) + fdRect(262, 168, 84, 62, { rx: 6, fill: 'rgba(52,211,153,.16)', c: C.op, so: .95 }) + fdTx(304, 202, '챔버 B', { s: 10, w: 800, c: C.op }));
+          // 번호 (반송)
+          o += pvdG(f, ['move'], pvdNum(28, 82, 1, C.eq) + fdTx(28, 70, '문 · 매핑', { s: 8, w: 700 }) + pvdNum(208, 92, 2, '#a78bfa') + fdTx(208, 80, '로봇 위치', { s: 8, w: 700 }) + pvdNum(129, 104, 3, C.pr) + fdTx(129, 92, '사이클', { s: 8, w: 700 }));
+          // 가스
+          o += pvdG(f, ['gas'], pvdNum(366, 54, 4, C.op) + fdTx(380, 58, '가스 유량', { a: 'start', s: 8.5, w: 700 }) + pvdNum(366, 182, 5, C.op) + fdTx(380, 186, '냉각수', { a: 'start', s: 8.5, w: 700 }));
+          // RF 와 온도
+          o += pvdG(f, ['rf'], pvdNum(366, 80, 6, fdAc) + fdTx(380, 84, 'RF 반사', { a: 'start', s: 8.5, w: 700 }) + pvdNum(366, 208, 7, fdAc) + fdTx(380, 212, '히터 온도', { a: 'start', s: 8.5, w: 700 }));
+          // 안전
+          o += pvdG(f, ['safe'], pvdNum(262, 132, 8, '#ef4444') + fdTx(276, 136, '인터락 · 알람 기록', { a: 'start', s: 8.5, w: 700, c: '#ef4444' }) + pvdL('M246 135 H254', { c: '#ef4444', sw: 1.4, so: .8 }));
+          o += pvdG(f, ['gas', 'rf'], pvdL('M246 126 L262 80 M246 144 L262 190', { sw: 1.4, so: .35, dash: '3 3' }));
+          return dgSvg('시운전: ' + s.label, o, '0 0 440 240');
+        }
+      },
+      'fld-season-curve': {
+        title: '시즈닝: 더미 웨이퍼를 돌릴수록 결과가 제자리를 찾는다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 곡선', desc: '정비 직후 챔버로 더미 웨이퍼를 차례로 돌리면 결과가 처음엔 목표에서 크게 벗어나 있다가 점차 모인다. 벽이 공정 조건에 길들여지기 때문이다. 이 곡선이 평평해져 허용 범위 안에 자리 잡으면 시즈닝이 끝난 것이다.' },
+          { id: 'first', label: '처음', focus: ['first'], desc: '첫 몇 장은 값이 목표에서 멀다. 닦아 낸 벽은 평소와 달라서 가스와 반응하는 방식이 다르기 때문이다. 이 웨이퍼를 제품으로 돌리면 통째로 불량이 될 수 있다.' },
+          { id: 'mid', label: '길들이는 중', focus: ['mid'], desc: '장수가 늘수록 벽에 얇은 막이 입혀져 값이 목표 쪽으로 다가온다. 변화가 점점 줄어드는지 곡선의 기울기를 본다.' },
+          { id: 'done', label: '종료 판정', focus: ['done'], desc: '정해진 장수를 채웠다고 끝나지 않는다. 값이 허용 범위 안에 연속으로 들어오고 더 이상 한쪽으로 움직이지 않을 때 끝난다. 장수는 기준이고 판정은 곡선의 모양이다.' },
+          { id: 'over', label: '더 돌리면', focus: ['over'], desc: '수렴한 뒤에도 더미를 계속 돌리면 결과는 그대로인데 웨이퍼와 시간만 쓴다. 필요한 만큼만 돌리고 시험 웨이퍼로 넘어간다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          const X0 = 54, Y0 = 36, Y1 = 196, dev = [-18, -12, -8, -5, -3.6, -1.5, -0.8, -0.3, 0.2, -0.2, 0.1, 0];
+          const px = (i) => X0 + 22 + i * 28, py = (d) => 100 - d * 3.4;
+          o += pvdL(`M${X0} ${Y0} V${Y1} H424`, { sw: 1.6, so: .7 }) + fdTx(424, Y1 + 30, '더미 웨이퍼 번호 →', { a: 'end', s: 9.5, w: 700, op: .9 }) + fdTx(X0 + 4, Y0 - 6, '결과 값', { a: 'start', s: 9.5, w: 700, op: .9 });
+          o += fdRect(X0, 90, 370, 20, { rx: 0, fill: 'rgba(52,211,153,.1)', c: C.op, so: .5, sw: 1, dash: '4 3' }) + fdTx(X0 + 6, 86, '허용 범위', { a: 'start', s: 8.5, w: 800, c: C.op }) + pvdL(`M${X0} 100 H424`, { c: C.op, sw: 1, so: .5, dash: '2 3' }) + fdTx(424, 125, '목표', { a: 'end', s: 8.5, w: 700, c: C.op });
+          o += pvdG(f, ['first', 'mid', 'done', 'over'], pvdL(dev.map((d, i) => (i ? 'L' : 'M') + px(i) + ' ' + py(d)).join(' '), { c: fdAc, sw: 2.2, so: .7 }));
+          const grp = (i) => (i < 3 ? 'first' : i < 7 ? 'mid' : i === 7 ? 'done' : 'over');
+          dev.forEach((d, i) => { const g = grp(i), col = g === 'done' ? C.op : g === 'over' ? '#94a3b8' : fdAc; o += pvdG(f, [g], `<circle cx="${px(i)}" cy="${py(d)}" r="${g === 'done' ? 6.5 : 4.8}" style="fill:${col};stroke:var(--tbl-bg);stroke-width:1.4"/>` + (i % 2 === 0 || g === 'done' ? fdTx(px(i), Y1 + 14, '' + (i + 1), { s: 8.5, op: .75 }) : '')); });
+          o += pvdG(f, ['first'], fdRect(66, 164, 96, 24, { rx: 6, fill: 'rgba(239,68,68,.12)', c: '#ef4444', so: .9 }) + fdTx(114, 180, '목표에서 크게 벗어남', { s: 8.5, w: 800, c: '#ef4444' }));
+          o += pvdG(f, ['done'], pvdL(`M${px(5)} 50 V${py(-1.5) - 8}`, { c: C.op, sw: 1.2, so: .6, dash: '3 3' }) + pvdL(`M${px(7)} 50 V${py(-0.3) - 10}`, { c: C.op, sw: 1.2, so: .6, dash: '3 3' }) + pvdL(`M${px(5)} 54 H${px(7)}`, { c: C.op, sw: 1.4, so: .9 }) + fdTx(px(6), 46, '연속 세 장이 범위 안', { s: 9, w: 800, c: C.op }));
+          o += pvdG(f, ['over'], fdRect(px(8) - 16, 140, 4 * 28 + 6, 36, { rx: 6, fill: 'rgba(148,163,184,.14)', so: .8 }) + fdTx(px(10) - 6, 156, '값은 그대로', { s: 8.5, w: 800 }) + fdTx(px(10) - 6, 169, '웨이퍼만 쓴다', { s: 8.5, w: 800 }));
+          return dgSvg('시즈닝: ' + s.label, o, '0 0 440 236');
+        }
+      },
+      'fld-qual-wafers': {
+        title: '시험 웨이퍼: 네 가지를 재서 모두 합격해야 한다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 판정', desc: '시험 웨이퍼로 두께(또는 속도), 균일도, 파티클, 반복성을 잰다. 네 가지가 모두 정해진 기준 안에 있어야 합격이다. 기준값은 공정과 장비마다 다르므로 그림의 위치는 예시이다.' },
+          { id: 'thick', label: '두께 · 속도', focus: ['thick'], desc: '막의 두께나 식각 속도가 목표 근처의 허용 범위 안인지 본다. 목표와 같은 레시피를 돌린 결과이므로 여기서 벗어나면 챔버나 조건이 평소와 다르다는 뜻이다.' },
+          { id: 'uni', label: '균일도', focus: ['uni'], desc: '웨이퍼 한 장 안에서 중앙과 가장자리의 차이가 얼마나 작은지 본다. 가장자리가 두껍거나 얇으면 포커스링, 정전척, 가스 분포를 의심한다.' },
+          { id: 'par', label: '파티클', focus: ['par'], desc: '웨이퍼 위에 떨어진 입자 수를 센다. 적을수록 좋고 한도 이하여야 한다. 열린 동안 들어온 오염이나 덜 닦인 부품, 덜 된 시즈닝이 흔한 원인이다.' },
+          { id: 'run', label: '반복성', focus: ['run'], desc: '한 장이 합격했다고 끝이 아니다. 연속해서 여러 장을 돌려도 같은 결과가 나와야 한다. 한 번만 맞고 흔들리는 장비는 아직 안정되지 않은 것이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          const rows = [
+            { g: 'thick', t: '두께 · 속도', d: '목표 근처 허용 범위', dots: [250], one: false },
+            { g: 'uni', t: '균일도', d: '중앙과 가장자리의 차이', dots: [236], one: false },
+            { g: 'par', t: '파티클 수', d: '한도 이하', dots: [182], one: true },
+            { g: 'run', t: '반복성', d: '연속 세 장', dots: [236, 252, 264], one: false },
+          ];
+          rows.forEach((r, i) => {
+            const y = 20 + i * 58;
+            let sc = fdTx(16, y + 18, r.t, { a: 'start', s: 10.5, w: 800 }) + fdTx(16, y + 33, r.d, { a: 'start', s: 8.5, op: .8 });
+            sc += pvdL(`M144 ${y + 24} H366`, { sw: 2.4, so: .35 });
+            if (r.one) sc += fdRect(144, y + 14, 120, 20, { rx: 4, fill: 'rgba(52,211,153,.16)', c: C.op, so: .7, sw: 1.2, dash: '4 3' }) + fdTx(144, y + 10, '한도', { a: 'start', s: 8, w: 700, c: C.op });
+            else sc += fdRect(212, y + 14, 76, 20, { rx: 4, fill: 'rgba(52,211,153,.16)', c: C.op, so: .7, sw: 1.2, dash: '4 3' }) + fdTx(250, y + 10, '허용 범위', { s: 8, w: 700, c: C.op });
+            r.dots.forEach((x) => { sc += `<circle cx="${x}" cy="${y + 24}" r="6" style="fill:${fdAc};stroke:var(--tbl-bg);stroke-width:1.4"/>`; });
+            sc += fdRect(376, y + 10, 52, 28, { rx: 14, fill: 'rgba(52,211,153,.22)', c: C.op, so: .95, sw: 1.5 }) + fdTx(402, y + 28, '합격', { s: 10, w: 800, c: C.op });
+            o += pvdG(f, [r.g], sc);
+          });
+          return dgSvg('시험 웨이퍼: ' + s.label, o, '0 0 440 256');
+        }
+      },
+      'fld-fail-tree': {
+        title: '시험 웨이퍼가 불합격일 때: 모양을 보고 먼저 의심할 곳을 좁힌다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 보기', desc: '불합격 결과는 숫자만이 아니라 모양이 단서가 된다. 전체가 어긋났는지, 가장자리만 다른지, 입자가 많은지, 들쭉날쭉한지에 따라 먼저 의심할 곳이 달라진다. 원인을 확정하는 것은 엔지니어의 일이고, 오퍼레이터는 모양과 숫자를 정확히 남긴다.' },
+          { id: 'level', label: '전체가 어긋남', focus: ['level'], desc: '웨이퍼 전체가 목표보다 일률적으로 낮거나 높다면 레시피 조건이 평소와 다르게 들어갔거나 시즈닝이 덜 된 경우를 먼저 본다. 가스 유량, 압력, RF 설정과 시즈닝 장수를 확인한다.' },
+          { id: 'edge', label: '가장자리', focus: ['edge'], desc: '가장자리 쪽만 다르다면 가장자리를 다루는 부품과 조립 위치를 의심한다. 포커스링이나 정전척의 상태, 정비 뒤 조립이 맞는지, 온도 분포가 평소와 같은지 본다.' },
+          { id: 'part', label: '파티클', focus: ['part'], desc: '입자가 많다면 정비 중에 들어온 오염, 덜 닦인 부품이나 라이너, 시즈닝이 덜 된 벽, 반송 쪽 이상을 의심한다. 입자가 어디에 몰렸는지도 단서가 된다.' },
+          { id: 'drift', label: '들쭉날쭉', focus: ['drift'], desc: '장마다 값이 크게 흔들린다면 장비가 아직 안정되지 않은 것이다. 유량 조절기나 센서, 냉각수 온도처럼 값을 일정하게 지켜야 하는 부분을 먼저 본다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, C = fdC;
+          let o = fdDefs();
+          const wafer = (cx, cy, inner) => `<circle cx="${cx}" cy="${cy}" r="24" style="fill:rgba(148,163,184,.16);stroke:currentColor;stroke-width:1.4;stroke-opacity:.8"/>` + inner;
+          const rows = [
+            { g: 'level', y: 40, t: '전체가 낮거나 높다', a: '가스 유량 · 압력 · RF 설정', b: '시즈닝이 덜 됐나', w: `<circle cx="46" cy="40" r="24" style="fill:rgba(251,146,60,.38)"/>` },
+            { g: 'edge', y: 104, t: '가장자리만 다르다', a: '포커스링 · 정전척 상태', b: '조립 위치 · 온도 분포', w: `<circle cx="46" cy="104" r="21" style="fill:none;stroke:#ef4444;stroke-width:5;stroke-opacity:.75"/>` },
+            { g: 'part', y: 168, t: '파티클이 많다', a: '열린 동안의 오염 · 라이너', b: '시즈닝 · 반송 쪽 이상', w: [[36, 160], [52, 164], [44, 176], [58, 154], [34, 172], [56, 176]].map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" style="fill:#ef4444"/>`).join('') },
+            { g: 'drift', y: 232, t: '장마다 들쭉날쭉하다', a: '유량 조절기 · 센서', b: '냉각수 온도 변동', w: [[30, 12], [42, 26], [54, 8]].map((p) => `<rect x="${p[0]}" y="${232 + 12 - p[1]}" width="8" height="${p[1]}" rx="1.5" style="fill:${C.eq};fill-opacity:.8"/>`).join('') },
+          ];
+          rows.forEach((r) => {
+            let sc = wafer(46, r.y, r.w) + fdTx(88, r.y - 4, r.t, { a: 'start', s: 10.5, w: 800 }) + pvdL(`M176 ${r.y - 8} H212`, { c: fdAc, sw: 2, so: .8 }) + fdArr(214, r.y - 8, 'r', fdAc) + fdRect(224, r.y - 24, 202, 44, { rx: 8, fill: 'rgba(251,146,60,.08)', c: fdAc, so: .75, sw: 1.3 }) + fdTx(236, r.y - 6, '먼저 의심할 곳', { a: 'start', s: 8, w: 800, c: fdAc }) + fdTx(236, r.y + 7, r.a, { a: 'start', s: 9, w: 700 }) + fdTx(236, r.y + 18, r.b, { a: 'start', s: 9, w: 700 });
+            o += pvdG(f, [r.g], sc);
+          });
+          return dgSvg('불합격 읽기: ' + s.label, o, '0 0 440 272');
+        }
+      },
+    });
+
+    // ===== 현장 직무 > "설비 에러 코드와 로그 읽기" 글용 그림 =====
+    Object.assign(DIAGRAMS, {
+      // ---------- 1. 알람 한 줄의 네 칸 ----------
+      'fld-code-anatomy': {
+        title: '알람 한 줄의 네 칸: 시각 · 위치 · 등급 · 코드와 메시지',
+        wide: true,
+        states: [
+          { id: 'all', label: '한 줄 전체', desc: '알람 목록의 한 줄은 네 칸으로 나뉜다. 시각, 위치, 등급, 코드와 메시지다. 한 칸씩 끊어 읽으면 낯선 코드도 무엇을 알려 주는지 보인다. 칸을 눌러 각각이 알려 주는 것을 확인한다.' },
+          { id: 'time', label: '시각', focus: ['time'], desc: '언제 일어났는지다. 원인을 찾을 때 모든 기록을 이 시각 기준으로 맞춘다. 화면이 넘어가기 전에 시각을 적어 두면 같은 줄을 다시 찾을 수 있다.' },
+          { id: 'loc', label: '위치', focus: ['loc'], desc: '어느 챔버나 모듈에서 났는지다. 같은 코드도 위치가 다르면 다른 사건이다. 다른 챔버에는 같은 일이 없었는지 함께 본다.' },
+          { id: 'lvl', label: '등급', focus: ['lvl'], desc: '얼마나 무거운 사건인지다. 정보, 경고, 오류, 치명으로 나뉘며 등급에 따라 장비가 하는 일과 사람이 할 일이 달라진다.' },
+          { id: 'code', label: '코드와 메시지', focus: ['code'], desc: '무엇이 어긋났는지다. 코드 앞부분은 진공, 가스, RF 같은 계통을 알려 주고, 메시지의 숫자는 얼마나 벗어났는지를 보여 준다. 숫자가 보고할 때 가장 쓸모 있는 사실이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const segs = [['time', 14, 82, '#60a5fa'], ['loc', 96, 48, fdC.op], ['lvl', 144, 34, '#ef4444'], ['code', 178, 248, fdAc]];
+          o += fdTx(14, 22, '알람 한 줄의 예', { a: 'start', s: 9, w: 700, op: .8 });
+          segs.forEach(([g, x, w, c]) => { o += pvdG(f, [g], fdRect(x, 34, w, 40, { rx: 5, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.6 })); });
+          o += pvdG(f, ['time'], fdTx(55, 59, '14:32:07', { s: 10.5, w: 800 }));
+          o += pvdG(f, ['loc'], fdTx(120, 59, 'PM2', { s: 10.5, w: 800 }));
+          o += pvdG(f, ['lvl'], fdTx(161, 59, 'E', { s: 11, w: 800, c: '#ef4444' }));
+          o += pvdG(f, ['code'], fdTx(188, 56, 'VAC-214', { a: 'start', s: 10.5, w: 800, c: fdAc }) + fdTxM(246, 56, '챔버 압력 편차 초과', { a: 'start', s: 10, w: 700 }) + fdTx(420, 69, '(목표 5.0 · 현재 7.8 mTorr)', { a: 'end', s: 8.5, w: 700, c: fdAc }));
+          const cards = [['time', 14, 96, '#60a5fa', '1', '시각', '언제', '모든 기록의 기준'], ['loc', 116, 96, fdC.op, '2', '위치', '어디서', '챔버 · 모듈 단위'], ['lvl', 218, 96, '#ef4444', '3', '등급', '얼마나 무거운가', '네 단계로 나뉜다'], ['code', 320, 106, fdAc, '4', '코드 · 메시지', '무엇이 어긋났나', '계통과 숫자를 읽는다']];
+          cards.forEach(([g, x, w, c, n, t, a, b]) => {
+            const sx = { time: 55, loc: 120, lvl: 161, code: 300 }[g];
+            o += pvdG(f, [g], pvdL(`M${sx} 76 V112`, { c, sw: 1.3, so: .7 }) + fdRect(x, 112, w, 108, { rx: 7, c, so: .85, sw: 1.4 }) + pvdNum(x + 14, 128, n, c) + fdTx(x + 28, 132, t, { a: 'start', s: 10.5, w: 800 }) + fdTxM(x + 10, 158, a, { a: 'start', s: 9.5, w: 800 }) + fdTxM(x + 10, 176, b, { a: 'start', s: 8.5, op: .85 }));
+          });
+          o += fdTxM(220, 244, '네 칸을 끊어 읽으면 낯선 코드도 단서가 된다', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('알람 한 줄: ' + s.label, o, '0 0 440 256');
+        }
+      },
+      // ---------- 2. 등급 ----------
+      'fld-code-level': {
+        title: '알람 등급 네 단계: 장비가 하는 일과 사람이 할 일',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 등급', desc: '등급은 네 단계다. 위로 갈수록 무겁고, 장비가 스스로 하는 일과 사람이 해야 할 일이 달라진다. 경고가 쌓이면 오류로 올라가는 일이 흔해서 낮은 단계에서 알아채는 것이 가장 싸다.' },
+          { id: 'info', label: '정보', focus: ['info'], desc: '사건이 있었다는 기록이다. 문이 열렸다 닫혔다, 레시피가 시작됐다 같은 것으로 행동을 요구하지 않는다. 나중에 앞뒤 순서를 맞출 때 쓰인다.' },
+          { id: 'warn', label: '경고', focus: ['warn'], desc: '값이 한계에 다가간다는 신호다. 장비는 계속 돌지만 지켜보라는 뜻이다. 사람은 값과 시각을 기록하고 지켜본다. 이 단계에서 알아채면 가장 싸게 막는다.' },
+          { id: 'err', label: '오류', focus: ['err'], desc: '조건이 어긋나 장비가 멈추거나 로트가 보류된 상태다. 사람은 정해진 절차대로 확인하고 알린다. 해제와 재가동은 정해진 사람이 한다.' },
+          { id: 'fault', label: '치명', focus: ['fault'], desc: '사람이나 장비가 위험해질 수 있는 상태다. 장비가 안전하게 멈추고, 사람은 안전 절차를 다른 모든 것보다 먼저 따른다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const cols = [['info', '정보', '#94a3b8', 36, '기록만 남김', '필요할 때 참고'], ['warn', '경고', fdC.pr, 66, '계속 운전', '값과 시각을 기록'], ['err', '오류', fdAc, 98, '멈춤 · 보류', '확인하고 알림'], ['fault', '치명', '#ef4444', 130, '안전 정지', '안전 절차가 먼저']];
+          o += fdTx(8, 196, '장비', { a: 'start', s: 9, w: 800, op: .85 }) + fdTx(8, 224, '사람', { a: 'start', s: 9, w: 800, op: .85 });
+          cols.forEach(([g, t, c, h, a, b], i) => {
+            const x = 44 + i * 98, y = 170 - h;
+            o += pvdG(f, [g], fdRect(x, y, 90, h, { rx: 5, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.7 }) + fdTx(x + 45, y + 20, t, { s: 12, w: 800, c }) + fdTxM(x + 45, 196, a, { s: 9, w: 700 }) + fdTxM(x + 45, 224, b, { s: 9, w: 700 }));
+          });
+          o += pvdL('M40 176 H436', { sw: 1.3, so: .6 }) + pvdL('M40 206 H436', { sw: .8, so: .3, dash: '3 3' });
+          o += pvdG(f, ['warn', 'err'], pvdL('M168 28 C190 14 232 14 256 28', { c: fdAc, sw: 1.8, so: .85 }) + fdArr(258, 29, 'd', fdAc) + fdTx(212, 12, '쌓이면 올라간다', { s: 9, w: 800, c: fdAc }));
+          o += fdTxM(240, 248, '낮은 등급 여러 개가 쌓인 것도 하나의 패턴이다', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('알람 등급: ' + s.label, o, '0 0 440 260');
+        }
+      },
+      // ---------- 3. 시간순 ----------
+      'fld-log-timeline': {
+        title: '같은 사건이 남긴 여섯 줄: 먼저 뜬 줄이 원인에 가깝다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '한 사건이 여러 줄을 남긴다. 화면에는 마지막에 뜬 오류와 로트 보류가 가장 크게 보이지만, 사건의 시작은 맨 위의 가스 쪽 경고다. 위에서 아래로 시간순으로 읽는다.' },
+          { id: 'first', label: '먼저 뜬 줄', focus: ['first'], desc: '가장 먼저 뜬 줄이 첫 실마리다. 알람 앞의 정상이었던 마지막 순간까지 거슬러 올라가 같은 위치에서 먼저 뜬 줄을 찾는다.' },
+          { id: 'mid', label: '이어지는 변화', focus: ['mid'], desc: '첫 줄 뒤로 값이 변하고 다른 경고가 따라 붙는다. 첫 줄의 결과로 이어지는지 순서를 따라 확인한다. 센서 트렌드에서 값의 모양도 함께 본다.' },
+          { id: 'last', label: '결과로 남은 줄', focus: ['last'], desc: '장비가 멈추고 로트가 보류되는 줄은 화면에 크게 남지만 대개 결과다. 여기서 시작하면 원인과 결과의 순서가 뒤집힌다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const rows = [['first', '14:29', '가스 유량 편차 경고', 'GAS-118', fdC.op], ['mid', '14:30', '압력이 오르기 시작 (센서 트렌드)', '', fdC.pr], ['mid', '14:31', 'RF 반사 전력 증가 경고', 'RF-052', fdC.pr], ['last', '14:32', '압력 편차 오류', 'VAC-214', fdAc], ['last', '14:32', 'RF 출력 정지', 'RF-009', fdAc], ['last', '14:32', '로트 보류', '', fdAc]];
+          const bands = [['first', 0, 0, fdC.op, '원인에 가깝다'], ['mid', 1, 2, fdC.pr, '변화가 이어진다'], ['last', 3, 5, fdAc, '결과로 남는다']];
+          bands.forEach(([g, a, b, c, t]) => {
+            const y = 30 + a * 34, h = (b - a + 1) * 34 - 4;
+            o += pvdG(f, [g], fdRect(8, y, 424, h, { rx: 7, fill: c.replace('#', '') ? 'rgba(148,163,184,.08)' : '', c, so: .55, sw: 1.2, dash: '4 3' }) + fdTx(426, y + 12, t, { a: 'end', s: 8.5, w: 800, c }));
+          });
+          o += pvdG(f, ['first', 'mid', 'last'], pvdL('M70 44 V216', { sw: 1.6, so: .5 }));
+          rows.forEach(([g, tm, tx, cd, c], i) => {
+            const y = 46 + i * 34;
+            o += pvdG(f, [g], fdTx(16, y + 4, tm, { a: 'start', s: 10, w: 800 }) + `<circle cx="70" cy="${y}" r="5.4" style="fill:${c}"/>` + fdTxM(86, y + 4, tx, { a: 'start', s: 10.5, w: 700 }) + (cd ? fdTx(300, y + 4, cd, { a: 'start', s: 9, w: 800, c }) : ''));
+          });
+          o += fdTxM(220, 250, '화면에 크게 남는 것은 마지막 줄이지만 실마리는 첫 줄에 있다', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('로그 시간순: ' + s.label, o, '0 0 440 262');
+        }
+      },
+      // ---------- 4. 반복 패턴 ----------
+      'fld-log-pattern': {
+        title: '같은 코드가 반복될 때: 어느 단계에 몰려 있는가',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '같은 코드가 여러 번 뜰 때는 언제, 어느 단계에서 떴는지를 모아 센다. 한 단계에 몰려 있으면 그 단계의 일이 단서가 되고, 고르게 퍼져 있으면 특정 동작보다 측정이나 상시 조건을 먼저 의심한다.' },
+          { id: 'spike', label: '몰린 단계', focus: ['spike'], desc: '레시피 8단계 중 한 단계에서만 아홉 번 뜬 경우다. "코드가 자주 뜬다"가 "이 단계에서만 뜬다"로 바뀌면 엔지니어가 확인할 곳이 크게 좁혀진다.' },
+          { id: 'rest', label: '나머지 단계', focus: ['rest'], desc: '다른 단계에는 거의 뜨지 않는다. 같은 챔버, 같은 레시피에서 단계에 따라 차이가 난다는 사실 자체가 단서다.' },
+          { id: 'flat', label: '고르게 퍼지면', focus: ['flat'], desc: '단계와 상관없이 고르게 뜬다면 특정 동작보다 센서나 상시 조건을 먼저 의심한다. 모양이 후보를 가르는 단서가 된다. 어느 쪽이든 단정하지 않고 사실로 전한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const names = ['대기', '진공', '가스', '공정', '배기', '퍼지', '반송', '종료'], cnt = [0, 1, 9, 1, 0, 0, 1, 0];
+          o += pvdL('M44 40 V190 H400', { sw: 1.5, so: .7 }) + fdTx(8, 34, '횟수', { a: 'start', s: 8.5, w: 700, op: .85 }) + fdTx(400, 224, '레시피 단계 →', { a: 'end', s: 9, w: 700, op: .85 });
+          [0, 5, 10].forEach((v) => { o += fdTx(38, 193 - v * 14 + 0, String(v), { a: 'end', s: 8, op: .8 }) + (v ? pvdL(`M44 ${190 - v * 14} H400`, { sw: .7, so: .22, dash: '3 3' }) : ''); });
+          cnt.forEach((v, i) => {
+            const x = 56 + i * 42, h = Math.max(v * 14, 2), g = i === 2 ? 'spike' : 'rest';
+            o += pvdG(f, [g], fdRect(x, 190 - h, 28, h, { rx: 3, fill: i === 2 ? 'rgba(251,146,60,.5)' : 'rgba(96,165,250,.3)', c: i === 2 ? fdAc : fdC.eq, so: .9, sw: 1.3 }) + fdTx(x + 14, 205, names[i], { s: 8.5, w: 700 }) + (v ? fdTx(x + 14, 190 - h - 5, String(v), { s: 9, w: 800, c: i === 2 ? fdAc : undefined }) : ''));
+          });
+          o += pvdG(f, ['spike'], fdTx(122, 64, '이 단계에서만', { a: 'end', s: 10, w: 800, c: fdAc }) + fdTx(122, 78, '아홉 번 뜬다', { a: 'end', s: 10, w: 800, c: fdAc }) + pvdL('M126 70 L132 80', { c: fdAc, sw: 1.4, so: .8 }));
+          // 오른쪽 위 작은 비교 그림
+          o += pvdG(f, ['flat'], fdRect(232, 34, 196, 112, { rx: 7, c: fdC.pr, so: .6, sw: 1.2, dash: '4 3' }) + fdTx(240, 52, '고르게 퍼져 있다면', { a: 'start', s: 9.5, w: 800, c: fdC.pr }));
+          for (let i = 0; i < 8; i++) { const x = 244 + i * 22; o += pvdG(f, ['flat'], fdRect(x, 96 - 14, 16, 14, { rx: 2, fill: 'rgba(251,191,36,.28)', c: fdC.pr, so: .8, sw: 1 })); }
+          o += pvdG(f, ['flat'], pvdL('M240 96 H424', { sw: 1, so: .5 }) + fdTxM(240, 114, '단계와 상관이 없다', { a: 'start', s: 9, w: 700 }) + fdTxM(240, 130, '측정 · 상시 조건부터 의심', { a: 'start', s: 9, w: 700 }));
+          o += fdTxM(220, 246, '몰려 있는 곳이 후보를 좁히는 단서이고, 결론은 아니다', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('반복 패턴: ' + s.label, o, '0 0 440 256');
+        }
+      },
+      // ---------- 5. 좁히기 ----------
+      'fld-log-narrow': {
+        title: '후보를 좁히는 네 걸음: 코드에서 두세 개의 후보로',
+        wide: true,
+        states: [
+          { id: 'all', label: '네 걸음', desc: '코드에서 시작해 위치와 시각, 직전 이벤트, 최근 작업을 차례로 거치며 후보를 줄인다. 걸음마다 후보가 줄어 마지막에는 두세 개가 남는다. 후보를 확인하고 정하는 일은 엔지니어의 몫이다.' },
+          { id: 'code', label: '코드', focus: ['s1'], desc: '계통과 등급, 메시지의 값을 읽는다. 압력 편차 오류라면 진공 계통의 문제라는 사실까지만 얻는다. 이 단계에서 원인을 정하지 않는다.' },
+          { id: 'where', label: '위치와 시각', focus: ['s2'], desc: '어느 챔버에서, 언제, 어떤 로트와 단계였는지를 적는다. 다른 챔버에는 같은 일이 없었는지 본다. 한 챔버에서만 난 일이라면 공통 설비보다 그 챔버가 후보다.' },
+          { id: 'prev', label: '직전 이벤트', focus: ['s3'], desc: '같은 위치에서 먼저 뜬 줄을 찾는다. 문이 열렸는지, 밸브가 동작했는지, 다른 경고가 먼저 있었는지 본다. 먼저 있었던 일이 후보를 크게 가른다.' },
+          { id: 'recent', label: '최근 작업', focus: ['s4'], desc: '작업과 정비 기록에서 며칠 안에 열었거나 바꾼 곳, 임시로 바꾼 설정이 있는지 본다. 정비 직후의 문제와 갑자기 난 문제는 의심하는 곳이 다르다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const st = [['s1', '코드가 말하는 것', '계통 · 등급 · 값', '후보: 많다', '#60a5fa', 240], ['s2', '위치와 시각', '어느 챔버 · 언제 · 단계', '후보: 여러 개', fdC.op, 204], ['s3', '직전 이벤트', '먼저 뜬 줄 · 동작', '후보: 몇 개', fdC.pr, 168], ['s4', '최근에 만진 것', '정비 · 임시 변경', '후보: 두세 개', fdAc, 132]];
+          st.forEach(([g, t, a, b, c, w], i) => {
+            const y = 14 + i * 52, x = 136 - w / 2;
+            o += pvdG(f, [g], fdRect(x, y, w, 40, { rx: 7, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.6 }) + pvdNum(x + 16, y + 20, i + 1, c) + fdTxM(136 + 8, y + 24, t, { s: 10.5, w: 800 }) + fdTxM(278, y + 17, a, { a: 'start', s: 9.5, w: 700 }) + fdTx(278, y + 32, b, { a: 'start', s: 9, w: 800, c }));
+            if (i < 3) o += pvdG(f, [g], pvdL(`M136 ${y + 40} V${y + 52}`, { c, sw: 1.4, so: .7 }) + fdArr(136, y + 52, 'd', c));
+          });
+          o += pvdG(f, ['s4'], fdRect(40, 224, 192, 34, { rx: 8, fill: 'rgba(251,146,60,.14)', c: fdAc, so: .95, sw: 1.6 }) + fdTx(136, 238, '원인 후보 두세 개', { s: 10.5, w: 800, c: fdAc }) + fdTx(136, 251, '사실을 모아 엔지니어에게', { s: 8.5, w: 700 }));
+          o += pvdG(f, ['s4'], pvdL('M136 206 V224', { c: fdAc, sw: 1.4, so: .7 }) + fdArr(136, 224, 'd', fdAc));
+          return dgSvg('후보 좁히기: ' + s.label, o, '0 0 440 268');
+        }
+      },
+      // ---------- 6. 한 줄로 옮기기 ----------
+      'fld-log-report': {
+        title: '로그 원문을 한 줄의 사실로: 여섯 칸',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '로그 원문을 통째로 전하면 받는 사람이 같은 읽기를 처음부터 다시 해야 한다. 읽은 결과를 여섯 칸에 모아 한 줄로 옮기면 받은 사람이 바로 판단한다.' },
+          { id: 'raw', label: '로그 원문', focus: ['raw'], desc: '여러 줄의 시각, 위치, 등급, 코드가 섞여 있다. 이대로 전하면 받는 사람이 앞서 한 거슬러 읽기를 반복해야 한다. 원문은 붙이지 않고 어느 기록의 몇 시를 보면 되는지만 적는다.' },
+          { id: 'facts', label: '여섯 칸', focus: ['facts'], desc: '시각, 위치, 코드와 등급, 직전 이벤트, 현재 상태, 한 일의 여섯 가지를 한 줄에 담는다. 받는 사람이 이 줄만 보고도 다음 행동을 정할 수 있어야 한다.' },
+          { id: 'guess', label: '추정은 따로', focus: ['guess'], desc: '추정이 있다면 사실과 섞지 않고 괄호로 구분한다. 받는 사람이 확인된 것과 아닌 것을 한눈에 가를 수 있어야 한다. 이 한 줄은 그대로 일지와 인수인계에도 쓰인다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const lines = [['14:29:03', 'PM2', 'W', 'GAS-118'], ['14:30:20', 'PM2', 'I', 'STEP 4 START'], ['14:31:15', 'PM2', 'W', 'RF-052'], ['14:32:07', 'PM2', 'E', 'VAC-214'], ['14:32:10', 'PM2', 'I', 'LOT HOLD']];
+          o += pvdG(f, ['raw'], fdTx(14, 24, '로그 원문', { a: 'start', s: 10, w: 800 }) + fdRect(12, 34, 164, 164, { rx: 7, fill: 'rgba(148,163,184,.08)', c: '#94a3b8', so: .9, sw: 1.4 }));
+          lines.forEach((l, i) => {
+            const y = 58 + i * 30, c = l[2] === 'E' ? fdAc : l[2] === 'W' ? fdC.pr : '#94a3b8';
+            o += pvdG(f, ['raw'], fdTx(20, y, l[0], { a: 'start', s: 8.5, w: 700 }) + fdTx(70, y, l[1], { a: 'start', s: 8.5, w: 700 }) + fdTx(98, y, l[2], { a: 'start', s: 8.5, w: 800, c }) + fdTx(112, y, l[3], { a: 'start', s: 8.5, w: 700, c }));
+          });
+          o += pvdG(f, ['raw', 'facts'], pvdL('M180 116 H210', { c: fdAc, sw: 2, so: .85 }) + fdArr(212, 116, 'r', fdAc));
+          const rows = [['시각', '14:32'], ['위치', 'PM2'], ['코드 · 등급', 'VAC-214 오류'], ['직전 이벤트', '14:29 가스 경고'], ['현재 상태', '장비 정지 · 알람 유지'], ['한 일', '엔지니어 호출']];
+          o += pvdG(f, ['facts'], fdTx(222, 24, '한 줄로 옮기면', { a: 'start', s: 10, w: 800 }) + fdRect(220, 34, 212, 164, { rx: 7, fill: 'rgba(52,211,153,.07)', c: fdC.op, so: .95, sw: 1.5 }));
+          rows.forEach(([a, b], i) => {
+            const y = 54 + i * 25;
+            o += pvdG(f, ['facts'], pvdNum(236, y - 3, i + 1, fdC.op) + fdTxM(250, y, a, { a: 'start', s: 9, w: 800 }) + fdTxM(424, y, b, { a: 'end', s: 8.5, w: 700, op: .95 }));
+          });
+          o += pvdG(f, ['guess'], fdRect(12, 214, 420, 40, { rx: 8, fill: 'rgba(251,191,36,.1)', c: fdC.pr, so: .9, sw: 1.4, dash: '4 3' }) + fdTxM(222, 231, '추정은 사실과 섞지 않고 괄호로 따로 적는다', { s: 10, w: 800, c: fdC.pr }) + fdTxM(222, 246, '(가스 쪽 원인으로 보임, 확인 안 함)', { s: 9, w: 700 }));
+          return dgSvg('한 줄 보고: ' + s.label, o, '0 0 440 266');
+        }
+      },
+    });
+
+    // ===== 분석·품질 직무 > "측정을 믿는 법 (Gauge R&R)" · "Excursion 대응" 글용 그림 (fd* · pvd* 도우미를 같이 쓴다) =====
+    const qaOk = '#34d399', qaMid = '#fbbf24', qaBad = '#fb923c', qaBl = '#60a5fa';
+    Object.assign(DIAGRAMS, {
+      // ---------- Gauge R&R 1. 흔들림 쪼개기 ----------
+      'qa-grr-split': {
+        title: '측정값의 흔들림: 부품 변동과 측정 변동',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '재서 얻은 값의 퍼짐은 두 가지가 섞인 결과다. 웨이퍼끼리 실제로 다른 부분(부품 변동)과 같은 것을 재도 값이 달라지는 부분(측정 변동)이다. 측정 변동은 다시 반복성과 재현성으로 나뉜다.' },
+          { id: 'part', label: '부품 변동', focus: ['part'], desc: '웨이퍼마다 선폭이 실제로 다른 부분이다. 우리가 알고 싶은 쪽이고, 공정이 만든 진짜 차이다.' },
+          { id: 'meas', label: '측정 변동', focus: ['meas'], desc: '같은 웨이퍼를 다시 재도 값이 달라지는 부분이다. 우리가 줄이고 싶은 쪽이다. 이것이 크면 부품 사이의 진짜 차이가 가려진다.' },
+          { id: 'rr', label: '반복성과 재현성', focus: ['rr'], desc: '반복성은 같은 사람이 같은 도구로 다시 쟀을 때의 흔들림이고, 재현성은 사람이나 장비를 바꿨을 때 생기는 차이다. 둘을 합쳐 Gauge R&R이라 부른다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, A = ['part', 'meas', 'rr'];
+          let o = fdDefs();
+          o += pvdG(f, A, fdRect(20, 12, 400, 34, { rx: 8, fill: 'rgba(148,163,184,.12)', c: '#94a3b8', so: .9, sw: 1.5 }) + fdTxM(220, 27, '전체 흔들림', { s: 11, w: 800 }) + fdTxM(220, 40, '재서 얻은 값이 퍼진 정도', { s: 9, w: 700, op: .9 }));
+          o += pvdG(f, A, pvdL('M150 46 V70 M356 46 V70', { sw: 1.4, so: .55 }) + fdArr(150, 72, 'd') + fdArr(356, 72, 'd'));
+          o += pvdG(f, ['part'], fdRect(20, 74, 260, 52, { rx: 8, fill: 'rgba(52,211,153,.1)', c: qaOk, so: .95, sw: 1.6 }) + fdTxM(150, 93, '부품 변동', { s: 11, w: 800, c: qaOk }) + fdTxM(150, 107, '웨이퍼끼리 실제로 다른 부분', { s: 9.5, w: 700 }) + fdTxM(150, 119, '표준편차 1.0 (예시)', { s: 8.5, w: 700, op: .85 }));
+          o += pvdG(f, ['meas', 'rr'], fdRect(292, 74, 128, 52, { rx: 8, fill: 'rgba(251,146,60,.1)', c: qaBad, so: .95, sw: 1.6 }) + fdTxM(356, 93, '측정 변동', { s: 11, w: 800, c: qaBad }) + fdTxM(356, 107, '다시 재면 달라지는 부분', { s: 9.5, w: 700 }) + fdTxM(356, 119, '표준편차 0.3 (예시)', { s: 8.5, w: 700, op: .85 }));
+          o += pvdG(f, ['part'], pvdL('M112 126 V156', { c: qaOk, sw: 1.4, so: .7 }) + fdArr(112, 158, 'd', qaOk) + fdRect(24, 160, 176, 40, { rx: 8, fill: 'rgba(52,211,153,.07)', c: qaOk, so: .8, sw: 1.3, dash: '4 3' }) + fdTxM(112, 177, '우리가 알고 싶은 쪽', { s: 10, w: 800, c: qaOk }) + fdTxM(112, 191, '공정이 만든 진짜 차이', { s: 9, w: 700 }));
+          o += pvdG(f, ['meas', 'rr'], pvdL('M356 126 V140 M262 140 H372 M262 140 V158 M372 140 V158', { c: qaBad, sw: 1.4, so: .65 }) + fdArr(262, 160, 'd', qaBad) + fdArr(372, 160, 'd', qaBad));
+          o += pvdG(f, ['rr'], fdRect(214, 162, 96, 42, { rx: 8, fill: 'rgba(251,146,60,.12)', c: qaBad, so: .95, sw: 1.5 }) + fdTxM(262, 179, '반복성', { s: 10.5, w: 800, c: qaBad }) + fdTxM(262, 192, '같은 사람 · 같은 도구', { s: 8.5, w: 700 }) + fdTxM(262, 202, '다시 쟀을 때', { s: 8.5, w: 700, op: .85 }));
+          o += pvdG(f, ['rr'], fdRect(318, 162, 102, 42, { rx: 8, fill: 'rgba(251,146,60,.12)', c: qaBad, so: .95, sw: 1.5 }) + fdTxM(369, 179, '재현성', { s: 10.5, w: 800, c: qaBad }) + fdTxM(369, 192, '사람 · 장비를 바꿨을 때', { s: 8.5, w: 700 }) + fdTxM(369, 202, '생기는 차이', { s: 8.5, w: 700, op: .85 }));
+          o += pvdG(f, A, fdTxM(220, 232, '전체 = √(부품² + 측정²) ≒ 1.04: 값이 아니라 제곱이 더해진다', { s: 9.5, w: 700, op: .85 }));
+          return dgSvg('흔들림 쪼개기: ' + s.label, o, '0 0 440 244');
+        }
+      },
+      // ---------- Gauge R&R 2. 정밀도와 정확도 ----------
+      'qa-grr-target': {
+        title: '과녁으로 보는 정밀도와 정확도',
+        wide: true,
+        states: [
+          { id: 'all', label: '네 경우', desc: '정밀도는 값이 얼마나 모여 있는지, 정확도는 값의 평균이 참값에 얼마나 가까운지다. 모여 있어도 한쪽으로 치우칠 수 있고, 평균이 맞아도 흩어질 수 있다.' },
+          { id: 'good', label: '모이고 맞음', focus: ['t0'], desc: '값이 모여 있고 가운데에 맞는다. 좋은 측정이다.' },
+          { id: 'bias', label: '모였지만 치우침', focus: ['t1'], desc: '값은 가지런히 모이지만 참값에서 한쪽으로 벗어나 있다. 흩어짐은 작아서 Gauge R&R은 좋게 나오지만, 치우침이 있어 표준 시료로 교정해야 한다.' },
+          { id: 'spread', label: '맞지만 흩어짐', focus: ['t2'], desc: '평균은 참값 근처인데 값이 넓게 흩어진다. 정밀도가 문제이고 Gauge R&R이 잡아내는 쪽이다.' },
+          { id: 'both', label: '흩어지고 치우침', focus: ['t3'], desc: '흩어지면서 한쪽으로도 치우쳤다. 정밀도와 정확도를 모두 고쳐야 한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const T4 = [
+            ['t0', qaOk, '모이고 맞음', '좋은 측정', [[-4, -3], [3, -5], [5, 3], [-5, 5], [0, 1]]],
+            ['t1', qaBl, '모였지만 치우침', '교정으로 바로잡음', [[18, -20], [24, -16], [21, -12], [16, -14], [23, -22]]],
+            ['t2', qaMid, '맞지만 흩어짐', 'Gauge R&R이 본다', [[-24, -8], [20, -18], [14, 22], [-14, 20], [2, -26]]],
+            ['t3', qaBad, '흩어지고 치우침', '둘 다 고친다', [[14, -28], [30, -6], [22, 16], [2, -12], [26, -24]]]];
+          T4.forEach(([g, c, t, sub, dots], i) => {
+            const cx = 56 + i * 109, cy = 80;
+            let m = [40, 26, 12].map(r => `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:currentColor;stroke-width:1.1;stroke-opacity:.35"/>`).join('') + `<circle cx="${cx}" cy="${cy}" r="2.4" style="fill:currentColor;fill-opacity:.55"/>`;
+            m += dots.map(([dx, dy]) => `<circle cx="${cx + dx}" cy="${cy + dy}" r="4" style="fill:${c};fill-opacity:.9;stroke:#0b1220;stroke-width:.6"/>`).join('');
+            m += fdTxM(cx, 140, t, { s: 10.5, w: 800, c }) + fdTxM(cx, 154, sub, { s: 9, w: 700, op: .9 });
+            o += pvdG(f, [g], m);
+          });
+          o += fdTxM(220, 186, 'Gauge R&R은 흩어짐을, 표준 시료 교정은 치우침을 본다', { s: 9.5, w: 700, op: .85 });
+          return dgSvg('정밀도와 정확도: ' + s.label, o, '0 0 440 198');
+        }
+      },
+      // ---------- Gauge R&R 3. 시험 설계 ----------
+      'qa-grr-design': {
+        title: 'Gauge R&R 시험의 틀: 부품 × 측정자 × 반복',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 틀', desc: '부품, 측정자, 반복의 세 축으로 표를 짠다. 평소의 측정 방법 그대로, 순서를 섞어 잰다. 예를 들어 부품 10개 × 측정자 3 × 반복 3이면 90번을 잰다.' },
+          { id: 'parts', label: '부품', focus: ['parts'], desc: '보통 열 개 안팎이다. 가장 중요한 것은 폭이다. 공정이 실제로 만드는 값의 범위를 낮은 쪽부터 높은 쪽까지 고르게 덮도록 고른다.' },
+          { id: 'ops', label: '측정자', focus: ['ops'], desc: '두세 명 또는 두세 대의 장비다. 평소 이 측정을 하는 사람과 장비를 그대로 쓴다. 숙련된 사람만 골라서 시험하지 않는다.' },
+          { id: 'reps', label: '반복', focus: ['reps'], desc: '같은 부품을 같은 사람이 같은 방법으로 두세 번 다시 잰다. 이 안에서 생기는 차이가 반복성이다.' },
+          { id: 'order', label: '순서', focus: ['order'], desc: '번호순으로 재면 앞의 값을 기억해 맞추게 된다. 부품 번호를 가리고 무작위 순서로 잰다. 시험 중에는 장비를 건드리지 않는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, A = ['parts', 'ops', 'reps', 'order'];
+          let o = fdDefs();
+          const cols = [['A', 82, qaBl], ['B', 154, qaOk], ['C', 226, qaMid]], rows = ['부품 1', '부품 2', '부품 3', '⋮', '부품 10'];
+          cols.forEach(([n, x, c]) => { o += pvdG(f, ['ops'], fdRect(x, 14, 66, 22, { rx: 6, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.4 }) + fdTxM(x + 33, 29, '측정자 ' + n, { s: 9.5, w: 800, c })); });
+          rows.forEach((r, i) => {
+            const y = 44 + i * 34;
+            o += pvdG(f, ['parts'], fdRect(8, y, 64, 30, { rx: 6, fill: 'rgba(52,211,153,.08)', c: qaOk, so: .9, sw: 1.3 }) + fdTxM(40, y + 19, r, { s: 9.5, w: 800 }));
+            cols.forEach(([n, x, c]) => {
+              o += pvdG(f, A, fdRect(x, y, 66, 30, { rx: 6, fill: 'rgba(148,163,184,.06)', c: '#94a3b8', so: .6, sw: 1.1 }));
+              if (r !== '⋮') o += pvdG(f, ['reps'], [0, 1, 2].map(k => `<circle cx="${x + 16 + k * 17}" cy="${y + 15}" r="4.2" style="fill:${c};fill-opacity:.85"/>`).join(''));
+              else o += pvdG(f, A, fdTxM(x + 33, y + 20, '⋮', { s: 11, w: 800, op: .6 }));
+            });
+          });
+          o += pvdG(f, ['order'], fdRect(306, 14, 126, 192, { rx: 8, fill: 'rgba(251,191,36,.08)', c: qaMid, so: .95, sw: 1.5, dash: '4 3' }) + fdTxM(369, 32, '측정 순서는 섞는다', { s: 10, w: 800, c: qaMid }));
+          [['1', '부품 7 · 측정자 B'], ['2', '부품 2 · 측정자 A'], ['3', '부품 9 · 측정자 C'], ['4', '부품 2 · 측정자 C'], ['5', '부품 5 · 측정자 A']].forEach(([n, t], i) => {
+            const y = 56 + i * 28;
+            o += pvdG(f, ['order'], pvdNum(322, y, n, qaMid) + fdTxM(336, y + 3.5, t, { a: 'start', s: 9, w: 700 }));
+          });
+          o += pvdG(f, ['order'], fdTxM(369, 196, '⋮', { s: 11, w: 800, op: .6 }));
+          o += pvdG(f, A, fdTxM(220, 238, '예: 부품 10 × 측정자 3 × 반복 3 = 90번 측정', { s: 10, w: 800 }) + fdTxM(220, 252, '평소 방법 그대로, 부품은 값의 범위를 폭넓게 덮도록 고른다', { s: 9, w: 700, op: .85 }));
+          return dgSvg('시험의 틀: ' + s.label, o, '0 0 440 262');
+        }
+      },
+      // ---------- Gauge R&R 4. 판정 숫자 ----------
+      'qa-grr-judge': {
+        title: '판정 숫자 읽기: %GRR과 ndc',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '%GRR은 측정 흔들림이 전체 흔들림에서 차지하는 비율이고, ndc는 이 측정으로 부품을 몇 단계로 나눠 알아볼 수 있는지다. 표준편차 기준으로 10% 이하는 좋음, 30% 초과는 부적합이다.' },
+          { id: 'ok', label: '10% 이하', focus: ['ok'], desc: '측정을 믿고 쓴다. 측정 흔들림이 전체의 작은 부분이라 부품 사이의 차이가 또렷하게 보인다.' },
+          { id: 'mid', label: '10~30%', focus: ['mid'], desc: '조건부다. 용도, 비용, 개선 가능성을 보고 쓸지 정한다. 예시의 29%가 여기에 든다. 이 구간에서는 ndc도 함께 본다.' },
+          { id: 'bad', label: '30% 초과', focus: ['bad'], desc: '이 측정으로는 판단하지 않는다. 측정 방법이나 장비를 개선하는 것이 먼저다.' },
+          { id: 'num', label: '숫자 읽기', focus: ['num'], desc: '예시는 부품 변동 1.0, 측정 변동 0.3이다. %GRR은 0.3 ÷ 1.04 ≒ 29%이고 ndc는 1.41 × (1.0 ÷ 0.3) ≒ 4.7을 버려 4다. 분산의 비로 읽으면 8%라서, 어느 기준인지 함께 적는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdG(f, ['ok', 'mid', 'bad'], fdTxM(20, 24, '%GRR (표준편차 기준)', { a: 'start', s: 9.5, w: 800 }));
+          o += pvdG(f, ['ok'], fdRect(20, 62, 80, 30, { rx: 6, fill: 'rgba(52,211,153,.2)', c: qaOk, so: .95, sw: 1.5 }) + fdTxM(60, 81, '좋음', { s: 10.5, w: 800, c: qaOk }));
+          o += pvdG(f, ['mid'], fdRect(100, 62, 160, 30, { rx: 6, fill: 'rgba(251,191,36,.2)', c: qaMid, so: .95, sw: 1.5 }) + fdTxM(180, 81, '조건부', { s: 10.5, w: 800, c: qaMid }));
+          o += pvdG(f, ['bad'], fdRect(260, 62, 160, 30, { rx: 6, fill: 'rgba(251,146,60,.2)', c: qaBad, so: .95, sw: 1.5 }) + fdTxM(340, 81, '부적합', { s: 10.5, w: 800, c: qaBad }));
+          [['0%', 20], ['10%', 100], ['30%', 260], ['50%+', 420]].forEach(([t, x]) => { o += pvdG(f, ['ok', 'mid', 'bad'], pvdL(`M${x} 92 V98`, { sw: 1.2, so: .6 }) + fdTx(x, 110, t, { s: 8.5, w: 700, op: .85 })); });
+          o += pvdG(f, ['mid', 'num'], `<polygon points="252,60 246,48 258,48" style="fill:${qaBad}"/>` + fdTxM(252, 40, '예시 29%', { s: 10, w: 800, c: qaBad }));
+          o += pvdG(f, ['num'], fdRect(10, 128, 134, 70, { rx: 8, fill: 'rgba(96,165,250,.08)', c: qaBl, so: .9, sw: 1.4 }) + fdTxM(77, 144, '%GRR', { s: 10.5, w: 800, c: qaBl }) + fdTxM(77, 160, '측정 ÷ 전체', { s: 9, w: 700 }) + fdTxM(77, 175, '0.3 ÷ 1.04 ≒ 29%', { s: 9.5, w: 800 }) + fdTxM(77, 190, '30% 직전: 조건부', { s: 8.5, w: 700, op: .85 }), 'transform="translate(0 14)"');
+          o += pvdG(f, ['num'], fdRect(153, 128, 134, 70, { rx: 8, fill: 'rgba(96,165,250,.08)', c: qaBl, so: .9, sw: 1.4 }) + fdTxM(220, 144, 'ndc', { s: 10.5, w: 800, c: qaBl }) + fdTxM(220, 160, '구분 가능한 단계 수', { s: 9, w: 700 }) + fdTxM(220, 175, '1.41 × (1.0 ÷ 0.3) ≒ 4', { s: 9.5, w: 800 }) + fdTxM(220, 190, '기준 5 이상: 부족', { s: 8.5, w: 700, op: .85 }), 'transform="translate(0 14)"');
+          o += pvdG(f, ['num'], fdRect(296, 128, 134, 70, { rx: 8, fill: 'rgba(251,146,60,.08)', c: qaBad, so: .9, sw: 1.4, dash: '4 3' }) + fdTxM(363, 144, '읽는 기준 주의', { s: 10.5, w: 800, c: qaBad }) + fdTxM(363, 160, '분산의 비로 읽으면', { s: 9, w: 700 }) + fdTxM(363, 175, '0.09 ÷ 1.09 ≒ 8%', { s: 9.5, w: 800 }) + fdTxM(363, 190, '어느 기준인지 적는다', { s: 8.5, w: 700, op: .85 }), 'transform="translate(0 14)"');
+          o += pvdG(f, ['ok', 'mid', 'bad'], fdTxM(220, 132, '측정이 전체 흔들림에서 차지하는 몫이 작을수록 좋다', { s: 9.5, w: 700, op: .85 }));
+          return dgSvg('판정 숫자: ' + s.label, o, '0 0 440 222');
+        }
+      },
+      // ---------- Gauge R&R 5. 점으로 읽기 ----------
+      'qa-grr-read': {
+        title: '점 그림으로 읽는 반복성과 재현성',
+        wide: true,
+        states: [
+          { id: 'all', label: '세 모양', desc: '부품마다 측정값을 점으로 찍고 측정자별로 색을 달리한다. 점이 모이고 겹치면 좋은 측정이고, 같은 부품의 점이 넓게 퍼지면 반복성, 측정자마다 위치가 어긋나면 재현성 문제다.' },
+          { id: 'good', label: '좋은 측정', focus: ['p0'], desc: '같은 부품의 점이 가까이 모이고 측정자끼리 겹친다. 부품 사이의 차이가 또렷하다.' },
+          { id: 'rep', label: '반복성 문제', focus: ['p1'], desc: '한 측정자 안에서도 같은 부품의 값이 크게 달라진다. 장비의 잔 흔들림, 지점을 잡는 방식, 포커스와 조건 변동을 의심한다.' },
+          { id: 'rpd', label: '재현성 문제', focus: ['p2'], desc: '각자는 가지런한데 측정자끼리 어긋난다. 장비 사이의 교정 차이, 사람마다 다른 방법, 교정 시점 차이를 의심한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const oc = [qaBl, qaOk, qaMid], base = [124, 92, 60], nz = [[[1, -2], [-1, 2], [2, -1]], [[-2, 1], [1, -1], [0, 2]], [[2, -1], [-2, 0], [1, -2]]];
+          const P = [['p0', '좋은 측정', '점이 모이고 겹친다', '→ 좋음', qaOk, 1.4, [0, 0, 0]], ['p1', '반복성 문제', '같은 부품이 넓게 흩어진다', '→ 반복성', qaBad, 6.2, [1, 0, -1]], ['p2', '재현성 문제', '측정자끼리 어긋난다', '→ 재현성', qaMid, 1.2, [-11, 0, 11]]];
+          P.forEach(([g, t, t2, v, c, amp, off], i) => {
+            const px = 8 + i * 144;
+            let m = fdRect(px, 30, 136, 118, { rx: 8, fill: 'rgba(148,163,184,.06)', c, so: .85, sw: 1.4 }) + fdTxM(px + 68, 22, t, { s: 10, w: 800, c });
+            for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) for (let r = 0; r < 2; r++) {
+              const x = px + 26 + j * 42 + (k - 1) * 9 + (r ? 2.4 : -2.4), y = base[j] - 18 + off[k] + nz[j][k][r] * amp;
+              m += `<circle cx="${x}" cy="${y}" r="3.2" style="fill:${oc[k]};fill-opacity:.92;stroke:#0b1220;stroke-width:.5"/>`;
+            }
+            m += fdTxM(px + 68, 166, t2, { s: 8.5, w: 700 }) + fdTxM(px + 68, 180, v, { s: 10, w: 800, c });
+            o += pvdG(f, [g], m);
+          });
+          o += pvdG(f, ['p0', 'p1', 'p2'], fdTxM(8, 204, '가로: 부품 세 개, 세로: 측정값', { a: 'start', s: 8.5, w: 700, op: .85 }) + [['A', qaBl, 272], ['B', qaOk, 332], ['C', qaMid, 392]].map(([n, c, x]) => `<circle cx="${x}" cy="200.5" r="3.6" style="fill:${c}"/>` + fdTxM(x + 7, 204, '측정자 ' + n, { a: 'start', s: 8.5, w: 700 })).join(''));
+          return dgSvg('점 그림 읽기: ' + s.label, o, '0 0 440 214');
+        }
+      },
+      // ---------- Gauge R&R 6. 관리도와 Cpk로 번지는 영향 ----------
+      'qa-grr-link': {
+        title: '측정 흔들림이 관리도와 Cpk에 미치는 영향',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '같은 공정에 같은 작은 이상이 생겨도 측정이 흔들리면 관리도의 점이 더 퍼지고 한계가 넓어져 이상이 한계 안에 숨는다. Cpk도 실제보다 낮게 나온다.' },
+          { id: 'small', label: '측정이 안정적', focus: ['l'], desc: '점이 좁게 모이고 한계가 좁다. 마지막 세 점에 생긴 작은 쏠림이 한계 밖으로 드러난다. Cpk는 공정의 실제 능력에 가깝다.' },
+          { id: 'large', label: '측정이 흔들림', focus: ['r'], desc: '점이 더 퍼지고 한계도 넓어진다. 같은 쏠림이 한계 안에 남아 놓치기 쉽고, 측정이 튀는 날에는 공정이 멀쩡해도 점이 밖으로 나가는 헛된 경보가 늘어난다.' },
+          { id: 'cpk', label: 'Cpk', focus: ['k'], desc: '부품 변동 1.0, 규격 ±4.5이면 Cpk는 1.50이다. 측정 변동 0.5가 더해지면 전체 표준편차가 약 1.12가 되어 Cpk가 1.34로 낮아 보인다. 공정은 그대로다. 공정 중심이 규격 가운데에 있다고 본 예시다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const mk = (g, px, title, c, ucl, lcl, ys, lim, cp, cc, note) => {
+            let m = fdTxM(px + 100, 22, title, { s: 10, w: 800, c }) + fdRect(px, 30, 200, 100, { rx: 8, fill: 'rgba(148,163,184,.05)', c: '#94a3b8', so: .7, sw: 1.1 });
+            m += pvdL(`M${px + 6} 80 H${px + 194}`, { sw: 1, so: .5, dash: '3 3' }) + pvdL(`M${px + 6} ${ucl} H${px + 194}`, { c: qaBad, sw: 1.2, so: .75, dash: '5 3' }) + pvdL(`M${px + 6} ${lcl} H${px + 194}`, { c: qaBad, sw: 1.2, so: .75, dash: '5 3' });
+            m += fdTx(px + 192, ucl - 3, '한계', { a: 'end', s: 7.5, w: 700, c: qaBad });
+            const pts = ys.map((y, i) => [px + 14 + i * 15.6, y]);
+            m += pvdL('M' + pts.map(p => p.join(' ')).join(' L'), { c: '#94a3b8', sw: 1.2, so: .6 });
+            pts.forEach(([x, y]) => { const out = y < ucl || y > lcl; m += `<circle cx="${x}" cy="${y}" r="3.2" style="fill:${out ? qaBad : qaBl};stroke:#0b1220;stroke-width:.5"/>`; });
+            m += fdTxM(px + 100, 146, note, { s: 8.5, w: 700 });
+            const k = pvdG(f, [g, 'k'], fdRect(px + 20, 160, 160, 38, { rx: 8, fill: cc, c, so: .95, sw: 1.5 }) + fdTxM(px + 100, 176, cp, { s: 11, w: 800, c }) + fdTxM(px + 100, 190, g === 'l' ? '실제 능력에 가깝다' : '공정은 그대로인데 낮아 보인다', { s: 8.5, w: 700 }));
+            return pvdG(f, [g], m) + k;
+          };
+          o += mk('l', 10, '측정 흔들림 작음', qaOk, 62, 98, [84, 80, 86, 82, 78, 85, 81, 83, 79, 56, 54, 57], 0, 'Cpk 1.50', 'rgba(52,211,153,.1)', '작은 쏠림이 한계 밖으로 드러난다');
+          o += mk('r', 230, '측정 흔들림 큼', qaBad, 50, 110, [88, 68, 96, 72, 90, 100, 66, 92, 74, 60, 56, 64], 0, 'Cpk 1.34', 'rgba(251,146,60,.1)', '같은 쏠림이 한계 안에 숨는다');
+          o += pvdG(f, ['l', 'r', 'k'], fdTxM(220, 220, '같은 공정이라도 측정이 흔들리면 이상은 숨고 능력은 낮아 보인다', { s: 9.5, w: 700, op: .85 }));
+          return dgSvg('측정과 관리도: ' + s.label, o, '0 0 440 232');
+        }
+      },
+      // ---------- Excursion 1. 다섯 칸 흐름 ----------
+      'qa-exc-flow': {
+        title: 'Excursion 대응의 다섯 칸',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체 흐름', desc: '감지에서 시작해 Hold, 영향 범위, 처분을 지나 원인과 재발 방지로 이어진다. 원인을 몰라도 앞의 네 칸은 진행하고, 원인은 그 뒤에 파고든다.' },
+          { id: 's1', label: '감지', focus: ['s1'], desc: '관리도의 한계 이탈, 쏠림 규칙, 장비 알람처럼 평소와 다른 신호를 잡는다. 이때 시각과 값을 그대로 적는 것이 이후 모든 판단의 출발점이다.' },
+          { id: 's2', label: 'Hold', focus: ['s2'], desc: '의심되는 로트와 장비, 대기 로트를 이유와 시각을 적어 잡는다. 불량 판정이 아니라 확인이 끝날 때까지의 임시 정지다. 거는 것은 빠르게, 푸는 것은 근거를 보고 한다.' },
+          { id: 's3', label: '영향 범위', focus: ['s3'], desc: '마지막 정상 확인부터 감지까지의 로트, 같은 장비와 자재, 앞 공정까지 어디까지 퍼졌는지 좁힌다. 이분법으로 적은 측정으로 경계를 찾는다.' },
+          { id: 's4', label: '처분', focus: ['s4'], desc: '영향 받은 로트마다 통과, 재작업, 선별, 하향 사용, 폐기 중에서 정한다. 근거와 승인이 함께 남아야 한다.' },
+          { id: 's5', label: '재발 방지', focus: ['s5'], desc: '원인을 찾고 규칙을 고치고 감시를 보강한다. 이 칸은 로트 처리가 끝난 뒤에도 이어진다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const B = [['s1', '감지', ['평소와', '다른가?'], '시각 · 값', '#60a5fa'], ['s2', 'Hold', ['더 진행해도', '되나?'], '잡은 로트 · 장비', qaMid], ['s3', '영향 범위', ['어디까지', '퍼졌나?'], '의심 로트 목록', qaOk], ['s4', '처분', ['이 로트를', '어떻게 하나?'], '로트별 결정 · 승인', qaBad], ['s5', '재발 방지책', ['왜 났고', '다시 안 나게?'], '보고서 · 규칙', '#a78bfa']];
+          B.forEach(([g, t, q, r, c], i) => {
+            const x = 8 + i * 86.4;
+            let m = fdRect(x, 30, 78, 46, { rx: 8, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.6 }) + pvdNum(x + 12, 40, i + 1, c) + fdTxM(x + 39, 62, t, { s: 10.5, w: 800 });
+            m += fdTxM(x + 39, 96, q[0], { s: 9, w: 700 }) + fdTxM(x + 39, 108, q[1], { s: 9, w: 700 });
+            m += fdRect(x, 120, 78, 26, { rx: 6, fill: 'rgba(148,163,184,.06)', c, so: .6, sw: 1.1, dash: '3 3' }) + fdTxM(x + 39, 137, r, { s: 8.5, w: 700, op: .95 });
+            o += pvdG(f, [g], m);
+            if (i < 4) o += pvdG(f, [g, B[i + 1][0]], pvdL(`M${x + 78} 53 H${x + 82}`, { c, sw: 1.4, so: .8 }) + fdArr(x + 86, 53, 'r', c));
+          });
+          o += pvdG(f, ['s1', 's2', 's3', 's4'], pvdL('M8 156 V162 H346 V156', { c: qaOk, sw: 1.4, so: .8 }) + fdTxM(177, 178, '원인을 몰라도 진행한다', { s: 9.5, w: 800, c: qaOk }));
+          o += pvdG(f, ['s5'], pvdL('M354 156 V162 H432 V156', { c: '#a78bfa', sw: 1.4, so: .8 }) + fdTxM(393, 178, '원인이 나온 뒤', { s: 9.5, w: 800, c: '#a78bfa' }));
+          return dgSvg('Excursion 대응 흐름: ' + s.label, o, '0 0 440 192');
+        }
+      },
+      // ---------- Excursion 2. 잡는 비용과 놓치는 비용 ----------
+      'qa-exc-cost': {
+        title: '일찍 잡을수록 손실이 작은 이유',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '웨이퍼는 공정을 지날수록 쌓인 가치가 커지고, 되돌리거나 가려낼 길은 줄어든다. 그래서 의심되면 먼저 잡는 것이 원칙이다.' },
+          { id: 'early', label: '앞에서 잡으면', focus: ['early'], desc: '앞 공정에서 잡으면 쌓인 가치가 작고 재작업이나 선별 같은 선택지가 남아 있다. 문제가 없어 풀어도 몇 시간의 지연이 남을 뿐이다.' },
+          { id: 'late', label: '뒤에서 놓치면', focus: ['late'], desc: '뒤 공정으로 넘어간 뒤에는 투입한 비용이 크고, 한 번 하면 되돌릴 수 없는 공정을 지나 폐기 말고 길이 없는 경우가 많다. 손실이 몇 배가 된다.' },
+          { id: 'path', label: '남은 선택지', focus: ['path'], desc: '앞쪽에서는 되돌리거나 가려낼 수 있고, 중간에서는 가려내는 정도만 가능하며, 뒤쪽에서는 폐기뿐인 경우가 많다. 구간의 구분은 공정과 회사 규정에 따라 달라진다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdG(f, ['early', 'late', 'path'], pvdL('M40 30 V170 H424', { sw: 1.5, so: .7 }) + fdTx(8, 24, '쌓인 가치 ↑', { a: 'start', s: 8.5, w: 700, op: .85 }) + fdTx(424, 198, '공정 진행 →', { a: 'end', s: 8.5, w: 700, op: .85 }));
+          const H = [18, 28, 42, 62, 90, 126], C = [qaOk, qaOk, qaMid, qaMid, qaBad, qaBad], G = [['early', 'path'], ['early', 'path'], ['path'], ['path'], ['late', 'path'], ['late', 'path']];
+          H.forEach((h, i) => { const x = 52 + i * 62; o += pvdG(f, G[i], fdRect(x, 170 - h, 40, h, { rx: 3, fill: C[i] === qaOk ? 'rgba(52,211,153,.35)' : C[i] === qaMid ? 'rgba(251,191,36,.35)' : 'rgba(251,146,60,.4)', c: C[i], so: .95, sw: 1.3 })); });
+          [[0, '앞 공정'], [2, '중간 공정'], [4, '뒤 공정'], [5, '출하 뒤']].forEach(([i, t]) => { o += pvdG(f, G[i], fdTxM(72 + i * 62, 184, t, { s: 8.5, w: 700 })); });
+          o += pvdG(f, ['early'], fdTxM(128, 98, '여기서 잡으면', { s: 9.5, w: 800, c: qaOk }) + fdTxM(128, 110, '몇 시간 지연뿐', { s: 9, w: 700 }) + pvdL('M128 116 V138', { c: qaOk, sw: 1.4, so: .8 }) + fdArr(128, 140, 'd', qaOk));
+          o += pvdG(f, ['late'], fdTxM(330, 24, '여기서 놓치면', { s: 9.5, w: 800, c: qaBad }) + fdTxM(330, 36, '손실이 몇 배', { s: 9, w: 700 }) + pvdL('M382 30 V38', { c: qaBad, sw: 1.4, so: .8 }) + fdArr(382, 42, 'd', qaBad));
+          [[0, 1, qaOk, '되돌릴 길이 많다'], [2, 3, qaMid, '가려내기 위주'], [4, 5, qaBad, '대부분 폐기뿐']].forEach(([a, b, c, t]) => {
+            const x = 52 + a * 62, w = (b - a) * 62 + 40;
+            o += pvdG(f, ['path'], fdRect(x, 208, w, 20, { rx: 6, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.4 }) + fdTxM(x + w / 2, 222, t, { s: 9, w: 800, c }));
+          });
+          return dgSvg('잡는 시점과 손실: ' + s.label, o, '0 0 440 238');
+        }
+      },
+      // ---------- Excursion 3. 영향 범위 ----------
+      'qa-exc-scope': {
+        title: '영향 범위: 마지막 정상 확인부터 감지까지',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '이상은 시작된 순간이 아니라 감지된 순간에 알려진다. 그래서 마지막 정상 확인 이전은 영향권 밖, 그 뒤부터 감지까지는 전부 의심, 감지 이후는 보류로 나눈다.' },
+          { id: 'ok', label: '정상 확인 이전', focus: ['ok'], desc: '이미 측정이나 검사로 정상이 확인된 로트다. 영향권 밖이다.' },
+          { id: 'sus', label: '전부 의심', focus: ['sus'], desc: '이상이 언제 시작되었는지 모르니 마지막 정상 확인과 감지 사이의 로트는 모두 의심한다. 이 구간이 길수록 의심 로트가 많아진다.' },
+          { id: 'hold', label: '감지 이후', focus: ['hold'], desc: '처리 중이거나 대기 중인 로트는 이 장비에서 더 진행하지 않고 보류한다.' },
+          { id: 'side', label: '같은 조건 확인', focus: ['side'], desc: '시간만 보지 않는다. 같은 약액이나 가스, 같은 부품을 쓴 다른 장비의 로트, 같은 레시피와 앞 공정의 로트도 범위에 들 수 있다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, A = ['ok', 'sus', 'hold', 'side'];
+          let o = fdDefs();
+          o += pvdG(f, A, pvdL('M24 20 H404', { sw: 1.4, so: .6 }) + fdArr(412, 20, 'r') + fdTx(24, 14, '시간', { a: 'start', s: 8.5, w: 700, op: .85 }));
+          for (let i = 0; i < 14; i++) {
+            const x = 24 + i * 28, g = i < 3 ? 'ok' : i < 12 ? 'sus' : 'hold', c = i < 3 ? qaOk : i < 12 ? qaMid : qaBad;
+            o += pvdG(f, [g], fdRect(x, 66, 26, 34, { rx: 5, fill: i < 3 ? 'rgba(52,211,153,.22)' : i < 12 ? 'rgba(251,191,36,.2)' : 'rgba(251,146,60,.25)', c, so: .95, sw: 1.3 }) + fdTx(x + 13, 87, String(i + 1), { s: 9, w: 800 }));
+          }
+          o += pvdG(f, ['ok', 'sus'], pvdL('M107 46 V106', { c: qaOk, sw: 1.6, so: .9, dash: '4 3' }) + fdTxM(107, 42, '마지막 정상 확인', { s: 9, w: 800, c: qaOk }));
+          o += pvdG(f, ['sus', 'hold'], pvdL('M359 46 V106', { c: qaBad, sw: 1.6, so: .9, dash: '4 3' }) + fdTxM(359, 42, '이상 감지', { s: 9, w: 800, c: qaBad }));
+          o += pvdG(f, ['ok'], pvdL('M24 108 V112 H104 V108', { c: qaOk, sw: 1.3, so: .8 }) + fdTxM(64, 126, '영향권 밖', { s: 9.5, w: 800, c: qaOk }));
+          o += pvdG(f, ['sus'], pvdL('M110 108 V112 H356 V108', { c: qaMid, sw: 1.3, so: .8 }) + fdTxM(233, 126, '전부 의심: 측정으로 확인', { s: 9.5, w: 800, c: qaMid }));
+          o += pvdG(f, ['hold'], pvdL('M362 108 V112 H414 V108', { c: qaBad, sw: 1.3, so: .8 }) + fdTxM(388, 126, '보류', { s: 9.5, w: 800, c: qaBad }));
+          o += pvdG(f, ['side'], fdTxM(24, 156, '같은 자재 · 레시피를 쓴 다른 장비', { a: 'start', s: 9.5, w: 800, c: qaBl }));
+          for (let i = 0; i < 5; i++) { const x = 108 + i * 28; o += pvdG(f, ['side'], fdRect(x, 164, 26, 30, { rx: 5, fill: 'rgba(96,165,250,.08)', c: qaBl, so: .85, sw: 1.2, dash: '3 3' }) + fdTx(x + 13, 183, '?', { s: 10, w: 800, c: qaBl })); }
+          o += pvdG(f, ['side'], fdTxM(262, 183, '함께 확인한다', { a: 'start', s: 9, w: 700 }));
+          o += pvdG(f, A, fdTxM(220, 220, '마지막 정상 확인이 가까울수록 의심할 로트가 줄어든다', { s: 9.5, w: 700, op: .85 }));
+          return dgSvg('영향 범위: ' + s.label, o, '0 0 440 230');
+        }
+      },
+      // ---------- Excursion 4. 이분법 ----------
+      'qa-exc-bisect': {
+        title: '이분법으로 이상의 시작을 찾는다',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '의심 구간 열두 개 로트를 모두 재지 않고, 가운데를 재서 정상이면 뒤쪽 절반으로, 이상이면 앞쪽 절반으로 좁혀 간다. 이 예에서는 세 번의 측정으로 9번부터 이상임을 알아냈다.' },
+          { id: 's1', label: '첫 번째', focus: ['r1'], desc: '열두 개의 가운데인 6번을 잰다. 정상이다. 이상은 6번보다 뒤에서 시작되었으니 7번부터 12번까지로 좁힌다.' },
+          { id: 's2', label: '두 번째', focus: ['r2'], desc: '남은 7번부터 12번의 가운데인 9번을 잰다. 이상이다. 시작은 9번이거나 그 앞이니 7번부터 9번까지로 좁힌다.' },
+          { id: 's3', label: '세 번째', focus: ['r3'], desc: '8번을 잰다. 정상이다. 따라서 이상은 9번부터 시작되었다. 7번은 8번이 정상이므로 정상으로 본다.' },
+          { id: 'done', label: '결과', focus: ['r4'], desc: '1번부터 8번은 정상으로 해제하고 9번부터 12번은 처분 대상으로 모은다. 단, 이상이 한 번 시작되면 계속된다는 전제가 있어서, 나왔다 들어갔다 하는 이상이면 사이 로트를 더 확인한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const R = [['r1', '첫 번째', '6번 재기', 1, 12, 6, '정상'], ['r2', '두 번째', '9번 재기', 7, 12, 9, '이상'], ['r3', '세 번째', '8번 재기', 7, 9, 8, '정상'], ['r4', '결과', '경계 확인', 0, 0, 0, '']];
+          R.forEach(([g, t, sub, a, b, m, res], ri) => {
+            const y = 14 + ri * 46;
+            let q = fdTxM(8, y + 12, t, { a: 'start', s: 10, w: 800 }) + fdTxM(8, y + 25, sub, { a: 'start', s: 8.5, w: 700, op: .85 });
+            for (let i = 1; i <= 12; i++) {
+              const x = 104 + (i - 1) * 26;
+              if (ri < 3) {
+                const inR = i >= a && i <= b, isM = i === m, c = isM ? (res === '정상' ? qaOk : qaBad) : qaMid;
+                q += fdRect(x, y, 24, 28, { rx: 5, fill: isM ? (res === '정상' ? 'rgba(52,211,153,.4)' : 'rgba(251,146,60,.45)') : inR ? 'rgba(251,191,36,.18)' : 'none', c: isM ? c : inR ? qaMid : '#94a3b8', so: inR ? .95 : .35, sw: isM ? 2 : 1.2, dash: inR ? '' : '3 3' }) + fdTx(x + 12, y + 18, isM ? '◆' : String(i), { s: isM ? 10 : 8.5, w: 800, op: inR ? 1 : .45 });
+              } else {
+                const bad = i >= 9;
+                q += fdRect(x, y, 24, 28, { rx: 5, fill: bad ? 'rgba(251,146,60,.35)' : 'rgba(52,211,153,.3)', c: bad ? qaBad : qaOk, so: .95, sw: 1.3 }) + fdTx(x + 12, y + 18, String(i), { s: 8.5, w: 800 });
+              }
+            }
+            if (ri < 3) q += fdTxM(104 + (m - 1) * 26 + 12, y + 40, m + '번 → ' + res, { s: 8.5, w: 800, c: res === '정상' ? qaOk : qaBad });
+            else q += fdTxM(104 + 4 * 26, y + 40, '1~8번 해제', { s: 8.5, w: 800, c: qaOk }) + fdTxM(104 + 10 * 26, y + 40, '9번부터 처분 대상', { s: 8.5, w: 800, c: qaBad });
+            o += pvdG(f, [g], q);
+          });
+          return dgSvg('이분법: ' + s.label, o, '0 0 440 204');
+        }
+      },
+      // ---------- Excursion 5. 처분 ----------
+      'qa-exc-dispo': {
+        title: '처분을 정하는 질문 순서',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '규격 안인지, 되돌릴 수 있는지, 일부는 괜찮은지, 쓸 곳이 있는지를 차례로 물어 통과, 재작업, 선별, 하향 사용, 폐기로 나눈다. 처분과 해제는 정해진 승인 절차를 따른다.' },
+          { id: 'pass', label: '통과', focus: ['q1'], desc: '측정 결과가 규격 안이고 근거가 충분하면 그대로 진행한다. 이상이 감지되었다고 모두 불량인 것은 아니다. 근거가 약하면 뒤 공정에서 문제가 돌아온다.' },
+          { id: 'rework', label: '재작업', focus: ['q2'], desc: '규격을 벗어났지만 되돌릴 수 있는 공정이면 다시 처리한다. 감광막을 벗겨 다시 입히는 포토가 흔한 예다. 어떤 공정이 가능한지는 회사 규정에 정해져 있고, 재작업 자체가 새 불량을 만들 수 있다.' },
+          { id: 'sort', label: '선별', focus: ['q3'], desc: '되돌릴 수 없지만 로트 안에서 일부만 영향 받았다면 웨이퍼나 칩 단위로 재서 좋은 것만 살린다. 측정 비용과 시간이 든다.' },
+          { id: 'down', label: '하향 사용', focus: ['q4'], desc: '규격 밖이지만 쓸 수 있는 낮은 등급이나 다른 용도가 있으면 그쪽으로 돌린다. 고객 합의가 필요한 경우가 많다.' },
+          { id: 'scrap', label: '폐기', focus: ['q5'], desc: '되돌릴 수 없고 쓸 곳도 없을 때의 마지막 선택이다. 비용이 가장 크기 때문에 앞의 질문을 모두 거친 뒤에 정한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const Q = [['q1', '규격 안인가?', '통과', '그대로 진행', qaOk], ['q2', '되돌릴 수 있나?', '재작업', '다시 처리', qaBl], ['q3', '일부는 괜찮은가?', '선별', '좋은 것만 진행', qaMid], ['q4', '쓸 곳이 있나?', '하향 사용', '낮은 등급 · 다른 용도', '#a78bfa']];
+          Q.forEach(([g, q, t, sub, c], i) => {
+            const y = 14 + i * 56;
+            o += pvdG(f, [g], fdRect(14, y, 170, 34, { rx: 8, fill: 'rgba(148,163,184,.1)', c: '#94a3b8', so: .9, sw: 1.4 }) + pvdNum(30, y + 17, i + 1, c) + fdTxM(112, y + 21, q, { s: 10.5, w: 800 }));
+            o += pvdG(f, [g], pvdL(`M184 ${y + 17} H258`, { c, sw: 1.5, so: .85 }) + fdArr(262, y + 17, 'r', c) + fdTxM(222, y + 12, '예', { s: 9, w: 800, c }) + fdRect(264, y, 162, 34, { rx: 8, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + fdTxM(345, y + 15, t, { s: 10.5, w: 800, c }) + fdTxM(345, y + 28, sub, { s: 8.5, w: 700, op: .9 }));
+            if (i > 0) o += pvdG(f, [g], pvdL(`M99 ${y - 22} V${y - 8}`, { sw: 1.4, so: .65 }) + fdArr(99, y - 2, 'd') + fdTxM(108, y - 10, '아니오', { a: 'start', s: 8.5, w: 700, op: .9 }));
+          });
+          o += pvdG(f, ['q5'], pvdL('M99 216 V232', { c: qaBad, sw: 1.4, so: .8 }) + fdArr(99, 238, 'd', qaBad) + fdTxM(108, 230, '아니오', { a: 'start', s: 8.5, w: 700, op: .9 }) + fdRect(14, 238, 170, 34, { rx: 8, fill: 'rgba(251,146,60,.14)', c: qaBad, so: .95, sw: 1.7 }) + fdTxM(99, 253, '폐기', { s: 10.5, w: 800, c: qaBad }) + fdTxM(99, 266, '되돌릴 수 없고 쓸 곳도 없다', { s: 8.5, w: 700 }));
+          o += pvdG(f, ['q1', 'q2', 'q3', 'q4', 'q5'], fdRect(264, 238, 162, 34, { rx: 8, fill: 'rgba(251,191,36,.08)', c: qaMid, so: .8, sw: 1.3, dash: '4 3' }) + fdTxM(345, 253, '처분과 해제는 승인 절차를 따른다', { s: 9, w: 800, c: qaMid }) + fdTxM(345, 266, '근거와 승인자를 함께 남긴다', { s: 8.5, w: 700 }));
+          return dgSvg('처분 질문 순서: ' + s.label, o, '0 0 440 284');
+        }
+      },
+      // ---------- Excursion 6. 재발 방지 고리 ----------
+      'qa-exc-loop': {
+        title: '처분 뒤의 고리: 원인, 규칙, 감시',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '처분이 끝나면 원인을 찾고, 규칙을 고치고, 감시를 보강한다. 고친 규칙과 감시가 다음 번 감지를 더 빠르게 만들어 범위가 작아진다.' },
+          { id: 'cause', label: '원인 찾기', focus: ['a'], desc: '5-Why 같은 방법으로 근본 원인까지 내려간다. 이 일은 로트 처리가 끝난 뒤에도 이어질 수 있다.' },
+          { id: 'rule', label: '규칙 고치기', focus: ['b'], desc: '부품을 바꾼 뒤의 확인, 조건을 바꿀 때의 절차처럼 같은 일이 나지 않도록 OCAP과 작업 지침을 바꾼다.' },
+          { id: 'watch', label: '감시 보강', focus: ['c'], desc: '감지가 늦었다면 관리도 규칙, 측정 주기, 알람 조건을 고친다. 마지막 정상 확인이 가까워지면 다음 번 영향 범위도 줄어든다.' },
+          { id: 'fast', label: '더 빨리 감지', focus: ['d'], desc: '고리를 한 바퀴 돌 때마다 같은 일이 더 빨리 잡히고 영향 로트가 줄어든다. 같은 일이 계속 나는 현장과 줄어드는 현장의 차이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null, A = ['a', 'b', 'c', 'd'];
+          let o = fdDefs();
+          o += pvdG(f, A, fdRect(20, 4, 170, 22, { rx: 11, fill: 'rgba(148,163,184,.12)', c: '#94a3b8', so: .9, sw: 1.3 }) + fdTxM(105, 19, '처분 끝', { s: 10, w: 800 }) + pvdL('M105 26 V36', { sw: 1.4, so: .7 }) + fdArr(105, 40, 'd'));
+          const N = [['a', 20, 44, '원인 찾기', '5-Why로 근본 원인까지', qaBl], ['b', 250, 44, '규칙 고치기', 'OCAP · 작업 지침 개정', qaOk], ['c', 250, 144, '감시 보강', '관리도 규칙 · 측정 주기', qaMid], ['d', 20, 144, '더 빨리 감지', '마지막 정상 확인이 가까워진다', qaBad]];
+          N.forEach(([g, x, y, t, sub, c], i) => { o += pvdG(f, [g], fdRect(x, y, 170, 54, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + pvdNum(x + 16, y + 16, i + 1, c) + fdTxM(x + 98, y + 24, t, { s: 11, w: 800, c }) + fdTxM(x + 85, y + 43, sub, { s: 8.5, w: 700 })); });
+          o += pvdG(f, ['a', 'b'], pvdL('M190 71 H244', { c: qaBl, sw: 1.6, so: .85 }) + fdArr(248, 71, 'r', qaBl));
+          o += pvdG(f, ['b', 'c'], pvdL('M335 98 V138', { c: qaOk, sw: 1.6, so: .85 }) + fdArr(335, 142, 'd', qaOk));
+          o += pvdG(f, ['c', 'd'], pvdL('M250 171 H196', { c: qaMid, sw: 1.6, so: .85 }) + fdArr(192, 171, 'l', qaMid));
+          o += pvdG(f, ['d', 'a'], pvdL('M105 144 V104', { c: qaBad, sw: 1.6, so: .85 }) + fdArr(105, 100, 'u', qaBad));
+          o += pvdG(f, A, fdTxM(220, 224, '한 바퀴를 돌 때마다 대응이 빨라지고 범위가 작아진다', { s: 9.5, w: 700, op: .85 }));
+          return dgSvg('재발 방지 고리: ' + s.label, o, '0 0 440 236');
+        }
+      },
+    });
+
+    // ===== 분석·품질 직무 > "공통점 분석: 어느 장비가 범인인가" 글용 그림 =====
+    Object.assign(DIAGRAMS, {
+      // ---------- 공통점 1. 이력 ----------
+      'qa-com-hist': {
+        title: '로트가 지나온 길의 이력',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '시스템은 로트가 단계를 지날 때마다 어느 장비의 어느 챔버를 지났는지 기록한다. 불량 로트와 정상 로트의 길을 나란히 놓으면 다른 곳이 보인다.' },
+          { id: 'path', label: '한 로트의 길', focus: ['path'], desc: '불량 로트 하나가 포토, 식각, 증착, CMP, 세정을 지나온 길이다. 단계마다 장비 이름과 챔버 번호가 붙는다.' },
+          { id: 'rec', label: '단계의 기록', focus: ['rec'], desc: '한 단계에는 장비와 챔버뿐 아니라 레시피, 들어간 시각과 나온 시각, 쓴 자재의 묶음 번호가 함께 남는다. 정비 날짜와 맞춰 보거나 같은 자재를 쓴 로트를 찾을 때 쓴다.' },
+          { id: 'cmp', label: '정상 로트와 견주기', focus: ['cmp'], desc: '정상 로트의 길을 나란히 놓으면 대부분 같은데 식각 단계의 챔버만 다르다. 이렇게 길이 갈라지는 곳이 공통점 분석의 단서다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const S = [['포토', '스캐너 S1'], ['식각', 'E · 챔버 2'], ['증착', 'D · 챔버 1'], ['CMP', '3호기'], ['세정', 'W1 벤치']];
+          const bx = (i) => 6 + i * 88;
+          let a = fdTxM(8, 14, '불량 로트 L-07의 길', { a: 'start', s: 10, w: 800 });
+          S.forEach(([n, d], i) => {
+            const hot = i === 1;
+            a += fdRect(bx(i), 22, 76, 44, { rx: 8, fill: hot ? 'rgba(251,146,60,.14)' : 'rgba(148,163,184,.1)', c: hot ? qaBad : '#94a3b8', so: hot ? .95 : .6, sw: hot ? 1.8 : 1.2 }) + fdTxM(bx(i) + 38, 38, n, { s: 10, w: 800, c: hot ? qaBad : undefined }) + fdTxM(bx(i) + 38, 55, d, { s: 8.5, w: 700, op: .9 });
+            if (i < 4) a += pvdL(`M${bx(i) + 76} 44 H${bx(i + 1)}`, { sw: 1.3, so: .6 }) + fdArr(bx(i + 1), 44, 'r');
+          });
+          o += pvdG(f, ['path'], a);
+          let r = pvdL('M126 66 V82', { c: qaBad, sw: 1.4, so: .75 }) + fdArr(126, 84, 'd', qaBad);
+          r += fdRect(34, 86, 316, 70, { rx: 8, fill: 'rgba(251,146,60,.07)', c: qaBad, so: .8, sw: 1.4, dash: '4 3' });
+          r += fdTxM(46, 102, '식각 단계의 기록', { a: 'start', s: 9.5, w: 800, c: qaBad });
+          [['장비 · 챔버', 'E · 챔버 2'], ['레시피', 'R-21'], ['시각', '14:20 ~ 15:05'], ['자재 묶음', '약액 B-88']].forEach(([k, v], i) => {
+            const x = i % 2 ? 196 : 46, y = 118 + Math.floor(i / 2) * 22;
+            r += fdTxM(x, y, k, { a: 'start', s: 8.5, w: 700, op: .75 }) + fdTxM(x, y + 11, v, { a: 'start', s: 9.5, w: 800 });
+          });
+          o += pvdG(f, ['rec'], r);
+          let c = fdTxM(8, 176, '정상 로트 L-12의 길', { a: 'start', s: 10, w: 800 });
+          S.forEach(([n, d], i) => {
+            const hot = i === 1, dd = hot ? 'E · 챔버 1' : d;
+            c += fdRect(bx(i), 184, 76, 40, { rx: 8, fill: hot ? 'rgba(52,211,153,.14)' : 'none', c: hot ? qaOk : '#94a3b8', so: hot ? .95 : .4, sw: hot ? 1.8 : 1.1, dash: hot ? '' : '3 3' }) + fdTxM(bx(i) + 38, 200, n, { s: 10, w: 800, c: hot ? qaOk : undefined, op: hot ? 1 : .6 }) + fdTxM(bx(i) + 38, 215, dd, { s: 8.5, w: 700, c: hot ? qaOk : undefined, op: hot ? 1 : .6 });
+          });
+          c += fdTxM(220, 240, '길은 같은데 식각 챔버만 다르다', { s: 9.5, w: 800 });
+          o += pvdG(f, ['cmp'], c);
+          return dgSvg('이력: ' + s.label, o, '0 0 440 248');
+        }
+      },
+      // ---------- 공통점 2. 격자 ----------
+      'qa-com-matrix': {
+        title: '불량 로트와 정상 로트의 격자',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '가로는 장비와 챔버, 세로는 로트이고, 로트가 그 장비를 지났으면 칸을 칠한다. 불량 로트 줄에서는 거의 다 칠해졌는데 정상 로트 줄에서는 듬성듬성한 열이 의심 대상이다.' },
+          { id: 'bad', label: '불량 로트', focus: ['bad'], desc: '불량 로트 다섯 개 중 네 개가 식각 E의 챔버 2를 지났다. 한 개는 챔버 1을 지났으므로 예외도 있다.' },
+          { id: 'good', label: '정상 로트', focus: ['good'], desc: '정상 로트 다섯 개 중 챔버 2를 지난 것은 한 개뿐이다. 나머지는 챔버 1을 지났다.' },
+          { id: 'key', label: '겹치는 열', focus: ['key', 'bad', 'good'], desc: '불량 쪽은 거의 다 칠해지고 정상 쪽은 듬성듬성한 열이 챔버 2다. 불량과 정상을 가르는 열이므로 가장 먼저 의심한다.' },
+          { id: 'all2', label: '모두 지나는 열', focus: ['full', 'bad', 'good'], desc: '노광 스캐너 열은 모든 줄이 칠해져 있다. 모든 로트가 지나는 장비는 불량과 정상을 가르지 못하므로 후보에서 힘이 없다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const C = ['식각 E-1', '식각 E-2', 'CMP 3', '세정 W1', '스캐너'], X = (i) => 80 + i * 70;
+          const B = [[0, 1, 1, 1, 1], [0, 1, 0, 1, 1], [0, 1, 1, 0, 1], [0, 1, 1, 1, 1], [1, 0, 0, 1, 1]];
+          const G = [[1, 0, 0, 1, 1], [1, 0, 1, 0, 1], [0, 1, 0, 1, 1], [1, 0, 0, 0, 1], [1, 0, 1, 1, 1]];
+          let h = '';
+          C.forEach((c, i) => { h += fdTxM(X(i) + 31, 32, c, { s: 9, w: 800 }); });
+          o += pvdG(f, ['bad', 'good', 'key', 'full'], h);
+          const rows = (data, y0, nm, col, grp) => {
+            let q = '';
+            data.forEach((row, ri) => {
+              const y = y0 + ri * 25;
+              q += fdTxM(10, y + 15, nm + (ri + 1), { a: 'start', s: 9, w: 800, c: col });
+              row.forEach((v, ci) => { q += fdRect(X(ci), y, 62, 21, { rx: 4, fill: v ? (col === qaBad ? 'rgba(251,146,60,.4)' : 'rgba(52,211,153,.35)') : 'none', c: v ? col : '#94a3b8', so: v ? .9 : .3, sw: 1.1, dash: v ? '' : '3 3' }); });
+            });
+            return pvdG(f, [grp], q);
+          };
+          o += fdTxM(10, 52, '불량 로트', { a: 'start', s: 9.5, w: 800, c: qaBad }) ;
+          o += rows(B, 58, '불량', qaBad, 'bad');
+          o += fdTxM(10, 200, '정상 로트', { a: 'start', s: 9.5, w: 800, c: qaOk });
+          o += rows(G, 206, '정상', qaOk, 'good');
+          o += pvdG(f, ['key'], fdRect(X(1) - 4, 38, 70, 296, { rx: 8, fill: 'none', c: qaMid, so: 1, sw: 2.2 }));
+          o += pvdG(f, ['full'], fdRect(X(4) - 4, 38, 70, 296, { rx: 8, fill: 'none', c: qaBl, so: 1, sw: 2.2 }));
+          o += fdTxM(X(1) + 31, 350, '불량 4/5 대 정상 1/5', { s: 9, w: 800, c: qaMid });
+          o += fdTxM(X(4) + 31, 350, '5/5 대 5/5', { s: 9, w: 800, c: qaBl });
+          return dgSvg('격자: ' + s.label, o, '0 0 440 362');
+        }
+      },
+      // ---------- 공통점 3. 비율 ----------
+      'qa-com-rate': {
+        title: '불량 로트와 정상 로트가 지난 비율',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '장비마다 불량 로트 중 그 장비를 지난 비율과 정상 로트 중 지난 비율을 나란히 놓는다. 불량 쪽만 높은 것이 아니라 두 막대의 차이가 큰 것이 단서다.' },
+          { id: 'e2', label: '식각 챔버 2', focus: ['e2'], desc: '불량 로트의 83%가 지났고 정상 로트는 32%만 지났다. 차이가 51%p로 가장 크다. 가장 먼저 의심한다.' },
+          { id: 'c3', label: 'CMP 3호기', focus: ['c3'], desc: '불량 67%, 정상 36%로 차이가 31%p다. 차이는 있지만 챔버 2와 같이 다녔을 수 있어 따로 떼어 확인해야 한다.' },
+          { id: 'w1', label: '세정 W1', focus: ['w1'], desc: '불량 50%, 정상 46%로 거의 같다. 이 장비는 불량을 설명하기 어렵다.' },
+          { id: 'sc', label: '모두 지나는 장비', focus: ['sc'], desc: '노광 스캐너는 불량도 정상도 100%가 지난다. 모든 로트가 지나므로 구별할 정보가 없다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += fdRect(8, 8, 10, 10, { rx: 2, fill: 'rgba(251,146,60,.5)', c: qaBad, so: .9, sw: 1 }) + fdTxM(24, 17, '불량 로트 중 지난 비율', { a: 'start', s: 9, w: 700 }) + fdRect(176, 8, 10, 10, { rx: 2, fill: 'rgba(96,165,250,.5)', c: qaBl, so: .9, sw: 1 }) + fdTxM(192, 17, '정상 로트 중 지난 비율', { a: 'start', s: 9, w: 700 });
+          const R = [['e2', '식각 E-2', 83, 32, 51, qaBad], ['c3', 'CMP 3호기', 67, 36, 31, qaMid], ['w1', '세정 W1', 50, 46, 4, qaOk], ['sc', '노광 스캐너', 100, 100, 0, qaBl]];
+          R.forEach(([g, nm, b, gd, gap, col], i) => {
+            const y = 32 + i * 52, W = 2.2;
+            let q = fdTxM(8, y + 22, nm, { a: 'start', s: 10, w: 800 });
+            q += fdRect(104, y + 2, b * W, 18, { rx: 4, fill: 'rgba(251,146,60,.4)', c: qaBad, so: .9, sw: 1.2 }) + fdTxM(104 + b * W + 5, y + 15, b + '%', { a: 'start', s: 9, w: 800 });
+            q += fdRect(104, y + 24, gd * W, 18, { rx: 4, fill: 'rgba(96,165,250,.4)', c: qaBl, so: .9, sw: 1.2 }) + fdTxM(104 + gd * W + 5, y + 37, gd + '%', { a: 'start', s: 9, w: 800 });
+            q += fdTxM(436, y + 26, '차이 ' + gap + '%p', { a: 'end', s: 9.5, w: 800, c: col });
+            o += pvdG(f, [g], q);
+          });
+          return dgSvg('비율: ' + s.label, o, '0 0 440 246');
+        }
+      },
+      // ---------- 공통점 4. 우연 ----------
+      'qa-com-chance': {
+        title: '우연히 겹쳐 보이는 두 가지 경우',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '개수가 적을 때와 후보가 많을 때는 아무 원인이 없어도 한 장비에 몰려 보일 수 있다. 그래서 가장 튀는 장비도 한 번 더 확인한다.' },
+          { id: 'few', label: '적은 개수', focus: ['few'], desc: '불량 로트가 세 개뿐이고 모두 같은 장비를 지났다. 그 장비를 전체의 60%가 지난다면, 세 로트가 모두 거기를 지날 확률이 0.6을 세 번 곱한 약 22%다. 다섯 번에 한 번은 원인 없이도 생긴다.' },
+          { id: 'many', label: '많은 후보', focus: ['many'], desc: '장비와 챔버 후보가 백 개이면, 원인이 하나도 없어도 열 번에 한 번쯤 나올 차이는 열 개 정도 저절로 나온다. 가장 튀어나온 열이라도 우연과 구별해야 한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          let a = fdTxM(110, 20, '불량 로트가 세 개뿐일 때', { s: 10.5, w: 800 });
+          ['L1', 'L2', 'L3'].forEach((n, i) => { const x = 20 + i * 62; a += fdRect(x, 34, 52, 30, { rx: 6, fill: 'rgba(251,146,60,.2)', c: qaBad, so: .9, sw: 1.4 }) + fdTxM(x + 26, 48, n, { s: 10, w: 800 }) + fdTxM(x + 26, 59, '장비 X', { s: 8, w: 700, op: .85 }); });
+          a += fdTxM(110, 84, '장비 X는 전체 로트의 60%가 지난다', { s: 9, w: 700 });
+          a += fdTxM(110, 106, '0.6 × 0.6 × 0.6 ≒ 22%', { s: 12, w: 800, c: qaMid });
+          for (let i = 0; i < 5; i++) a += fdRect(34 + i * 38, 122, 30, 22, { rx: 5, fill: i === 0 ? 'rgba(251,191,36,.5)' : 'none', c: qaMid, so: i === 0 ? 1 : .45, sw: 1.3, dash: i === 0 ? '' : '3 3' });
+          a += fdTxM(110, 164, '다섯 번에 한 번은 원인 없이도', { s: 9.5, w: 800 }) + fdTxM(110, 178, '모두 같은 장비에 몰린다', { s: 9.5, w: 800 });
+          o += pvdG(f, ['few'], a);
+          let b = fdTxM(330, 20, '후보가 백 개일 때', { s: 10.5, w: 800 });
+          const HOT = new Set([3, 17, 24, 38, 46, 52, 67, 71, 83, 96]);
+          for (let i = 0; i < 100; i++) { const x = 258 + (i % 10) * 14, y = 32 + Math.floor(i / 10) * 14, hot = HOT.has(i); b += fdRect(x, y, 11, 11, { rx: 3, fill: hot ? 'rgba(251,146,60,.6)' : 'rgba(148,163,184,.15)', c: hot ? qaBad : '#94a3b8', so: hot ? .95 : .3, sw: 1 }); }
+          b += fdTxM(330, 184, '원인이 없어도 열 개쯤 수상해 보인다', { s: 9.5, w: 800 });
+          o += pvdG(f, ['many'], b);
+          o += pvdL('M220 24 V176', { sw: 1.2, so: .25, dash: '3 3' });
+          o += fdTxM(220, 214, '그래서 가장 튀는 열도 우연 확률과 다른 근거로 한 번 더 확인한다', { s: 9.5, w: 800 });
+          return dgSvg('우연: ' + s.label, o, '0 0 440 226');
+        }
+      },
+      // ---------- 공통점 5. 동행 떼어 내기 ----------
+      'qa-com-split': {
+        title: '같이 다니는 장비 떼어 내기',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '식각 챔버 2와 CMP 3호기가 늘 같이 다녀서 둘 다 의심스러워 보인다. 한쪽을 고정하고 다른 쪽을 비교하면 누가 진짜인지 가려진다.' },
+          { id: 'r1', label: '챔버 2를 지난 줄', focus: ['r1'], desc: '챔버 2를 지난 로트만 보면 CMP 3호기를 지났든 안 지났든 불량 비율이 거의 같다(54%와 50%). CMP 3호기는 차이를 만들지 못한다.' },
+          { id: 'r2', label: '지나지 않은 줄', focus: ['r2'], desc: '챔버 2를 지나지 않은 로트는 불량이 드물다(20%와 6%). 로트 수가 5개와 16개라 이 차이는 우연일 수 있다.' },
+          { id: 'mg', label: '겉보기와 고정 뒤', focus: ['mg'], desc: 'CMP 3호기만 따로 보면 44% 대 18%로 차이가 커 보였다. 챔버 2를 고정하자 54% 대 50%로 차이가 사라졌다. CMP 3호기는 챔버 2와 같이 다니며 따라온 장비였다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const X = [126, 284], col = (p) => p >= 50 ? qaBad : p >= 15 ? qaMid : qaOk, fl = (p) => p >= 50 ? 'rgba(251,146,60,.28)' : p >= 15 ? 'rgba(251,191,36,.22)' : 'rgba(52,211,153,.22)';
+          o += fdTxM(X[0] + 75, 20, 'CMP 3호기를 지남', { s: 10, w: 800 }) + fdTxM(X[1] + 75, 20, 'CMP 3호기를 안 지남', { s: 10, w: 800 });
+          const D = [['r1', '챔버 2를', '지남', [[7, 13, 54], [3, 6, 50]]], ['r2', '챔버 2를', '안 지남', [[1, 5, 20], [1, 16, 6]]]];
+          D.forEach(([g, l1, l2, cells], ri) => {
+            const y = 32 + ri * 68;
+            let q = fdTxM(8, y + 26, l1, { a: 'start', s: 10, w: 800 }) + fdTxM(8, y + 40, l2, { a: 'start', s: 10, w: 800 });
+            cells.forEach(([b, n, p], ci) => { q += fdRect(X[ci], y, 150, 58, { rx: 8, fill: fl(p), c: col(p), so: .95, sw: 1.6 }) + fdTxM(X[ci] + 75, y + 24, p + '%', { s: 15, w: 800, c: col(p) }) + fdTxM(X[ci] + 75, y + 42, '불량 ' + b + ' / 로트 ' + n, { s: 9, w: 700 }); });
+            o += pvdG(f, [g], q);
+          });
+          let m = fdTxM(8, 176, 'CMP 3호기만 따로 보면: 44% 대 18%, 차이가 커 보인다', { a: 'start', s: 9.5, w: 700 }) + fdTxM(8, 196, '챔버 2를 고정해 보면: 54% 대 50%, 차이가 사라진다', { a: 'start', s: 9.5, w: 800, c: qaOk }) + fdTxM(8, 214, '→ CMP 3호기는 챔버 2와 같이 다닌 장비', { a: 'start', s: 9.5, w: 800 });
+          o += pvdG(f, ['mg'], m);
+          return dgSvg('동행: ' + s.label, o, '0 0 440 226');
+        }
+      },
+      // ---------- 공통점 6. 시간 ----------
+      'qa-com-time': {
+        title: '시간 순서로 본 챔버의 불량',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '챔버 2에서 처리한 로트를 시간순으로 늘어놓으면 정비 날을 경계로 불량이 갈린다. 다른 챔버는 불량이 드문드문 흩어진다.' },
+          { id: 'c2', label: '챔버 2', focus: ['c2'], desc: '챔버 2에서 처리한 19개 로트다. 앞의 10개 중 불량은 1개뿐이고 뒤의 9개는 모두 불량이다.' },
+          { id: 'pm', label: '경계의 사건', focus: ['pm'], desc: '불량이 시작된 경계에서 장비 일지를 확인하니 정비(PM) 날짜와 맞았다. 정비, 부품 교체, 레시피 변경, 자재 교환이 후보가 된다.' },
+          { id: 'oth', label: '다른 챔버', focus: ['oth'], desc: '같은 기간에 다른 챔버로 처리한 21개 로트 중 불량은 2개이고 시간에 상관없이 흩어져 있다. 바뀐 것은 챔버 2에만 해당하는 일이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          let a = fdTxM(8, 22, '식각 E의 챔버 2 (19개 로트)', { a: 'start', s: 10, w: 800 });
+          for (let i = 0; i < 19; i++) { const bad = i === 3 || i >= 10, x = 24 + i * 21 + (i >= 10 ? 14 : 0); a += `<circle cx="${x}" cy="62" r="7.5" style="fill:${bad ? 'rgba(251,146,60,.65)' : 'rgba(52,211,153,.5)'};stroke:${bad ? qaBad : qaOk};stroke-width:1.4"/>`; }
+          a += fdTxM(120, 90, '앞 10개: 불량 1개', { s: 9.5, w: 800, c: qaOk }) + fdTxM(330, 90, '뒤 9개: 불량 9개', { s: 9.5, w: 800, c: qaBad });
+          o += pvdG(f, ['c2'], a);
+          o += pvdG(f, ['pm'], pvdL('M233 36 V102', { c: qaMid, sw: 2, so: .95, dash: '4 3' }) + fdTxM(233, 116, '정비(PM) 날', { s: 9.5, w: 800, c: qaMid }));
+          let b = fdTxM(8, 152, '다른 챔버 (21개 로트)', { a: 'start', s: 10, w: 800 });
+          for (let i = 0; i < 21; i++) { const bad = i === 5 || i === 14, x = 24 + i * 19.6; b += `<circle cx="${x}" cy="184" r="6.5" style="fill:${bad ? 'rgba(251,146,60,.65)' : 'rgba(52,211,153,.5)'};stroke:${bad ? qaBad : qaOk};stroke-width:1.4"/>`; }
+          b += fdTxM(220, 210, '불량 2개, 시간과 상관없이 흩어짐', { s: 9.5, w: 800 });
+          o += pvdG(f, ['oth'], b);
+          o += pvdL('M20 230 H410', { sw: 1.2, so: .5 }) + fdArr(412, 230, 'r') + fdTxM(220, 244, '처리한 시간 순서', { s: 8.5, w: 700, op: .8 });
+          return dgSvg('시간: ' + s.label, o, '0 0 440 252');
+        }
+      },
+      // ---------- 공통점 7. 확인 ----------
+      'qa-com-verify': {
+        title: '의심을 원인으로 확정하는 다섯 걸음',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '이력이 가리킨 곳은 의심일 뿐이다. 이유를 맞춰 보고, 같은 로트를 갈라 처리해 증거를 만들고, 고친 뒤 다시 비교해야 원인이 확정된다. 그래도 불량이 남으면 다음 후보로 돌아간다.' },
+          { id: 'v1', label: '의심', focus: ['v1'], desc: '격자와 시간 축으로 후보를 하나로 좁힌다. 이 단계의 결과는 아직 가설이다.' },
+          { id: 'v2', label: '이유 맞추기', focus: ['v2'], desc: '이 장비가 이 불량을 만들 수 있는 물리적인 이유가 있는지 따진다. 이유가 설명되지 않으면 숫자가 높아도 의심을 거둔다.' },
+          { id: 'v3', label: '갈라 처리', focus: ['v3'], desc: '같은 로트의 웨이퍼를 둘로 나눠 한쪽만 후보 장비로 보낸다. 장비 말고는 거의 같은 조건이라 차이가 나면 장비가 원인이라는 증거다.' },
+          { id: 'v4', label: '고치기', focus: ['v4'], desc: '원인으로 확인된 부분을 고친다. 예를 들어 정비 절차를 바로잡고 챔버를 다시 안정시킨다.' },
+          { id: 'v5', label: '다시 비교', focus: ['v5'], desc: '고친 뒤 처리한 로트의 이력을 같은 방식으로 다시 비교한다. 불량이 사라졌으면 확정이고, 남아 있으면 다른 원인이 더 있다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const V = [['v1', '의심', qaMid], ['v2', '이유 맞추기', qaMid], ['v3', '갈라 처리', qaBl], ['v4', '고치기', qaOk], ['v5', '다시 비교', qaOk]];
+          V.forEach(([g, t1, col], i) => {
+            const x = 6 + i * 88;
+            let q = fdRect(x, 30, 76, 62, { rx: 9, fill: 'rgba(148,163,184,.1)', c: col, so: .95, sw: 1.7 });
+            q += `<circle cx="${x + 14}" cy="44" r="9" style="fill:${col};fill-opacity:.25;stroke:${col};stroke-width:1.4"/>` + fdTxM(x + 14, 48, String(i + 1), { s: 10, w: 800 });
+            q += fdTxM(x + 38, 76, t1, { s: 10, w: 800 });
+            q += fdRect(x, 104, 76, 46, { rx: 7, fill: 'none', c: '#94a3b8', so: .5, sw: 1.1, dash: '3 3' });
+            const cap = [['후보를', '하나로 좁힘'], ['만들 수 있는', '이유가 있나'], ['반씩 나눠', '보내 봄'], ['원인 부분을', '바로잡음'], ['불량이', '사라졌나']][i];
+            q += fdTxM(x + 38, 124, cap[0], { s: 9, w: 700 }) + fdTxM(x + 38, 138, cap[1], { s: 9, w: 700 });
+            if (i < 4) q += pvdL(`M${x + 76} 61 H${x + 88}`, { sw: 1.3, so: .6 }) + fdArr(x + 88, 61, 'r');
+            o += pvdG(f, [g], q);
+          });
+          o += pvdG(f, ['v5', 'v1'], pvdL('M358 150 V176 H44 V94', { c: qaBad, sw: 1.3, so: .7, dash: '4 3' }) + fdArr(44, 94, 'u', qaBad) + fdTxM(200, 192, '불량이 남으면 다음 후보로', { s: 9.5, w: 800, c: qaBad }));
+          return dgSvg('확인: ' + s.label, o, '0 0 440 204');
+        }
+      },
+    });
+    // ===== 분석·품질 직무 > "고객 불량 대응: RMA와 8D 보고서" 글용 그림 =====
+    Object.assign(DIAGRAMS, {
+      // ---------- RMA 1. 여섯 걸음 ----------
+      'qa-rma-flow': {
+        title: '반품 접수에서 종결까지 여섯 걸음',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '반품 한 건은 접수, 확인, 분석, 추적과 봉쇄, 회신, 종결의 여섯 걸음으로 흐른다. 3번과 4번은 따로 기다리지 않고 함께 움직인다.' },
+          { id: 'in', label: '접수와 확인', focus: ['a'], desc: 'RMA 번호, 증상, 수량, 로트 코드를 받아 적고, 돌아온 칩이 같은 증상을 내는지 확인한다. 재현이 안 되면 NTF로 두고 조건을 바꿔 본다.' },
+          { id: 'an', label: '분석과 봉쇄', focus: ['b'], desc: '불량 분석으로 칩 안의 원인을 찾는 동안, 같은 로트가 어디에 있는지 추적해 먼저 막는다. 분석이 끝나기를 기다렸다가 봉쇄하지 않는다.' },
+          { id: 'out', label: '회신과 종결', focus: ['c'], desc: '8D 보고서로 고객에게 돌려주고, 대책이 통했는지 확인한 뒤 종결 승인을 받는다. 보고서를 보내는 것으로 끝나지 않는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const B = [['a', 10, 34, '접수', '번호 · 증상 · 로트', qaBl], ['a', 160, 34, '반품 확인', '외관 · 재현 · NTF', qaBl], ['b', 310, 34, '분석', '비파괴 → 파괴', qaMid], ['b', 310, 124, '추적과 봉쇄', '영향 범위 · Hold', qaBad], ['c', 160, 124, '회신', '8D 보고서', qaOk], ['c', 10, 124, '종결', '효과 확인 · 승인', qaOk]];
+          const N = [1, 2, 3, 4, 5, 6];
+          B.forEach(([g, x, y, t, sub, c], i) => { o += pvdG(f, [g], fdRect(x, y, 120, 54, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + pvdNum(x + 16, y + 16, N[i], c) + fdTxM(x + 72, y + 24, t, { s: 10.5, w: 800, c }) + fdTxM(x + 60, y + 43, sub, { s: 8.5, w: 700 })); });
+          o += pvdG(f, ['a'], pvdL('M130 61 H154', { c: qaBl, sw: 1.6, so: .85 }) + fdArr(158, 61, 'r', qaBl));
+          o += pvdG(f, ['a', 'b'], pvdL('M280 61 H304', { c: qaMid, sw: 1.6, so: .85 }) + fdArr(308, 61, 'r', qaMid));
+          o += pvdG(f, ['b'], pvdL('M370 88 V118', { c: qaBad, sw: 1.6, so: .85 }) + fdArr(370, 122, 'd', qaBad));
+          o += pvdG(f, ['b', 'c'], pvdL('M310 151 H286', { c: qaOk, sw: 1.6, so: .85 }) + fdArr(282, 151, 'l', qaOk));
+          o += pvdG(f, ['c'], pvdL('M160 151 H136', { c: qaOk, sw: 1.6, so: .85 }) + fdArr(132, 151, 'l', qaOk));
+          o += pvdG(f, ['b'], fdTxM(220, 208, '분석과 추적은 함께 움직인다: 원인을 알기 전에 먼저 막는다', { s: 9.5, w: 800, c: qaBad }));
+          return dgSvg('반품 흐름: ' + s.label, o, '0 0 440 220');
+        }
+      },
+      // ---------- RMA 2. 원인 갈래 ----------
+      'qa-rma-class': {
+        title: '반품 원인을 가르는 네 갈래',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '위에서부터 세 가지를 묻고 내려가면 원인이 네 갈래 중 어디를 향하는지 보인다. 이 길은 가설을 세우는 길잡이이고, 확정은 증거로 한다.' },
+          { id: 'q1', label: '재현되는가', focus: ['q1'], desc: '우리 시험에서 같은 증상이 나오지 않으면 NTF다. 문제없음이 아니라 아직 못 찾은 것이므로 고객 보드와 사용 조건을 함께 확인한다.' },
+          { id: 'q2', label: '과부하 흔적', focus: ['q2'], desc: '칩 안에 전기적 과부하(EOS)나 정전기(ESD)의 흔적이 있으면 고객 사용이나 실장 쪽을 본다. 단정하지 않고 증거를 보여 주며 협의한다.' },
+          { id: 'q3', label: '로트의 공통점', focus: ['q3'], desc: '같은 로트에 몰려 있고 불량 위치와 모양이 서로 같으며 이력에서 공통점이 보이면 제조 불량이다. 로트와 상관없이 특정 조건에서만 나오면 설계나 규격의 한계다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += fdTxM(8, 16, '반품 칩을 받으면 위에서부터 묻는다', { a: 'start', s: 9.5, w: 800 });
+          const Q = [['q1', 28, '우리 시험에서', '같은 증상이 나오는가?', qaBl], ['q2', 96, '칩 안에 과부하(EOS·ESD)', '흔적이 있는가?', qaMid], ['q3', 164, '같은 로트에 몰리고', '이력에 공통점이 있는가?', qaBad]];
+          Q.forEach(([g, y, a, b, c]) => { o += pvdG(f, [g], fdRect(8, y, 190, 42, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + fdTxM(103, y + 17, a, { s: 9.5, w: 800 }) + fdTxM(103, y + 32, b, { s: 9.5, w: 800, c })); });
+          const L = [['q1', 26, '재현 안 됨 (NTF)', '고객 보드 · 조건 확인', qaBl], ['q2', 94, '고객 사용 · 실장', '증거를 보여 주며 협의', qaMid], ['q3', 162, '제조 불량', '이력 추적 · 8D 진행', qaBad]];
+          L.forEach(([g, y, a, b, c]) => { o += pvdG(f, [g], fdRect(250, y, 182, 46, { rx: 9, fill: 'rgba(148,163,184,.1)', c, so: .95, sw: 1.8 }) + fdTxM(341, y + 20, a, { s: 10.5, w: 800, c }) + fdTxM(341, y + 36, b, { s: 8.5, w: 700 })); });
+          o += pvdG(f, ['q3'], fdRect(8, 232, 190, 46, { rx: 9, fill: 'rgba(148,163,184,.1)', c: qaOk, so: .95, sw: 1.8 }) + fdTxM(103, 252, '설계 · 규격의 한계', { s: 10.5, w: 800, c: qaOk }) + fdTxM(103, 268, '조건 협의 · 설계 검토', { s: 8.5, w: 700 }));
+          // 아니오/예 가지
+          o += pvdG(f, ['q1'], pvdL('M198 49 H246', { c: qaBl, sw: 1.5, so: .85 }) + fdArr(250, 49, 'r', qaBl) + fdTxM(222, 43, '아니오', { s: 8.5, w: 800, c: qaBl }));
+          o += pvdG(f, ['q1', 'q2'], pvdL('M103 70 V92', { sw: 1.5, so: .7 }) + fdArr(103, 96, 'd') + fdTxM(112, 85, '예', { a: 'start', s: 8.5, w: 800 }));
+          o += pvdG(f, ['q2'], pvdL('M198 117 H246', { c: qaMid, sw: 1.5, so: .85 }) + fdArr(250, 117, 'r', qaMid) + fdTxM(222, 111, '예', { s: 8.5, w: 800, c: qaMid }));
+          o += pvdG(f, ['q2', 'q3'], pvdL('M103 138 V160', { sw: 1.5, so: .7 }) + fdArr(103, 164, 'd') + fdTxM(112, 153, '아니오', { a: 'start', s: 8.5, w: 800 }));
+          o += pvdG(f, ['q3'], pvdL('M198 185 H246', { c: qaBad, sw: 1.5, so: .85 }) + fdArr(250, 185, 'r', qaBad) + fdTxM(222, 179, '예', { s: 8.5, w: 800, c: qaBad }));
+          o += pvdG(f, ['q3'], pvdL('M103 206 V228', { c: qaOk, sw: 1.5, so: .85 }) + fdArr(103, 232, 'd', qaOk) + fdTxM(112, 221, '아니오', { a: 'start', s: 8.5, w: 800, c: qaOk }));
+          o += fdTxM(341, 262, '이 순서도는 길잡이일 뿐,', { s: 9, w: 800 }) + fdTxM(341, 276, '확정은 증거로 한다', { s: 9, w: 800 });
+          return dgSvg('원인 갈래: ' + s.label, o, '0 0 440 290');
+        }
+      },
+      // ---------- RMA 3. 추적 ----------
+      'qa-rma-trace': {
+        title: '반품 칩에서 거슬러 올라가고 퍼져 나가는 추적',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '칩 표면의 로트 코드에서 두 방향으로 이력을 따라간다. 거슬러 올라가면 원인이 보이고, 퍼져 나가면 막아야 할 범위가 보인다.' },
+          { id: 'back', label: '거슬러 올라가기', focus: ['back'], desc: '이 칩을 조립한 로트, 그 로트에 쓴 웨이퍼 로트, 웨이퍼 로트의 공정 이력을 차례로 찾는다. 공정 이력이 나오면 공통점 분석으로 장비와 시간을 좁힌다.' },
+          { id: 'out', label: '퍼져 나가기', focus: ['out'], desc: '같은 조립 로트의 칩이 지금 어디에 있는지 찾는다. 우리 창고에는 Hold를 걸고, 고객 재고는 고객과 선별을 협의한다. 세 곳을 합치면 8,000개다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += fdRect(140, 4, 160, 30, { rx: 9, fill: 'rgba(251,146,60,.14)', c: qaBad, so: .95, sw: 1.8 }) + fdTxM(220, 23, '반품 칩 · 로트 L-412', { s: 10, w: 800, c: qaBad });
+          o += pvdG(f, ['back'], pvdL('M170 34 V46 H105 V58', { c: qaBl, sw: 1.5, so: .85 }) + fdArr(105, 62, 'd', qaBl) + fdTxM(10, 74, '거슬러 올라가기: 원인', { a: 'start', s: 9.5, w: 800, c: qaBl }));
+          o += pvdG(f, ['out'], pvdL('M270 34 V46 H339 V58', { c: qaOk, sw: 1.5, so: .85 }) + fdArr(339, 62, 'd', qaOk) + fdTxM(246, 74, '퍼져 나가기: 범위', { a: 'start', s: 9.5, w: 800, c: qaOk }));
+          const Lb = [[82, '조립 로트 L-412', '어느 설비 · 날짜에 조립했나'], [132, '웨이퍼 로트 W-088', '어느 웨이퍼에서 왔나'], [182, '웨이퍼의 공정 이력', '장비 · 시간을 공통점 분석으로']];
+          Lb.forEach(([y, a, b], i) => {
+            let q = fdRect(10, y, 190, 40, { rx: 8, fill: 'rgba(148,163,184,.08)', c: qaBl, so: .9, sw: 1.5 }) + fdTxM(105, y + 17, a, { s: 10, w: 800, c: qaBl }) + fdTxM(105, y + 31, b, { s: 8.5, w: 700 });
+            if (i < 2) q += pvdL(`M105 ${y + 40} V${y + 46}`, { c: qaBl, sw: 1.4, so: .8 }) + fdArr(105, y + 50, 'd', qaBl);
+            o += pvdG(f, ['back'], q);
+          });
+          let r = fdRect(246, 82, 186, 40, { rx: 8, fill: 'rgba(148,163,184,.08)', c: qaOk, so: .9, sw: 1.5 }) + fdTxM(339, 99, '같은 조립 로트 8,000개', { s: 10, w: 800, c: qaOk }) + fdTxM(339, 113, '지금 어디에 있나?', { s: 8.5, w: 700 });
+          r += pvdL('M339 122 V130', { c: qaOk, sw: 1.4, so: .8 });
+          [['우리 창고 2,000개 · Hold', qaOk], ['고객 A 4,000개 · 선별 협의', qaMid], ['고객 B 2,000개 · 선별 협의', qaMid]].forEach(([t, c], i) => { const y = 130 + i * 34; r += fdRect(246, y, 186, 28, { rx: 7, fill: 'rgba(148,163,184,.1)', c, so: .9, sw: 1.4 }) + fdTxM(339, y + 18, t, { s: 9, w: 800 }); });
+          o += pvdG(f, ['out'], r);
+          return dgSvg('추적: ' + s.label, o, '0 0 440 236');
+        }
+      },
+      // ---------- RMA 4. 8D ----------
+      'qa-rma-8d': {
+        title: '8D의 여덟 단계',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '8D는 여덟 단계를 세 덩어리로 읽으면 쉽다. 정하고 막고, 원인을 찾아 대책을 정하고, 고치고 확인하고 닫는다. 어느 단계에서 막혔는지 알면 지금 할 일이 보인다.' },
+          { id: 'g1', label: '정하고 막기', focus: ['g1'], desc: 'D1 팀 구성, D2 문제 기술, D3 임시 봉쇄 조치. 풀 사람을 정하고, 사실로 문제를 적고, 영향이 번지지 않게 먼저 막는다.' },
+          { id: 'g2', label: '원인과 대책', focus: ['g2'], desc: 'D4 근본 원인 찾기, D5 영구 대책 선택. 앞 글의 5-Why는 D4에 들어간다. 원인은 증거와 함께 적는다.' },
+          { id: 'g3', label: '고치고 닫기', focus: ['g3'], desc: 'D6 대책 실행과 확인, D7 재발 방지, D8 마무리. 대책을 실제로 적용하고 효과를 확인한 뒤 비슷한 곳으로 넓히고 종결한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const G = [['g1', 6, '정하고 막기', qaBl, [['D1 팀 구성', '문제를 풀 사람 정하기'], ['D2 문제 기술', '사실로 적기'], ['D3 임시 봉쇄', '번지지 않게 막기']]], ['g2', 152, '원인과 대책', qaMid, [['D4 근본 원인', '5-Why로 원인 찾기'], ['D5 영구 대책', '원인을 없앨 대책 고르기']]], ['g3', 298, '고치고 닫기', qaOk, [['D6 실행과 확인', '적용하고 효과 확인'], ['D7 재발 방지', '절차 · 감시 바꾸고 넓히기'], ['D8 마무리', '정리하고 종결']]]];
+          G.forEach(([g, x, t, c, items]) => {
+            let q = fdRect(x, 24, 136, 150, { rx: 10, fill: 'none', c, so: .55, sw: 1.3, dash: '4 3' }) + fdTxM(x + 68, 17, t, { s: 10, w: 800, c });
+            items.forEach(([a, b], i) => { const y = 32 + i * 46; q += fdRect(x + 8, y, 120, 40, { rx: 8, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.5 }) + fdTxM(x + 68, y + 16, a, { s: 9.5, w: 800, c }) + fdTxM(x + 68, y + 31, b, { s: 8.5, w: 700 }); });
+            o += pvdG(f, [g], q);
+          });
+          o += pvdG(f, ['g2'], fdTxM(220, 138, '5-Why가 들어가는 곳: D4', { s: 8.5, w: 800, c: qaMid }));
+          o += pvdG(f, ['g1', 'g2'], pvdL('M142 99 H145', { sw: 1.5, so: .7 }) + fdArr(150, 99, 'r'));
+          o += pvdG(f, ['g2', 'g3'], pvdL('M288 99 H291', { sw: 1.5, so: .7 }) + fdArr(296, 99, 'r'));
+          o += fdTxM(220, 194, '앞 글의 여섯 칸 보고서가 이 여덟 단계에 대응한다', { s: 9, w: 700, op: .9 });
+          return dgSvg('8D: ' + s.label, o, '0 0 440 204');
+        }
+      },
+      // ---------- RMA 5. 불량인 것과 아닌 것 ----------
+      'qa-rma-isnot': {
+        title: '불량인 것과 불량이 아닌 것을 나란히',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: 'D2 문제 기술은 불량인 것만 쓰지 않고 불량이 아닌 것을 나란히 놓아 차이를 본다. 차이가 나는 칸이 원인 후보의 방향을 가리킨다.' },
+          { id: 'is', label: '불량인 것', focus: ['is'], desc: '제품 X의 조립 로트 L-412, 고객 A의 보드, 사용 3개월 안, 20만 개 중 4개, 한 핀의 간헐적인 끊김이다.' },
+          { id: 'not', label: '불량이 아닌 것', focus: ['not'], desc: '같은 제품의 다른 조립 로트, 고객 B, 3개월 뒤, 나머지 정상 칩, 다른 핀이다. 불량 쪽과 어디가 다른지 견준다.' },
+          { id: 'diff', label: '차이', focus: ['diff'], desc: '로트가 한정되고, 초기에 몰리고, 한 자리에 모여 있다. 이 세 가지가 원인을 로트 L-412의 조립 쪽으로 가리킨다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const C = [['is', 58, 124, '불량인 것', qaBad, 'rgba(251,146,60,.12)'], ['not', 188, 124, '불량이 아닌 것', qaOk, 'rgba(52,211,153,.12)'], ['diff', 318, 116, '차이', qaMid, 'rgba(251,191,36,.14)']];
+          const R = [['무엇이', '제품 X · 로트 L-412', '같은 제품의 다른 로트', '로트가 한정'], ['어디서', '고객 A의 보드', '고객 B는 보고 없음', '안 쓴 것일 수도'], ['언제', '사용 3개월 안', '3개월 뒤는 없음', '초기에 몰림'], ['얼마나', '20만 중 4개 (20 DPPM)', '나머지는 정상', '일부 칩만'], ['증상', '한 핀이 간헐적으로 끊김', '다른 핀은 정상', '한 자리에 모임']];
+          let lb = '';
+          R.forEach((r, i) => { lb += fdTxM(6, 50 + i * 34, r[0], { a: 'start', s: 9.5, w: 800 }); });
+          o += pvdG(f, ['is', 'not', 'diff'], lb);
+          C.forEach(([g, x, w, h, c, fl], ci) => {
+            let q = fdTxM(x + w / 2, 18, h, { s: 10, w: 800, c });
+            R.forEach((r, i) => { const y = 30 + i * 34; q += fdRect(x, y, w, 28, { rx: 6, fill: fl, c, so: .85, sw: 1.3 }) + fdTxM(x + w / 2, y + 18, r[ci + 1], { s: 8.5, w: 700 }); });
+            o += pvdG(f, [g], q);
+          });
+          return dgSvg('불량과 정상: ' + s.label, o, '0 0 440 206');
+        }
+      },
+      // ---------- RMA 6. 시간 ----------
+      'qa-rma-clock': {
+        title: '세 번에 나눠 답하는 흐름',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '고객의 라인은 지금도 돌고 있으므로 접수 직후, 중간, 최종의 세 번에 나눠 답한다. 시점은 예시이고 고객과 정한 일정이 먼저다.' },
+          { id: 'early', label: '접수 직후', focus: ['t1'], desc: '1~2일 안에 받았다는 확인, 임시 봉쇄 조치, 담당자를 알린다. 고객이 안심하고 생산 계획을 세울 수 있다.' },
+          { id: 'mid', label: '중간', focus: ['t2'], desc: '1주 안팎에 분석 진행 상황, 지금까지 찾은 것, 앞으로의 일정을 알린다. 아직 원인을 몰라도 정한 날에 보낸다.' },
+          { id: 'final', label: '최종', focus: ['t3'], desc: '수 주 안에 근본 원인, 영구 대책, 효과 확인 계획을 알린다. 확정되지 않은 원인을 먼저 보내지 않는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdL('M16 52 H416', { sw: 1.4, so: .5 }) + fdArr(420, 52, 'r');
+          const T = [['t1', 75, 10, '1~2일 안', '처음 답', ['받았다는 확인', '임시 봉쇄 조치', '담당자 알림'], qaBl], ['t2', 220, 155, '1주 안팎', '중간 답', ['분석 진행 상황', '지금까지 찾은 것', '앞으로의 일정'], qaMid], ['t3', 365, 300, '수 주 안', '마지막 답', ['근본 원인', '영구 대책', '효과 확인 계획'], qaOk]];
+          T.forEach(([g, cx, x, when, t, L, c], i) => {
+            let q = fdTxM(cx, 30, when, { s: 10, w: 800, c }) + pvdNum(cx, 52, i + 1, c) + pvdL(`M${cx} 61 V74`, { c, sw: 1.4, so: .8 }) + fdArr(cx, 78, 'd', c);
+            q += fdRect(x, 82, 130, 88, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + fdTxM(x + 65, 100, t, { s: 10, w: 800, c });
+            L.forEach((l, j) => { q += fdTxM(x + 65, 120 + j * 16, l, { s: 9, w: 700 }); });
+            o += pvdG(f, [g], q);
+          });
+          o += fdTxM(220, 192, '분석이 끝나지 않아도 정한 날에는 보낸다', { s: 9.5, w: 800 });
+          o += fdTxM(220, 207, '모르는 것은 모른다고, 언제 알릴지와 함께 쓴다', { s: 9, w: 700, op: .9 });
+          return dgSvg('회신 시간: ' + s.label, o, '0 0 440 216');
+        }
+      },
+    });
+
+    // ===== 분석·품질 직무 > "신뢰성 시험과 열화 (BTI · HCI · TDDB)" 글용 그림 =====
+    Object.assign(DIAGRAMS, {
+      // ---------- 신뢰성 1. 욕조 곡선 ----------
+      'qa-rel-bath': {
+        title: '시간에 따른 고장률의 욕조 곡선',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '시간이 지날수록 고장률은 처음에 줄고, 한동안 일정하다가, 마지막에 다시 올라간다. 구간마다 원인과 대응이 다르다.' },
+          { id: 'early', label: '초기 불량', focus: ['e'], desc: '제조 중에 생긴 약한 칩이 먼저 고장 나서 고장률이 처음에 높고 점점 내려간다. 번인으로 미리 걸러 내고 고객에게 보낸다.' },
+          { id: 'flat', label: '우발 고장', focus: ['f'], desc: '정전기나 우주선처럼 예측하기 어려운 무작위 사건 때문에 고장이 시간과 상관없이 일정한 수준으로 난다. 설계 여유와 ESD 방어로 낮게 관리한다.' },
+          { id: 'wear', label: '마모', focus: ['w'], desc: '쓰는 동안 쌓인 열화가 한계에 이르러 고장률이 다시 올라간다. 이 구간이 설계 수명(예: 10년) 안에서 시작되지 않도록 열화 시험으로 확인한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdL('M40 24 V168', { sw: 1.4, so: .55 }) + pvdL('M40 168 H414', { sw: 1.4, so: .55 }) + fdArr(418, 168, 'r') + fdTxM(46, 18, '고장률', { a: 'start', s: 9, w: 800 }) + fdTxM(420, 184, '사용 시간', { a: 'end', s: 9, w: 800 });
+          o += pvdL('M150 36 V168', { sw: 1.2, so: .3, dash: '3 3' }) + pvdL('M290 36 V168', { sw: 1.2, so: .3, dash: '3 3' });
+          o += pvdG(f, ['e'], pvdL('M44 52 C66 126 100 150 150 154', { c: qaBad, sw: 2.6, so: .95 }) + fdTxM(97, 32, '초기 불량', { s: 9.5, w: 800, c: qaBad }));
+          o += pvdG(f, ['f'], pvdL('M150 154 H290', { c: qaBl, sw: 2.6, so: .95 }) + fdTxM(220, 32, '우발 고장', { s: 9.5, w: 800, c: qaBl }));
+          o += pvdG(f, ['w'], pvdL('M290 154 C335 154 375 128 412 40', { c: qaMid, sw: 2.6, so: .95 }) + fdTxM(355, 32, '마모', { s: 9.5, w: 800, c: qaMid }) + pvdL('M270 92 V168', { c: qaMid, sw: 1.4, so: .9, dash: '4 3' }) + fdTxM(266, 88, '설계 수명 (예: 10년)', { a: 'end', s: 8.5, w: 800, c: qaMid }));
+          const K = [['e', 14, '초기 불량', '약한 칩이 먼저 고장', '번인으로 걸러 낸다', qaBad], ['f', 154, '우발 고장', '무작위 사건으로 고장', '설계 여유 · ESD 방어', qaBl], ['w', 294, '마모', '열화가 쌓여 수명 끝', '열화 시험으로 확인', qaMid]];
+          K.forEach(([g, x, t, a, b, c]) => { o += pvdG(f, [g], fdRect(x, 196, 132, 62, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + fdTxM(x + 66, 213, t, { s: 10.5, w: 800, c }) + fdTxM(x + 66, 231, a, { s: 8.5, w: 700 }) + fdTxM(x + 66, 245, b, { s: 8.5, w: 700 })); });
+          return dgSvg('욕조 곡선: ' + s.label, o, '0 0 440 270');
+        }
+      },
+      // ---------- 신뢰성 2. 가속 ----------
+      'qa-rel-accel': {
+        title: '시간을 앞당기는 가속 시험',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '사용 조건에서는 오래 걸릴 열화를 높은 온도와 전압에서 짧은 시간에 일으켜 보는 것이 가속 시험이다. 가속 계수를 곱해 사용 조건의 시간으로 되돌려 읽는다.' },
+          { id: 'temp', label: '온도', focus: ['bars', 't'], desc: '온도가 오르면 열화 속도가 지수적으로 빨라진다. Ea 0.7 eV, 55°C 대 125°C로 계산하면 가속 계수가 약 78이라 1,000시간이 약 8.9년에 해당한다.' },
+          { id: 'volt', label: '전압', focus: ['bars', 'v'], desc: '전압을 올리면 산화막의 전기장이 커져 TDDB 같은 열화가 빨라진다. 너무 높으면 순간 파괴가 일어나 실제와 다른 시험이 된다.' },
+          { id: 'same', label: '같은 방식', focus: ['c'], desc: '가혹한 조건의 고장이 사용 조건의 고장과 같은 방식일 때만 가속 계수가 의미가 있다. 시험 뒤에 고장 난 칩을 불량 분석으로 열어 확인한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          let b = fdTxM(10, 18, '사용 조건 55°C · 정상 전압', { a: 'start', s: 9.5, w: 800, c: qaBl }) + fdRect(10, 24, 420, 22, { rx: 6, fill: 'rgba(96,165,250,.3)', c: qaBl, so: .95, sw: 1.4 }) + fdTxM(220, 39, '77,600시간 (약 8.9년)', { s: 9.5, w: 800 });
+          b += fdTxM(10, 68, '시험 조건 125°C · 높은 전압', { a: 'start', s: 9.5, w: 800, c: qaBad }) + fdRect(10, 74, 42, 22, { rx: 6, fill: 'rgba(251,146,60,.35)', c: qaBad, so: .95, sw: 1.4 }) + fdTxM(60, 89, '1,000시간 (약 6주)', { a: 'start', s: 9.5, w: 800 });
+          b += fdTxM(430, 108, '가속 계수 약 78 (예시, 길이는 비율대로가 아니다)', { a: 'end', s: 8.5, w: 700, op: .85 });
+          o += pvdG(f, ['bars'], b);
+          const K = [['t', 6, '온도 올리기', ['열화 속도가', '지수적으로 빨라진다', '125°C 약 78배 (예시)'], qaBad], ['v', 152, '전압 올리기', ['산화막의 전기장이 커져', '열화가 빨라진다', 'TDDB의 핵심 손잡이'], qaMid], ['c', 298, '같은 방식이어야 한다', ['고장 방식이 바뀌면', '가속 계수는 의미 없다', '불량 분석으로 확인'], qaOk]];
+          K.forEach(([g, x, t, L, c]) => { let q = fdRect(x, 122, 136, 88, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + fdTxM(x + 68, 140, t, { s: 10, w: 800, c }); L.forEach((l, i) => { q += fdTxM(x + 68, 160 + i * 16, l, { s: 8.5, w: 700 }); }); o += pvdG(f, [g], q); });
+          o += pvdG(f, ['t'], fdTxM(220, 232, 'AF = exp[(Ea/k)(1/T사용 − 1/T스트레스)]', { s: 9.5, w: 800, c: qaBad }));
+          return dgSvg('가속 시험: ' + s.label, o, '0 0 440 244');
+        }
+      },
+      // ---------- 신뢰성 3. 열화 지도 ----------
+      'qa-rel-mech': {
+        title: '칩 안에서 약해지는 네 가지 방식',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '트랜지스터에서 BTI, HCI, TDDB가, 금속 배선에서 EM이 일어난다. BTI와 HCI는 서서히 나빠지고 TDDB와 EM은 어느 순간 갑자기 끝난다.' },
+          { id: 'bti', label: 'BTI', focus: ['bti'], desc: '게이트에 전압을 오래 걸어 둔 채 온도가 높으면 게이트 아래 계면에 결함이 쌓여 문턱전압이 이동한다. 스트레스를 풀면 일부 회복된다.' },
+          { id: 'hci', label: 'HCI', focus: ['hci'], desc: '드레인 끝의 센 전기장에서 에너지를 얻은 전자가 산화막 쪽으로 튀어 들어가 계면을 손상시킨다. 구동 전류가 서서히 줄어든다.' },
+          { id: 'tddb', label: 'TDDB', focus: ['tddb'], desc: '게이트 산화막 안에 결함이 쌓이다가 위아래로 이어지면 절연이 깨져 누설 전류가 확 뛴다. 한번 쌓인 결함은 회복되지 않는다.' },
+          { id: 'em', label: 'EM', focus: ['em'], desc: '좁은 금속 배선에 센 전류가 오래 흐르면 전자의 흐름이 금속 원자를 밀어서 한쪽에는 구멍이 생겨 끊기고 다른 쪽에는 뭉쳐 이웃과 붙는다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          // 구조(항상 표시)
+          o += fdRect(50, 96, 340, 54, { rx: 6, fill: 'rgba(148,163,184,.1)', c: '#94a3b8', so: .5, sw: 1.2 });
+          o += fdRect(70, 96, 90, 28, { rx: 4, fill: 'rgba(96,165,250,.22)', c: qaBl, so: .7, sw: 1.2 }) + fdTxM(115, 114, '소스', { s: 9, w: 800 });
+          o += fdRect(280, 96, 90, 28, { rx: 4, fill: 'rgba(96,165,250,.22)', c: qaBl, so: .7, sw: 1.2 }) + fdTxM(325, 114, '드레인', { s: 9, w: 800 });
+          o += fdRect(160, 96, 120, 18, { rx: 2, fill: 'none', c: '#94a3b8', so: .55, sw: 1.1, dash: '3 3' }) + fdTxM(250, 108, '채널', { s: 8.5, w: 700, op: .85 }) + fdTxM(220, 142, '실리콘 기판', { s: 8.5, w: 700, op: .75 });
+          o += fdRect(160, 62, 120, 28, { rx: 4, fill: 'rgba(148,163,184,.18)', c: '#94a3b8', so: .8, sw: 1.3 }) + fdTxM(194, 80, '게이트', { s: 9, w: 800 });
+          o += fdRect(160, 90, 120, 6, { rx: 1, fill: 'rgba(251,191,36,.45)', c: qaMid, so: .9, sw: 1 });
+          o += fdRect(110, 20, 260, 12, { rx: 3, fill: 'rgba(148,163,184,.25)', c: '#94a3b8', so: .8, sw: 1.2 }) + fdTxM(240, 30, '금속 배선', { s: 8.5, w: 800 });
+          // 표시 번호
+          o += pvdG(f, ['bti'], fdRect(160, 96, 62, 18, { rx: 3, fill: 'rgba(251,146,60,.22)', c: qaBad, so: .95, sw: 1.6 }) + pvdNum(182, 106, 1, qaBad));
+          o += pvdG(f, ['hci'], fdRect(250, 96, 34, 24, { rx: 3, fill: 'rgba(251,191,36,.25)', c: qaMid, so: .95, sw: 1.6 }) + pvdNum(268, 132, 2, qaMid));
+          o += pvdG(f, ['tddb'], fdRect(158, 88, 124, 10, { rx: 3, fill: 'none', c: qaBad, so: 1, sw: 2 }) + pvdNum(252, 76, 3, qaBad));
+          o += pvdG(f, ['em'], fdRect(108, 18, 264, 16, { rx: 4, fill: 'none', c: qaBl, so: 1, sw: 2 }) + pvdNum(96, 26, 4, qaBl));
+          const K = [['bti', 10, 164, 'BTI 바이어스 · 온도 열화', '문턱전압이 서서히 이동', qaBad, 1], ['hci', 224, 164, 'HCI 뜨거운 전자 손상', '구동 전류가 서서히 감소', qaMid, 2], ['tddb', 10, 216, 'TDDB 산화막 절연 파괴', '시간이 지나다 갑자기 파괴', qaBad, 3], ['em', 224, 216, 'EM 전자 이동', '배선이 끊기거나 이웃과 붙음', qaBl, 4]];
+          K.forEach(([g, x, y, t, sub, c, n]) => { o += pvdG(f, [g], fdRect(x, y, 206, 44, { rx: 8, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.5 }) + pvdNum(x + 16, y + 22, n, c) + fdTxM(x + 118, y + 18, t, { s: 9.5, w: 800, c }) + fdTxM(x + 118, y + 34, sub, { s: 8.5, w: 700 })); });
+          return dgSvg('열화 방식: ' + s.label, o, '0 0 440 268');
+        }
+      },
+      // ---------- 신뢰성 4. BTI ----------
+      'qa-rel-bti': {
+        title: 'BTI: 스트레스와 회복',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '게이트에 전압을 걸어 두면 문턱전압이 올라가고, 전압을 풀면 일부가 되돌아오지만 남는 부분이 쌓인다. 문턱전압이 오르면 회로의 속도 여유가 줄어든다.' },
+          { id: 'stress', label: '스트레스 인가', focus: ['a'], desc: '처음에는 빠르게, 시간이 갈수록 느리게 문턱전압이 올라간다. 온도가 높을수록 빨리 올라가서 온도가 가속 손잡이가 된다.' },
+          { id: 'recov', label: '스트레스 제거', focus: ['b'], desc: '스트레스를 풀면 값이 일부 되돌아온다. 되돌아오지 않고 남는 부분이 쌓여 수명을 깎는다. 회복이 있어서 스트레스를 끊고 짧은 시간 안에 측정해야 한다.' },
+          { id: 'effect', label: '회로에 미치는 영향', focus: ['c'], desc: '문턱전압이 오르면 같은 전압에서 켜지는 전류가 줄고 회로가 느려진다. 설계에서는 열화가 끝난 상태를 가정해 속도 여유를 남겨 둔다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdL('M40 24 V150', { sw: 1.4, so: .55 }) + pvdL('M40 150 H414', { sw: 1.4, so: .55 }) + fdArr(418, 150, 'r') + fdTxM(46, 18, '문턱전압 이동', { a: 'start', s: 9, w: 800 }) + fdTxM(420, 166, '시간', { a: 'end', s: 9, w: 800 });
+          o += pvdG(f, ['a'], fdRect(50, 28, 190, 122, { rx: 6, fill: 'rgba(251,146,60,.07)', c: qaBad, so: .35, sw: 1, dash: '3 3' }) + pvdL('M50 146 C90 100 150 74 240 62', { c: qaBad, sw: 2.6, so: .95 }) + fdTxM(145, 44, '스트레스 인가', { s: 9.5, w: 800, c: qaBad }));
+          o += pvdG(f, ['b'], fdRect(240, 28, 170, 122, { rx: 6, fill: 'rgba(52,211,153,.07)', c: qaOk, so: .35, sw: 1, dash: '3 3' }) + pvdL('M240 62 C262 92 300 104 400 108', { c: qaOk, sw: 2.6, so: .95 }) + fdTxM(325, 44, '스트레스 제거', { s: 9.5, w: 800, c: qaOk }) + pvdL('M404 108 V146', { c: qaMid, sw: 1.6, so: .9 }) + fdTxM(398, 128, '남는 부분', { a: 'end', s: 9, w: 800, c: qaMid }) + fdTxM(325, 92, '일부 회복', { s: 8.5, w: 700, op: .9 }));
+          const C = [['문턱전압', '상승'], ['켜지는 전류', '감소'], ['회로 속도', '여유 감소']];
+          let q = '';
+          C.forEach(([a, b], i) => { const x = 10 + i * 150; q += fdRect(x, 182, 120, 42, { rx: 8, fill: 'rgba(148,163,184,.08)', c: qaMid, so: .95, sw: 1.5 }) + fdTxM(x + 60, 200, a, { s: 9.5, w: 800 }) + fdTxM(x + 60, 215, b, { s: 9.5, w: 800, c: qaMid }); if (i < 2) q += pvdL(`M${x + 120} 203 H${x + 146}`, { c: qaMid, sw: 1.5, so: .85 }) + fdArr(x + 150, 203, 'r', qaMid); });
+          o += pvdG(f, ['c'], q);
+          o += pvdG(f, ['b'], fdTxM(220, 242, '회복이 있어서, 스트레스를 끊은 뒤 정해진 짧은 시간 안에 측정한다', { s: 9, w: 700 }));
+          return dgSvg('BTI: ' + s.label, o, '0 0 440 250');
+        }
+      },
+      // ---------- 신뢰성 5. 와이블 ----------
+      'qa-rel-weibull': {
+        title: '와이블 그림과 기울기 β',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '고장 시각을 와이블 눈금에 놓으면 점들이 직선이 되고, 이 직선의 기울기 β가 고장의 성격을 말해 준다. 가파를수록 고장이 좁은 시간에 한꺼번에 난다.' },
+          { id: 'early', label: 'β < 1', focus: ['e'], desc: '기울기가 완만하다. 고장이 긴 시간에 걸쳐 퍼져 있고 초기에 몰린다. 초기 불량 구간의 모양이고, 약한 칩이 섞여 있다는 신호이다.' },
+          { id: 'rand', label: 'β ≈ 1', focus: ['r'], desc: '시간과 상관없이 무작위로 고장 난다. 우발 고장 구간의 모양이다.' },
+          { id: 'wear', label: 'β > 1', focus: ['w'], desc: '기울기가 가파르다. 어느 시기에 한꺼번에 고장 난다. 마모의 모양이고, TDDB 같은 열화는 β가 크게 나오는 것이 정상이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          o += pvdL('M50 24 V172', { sw: 1.4, so: .55 }) + pvdL('M50 172 H418', { sw: 1.4, so: .55 }) + fdArr(422, 172, 'r') + fdTxM(54, 18, '누적 고장 비율', { a: 'start', s: 9, w: 800 }) + fdTxM(420, 188, '시간 (로그)', { a: 'end', s: 9, w: 800 });
+          o += pvdL('M50 96 H412', { sw: 1.1, so: .3, dash: '3 3' }) + fdTxM(46, 99, '63%', { a: 'end', s: 8.5, w: 700, op: .85 });
+          const cx = 235, cy = 96;
+          const Ls = [['e', .22, qaBad], ['r', .45, qaBl], ['w', 1.3, qaMid]];
+          Ls.forEach(([g, m, c]) => {
+            const dx0 = Math.max(58 - cx, -(172 - cy - 6) / m), dx1 = Math.min(410 - cx, (cy - 30) / m);
+            let q = pvdL(`M${(cx + dx0).toFixed(1)} ${(cy - m * dx0).toFixed(1)} L${(cx + dx1).toFixed(1)} ${(cy - m * dx1).toFixed(1)}`, { c, sw: 2.4, so: .95 });
+            [.08, .28, .5, .72, .92].forEach((t) => { const dx = dx0 + (dx1 - dx0) * t; q += `<circle cx="${(cx + dx).toFixed(1)}" cy="${(cy - m * dx + (t === .5 ? 0 : (t * 7 % 3 - 1) * 2)).toFixed(1)}" r="3.2" style="fill:${c};fill-opacity:.55;stroke:${c};stroke-width:1.2"/>`; });
+            o += pvdG(f, [g], q);
+          });
+          const G = [['e', 10, '초기 고장형 (β<1)', qaBad], ['r', 160, '우발 고장형 (β≈1)', qaBl], ['w', 306, '마모형 (β>1)', qaMid]];
+          G.forEach(([g, x, t, c]) => { o += pvdG(f, [g], pvdL(`M${x} 210 H${x + 18}`, { c, sw: 2.6, so: .95 }) + fdTxM(x + 24, 213, t, { a: 'start', s: 9, w: 800 })); });
+          o += fdTxM(220, 234, '기울기가 가파를수록 고장 시각이 좁게 모여 한꺼번에 난다', { s: 9, w: 700, op: .9 });
+          return dgSvg('와이블: ' + s.label, o, '0 0 440 244');
+        }
+      },
+      // ---------- 신뢰성 6. 외삽 ----------
+      'qa-rel-extrap': {
+        title: '시험한 온도에서 사용 온도로 외삽',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '여러 시험 온도에서 얻은 수명을 직선으로 이어 사용 온도 쪽으로 늘이면 사용 조건의 수명을 짐작할 수 있다. 시험하지 않은 구간은 불확실하다.' },
+          { id: 'pts', label: '시험한 점', focus: ['pts'], desc: '175°C 약 100시간, 150°C 약 300시간, 125°C 1,000시간을 실제로 시험해 얻은 수명이다. 이 점들은 측정값이다.' },
+          { id: 'line', label: '직선으로 잇기', focus: ['pts', 'line'], desc: '온도의 역수와 수명의 로그는 직선이 된다. 점들이 직선에 놓이는지가 같은 방식의 열화라는 첫 확인이고, 기울기가 Ea를 준다.' },
+          { id: 'use', label: '사용 조건으로 늘이기', focus: ['pts', 'line', 'use'], desc: '직선을 늘이면 85°C에서 약 9,800시간, 55°C에서 약 77,600시간(약 8.9년)이 나온다. 이 값은 측정이 아니라 외삽한 값이다.' },
+          { id: 'limit', label: '외삽의 한계', focus: ['lim'], desc: '시험한 점에서 멀수록 불확실하고, 직선이 사용 조건까지 같은 방식으로 이어진다는 가정이 들어간다. 여러 온도로 시험하고 불량 분석으로 방식이 바뀌지 않았는지 확인한다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const EA = 8123.3, xa = 1 / 473.15, xb = 1 / 328.15;
+          const X = (T) => 56 + ((1 / (T + 273.15)) - xa) / (xb - xa) * 354;
+          const life = (T) => 1000 * Math.exp(EA * (1 / (T + 273.15) - 1 / 398.15));
+          const Y = (t) => 160 - (Math.log10(t) - 1.5) / 3.7 * 128;
+          o += pvdL('M50 24 V160', { sw: 1.4, so: .55 }) + pvdL('M50 160 H420', { sw: 1.4, so: .55 }) + fdArr(424, 160, 'r') + fdTxM(54, 18, '수명 (로그)', { a: 'start', s: 9, w: 800 }) + fdTxM(420, 190, '온도의 역수 (왼쪽이 고온)', { a: 'end', s: 8.5, w: 700, op: .85 });
+          [175, 150, 125, 85, 55].forEach((T) => { o += fdTxM(X(T), 174, T + '°C', { s: 8.5, w: 800 }); });
+          o += pvdG(f, ['lim'], fdRect(X(125) + 6, 26, X(55) - X(125) + 8, 132, { rx: 6, fill: 'rgba(251,191,36,.1)', c: qaMid, so: .8, sw: 1.2, dash: '4 3' }) + fdTxM((X(125) + X(55)) / 2 + 8, 130, '시험하지 않은 구간', { s: 9, w: 800, c: qaMid }) + fdTxM((X(125) + X(55)) / 2 + 8, 144, '불확실이 커진다', { s: 8.5, w: 700 }));
+          o += pvdG(f, ['line'], pvdL(`M${X(175).toFixed(1)} ${Y(life(175)).toFixed(1)} L${X(125).toFixed(1)} ${Y(life(125)).toFixed(1)}`, { c: qaBad, sw: 2.4, so: .95 }));
+          o += pvdG(f, ['use'], pvdL(`M${X(125).toFixed(1)} ${Y(life(125)).toFixed(1)} L${X(55).toFixed(1)} ${Y(life(55)).toFixed(1)}`, { c: qaBl, sw: 2.2, so: .9, dash: '5 4' }) + `<circle cx="${X(85).toFixed(1)}" cy="${Y(life(85)).toFixed(1)}" r="4.5" style="fill:none;stroke:${qaBl};stroke-width:2"/><circle cx="${X(55).toFixed(1)}" cy="${Y(life(55)).toFixed(1)}" r="5.5" style="fill:none;stroke:${qaBl};stroke-width:2.4"/>` + fdTxM(X(85), Y(life(85)) - 11, '약 9,800시간', { s: 8.5, w: 800, c: qaBl }) + fdTxM(X(55) - 8, Y(life(55)) - 12, '약 77,600시간 (약 8.9년)', { a: 'end', s: 8.5, w: 800, c: qaBl }));
+          const P = [[175, '약 100시간'], [150, '약 300시간'], [125, '1,000시간']];
+          let pp = '';
+          P.forEach(([T, t]) => { pp += `<circle cx="${X(T).toFixed(1)}" cy="${Y(life(T)).toFixed(1)}" r="4.5" style="fill:${qaBad};fill-opacity:.8;stroke:${qaBad};stroke-width:1.4"/>` + fdTxM(X(T), Y(life(T)) - 11, t, { s: 8.5, w: 800, c: qaBad }); });
+          o += pvdG(f, ['pts'], pp);
+          o += fdTxM(220, 208, 'Ea 0.7 eV 예시: 점 3개는 시험값, 나머지는 외삽값', { s: 9, w: 700 });
+          o += fdTxM(220, 223, '다른 고장 방식이 섞이면 직선이 꺾인다', { s: 9, w: 700, op: .9 });
+          return dgSvg('외삽: ' + s.label, o, '0 0 440 234');
+        }
+      },
+      // ---------- 신뢰성 7. 평가 흐름 ----------
+      'qa-rel-qual': {
+        title: '신뢰성 평가의 여섯 걸음',
+        wide: true,
+        states: [
+          { id: 'all', label: '전체', desc: '신뢰성 평가는 요구 확인, 시험 계획, 시험과 중간 측정, 판정, 불량 분석, 보고와 승인의 순서로 흐른다. 고장이 없으면 불량 분석은 건너뛴다.' },
+          { id: 'plan', label: '요구와 계획', focus: ['a'], desc: '고객과 규격이 요구하는 시험, 수명, 합격 기준을 확인하고, 시험 조건, 샘플 수, 시간, 측정 시점을 정해 시험 계획서로 남긴다.' },
+          { id: 'run', label: '시험과 판정', focus: ['b'], desc: '시험 중 정해진 시점(예: 0, 168, 500, 1000시간)마다 칩을 꺼내 측정하고, 합격 기준에 비추어 판정한다. 중간 측정 데이터에서 고장 전의 추세를 읽는다.' },
+          { id: 'end', label: '분석과 보고', focus: ['c'], desc: '고장 난 칩은 열어서 열화 방식과 원인을 확인하고, 결과를 신뢰성 보고서로 정리해 승인을 받는다. 시험에서 고장 난 칩이 원인을 알려 주는 가장 좋은 재료이다.' },
+        ],
+        svg(s) {
+          const f = s.focus || null;
+          let o = fdDefs();
+          const B = [['a', 10, 34, '요구 확인', '고객 · 규격', qaBl, 1], ['a', 160, 34, '시험 계획', '조건 · 샘플 · 시간', qaBl, 2], ['b', 310, 34, '시험과 측정', '중간 측정', qaMid, 3], ['b', 310, 124, '판정', '합격 기준에 비추기', qaMid, 4], ['c', 160, 124, '불량 분석', '고장 난 칩 열기', qaBad, 5], ['c', 10, 124, '보고와 승인', '신뢰성 보고서', qaOk, 6]];
+          B.forEach(([g, x, y, t, sub, c, n]) => { o += pvdG(f, [g], fdRect(x, y, 120, 54, { rx: 9, fill: 'rgba(148,163,184,.08)', c, so: .95, sw: 1.6 }) + pvdNum(x + 16, y + 16, n, c) + fdTxM(x + 72, y + 24, t, { s: 10.5, w: 800, c }) + fdTxM(x + 60, y + 43, sub, { s: 8.5, w: 700 })); });
+          o += pvdG(f, ['a'], pvdL('M130 61 H154', { c: qaBl, sw: 1.6, so: .85 }) + fdArr(158, 61, 'r', qaBl));
+          o += pvdG(f, ['a', 'b'], pvdL('M280 61 H304', { c: qaMid, sw: 1.6, so: .85 }) + fdArr(308, 61, 'r', qaMid));
+          o += pvdG(f, ['b'], pvdL('M370 88 V118', { c: qaMid, sw: 1.6, so: .85 }) + fdArr(370, 122, 'd', qaMid));
+          o += pvdG(f, ['b', 'c'], pvdL('M310 151 H286', { c: qaBad, sw: 1.6, so: .85 }) + fdArr(282, 151, 'l', qaBad) + fdTxM(298, 144, '고장', { s: 8, w: 800, c: qaBad }));
+          o += pvdG(f, ['c'], pvdL('M160 151 H136', { c: qaOk, sw: 1.6, so: .85 }) + fdArr(132, 151, 'l', qaOk));
+          o += pvdG(f, ['b', 'c'], fdTxM(220, 206, '가장 가까이 서는 곳은 3번 데이터 읽기와 5번 불량 분석', { s: 9.5, w: 800 }));
+          return dgSvg('신뢰성 평가: ' + s.label, o, '0 0 440 220');
+        }
+      },
+    });
+
     function dgRender(fig, sid) {
       const D = DIAGRAMS[fig.dataset.dg]; if (!D) return;
       const s = D.states.find(x => x.id === sid) || D.states[0];
@@ -10846,7 +14875,7 @@
         stop: '<polygon points="-6,-11 6,-11 11,-6 11,6 6,11 -6,11 -11,6 -11,-6" style="fill:#ef4444;fill-opacity:.88;stroke:#7f1d1d;stroke-width:1.2"/><path d="M-6 0 H6" style="stroke:#fff;stroke-width:3;stroke-linecap:round"/>',
         eye: `<path d="M-12 0 Q0 -10 12 0 Q0 10 -12 0 Z" style="fill:#f1f5f9;stroke:${C.eq};stroke-width:1.4"/><circle cx="0" cy="0" r="3.6" style="fill:${C.eq}"/>`,
         note: '<rect x="-10" y="-11" width="20" height="24" rx="2.5" style="fill:#f1f5f9;stroke:#475569;stroke-width:1.3"/><path d="M-6 -4 H6 M-6 1 H6 M-6 6 H2" style="stroke:#64748b;stroke-width:1.4"/>',
-        gear: '<circle cx="0" cy="0" r="6.5" style="fill:none;stroke:#94a3b8;stroke-width:4"/><path d="M0 -12 V-8 M0 8 V12 M-12 0 H-8 M8 0 H12 M-8.5 -8.5 L-5.7 -5.7 M5.7 5.7 L8.5 8.5 M8.5 -8.5 L5.7 -5.7 M-5.7 5.7 L-8.5 8.5" style="stroke:#94a3b8;stroke-width:3;stroke-linecap:round"/>',
+        gear: '<circle cx="12" cy="12" r="3"/><path d="M10.3 3h3.4l.5 2.4 1.7 1 2.3-.8 1.7 3-1.8 1.6v2l1.8 1.6-1.7 3-2.3-.8-1.7 1-.5 2.4h-3.4l-.5-2.4-1.7-1-2.3.8-1.7-3 1.8-1.6v-2L4.1 8.6l1.7-3 2.3.8 1.7-1z"/>',
         wafer: '<circle cx="0" cy="0" r="9.5" style="fill:#cbd5e1;stroke:#64748b;stroke-width:1.4"/><path d="M-9.5 0 H-6.6" style="stroke:#64748b;stroke-width:1.6"/><circle cx="2" cy="-1" r="3" style="fill:#94a3b8;fill-opacity:.55"/>',
         phone: '<rect x="-6.5" y="-11" width="13" height="22" rx="3" style="fill:#f1f5f9;stroke:#475569;stroke-width:1.4"/><path d="M-3 -7 H3" style="stroke:#94a3b8;stroke-width:1.2"/><circle cx="0" cy="7" r="1.5" style="fill:#64748b"/>',
         flow: '<rect x="-11" y="-6" width="14" height="12" rx="2" style="fill:#bbf7d0;stroke:#15803d;stroke-width:1.3"/><path d="M5 0 H12" style="stroke:#15803d;stroke-width:2;stroke-linecap:round"/><polygon points="14,0 9,-3.4 9,3.4" style="fill:#15803d"/>',
@@ -11336,6 +15365,143 @@
             });
             o += !f ? fdTxM(220, 252, '계통 손실은 원인을 찾아 고칠 수 있다', { s: 9.5, w: 800, c: AC }) : '';
             return dgSvg('수율 폭포: ' + s.label, o, '0 0 440 262');
+          }
+        },
+
+        // ---------- 네 직무 비교 ----------
+        'qa-roles': {
+          title: '분석·품질 네 직무가 던지는 질문과 보는 것',
+          states: [
+            { id: 'yield', label: '수율', q: '수율 엔지니어', desc: '칩이 얼마나 살아남았는지, 어디서 잃었는지를 본다. 웨이퍼 맵과 수율 추이에서 손실의 원인 후보를 추려 불량 분석과 공정 쪽에 넘긴다.' },
+            { id: 'quality', label: '품질', q: '품질 엔지니어', desc: '공정이 평소대로 도는지 감시한다. 관리도와 설비 데이터에서 이상을 알아채고, 로트를 잡을지 판단하고, 절차를 지키게 한다.' },
+            { id: 'fa', label: '불량 분석', q: '불량 분석(FA) 엔지니어', desc: '불량 칩 안에서 무엇이 망가졌는지를 직접 확인한다. 현미경과 가공 장비로 좁혀 들어가 원인을 사진과 성분으로 보여 준다.' },
+            { id: 'rel', label: '신뢰성', q: '신뢰성 엔지니어', desc: '오래 써도, 열을 받아도 칩이 멀쩡한지를 시험으로 확인한다. 가속 시험으로 몇 년 뒤의 모습을 미리 예측한다.' }
+          ],
+          svg(s) {
+            const R = { yield: [IXC.mem, '칩이 얼마나 살아남았고, 어디서 잃었나', '웨이퍼 맵 · 수율 추이 · 결함 밀도', '손실 원인 후보와 분석 의뢰'], quality: [IXC.fab, '공정이 평소대로 도는가', '관리도 · 설비 데이터 · 절차', '이상 알림과 홀드 판단'], fa: [IXC.sys, '불량 칩 안에서 무엇이 망가졌나', 'SEM · TEM · FIB · EDS', '원인 사진과 분석 보고서'], rel: [IXC.pkg, '오래 써도, 열을 받아도 괜찮은가', '가속 수명 시험 · 열화', '수명 예측과 시험 보고서'] };
+            const ids = ['yield', 'quality', 'fa', 'rel'], nm = ['수율', '품질', '불량 분석', '신뢰성'];
+            let o = '';
+            ids.forEach((id, i) => { const on = id === s.id; o += `<g style="opacity:${on ? 1 : .4}">` + ixR(12 + i * 96, 12, 88, 32, R[id][0], { fo: on ? .45 : .18, sw: on ? 3 : 1.4, rx: 16 }) + ixT(56 + i * 96, 33, nm[i], 12, { w: 800, mw: 80 }) + '</g>'; });
+            const r = R[s.id], c = r[0];
+            o += ixR(14, 62, 372, 150, c, { fo: .1, rx: 10 });
+            [['던지는 질문', r[1]], ['보는 것', r[2]], ['만드는 결과물', r[3]]].forEach((row, i) => { const y = 82 + i * 44; o += ixT(30, y + 6, row[0], 10.5, { a: 'start', w: 800, fill: c }) + ixT(30, y + 24, row[1], 13, { a: 'start', w: 700, mw: 340 }); });
+            return dgSvg('분석·품질 직무: ' + s.label, o + ixQ(s.q, 236), '0 0 400 248');
+          }
+        },
+        // ---------- 직무별 화면 ----------
+        'qa-screens': {
+          title: '네 직무가 하루 종일 보는 화면',
+          states: [
+            { id: 'yield', label: '수율', q: '수율 엔지니어의 화면: 웨이퍼 맵', desc: '웨이퍼 위 불량 칩을 점으로 찍은 맵이다. 불량이 가장자리에 몰렸는지, 한 줄로 이어졌는지 모양에서 원인 후보를 읽는다.' },
+            { id: 'quality', label: '품질', q: '품질 엔지니어의 화면: 관리도', desc: '측정값을 시간 순서로 찍은 관리도이다. 점이 관리 한계를 넘거나 한쪽으로 쏠리는 순간이 이상 신호이다.' },
+            { id: 'fa', label: '불량 분석', q: '불량 분석 엔지니어의 화면: 현미경 이미지', desc: 'SEM으로 본 배선 사진이다. 두 선 사이를 입자가 메운 모습처럼 사진 한 장에서 원인을 읽는다.' },
+            { id: 'rel', label: '신뢰성', q: '신뢰성 엔지니어의 화면: 시험 시간별 불량', desc: '시험 시간이 지나면서 불량이 늘어나는 곡선이다. 곡선의 모양에서 칩의 수명과 약한 부분을 예측한다.' }
+          ],
+          svg(s) {
+            const id = s.id; let o = ixR(40, 12, 320, 190, IXC.gr, { fo: .1, rx: 8, sw: 2 }) + ixR(40, 12, 320, 22, IXC.gr, { fo: .25, rx: 8, sw: 0 });
+            const C = { yield: IXC.mem, quality: IXC.fab, fa: IXC.sys, rel: IXC.pkg }[id];
+            o += `<circle cx="56" cy="23" r="3" style="fill:#ef4444"/><circle cx="68" cy="23" r="3" style="fill:#fbbf24"/><circle cx="80" cy="23" r="3" style="fill:#34d399"/>` + ixT(200, 27, { yield: '수율 분석', quality: '관리도', fa: 'SEM 이미지', rel: '신뢰성 시험' }[id], 10.5, { w: 700, op: .8 });
+            if (id === 'yield') {
+              o += `<circle cx="150" cy="120" r="72" style="fill:none;stroke:${C};stroke-width:2;opacity:.7"/>`;
+              for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) { const x = 150 + i * 12, y = 120 + j * 12; if (Math.hypot(i, j) > 5.6) continue; const bad = Math.hypot(i - 4, j - 1) < 2.3 || (j === -4 && i > -2 && i < 3); o += `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" rx="1.5" style="fill:${bad ? '#ef4444' : C};fill-opacity:${bad ? .85 : .35}"/>`; }
+              o += ixT(262, 62, '로트별 수율', 10.5, { a: 'start', w: 700 }) + `<path d="M246 160 L262 148 L278 152 L294 128 L310 112 L326 118 L342 96" style="fill:none;stroke:${IXC.pkg};stroke-width:2.4"/>` + ixT(300, 182, '시간 →', 9.5, { op: .6 });
+            } else if (id === 'quality') {
+              const y = (v) => 120 - (v - 100) * 11;
+              o += `<path d="M60 ${y(100)} H340" style="stroke:currentColor;opacity:.4;stroke-width:1.2"/><path d="M60 ${y(106)} H340 M60 ${y(94)} H340" style="stroke:#ef4444;stroke-width:1.4;stroke-dasharray:5 4;opacity:.7"/>` + ixT(346, y(106) + 4, 'UCL', 9.5, { a: 'start', fill: '#ef4444' }) + ixT(346, y(94) + 4, 'LCL', 9.5, { a: 'start', fill: '#ef4444' });
+              const V = [100, 101.2, 99.4, 100.6, 99.2, 100.9, 101.5, 100.2, 101.8, 102.6, 103.4, 104.8, 106.7];
+              let d = ''; V.forEach((v, i) => { d += (i ? 'L' : 'M') + (66 + i * 21.5) + ' ' + y(v); }); o += `<path d="${d}" style="fill:none;stroke:${C};stroke-width:2.4"/>`;
+              V.forEach((v, i) => { o += `<circle cx="${66 + i * 21.5}" cy="${y(v)}" r="${i === 12 ? 5 : 3}" style="fill:${i === 12 ? '#ef4444' : C}"/>`; });
+              o += ixT(280, y(106.7) - 12, '한계를 넘음', 10.5, { w: 800, fill: '#ef4444' });
+            } else if (id === 'fa') {
+              o += ixR(52, 44, 296, 150, '#0f172a', { fo: .9, rx: 4, sw: 1 }); let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+              for (let k = 0; k < 160; k++) o += `<circle cx="${56 + rn() * 288}" cy="${48 + rn() * 142}" r="${.6 + rn() * 1.3}" style="fill:#94a3b8;opacity:${.12 + rn() * .25}"/>`;
+              o += ixR(100, 44, 40, 150, '#cbd5e1', { fo: .55, rx: 2, sw: 0 }) + ixR(260, 44, 40, 150, '#cbd5e1', { fo: .55, rx: 2, sw: 0 }) + `<path d="M138 112 L158 100 L184 110 L206 98 L232 108 L262 102 L262 134 L232 140 L206 130 L184 142 L158 132 L138 138 Z" style="fill:#fbbf24;fill-opacity:.9;stroke:#fde68a;stroke-width:1.4"/>` + ixT(200, 80, '두 선을 메운 입자', 11, { w: 800, fill: '#fde68a' }) + `<path d="M56 186 H116" style="stroke:#f8fafc;stroke-width:2"/>` + ixT(86, 180, '1 µm', 9.5, { fill: '#f8fafc' });
+            } else {
+              o += `<path d="M62 44 V176 H340" style="fill:none;stroke:currentColor;opacity:.5;stroke-width:1.4"/>` + ixT(58, 52, '누적 불량', 9.5, { a: 'end', op: .7 }) + ixT(340, 192, '시험 시간 →', 9.5, { a: 'end', op: .7 });
+              let d = ''; for (let k = 0; k <= 24; k++) { const t = k / 24; d += (k ? 'L' : 'M') + (66 + t * 270) + ' ' + (174 - 118 * (Math.pow(t, 2.6) * .9 + t * .08)); } o += `<path d="${d}" style="fill:none;stroke:${C};stroke-width:3"/>`;
+              o += ixR(250, 120, 84, 28, '#ef4444', { fo: .16, rx: 5 }) + ixT(292, 138, '늘어나는 구간', 10, { w: 700, fill: '#ef4444', mw: 76 });
+            }
+            return dgSvg('직무별 화면: ' + s.label, o + ixQ(s.q, 230), '0 0 400 242');
+          }
+        },
+        // ---------- 필요한 능력 ----------
+        'qa-skills': {
+          title: '직무별로 많이 쓰는 능력',
+          states: [
+            { id: 'yield', label: '수율', q: '수율: 공정 지식과 데이터 도구', desc: '수율은 공정이 어떻게 칩에 영향을 주는지 아는 것과 여러 로트를 비교하는 데이터 도구가 중요하다. 숫자는 감각을 위한 예시이다.' },
+            { id: 'quality', label: '품질', q: '품질: 통계와 소통', desc: '품질은 관리도와 Cpk를 다루는 통계가 중심이고, 이상을 알리고 절차를 설득하는 소통도 크다.' },
+            { id: 'fa', label: '불량 분석', q: '불량 분석: 분석 장비 이해', desc: '불량 분석은 현미경과 FIB를 다루고 이미지를 읽는 장비 이해가 가장 중요하다. 결과를 보고서로 정리하는 소통도 필요하다.' },
+            { id: 'rel', label: '신뢰성', q: '신뢰성: 통계와 시험 설계', desc: '신뢰성은 적은 시료로 수명을 예측하는 통계가 중심이다. 시험 장비와 데이터 도구도 함께 쓴다.' }
+          ],
+          svg(s) {
+            const SK = ['통계', '공정 지식', '분석 장비', '데이터 도구', '소통'], V = { yield: [3, 5, 2, 4, 3], quality: [5, 4, 1, 4, 4], fa: [2, 3, 5, 2, 4], rel: [5, 3, 3, 4, 3] }[s.id], C = { yield: IXC.mem, quality: IXC.fab, fa: IXC.sys, rel: IXC.pkg }[s.id];
+            let o = '';
+            SK.forEach((nm, i) => { const y = 20 + i * 38; o += ixT(24, y + 17, nm, 12, { a: 'start', w: 700 }); for (let k = 0; k < 5; k++) o += ixR(130 + k * 48, y + 4, 42, 20, C, { fo: k < V[i] ? .6 : .08, sw: k < V[i] ? 1.6 : 1, rx: 4, so: k < V[i] ? .95 : .35 }); });
+            return dgSvg('필요한 능력: ' + s.label, o + ixQ(s.q, 226), '0 0 400 238');
+          }
+        },
+        // ---------- Cpk ----------
+        'qa-cpk': {
+          title: '같은 규격 안에서 Cpk가 달라지는 세 가지 모습',
+          states: [
+            { id: 'good', label: '여유 있음', q: '평균이 가운데, 산포가 좁다: Cpk 약 1.67', desc: '평균이 규격의 가운데에 있고 흩어짐이 좁아 분포가 규격 안에 넉넉히 들어간다. 이런 공정이 안정적이다. 숫자는 예시이다.' },
+            { id: 'shift', label: '치우침', q: '평균이 한쪽으로 치우쳤다: Cpk 약 1.0', desc: '산포는 그대로인데 평균이 위쪽 한계로 다가갔다. 한계 가까이에서 분포의 꼬리가 규격을 넘기 시작한다. 조건을 옮겨 평균을 되돌린다.' },
+            { id: 'wide', label: '퍼짐', q: '산포가 넓다: Cpk 약 0.83', desc: '평균은 가운데이지만 흩어짐이 커서 양쪽 꼬리가 규격을 넘는다. 평균을 옮겨도 소용이 없고, 변동의 원인을 찾아 줄여야 한다.' }
+          ],
+          svg(s) {
+            const P = { good: [100, 2], shift: [104, 2], wide: [100, 4] }[s.id], X = (v) => 40 + (v - 80) * 8, Y0 = 170;
+            const g = (v) => Math.exp(-Math.pow((v - P[0]) / P[1], 2) / 2) * (P[1] === 4 ? 70 : 130);
+            let o = ''; let d = `M${X(80)} ${Y0}`, dOut = '';
+            for (let v = 80; v <= 120.01; v += .5) d += `L${X(v).toFixed(1)} ${(Y0 - g(v)).toFixed(1)}`;
+            d += `L${X(120)} ${Y0}Z`;
+            o += `<path d="${d}" style="fill:${IXC.mem};fill-opacity:.3;stroke:${IXC.mem};stroke-width:2.2"/>`;
+            [[80, 90], [110, 120]].forEach((r) => { let q = `M${X(r[0])} ${Y0}`; for (let v = r[0]; v <= r[1] + .01; v += .5) q += `L${X(v).toFixed(1)} ${(Y0 - g(v)).toFixed(1)}`; q += `L${X(r[1])} ${Y0}Z`; o += `<path d="${q}" style="fill:#ef4444;fill-opacity:.55"/>`; });
+            o += `<path d="M${X(90)} 30 V${Y0} M${X(110)} 30 V${Y0}" style="stroke:#ef4444;stroke-width:1.8;stroke-dasharray:5 4"/>` + ixT(X(90), 24, '규격 하한 90', 10.5, { w: 700, fill: '#ef4444' }) + ixT(X(110), 24, '규격 상한 110', 10.5, { w: 700, fill: '#ef4444' }) + `<path d="M40 ${Y0} H360" style="stroke:currentColor;opacity:.5"/>` + ixT(X(100), Y0 + 16, '평균 ' + P[0], 10.5, { op: .85 });
+            return dgSvg('Cpk: ' + s.label, o + ixQ(s.q, 214), '0 0 400 226');
+          }
+        },
+        // ---------- OOC와 OOS ----------
+        'qa-ooc': {
+          title: '관리 한계를 넘은 점과 규격을 넘은 점',
+          states: [
+            { id: 'ok', label: '정상', q: '모든 점이 관리 한계 안에 있다', desc: '점이 관리 한계 안에서 오르내린다. 평소 보이는 흔들림이므로 조치가 필요 없다.' },
+            { id: 'ooc', label: 'OOC', q: 'OOC: 관리 한계는 넘었지만 규격 안이다', desc: '마지막 점이 관리 한계를 넘었다. 제품은 아직 합격이지만 공정이 평소와 달라졌다는 신호이므로 원인을 찾는다.' },
+            { id: 'oos', label: 'OOS', q: 'OOS: 규격까지 벗어났다', desc: '점이 규격 상한까지 넘었다. 이 로트는 고객 기준을 벗어난 것이다. OOC에서 멈췄다면 여기까지 오지 않았을 수 있다.' }
+          ],
+          svg(s) {
+            const y = (v) => 112 - (v - 100) * 6.2, V = [100.4, 101.6, 99.2, 100.8, 99.6, 101.2, 100.2, 99.4, 100.9, 101.4, 100.1, 99.5];
+            V.push(s.id === 'ok' ? 100.6 : s.id === 'ooc' ? 107.2 : 111.8);
+            let o = `<path d="M50 ${y(100)} H350" style="stroke:currentColor;opacity:.4"/><path d="M50 ${y(106)} H350 M50 ${y(94)} H350" style="stroke:${IXC.fab};stroke-width:1.6;stroke-dasharray:5 4"/><path d="M50 ${y(110)} H350 M50 ${y(90)} H350" style="stroke:#ef4444;stroke-width:1.8"/>`;
+            o += ixT(354, y(106) + 4, '관리 한계', 9.5, { a: 'start', fill: IXC.fab }) + ixT(354, y(110) + 4, '규격', 9.5, { a: 'start', fill: '#ef4444' });
+            let d = ''; V.forEach((v, i) => { d += (i ? 'L' : 'M') + (60 + i * 22) + ' ' + y(v); }); o += `<path d="${d}" style="fill:none;stroke:${IXC.mem};stroke-width:2.4"/>`;
+            V.forEach((v, i) => { const last = i === V.length - 1 && s.id !== 'ok'; o += `<circle cx="${60 + i * 22}" cy="${y(v)}" r="${last ? 6 : 3.2}" style="fill:${last ? '#ef4444' : IXC.mem}"/>`; });
+            if (s.id !== 'ok') o += ixT(300, y(V[12]) - 12, s.id === 'ooc' ? 'OOC' : 'OOS', 12, { w: 800, fill: '#ef4444', a: 'end' });
+            return dgSvg('OOC와 OOS: ' + s.label, o + ixQ(s.q, 214), '0 0 420 226');
+          }
+        },
+        // ---------- 분석·품질 직무의 고리 (분석·품질 직무 한눈에 보기 글) ----------
+        'qa-loop': {
+          title: '분석·품질 직무의 일은 고리처럼 돈다',
+          wide: true,
+          states: [
+            { id: 'all', label: '전체 보기', desc: '이상을 알아채고, 수율로 확인하고, 원인을 밝히고, 재발을 막는다. 마지막 단계가 끝나면 다시 첫 단계로 돌아가 같은 일이 되풀이되지 않는지 지켜본다.' },
+            { id: 'detect', label: '이상 알아채기', focus: ['detect'], desc: '관리도(SPC)와 설비 데이터(FDC)에서 평소와 다른 신호를 먼저 잡는다. 불량이 늘기 전에 알아챌수록 잃는 웨이퍼가 줄어든다.' },
+            { id: 'yield', label: '수율로 확인하기', focus: ['yield'], desc: '이상이 실제 수율 손실로 이어졌는지 웨이퍼 맵과 결함 밀도로 확인한다. 어느 로트, 어느 자리에서 잃었는지 범위를 좁히는 단계다.' },
+            { id: 'cause', label: '원인 밝히기', focus: ['cause'], desc: '불량 칩의 자리를 골라 SEM, FIB, EDS로 안을 들여다본다. 무엇이 어디에서 망가졌는지를 눈으로 확인하는 단계다.' },
+            { id: 'prevent', label: '재발 막기', focus: ['prevent'], desc: '5-Why로 근본 원인까지 내려가 보고서로 남기고, 관리도와 절차를 고쳐 같은 일이 다시 생기지 않게 한다. 고친 뒤에는 첫 단계로 돌아가 지켜본다.' },
+          ],
+          svg(s) {
+            const f = s.focus || null;
+            let o = fdDefs();
+            const N = [['detect', '① 이상 알아채기', 'SPC · FDC', 30, 30, C.eq], ['yield', '② 수율로 확인하기', '수율 · 웨이퍼 맵', 260, 30, C.op], ['cause', '③ 원인 밝히기', 'SEM · FIB · EDS', 260, 176, C.pr], ['prevent', '④ 재발 막기', '5-Why · 보고서', 30, 176, '#a78bfa']];
+            const ah = (x, y, dx, dy) => `<path d="M${x} ${y} l${-dx * 7 - dy * 4.5} ${-dy * 7 + dx * 4.5} M${x} ${y} l${-dx * 7 + dy * 4.5} ${-dy * 7 - dx * 4.5}" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-opacity:.75;stroke-linecap:round"/>`;
+            const ar = (d, x, y, dx, dy, id) => pvdG(f, [id], pvdL(d, { sw: 1.8, so: .75 }) + ah(x, y, dx, dy));
+            o += ar('M182 58 H258', 258, 58, 1, 0, 'detect') + ar('M335 88 V174', 335, 174, 0, 1, 'yield') + ar('M258 204 H182', 182, 204, -1, 0, 'cause') + ar('M105 174 V88', 105, 88, 0, -1, 'prevent');
+            N.forEach(([id, nm, sub, x, y, col]) => {
+              o += pvdG(f, [id], fdRect(x, y, 150, 56, { rx: 9, fill: col + '33', c: col, so: .95, sw: 1.4 }) + fdTxM(x + 75, y + 25, nm, { s: 11.5, w: 800 }) + fdTxM(x + 75, y + 43, sub, { s: 9, c: col, w: 800 }));
+            });
+            o += fdTxM(220, 126, '다시 처음으로', { s: 10, w: 800, c: AC }) + fdTxM(220, 142, '고리처럼 계속 돈다', { s: 9, op: .85 });
+            return dgSvg('분석·품질 직무의 고리: ' + s.label, o, '0 0 440 262');
           }
         },
 
@@ -16115,7 +20281,7 @@
       }
       if (locked && !PRM.unlocked.has(t0.id)) { try { pmGateMaybe(t0.id, 'theory'); } catch (e) {} }   // 들어올 때 해금 팝업
       if (locked) t = Object.assign({}, t0, { content: '' });   // 해금 전에는 본문을 한 줄도 그리지 않는다(제목·분량·잠금 카드만)
-      if (!locked) { addPoints(2, theoryId, { k: 'th', cat: t.category, label: t.title, id: theoryId }); pathMarkRead(theoryId); }
+      if (!locked) { addPoints(t.category === ADV_CAT ? 0 : 2, theoryId, { k: 'th', cat: t.category, label: t.title, id: theoryId }); pathMarkRead(theoryId); }   // 심화 이론은 '더 나아가기'라 오늘의 회로 점수에 넣지 않는다
       renderBreadcrumb();
       const container = document.getElementById('learningContainer'); container.className = "flex flex-col space-y-4"; container.innerHTML = '';
       const adv = t.category === ADV_CAT;
@@ -16130,14 +20296,16 @@
       rawMarkdown = rawMarkdown.replace(TOGGLE_RE, (m, ti, body) => `\n\n<details class="th-toggle"><summary>${escH(ti.trim())}</summary><div class="th-tg-body">${safeHtml(marked.parseInline(body.trim()))}</div></details>\n\n`);
       rawMarkdown = rawMarkdown.replace(DG_RE, (m, id, cap) => `\n\n<figure class="dg" data-dg="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
       rawMarkdown = rawMarkdown.replace(PR_RE, (m, id, cap) => `\n\n<figure class="dg" data-pr="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
+      rawMarkdown = rawMarkdown.replace(TRY_RE, (m, k, id, label, desc) => `\n\n<div class="th-try"><button type="button" class="th-go" data-go="${k}:${id}"><span class="th-go-k">${k === 'jx' ? '직무 체험' : '장비 체험'}</span>${escH(label.trim())}</button>${desc ? `<p>${escH(desc.trim())}</p>` : ''}</div>\n\n`);
       if (adv) {   // 장비 사용 가이드 전용 블록: 상황별 대처(case)
         const adl = (rows) => `<dl>${rows.map(([k, v, a]) => `<dt${a ? ' class="act"' : ''}>${k}</dt><dd${a ? ' class="act"' : ''}>${safeHtml(marked.parseInline(String(v).trim()))}</dd>`).join('')}</dl>`;
         rawMarkdown = rawMarkdown.replace(ADV_CASE_RE, (m, ti, a, b, c, d) => `\n\n<details class="adv-case"><summary class="adv-case-h">${safeHtml(marked.parseInline(ti.trim()))}</summary>${adl([['증상', a], ['원인 후보', b], ['확인 순서', c], ['조치', d, 1]])}</details>\n\n`);
       }
-      rawMarkdown = rawMarkdown.replace(/>\s*💡\s*(.*?)(?=\n\n|\n###|$)/gs, (match, p1) => {
+      // 심화 글은 '> ⚠️' 도 '> 💡' 처럼 상자로 보여 준다(⚠️ 는 항상 주의 색). 일반 글은 💡 만
+      rawMarkdown = rawMarkdown.replace(adv ? />\s*(💡|⚠\uFE0F?)\s*(.*?)(?=\n\n|\n###|$)/gs : />\s*(💡)\s*(.*?)(?=\n\n|\n###|$)/gs, (match, mk, p1) => {
         const lb = adv && /^\[([^\]]+)\]\s*([\s\S]*)$/.exec(p1.trim());
         if (!lb) return `<div class="custom-highlight-box">${safeHtml(marked.parseInline(p1.trim()))}</div>\n\n`;
-        const kind = /주의|실수/.test(lb[1]) ? 'warn' : /팁/.test(lb[1]) ? 'tip' : 'info';
+        const kind = mk !== '💡' || /주의|실수|caution|warning|mistake/i.test(lb[1]) ? 'warn' : /팁|\btip\b/i.test(lb[1]) ? 'tip' : 'info';
         return `<div class="custom-highlight-box adv-note adv-note-${kind}"><b class="adv-nl">${escH(lb[1])}</b>${safeHtml(marked.parseInline(lb[2].trim()))}</div>\n\n`;
       });
       rawMarkdown = rawMarkdown.replace(/###\s*\[(.*?)\]\s*(.*)/g, (match, badgeText, titleText) => `<div class="custom-badge-heading"><span class="custom-badge">${adv ? escH(badgeText) : badgeEmoji(badgeText) + ' ' + badgeText}</span>${titleText}</div>`);
@@ -16158,7 +20326,7 @@
           ${locked ? '' : `<div class="adv-bodywrap"><div class="custom-table-container theory-body adv-body prose prose-slate dark:prose-invert max-w-none">${math.restore(safeHtml(marked.parse(rawMarkdown)))}</div></div>`}
           ${fldK ? `<div class="adv-cta"><div><b>다음 글로 이어 가기</b><p>${t.subject} 로드맵에서 다음 글을 골라 이어서 읽어 보세요.</p></div><button type="button" onclick="navTo('view-learning',{level:'subject',category:'${ADV_CAT}',subject:'${t.subject}'})">${t.subject} 로드맵 보기 →</button></div>` : ''}
           ${labK ? `<div class="adv-cta"><div><b>직접 다뤄 보고 싶다면</b><p>${escH(LABS[labK].title)}에서 이 글의 내용을 직접 조작해 볼 수 있어요.</p></div><button type="button" onclick="labOpen('${labK}')">${escH(LABS[labK].title)} 열기 →</button></div>` : ''}`;
-        container.appendChild(card); hydrateDiagrams(card); advIndex(card); applyMathRendering(); if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
+        container.appendChild(card); appendTheoryExp(t, card); hydrateDiagrams(card); advIndex(card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
       }
       
       card.innerHTML = `
@@ -16183,8 +20351,11 @@
         </div>
       `;
       container.appendChild(card);
+      appendTheoryExp(t, card);
       appendTheoryCareers(t, card);
       hydrateDiagrams(card);
+      linkTheoryTerms(t, card);
+      if (t.content.includes('{{term:') || t.content.includes('{{ term:')) loadGlossary();
       buildMobileToc(card);
       applyMathRendering();
     }
@@ -16278,6 +20449,7 @@
 
       if (fromReview) set('resultSub', '맞힌 문제는 간격을 늘려 다시, 틀린 문제는 내일 다시 나와요.');
       if (mode === 'quiz') renderReview(); else document.getElementById('resultReview').classList.add('hidden');
+      renderInsight(mode);
       const wrongN = mode === 'quiz' ? sessionLog.filter(r => r && !r.ok).length : 0;
       const retryBtn = wrongN ? `<button onclick="retryWrong()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-md transition">🔁 틀린 ${wrongN}문제만 다시 풀기</button>` : '';
       const nextLabel = other === 'interview' ? '🗣️ 실무 면접 대비로 이어가기' : '📝 실전 문제로 이어가기';
@@ -16290,6 +20462,7 @@
     let mdTildeOff = false;
     function renderBreadcrumb() {
       const bc = document.getElementById('breadcrumbContainer'), lv = learnState.level; if (lv === 'home') { bc.classList.add('hidden'); bc.innerHTML = ''; return; } bc.classList.remove('hidden');
+      if (lv === 'courses') { bc.innerHTML = `<button onclick="navTo('view-learning', {level:'home'})" class="text-indigo-700 dark:text-[#67e8f9] font-bold px-2 hover:underline">📚 백과사전</button><span class="text-indigo-200 dark:text-[#1e3a5f]">❯</span><span class="text-slate-600 dark:text-white font-bold px-2">학습 코스</span>`; return; }
       const sep = `<span class="text-indigo-200 dark:text-[#1e3a5f]">❯</span>`, cur = 'text-slate-600 dark:text-white font-bold px-2 hover:underline';
       bc.innerHTML = `<button onclick="navTo('view-learning', {level:'home'})" class="text-indigo-700 dark:text-[#67e8f9] font-bold px-2 hover:underline">📚 백과사전</button>`;
       if (lv === 'basic' || (learnState.category && learnState.category !== ADV_CAT)) bc.innerHTML += `${sep}<button onclick="navTo('view-learning', {level:'basic', category:'', subject:''})" class="${cur}">기본 이론</button>`;
@@ -16318,6 +20491,7 @@
       sel.innerHTML = COUNT_OPTIONS[mode].map(n => `<option value="${n}" ${n === COUNT_DEFAULT[mode] ? 'selected' : ''}>${n}개</option>`).join('');
       const ex = document.getElementById('examRow'); document.getElementById('examToggle').checked = !!preExam && mode === 'quiz';
       ex.classList.toggle('hidden', mode !== 'quiz'); ex.classList.toggle('flex', mode === 'quiz');
+      const gr = document.getElementById('rvGear'); if (gr) { gr.classList.remove('hidden'); gr.setAttribute('aria-label', mode === 'quiz' ? '복습 문제 비율 설정' : '면접 설정'); }
       document.getElementById('select-subject').value = 'ALL'; setupSubs.clear();
       updateSetupHint();
       navTo('view-setup');
@@ -16347,9 +20521,17 @@
     document.getElementById('countChips').addEventListener('click', (e) => { const b = e.target.closest('[data-cnt]'); if (b) { document.getElementById('select-count').value = b.dataset.cnt; updateSetupHint(); } });
     function startSession() {
       const cnt = parseInt(document.getElementById('select-count').value) || COUNT_DEFAULT[currentMode];
-      filteredSession = setupPool();
+      filteredSession = setupPool(); mixReview = null;
       if (filteredSession.length === 0) return alert("선택한 과목에 등록된 문항이 없습니다.");
-      filteredSession = filteredSession.sort(() => Math.random() - 0.5).slice(0, cnt);
+      const exam = currentMode === 'quiz' && document.getElementById('examToggle').checked, shuf = a => a.sort(() => Math.random() - 0.5);
+      if (currentMode === 'quiz' && !exam) {   // 복습 문제와 새 문제를 설정한 비율로 섞는다. 복습할 문제가 모자라면 새 문제로 채운다.
+        const pool = filteredSession, ids = new Set(pool.map(q => q.id)), want = Math.round(cnt * rvShare() / 100);
+        const rv = shuf(srsDue().filter(q => ids.has(q.id))).slice(0, want), have = new Set(rv.map(q => q.id));
+        const rest = pool.filter(q => !have.has(q.id)), fresh = shuf(rest.filter(q => !wrongNotes[q.id])), old = shuf(rest.filter(q => wrongNotes[q.id]));
+        filteredSession = shuf(rv.concat(fresh, old).slice(0, cnt).sort(() => 0));
+        const pickedRv = new Set(rv.map(q => q.id)); mixReview = { ref: filteredSession, ids: pickedRv };
+      } else if (currentMode === 'interview' && stGet().ivOrder === 'seq') filteredSession = filteredSession.slice(0, cnt);
+      else filteredSession = shuf(filteredSession).slice(0, cnt);
       track('study_start', { mode: currentMode, count: filteredSession.length });
       currentKeyword = null; currentIndex = 0; correctCount = 0; sessionLog = [];
       if (currentMode === 'quiz' && document.getElementById('examToggle').checked) return startExam();
@@ -16429,8 +20611,8 @@
       document.getElementById('iRevealBtn').classList.add('hidden'); document.getElementById('iExpBox').classList.remove('hidden'); saveResume(); addPoints(1, null, { k: 'iv', cat: i.category, id: i.id }); document.getElementById('iBar').style.width = ((currentIndex + 1) / filteredSession.length * 100) + '%';
       document.getElementById('iKeywords').innerHTML = (i.key_points||[]).map(k=>`<span class="bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 px-2 py-1 rounded text-xs font-bold">#${k}</span>`).join('');
       document.getElementById('iAnsText').innerText = i.interview_answer;
-      const fw = document.getElementById('iFollow'); fw.classList.toggle('hidden', !i.follow_up); fw.classList.remove('iv-pop'); void fw.offsetWidth; if (i.follow_up) fw.classList.add('iv-pop');
-      if (i.follow_up) { document.getElementById('iFollowQ').innerText = i.follow_up; document.getElementById('iFollowA').innerText = i.follow_up_answer || ''; }
+      const fu = i.follow_up && stGet().ivFollow !== 0, fw = document.getElementById('iFollow'); fw.classList.toggle('hidden', !fu); fw.classList.remove('iv-pop'); void fw.offsetWidth; if (fu) fw.classList.add('iv-pop');
+      if (fu) { document.getElementById('iFollowQ').innerText = i.follow_up; document.getElementById('iFollowA').innerText = i.follow_up_answer || ''; }
       const nxt = document.getElementById('iNextBtn');
       if(currentIndex === filteredSession.length-1) { nxt.innerText = "종료"; nxt.onclick = () => showResult('interview'); } else { nxt.innerText = "다음"; nxt.onclick = ()=>{currentIndex++; renderInterview();} }
       applyMathRendering();
@@ -16450,7 +20632,61 @@
     //  - 상태는 오답 노트 항목(wrongNotes)에 함께 저장되어 로그인 동기화에도 따라간다: box(단계) · due(다음 복습일) · done(익힘)
     // =====================================================
     const SRS_DAYS = [1, 3, 7, 14, 30], SRS_DAILY = 5;
-    let reviewCtx = null;
+    let reviewCtx = null, mixReview = null;
+    // 문제 풀이 설정의 톱니바퀴: 복습 문제와 새 문제의 비율 (기본 7:3, 이 기기에 저장)
+    // 단어장·면접 연습의 설정 시트 (문제 풀이의 복습 비율 시트와 같은 모양). 값은 이 기기에 저장한다.
+    // 설정 시트를 아래로 끌어내려 닫기 (슬라이더 위에서 시작한 드래그는 무시)
+    function sheetSwipe(s, close) {
+      if (s._sw) return; s._sw = 1;
+      const box = s.querySelector('.rv-box'); let y0 = 0, dy = 0, on = false, t0 = 0;
+      s.addEventListener('touchstart', e => { if (!box.contains(e.target) || e.target.closest('input[type=range]')) return; y0 = e.touches[0].clientY; dy = 0; on = true; t0 = Date.now(); box.style.transition = 'none'; }, { passive: true });
+      s.addEventListener('touchmove', e => { if (!on) return; dy = Math.max(0, e.touches[0].clientY - y0); box.style.transform = `translateY(${dy}px)`; if (dy > 0 && e.cancelable) e.preventDefault(); }, { passive: false });
+      const end = () => {
+        if (!on) return; on = false; box.style.transition = '';
+        if (dy > 90 || (dy > 30 && dy / Math.max(1, Date.now() - t0) > .6)) { box.style.transform = 'translateY(100%)'; close(); setTimeout(() => { box.style.transform = ''; }, 280); } else box.style.transform = '';
+      };
+      s.addEventListener('touchend', end); s.addEventListener('touchcancel', end);
+    }
+    const ST_KEY = 'semiCbtSet';
+    function stGet() { try { return JSON.parse(localStorage.getItem(ST_KEY)) || {}; } catch (e) { return {}; } }
+    function stPut(k, v) { const o = stGet(); o[k] = v; try { localStorage.setItem(ST_KEY, JSON.stringify(o)); } catch (e) {} }
+    const ST_DEFS = {
+      word: { title: '단어장 설정', note: '카드로 외울 때와 목록에서 보는 방식을 정해요.', rows: [
+        { lb: '카드 방향', opts: [['td', '용어 → 뜻'], ['dt', '뜻 → 용어']], get: () => gmDir, set: v => gmSetDir(v) },
+        { lb: '한 번에 외울 개수', opts: [[0, '자동'], [10, '10개'], [20, '20개'], [30, '30개']], get: () => stGet().gmN || 0, set: v => stPut('gmN', v) },
+        { lb: '목록 가리기', opts: [['', '모두 보기'], ['d', '뜻 가리기'], ['t', '용어 가리기']], get: () => glHide, set: v => glSetHide(v) },
+        { lb: '목록 정렬', opts: [['cat', '기본순'], ['abc', '가나다순'], ['shuf', '섞기']], get: () => glSort, set: v => glSetSort(v) }] },
+      interview: { title: '면접 설정', note: '면접 질문이 나오는 순서와 보여 주는 방식을 정해요.', rows: [
+        { lb: '질문 순서', opts: [['rand', '섞어서'], ['seq', '순서대로']], get: () => stGet().ivOrder || 'rand', set: v => stPut('ivOrder', v) },
+        { lb: '꼬리 질문', opts: [[1, '보기'], [0, '숨기기']], get: () => stGet().ivFollow === 0 ? 0 : 1, set: v => stPut('ivFollow', v) },
+        { lb: '면접 연출', opts: [[1, '켜기'], [0, '끄기']], get: () => ivPref() ? 1 : 0, set: v => { try { localStorage.setItem('ivAnim', v ? 'on' : 'off'); } catch (e) {} updateIvToggle(); } }] }
+    };
+    let stKind = '';
+    function stRender() {
+      const d = ST_DEFS[stKind], s = document.getElementById('stSheet'); if (!d || !s) return;
+      s.querySelector('.rv-box').innerHTML = `<div class="rv-grab" aria-hidden="true"></div><button type="button" class="rv-x" onclick="stClose()" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="stTitle">${d.title}</h3><p class="rv-note">${d.note}</p>`
+        + d.rows.map((r, ri) => `<p class="st-lb">${r.lb}</p><div class="rv-presets st-seg" role="group" aria-label="${r.lb}" style="grid-template-columns:repeat(${r.opts.length},1fr)">${r.opts.map((o, oi) => `<button type="button" aria-pressed="${String(r.get()) === String(o[0])}" onclick="stPick(${ri},${oi})">${o[1]}</button>`).join('')}</div>`).join('')
+        + `<button type="button" class="rv-ok" onclick="stClose()">확인</button>`;
+    }
+    function stPick(ri, oi) { const r = ST_DEFS[stKind].rows[ri]; r.set(r.opts[oi][0]); stRender(); }
+    function stOpen(kind) {
+      stKind = kind; let s = document.getElementById('stSheet');
+      if (!s) { s = document.createElement('div'); s.id = 'stSheet'; s.className = 'rv-sheet hidden'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-labelledby', 'stTitle'); s.onclick = e => { if (e.target === s) stClose(); }; s.innerHTML = '<div class="rv-box"></div>'; document.body.appendChild(s); sheetSwipe(s, stClose); }
+      stRender(); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.add('on'));
+    }
+    function stClose() { const s = document.getElementById('stSheet'); if (!s) return; s.classList.remove('on'); setTimeout(() => s.classList.add('hidden'), 200); }
+    function setupGear() { if (currentMode === 'quiz') rvOpen(); else stOpen('interview'); }
+    const RV_KEY = 'semiCbtRvShare';
+    function rvShare() { try { const v = parseInt(localStorage.getItem(RV_KEY)); if (v >= 0 && v <= 100) return v; } catch (e) {} return 30; }
+    function rvSet(v) { v = Math.max(0, Math.min(100, Math.round(v / 10) * 10)); try { localStorage.setItem(RV_KEY, String(v)); } catch (e) {} rvRender(); }
+    function rvOpen() { rvRender(); const s = document.getElementById('rvSheet'); if (s.parentNode !== document.body) document.body.appendChild(s); sheetSwipe(s, rvClose); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.add('on')); }
+    function rvClose() { const s = document.getElementById('rvSheet'); s.classList.remove('on'); setTimeout(() => s.classList.add('hidden'), 200); }
+    function rvRender() {
+      const v = rvShare(), el = id => document.getElementById(id); if (!el('rvRange')) return;
+      el('rvRange').value = v; el('rvRange').style.setProperty('--p', v + '%'); el('rvVal').textContent = `복습 ${v}% · 새 문제 ${100 - v}%`;
+      document.querySelectorAll('#rvPresets [data-v]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === v)));
+      el('rvDue').textContent = `지금 복습할 수 있는 문제 ${srsDue().length}개`;
+    }
     const addDays = (ds, k) => { const [y, m, d] = ds.split('-').map(Number); return dateStr(new Date(y, m - 1, d + k)); };
     function srsUpdate(n, ok) {
       const today = dateStr();
@@ -16486,7 +20722,7 @@
     function gradeRecord(q, ok) {
       const n = wrongNotes[q.id] || (ok ? null : { wrong: 0, right: 0, memo: '' });
       if (n) { if (ok) n.right = (n.right || 0) + 1; else n.wrong = (n.wrong || 0) + 1; srsUpdate(n, ok); n.last = Date.now(); wrongNotes[q.id] = n; saveWrong(); }
-      if (reviewCtx && reviewCtx.ref === filteredSession) srsCount();
+      if ((reviewCtx && reviewCtx.ref === filteredSession) || (mixReview && mixReview.ref === filteredSession && mixReview.ids.has(q.id))) srsCount();
       recordStat(q, ok); addPoints(1, null, { k: 'q', cat: q.category, label: q.topic, id: q.id });
     }
     // 🔗 문제 → 관련 이론 (theory_id 우선, 옛 문제는 주제명이 제목에 들어간 이론)
@@ -16600,7 +20836,7 @@
           <h3 class="mb-4 font-bold dark:text-white">${q.question}</h3>
           <button data-toggle="ans-${escH(q.id)}" class="w-full bg-slate-100 dark:bg-[#0a1020] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 py-2 rounded-lg text-sm font-bold">해설 보기 ↕</button>
           <div id="ans-${escH(q.id)}" class="hidden mt-3">${explainHtml(q, -1, true)}${theoryLinkHtml(q)}</div>
-          ${noteTab === 'wrong' ? `<textarea data-memo="${escH(q.id)}" rows="2" maxlength="300" placeholder="✏️ 나만의 메모 (헷갈린 이유, 외울 포인트…)" class="w-full mt-3 bg-slate-50 dark:bg-[#0a1020] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 rounded-lg p-3 text-sm outline-none focus:border-amber-400">${escH(n.memo || '')}</textarea>` : ''}`;
+          ${noteTab === 'wrong' ? `<textarea data-memo="${escH(q.id)}" rows="2" maxlength="300" placeholder="나만의 메모 (헷갈린 이유, 외울 포인트…)" class="w-full mt-3 bg-slate-50 dark:bg-[#0a1020] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 rounded-lg p-3 text-sm outline-none focus:border-amber-400">${escH(n.memo || '')}</textarea>` : ''}`;
         c.appendChild(d);
       });
       applyMathRendering();
@@ -16629,6 +20865,29 @@
       const wrong = sessionLog.filter(r => r && !r.ok).map(r => r.q); if (!wrong.length) return;
       filteredSession = wrong.sort(() => Math.random() - 0.5);
       currentIndex = 0; correctCount = 0; sessionLog = []; currentMode = 'quiz'; navTo('view-quiz'); renderQuiz();
+    }
+    // 결과 화면 '영역별 결과': 영역(카테고리)별 정답률, 가장 약한 영역, 틀린 문제와 이어진 이론
+    function renderInsight(mode) {
+      const box = document.getElementById('resultInsight'); if (!box) return;
+      const rows = mode === 'quiz' ? sessionLog.filter(Boolean) : [];
+      if (!rows.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      const by = {};
+      rows.forEach(r => { const c = r.q.category || '기타', o = by[c] || (by[c] = { n: 0, ok: 0 }); o.n++; if (r.ok) o.ok++; });
+      const cats = Object.keys(by).sort((x, y) => by[y].n - by[x].n);
+      const bars = cats.map(c => { const o = by[c], pct = Math.round(o.ok / o.n * 100), col = pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#f43f5e';
+        return `<div><div class="flex items-center justify-between text-xs mb-1"><span class="font-bold text-slate-700 dark:text-slate-200">${escH(c)}</span><span class="font-bold text-slate-500 dark:text-slate-400">${o.ok}/${o.n}</span></div><div class="h-2 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:${col}"></div></div></div>`; }).join('');
+      const cand = cats.filter(c => by[c].n >= 2).sort((x, y) => (by[x].ok / by[x].n) - (by[y].ok / by[y].n) || (by[y].n - by[y].ok) - (by[x].n - by[x].ok));
+      const weak = cand[0] && by[cand[0]].ok < by[cand[0]].n ? cand[0] : null;
+      const wrong = rows.filter(r => !r.ok), seen = new Set(), ths = [];
+      wrong.forEach(r => { const t = theoryFor(r.q); if (t && !seen.has(t.id)) { seen.add(t.id); ths.push(t); } });
+      const head = weak
+        ? `<p class="text-sm text-slate-600 dark:text-slate-300 mb-4"><span class="font-bold">가장 약한 영역</span> · <span class="font-bold text-rose-500 dark:text-rose-400">${escH(weak)}</span> <span class="text-xs text-slate-400">${by[weak].ok}/${by[weak].n}</span></p>`
+        : (wrong.length ? '' : `<p class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mb-4">틀린 문제가 없어요. 모든 영역이 탄탄해요!</p>`);
+      const thBtns = ths.slice(0, 3).map(t => `<button type="button" onclick="openTheory('${t.id}')" class="w-full text-left text-sm font-semibold text-indigo-700 dark:text-cyan-300 bg-indigo-50 dark:bg-white/5 hover:bg-indigo-100 dark:hover:bg-white/10 rounded-xl px-3 py-2.5 transition truncate">📖 ${escH(t.title)}</button>`).join('');
+      const small = rows.length < 10 ? `<p class="text-[11px] text-slate-400 dark:text-slate-500 mt-4">문제 수가 적어서 참고용이에요. 문항을 늘리면 더 정확해져요.</p>` : '';
+      box.innerHTML = `<h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">영역별 결과</h3>${head}<div class="space-y-3">${bars}</div>`
+        + (thBtns ? `<h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-5 mb-2">다시 보면 좋은 이론</h4><div class="space-y-2">${thBtns}</div>` : '') + small;
+      box.classList.remove('hidden');
     }
     function renderReview() {
       const box = document.getElementById('resultReview'), list = document.getElementById('reviewList');
@@ -16670,7 +20929,7 @@
     const dateStr = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
     function saveAttend() { try { localStorage.setItem(WAFER_KEY, JSON.stringify({ days: attendDays })); } catch (e) {} }
     function todayData() { let t = null; try { t = JSON.parse(localStorage.getItem(TODAY_KEY)); } catch (e) {} const d = dateStr(); return (t && t.date === d) ? t : { date: d, pts: 0, theories: [] }; }
-    // 오늘의 학습 점수: 문제 1개 +1 · 면접 문항 확인 +1 · 이론 1개 읽기 +2 (목표 5점)
+    // 오늘의 학습 점수: 문제 1개 +1 · 면접 문항 확인 +1 · 이론 1개 읽기 +2 (목표 5점). 심화 이론·직무 체험은 점수에 넣지 않는다
     function addPoints(n, theoryId, meta) {
       const t = todayData();
       if (theoryId) { if (t.theories.includes(theoryId)) return; t.theories.push(theoryId); }
@@ -16786,24 +21045,43 @@
     }
 
     // ---------- 홈의 웨이퍼 패널 ----------
+    // 홈 맨 위 버튼: 오늘 아직 안 읽은 이론이 있으면 학습 코스로, 아니면 문제로
+    function homeGo() {
+      const c = pathCur();
+      if (!c) return navTo('view-learning', { level: 'home' });
+      if (c.doneN < c.total) {
+        const byId = new Map(c.flat.map(x => [x.t.id, x]));
+        if (c.plan.ids.map(id => byId.get(id)).filter(Boolean).some(x => !pathState.read[x.t.id])) return ptOpen();
+      }
+      openSetup('quiz');
+    }
     function renderWaferPanel() {
       const panel = document.getElementById('waferPanel'); if (!panel) return;
       const N = attendDays.length, info = waferInfo(N), t = todayData(), doneToday = attendDays.includes(dateStr()), ready = t.pts >= DAILY_GOAL;
       const { svg } = waferSVG(info);
       const btn = doneToday ? `<button disabled class="wf-btn bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-300 cursor-default">✅ 오늘의 회로를 새겼어요</button>`
         : ready ? `<button onclick="attendToday()" class="wf-btn pbtn shadow-lg hover:opacity-90 transition">✨ 오늘의 회로 새기기</button>`
-        : `<button disabled class="wf-btn bg-slate-100 text-slate-400 dark:bg-white/10 cursor-not-allowed">오늘의 회로 새기기</button>`;
+        : `<button onclick="homeGo()" class="wf-btn hm-skip pbtn shadow-lg hover:opacity-90 transition">오늘 이어서 학습하기 →</button>`;
       const st = streakNow(), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)), tk = dateStr();
       const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)); return `<span class="${attendDays.includes(d) ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
-      panel.innerHTML = `<div class="rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
+      const sc = Math.min(DAILY_GOAL, t.pts);
+      const wi = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+      const win = (k, fn, ico, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}"><b>${wi(ico)}${name}</b><small>${sub}</small></button>`;
+      const cn = [[24.5, 21, 0], [75.5, 21, 1], [24.5, 89, 2], [75.5, 89, 3]].map(([x, y, k]) => { const nx = 50 + (x < 50 ? -1 : 1) * 19.8, ny = 55 + (y < 50 ? -1 : 1) * 19.8, d = `M${x} ${y}C${x} ${y + (ny - y) * .6} ${nx + (x < 50 ? -6 : 6)} ${ny - (ny - y) * .45} ${nx} ${ny}`;
+        return `<path class="ln k${k}" d="${d}"/><path class="fl k${k}" d="${d}"/><circle class="nd k${k}" cx="${nx}" cy="${ny}" r="1.3"/>`; }).join('');
+      panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
           <div><p class="font-mono text-[10px] tracking-[.2em] text-indigo-500 dark:text-cyan-200/70 font-bold">THIS MONTH · WAFER #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
           <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
         </div>
-        <div class="wf-body flex-1">
+        <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
+        ${win(0, 'glOpenView()', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', '단어장', '용어를 가리고 10개씩 외워요')}${win(1, "navTo('view-learning',{level:'home'})", 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', '이론 백과사전', '백과사전에서 개념을 읽어요')}
         <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="새긴 패턴을 눌러 날짜별 학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${svg}</div>
+        ${win(2, "openSetup('quiz')", 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', '문제 풀이', '과목별로 골라 풀어요')}${win(3, "openSetup('interview')", 'M4 5h16v11H9l-5 4z', '면접 연습', '직무 면접 질문을 연습해요')}
+        </div></div>
         <div class="wf-week" aria-label="이번 주 출석">${week}</div>
         <p class="wf-meta">총 ${N}일${st > 1 ? ` · 🔥 ${st}일 연속` : ''}</p>
+        <div class="hm-sc hm-only" aria-label="오늘 학습 점수 ${sc} / ${DAILY_GOAL}"><span>오늘 학습 점수</span><b>${sc}<small> / ${DAILY_GOAL}</small></b><div class="hm-sg">${Array.from({ length: DAILY_GOAL }, (_, i) => `<i class="${i < sc ? 'on' : ''}"></i>`).join('')}</div></div>
         <div class="wf-info">${btn}</div></div></div>`;
     }
 
@@ -16970,7 +21248,7 @@
     const MERGE = {
       semiCbtWafer: (a, b) => ({ days: [...new Set([...(a.days || []), ...(b.days || [])])].sort() }),
       semiCbtStarred: (a, b) => [...new Set([...(b || []), ...(a || [])])],
-      semiCbtGloss: (a, b) => { const o = Object.assign({}, (b && b.t) || {}); Object.entries((a && a.t) || {}).forEach(([k, v]) => { if (!o[k] || (v.l || 0) >= (o[k].l || 0)) o[k] = v; }); return { t: o }; },
+      semiCbtGloss: (a, b) => { const mg = (k) => { const o = Object.assign({}, (b && b[k]) || {}); Object.entries((a && a[k]) || {}).forEach(([n, v]) => { if (!o[n] || (v.l || 0) >= (o[n].l || 0)) o[n] = v; }); return o; }; const st = mg('s'), out = { t: mg('t') }; if (Object.keys(st).length) out.s = st; const days = Object.assign({}, (b && b.days) || {}); Object.entries((a && a.days) || {}).forEach(([d, n]) => { days[d] = Math.max(days[d] || 0, n); }); if (Object.keys(days).length) out.days = days; return out; },
       semiCbtPath: (a, b) => { const early = (x, y) => { const o = Object.assign({}, y || {}); Object.entries(x || {}).forEach(([k, v]) => { if (!o[k] || v < o[k]) o[k] = v; }); return o; }; const pl = (a.plan && (!b.plan || a.plan.date >= b.plan.date)) ? a.plan : (b.plan || null); return { pace: a.pace || b.pace || 2, read: early(a.read, b.read), quiz: early(a.quiz, b.quiz), plan: pl, seeded: 1 }; },
       semiCbtWrong: (a, b) => { const o = Object.assign({}, b); Object.entries(a).forEach(([k, v]) => { if (!o[k] || (v.last || 0) >= (o[k].last || 0)) o[k] = v; }); return o; },
       semiCbtDayLog: (a, b) => { const o = Object.assign({}, b); Object.entries(a).forEach(([d, e]) => { o[d] = o[d] ? mergeDay(e, o[d]) : e; }); return o; },
@@ -16986,7 +21264,7 @@
       const st = jparse(localStorage.getItem('semiCbtStats')); if (st && st.cats) stats = st;
       const wf = jparse(localStorage.getItem(WAFER_KEY)); if (wf && Array.isArray(wf.days)) attendDays = wf.days;
       const dl = jparse(localStorage.getItem(LOG_KEY)); if (dl && typeof dl === 'object') dayLog = dl;
-      const gs = jparse(localStorage.getItem(GM_KEY)); if (gs && gs.t) { gmState = gs; if (currentViewId === 'view-glossary' && !gmSess) glRender(); }
+      const gs = jparse(localStorage.getItem(GM_KEY)); if (gs && gs.t) { gmState = gmMigrate(gs); if (currentViewId === 'view-glossary' && !gmSess) glRender(); }
       const pp = jparse(localStorage.getItem(PATH_KEY)); if (pp && typeof pp === 'object') { pathState = Object.assign({ pace: 2, read: {}, quiz: {}, plan: null }, pp); if (currentViewId === 'view-path') ptRender(); }
       if (!attendBusy) { try { renderWaferPanel(); updateHeaderChip(); if (currentViewId === 'view-lobby') renderHome(); } catch (e) {} }
     }
@@ -17188,7 +21466,7 @@
       if (PRM.busy || document.getElementById('pmc')) return;
       const bd = (PRM.bundles || []).find((b) => b.id === id), isLab = String(id).indexOf('lab-') === 0, isJx = String(id).indexOf('jx-') === 0;
       const price = bd ? bd.price : pmPrice(id, isLab ? 'lab' : isJx ? 'jx' : 'theory');
-      const name = bd ? '이론 + 장비 체험 번들' : isJx ? ((JX_META[id] || {}).t || '직무 체험') : isLab ? ((LABS[id.slice(4)] || {}).title || '장비 체험') : ((allTheories.find((x) => x.id === id) || {}).title || '이 글');
+      const name = bd ? (bd.items.some((x) => String(x).indexOf('jx-') === 0) ? '이론 + 직무 체험 번들' : '이론 + 장비 체험 번들') : isJx ? ((JX_META[id] || {}).t || '직무 체험') : isLab ? ((LABS[id.slice(4)] || {}).title || '장비 체험') : ((allTheories.find((x) => x.id === id) || {}).title || '이 글');
       if (!(await pmConfirm(name, price))) return;
       return premiumUnlockDo(id);
     }
@@ -17215,12 +21493,12 @@
     function bundleOf(id) {
       const bd = (PRM.bundles || []).find((b) => !b.owned && b.items.includes(id)); if (!bd) return null;
       const rest = bd.items.filter((x) => !PRM.unlocked.has(x)); if (rest.length < 2) return null;
-      const sum = rest.reduce((a, x) => a + (String(x).indexOf('lab-') === 0 ? PRICE_HINT.lab : PRICE_HINT.theory), 0);
-      return { id: bd.id, price: bd.price, sum, save: sum - bd.price };
+      const sum = rest.reduce((a, x) => a + (String(x).indexOf('lab-') === 0 ? PRICE_HINT.lab : String(x).indexOf('jx-') === 0 ? PRICE_HINT.jx : PRICE_HINT.theory), 0);
+      return { id: bd.id, price: bd.price, sum, save: sum - bd.price, jx: bd.items.some((x) => String(x).indexOf('jx-') === 0) };
     }
     function bundleBlock(id, have) {
       const bd = bundleOf(id); if (!bd) return '';
-      return `<div class="pm-bundle"><div class="pmb-h">${ico('pack')}<b>이론 + 장비 체험 번들</b><span>${TK()}${bd.price}</span></div>`
+      return `<div class="pm-bundle"><div class="pmb-h">${ico('pack')}<b>${bd.jx ? '이론 + 직무 체험 번들' : '이론 + 장비 체험 번들'}</b><span>${TK()}${bd.price}</span></div>`
         + (bd.save > 0 ? `<small>따로 사면 ${bd.sum}토큰 · <em>${bd.save}토큰 할인</em></small>` : '')
         + (have >= bd.price ? `<button type="button" class="tkb ghost" onclick="premiumUnlock('${bd.id}')">${TK()} ${bd.price}토큰으로 둘 다 해금하기</button>` : `<small class="pm-sub">번들은 토큰이 ${bd.price - have}개 모자라요</small>`) + `</div>`;
     }
@@ -17292,7 +21570,7 @@
       else {
         const bd = bundleOf(id);
         const mk = (cid, label, note, pr, rec) => `<button type="button" class="pmg-of${rec ? ' rec' : ''}"${have >= pr ? '' : ' disabled'} onclick="pmGateUnlock('${cid}')"><span><b>${label}</b><small>${note}</small></span><span class="pr">${TK()}${pr}</span></button>`;
-        const offers = (bd ? mk(bd.id, '이론 + 장비 체험 번들', `<em>${bd.save}토큰 할인</em> · 따로 사면 ${bd.sum}토큰`, bd.price, true) : '')
+        const offers = (bd ? mk(bd.id, bd.jx ? '이론 + 직무 체험 번들' : '이론 + 장비 체험 번들', `<em>${bd.save}토큰 할인</em> · 따로 사면 ${bd.sum}토큰`, bd.price, true) : '')
           + mk(id, kind === 'jx' ? '이 체험만' : kind === 'lab' ? '장비 체험만' : '이 글만', '이 계정에 영구 해금', price, !bd);
         const min = bd ? Math.min(bd.price, price) : price;
         body = `<div class="pmg-offers">${offers}</div>` + (have < min ? `<p class="pmg-warn">토큰이 ${min - have}개 모자라요 · 오늘의 학습 미션을 채워 출석하면 하루 5개씩 받아요 · <button type="button" class="underline" onclick="earnOpen()">토큰 획득법</button></p>` : '')
@@ -17384,6 +21662,7 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('acctM')) closeAcct(); });
     function ago(t) { if (!t) return '아직 동기화 전'; const s = Math.round((Date.now() - t) / 1000); return s < 10 ? '방금 전' : s < 60 ? `${s}초 전` : s < 3600 ? `${Math.round(s / 60)}분 전` : `${Math.round(s / 3600)}시간 전`; }
     function renderAcct() {
+      if (currentViewId === 'view-menu') renderMenu();
       const btn = document.getElementById('acctBtn');
       if (btn) { const u = acct.user; btn.innerHTML = u ? (u.photoURL ? `<img src="${escH(u.photoURL)}" alt="" referrerpolicy="no-referrer" class="w-7 h-7 rounded-full">` : `<b class="text-xs">${escH((u.displayName || u.email || '?').slice(0, 1).toUpperCase())}</b>`) : '로그인'; btn.title = u ? `${u.displayName || u.email} · 로그인됨` : '로그인'; btn.classList.toggle('acct-on', !!u); btn.classList.toggle('acct-off', !u); }
       const o = document.getElementById('acctM'); if (!o) return;
@@ -17406,15 +21685,32 @@
     }
     idle(acctInit, 3000);
     function updateNav() {
-      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
-      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (v === 'view-glossary' && b.classList.contains('mt-btn') && b.dataset.nav === 'theory')));
+      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
+      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'experience', 'note', 'subjects'].includes(map[v])))));
       document.body.dataset.view = v; document.body.dataset.lvl = learnState.level;   // 모바일 화면 조정용 (하단 탭 숨김, 이론 머리글 숨김)
     }
+    // 모바일 '더보기' 탭
+    function renderMenu() {
+      const el = (id) => document.getElementById(id); if (!el('view-menu')) return;
+      const u = acct.user, dark = document.documentElement.classList.contains('dark');
+      el('mnAcct').classList.toggle('hidden', !acct.ready);
+      el('mnName').textContent = u ? (u.displayName || u.email || '') : (window.LANG === 'en' ? 'Log in' : '로그인');
+      el('mnSub').textContent = u ? '내 계정' : '폰과 PC에서 기록을 이어서 써요';
+      el('mnAv').innerHTML = u && u.photoURL ? `<img src="${escH(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : '👤';
+      el('mnTok').textContent = (PRM.free || 0) + (PRM.paid || 0);
+      el('mnDays').textContent = attendDays.length;
+      el('mnWrong').textContent = allQuizData.filter(q => wrongNotes[q.id]).length;
+      el('mnDark').setAttribute('aria-checked', dark);
+      el('mnLang').textContent = window.LANG === 'en' ? '한국어' : 'English';
+      el('mnPwa').classList.toggle('hidden', !installEvt);
+    }
+    function mnWafer() { navTo('view-lobby'); setTimeout(() => document.getElementById('waferPanel').scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }
     function renderHome() {
       const el = (id) => document.getElementById(id); if (!el('homeSubjects')) return;
       const T = stats.total, pct = T.t ? Math.round(T.r / T.t * 100) : 0, wc = allQuizData.filter(q => wrongNotes[q.id]).length, t = todayData();
       const nd = el('homeNoteDesc'); if (nd && !nd.dataset.def) nd.dataset.def = nd.textContent;
       if (nd) nd.textContent = wc ? `복습할 오답 ${wc}문제가 기다리고 있어요` : nd.dataset.def;
+      const nb = el('amNoteN'); if (nb) { nb.textContent = wc > 99 ? '99+' : wc; nb.classList.toggle('hidden', !wc); }
       const intro = el('introSec'); if (intro) { let seen = false; try { seen = !!localStorage.getItem('semiCbtIntroSeen'); } catch (e) {} intro.classList.toggle('hidden', seen || attendDays.length > 0 || stats.total.t > 0); }
       renderRoutine();
       if (!attendBusy) renderWaferPanel(false);
@@ -17472,9 +21768,35 @@
       chevron: '<path d="M9 6l6 6-6 6"/>',
       star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.3l-5.6 3 1.2-6.3L3 9.6l6.3-.8z"/>',
       starfill: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.3l-5.6 3 1.2-6.3L3 9.6l6.3-.8z" fill="currentColor"/>',
+      help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4M12 17h.01"/>',
+      compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+      cap: '<path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.5M22 9v5"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c.8-3.8 4-6 8-6s7.2 2.2 8 6"/>',
+      gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/>',
+      flame: '<path d="M12 3c1 3.5 6 5.5 6 11a6 6 0 0 1-12 0c0-2.3 1-3.8 2.2-5 .2 1.8 1 2.8 2.1 3.2C9.8 8.8 10.2 5.4 12 3z"/>',
+      chip: '<rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><path d="M10 10h4v4h-4zM9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/>',
+      factory: '<path d="M3 21V10l6 4v-4l6 4V4h4l1 17zM3 21h18M7 17.5h2M12 17.5h2"/>',
+      flask: '<path d="M9.5 3h5M10.5 3v5.5L5.3 17.8A2 2 0 0 0 7 21h10a2 2 0 0 0 1.7-3.2L13.5 8.5V3M8 14.5h8"/>',
+      rocket: '<path d="M12 15l-3-3c1.5-5 5-8.5 11-9-.500 6-4 9.5-9 11zM9 12H5l2.5-3.5L11 8M12 15v4l3.5-2.5.500-3.5M6.5 15.5C5 16 4 18 4 20c2 0 4-1 4.5-2.5"/>',
+      briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.5h6V7M3 13h18"/>',
+      wrench: '<path d="M15 3.5a5 5 0 0 0-5.7 6.6L3.5 16a2.1 2.1 0 0 0 3 3l5.9-5.8A5 5 0 0 0 19 7.5l-3 3-2.5-2.5 3-3z"/>',
+      mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+      phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
+      gamepad: '<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a3 3 0 0 1-3 3h-2.5L14 15h-4l-1.5 2H6a3 3 0 0 1-3-3zM7 11h3M8.5 9.5v3M16 11h.01"/>',
+      lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+      unlock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.7-1.5"/>',
+      gift: '<path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C10 3 6 3.5 7 6M12 7c2-4 6-3.5 5-1"/>',
+      leaf: '<path d="M5 19C5 9 11 4 20 4c0 10-6 15-12 15a8 8 0 0 1-3-.5zM5 20c2-5 5-8 9-10"/>',
+      scope: '<path d="M6 21h13M9 21a7 7 0 0 0 7-12M10 3h4v10h-4zM8 16h8"/>',
+      scale: '<path d="M12 4v17M7 21h10M4 7h16M4 7l-2 6a3 3 0 0 0 6 0zM20 7l-2 6a3 3 0 0 0 6 0"/>',
+      sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4.5v5M8 14.5v5"/>',
+      film: '<path d="M4 5h16v14H4zM8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4"/>',
+      card: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+      box: '<path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2zM4 7.2l8 4.3 8-4.3M12 11.5V21"/>',
+      save: '<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
       none: ''
     };
-    const EMOJI_ICON = { '🔍': 'search', '📁': 'folder', '📂': 'folder', '📚': 'layers', '📖': 'book', '📝': 'pencil', '✏': 'pencil', '🗣': 'chat', '⏱': 'timer', '🏠': 'home', '📊': 'chart', '📒': 'notebook', '🌙': 'moon', '☀': 'sun', '✨': 'sparkle', '❌': 'xcircle', '✅': 'check', '⭕': 'check', '🚨': 'alert', '🔁': 'repeat', '🧩': 'grid', '🎯': 'target', '🏆': 'trophy', '📄': 'file', '📌': 'pin', '🔗': 'link', '✕': 'x', '☰': 'menu', '❯': 'chevron', '★': 'starfill', '☆': 'star', '🎉': 'none', '💪': 'none', '👍': 'none' };
+    const EMOJI_ICON = { '🔍': 'search', '📁': 'folder', '📂': 'folder', '📚': 'layers', '📖': 'book', '📝': 'pencil', '✏': 'pencil', '🗣': 'chat', '⏱': 'timer', '🏠': 'home', '📊': 'chart', '📒': 'notebook', '🌙': 'moon', '☀': 'sun', '✨': 'none', '❌': 'xcircle', '✅': 'check', '⭕': 'check', '🚨': 'alert', '🔁': 'repeat', '🧩': 'grid', '🎯': 'target', '🏆': 'trophy', '📄': 'file', '📌': 'pin', '🔗': 'link', '✕': 'x', '☰': 'menu', '❯': 'chevron', '★': 'starfill', '☆': 'star', '🎉': 'none', '💪': 'none', '👍': 'none', '🧭': 'compass', '🎓': 'cap', '👤': 'user', '⚙': 'gear', '🔥': 'flame', '🧪': 'flask', '🏭': 'factory', '🔌': 'chip', '🚀': 'rocket', '🧰': 'briefcase', '💼': 'briefcase', '🛠': 'wrench', '🔧': 'wrench', '🎤': 'mic', '📱': 'phone', '📲': 'phone', '🎮': 'gamepad', '🥽': 'gamepad', '💡': 'bulb', '⚠': 'alert', '⏰': 'timer', '🔒': 'lock', '🔓': 'unlock', '🎁': 'gift', '🌱': 'leaf', '🔬': 'scope', '🔎': 'search', '⚖': 'scale', '🗂': 'folder', '🎚': 'sliders', '🎬': 'film', '💳': 'card', '📦': 'box', '💾': 'save', '📘': 'book', '🆕': 'file', '⚛': 'target', '🧱': 'grid', '🪚': 'wrench', '🕸': 'link', '🔘': 'target', '🤝': 'link', '🧠': 'bulb', '🤔': 'none' };
     const EMO_RE = new RegExp('(' + Object.keys(EMOJI_ICON).join('|') + ')\\uFE0F?', 'g');
     const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'OPTION', 'TITLE', 'INPUT']);
     function iconHTML(name) { return `<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[name]}</svg></span>`; }
@@ -17484,7 +21806,7 @@
       if (root.nodeType === 3) nodes.push(root);
       else if (root.nodeType === 1 && !SKIP_TAGS.has(root.tagName)) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) nodes.push(n); }
       nodes.forEach(n => {
-        const par = n.parentNode; if (!par || SKIP_TAGS.has(par.tagName) || !n.nodeValue) return;
+        const par = n.parentNode; if (!par || SKIP_TAGS.has(par.tagName) || par.namespaceURI === 'http://www.w3.org/2000/svg' || !n.nodeValue) return;
         EMO_RE.lastIndex = 0; if (!EMO_RE.test(n.nodeValue)) return;
         const html = n.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(EMO_RE, (m, ch) => { const k = EMOJI_ICON[ch]; return k === 'none' ? '' : iconHTML(k); });
         const tpl = document.createElement('template'); tpl.innerHTML = html; par.replaceChild(tpl.content, n);
@@ -17611,7 +21933,7 @@
       const b = document.getElementById('resumeBanner'), r = loadResume();
       if (!r) { b.className = 'hidden'; b.innerHTML = ''; return; }
       b.className = 'bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/30 rounded-2xl p-4 flex items-center gap-3';
-      b.innerHTML = `<div class="flex-1 min-w-0"><div class="text-sm font-bold text-amber-800 dark:text-amber-400">▶ 풀던 ${r.mode === 'quiz' ? '문제' : '면접'}가 있어요</div><div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${r.next} / ${r.ids.length}문항까지 진행</div></div>
+      b.innerHTML = `<div class="flex-1 min-w-0"><div class="text-sm font-bold text-amber-800 dark:text-amber-400">▶ ${r.mode === 'quiz' ? '풀던 문제가' : '풀던 면접이'} 있어요</div><div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${r.next} / ${r.ids.length}문항까지 진행</div></div>
         <button onclick="resumeSession()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm px-4 py-2 rounded-xl shrink-0">이어 풀기</button>
         <button onclick="clearResume()" aria-label="삭제" class="text-slate-400 hover:text-rose-500 text-lg px-1">✕</button>`;
     }
@@ -17794,6 +22116,13 @@
     }
     // 단계마다 글(오른쪽)과 범례(그림 아래) 길이가 달라 화면 높이가 출렁이면 아래 버튼이 단계마다 위아래로 움직인다
     // -> 숨은 복제본에 모든 단계를 채워 보고 가장 긴 높이로 두 칸의 최소 높이를 고정한다
+    // 그림 칸과 설명 칸의 최소 높이를 잡는다. 좌우로 놓이는 넓은 화면은 둘을 같게 맞춘다.
+    // 위아래로 쌓이는 폰은 그림 칸만 제 높이로 잡고 설명 칸은 글 길이 그대로 둔다 (단계 버튼이 그림 바로 아래라 자리가 안 바뀐다. 같게 맞추면 빈 공간이 크게 남는다)
+    function fjSetH(info, cv, hi, hc) {
+      const stacked = window.matchMedia('(max-width: 760px)').matches;
+      if (!stacked) hi = hc = Math.max(hi, hc);
+      info.style.minHeight = stacked ? '' : hi + 'px'; cv.style.minHeight = hc + 'px';
+    }
     function fjLockH() {
       const info = document.querySelector('.fj-info'), cv = document.querySelector('.fj-canvas'); if (!info || !cv || !info.offsetWidth) return;
       info.style.minHeight = ''; cv.style.minHeight = '';
@@ -17801,16 +22130,16 @@
       const pi = hide(info.cloneNode(true), info.offsetWidth), pc = hide(cv.cloneNode(true), cv.offsetWidth);
       info.parentNode.appendChild(pi); info.parentNode.appendChild(pc);
       let hi = 0, hc = 0; FJ_STAGES.forEach((s) => { fjFillInfo(pi, s); fjFillLegend(pc, s); hi = Math.max(hi, pi.offsetHeight); hc = Math.max(hc, pc.offsetHeight); });
-      pi.remove(); pc.remove(); const h = Math.max(hi, hc) + 'px'; info.style.minHeight = h; cv.style.minHeight = h;
+      pi.remove(); pc.remove(); fjSetH(info, cv, hi, hc);
     }
     // 영어 화면처럼 글이 나중에 번역되거나 이론 목록이 늦게 불러와져 실제 글이 미리 잰 값보다 길어지면, 그 높이로 키워 둔다 (줄어들지는 않는다)
     function fjGrow() {
       const info = document.querySelector('.fj-info'), cv = document.querySelector('.fj-canvas'); if (!info || !cv || !info.offsetWidth) return;
       const mi = info.style.minHeight, mc = cv.style.minHeight;
       info.style.minHeight = cv.style.minHeight = '0px'; info.style.alignSelf = cv.style.alignSelf = 'start';
-      const nat = Math.max(info.offsetHeight, cv.offsetHeight), cur = parseFloat(mi) || 0;
+      const ni = info.offsetHeight, nc = cv.offsetHeight;
       info.style.alignSelf = cv.style.alignSelf = '';
-      const h = Math.max(nat, cur) + 'px'; info.style.minHeight = h; cv.style.minHeight = h;
+      fjSetH(info, cv, Math.max(ni, parseFloat(mi) || 0), Math.max(nc, parseFloat(mc) || 0));
     }
     // 영어 화면은 글이 나중에 번역돼 처음 잰 값보다 길어진다. 숨은 복제본에 단계를 하나씩 채우고 번역될 시간을 준 뒤 다시 재서 미리 높이를 맞춰 둔다
     let fjWarmTok = 0;
@@ -17818,11 +22147,11 @@
       const info = document.querySelector('.fj-info'), cv = document.querySelector('.fj-canvas'); if (!info || !cv || !info.offsetWidth || !window.I18N_EN || document.documentElement.lang !== 'en') return;
       const tok = ++fjWarmTok, hide = (el, w) => { el.removeAttribute('aria-live'); el.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0;height:auto;min-height:0;align-self:start;width:${w}px`; return el; };
       const pi = hide(info.cloneNode(true), info.offsetWidth), pc = hide(cv.cloneNode(true), cv.offsetWidth); info.parentNode.append(pi, pc);
-      let k = 0, max = 0;
+      let k = 0, mi = 0, mc = 0;
       const next = () => {
         if (tok !== fjWarmTok || currentViewId !== 'view-flow') { pi.remove(); pc.remove(); return; }
-        if (k > 0) max = Math.max(max, pi.offsetHeight, pc.offsetHeight);
-        if (k >= FJ_STAGES.length) { pi.remove(); pc.remove(); const cur = parseFloat(info.style.minHeight) || 0; if (max > cur) { info.style.minHeight = cv.style.minHeight = max + 'px'; } return; }
+        if (k > 0) { mi = Math.max(mi, pi.offsetHeight); mc = Math.max(mc, pc.offsetHeight); }
+        if (k >= FJ_STAGES.length) { pi.remove(); pc.remove(); fjSetH(info, cv, Math.max(mi, parseFloat(info.style.minHeight) || 0), Math.max(mc, parseFloat(cv.style.minHeight) || 0)); return; }
         fjFillInfo(pi, FJ_STAGES[k]); fjFillLegend(pc, FJ_STAGES[k]); k++; setTimeout(next, 45);
       };
       next();
@@ -17881,20 +22210,72 @@
       mk('이론 백과사전', '', () => fjLearn({ level: 'home' }));
       mk('문제 풀어 보기', '', () => openSetup('quiz'));
     }
+    // ===== 🧭 전공 로드맵: 화면을 처음 열 때만 roadmap.js 를 불러온다 =====
+    let rmLoading = null;
+    function rmLoad() {
+      if (window.RM) return Promise.resolve();
+      if (rmLoading) return rmLoading;
+      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=7'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
+      return rmLoading;
+    }
+    function rmCtx() {
+      return {
+        en: window.LANG === 'en', esc: escH, title: (s) => T(s),
+        sel: () => (currentViewId === 'view-roadmap' && learnState.rm) || '',
+        theory: (id) => allTheories.find((t) => t.id === id),
+        interview: (id) => allInterviewData.find((q) => q.id === id),
+        lock: (id) => pmLk(id),
+        labTitle: (k) => (LABS[k] ? T(LABS[k].title) : ''),
+        jxTitle: (k) => T((EXP_JX[k] || {}).t || '직무 체험'),
+        open: rmOpenSheet, close: rmCloseSheet, openTheory, openLab: labOpen, openJx: jxOpen, practice: rmPractice
+      };
+    }
+    function enterRoadmap() {
+      const root = document.getElementById('rmRoot');
+      if (!window.RM) root.innerHTML = '<div class="jx-load">' + escH(T('로드맵을 불러오는 중…')) + '</div>';
+      rmLoad().then(() => { if (currentViewId === 'view-roadmap') { window.RM.show(root, rmCtx()); rmSync(); } })
+        .catch(() => { root.innerHTML = '<div class="jx-load">' + escH(T('로드맵을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.')) + '</div>'; });
+    }
+    // 과목 상세는 아래에서 올라오는 창. 방문 기록에 한 칸 쌓아서 뒤로가기로 닫히고, 이론·체험을 보고 돌아오면 다시 열린다.
+    function rmOpenSheet(id) {
+      if (learnState.rm === id) return rmSync();
+      if (learnState.rm) { learnState = { ...learnState, rm: id }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; return rmSync(); }   // 창 안에서 다른 과목으로: 기록을 더 쌓지 않는다
+      if (navLog[navIdx]) navLog[navIdx].y = window.scrollY;
+      learnState = { ...learnState, rm: id }; pushNav('view-roadmap'); rmSync();
+    }
+    function rmCloseSheet() {
+      const p = prevNav(); if (p && p.v === 'view-roadmap' && !p.l.rm) return history.back();
+      delete learnState.rm; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; rmSync();
+    }
+    function rmSync() {
+      const on = currentViewId === 'view-roadmap';
+      document.body.classList.toggle('rm-lock', on && !!learnState.rm);
+      if (!window.RM) return;
+      if (on) window.RM.sync(); else window.RM.hide();
+    }
+    function rmPractice(id) {   // 로드맵에서 고른 면접 문항 하나만 연습
+      const q = allInterviewData.find((x) => x.id === id); if (!q) return;
+      currentKeyword = ''; filteredSession = [q]; currentIndex = 0; correctCount = 0; currentMode = 'interview'; navTo('view-interview'); renderInterview();
+    }
     // ===== 🎮 직무 체험(현장·설계): 화면을 처음 열 때만 jx.js 를 불러온다 =====
     // 체험 4가지(알람 콘솔·SPC 운영실·파형 디버거·타이밍 ECO)는 #view-jx-run 한 화면을 함께 쓴다.
-    const JX_FIELD = ['alarm', 'spc'], JX_DESIGN = ['wave', 'eco'];
+    const JX_FIELD = ['alarm', 'vac', 'log'], JX_QUALITY = ['spc', 'wmap', 'com', 'hld'], JX_DESIGN = ['wave', 'eco'];
     // 탭마다 1개(알람 콘솔·파형 디버거)는 무료 맛보기로 jx.js 에 들어 있고, 나머지는 토큰(10)으로 해금한 뒤 서버에서 코드를 받는다
-    const JX_PAID = { spc: 'jx-spc', eco: 'jx-eco' };
+    const JX_PAID = { spc: 'jx-spc', wmap: 'jx-wmap', com: 'jx-com', hld: 'jx-hld', eco: 'jx-eco', vac: 'jx-vac', log: 'jx-log' };
     const JX_META = {
       'jx-spc': { t: 'SPC 관리도 운영실', d: '관리도가 실시간으로 자라요. 이상한 점을 잡아 장비를 멈춰요.' },
+      'jx-wmap': { t: '웨이퍼 맵 읽기', d: '맵을 넘겨 보고 자료로 원인을 좁혀요.' },
+      'jx-com': { t: '범인 장비 찾기', d: '이력 격자에서 후보를 좁히고, 웨이퍼를 나눠 처리하는 실험까지 짜요.' },
+      'jx-hld': { t: '이상 로트 처리', d: '의심 로트를 홀드하고, 직접 재어 경계를 찾고, 웨이퍼 단위로 처분해요.' },
+      'jx-vac': { t: '진공 누설 찾기', d: '설비를 직접 조작해 새는 곳을 찾고 고쳐요.' },
+      'jx-log': { t: '인수인계 일지 쓰기', d: '현장을 둘러보고 인수인계 일지를 써요.' },
       'jx-eco': { t: '타이밍 ECO 작업대', d: '타이밍 위반을 셀 크기, 문턱 전압, 버퍼, 클록 지연으로 고쳐요.' }
     };
     let jxLoading = null; const jxPaidLoads = {};
     function jxLoad() {
       if (window.JX) return Promise.resolve();
       if (jxLoading) return jxLoading;
-      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'jx.js?v=2'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
+      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=6'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
       return jxLoading;
     }
     // 유료 체험 코드는 공개 파일이 아니라 서버(해금 확인 후)에서 받아 실행한다
@@ -17914,6 +22295,7 @@
     function jxOpen(id) { navTo('view-jx-run', { jx: id }); }
     function enterJx(state) {
       const root = document.getElementById('jxRoot'), id = (state && state.jx) || learnState.jx, pid = JX_PAID[id];
+      jxGuideSet(id);
       const fail = () => { root.innerHTML = '<div class="jx-load">' + escH(T('체험을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.')) + '</div>'; };
       if (pid && !(window.JX && window.JX.exp[id]) && !PRM.unlocked.has(pid)) {   // 해금 전: 잠금 화면 + 해금 팝업
         if (window.JX) window.JX.stop();
@@ -17922,10 +22304,69 @@
       }
       if (!window.JX || (pid && !window.JX.exp[id])) root.innerHTML = '<div class="jx-load">' + escH(T('체험을 불러오는 중…')) + '</div>';
       jxLoad().then(() => (pid ? jxLoadPaid(id) : null))
-        .then(() => { if (currentViewId === 'view-jx-run') window.JX.start(id, root, { T, esc: escH, back: () => goBack(), open: jxOpen, field: JX_FIELD, design: JX_DESIGN }); })
+        .then(() => { if (currentViewId === 'view-jx-run') window.JX.start(id, root, { T, esc: escH, back: () => goBack(), open: jxOpen, field: JX_FIELD, quality: JX_QUALITY, design: JX_DESIGN }); })
         .catch(fail);
     }
     function jxStop() { if (window.JX) window.JX.stop(); }
+    // ===== 이론 ↔ 체험 연결 =====
+    // 이론 글 맨 아래에는 '직접 해 보기'(관련 체험) 버튼이, 체험 화면에는 '관련 이론' 버튼이 자동으로 생긴다.
+    // 연결은 아래 표 한 곳에서 관리한다. 새 체험이나 이론을 만들면 여기에 한 줄만 적으면 양쪽 버튼이 함께 생긴다.
+    //   글 중간에 특정 장면과 이어 주고 싶으면 본문에 {{try:lab:장비|버튼 글자|설명}} 또는 {{try:jx:체험|버튼 글자|설명}} 한 줄을 쓴다.
+    const EXP_JX = {
+      alarm: { t: '알람 대응 콘솔', tag: '현장 직무 체험', d: '알람을 읽고 장비 앞에서 직접 움직여요', view: 'field', main: 'TH-56e74739', th: ['TH-56e74739', 'TH-9d9a8089', 'TH-c7188c38', 'TH-23d511ae', 'TH-846bfcd1'] },
+      vac: { t: '진공 누설 찾기', tag: '현장 직무 체험', d: '설비를 직접 조작해 새는 곳을 찾고 고쳐요', view: 'field', main: 'TH-490a07dd', th: ['TH-490a07dd', 'TH-86dd9980', 'TH-60b7bf7f'] },
+      log: { t: '인수인계 일지 쓰기', tag: '현장 직무 체험', d: '현장을 둘러보고 인수인계 일지를 써요', view: 'field', main: 'TH-2ea0a402', th: ['TH-2ea0a402', 'TH-cdb69a83', 'TH-846bfcd1'] },
+      wmap: { t: '웨이퍼 맵 읽기', tag: '분석·품질 직무 체험', d: '맵을 넘겨 보고 자료로 원인을 좁혀요', view: 'quality', main: 'TH-5a3e7f53', th: ['TH-5a3e7f53', 'TH-a7912602', 'TH-72d11656', 'TH-cc0d3a71', 'TH-7d4000b6', 'TH-09e5f6b8'] },
+      com: { t: '범인 장비 찾기', tag: '분석·품질 직무 체험', d: '이력에서 후보를 좁히고 실험으로 확인해요', view: 'quality', main: 'TH-09e5f6b8', th: ['TH-09e5f6b8', 'TH-72d11656', 'TH-5a3e7f53'] },
+      hld: { t: '이상 로트 처리', tag: '분석·품질 직무 체험', d: '로트를 잡고, 직접 재고, 처분을 정해요', view: 'quality', main: 'TH-7d4000b6', th: ['TH-7d4000b6', 'TH-09e5f6b8', 'TH-d9bed0e1', 'TH-c7188c38'] },
+      spc: { t: 'SPC 관리도 운영실', tag: '분석·품질 직무 체험', d: '관리도에서 이상한 점을 잡아 장비를 멈춰요', view: 'quality', main: 'TH-d9bed0e1', th: ['TH-d9bed0e1', 'TH-72d11656', 'TH-a7912602', 'TH-c7188c38', 'TH-1886d83d', 'TH-7d4000b6'] },
+      wave: { t: '파형 디버거', tag: '설계 직무 체험', d: '파형에서 원인이 시작된 사이클을 찾아요', view: 'design', main: 'TH-37c9d0c1', th: ['TH-37c9d0c1', 'TH-4b96e006', 'TH-0d974c8b', 'TH-71944c8d'] },
+      eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 고쳐요', view: 'design', main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
+    };
+    // 장비 체험 ← 기초 이론: 이론 제목에 이 말이 들어 있으면 그 장비 체험을 이어 준다. 맞는 게 없으면 대분류(8대 공정 폴더) 기본값을 쓴다.
+    const EXP_LAB_TITLE = [[/TC 본|열압착|플립 ?칩|HBM/, ['tcb']], [/이온 주입/, ['ion']], [/CMP|연마/, ['cmp']], [/세정|RCA/, ['wet']], [/ALD|원자층/, ['ald']], [/PECVD|플라즈마 CVD/, ['pecvd']], [/LPCVD|저압/, ['lpcvd']], [/CVD/, ['lpcvd', 'pecvd']], [/전해도금|ECP/, ['ecp']], [/PVD|스퍼터|배리어|시드/, ['pvd']], [/다마신/, ['pvd', 'ecp', 'cmp']], [/프로버|프로브|웨이퍼 테스트|EDS 테스트|EDS 공정/, ['probe']], [/결함 검사|리뷰 SEM/, ['insp']], [/계측|CD-?SEM/, ['met']], [/식각|에치|etch/i, ['etch']], [/노광|스캐너|감광|해상도|포토/, ['photo']], [/산화|퍼니스|Deal/, ['furn']]];
+    const EXP_LAB_SUBJ = { '2. 산화 공정 (Oxidation)': ['furn'], '3. 포토 공정 (Photo)': ['photo'], '4. 식각 공정 (Etching)': ['etch'], '6. 금속 배선 공정 (Metallization)': ['pvd', 'ecp'] };
+    const expLabsFor = (t) => {
+      if (!t || t.category === ADV_CAT) return [];
+      const hit = EXP_LAB_TITLE.find(([re]) => re.test(t.title));
+      return (hit ? hit[1] : (EXP_LAB_SUBJ[t.subject] || [])).filter(k => LABS[k]);
+    };
+    // 글 하나에 특별히 이어 줄 체험이 있으면 여기에 적는다 (글 id → ['lab:장비', 'jx:체험'])
+    // 글 끝에서 직무 지도로 이어 주는 글 (체험 버튼 묶음 대신 직무 지도 버튼 하나)
+    const THEORY_MAP = { 'TH-5a3b5410': { go: 'map:all', t: '반도체 직무 지도', sub: '회사 유형을 고르면 그 회사에 있는 건물과 직무가 보여요' } };
+    const EXP_TH_EXTRA = { 'TH-c1f0b3a7': [] };   // 빈 목록 = 이 글에는 체험 버튼을 달지 않는다
+    const expJxFor = (t) => t ? Object.keys(EXP_JX).filter(k => EXP_JX[k].th.includes(t.id)) : [];
+    const expGoBtn = (go, title, sub, cls = 'exp-b') => `<button type="button" class="${cls}" data-go="${escH(go)}"><b>${escH(T(title))}</b><span>${escH(T(sub))}</span></button>`;
+    // 이론 글 아래: 이 이론과 이어진 체험 버튼 묶음
+    function appendTheoryExp(t, card) {
+      try {
+        if (!t || !card || String(t.content || '').includes('{{try:')) return;
+        const mp = THEORY_MAP[t.id];
+        if (mp) { const bx = document.createElement('div'); bx.className = 'exp-rel'; bx.innerHTML = `<p class="exp-h">${escH(T('💼 직무 지도로 이어서 보기'))}</p><div class="exp-row">${expGoBtn(mp.go, mp.t, mp.sub)}</div>`; card.after(bx); return; }   // 본문에 장면별 버튼이 이미 있으면 맨 아래 묶음은 생략
+        if (t.category === ADV_CAT && t.lab && LABS[t.lab]) return;   // 장비 사용 가이드는 자체 안내가 있다
+        const goOf = (g) => { const [k, id] = g.split(':'); return k === 'lab' ? (LABS[id] ? expGoBtn(g, LABS[id].title, T('장비 체험') + ' · ' + T(LABS[id].sub)) : '') : (EXP_JX[id] ? expGoBtn(g, EXP_JX[id].t, T(EXP_JX[id].tag) + ' · ' + T(EXP_JX[id].d)) : ''); };
+        const gos = EXP_TH_EXTRA[t.id] || expJxFor(t).map(k => 'jx:' + k).concat(expLabsFor(t).map(k => 'lab:' + k));
+        const items = gos.slice(0, 3).map(goOf).filter(Boolean);
+        if (!items.length) return;
+        const box = document.createElement('div'); box.className = 'exp-rel';
+        box.innerHTML = `<p class="exp-h">${escH(T('🎮 직접 해 보고 싶다면'))}</p><div class="exp-row">${items.join('')}</div>`;
+        card.after(box);
+      } catch (e) {}
+    }
+    // 체험 화면 위: 이 체험의 이론 글로 가는 버튼 (장비 체험의 '장비 사용 가이드 읽기'와 같은 자리·방식). 대표 글 하나만 연결한다.
+    function jxGuideSet(id) {
+      const b = document.getElementById('jxGuideBtn'); if (!b) return;
+      const m = EXP_JX[id], t = m && allTheories.find(x => x.id === m.main);
+      b.classList.toggle('hidden', !t); b.dataset.id = t ? t.id : '';
+      b.textContent = t ? T('📘 관련 이론 읽기') + ' · ' + t.title : '';
+    }
+    function jxGuide() { const b = document.getElementById('jxGuideBtn'); if (b && b.dataset.id) openTheory(b.dataset.id); }
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('[data-go]'); if (!b) return;
+      const i = b.dataset.go.indexOf(':'), k = b.dataset.go.slice(0, i), id = b.dataset.go.slice(i + 1); e.preventDefault();
+      if (k === 'lab' && LABS[id]) labOpen(id); else if (k === 'jx' && EXP_JX[id]) jxOpen(id); else if (k === 'th') openTheory(id);
+      else if (k === 'map') { careerState.type = id; careerState.hover = null; navTo('view-careers'); }
+    });
     // 목록 카드: 무료 맛보기 / 토큰 / 해금됨 표시와 마지막 점수 (기록은 이 기기에만 저장돼요)
     function jxMarkProgress() {
       document.querySelectorAll('.jx-lk').forEach((el) => {
@@ -17951,6 +22392,10 @@
       wet: { file: ['lab2d.js', 'wet2d.js'], g: 'LAB_WET', flat: true, title: '습식 세정(RCA) 장비 체험', sub: '1. 웨이퍼 제조 공정', desc: '습식 세정 장비(웨트 벤치)를 직접 조작해 보세요. 세정 순서·약액 온도·담금 시간·헹굼·건조 방법을 정하고, 카세트를 약액조와 린스조에 차례로 담가 씻은 뒤 말려서 입자·유기물·금속 오염이 얼마나 남았는지 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       met: { file: ['lab2d.js', 'met2d.js'], g: 'LAB_MET', flat: true, title: '계측(CD-SEM) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '계측 장비(CD-SEM)를 직접 조작해 보세요. 가속전압·프레임 수·측정 지점 수·로트에서 재는 웨이퍼 수를 정하고, 웨이퍼를 넣어 진공을 뽑고 지점마다 전자빔으로 선폭을 잰 뒤, 이상이 생긴 웨이퍼를 잡아내는지 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       pvd: { file: ['lab2d.js', 'pvd2d.js'], g: 'LAB_PVD', flat: true, title: 'PVD(스퍼터링) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'PVD 스퍼터링 장비를 직접 조작해 보세요. 타깃 금속·Ar 압력·전력·바이어스·시간을 정하고, 웨이퍼를 넣어 진공을 뽑고 아르곤 플라즈마로 금속 원자를 떼어 내 쌓은 뒤, 깊은 구멍(비아) 안쪽까지 막이 고르게 입혀졌는지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
+      ecp: { file: ['lab2d.js', 'ecp2d.js'], g: 'LAB_ECP', flat: true, title: 'ECP(전해도금) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'ECP 구리 전해도금 장비를 직접 조작해 보세요. 입수 방법·첨가제 보충·전류·회전·보조 음극·시간을 정하고, 웨이퍼를 홀더에 물려 약액에 담근 뒤 좁은 트렌치가 바닥부터 빈틈없이 차는지, 두께가 고른지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
+      probe: { file: ['lab2d.js', 'probe2d.js'], g: 'LAB_PROBE', flat: true, title: '프로버·테스터(웨이퍼 테스트) 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '웨이퍼 프로버와 테스터를 직접 조작해 보세요. 오버드라이브·동시 검사 수·탐침 세정 간격·열 안정 시간을 정하고, 카드를 결합해 정렬과 접촉 확인을 거쳐 다이 600개를 검사한 뒤 웨이퍼 맵과 자국을 판정해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
+      insp: { file: ['lab2d.js', 'insp2d.js'], g: 'LAB_INSP', flat: true, title: '결함 검사 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '광학 결함 검사 장비와 리뷰 SEM을 직접 조작해 보세요. 조명 방식·픽셀 크기·문턱값·리뷰 개수를 정하고, 웨이퍼를 정렬해 시험 검사와 전체 검사를 한 뒤 전자 현미경으로 결함의 정체를 확인해요. 2D 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
+      tcb: { file: ['lab2d.js', 'tcb2d.js'], g: 'LAB_TCB', flat: true, title: 'TC 본더 장비 체험', sub: '8. 패키징 공정 (Packaging)', desc: 'TC 본더를 직접 조작해 보세요. 헤드 온도·스테이지 온도·승온 속도·누르는 힘·유지 시간을 정하고, 카메라로 칩을 정렬해 시험 접합을 한 뒤 여러 단을 쌓아 X선과 단면으로 접합 상태를 확인해요. 2D 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
       photo: { file: ['lab2d.js', 'photo2d.js'], g: 'LAB_PHOTO', flat: true, multi: true, title: '노광(스캐너) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '노광 장비(스캐너)를 직접 조작해 보세요. 광원·렌즈·노광량·초점·정렬을 정하고, 웨이퍼를 정렬하고 찍고 현상해서 선폭과 정렬 오차를 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
     };
     let labKind = (() => { try { return LABS[sessionStorage.getItem('labKind')] ? sessionStorage.getItem('labKind') : 'etch'; } catch (e) { return 'etch'; } })();
@@ -17986,7 +22431,12 @@
     }
     function labStop() { Object.keys(LABS).forEach((k) => { if (window[LABS[k].g]) window[LABS[k].g].stop(); }); }
     function labGuide() { const gb = document.getElementById('labGuideBtn'); if (gb && gb.dataset.id) openTheory(gb.dataset.id); }
-    function labLearn() { returnCtx = { view: 'view-lab', label: RETURN_LABEL['view-lab'] }; navTo('view-learning', { level: 'subject', category: '반도체 8대 공정', subject: LABS[labKind].sub }); }
+    // 장비 체험을 마친 뒤 나오는 '이론 보기' 버튼: 그 장비의 심화 이론(장비 사용 가이드)으로 바로 간다. 가이드가 없는 장비만 옛 방식(기초 공정 목록)으로 간다.
+    function labLearn() {
+      const gt = allTheories.find(x => x.category === ADV_CAT && x.lab === labKind);
+      if (gt) { openTheory(gt.id); return; }
+      returnCtx = { view: 'view-lab', label: RETURN_LABEL['view-lab'] }; navTo('view-learning', { level: 'subject', category: '반도체 8대 공정', subject: LABS[labKind].sub });
+    }
     // 팝업(#labXs.lab-pop): 머리글을 끌면 화면 어디로든 옮기고(살짝 누르면 접기), 크기는 고정이에요
     (function () {
       let d = null, moved = false;
@@ -18034,7 +22484,8 @@
     })();
     // ===== 📖 반도체 용어 단어장 =====
     // 용어 내용은 data/glossary.json 에서 이 화면을 처음 열 때 한 번만 받는다.
-    let glData = null, glLoad = null, glFailed = false, glFolder = null, glSub = null, glFocus = null;
+    let glData = null, glLoad = null, glFailed = false;
+    let glStat = 'all', glSort = 'cat', glHide = '', glOrder = null, glLast = '', glSheetIds = null; const glShown = new Set();
     // =====================================================
     // 📚 학습 코스: 처음부터 순서대로, 하루 조금씩.
     //  - 순서는 data/course.json(단원별 이론 id 순서)이 정한다. 이론·문제가 늘어도 코드는 그대로:
@@ -18082,8 +22533,9 @@
     }
     // 현재 코스 상태: 단원, 전체 진행, 오늘 분량(하루 동안 고정), Day 번호
     function pathCur() {
-      const units = pathBuild(); if (!units) return null;
+      let units = pathBuild(); if (!units) return null;
       pathSeed();
+      const cs = COURSES.find(c => c.id === pathState.course); if (cs && cs.units) { const f = units.filter(x => cs.units.includes(x.id)); if (f.length) units = f; }
       const flat = units.flatMap(u => u.items.map(t => ({ t, u }))), rd = pathState.read, today = dateStr();
       const K = Math.min(3, Math.max(1, +pathState.pace || 2)), ids = new Set(flat.map(x => x.t.id));
       let pl = pathState.plan;
@@ -18223,8 +22675,8 @@
 <p class="gd-lb gd-rv">장비가 돌아가는 모습</p>
 ${eqHTML}
 <p class="gd-lb gd-rv">직무 체험 4가지</p>
-<div class="gd-jxg">${jx('alarm', '현장 직무', true, '알람 대응 콘솔', '알람을 읽고 지금 할 행동을 골라요', mockAlm)}${jx('spc', '현장 직무', false, 'SPC 관리도 운영실', '관리도에서 이상한 점을 잡아 장비를 멈춰요', mockSpc)}${jx('wave', '설계 직무', true, '파형 디버거', '파형에서 원인이 시작된 사이클을 찾아요', mockWav)}${jx('eco', '설계 직무', false, '타이밍 ECO 작업대', '타이밍 위반을 예산 안에서 고쳐요', mockEco)}</div>
-<div class="gd-bar2 gd-rv" style="--i:2"><div><b>장비를 직접 조작해 봐요</b><span>반도체가 만들어지는 순서대로 장비 11대를 직접 조작해 봐요</span></div><button type="button" class="gd-btn ghost" onclick="gdDo('equip')">공정 장비 체험</button></div></section>
+<div class="gd-jxg">${jx('alarm', '현장 직무', true, '알람 대응 콘솔', '알람을 읽고 장비 앞에서 직접 움직여요', mockAlm)}${jx('spc', '분석·품질 직무', false, 'SPC 관리도 운영실', '관리도에서 이상한 점을 잡아 장비를 멈춰요', mockSpc)}${jx('wave', '설계 직무', true, '파형 디버거', '파형에서 원인이 시작된 사이클을 찾아요', mockWav)}${jx('eco', '설계 직무', false, '타이밍 ECO 작업대', '타이밍 위반을 예산 안에서 고쳐요', mockEco)}</div>
+<div class="gd-bar2 gd-rv" style="--i:2"><div><b>장비를 직접 조작해 봐요</b><span>반도체가 만들어지는 순서대로 장비 12대를 직접 조작해 봐요</span></div><button type="button" class="gd-btn ghost" onclick="gdDo('equip')">공정 장비 체험</button></div></section>
 
 <section class="gd-ch" id="gd-c4"><div class="gd-hd"><p class="gd-k gd-rv">04</p><h2 class="gd-h gd-rv" style="--i:1">내 전공에서 시작하는 직무 지도</h2><p class="gd-p gd-rv" style="--i:2">반도체 직무는 이름만 봐서는 무슨 일인지 알기 어려워요. 일하는 건물과 회사 유형으로 나눠 보고, 내 전공에 맞는 직무도 찾아봐요.</p></div>
 <p class="gd-lb gd-rv">건물과 회사 유형으로 보기</p>
@@ -18245,6 +22697,8 @@ ${skyHTML}
       const f = (t) => { const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e).toLocaleString(); if (p < 1) el._r = requestAnimationFrame(f); };
       el.textContent = '0'; el._r = requestAnimationFrame(f);
     }
+    // 자료(이론·문제·면접)는 온보딩이 뜬 뒤에 도착하므로, 도착하면 통계 숫자를 채우고 올라가는 움직임을 다시 시작한다
+    function gdLate() { try { const c = gdCtx; if (!c || c.dead) return; gdStats(c); const ch = c.root.querySelector('#gd-c0'); if (ch && ch.classList.contains('on')) gdEnter(c, ch); } catch (e) { } }
     function gdStats(ctx) {
       const v = { theory: allTheories.length, quiz: allQuizData.length, iv: allInterviewData.length, job: careersData ? careersData.length : 0 };
       ctx.root.querySelectorAll('.gd-st[data-k]').forEach(s => { const n = v[s.dataset.k]; if (n === 0) s.style.display = 'none'; else if (n) { s.style.display = ''; s.querySelector('.gd-num').dataset.to = n; } });
@@ -18402,19 +22856,20 @@ ${skyHTML}
     //  - 닫은 뒤에는 메뉴·푸터·홈의 '사이트 가이드'에서 언제든 다시 열 수 있다 (guideOpen).
     // =====================================================
     const ONB_KEY = 'semiCbtOnboard', ONB_SES = 'semiCbtOnboardS';
+    function onbPreOff() { document.documentElement.classList.remove('onb-pre'); }   // 첫 방문 때 가려 둔 첫 화면을 다시 보이게
     function onbMaybe() {
       try {
-        if (localStorage.getItem(ONB_KEY) === '1' || sessionStorage.getItem(ONB_SES) === '1') return;
-        if (/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return;
+        if (localStorage.getItem(ONB_KEY) === '1' || sessionStorage.getItem(ONB_SES) === '1') return onbPreOff();
+        if (/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return onbPreOff();
       } catch (e) { }
-      if (currentViewId !== 'view-lobby' || document.getElementById('onbM') || document.getElementById('payM') || document.getElementById('earnM')) return;
+      if (currentViewId !== 'view-lobby' || document.getElementById('onbM') || document.getElementById('payM') || document.getElementById('earnM')) return onbPreOff();
       onbOpen();
     }
     function onbOpen() {
       if (document.getElementById('onbM')) return;
       const m = document.createElement('div'); m.id = 'onbM'; m.className = 'onb'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '사이트 가이드');
       m.innerHTML = `<div class="onb-top"><span class="onb-brand"><span>반도체</span> <b>새김</b></span><button type="button" class="onb-x" aria-label="닫기" onclick="onbClose()">✕</button></div><div class="onb-sc" id="onbSc"><div class="onb-in" id="onbRoot"></div></div><div class="onb-ft"><label class="onb-ck"><input type="checkbox" id="onbNo"><i aria-hidden="true"></i><span>다시 보지 않기</span></label><button type="button" class="gd-btn" onclick="onbClose()">시작하기</button></div>`;
-      document.body.appendChild(m); document.body.style.overflow = 'hidden'; m._focus = document.activeElement;
+      document.body.appendChild(m); document.body.style.overflow = 'hidden'; m._focus = document.activeElement; onbPreOff();
       guideMount(document.getElementById('onbRoot'), { scroller: document.getElementById('onbSc'), host: m, onLeave: onbClose, onStop: onbRemove });
       const x = m.querySelector('.onb-x'); if (x) x.focus({ preventScroll: true });
       document.addEventListener('keydown', onbKey);
@@ -18507,7 +22962,7 @@ ${skyHTML}
               <div class="cm-bd">${u.desc ? `<p class="cm-ud">${escH(u.desc)}</p>` : ''}${u.items.map((t, ti) => `<button type="button" class="cm-it${rd[t.id] ? ' read' : ''}" onclick="openTheory('${jsq(t.id)}')"><span class="ck">${rd[t.id] ? '✓' : ti + 1}</span><span class="tt">${escH(t.title)}</span>${c.plan.ids.includes(t.id) && !rd[t.id] ? '<span class="tg">오늘</span>' : ''}</button>`).join('')}</div></div></li>`;
         }).join('')}</ol></section>`;
       }).join('');
-      body.innerHTML = `<div class="pt-card"><div class="pt-top"><b>전체 진행</b><span>${c.doneN} / ${c.total} · ${pct}%</span></div><div class="pt-bar${finished ? ' ok' : ''}"><i style="width:${pct}%"></i></div></div>${today}<div class="cm-title"><b>코스 지도</b><span>단원을 눌러 이론을 열어 보세요</span></div>${unitHtml}`;
+      body.innerHTML = `<div class="pt-card"><div class="pt-top"><b><span>${escH(courseDef().title)}</span> <span>진행도</span></b><span>${c.doneN} / ${c.total} · ${pct}%</span></div><div class="pt-bar${finished ? ' ok' : ''}"><i style="width:${pct}%"></i></div></div>${today}<div class="cm-title"><b>코스 지도</b><span>단원을 눌러 이론을 열어 보세요</span></div>${unitHtml}`;
       body.insertAdjacentHTML('beforeend', `<div class="pt-card"><div class="pt-top"><b>코스를 마친 뒤에는</b></div><p class="pt-note" style="margin-top:0">현장에서 쓰는 심화 이론과 직무 체험으로 이어가 보세요. 일부는 무료 맛보기고, 나머지는 토큰으로 열어요. 토큰은 매일 학습하고 출석하면 무료로 모을 수 있어요.</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem"><button type="button" class="pt-btn" onclick="navTo('view-learning',{level:'category',category:ADV_CAT})">심화 이론 보기</button><button type="button" class="pt-btn ghost" onclick="navTo('view-experience')">직무 체험하기</button></div></div>`);
     }
     function loadGlossary() {
@@ -18519,135 +22974,485 @@ ${skyHTML}
         .catch(() => { glFailed = true; glLoad = null; return null; });
       return glLoad;
     }
-    function glOpenView() { gmSess = null; glFolder = glSub = glFocus = null; const i = document.getElementById('glSearch'); if (i) i.value = ''; navTo('view-glossary'); }
-    function enterGlossary() { glRender(); loadGlossary().then(() => { if (currentViewId === 'view-glossary') glRender(); }); }
+    // 검색어와 용어를 같은 모양으로: 대소문자·띄어쓰기·가운뎃점·하이픈·괄호는 무시한다 ('문턱전압' = '문턱 전압')
+    const glNorm = (s) => String(s || '').toLowerCase().replace(/[\s·・\-‐–—_\/().,'’]/g, '');
+    function glSearchHits(q) {
+      const n = glNorm(q); if (!n) return [];
+      return glData.terms.map((t, i) => {
+        const names = [t.t, t.t_en, t.en, ...(t.a || [])].filter(Boolean).map(glNorm);
+        const rank = names.includes(n) ? 0 : names.some(x => x.startsWith(n)) ? 1 : names.some(x => x.includes(n)) ? 2 : glNorm(t.d).includes(n) ? 3 : -1;
+        return { t, i, rank };
+      }).filter(h => h.rank >= 0).sort((a, b) => a.rank - b.rank || a.i - b.i);
+    }
+    // =====================================================
+    // 📖 이론 글 ↔ 단어장: 본문에 쓰인 용어를 누르면 그 자리에서 뜻 → 단어장으로 이어진다.
+    // =====================================================
+    // 글 속에서 찾을 이름들(긴 것부터 맞춰야 '식각 선택비'가 '식각'으로 쪼개지지 않는다)
+    function glNameList() {
+      if (glData.names) return glData.names;
+      const en = window.LANG === 'en', list = [];
+      glData.terms.forEach((t, i) => {
+        if (t.na) return;
+        const raw = en ? [t.t_en, ...String(t.t_en || '').split('/'), t.t, ...(t.a || [])] : [t.t, ...(t.a || [])];
+        [...new Set(raw.map(x => String(x || '').trim()))].forEach(name => {
+          if (name.length < 2 && !/^[가-힣]$/.test(name)) return;
+          if (en && /[가-힣]/.test(name)) return;
+          const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s*');
+          const acro = /^[A-Z0-9][A-Z0-9&\-\/. ]*$/.test(name) || /^(Ion|Ioff|Cpk|SiP|SoC|ReRAM)$/.test(name);
+          let re;
+          if (/[가-힣]$/.test(name)) re = new RegExp('(^|[^가-힣A-Za-z0-9])(' + esc + ')', acro ? '' : 'i');   // 뒤에는 조사가 붙을 수 있다
+          else re = new RegExp('(^|[^A-Za-z0-9])(' + esc + (en && !acro ? '(?:e?s)?' : '') + ')(?![A-Za-z0-9])', acro ? '' : 'i');
+          list.push({ i, len: name.length, re: new RegExp(re.source, re.flags + 'g') });
+        });
+      });
+      return (glData.names = list.sort((a, b) => b.len - a.len));
+    }
+    // 본문에서 용어가 처음 쓰인 자리에 점선 밑줄을 긋는다. 누르면 그 자리에서 뜻 말풍선이 뜬다. (글 하나에 용어마다 한 번)
+    // 제목·표·그림·버튼 안과, 글쓴이가 {{term:}} 으로 이미 풀이를 단 말은 건드리지 않는다.
+    const GL_SKIP = 'button, a, summary, h1, h2, h3, h4, h5, h6, table, figure, nav, svg, code, pre, script, style, dt, .katex, .th-try, .custom-badge-heading, .custom-badge, .adv-nl';
+    // 한글 이름 뒤에는 끝·공백·기호나 조사·'하다/되다' 꼴만 허용한다 ('이온' 이 '이온화' 안에서 잡히지 않게)
+    const GL_TAIL = /^(?:$|[^가-힣A-Za-z0-9]|[은는이가을를의에로와과도만란라다인일입한할하해했함합되된될됨돼됩적들뿐나며고야면랑든씩였여]|으로|부터|까지|처럼|보다|마다)/;
+    function linkTheoryTerms(t, card) {
+      const body = card.querySelector('.theory-body'); if (!body) return;
+      loadGlossary().then(() => {
+        if (!glData || !card.isConnected || body.dataset.gl) return;
+        body.dataset.gl = '1';
+        // 설계 글의 '게이트'는 논리 게이트라서 트랜지스터 게이트 풀이를 붙이지 않는다
+        const skip = /설계/.test(t.category + ' ' + t.subject) ? new Set(['게이트', '채널']) : null;
+        const used = new Set([...body.querySelectorAll('.th-term')].map(b => glFind(b.textContent)));
+        const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), nodes = [];
+        for (let n; (n = walker.nextNode());) if (n.nodeValue.trim() && !n.parentElement.closest(GL_SKIP)) nodes.push(n);
+        const all = nodes.map(n => n.nodeValue).join('\n'), names = glNameList().filter(({ i, re }) => { re.lastIndex = 0; return !(skip && skip.has(glData.terms[i].t)) && re.test(all); });
+        nodes.forEach(node => {
+          const text = node.nodeValue, hits = []; let masked = text;
+          names.forEach(({ i, re }) => {
+            re.lastIndex = 0;
+            masked = masked.replace(re, (m, pre, word, off) => {
+              const at = off + pre.length;
+              if (/[가-힣]$/.test(word) && !GL_TAIL.test(text.slice(at + word.length))) return m;
+              hits.push({ i, at, len: word.length });
+              return pre + '\u0001'.repeat(word.length);   // 이미 잡은 자리는 짧은 이름이 다시 잡지 않게 지운다
+            });
+          });
+          const take = hits.sort((a, b) => a.at - b.at).filter(h => !used.has(h.i) && used.add(h.i));
+          if (!take.length) return;
+          const frag = document.createDocumentFragment(); let last = 0;
+          take.forEach(h => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'th-term th-auto'; b.dataset.gl = h.i; b.textContent = text.slice(h.at, h.at + h.len);
+            frag.append(text.slice(last, h.at), b); last = h.at + h.len;
+          });
+          frag.append(text.slice(last)); node.replaceWith(frag);
+        });
+      });
+    }
+    // 용어 이름 → 단어장 번호 (본문 속 {{term:}} 말풍선에서 단어장으로 갈 때)
+    function glFind(word) {
+      if (!glData) return -1;
+      const w = [word, String(word).replace(/\s*\(.*?\)\s*/g, ''), (/\(([^)]+)\)/.exec(word) || [])[1]].filter(Boolean).map(glNorm);
+      return glData.terms.findIndex(t => [t.t, t.t_en, ...(t.a || [])].filter(Boolean).map(glNorm).some(n => w.includes(n)));
+    }
+    // =====================================================
+    // 📱 단어장은 앱처럼 한 단계씩 들어간다: 첫 화면(오늘의 학습·분야) → 분야(묶음) → 단어 목록 → 단어 상세(아래에서 올라오는 창).
+    //  - 지금 위치는 learnState.gl 에 담아 방문 기록에 쌓는다. 그래서 휴대폰의 뒤로가기도 한 단계씩 되돌아간다.
+    //    p: home | folder | list,  f·s: 분야·묶음,  k: deck | star | weak | done,  sheet: 열어 둔 단어,  study: 학습 중
+    //  - 아래 고정 버튼(#glDock) · 상세 창(#glSheet) · 학습 화면(#glStage)은 body 에 붙이고, 다른 화면에서는 CSS 로 감춘다.
+    // =====================================================
+    const glPos = () => (learnState && learnState.gl) || { p: 'home' };
+    const glKey = (x) => [x.p, x.f, x.s, x.k].join('|');
+    const glSearchValue = () => { const i = document.getElementById('glSearch'); return i ? i.value.trim() : ''; };
+    function glReset() { gmSess = null; glStat = 'all'; glLast = ''; glShown.clear(); glSheetIds = null; const i = document.getElementById('glSearch'); if (i) i.value = ''; }
+    function glSetPos(pos) { learnState = { ...learnState, gl: pos }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; }   // 기록을 새로 쌓지 않고 바꾸기
+    function glPush(pos) { if (navLog[navIdx]) navLog[navIdx].y = window.scrollY; learnState = { ...learnState, gl: pos }; pushNav('view-glossary'); }
+    function glGo(pos) { glReset(); navTo('view-glossary', { gl: pos }); }
+    function glOpenDeck(f, s) { glGo({ p: 'list', k: 'deck', f, s }); }
+    function glOpenView() { glGo({ p: 'home' }); }
+    function glFromTheory(i) {
+      const t = glData && glData.terms[i]; if (!t) return;
+      hideThTip(); glOpenDeck(t.f, t.s);
+      const el = document.getElementById('gl-t-' + i); if (el) el.scrollIntoView({ block: 'center' });
+      glOpenSheet(i);
+    }
+    function enterGlossary() { if (!glPos().study) gmSess = null; glRender(); loadGlossary().then(() => { if (currentViewId === 'view-glossary') glRender(); }); }
     function glBack() {
-      if (gmSess) { gmExit(); return; }
       const i = document.getElementById('glSearch');
       if (i.value.trim()) { i.value = ''; glRender(); return; }
-      if (glSub) { glFolder = glSub = null; glRender(); window.scrollTo({ top: 0 }); return; }
-      backOrLobby();
+      if (prevNav()) { history.back(); return; }
+      if (glPos().p !== 'home') glOpenView(); else navTo('view-lobby');
     }
-    function glHome() { glFolder = glSub = null; document.getElementById('glSearch').value = ''; glRender(); }
-    function glOpenSub(f, s) { glFolder = f; glSub = s; glFocus = null; glRender(); window.scrollTo({ top: 0 }); }
-    function glCard(t, i, withPath, open) {
+    // 뒤로가기로 상세 창만 닫힐 때는 화면을 새로 그리지 않아 보던 자리가 그대로 남는다
+    function glPopSheet(l) {
+      const a = glPos(), b = (l && l.gl) || { p: 'home' };
+      if (glKey(a) !== glKey(b) || a.study || b.study || (a.sheet == null && b.sheet == null)) return false;
+      learnState = { ...l }; glRender(); return true;
+    }
+
+    const glName = (t) => t.t_en || t.t;
+    const glDone = (i) => { const s = gmSt(i); return !!(s && s.m); };
+    const glStarred = (i) => { const s = gmState.s && gmState.s[glData.terms[i].t]; return !!(s && s.v); };
+    const glAll = () => glData.terms.map((t, i) => i);
+    // 지금 화면이 다루는 단어들 (학습 버튼의 대상)
+    function glList() {
+      const x = glPos(), T = glData.terms;
+      if (x.p === 'folder') return glAll().filter(i => T[i].f === x.f);
+      if (x.p !== 'list') return glAll();
+      if (x.k === 'star') return glAll().filter(glStarred);
+      if (x.k === 'weak') return glAll().filter(gmIsWeak);
+      if (x.k === 'done') return glAll().filter(glDone);
+      const L = glAll().filter(i => T[i].f === x.f && T[i].s === x.s);
+      return glStat === 'all' ? L : L.filter(i => glDone(i) === (glStat === 'done'));
+    }
+    function glSorted(L) {
+      const T = glData.terms;
+      if (glSort === 'abc') return L.slice().sort((a, b) => glName(T[a]).localeCompare(glName(T[b]), window.LANG === 'en' ? 'en' : 'ko'));
+      if (glSort === 'shuf') {
+        if (!glOrder) { glOrder = []; gmShuf(glAll()).forEach((i, k) => { glOrder[i] = k; }); }
+        return L.slice().sort((a, b) => glOrder[a] - glOrder[b]);
+      }
+      return L;
+    }
+    // 화면에 보이는 순서 (상세 창의 이전·다음도 이 순서를 따른다)
+    function glVisible() {
+      const q = glSearchValue();
+      return q ? glSearchHits(q).map(h => h.i) : glSorted(glList());
+    }
+    function glSaveView() { try { localStorage.setItem(GL_VIEW, JSON.stringify({ hide: glHide, sort: glSort })); } catch (e) {} }
+    function glSetHide(v) { glHide = v; glShown.clear(); glSaveView(); glRender(); }
+    function glSetSort(v) { glSort = v; glOrder = null; glSaveView(); glRender(); }
+    function glSetStat(v) { glStat = v; glShown.clear(); glRender(); }
+    function glToggleStar(i) {
+      const m = gmState.s || (gmState.s = {}), key = glData.terms[i].t;
+      m[key] = { v: m[key] && m[key].v ? 0 : 1, l: Date.now() }; gmSave();
+    }
+    function glStar(i) { glToggleStar(i); glRender(); }
+    function glMark(i) {
+      const key = glData.terms[i].t, s = gmState.t[key] || (gmState.t[key] = { b: 0, d: null, m: 0, n: 0, l: 0 });
+      if (s.m) { s.m = 0; s.b = 0; s.d = dateStr(); } else { s.m = 1; s.b = GM_DAYS.length; s.d = null; }
+      s.l = Date.now(); gmSave(); glRender();
+    }
+    // 가리기를 켠 상태에서는 첫 번째 누름이 '정답 보기', 그다음이 상세 창
+    function glTap(i) {
+      const el = document.getElementById('gl-t-' + i);
+      if (el && el.closest('.hide-d, .hide-t') && !glShown.has(i)) { glShown.add(i); el.classList.add('shown'); return; }
+      glOpenSheet(i);
+    }
+    function glOpenSheet(i) {
+      if (!glData || !glData.terms[i]) return;
+      const x = glPos();
+      if (x.sheet == null) { glSheetIds = glVisible(); glPush({ ...x, sheet: i }); } else glSetPos({ ...x, sheet: i });
+      glShown.add(i); glRender();
+    }
+    function glCloseSheet() {
+      const x = glPos(); if (x.sheet == null) return;
+      const p = prevNav(); if (p && p.v === 'view-glossary') history.back(); else { glSetPos({ ...x, sheet: undefined }); glRender(); }
+    }
+    function glStep(d) {
+      const x = glPos(); if (x.sheet == null || !glSheetIds) return;
+      const k = glSheetIds.indexOf(x.sheet), n = k < 0 ? null : glSheetIds[k + d];
+      if (n != null) glOpenSheet(n);
+    }
+    function glLayer(id) { let e = document.getElementById(id); if (!e) { e = document.createElement('div'); e.id = id; document.body.appendChild(e); } return e; }
+    const glDrop = (id) => { const e = document.getElementById(id); if (e) e.remove(); };
+
+    function glDetail(t) {
       const rel = (t.r || []).map(n => glData.terms.findIndex(x => x.t === n)).filter(k => k >= 0);
-      const th = t.th && allTheories.find(x => x.title === t.th);
-      return `<article class="gl-card${open ? ' open hl' : ''}" id="gl-t-${i}">${withPath ? `<div class="gl-path">📂 ${escH(t.f)} › ${escH(t.s)}</div>` : ''}
-        <button type="button" class="gl-head" onclick="glToggle(${i})"><span class="gl-top"><span class="gl-name">${escH(t.t_en || t.t)}</span>${t.en ? `<span class="gl-en">${escH(t.en)}</span>` : ''}<span class="gl-chev">▼</span></span><span class="gl-d">${escH(t.d)}</span></button>
-        <div class="gl-more">
-          ${t.e ? `<p class="gl-row"><b>쉽게</b>${escH(t.e)}</p>` : ''}
-          ${t.u ? `<p class="gl-row"><b>쓰이는 곳</b>${escH(t.u)}</p>` : ''}
-          ${rel.length ? `<div class="gl-rel"><b>관련 용어</b>${rel.map(k => `<button type="button" class="gl-chip" onclick="glJump(${k})">${escH(glData.terms[k].t_en || glData.terms[k].t)}</button>`).join('')}</div>` : ''}
-          ${th ? `<button type="button" class="gl-th" onclick="openTheory('${escH(th.id)}')">이론 보기 →</button>` : ''}
-        </div></article>`;
+      return `${t.e ? `<p class="gl-row"><b>쉽게</b>${escH(t.e)}</p>` : ''}${t.u ? `<p class="gl-row"><b>쓰이는 곳</b>${escH(t.u)}</p>` : ''}
+        ${rel.length ? `<div class="gl-rel"><b>관련 용어</b>${rel.map(k => `<button type="button" class="gl-chip" onclick="glOpenSheet(${k})">${escH(glName(glData.terms[k]))}</button>`).join('')}</div>` : ''}`;
     }
-    function glToggle(i) { const el = document.getElementById('gl-t-' + i); if (el) { el.classList.toggle('open'); el.classList.remove('hl'); } }
-    function glJump(i) {
-      const t = glData.terms[i]; if (!t) return;
-      document.getElementById('glSearch').value = ''; glFolder = t.f; glSub = t.s; glFocus = i; glRender();
-      const el = document.getElementById('gl-t-' + i); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    function glTheoryBtn(t) { const th = t.th && allTheories.find(x => x.title === t.th); return th ? `<button type="button" class="gl-th" onclick="openTheory('${escH(th.id)}')">이론 보기 →</button>` : ''; }
+    function glSheetRender() {
+      const x = glPos(), i = x.sheet, view = document.body;
+      if (i == null || x.study || !glData || !glData.terms[i]) { glDrop('glSheet'); view.classList.remove('gl-lock'); return; }
+      if (!glSheetIds) glSheetIds = glVisible();
+      const t = glData.terms[i], k = glSheetIds.indexOf(i), star = glStarred(i), done = glDone(i);
+      const had = document.getElementById('glSheet'), el = glLayer('glSheet'), top = had && el.dataset.i === String(i) ? el.querySelector('.gl-panel-b').scrollTop : 0;
+      el.dataset.i = i; el.classList.toggle('in', !had);
+      el.innerHTML = `<div class="gl-dim" onclick="glCloseSheet()"></div>
+        <div class="gl-panel" role="dialog" aria-modal="true" aria-label="${escH(glName(t))}">
+          <div class="gl-grab"><i></i><button type="button" class="gl-close" onclick="glCloseSheet()" aria-label="닫기">✕</button></div>
+          <div class="gl-panel-b"><div class="gl-path"><span>${escH(t.f)}</span> › <span>${escH(t.s)}</span></div><div class="gl-big">${escH(glName(t))}</div>${t.en ? `<div class="gl-en">${escH(t.en)}</div>` : ''}
+            <p class="gl-def">${escH(t.d)}</p>${glDetail(t)}${glTheoryBtn(t)}</div>
+          <div class="gl-panel-f">
+            <button type="button" onclick="glStep(-1)" ${k > 0 ? '' : 'disabled'} aria-label="이전 단어">‹</button>
+            <button type="button" class="gl-act-star" onclick="glStar(${i})" aria-pressed="${star}">${star ? '★' : '☆'} <span>즐겨찾기</span></button>
+            <button type="button" class="gl-act-done" onclick="glMark(${i})" aria-pressed="${done}">✓ <span>${done ? '외웠어요' : '외움 표시'}</span></button>
+            <button type="button" onclick="glStep(1)" ${k >= 0 && k < glSheetIds.length - 1 ? '' : 'disabled'} aria-label="다음 단어">›</button>
+          </div></div>`;
+      el.querySelector('.gl-panel-b').scrollTop = top;
+      view.classList.add('gl-lock');
+    }
+    function glItem(i, withPath) {
+      const t = glData.terms[i], done = glDone(i), star = glStarred(i);
+      return `<article class="gl-it${done ? ' done' : ''}${glShown.has(i) ? ' shown' : ''}" id="gl-t-${i}">
+        <button type="button" class="gl-chk" onclick="glMark(${i})" aria-pressed="${done}" aria-label="외움 표시">✓</button>
+        <button type="button" class="gl-main" onclick="glTap(${i})">${withPath ? `<span class="gl-path"><span>${escH(t.f)}</span> › <span>${escH(t.s)}</span></span>` : ''}<span class="gl-top"><span class="gl-name">${escH(glName(t))}</span>${t.en ? `<span class="gl-en">${escH(t.en)}</span>` : ''}</span><span class="gl-d">${escH(t.d)}</span></button>
+        <button type="button" class="gl-star" onclick="glStar(${i})" aria-pressed="${star}" aria-label="즐겨찾기">${star ? '★' : '☆'}</button></article>`;
+    }
+    const glPct = (L) => L.length ? Math.round(L.filter(glDone).length / L.length * 100) : 0;
+    // 단어를 공부한 날: gmState.days(날짜 → 그날 본 단어 수) 에, 예전 기록은 용어별 마지막 학습 시각에서 채운다
+    function gmActivity() {
+      const days = Object.assign({}, gmState.days || {}), last = {};
+      Object.values(gmState.t || {}).forEach(v => { if (v && v.l) { const d = dateStr(new Date(v.l)); last[d] = (last[d] || 0) + 1; } });
+      Object.entries(last).forEach(([d, n]) => { days[d] = Math.max(days[d] || 0, n); });
+      const today = dateStr();
+      let streak = 0, k = days[today] ? 0 : -1;   // 오늘 아직 안 했으면 어제까지 이어진 날수
+      while (days[gmAddDays(today, k)]) { streak++; k--; }
+      const names = window.LANG === 'en' ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['일', '월', '화', '수', '목', '금', '토'];
+      const week = [-6, -5, -4, -3, -2, -1, 0].map(o => { const ds = gmAddDays(today, o), [y, m, d] = ds.split('-').map(Number); return { on: !!days[ds], now: o === 0, name: names[new Date(y, m - 1, d).getDay()] }; });
+      return { today: days[today] || 0, streak, week };
+    }
+    function glHomeHtml() {
+      const all = glAll(), today = dateStr();
+      const due = Math.min(20, all.filter(i => gmIsDue(i, today)).length), fresh = Math.min(10, all.filter(i => !gmSt(i)).length), done = all.filter(glDone).length, pct = glPct(all), A = gmActivity();
+      const num = (n, label) => `<div><b>${n}</b><small>${label}</small></div>`;
+      const tile = (k, ic, label, n) => `<button type="button" class="gl-tile ${k}" onclick="glGo({ p: 'list', k: '${k}' })"><span>${ic}</span><b>${n}</b><small>${label}</small></button>`;
+      return `<section class="gh">
+          <div class="gh-top"><b>오늘의 학습</b><span class="gh-streak">${iconHTML('flame')}<span>${A.streak ? `연속 ${A.streak}일` : '오늘부터 시작'}</span></span></div>
+          <div class="gh-nums">${num(due, '복습')}${num(fresh, '새 단어')}${num(A.today, '오늘 학습함')}</div>
+          <div class="gh-week" data-noi18n>${A.week.map(w => `<span class="${w.on ? 'on' : ''}${w.now ? ' now' : ''}"><i>${w.on ? '✓' : ''}</i><em>${w.name}</em></span>`).join('')}</div>
+          <button type="button" class="gh-go" onclick="gmStart('${due + fresh ? 'today' : 'mix'}')">${due + fresh ? '학습 시작' : '섞어서 복습'}</button>
+        </section>
+        <section class="gh-stat">
+          <div class="gh-prog"><b>전체 진도</b><span>${done} / ${all.length}</span><em>${pct}%</em></div>
+          <span class="gm-bar"><i style="width:${pct}%"></i></span>
+          <div class="gl-tiles">${tile('star', iconHTML('star'), '즐겨찾기', all.filter(glStarred).length)}${tile('weak', iconHTML('help'), '헷갈린 것', all.filter(gmIsWeak).length)}${tile('done', iconHTML('check'), '외운 것', done)}</div>
+        </section>
+        <h3 class="gl-label">분야</h3>
+        <div class="gh-cats">${glData.folders.map((f, n) => {
+          const L = all.filter(i => glData.terms[i].f === f.name);
+          return `<button type="button" class="gh-cat c${n % 5}" onclick="glGo({ p: 'folder', f: '${jsq(f.name)}' })"><span class="gl-ic c${n % 5}">${escH(f.icon || '📁')}</span><b>${escH(f.name)}</b><small><span>${L.length}개</span> · <span>외움 ${L.filter(glDone).length}</span></small><span class="gm-bar"><i style="width:${glPct(L)}%"></i></span></button>`;
+        }).join('')}</div>`;
+    }
+    function glFolderHtml(folder) {
+      const T = glData.terms, L = glList();
+      return `<p class="gl-sum"><span>${L.length}개</span> · <span>외움 ${L.filter(glDone).length}</span></p>
+        <div class="gl-group">${folder.subs.map(s => {
+          const D = L.filter(i => T[i].s === s), pct = glPct(D);
+          return `<button type="button" class="gl-nav" onclick="glOpenDeck('${jsq(folder.name)}','${jsq(s)}')"><span class="gl-ring sm" style="--p:${pct}%"><i>${D.length}</i></span><span class="gl-nav-m"><b>${escH(s)}</b><small><span>${D.length}개</span> · <span>외움 ${D.filter(glDone).length}</span></small></span><span class="gl-arrow">›</span></button>`;
+        }).join('')}</div>`;
+    }
+    function glListHtml() {
+      const x = glPos(), deck = x.k === 'deck', L = glSorted(glList());
+      const seg = (v, label) => `<button type="button" class="${glHide === v ? 'on' : ''}" aria-pressed="${glHide === v}" onclick="glSetHide('${v}')">${label}</button>`;
+      const chip = (v, label) => `<button type="button" class="gl-tab${glStat === v ? ' on' : ''}" aria-pressed="${glStat === v}" onclick="glSetStat('${v}')">${label}</button>`;
+      const opt = (v, label) => `<option value="${v}"${glSort === v ? ' selected' : ''}>${label}</option>`;
+      const empty = { star: '☆ 를 누른 용어가 여기에 모여요.', weak: '헷갈린 용어가 없어요.', done: '아직 외운 용어가 없어요.', deck: '이 조건에 맞는 용어가 없어요.' };
+      let next = null;
+      if (deck) { const all = []; glData.folders.forEach(f => f.subs.forEach(s => all.push([f.name, s]))); next = all[all.findIndex(a => a[0] === x.f && a[1] === x.s) + 1]; }
+      return `<div class="gl-seg" role="group" aria-label="가리기">${seg('', '모두 보기')}${seg('d', '뜻 가리기')}${seg('t', '용어 가리기')}</div>
+        <div class="gl-filter">${deck ? `${chip('all', '모두')}${chip('todo', '안 외움')}${chip('done', '외움')}` : ''}<select class="gl-sel" aria-label="정렬" onchange="glSetSort(this.value)">${opt('cat', '기본순')}${opt('abc', '가나다순')}${opt('shuf', '섞기')}</select></div>
+        ${L.length ? `<div class="gl-group gl-list${glHide ? ` hide-${glHide}` : ''}">${L.map(i => glItem(i, !deck)).join('')}</div>` : `<p class="gl-empty">${empty[x.k] || empty.deck}</p>`}
+        ${next ? `<button type="button" class="gl-next" onclick="glReset(); glSetPos({ p: 'list', k: 'deck', f: '${jsq(next[0])}', s: '${jsq(next[1])}' }); glRender(); window.scrollTo({ top: 0 })"><small>다음 묶음</small><b>${escH(next[1])}</b><span>›</span></button>` : ''}`;
+    }
+    function glRender() {
+      const body = document.getElementById('glBody'); if (!body) return;
+      const view = document.getElementById('view-glossary'), x = glPos(), q = glSearchValue();
+      const header = document.querySelector('header.sticky'); view.style.setProperty('--gl-top', (header ? header.offsetHeight : 0) + 'px');
+      if (glKey(x) !== glLast) { glLast = glKey(x); glStat = 'all'; glShown.clear(); glSheetIds = null; }
+      const folder = glData && x.p === 'folder' && glData.folders.find(f => f.name === x.f);
+      const titles = { deck: x.s, star: '즐겨찾기', weak: '헷갈린 것', done: '외운 것' };
+      const title = x.p === 'folder' ? x.f : x.p === 'list' ? titles[x.k] : '단어장';
+      const h = document.getElementById('glTitle'); if (h.dataset.ko !== title) { h.dataset.ko = title; h.textContent = title; }
+      view.classList.toggle('gl-deep', x.p !== 'home');
+      let dock = '';
+      if (!glData) body.innerHTML = `<p class="gl-empty">${glFailed ? '단어장을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.' : '단어장을 불러오는 중이에요…'}</p>`;
+      else if (q) {
+        const hits = glVisible();
+        body.innerHTML = hits.length ? `<p class="gl-sum">검색 결과 ${hits.length}개</p><div class="gl-group gl-list">${hits.map(i => glItem(i, true)).join('')}</div>` : '<p class="gl-empty">찾는 용어가 없어요. 다른 말로 검색해 보세요.</p>';
+      } else {
+        body.innerHTML = folder ? glFolderHtml(folder) : x.p === 'list' ? glListHtml() : glHomeHtml();
+        const n = x.p === 'home' ? 0 : glList().length;
+        if (n) dock = `<button type="button" class="gl-btn ghost" onclick="gmStart('quiz')"><span>퀴즈</span> <em>${Math.min(10, n)}</em></button><button type="button" class="gl-btn primary" onclick="gmStart('mix')"><span>카드 학습</span> <em>${Math.min(gmLimit(), n)}</em></button>`;
+      }
+      if (dock) glLayer('glDock').innerHTML = dock; else glDrop('glDock');
+      document.body.classList.toggle('gl-hasdock', !!dock);
+      if (glData && gmSess) gmRender(); else { glDrop('glStage'); }
+      glSheetRender();
+      if (glData && gmSess) document.body.classList.add('gl-lock');
     }
     // =====================================================
-    // 🧠 단어장 암기 모드: 용어(또는 뜻)를 가려 놓고 떠올린 뒤 '알아요 / 헷갈려요'로 스스로 채점한다.
-    //  - 헷갈리면 내일, 알면 3일 → 7일 → 14일 → 30일 뒤에 다시 나오고, 끝까지 알면 '외움'이 된다. (모르는 것만 모아 보기 가능)
-    //  - 용어별 상태는 semiCbtGloss 에 저장되어 로그인 동기화에 따라간다: b(단계) · d(다음 복습일) · m(외움) · n(횟수) · l(마지막 시각)
-    //  - 용어가 늘어나도 그대로 동작한다. 새 용어는 '새 용어'로 잡히고, 용어 이름이 바뀌면 새 용어로 취급된다.
+    // 🧠 단어장 암기: 카드(용어 또는 뜻을 가려 놓고 '알아요 / 헷갈려요'로 스스로 채점, 좌우로 밀어도 된다)와 4지선다 퀴즈.
+    //  - 헷갈리면 내일, 알면 3일 → 7일 → 14일 → 30일 뒤에 다시 나오고, 끝까지 알면 '외움'이 된다. (목록의 ✓ 로 직접 표시할 수도 있다)
+    //  - 용어별 상태는 semiCbtGloss 에 저장되어 로그인 동기화에 따라간다: t[이름] = b(단계) · d(다음 복습일) · m(외움) · n(횟수) · l(마지막 시각), s[이름] = v(즐겨찾기) · l, days[날짜] = 그날 본 단어 수
+    //  - 용어가 늘어나도 그대로 동작한다. 새 용어는 '새 용어'로 잡힌다. 용어 이름을 바꾸거나 나눌 때는 GL_SPLIT 에 적어야 기록이 이어진다.
     // =====================================================
-    const GM_KEY = 'semiCbtGloss', GM_DAYS = [1, 3, 7, 14, 30];
+    const GM_KEY = 'semiCbtGloss', GM_DAYS = [1, 3, 7, 14, 30], GL_VIEW = 'semiCbtGlView';
+    // 한 줄에 묶여 있던 옛 용어 → 나눈 용어 (예전 암기 기록을 새 이름으로 옮긴다)
+    const GL_SPLIT = {"건식·습식 산화":["건식 산화","습식 산화"],"이방성·등방성":["이방성","등방성"],"리던던시·리페어":["리던던시","리페어"],"소스·드레인":["소스","드레인"],"칩과 다이":["다이"],"팹리스·파운드리·IDM":["팹리스","파운드리","IDM"],"CPU·GPU":["CPU","GPU"],"n형·p형 반도체":["n형 반도체","p형 반도체"],"전도대·가전자대":["전도대","가전자대"],"순방향·역방향 바이어스":["순방향 바이어스","역방향 바이어스"],"포지티브·네거티브 PR":["포지티브 PR","네거티브 PR"],"FEOL·BEOL":["FEOL","BEOL"],"기생 저항·용량":["기생 저항","기생 용량"],"솔더볼·BGA":["솔더볼","BGA"],"WLP·팬아웃":["WLP","FOWLP"],"NMOS·PMOS":["NMOS","PMOS"],"선형·포화 영역":["선형 영역","포화 영역"],"Ion·Ioff":["Ion","Ioff"],"동적·정적 전력":["동적 전력","정적 전력"],"워드라인·비트라인":["워드라인","비트라인"],"MLC·TLC·QLC":["MLC","TLC","QLC"],"플로팅 게이트·전하 트랩":["플로팅 게이트","전하 트랩"],"블록·페이지":["블록","페이지"],"프로그램·소거":["프로그램","소거"],"대역폭·지연시간":["대역폭","지연시간"],"DDR·LPDDR":["DDR","LPDDR"],"NPU·AI 가속기":["NPU","AI 가속기"],"2.5D·3D 패키징":["2.5D 패키징","3D 패키징"],"SiP·SoC":["SiP","SoC"],"휘발성·비휘발성":["휘발성 메모리","비휘발성 메모리"]};
     let gmState = { t: {} }, gmSess = null, gmDir = 'td';
-    try { const sv = JSON.parse(localStorage.getItem(GM_KEY)); if (sv && sv.t && typeof sv.t === 'object') gmState = sv; } catch (e) {}
+    function gmMigrate(st) {
+      Object.keys(GL_SPLIT).forEach(old => ['t', 's'].forEach(k => {
+        const m = st[k]; if (!m || !m[old]) return;
+        GL_SPLIT[old].forEach(n => { if (!m[n]) m[n] = Object.assign({}, m[old]); });
+        delete m[old];
+      }));
+      return st;
+    }
+    try { const sv = JSON.parse(localStorage.getItem(GM_KEY)); if (sv && sv.t && typeof sv.t === 'object') gmState = gmMigrate(sv); } catch (e) {}
     try { if (localStorage.getItem('semiCbtGlossDir') === 'dt') gmDir = 'dt'; } catch (e) {}
+    try { const v = JSON.parse(localStorage.getItem(GL_VIEW)); if (v) { if (v.hide === 'd' || v.hide === 't') glHide = v.hide; if (v.sort === 'abc' || v.sort === 'shuf') glSort = v.sort; } } catch (e) {}
     const gmAddDays = (ds, k) => { const [y, m, d] = ds.split('-').map(Number); return dateStr(new Date(y, m - 1, d + k)); };
     function gmSave() { try { localStorage.setItem(GM_KEY, JSON.stringify(gmState)); } catch (e) {} }
     const gmSt = (i) => gmState.t[glData.terms[i].t];
-    function gmScope() { return glData.terms.map((t, i) => i).filter(i => { const t = glData.terms[i]; return !glFolder || (t.f === glFolder && (!glSub || t.s === glSub)); }); }
-    function gmCounts(idx) {
-      const today = dateStr(); const c = { total: idx.length, mastered: 0, fresh: 0, due: 0, weak: 0 };
-      idx.forEach(i => { const s = gmSt(i); if (!s) c.fresh++; else if (s.m) c.mastered++; else { if ((s.d || today) <= today) c.due++; if (s.b === 0) c.weak++; } });
-      return c;
-    }
+    const gmLimit = () => stGet().gmN > 0 ? stGet().gmN : (glPos().p === 'list' ? 40 : 20);   // 묶음 하나는 통째로, 넓은 범위는 20개씩
+    const gmShuf = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+    const gmIsDue = (i, today) => { const s = gmSt(i); return !!(s && !s.m && (s.d || today) <= today); };
+    const gmIsWeak = (i) => { const s = gmSt(i); return !!(s && !s.m && s.b === 0); };
     function gmPick(kind, idx) {
-      const today = dateStr(), shuf = (a) => a.sort(() => Math.random() - 0.5);
-      if (kind === 'new') return idx.filter(i => !gmSt(i)).slice(0, 10);
-      if (kind === 'due') return shuf(idx.filter(i => { const s = gmSt(i); return s && !s.m && (s.d || today) <= today; }).sort((a, b) => (gmSt(a).d || '').localeCompare(gmSt(b).d || '')).slice(0, 20));
-      if (kind === 'weak') return shuf(idx.filter(i => { const s = gmSt(i); return s && !s.m && s.b === 0; }).slice(0, 20));
-      return shuf(idx.slice()).slice(0, 20);
+      const today = dateStr();
+      const due = () => idx.filter(i => gmIsDue(i, today)).sort((a, b) => (gmSt(a).d || '').localeCompare(gmSt(b).d || '')).slice(0, 20);
+      const fresh = () => idx.filter(i => !gmSt(i)).slice(0, 10);
+      if (kind === 'today') return gmShuf(due()).concat(fresh());   // 복습 먼저, 그다음 새 용어
+      if (kind === 'weak') return gmShuf(idx.filter(gmIsWeak)).slice(0, 20);
+      if (kind === 'quiz') {
+        const first = gmShuf(due()), news = gmShuf(idx.filter(i => !gmSt(i))), rest = gmShuf(idx.slice());
+        return [...new Set(first.concat(news, rest))].slice(0, 10);
+      }
+      // 아직 못 외운 것부터 담고, 그 안에서 순서를 섞는다
+      return gmShuf(gmShuf(idx.slice()).sort((a, b) => glDone(a) - glDone(b)).slice(0, gmLimit()));
     }
-    const GM_LABEL = { due: '오늘 복습', new: '새 용어', weak: '모르는 것만', mix: '섞어서' };
+    const GM_LABEL = { today: '오늘 학습', weak: '헷갈린 것', mix: '카드 학습', quiz: '4지선다 퀴즈' };
     function gmStart(kind, list) {
       if (!glData) return;
-      list = list || gmPick(kind, gmScope()); if (!list.length) return;
-      gmSess = { kind, list, i: 0, flip: false, known: 0, missed: [], done: false };
-      glRender(); window.scrollTo({ top: 0 });
+      list = list || gmPick(kind, glList()); if (!list.length) return;
+      gmSess = { kind, list, i: 0, flip: false, known: 0, missed: [], done: false, pick: null, opts: null };
+      const x = glPos(); if (!x.study) glPush({ ...x, sheet: undefined, study: 1 });   // 뒤로가기를 누르면 학습만 끝난다
+      glRender();
     }
-    function gmExit() { gmSess = null; glRender(); window.scrollTo({ top: 0 }); }
-    function gmFlip() { if (!gmSess || gmSess.done || gmSess.flip) return; gmSess.flip = true; glRender(); }
+    function gmExit() { gmSess = null; if (glPos().study && prevNav()) history.back(); else { glSetPos({ ...glPos(), study: undefined }); glRender(); } }
+    function gmFlip() { if (!gmSess || gmSess.done || gmSess.flip || gmSess.kind === 'quiz') return; gmSess.flip = true; glRender(); }
     function gmSetDir(d) { gmDir = d; try { localStorage.setItem('semiCbtGlossDir', d); } catch (e) {} glRender(); }
-    function gmAnswer(known) {
-      const S = gmSess; if (!S || S.done || !S.flip) return;
-      const i = S.list[S.i], key = glData.terms[i].t, today = dateStr(), s = gmState.t[key] || (gmState.t[key] = { b: -1, d: null, m: 0, n: 0, l: 0 });
+    function gmGrade(i, known) {
+      const S = gmSess, key = glData.terms[i].t, today = dateStr(), s = gmState.t[key] || (gmState.t[key] = { b: -1, d: null, m: 0, n: 0, l: 0 });
       if (!known) { s.b = 0; s.d = gmAddDays(today, GM_DAYS[0]); s.m = 0; S.missed.push(i); }
       else {
         S.known++;
         if (s.b < 0 || s.b === 0) { s.b = 1; s.d = gmAddDays(today, GM_DAYS[1]); }              // 처음 알았거나, 헷갈렸다가 이번에 맞힘
         else if (!s.m && (s.d || today) <= today) { const nb = s.b + 1; if (nb >= GM_DAYS.length) { s.m = 1; s.b = GM_DAYS.length; s.d = null; } else { s.b = nb; s.d = gmAddDays(today, GM_DAYS[nb]); } }
       }
+      const D = gmState.days || (gmState.days = {});
+      if (!s.l || dateStr(new Date(s.l)) !== today) D[today] = (D[today] || 0) + 1;   // 하루에 본 단어 수 (같은 단어는 한 번)
+      Object.keys(D).sort().slice(0, -60).forEach(k => delete D[k]);
       s.n++; s.l = Date.now(); gmSave();
-      S.i++; S.flip = false; if (S.i >= S.list.length) S.done = true;
-      glRender(); window.scrollTo({ top: 0 });
     }
-    function gmCard() {
-      const idx = gmScope(), c = gmCounts(idx), scope = glSub ? glSub : glFolder ? glFolder : '전체', pct = c.total ? Math.round(c.mastered / c.total * 100) : 0;
-      const chip = (kind, n) => `<button type="button" class="gm-chip" ${n ? '' : 'disabled'} onclick="gmStart('${kind}')"><b>${GM_LABEL[kind]}</b><span>${n}</span></button>`;
-      return `<div class="gm-card"><div class="gm-h"><span class="gm-ic">🧠</span><div><div class="gm-t">암기 모드</div><div class="gm-s">${escH(scope)} 용어를 가려 놓고 떠올려 봐요</div></div></div>
-        <div class="gm-prog"><div class="gm-bar"><i style="width:${pct}%"></i></div><span>외운 용어 ${c.mastered}/${c.total}</span></div>
-        <div class="gm-chips">${chip('due', Math.min(20, c.due))}${chip('new', Math.min(10, c.fresh))}${chip('weak', Math.min(20, c.weak))}${chip('mix', Math.min(20, c.total))}</div></div>`;
+    function gmNext() {
+      const S = gmSess; if (!S || S.done) return;
+      S.i++; S.flip = false; S.pick = null; S.opts = null; if (S.i >= S.list.length) S.done = true;
+      glRender();
+    }
+    function gmAnswer(known) {
+      const S = gmSess; if (!S || S.done || !S.flip || S.kind === 'quiz') return;
+      gmGrade(S.list[S.i], known); gmNext();
+    }
+    // 보기 4개: 정답 + 같은 소분류 → 같은 폴더 → 전체 순서로 고른 헷갈릴 만한 용어
+    function gmOptions(i) {
+      const T = glData.terms, t = T[i], all = T.map((x, k) => k).filter(k => k !== i && glName(T[k]) !== glName(t));
+      const near = gmShuf(all.filter(k => T[k].f === t.f && T[k].s === t.s)), mid = gmShuf(all.filter(k => T[k].f === t.f && T[k].s !== t.s)), far = gmShuf(all.filter(k => T[k].f !== t.f));
+      return gmShuf([i].concat(near.concat(mid, far).slice(0, 3)));
+    }
+    // 뜻 안에 정답 이름이 들어 있으면 가린다
+    function gmMask(t) {
+      return [t.t, t.t_en, t.en, ...(t.a || [])].filter(x => x && x.length > 1).sort((a, b) => b.length - a.length)
+        .reduce((s, n) => s.replace(new RegExp((/^[A-Za-z]/.test(n) ? '\\b' : '') + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (/[A-Za-z]$/.test(n) ? '(?![A-Za-z])' : ''), 'gi'), '○○'), t.d);
+    }
+    function gmQuizPick(k) {
+      const S = gmSess; if (!S || S.done || S.kind !== 'quiz' || S.pick != null || !S.opts || S.opts[k] == null) return;
+      S.pick = S.opts[k]; gmGrade(S.list[S.i], S.pick === S.list[S.i]); glRender();
+      const n = document.getElementById('gmNext'); if (n) n.scrollIntoView({ block: 'nearest' });
+    }
+    function gmStarNow() {   // 카드를 다시 그리지 않고 별만 바꾼다
+      const S = gmSess; if (!S || S.done) return; const i = S.list[S.i]; glToggleStar(i);
+      const b = document.querySelector('#glStage .gl-star'); if (b) { b.textContent = glStarred(i) ? '★' : '☆'; b.setAttribute('aria-pressed', glStarred(i)); }
     }
     function gmRender() {
-      const body = document.getElementById('glBody'), S = gmSess, T = glData.terms;
+      const stage = glLayer('glStage'), S = gmSess, T = glData.terms;
+      const bar = (pct, count) => `<div class="gm-top"><button type="button" class="gm-x" onclick="gmExit()" aria-label="그만하기">✕</button><span class="gm-bar"><i style="width:${pct}%"></i></span><span>${count}</span></div>`;
+      const frame = (top, mid, foot) => { stage.innerHTML = `<div class="gm-in">${top}<div class="gm-mid">${mid}</div><div class="gm-foot">${foot}</div></div>`; };
       if (S.done) {
-        const n = S.list.length, miss = S.missed.map(i => T[i]);
-        body.innerHTML = `<div class="gm-top"><span>${GM_LABEL[S.kind]} 끝!</span><span class="gm-bar"><i style="width:100%"></i></span><button type="button" class="gm-x" onclick="gmExit()">닫기</button></div>
-          <div class="gm-res"><div class="big">${S.known} / ${n}</div><p>${miss.length ? `헷갈린 용어 ${miss.length}개는 내일 다시 나와요.` : '전부 알고 있었어요! 간격을 늘려서 다시 나와요.'}</p></div>
-          ${miss.length ? `<div class="gm-miss"><h4>헷갈린 용어</h4>${miss.map(t => `<div><b>${escH(t.t_en || t.t)}</b><span>${escH(t.d)}</span></div>`).join('')}</div><button type="button" class="gm-main" onclick="gmStart('weak', gmSess.missed.slice())">헷갈린 ${miss.length}개 바로 다시</button>` : ''}
-          <button type="button" class="gm-main ghost" onclick="gmExit()">단어장으로</button>`;
+        const n = S.list.length, miss = S.missed.map(i => T[i]), pct = Math.round(S.known / n * 100), A = gmActivity();
+        const first = !S.shown; S.shown = true;   // 같은 결과를 다시 그릴 때는 효과를 되풀이하지 않는다
+        const cu = v => `<b data-cu="${v}">${first ? 0 : v}</b>`;
+        const stat = (k, ic, v, label, d) => `<div class="${k}" style="--d:${d}s">${iconHTML(ic)}${cu(v)}<small>${label}</small></div>`;
+        frame(bar(100, `${n} / ${n}`),
+          `<div class="gm-res${first ? ' play' : ''}${miss.length ? '' : ' perfect'}">
+            <div class="gm-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="53"/>${pct ? `<circle class="fg" cx="60" cy="60" r="53" pathLength="100" style="--p:${pct}"/>` : ''}</svg>
+              <div class="gm-score">${cu(S.known)}<span>/ ${n}</span></div><i class="gm-badge">${iconHTML(miss.length ? 'check' : 'trophy')}</i></div>
+            <h4>${!miss.length ? '완벽해요!' : pct >= 70 ? '잘했어요!' : '수고했어요!'}</h4><small class="gm-kind">${GM_LABEL[S.kind]} 끝!</small>
+            <div class="gm-stats">${stat('ok', 'check', S.known, '맞힌 단어', .5)}${stat('no', 'help', miss.length, '다시 볼 단어', .62)}${stat('fire', 'flame', A.streak, '연속 학습일', .74)}</div>
+            <div class="gh-week" data-noi18n>${A.week.map(w => `<span class="${w.on ? 'on' : ''}${w.now ? ' now' : ''}"><i>${w.on ? '✓' : ''}</i><em>${w.name}</em></span>`).join('')}</div>
+            <p>${miss.length ? `헷갈린 용어 ${miss.length}개는 내일 다시 나와요.` : '전부 알고 있었어요! 간격을 늘려서 다시 나와요.'}</p></div>
+          ${miss.length ? `<div class="gm-miss"><h4>헷갈린 용어</h4>${miss.map(t => `<div><b>${escH(glName(t))}</b><span>${escH(t.d)}</span></div>`).join('')}</div>` : ''}`,
+          `${miss.length ? `<button type="button" class="gl-btn primary" onclick="gmStart('weak', gmSess.missed.slice())">헷갈린 ${miss.length}개 바로 다시</button>` : ''}<button type="button" class="gl-btn ${miss.length ? 'ghost' : 'primary'}" onclick="gmExit()">단어장으로</button>`);
+        if (first) { runCountUps(stage); if (pct >= 80) setTimeout(() => { if (gmSess === S) confetti(); }, 700); }
         return;
       }
-      const t = T[S.list[S.i]], th = t.th && allTheories.find(x => x.title === t.th), td = gmDir === 'td';
-      const front = td ? `<div class="gm-term">${escH(t.t_en || t.t)}</div>${t.en ? `<div class="gm-en">${escH(t.en)}</div>` : ''}` : `<div class="gm-hint" style="margin:0 0 .3rem">이 설명에 해당하는 용어는?</div><div class="gm-def">${escH(t.d)}</div>`;
-      const back = td ? `<div class="a">${escH(t.d)}</div>` : `<div class="a">${escH(t.t_en || t.t)}${t.en ? ` <span class="gm-en">${escH(t.en)}</span>` : ''}</div>`;
-      body.innerHTML = `<div class="gm-top"><span>${S.i + 1} / ${S.list.length}</span><span class="gm-bar"><i style="width:${S.i / S.list.length * 100}%"></i></span><button type="button" class="gm-x" onclick="gmExit()">그만하기</button></div>
-        <div class="gm-dir"><button type="button" class="${td ? 'on' : ''}" onclick="gmSetDir('td')">용어 → 뜻</button><button type="button" class="${td ? '' : 'on'}" onclick="gmSetDir('dt')">뜻 → 용어</button></div>
-        <button type="button" class="gm-face" onclick="gmFlip()" ${S.flip ? 'tabindex="-1"' : ''}><div class="gm-path">📂 ${escH(t.f)} › ${escH(t.s)}</div>${front}${S.flip ? '' : '<div class="gm-hint">머릿속으로 먼저 떠올려 보세요 · 눌러서 정답 보기</div>'}</button>
-        ${S.flip ? `<div class="gm-ans">${back}${t.e ? `<p class="gl-row"><b>쉽게</b>${escH(t.e)}</p>` : ''}${t.u ? `<p class="gl-row"><b>쓰이는 곳</b>${escH(t.u)}</p>` : ''}${th ? `<button type="button" class="gl-th" onclick="openTheory('${escH(th.id)}')">이론 보기 →</button>` : ''}</div>
-          <div class="gm-btns"><button type="button" class="no" onclick="gmAnswer(false)">🤔 헷갈려요</button><button type="button" class="ok" onclick="gmAnswer(true)">✅ 알아요</button></div>` : `<button type="button" class="gm-main" onclick="gmFlip()">정답 보기</button>`}`;
+      const i = S.list[S.i], t = T[i], quiz = S.kind === 'quiz', td = gmDir === 'td', star = glStarred(i);
+      const top = bar((S.i + 1) / S.list.length * 100, `${S.i + 1} / ${S.list.length}`);
+      const starBtn = `<button type="button" class="gl-star" onclick="gmStarNow()" aria-pressed="${star}" aria-label="즐겨찾기">${star ? '★' : '☆'}</button>`;
+      const more = `${t.e ? `<p class="gl-row"><b>쉽게</b>${escH(t.e)}</p>` : ''}${t.u ? `<p class="gl-row"><b>쓰이는 곳</b>${escH(t.u)}</p>` : ''}${glTheoryBtn(t)}`;
+      if (quiz) {
+        if (!S.opts) S.opts = gmOptions(i);
+        const picked = S.pick != null;
+        frame(top, `<div class="gm-dir"><span class="gm-hint">이 설명에 해당하는 용어는?</span>${starBtn}</div>
+          <div class="gm-face quiz"><div class="gm-def">${escH(picked ? t.d : gmMask(t))}</div></div>
+          <div class="gm-opts">${S.opts.map((k, n) => `<button type="button" class="${picked ? (k === i ? 'ok' : k === S.pick ? 'no' : 'off') : ''}" onclick="gmQuizPick(${n})" ${picked ? 'disabled' : ''}><i>${picked && k === i ? '✓' : picked && k === S.pick ? '✕' : n + 1}</i><span>${escH(glName(T[k]))}</span></button>`).join('')}</div>
+          ${picked ? `<div class="gm-ans">${more}</div>` : ''}`,
+          picked ? `<button type="button" class="gl-btn primary" id="gmNext" onclick="gmNext()">${S.i + 1 < S.list.length ? '다음 문제' : '결과 보기'}</button>` : '');
+        return;
+      }
+      // 카드 머리: 분야 아이콘·경로와 이 단어의 상태. 카드 색은 첫 화면의 분야 색과 같다
+      const n = glData.folders.findIndex(f => f.name === t.f), c = `c${Math.max(0, n) % 5}`;
+      const state = !gmSt(i) ? '처음 보는 단어' : gmIsWeak(i) ? '헷갈린 단어' : '복습';
+      const path = `<div class="gm-head"><span class="gl-ic ${c}">${escH((glData.folders[n] || {}).icon || '📁')}</span><span class="gm-path"><span>${escH(t.f)}</span><b>${escH(t.s)}</b></span><span class="gm-state">${state}</span></div>`;
+      const deck = S.i + 1 < S.list.length ? ' deck' : '';   // 남은 카드가 있으면 뒤에 겹쳐 보인다
+      const word = `<div class="gm-term">${escH(glName(t))}</div>${t.en ? `<div class="gm-en">${escH(t.en)}</div>` : ''}`;
+      const front = td ? word : `<div class="gm-hint">이 설명에 해당하는 용어는?</div><div class="gm-def">${escH(gmMask(t))}</div>`;
+      const face = S.flip
+        ? `<div class="gm-face card back ${c}${deck}">${path}${word}<div class="gm-def">${escH(t.d)}</div><div class="gm-more">${more}</div></div>`
+        : `<div class="gm-face card ${c}${deck}" role="button" tabindex="0" onclick="gmFlip()">${path}${front}<div class="gm-hint tap">눌러서 정답 보기</div></div>`;
+      frame(top, `<div class="gm-dir"><span class="gm-seg"><button type="button" class="${td ? 'on' : ''}" onclick="gmSetDir('td')">용어 → 뜻</button><button type="button" class="${td ? '' : 'on'}" onclick="gmSetDir('dt')">뜻 → 용어</button></span>${starBtn}</div><div id="gmSwipe">${face}</div>`,
+        S.flip ? `<p class="gm-swipehint">카드를 왼쪽으로 밀면 알아요, 오른쪽으로 밀면 헷갈려요</p><div class="gm-btns"><button type="button" class="no" onclick="gmAnswer(false)"><span>헷갈려요</span></button><button type="button" class="ok" onclick="gmAnswer(true)"><span>알아요</span></button></div>` : `<button type="button" class="gl-btn primary" onclick="gmFlip()">정답 보기</button>`);
     }
+    // 정답을 본 카드는 좌우로 밀어서 채점하고(세로로 움직이면 스크롤), 상세 창은 손잡이를 아래로 끌어 닫는다
+    (() => {
+      let st = null;
+      const reset = () => { if (st) { st.el.style.transform = ''; st.el.classList.remove('yes', 'nope'); st = null; } };
+      document.addEventListener('touchstart', (e) => {
+        st = null; if (e.touches.length !== 1 || !e.target.closest) return;
+        const card = e.target.closest('#gmSwipe'), grab = e.target.closest('#glSheet .gl-grab');
+        const el = card && gmSess && gmSess.flip ? card : grab ? grab.parentNode : null;
+        if (el) st = { el, down: !!grab, x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, on: false };
+      }, { passive: true });
+      document.addEventListener('touchmove', (e) => {
+        if (!st) return;
+        const dx = e.touches[0].clientX - st.x, dy = e.touches[0].clientY - st.y;
+        if (st.down) { st.d = Math.max(0, dy); st.on = true; st.el.style.transform = `translateY(${st.d}px)`; return; }
+        if (!st.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { st = null; return; } if (Math.abs(dx) < 12) return; st.on = true; }
+        st.d = dx; st.el.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; st.el.classList.toggle('yes', dx < -70); st.el.classList.toggle('nope', dx > 70);
+      }, { passive: true });
+      document.addEventListener('touchend', () => {
+        if (!st) return; const { d, on, down } = st; reset(); if (!on) return;
+        if (down) { if (d > 80) glCloseSheet(); } else if (Math.abs(d) > 70) gmAnswer(d < 0);
+      });
+      document.addEventListener('touchcancel', reset);
+    })();
     document.addEventListener('keydown', (e) => {
-      if (currentViewId !== 'view-glossary' || !gmSess || gmSess.done || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+      if (currentViewId !== 'view-glossary' || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+      const onButton = (e.key === ' ' || e.key === 'Enter') && e.target && e.target.tagName === 'BUTTON';
+      if (!gmSess) {
+        if (glPos().sheet == null) return;
+        if (e.key === 'Escape') glCloseSheet(); else if (e.key === 'ArrowLeft') glStep(-1); else if (e.key === 'ArrowRight') glStep(1);
+        return;
+      }
+      if (e.key === 'Escape') { gmExit(); return; }
+      if (gmSess.done || onButton) return;
+      if (gmSess.kind === 'quiz') {
+        if (gmSess.pick == null) { if (/^[1-4]$/.test(e.key)) gmQuizPick(+e.key - 1); }
+        else if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); gmNext(); }
+        return;
+      }
       if (!gmSess.flip) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); gmFlip(); } return; }
-      if (e.key === 'ArrowLeft' || e.key === '1') gmAnswer(false); else if (e.key === 'ArrowRight' || e.key === '2') gmAnswer(true);
+      if (e.key === 'ArrowLeft' || e.key === '1') gmAnswer(true); else if (e.key === 'ArrowRight' || e.key === '2') gmAnswer(false);
     });
-    function glRender() {
-      const body = document.getElementById('glBody'); if (!body) return;
-      document.getElementById('view-glossary').classList.toggle('gm-on', !!gmSess);
-      if (glData && gmSess) return gmRender();
-      if (!glData) { body.innerHTML = `<p class="gl-empty">${glFailed ? '단어장을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.' : '단어장을 불러오는 중이에요…'}</p>`; return; }
-      const q = document.getElementById('glSearch').value.trim().toLowerCase();
-      if (q) {
-        const hits = glData.terms.map((t, i) => ({ t, i })).filter(({ t }) => (t.t + ' ' + (t.t_en || '') + ' ' + (t.en || '') + ' ' + t.d).toLowerCase().includes(q));
-        body.innerHTML = hits.length ? `<p class="gl-count">검색 결과 ${hits.length}개</p>` + hits.map(({ t, i }) => glCard(t, i, true, false)).join('') : '<p class="gl-empty">찾는 용어가 없어요. 다른 말로 검색해 보세요.</p>';
-        return;
-      }
-      if (glSub) {
-        const list = glData.terms.map((t, i) => ({ t, i })).filter(({ t }) => t.f === glFolder && t.s === glSub);
-        body.innerHTML = `<div class="gl-crumb"><button type="button" onclick="glHome()">단어장</button>›<span>${escH(glFolder)}</span>›<b>${escH(glSub)}</b></div><p class="gl-count">용어 ${list.length}개 · 눌러서 펼쳐 보세요</p>` + gmCard() + list.map(({ t, i }) => glCard(t, i, false, i === glFocus)).join('');
-        return;
-      }
-      body.innerHTML = gmCard() + glData.folders.map(f => `<section class="gl-folder"><div class="gl-fh"><span class="gl-fi">${escH(f.icon || '📁')}</span><div><div class="gl-fn">${escH(f.name)}</div><div class="gl-fs">${escH(f.desc || '')}</div></div></div>
-        <div class="gl-subs">${f.subs.map(s => `<button type="button" class="gl-sub" onclick="glOpenSub('${jsq(f.name)}','${jsq(s)}')"><span>📂 ${escH(s)}</span><i>${glData.terms.filter(t => t.f === f.name && t.s === s).length}</i></button>`).join('')}</div></section>`).join('');
-    }
-
     let fjRz = null; window.addEventListener('resize', () => { clearTimeout(fjRz); fjRz = setTimeout(() => { if (currentViewId === 'view-flow') fjLockH(); }, 150); });
     document.addEventListener('keydown', (e) => {
       if (currentViewId !== 'view-flow' || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
@@ -18662,5 +23467,5 @@ ${skyHTML}
     document.getElementById('view-subjects').classList.add('max-w-4xl', 'mx-auto');
     renderResumeBanner(); updateHeaderChip();
     initApp();
-    setTimeout(onbMaybe, 1500);   // 첫 화면 온보딩 팝업
+    onbMaybe();   // 첫 화면 온보딩 팝업: 첫 화면이 비친 뒤가 아니라 바로 띄운다 (통계 숫자는 자료가 오면 gdLate 가 채운다)
   
