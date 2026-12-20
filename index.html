@@ -726,6 +726,14 @@
     html.dark .tk-dp i { background: rgba(255,255,255,.14); } html.dark .tk-dp.k1 i:nth-child(-n+1) { background: #4ade80; } html.dark .tk-dp.k2 i:nth-child(-n+2) { background: #fb923c; } html.dark .tk-dp.k3 i { background: #ea580c; }
     html.dark .tk-pr.k1 { color: #6ee7b7; background: rgba(74,222,128,.12); } html.dark .tk-pr.k2 { color: #fdba74; background: rgba(251,146,60,.14); } html.dark .tk-pr.k3 { color: #fed7aa; background: rgba(234,88,12,.4); }
     .tk-pr[hidden] { display: none; }
+    .tk-strip { margin: 0 0 1.1rem; padding: .85rem 1rem; border-radius: 1rem; border: 1px solid #e2e8f0; background: #fff; } html.dark .tk-strip { background: #0f1729; border-color: rgba(255,255,255,.1); }
+    .tks-lead { margin: 0 0 .6rem; font-size: 13px; font-weight: 700; line-height: 1.45; color: #334155; word-break: keep-all; } html.dark .tks-lead { color: #e2e8f0; }
+    .tks-pr { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+    @media (min-width: 720px) { .tks-pr { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .tks-pr li { display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding: .45rem .65rem; border-radius: .7rem; background: #f8fafc; font-size: 12px; color: #64748b; word-break: keep-all; } html.dark .tks-pr li { background: rgba(255,255,255,.05); color: #a8b3c7; }
+    .tks-pr b { display: inline-flex; align-items: center; gap: .2rem; flex: none; font-size: 13px; font-weight: 800; color: #c2410c; } html.dark .tks-pr b { color: #fdba74; } .tks-pr b .ic { width: 14px; height: 14px; }
+    .tks-ft { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem .8rem; margin-top: .65rem; font-size: 12px; color: #64748b; } html.dark .tks-ft { color: #a8b3c7; }
+    .tks-ft button { font-size: 12px; font-weight: 800; color: #4f46e5; } .tks-ft button:hover { text-decoration: underline; } html.dark .tks-ft button { color: #67e8f9; }
     .adv-it:has(.pm-lk.on, .pm-lk.free) .tk-pr, .ex-it:has(.pm-lk.on, .pm-lk.free) .tk-meta { display: none; }   /* 이미 해금했거나 무료 맛보기인 글·체험에는 해금 가격을 보여주지 않는다 */
     .ex-it, .adv-it { flex-wrap: wrap; } .ex-it .ex-tx, .adv-it .adv-tx { min-width: 9.5rem; }   /* 좁은 화면에서는 막대·가격 칩이 글 아래 줄로 내려간다 */
     @media (max-width: 640px) { .ex-it .tk-meta { margin-left: 3.3rem; } .adv-it .tk-meta { margin-left: 4.2rem; } }
@@ -2260,7 +2268,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <button type="button" class="am-it am-green" onclick="navTo('view-careers')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zM9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg></span><span class="am-tx"><b>직무 지도</b><small>직무별로 하는 일을 알아봐요</small></span></button>
           <button type="button" class="am-it am-indigo" onclick="navTo('view-roadmap')"><span class="am-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 18h5l4-4h5"/><circle cx="5" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="19" cy="6" r="1.4"/><circle cx="19" cy="14" r="1.4"/><circle cx="5" cy="18" r="1.4"/></svg></span><span class="am-tx"><b>전공 로드맵</b><small>내 전공이 쓰이는 곳을 눌러 봐요</small></span></button>
         </div>
-        <button type="button" class="jf-entry jf-home" onclick="navTo('view-experience')"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v5a3 3 0 01-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 01-3-3zM8 11.5h.01M16 11.5h.01"/></svg><span><b>직무 체험</b><small>알람 대응·장비 조작을 직접 해 보며 현장 일을 미리 겪어 봐요</small></span><i aria-hidden="true">›</i></button>
+        <button type="button" class="jf-entry jf-home" onclick="navTo('view-experience')"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v5a3 3 0 01-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 01-3-3zM8 11.5h.01M16 11.5h.01"/></svg><span><b>직무 체험</b><small>알람 대응·장비 조작을 직접 해 보며 현장 일을 미리 겪어 봐요</small><span class="tk-pr k1" style="margin-top:.4rem">무료 맛보기 포함</span></span><i aria-hidden="true">›</i></button>
         <div class="am-hd" style="margin-top:1.4rem"><h3 class="text-lg font-bold text-slate-900 dark:text-white">점검하기</h3></div>
         <p class="am-note">틀린 문제와 내 기록</p>
         <div id="appMenu" class="am-grid">
@@ -2601,8 +2609,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-5">
         <p class="eyebrow mb-1.5">JOB EXPERIENCE</p>
         <h2 class="page-title text-slate-900 dark:text-white">직무 체험</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5" style="word-break:keep-all">현장·분석·설계 직무를 직접 해 보고, 공정 장비를 조작해 현장을 경험해 보세요. 일부는 무료 맛보기고, 나머지는 토큰으로 열어요. 토큰은 매일 학습하고 출석하면 무료로 모을 수 있어요.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5" style="word-break:keep-all">현장·분석·설계 직무를 직접 해 보고, 공정 장비를 조작해 현장을 경험해 보세요.</p>
       </div>
+      <div id="tkStrip" class="tk-strip" data-nosnippet></div>
       <div class="grid grid-cols-1 gap-3">
         <button onclick="navTo('view-equip')" class="feature-card w-full text-left bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex items-center gap-4">
           <span class="w-11 h-11 shrink-0 rounded-xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-100 dark:border-cyan-500/20 flex items-center justify-center lab-mono" aria-hidden="true">LAB</span>
@@ -2893,7 +2902,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="site.js?v=36"></script>
+  <script src="site.js?v=37"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
