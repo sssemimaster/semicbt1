@@ -3868,6 +3868,381 @@
       pvdL(`M${mx} ${my} L${px} ${py}`, { so: .45, sw: 1 }) + `<circle cx="${px}" cy="${py}" r="2" fill="currentColor" opacity=".7"/>` + pvdNum(mx, my, n, c)
       + lines.map((t, i) => pvdTx(tx, ty + i * 12, t, { a, st: 'font-size:10.5px;font-weight:600;opacity:.95' })).join(''));
 
+    // ===== 기초 이론 보강용 소자 그림 (PN 접합·MOS 커패시터·MOSFET·문턱 전압) =====
+    // 장비 가이드(pvd-*)와 같은 방식: 그라디언트 영역 + 번호/직접 표기 + 상태별 강조
+    const devDefs = (p) => `<defs>
+      <linearGradient id="${p}P" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f87171" stop-opacity=".32"/><stop offset="1" stop-color="#f87171" stop-opacity=".12"/></linearGradient>
+      <linearGradient id="${p}N" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60a5fa" stop-opacity=".12"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".34"/></linearGradient>
+      <linearGradient id="${p}Mt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8" stop-opacity=".55"/><stop offset=".45" stop-color="#e2e8f0" stop-opacity=".5"/><stop offset="1" stop-color="#94a3b8" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="${p}Ox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4b5fd" stop-opacity=".55"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".35"/></linearGradient>
+      <linearGradient id="${p}Dp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a3a3" stop-opacity=".38"/><stop offset="1" stop-color="#a3a3a3" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="${p}Ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".95"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".35"/></linearGradient>
+    </defs>`;
+    // 라벨 글자 줄이기(fitDiagramLabels)를 건너뛴다: 이 그림의 글자는 상자 크기에 맞춰 직접 배치했다
+    const devTx = (x, y, t, o = {}) => pvdTx(x, y, t, o).replace('<text ', '<text data-fit-done="1" ');
+    const devE = (x, y, r = 3.4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#60a5fa"/>`;
+    const devH = (x, y, r = 3.4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#f87171" stroke-width="1.6"/>`;
+    const devB = (x, y, t) => `<text class="dg-t dg-lb" x="${x}" y="${y}" text-anchor="middle" style="font-size:11px;font-weight:800">${t}</text>`;
+    const devAx = (x1, y1, x2, y2, c = 'currentColor', o = .75) => { // 선 + 화살촉(색 지정)
+      const a = Math.atan2(y2 - y1, x2 - x1), h = 6.5, p = (t) => `${(x2 - h * Math.cos(a + t)).toFixed(1)},${(y2 - h * Math.sin(a + t)).toFixed(1)}`;
+      return `<path d="M${x1} ${y1} L${x2} ${y2}" style="fill:none;stroke:${c};stroke-width:1.5;stroke-opacity:${o};stroke-linecap:round"/><path d="M${x2} ${y2} L${p(.45)} L${p(-.45)} Z" fill="${c}" fill-opacity="${o}"/>`;
+    };
+
+    Object.assign(DIAGRAMS, {
+      // ---------- PN 접합: 단면 + 에너지 밴드 + I–V ----------
+      'pn-bands': {
+        title: 'PN 접합: 단면, 에너지 밴드, 전류',
+        wide: true,
+        states: [
+          { id: 'eq', label: '① 평형 (V = 0)', wd: 26, V: 0, desc: '접합이 만들어지는 순간 p쪽 정공과 n쪽 전자가 농도 차이로 서로 건너가 만나 사라진다. 이온화된 도펀트(p쪽 −, n쪽 +)만 남은 공핍층이 생기고, 이 이온들이 만드는 내부 전계(E)가 확산을 막는다. 확산 전류와 전계가 끄는 드리프트 전류가 정확히 맞서 순 전류는 0이다. 에너지 밴드로 보면 페르미 준위가 전체에서 한 줄로 평평하고, p쪽 밴드가 n쪽보다 qV_bi만큼 높다. 이 높이 차이가 전자·정공이 넘어야 할 내장 장벽이다.' },
+          { id: 'fwd', label: '② 순방향 (p쪽 +)', wd: 14, V: 1, desc: 'p쪽에 +, n쪽에 −를 걸면 외부 전압이 내부 전계와 반대로 작용해 장벽이 q(V_bi − V)로 낮아지고 공핍층도 좁아진다. 장벽을 넘을 수 있는 전자와 정공의 수가 e^(qV/kT)배로 늘어, 전압이 조금만 올라가도 전류가 지수적으로 커진다. 에너지 밴드에서는 두 쪽의 페르미 준위가 qV만큼 갈라진다. 넘어간 캐리어는 반대편에서 소수 캐리어가 되어 확산하다가 재결합한다.' },
+          { id: 'rev', label: '③ 역방향 (p쪽 −)', wd: 44, V: -1, desc: 'p쪽에 −, n쪽에 +를 걸면 외부 전압이 내부 전계를 도와 장벽이 q(V_bi + |V|)로 높아지고 공핍층이 넓어진다. 다수 캐리어는 높아진 장벽을 넘지 못한다. 흐르는 것은 공핍층 가장자리에서 열로 생겨 전계에 쓸려 내려가는 소수 캐리어뿐이어서, 전류는 전압과 거의 무관한 아주 작은 포화 전류 −I_s이다. 공핍층이 넓어졌다는 것은 접합 용량이 줄었다는 뜻이기도 하다.' },
+          { id: 'iv', label: '④ I–V 곡선', desc: '세 상태를 한 곡선 위에 놓으면 다이오드의 성질이 보인다. 이상적인 식 I = I_s(e^(qV/kT) − 1)에서 정방향은 지수로 커지고(상온 kT/q ≈ 26 mV이므로 약 60 mV마다 전류가 10배), 역방향은 −I_s에서 평평하다. 실리콘에서 전류가 눈에 띄게 흐르기 시작하는 순방향 전압(무릎)은 보통 0.6~0.7 V 근처다. 역방향 전압을 계속 키우면 어느 지점(V_BR)에서 항복이 일어나 전류가 급증한다.' },
+        ],
+        svg(s) {
+          const p = 'pnb';
+          let o = devDefs(p);
+          if (s.id === 'iv') {
+            const x0 = 170, y0 = 180;
+            const pts = []; for (let i = 0; i <= 40; i++) { const v = i / 40, cur = (Math.exp(v / .17) - 1) / (Math.exp(1 / .17) - 1); pts.push(`${(x0 + v * 175).toFixed(1)},${(y0 - cur * 150).toFixed(1)}`); }
+            o += pvdL(`M44 ${y0} H372`, { so: .55 }) + pvdL(`M${x0} 36 V330`, { so: .55 });
+            o += `<path d="M${x0 - 4} 40 l4 -8 l4 8" fill="currentColor" opacity=".6"/><path d="M366 ${y0 - 4} l8 4 l-8 4" fill="currentColor" opacity=".6"/>`;
+            o += devTx(372, y0 + 16, 'V (p쪽 기준)', { a: 'end', st: 'font-size:10.5px;opacity:.8' }) + devTx(x0 + 8, 44, 'I', { st: 'font-size:12px;font-weight:700' });
+            o += pvdL(`M${x0} ${y0} L${pts.join(' L')}`, { c: '#10b981', sw: 2.6, so: .95 });
+            o += pvdL(`M${x0} ${y0 + 7} H104 Q92 ${y0 + 7} 90 ${y0 + 30} L87 ${y0 + 120}`, { c: '#f87171', sw: 2.6, so: .95 });
+            // 점 표시
+            const dot = (x, y, n, c) => `<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#0b1220" stroke-width="1"/>` + devTx(x + (n === '③' ? -9 : 9), y - 8, n, { a: n === '③' ? 'end' : 'start', st: 'font-size:12px;font-weight:800;opacity:1' });
+            o += dot(x0, y0, '①', '#94a3b8') + dot(x0 + 128, y0 - 150 * ((Math.exp(128 / 175 / .17) - 1) / (Math.exp(1 / .17) - 1)), '②', '#10b981') + dot(130, y0 + 7, '③', '#f87171');
+            o += pvdL(`M${x0 + 118} ${y0 + 6} V${y0 - 6}`, { so: 0 });
+            o += devTx(x0 + 106, y0 + 26, '무릎 ≈ 0.6–0.7 V (Si)', { a: 'middle', st: 'font-size:10.5px;font-weight:600' }) + pvdL(`M${x0 + 106} ${y0 + 15} V${y0 + 4}`, { so: .45, sw: 1 });
+            o += devTx(x0 + 8, y0 + 56, 'I = I_s (e^(qV/kT) − 1)', { st: 'font-size:12px;font-weight:700;fill:#10b981;opacity:1' });
+            o += devTx(x0 + 8, y0 + 72, '지수 증가: 상온에서 약 60 mV마다 10배', { st: 'font-size:10.5px;opacity:.85' });
+            o += devTx(120, y0 - 24, '역방향 포화 전류 −I_s', { a: 'middle', st: 'font-size:10.5px;fill:#f87171;opacity:1;font-weight:600' }) + pvdL(`M120 ${y0 - 14} V${y0 + 4}`, { c: '#f87171', so: .55, sw: 1 });
+            o += devTx(84, y0 + 138, '항복 V_BR', { a: 'start', st: 'font-size:10.5px;fill:#f87171;opacity:1;font-weight:600' });
+            o += devTx(200, 346, '순방향은 켜짐, 역방향은 거의 꺼짐 — 한 방향만 통과시키는 스위치', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' });
+            return dgSvg('PN 접합 I–V 곡선', o, '0 0 400 358');
+          }
+          const wd = s.wd, V = s.V, L = 200 - wd, R = 200 + wd;
+          const yn = 232; // 장벽 높이(px): 평형 44, 순방향 20, 역방향 68
+          const barrier = V === 0 ? 44 : V > 0 ? 20 : 68, yp = yn - barrier, gap = 70;
+          // ===== 위: 회로 =====
+          const lblPlus = V > 0 ? ['+', '−'] : ['−', '+'];
+          if (V === 0) o += pvdL('M36 50 V22 H364 V50', { sw: 1.6 }) + devTx(200, 17, 'V = 0 (단락)', { a: 'middle', st: 'font-size:10.5px;opacity:.85' });
+          else o += pvdL('M36 50 V22 H188 M212 22 H364 V50', { sw: 1.6 })
+            + pvdL('M188 12 V32', { sw: 2.6, so: .95 }) + pvdL('M200 17 V27', { sw: 3.4, so: .95 }) + pvdL('M212 12 V32', { sw: 2.6, so: .95, so2: 0 })
+            + devTx(178, 14, lblPlus[0], { a: 'end', st: 'font-size:13px;font-weight:800;fill:var(--badge-fg);opacity:1' }) + devTx(222, 14, lblPlus[1], { a: 'start', st: 'font-size:13px;font-weight:800;fill:var(--badge-fg);opacity:1' });
+          // ===== 단면 =====
+          o += pvdR(30, 50, 10, 60, `url(#${p}Mt)`) + pvdR(360, 50, 10, 60, `url(#${p}Mt)`);
+          o += pvdR(40, 50, 160, 60, `url(#${p}P)`) + pvdR(200, 50, 160, 60, `url(#${p}N)`);
+          o += `<rect x="${L}" y="50" width="${2 * wd}" height="60" style="fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-opacity:.55;stroke-width:1.2;stroke-dasharray:4 3"/>`;
+          o += devTx(70, 44, 'p형', { a: 'middle', st: 'font-size:11px;font-weight:700;opacity:.95' }) + devTx(330, 44, 'n형', { a: 'middle', st: 'font-size:11px;font-weight:700;opacity:.95' });
+          const cols = Math.max(1, Math.round(wd / 12));
+          for (let c = 0; c < cols; c++) for (let r = 0; r < 3; r++) {
+            const dx = (c + .5) * (wd / cols), y = 68 + r * 17;
+            o += `<text class="dg-t" x="${200 - dx}" y="${y + 4}" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#f87171">−</text><text class="dg-t" x="${200 + dx}" y="${y + 4}" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#60a5fa">+</text>`;
+          }
+          const hx = [52, 80, 108, 136, 164], ex = [236, 264, 292, 320, 348];
+          hx.forEach((x, i) => { if (x < L - 6) o += devH(x, 64 + (i % 3) * 18); });
+          ex.forEach((x, i) => { if (x > R + 6) o += devE(x, 64 + ((i + 1) % 3) * 18); });
+          // 확산/흐름 표시
+          if (V > 0) {
+            o += devAx(176, 88, 224, 88, '#f87171', .9) + devAx(224, 100, 176, 100, '#60a5fa', .9);
+          }
+          o += devAx(R - 3 + (V < 0 ? 0 : 0), 124, L + 3, 124, 'var(--hl-accent)', .95) + devTx(R + 8, 128, 'E', { a: 'start', st: 'font-size:12px;font-weight:800;fill:var(--hl-accent);opacity:1' });
+          o += pvdL(`M${L} 114 V119 M${R} 114 V119 M${L} 116.5 H${R}`, { so: .5, sw: 1 });
+          o += devTx(L - 4, 126, '공핍층 W', { a: 'end', st: 'font-size:10.5px;font-weight:600' });
+          // ===== 아래: 에너지 밴드 =====
+          const ec = (a, b, x0, x1) => `M${x0} ${a} H${L} Q${200 - wd / 2 + 0} ${a} 200 ${(a + b) / 2} Q${200 + wd / 2} ${b} ${R} ${b} H${x1}`;
+          const ecP = yp, ecN = yn, evP = yp + gap, evN = yn + gap;
+          o += pvdL(ec(ecP, ecN, 40, 360), { c: 'var(--hl-accent)', sw: 2.4, so: 1 }) + pvdL(ec(evP, evN, 40, 360), { sw: 2.4, so: .85 });
+          o += devTx(34, ecP - 6, 'E_C', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:var(--hl-accent);opacity:1' }) + devTx(34, evP + 14, 'E_V', { a: 'start', st: 'font-size:10.5px;font-weight:800;opacity:.95' });
+          o += `<path d="M44 ${ecP + 3} V${evP - 3}" style="stroke:currentColor;stroke-opacity:.35;stroke-width:1;stroke-dasharray:2 3"/>`;
+          if (V === 0) {
+            const ef = ecN + 12; // 평형 페르미 준위
+            o += pvdL(`M40 ${ef} H360`, { c: '#10b981', dash: '5 4', sw: 1.6, so: .95 }) + devTx(368, ef + 4, 'E_F', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:#10b981;opacity:1' });
+          } else {
+            const fn = ecN + 12, fp = fn + (V > 0 ? 26 : -24); // 준위가 qV만큼 벌어짐
+            o += pvdL(`M40 ${fp} H200`, { c: '#10b981', dash: '5 4', sw: 1.6, so: .95 }) + pvdL(`M200 ${fn} H360`, { c: '#10b981', dash: '5 4', sw: 1.6, so: .95 });
+            o += devTx(46, fp - 4, 'E_Fp', { a: 'start', st: 'font-size:10px;font-weight:800;fill:#10b981;opacity:1' }) + devTx(356, fn + 12, 'E_Fn', { a: 'end', st: 'font-size:10px;font-weight:800;fill:#10b981;opacity:1' });
+            o += devAx(372, Math.min(fp, fn), 372, Math.max(fp, fn) , '#10b981', .0) + pvdL(`M366 ${fn} H378 M366 ${fp} H378 M372 ${fn} V${fp}`, { c: '#10b981', so: .9, sw: 1.3 }) + devTx(372, Math.max(fn, fp) + 14, 'qV', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:#10b981;opacity:1' });
+          }
+          // 장벽 표시
+          o += `<path d="M${L - 18} ${ecN} H${L}" style="stroke:currentColor;stroke-opacity:.45;stroke-width:1;stroke-dasharray:2 3"/>` + devAx(L - 12, ecP + 2, L - 12, ecN - 2, 'var(--hl-accent)', .95) + devAx(L - 12, ecN - 2, L - 12, ecP + 2, 'var(--hl-accent)', .95);
+          o += devTx(L - 18, (ecP + ecN) / 2 + 4, V === 0 ? 'qV_bi' : V > 0 ? 'q(V_bi − V)' : 'q(V_bi + |V|)', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:var(--hl-accent);opacity:1' });
+          // 캐리어 (전도대의 전자, 가전자대의 정공)
+          [250, 290, 330].forEach(x => o += devE(x, ecN - 7)); [70, 110, 150].forEach(x => o += devH(x, evP + 8));
+          if (V > 0) {
+            o += `<path class="dg-flow" d="M262 ${ecN - 15} C226 ${ecN - 15} 214 ${ecP - 15} 170 ${ecP - 15}" style="stroke:#60a5fa"/>` + `<path class="dg-flow" d="M138 ${evP + 15} C176 ${evP + 15} 186 ${evN + 15} 238 ${evN + 15}" style="stroke:#f87171"/>`;
+            o += devTx(170, ecP - 22, '전자가 장벽을 넘음', { a: 'middle', st: 'font-size:10px;font-weight:600;fill:#60a5fa;opacity:1' }) + devTx(262, evN + 28, '정공이 장벽을 넘음', { a: 'middle', st: 'font-size:10px;font-weight:600;fill:#f87171;opacity:1' });
+          } else if (V < 0) {
+            o += devTx(312, ecN - 26, '✕ 장벽이 높아 막힘', { a: 'middle', st: 'font-size:10px;font-weight:700;fill:#ef4444;opacity:1' });
+            o += `<path class="dg-flow" d="M150 ${ecP - 11} C190 ${ecP - 11} 200 ${ecN - 11} 244 ${ecN - 11}" style="stroke:#60a5fa"/>` + devTx(100, ecP - 20, '소수 캐리어(열 생성)만 내려감', { a: 'start', st: 'font-size:10px;font-weight:600;fill:#60a5fa;opacity:1' });
+          } else {
+            o += devTx(300, ecN + 42, '확산 ⇄ 드리프트 균형', { a: 'middle', st: 'font-size:10px;font-weight:600;opacity:.95' });
+          }
+          const cur = { eq: '순 전류 = 0 (확산과 드리프트가 상쇄)', fwd: '순방향: 장벽 ↓ → 전류 지수 증가', rev: '역방향: 장벽 ↑ → 전류 ≈ −I_s (아주 작음)' }[s.id];
+          o += devTx(200, 350, cur, { a: 'middle', st: 'font-size:11px;font-weight:700;fill:var(--badge-fg);opacity:1' });
+          return dgSvg('PN 접합: ' + s.label, o, '0 0 400 358');
+        }
+      },
+    });
+    Object.assign(DIAGRAMS, {
+      // ---------- MOS 커패시터: 단면 + 에너지 밴드 + C–V ----------
+      'mos-bands': {
+        title: 'MOS 커패시터: 전하, 에너지 밴드, C–V (p형 기판)',
+        wide: true,
+        states: [
+          { id: 'acc', label: '① 축적 (V_G < 0)', Vg: -26, ps: -12, W: 26, desc: '게이트에 음전압을 걸면 p형 기판의 다수 캐리어인 정공이 산화막 계면으로 끌려와 쌓인다. 에너지 밴드는 표면에서 위로 휘어 E_V가 페르미 준위에 가까워지고(그래서 표면의 정공 농도가 늘어난다), 계면에 모인 전하가 곧 축전기의 아래판이다. 전하가 산화막 바로 옆에 있으므로 두 판 사이 거리는 산화막 두께뿐이고, 용량은 C = C_ox로 가장 크다.' },
+          { id: 'fb', label: '② 플랫밴드 (V_G = V_FB)', Vg: 0, ps: 0, W: 0, desc: '밴드가 표면까지 평평해져 기판에 전하 쏠림이 없는 상태이다. 이 순간의 게이트 전압을 플랫밴드 전압 V_FB라고 한다. 게이트와 실리콘의 일함수가 같고 산화막에 전하가 없는 이상적인 경우에는 V_FB = 0이고, 실제로는 일함수 차이(Φ_MS)와 산화막 속 고정 전하 때문에 0이 아니다. C–V 곡선에서 이 점을 찾아 산화막 전하를 가늠한다.' },
+          { id: 'dep', label: '③ 공핍 (0 < V_G < V_T)', Vg: 38, ps: 22, W: 70, desc: '게이트에 양전압을 걸면 정공이 계면에서 밀려나고 이온화된 억셉터(−)만 남은 공핍층이 생긴다. 밴드는 표면에서 아래로 휘고, 휜 정도가 표면 전위 ψ_s이다. 게이트의 +전하는 공핍층의 −전하가 맞받는다. 공핍층이 산화막 뒤에 직렬로 하나 더 놓인 용량이 되므로 전체 용량이 줄어든다. 공핍층 폭은 W = √(2ε_s ψ_s / qN_A)이다.' },
+          { id: 'inv', label: '④ 반전 (V_G ≥ V_T)', Vg: 76, ps: 42, W: 84, desc: '표면 전위가 ψ_s = 2φ_F에 이르면 표면의 전자 농도가 기판의 정공 농도와 같아진다. 이 순간의 게이트 전압이 문턱 전압 V_T이고, 그 이상에서는 표면에 전자가 모여 n형처럼 바뀐 반전층(채널)이 생긴다. 이때부터 공핍층 폭은 최대값 W_max에서 거의 더 늘어나지 않고, 게이트를 더 올리면 늘어난 전하는 반전층 전자가 받는다. MOSFET에서는 소스·드레인이 이 전자를 공급한다.' },
+          { id: 'cv', label: '⑤ C–V 곡선', desc: '게이트 전압을 훑으며 용량을 재면 세 구간이 한눈에 보인다. 축적에서는 C = C_ox = ε_ox/t_ox이고, 공핍에서는 공핍층 용량이 직렬로 끼어 C가 떨어진다. 반전에서는 측정 주파수가 갈린다. 고주파에서는 소수 캐리어(전자)가 신호를 따라가지 못해 C가 최솟값 C_min에 머물고, 저주파에서는 전자가 따라가 C가 다시 C_ox로 돌아온다. 이 곡선에서 산화막 두께, 도핑 농도, V_FB, V_T를 읽는다.' },
+        ],
+        svg(s) {
+          const p = 'mosb';
+          let o = devDefs(p);
+          const Y = 224; // 기판 페르미 준위 높이
+          if (s.id === 'cv') {
+            const x0 = 50, y0 = 300, xa = 140, xt = 250;
+            o += `<rect x="${x0}" y="40" width="${xa - x0}" height="${y0 - 40}" fill="#f87171" fill-opacity=".07"/><rect x="${xa}" y="40" width="${xt - xa}" height="${y0 - 40}" fill="#a3a3a3" fill-opacity=".12"/><rect x="${xt}" y="40" width="${372 - xt}" height="${y0 - 40}" fill="#60a5fa" fill-opacity=".09"/>`;
+            o += pvdL(`M${x0} 36 V${y0} H376`, { so: .6 }) + `<path d="M${x0 - 4} 42 l4 -8 l4 8" fill="currentColor" opacity=".6"/><path d="M370 ${y0 - 4} l8 4 l-8 4" fill="currentColor" opacity=".6"/>`;
+            o += devTx(x0 + 8, 40, 'C', { st: 'font-size:12px;font-weight:800;opacity:1' }) + devTx(376, y0 + 18, 'V_G', { a: 'end', st: 'font-size:11px;font-weight:700;opacity:.9' });
+            o += devTx((x0 + xa) / 2, 58, '축적', { a: 'middle', st: 'font-size:11px;font-weight:800;fill:#f87171;opacity:1' }) + devTx((xa + xt) / 2, 58, '공핍', { a: 'middle', st: 'font-size:11px;font-weight:800;opacity:.9' }) + devTx((xt + 372) / 2, 58, '반전', { a: 'middle', st: 'font-size:11px;font-weight:800;fill:#60a5fa;opacity:1' });
+            o +=             o += `<path d="M${x0} 78 H140 C176 82 214 222 ${xt} 234 H372" style="fill:none;stroke:var(--hl-accent);stroke-width:2.8;stroke-linecap:round"/>`;
+            o += `<path d="M140 78 C176 82 204 190 232 208 C250 218 266 160 296 80 H372" style="fill:none;stroke:#60a5fa;stroke-width:2.4;stroke-dasharray:6 4;stroke-linecap:round"/>`;
+            o += pvdL(`M${x0} 78 H372`, { so: .25, dash: '2 4' }) + devTx(x0 + 4, 71, 'C_ox = ε_ox / t_ox', { st: 'font-size:10.5px;font-weight:700;opacity:1' });
+            o += pvdL(`M${x0} 234 H372`, { so: .25, dash: '2 4' }) + devTx(x0 + 4, 250, 'C_min', { st: 'font-size:10.5px;font-weight:700;opacity:1' });
+            o += pvdL(`M${xa} ${y0} V${y0 + 6}`, { so: .7 }) + devTx(xa, y0 + 18, 'V_FB', { a: 'middle', st: 'font-size:10.5px;font-weight:800;opacity:1' }) + pvdL(`M${xt} ${y0} V${y0 + 6}`, { so: .7 }) + devTx(xt, y0 + 18, 'V_T', { a: 'middle', st: 'font-size:10.5px;font-weight:800;opacity:1' });
+            o += devTx(330, 210, '고주파', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:var(--hl-accent);opacity:1' }) + devTx(330, 130, '저주파', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:#60a5fa;opacity:1' });
+            o += devTx(195, 280, '공핍층 용량이 직렬로 끼어', { a: 'middle', st: 'font-size:10px;opacity:.85' }) + devTx(195, 292, 'C가 줄어드는 구간', { a: 'middle', st: 'font-size:10px;opacity:.85' });
+            o += devTx(200, 346, '1/C = 1/C_ox + 1/C_d  (직렬 연결)', { a: 'middle', st: 'font-size:11px;font-weight:700;fill:var(--badge-fg);opacity:1' });
+            return dgSvg('MOS 커패시터 C–V 곡선', o, '0 0 400 358');
+          }
+          const Vg = s.Vg, ps = s.ps, W = s.W, Efm = Y + Vg;
+          const XM = 70, XO = 100, XS0 = 100, XE = 372; // 금속 끝, 산화막 끝(= 반도체 시작)
+          const ecB = 170, evB = 240, eiB = 205;
+          // 밴드 휨 곡선: 표면(XO)에서 ps 만큼 내려가(+)/올라가(−) 벌크로 수렴
+          const bend = (yb) => {
+            if (!ps) return `M${XO} ${yb} H${XE}`;
+            const w = Math.max(W, 10);
+            return `M${XO} ${yb + ps} Q${XO + w / 2} ${yb} ${XO + w} ${yb} H${XE}`;
+          };
+          // ===== 위: 단면 (옆으로 눕힘: 왼쪽이 게이트) =====
+          o += pvdR(30, 36, 40, 76, `url(#${p}Mt)`) + pvdR(70, 36, 30, 76, `url(#${p}Ox)`) + pvdR(100, 36, 272, 76, `url(#${p}P)`);
+          o += devTx(50, 30, '게이트', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' }) + devTx(85, 30, '산화막', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' }) + devTx(300, 30, 'p형 실리콘 기판', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' });
+          if (s.id === 'dep' || s.id === 'inv') {
+            o += `<rect x="100" y="36" width="${W}" height="76" style="fill:url(#${p}Dp);stroke:currentColor;stroke-opacity:.5;stroke-width:1.1;stroke-dasharray:4 3"/>`;
+            const n = Math.max(2, Math.round(W / 16));
+            for (let c = 0; c < n; c++) for (let r = 0; r < 3; r++) o += `<text class="dg-t" x="${100 + (c + .5) * W / n + (s.id === 'inv' ? 3 : 0)}" y="${58 + r * 22}" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#f87171">−</text>`;
+            o += pvdL(`M100 118 V123 M${100 + W} 118 V123 M100 120.5 H${100 + W}`, { so: .5, sw: 1 }) + devTx(100 + W / 2, 135, s.id === 'inv' ? 'W_max' : 'W', { a: 'middle', st: 'font-size:10.5px;font-weight:800;opacity:1' });
+          }
+          const sgn = (ch, y, c) => `<text class="dg-t" x="61" y="${y + 4}" text-anchor="middle" style="font-size:12px;font-weight:800;fill:${c}">${ch}</text>`;
+          const nGate = { acc: 3, fb: 0, dep: 3, inv: 5 }[s.id];
+          for (let i = 0; i < nGate; i++) o += sgn(Vg < 0 ? '−' : '+', 52 + i * 14, Vg < 0 ? '#60a5fa' : '#f87171');
+          if (s.id === 'acc') [[108, 50], [108, 64], [108, 78], [108, 92], [114, 57], [114, 71], [114, 85], [122, 62], [122, 82]].forEach(([x, y]) => o += devH(x, y, 3.2));
+          if (s.id === 'inv') for (let i = 0; i < 5; i++) o += devE(106, 50 + i * 14, 3.2);
+          if (s.id === 'inv') o += devTx(100 + W + 10, 66, '계면의 전자 = 반전층', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:#60a5fa;opacity:1' }) + devTx(100 + W + 10, 82, '그 뒤는 공핍층의 −이온', { a: 'start', st: 'font-size:10.5px;font-weight:600;opacity:.9' });
+          if (s.id === 'acc') o += devTx(104, 132, '계면에 정공 축적', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:#f87171;opacity:1' });
+          if (s.id === 'fb') o += devTx(236, 74, '전하 없음, 밴드 평평', { a: 'middle', st: 'font-size:11px;font-weight:700;opacity:.9' });
+          if (s.id === 'dep') o += devTx(100 + W + 10, 74, '정공이 밀려나고 −이온이 남음', { a: 'start', st: 'font-size:10.5px;font-weight:600;opacity:.9' });
+          // ===== 아래: 에너지 밴드 =====
+          const top = 156;
+          // 금속(게이트): 블록 + 페르미 준위
+          o += pvdR(30, Efm - 14, 40, 28, `url(#${p}Mt)`) + pvdL(`M30 ${Efm} H70`, { c: '#10b981', dash: '5 4', sw: 1.6, so: .95 });
+          o += devTx(50, Efm + 26, '게이트', { a: 'middle', st: 'font-size:10px;opacity:.85' }) + devTx(50, Efm - 18, 'E_Fm', { a: 'middle', st: 'font-size:10px;font-weight:800;fill:#10b981;opacity:1' });
+          // 산화막: 상자 + 전도대 경사선
+          const ecs = ecB + ps; // 표면 전도대
+          const oxTop = Math.min(Efm - 50, ecs - 50) - 10, oxBot = Math.max(Efm + 20, evB + ps + 20);
+          o += `<rect x="${XM}" y="${oxTop}" width="${XO - XM}" height="${oxBot - oxTop}" style="fill:url(#${p}Ox);stroke:currentColor;stroke-opacity:.35;stroke-width:1"/>`;
+          o += pvdL(`M${XM} ${Efm - 50} L${XO} ${ecs - 50}`, { c: 'var(--hl-accent)', sw: 1.8, so: .8 });
+          // 반도체 밴드
+          o += pvdL(bend(ecB), { c: 'var(--hl-accent)', sw: 2.4, so: 1 }) + pvdL(bend(evB), { sw: 2.4, so: .85 }) + pvdL(bend(eiB), { dash: '3 3', so: .45, sw: 1.2 });
+          o += pvdL(`M${XO} ${Y} H${XE}`, { c: '#10b981', dash: '5 4', sw: 1.6, so: .95 });
+          o += devTx(XE - 2, ecB - 8, 'E_C', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:var(--hl-accent);opacity:1' }) + devTx(XE - 2, evB + 16, 'E_V', { a: 'end', st: 'font-size:10.5px;font-weight:800;opacity:.95' }) + devTx(XE - 2, Y - 5, 'E_F', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#10b981;opacity:1' }) + devTx(XE - 2, eiB - 5, 'E_i', { a: 'end', st: 'font-size:10px;opacity:.6' });
+          // 표면 전위·캐리어 표시
+          if (ps > 0) {
+            o += devAx(XO + 8, eiB, XO + 8, eiB + ps, 'var(--badge-fg)', .95) + devTx(XO + 14, eiB + ps + 14, 'ψ_s', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:var(--badge-fg);opacity:1;paint-order:stroke;stroke:var(--tbl-bg);stroke-width:3px' });
+          }
+          if (s.id === 'inv') { for (let i = 0; i < 3; i++) o += devE(XO + 8 + i * 8, ecs + 7 - i * 1, 3.1); o += devTx(236, 306, '표면에서 E_C가 E_F에 가까워져 전자가 모임', { a: 'middle', st: 'font-size:10.5px;font-weight:600;fill:#60a5fa;opacity:1' }); o += devTx(236, 321, 'ψ_s = 2φ_F: 표면 E_i가 E_F보다 φ_F 아래', { a: 'middle', st: 'font-size:10.5px;opacity:.85' }); }
+          if (s.id === 'acc') { [XO + 6, XO + 16, XO + 26].forEach(x => o += devH(x, evB + ps - 8, 3.1)); o += devTx(236, 306, '표면에서 E_V가 E_F에 가까워져 정공이 모임', { a: 'middle', st: 'font-size:10.5px;font-weight:600;fill:#f87171;opacity:1' }); }
+          if (s.id === 'dep') o += devTx(236, 306, '표면 정공이 밀려나 E_V가 E_F에서 멀어짐', { a: 'middle', st: 'font-size:10.5px;font-weight:600;opacity:.9' });
+          if (s.id === 'fb') o += devTx(236, 306, 'E_Fm = E_F, 밴드가 표면까지 평평', { a: 'middle', st: 'font-size:10.5px;font-weight:600;opacity:.9' });
+          const cur = { acc: 'C = C_ox (용량 최대)', fb: 'V_FB: 밴드 평평 (이상적이면 0 V)', dep: 'C < C_ox (공핍층 용량이 직렬로 추가)', inv: 'ψ_s = 2φ_F → 문턱 전압 V_T, 반전층 형성' }[s.id];
+          o += devTx(200, 346, cur, { a: 'middle', st: 'font-size:11px;font-weight:700;fill:var(--badge-fg);opacity:1' });
+          return dgSvg('MOS 커패시터: ' + s.label, o, '0 0 400 358');
+        }
+      },
+    });
+    // MOSFET 곡선 도우미: I_D = V_ov·V − V²/2 (선형), V ≥ V_ov 이면 V_ov²/2 (포화). 단위 눈금은 호출하는 쪽에서 정한다.
+    const fetId = (vov, v, lam = 0) => v < vov ? vov * v - v * v / 2 : vov * vov / 2 * (1 + lam * (v - vov));
+    Object.assign(DIAGRAMS, {
+      // ---------- MOSFET: 단면 + I–V ----------
+      'mosfet-iv': {
+        title: 'MOSFET: 채널 모양과 I–V 특성 (NMOS)',
+        wide: true,
+        states: [
+          { id: 'off', label: '① 차단 (V_GS < V_th)', desc: '게이트 전압이 문턱 전압보다 낮으면 게이트 밑에는 공핍층만 있고 전자 채널이 없다. 소스와 드레인 사이는 n⁺–p–n⁺ 두 개의 PN 접합이 등을 맞댄 모양이라 전류가 거의 흐르지 못한다. 이 상태가 디지털 회로의 0(꺼짐)이다. 완전히 0은 아니고 서브스레숄드 누설이 조금 흐른다.' },
+          { id: 'lin', label: '② 선형 (V_DS 작음)', desc: 'V_GS가 V_th를 넘으면 게이트 밑 계면에 전자가 모여 소스와 드레인을 잇는 채널이 생긴다. V_DS가 작을 때는 채널이 끊김 없이 이어지고 거의 일정한 두께라서, 채널은 게이트 전압으로 저항값이 바뀌는 저항처럼 행동한다. I_D는 V_DS에 거의 비례한다. 식은 I_D = μC_ox(W/L)[(V_GS − V_th)V_DS − V_DS²/2]이다.' },
+          { id: 'sat', label: '③ 포화 (핀치오프)', desc: 'V_DS가 커져 V_DS = V_GS − V_th에 이르면 드레인 끝에서 게이트와 채널 사이 전압차가 V_th가 되어 채널 전자 농도가 0으로 줄어든다. 이 점이 핀치오프다. 전자는 채널 끝에서 드레인 쪽 공핍 영역의 강한 전계에 휩쓸려 드레인으로 넘어간다. 이때부터 V_DS를 더 올려도 늘어난 전압은 공핍 영역이 떠안아 I_D가 거의 일정하다. 식은 I_D = ½μC_ox(W/L)(V_GS − V_th)²이다.' },
+          { id: 'iv', label: '④ I_D–V_DS 곡선', desc: 'V_GS를 단계별로 올리며 V_DS에 따른 I_D를 그리면 곡선 묶음이 된다. 점선 포물선(V_DS = V_GS − V_th)이 선형과 포화를 가르는 경계이다. 경계의 왼쪽에서는 전류가 V_DS와 함께 늘고, 오른쪽에서는 거의 평평하다. 포화 영역에서 곡선이 살짝 기울어지는 것은 채널 길이 변조 때문이며 기울기가 출력 저항을 정한다. 아날로그 증폭기는 포화 영역에서, 디지털 스위치는 차단과 선형 영역에서 쓴다.' },
+          { id: 'tf', label: '⑤ I_D–V_GS 곡선', desc: 'V_DS를 포화가 되도록 고정하고 V_GS를 훑으면 전달 특성이 나온다. V_th 이하에서는 전류가 지수적으로 아주 작게 흐르고(서브스레숄드), 그 위에서는 I_D가 (V_GS − V_th)²에 비례해 커진다. 곡선의 기울기 g_m = μC_ox(W/L)(V_GS − V_th)가 게이트 전압이 전류를 얼마나 잘 바꾸는지를 나타낸다. 실제 소자에서 V_th는 √I_D를 V_GS에 대해 그려 직선으로 외삽해 읽는 방법이 흔히 쓰인다.' },
+        ],
+        svg(s) {
+          const p = 'fet';
+          let o = devDefs(p);
+          const st = s.id;
+          // ---- 곡선 도우미 (원점 ox,oy, 단위 px) ----
+          const curve = (ox, oy, ux, uy, vov, vmax, lam) => { const pts = []; for (let i = 0; i <= 60; i++) { const v = vmax * i / 60; pts.push(`${(ox + v * ux).toFixed(1)},${(oy - fetId(vov, v, lam) * uy).toFixed(1)}`); } return `M${pts.join(' L')}`; };
+          const bound = (ox, oy, ux, uy, vmax) => { const pts = []; for (let v = 0; v <= vmax; v += .05) pts.push(`${(ox + v * ux).toFixed(1)},${(oy - v * v / 2 * uy).toFixed(1)}`); return `M${pts.join(' L')}`; };
+          if (st === 'iv') {
+            const ox = 56, oy = 300, ux = 80, uy = 52, vm = 4.0;
+            o += pvdL(`M${ox} 36 V${oy} H376`, { so: .6 }) + `<path d="M${ox - 4} 42 l4 -8 l4 8" fill="currentColor" opacity=".6"/><path d="M370 ${oy - 4} l8 4 l-8 4" fill="currentColor" opacity=".6"/>`;
+            o += devTx(ox + 8, 40, 'I_D', { st: 'font-size:12px;font-weight:800;opacity:1' }) + devTx(376, oy + 18, 'V_DS', { a: 'end', st: 'font-size:11px;font-weight:700;opacity:.9' });
+            o += pvdL(bound(ox, oy, ux, uy, 2.9), { dash: '4 4', so: .6, sw: 1.4 });
+            [[1, '#94a3b8'], [2, '#94a3b8'], [2.9, 'var(--hl-accent)']].forEach(([v, c], i) => o += pvdL(curve(ox, oy, ux, uy, v === 2.9 ? 2.9 : v, vm, .045), { c, sw: i === 2 ? 2.8 : 2.2, so: i === 2 ? 1 : .9 }));
+            o += devTx(ox + 4 * ux + 2, oy - fetId(2.9, 4, .045) * uy + 4, '', {});
+            [[1, 'V_GS 낮음'], [2, 'V_GS 중간'], [2.9, 'V_GS 높음']].forEach(([v, t]) => o += devTx(ox + vm * ux - 4, oy - fetId(v, vm, .045) * uy - 6, t, { a: 'end', st: 'font-size:10px;font-weight:700;opacity:.95' }));
+            o += devTx(ox + 36, 66, '선형 (트라이오드)', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:#60a5fa;opacity:1' }) + devTx(ox + 36, 80, '저항처럼 V_DS에 비례', { a: 'start', st: 'font-size:10px;opacity:.85' });
+            o += devTx(356, 128, '포화 (평평한 구간)', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:var(--hl-accent);opacity:1;paint-order:stroke;stroke:var(--tbl-bg);stroke-width:3px' }) + devTx(356, 142, '채널 길이 변조로 살짝 기움', { a: 'end', st: 'font-size:10px;opacity:.85;paint-order:stroke;stroke:var(--tbl-bg);stroke-width:3px' });
+            o += devTx(ox + 2.9 * ux * .5 + 8, oy - 2.9 * 2.9 / 2 * uy * .25 + 30, '', {});
+            o += devTx(ox + 2 * ux + 10, oy - 14, 'V_DS = V_GS − V_th', { a: 'start', st: 'font-size:10px;font-weight:700;opacity:.9' }) + pvdL(`M${ox + 2 * ux + 8} ${oy - 18} L${ox + 1.5 * ux} ${oy - 1.5 * 1.5 / 2 * uy}`, { so: .5, sw: 1 });
+            o += devTx(200, 346, '경계 V_DS = V_GS − V_th 를 넘으면 포화', { a: 'middle', st: 'font-size:11px;font-weight:700;fill:var(--badge-fg);opacity:1' });
+            return dgSvg('MOSFET I_D–V_DS 곡선', o, '0 0 400 358');
+          }
+          if (st === 'tf') {
+            const ox = 70, oy = 300, vt = 1.0;
+            o += pvdL(`M${ox} 36 V${oy} H376`, { so: .6 }) + `<path d="M${ox - 4} 42 l4 -8 l4 8" fill="currentColor" opacity=".6"/><path d="M370 ${oy - 4} l8 4 l-8 4" fill="currentColor" opacity=".6"/>`;
+            o += devTx(ox + 8, 40, 'I_D (포화)', { st: 'font-size:12px;font-weight:800;opacity:1' }) + devTx(376, oy + 18, 'V_GS', { a: 'end', st: 'font-size:11px;font-weight:700;opacity:.9' });
+            const X = (v) => ox + 90 * v, Yv = (i) => oy - i * 64; // V_GS 단위 90px, 전류 단위 64px
+            let d = `M${X(vt)} ${oy}`; for (let v = vt; v <= 2.9; v += .05) d += ` L${X(v).toFixed(1)} ${Yv((v - vt) ** 2).toFixed(1)}`;
+            o += pvdL(d, { c: 'var(--hl-accent)', sw: 2.8, so: 1 });
+            o += pvdL(`M${ox} ${oy - 1} C${X(.35)} ${oy - 1} ${X(.7)} ${oy - 3} ${X(vt)} ${oy - 4}`, { c: '#60a5fa', dash: '4 3', sw: 2, so: .95 });
+            o += pvdL(`M${X(vt)} ${oy} V${oy + 7}`, { so: .75 }) + devTx(X(vt), oy + 19, 'V_th', { a: 'middle', st: 'font-size:11px;font-weight:800;opacity:1' });
+            o += pvdL(`M${X(vt)} ${oy - 4} V60`, { so: .3, dash: '3 4', sw: 1 });
+            o += devTx(X(.5), oy - 38, '서브스레숄드', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:#60a5fa;opacity:1' }) + devTx(X(.5), oy - 25, '지수로 작은 전류', { a: 'middle', st: 'font-size:10px;opacity:.85' });
+            o += devTx(ox + 24, 80, 'I_D = ½ μC_ox (W/L)', { a: 'start', st: 'font-size:11px;font-weight:800;fill:var(--hl-accent);opacity:1;paint-order:stroke;stroke:var(--tbl-bg);stroke-width:3px' }) + devTx(ox + 24, 95, '× (V_GS − V_th)²', { a: 'start', st: 'font-size:11px;font-weight:800;fill:var(--hl-accent);opacity:1;paint-order:stroke;stroke:var(--tbl-bg);stroke-width:3px' });
+            // 접선(g_m)
+            const v0 = 2.1, i0 = (v0 - vt) ** 2, sl = 2 * (v0 - vt);
+            o += pvdL(`M${X(v0 - .5)} ${Yv(i0 - .5 * sl)} L${X(v0 + .45)} ${Yv(i0 + .45 * sl)}`, { c: '#10b981', sw: 1.6, so: .95, dash: '5 3' }) + `<circle cx="${X(v0)}" cy="${Yv(i0)}" r="4" fill="#10b981"/>`;
+            o += devTx(X(v0) + 10, Yv(i0) + 22, '접선의 기울기 = g_m', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:#10b981;opacity:1' });
+            o += devTx(200, 346, 'V_th를 넘으면 전류가 제곱으로 커진다', { a: 'middle', st: 'font-size:11px;font-weight:700;fill:var(--badge-fg);opacity:1' });
+            return dgSvg('MOSFET I_D–V_GS 곡선', o, '0 0 400 358');
+          }
+          // ===== 단면 (차단·선형·포화) =====
+          const lbl = { off: ['V_GS < V_th', '(낮음)'], lin: ['V_GS > V_th', ''], sat: ['V_GS > V_th', ''] }[st];
+          const vds = { off: 'V_DS > 0', lin: 'V_DS 작음', sat: 'V_DS ≥ V_GS − V_th' }[st];
+          o += pvdR(30, 84, 340, 76, `url(#${p}P)`) + pvdR(30, 160, 340, 8, `url(#${p}Mt)`) + devTx(200, 178, '기판 (Body) 0 V', { a: 'middle', st: 'font-size:10px;opacity:.85' });
+          // 채널 아래 공핍층
+          const dep = { off: 30, lin: 26, sat: 28 }[st];
+          o += `<path d="M140 84 C140 ${84 + dep} 260 ${84 + dep} 260 84 Z" style="fill:url(#${p}Dp);stroke:currentColor;stroke-opacity:.5;stroke-width:1.1;stroke-dasharray:4 3"/>` + devTx(200, 84 + dep - 4, '공핍층', { a: 'middle', st: 'font-size:10px;opacity:.85' });
+          // 소스·드레인
+          o += pvdR(54, 84, 86, 40, `url(#${p}N)`) + pvdR(260, 84, 86, 40, `url(#${p}N)`);
+          o += `<rect x="54" y="84" width="86" height="40" style="fill:#60a5fa;fill-opacity:.12"/><rect x="260" y="84" width="86" height="40" style="fill:#60a5fa;fill-opacity:.12"/>`;
+          o += devTx(97, 112, 'n⁺ 소스', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' }) + devTx(303, 112, 'n⁺ 드레인', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' });
+          // 게이트 스택
+          o += pvdR(140, 58, 120, 18, `url(#${p}Mt)`) + pvdR(140, 76, 120, 8, `url(#${p}Ox)`);
+          o += devTx(200, 71, '게이트', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' }) + devTx(137, 81, '산화막', { a: 'end', st: 'font-size:9.5px;opacity:.7' });
+          // 리드·전압 표기
+          o += pvdR(78, 74, 30, 10, `url(#${p}Mt)`) + pvdR(292, 74, 30, 10, `url(#${p}Mt)`);
+          o += pvdL('M93 74 V40 M307 74 V40 M200 58 V40', { sw: 1.5 });
+          o += devTx(93, 32, 'S  0 V', { a: 'middle', st: 'font-size:10.5px;font-weight:800;opacity:1' }) + devTx(200, 32, 'G  ' + lbl[0], { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:var(--badge-fg);opacity:1' }) + devTx(307, 32, 'D  ' + vds.split(' ')[0] + ' ' + (vds.split(' ').slice(1).join(' ')), { a: 'middle', st: 'font-size:10px;font-weight:800;opacity:1' });
+          if (st === 'off') {
+            o += devTx(200, 138, '채널 없음', { a: 'middle', st: 'font-size:11px;font-weight:800;fill:#ef4444;opacity:1' });
+            o += devTx(200, 196, 'n⁺ – p – n⁺ 장벽이 그대로 남아 전류 ≈ 0', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' });
+          } else {
+            const poly = st === 'lin' ? '140,84 260,84 260,89 140,92' : '140,84 236,84 140,92';
+            o += `<polygon points="${poly}" fill="url(#${p}Ch)" stroke="#38bdf8" stroke-width="1" stroke-opacity=".8"/>`;
+            o += `<path class="dg-flow" d="M70 88 H330" style="stroke:#60a5fa;stroke-width:2.2"/>`;
+            o += devAx(307, 44, 307, 58, '#f59e0b', .95) + devTx(318, 56, 'I_D', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:#f59e0b;opacity:1' });
+            o += devTx(168, 138, '반전층(전자 채널)', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:#38bdf8;opacity:1' }) + pvdL('M168 128 V93', { c: '#38bdf8', so: .5, sw: 1 });
+          }
+          if (st === 'sat') {
+            o += devTx(236, 152, '핀치오프', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:var(--hl-accent);opacity:1' }) + pvdL('M236 142 V89', { c: 'var(--hl-accent)', so: .8, sw: 1.2 }) + `<circle cx="236" cy="84" r="3.2" fill="var(--hl-accent)"/>`;
+            o += `<rect x="236" y="84" width="24" height="16" style="fill:#a3a3a3;fill-opacity:.25;stroke:var(--hl-accent);stroke-opacity:.8;stroke-width:1;stroke-dasharray:3 2"/>`;
+            o += devTx(312, 140, '채널 끝 전자가 강한 전계로', { a: 'middle', st: 'font-size:9.5px;opacity:.85' }) + devTx(312, 152, '드레인으로 휩쓸려 감', { a: 'middle', st: 'font-size:9.5px;opacity:.85' });
+          }
+          if (st === 'lin') o += devTx(200, 196, '채널이 소스~드레인을 잇고 저항처럼 행동', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' });
+          if (st === 'sat') o += devTx(200, 196, '드레인 쪽 채널 소멸 → V_DS를 올려도 I_D ≈ 일정', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' });
+          // ===== 아래: 작동점 표시 미니 I–V =====
+          const ox = 60, oy = 336, ux = 76, uy = 18, vm = 4.1;
+          o += pvdL(`M${ox} 214 V${oy} H372`, { so: .5, sw: 1.1 }) + devTx(372, oy - 4, 'V_DS', { a: 'end', st: 'font-size:9.5px;opacity:.8' }) + devTx(ox + 6, 222, 'I_D', { st: 'font-size:9.5px;font-weight:700;opacity:.8' });
+          o += pvdL(bound(ox, oy, ux, uy, 2.9), { dash: '3 3', so: .35, sw: 1 });
+          [1, 2, 2.9].forEach(v => o += pvdL(curve(ox, oy, ux, uy, v, vm, .045), { c: '#94a3b8', so: .45, sw: 1.4 }));
+          if (st === 'off') {
+            o += pvdL(`M${ox} ${oy - 1.5} H372`, { c: '#ef4444', sw: 2.4, so: 1 }) + `<circle cx="${ox + 130}" cy="${oy - 1.5}" r="5" fill="#ef4444"/>` + devTx(ox + 142, oy - 10, 'I_D ≈ 0', { a: 'start', st: 'font-size:10px;font-weight:800;fill:#ef4444;opacity:1' });
+          } else {
+            o += pvdL(curve(ox, oy, ux, uy, 2.9, vm, .045), { c: 'var(--hl-accent)', sw: 2.6, so: 1 });
+            const v = st === 'lin' ? .5 : 3.3;
+            o += `<circle cx="${ox + v * ux}" cy="${oy - fetId(2.9, v, .045) * uy}" r="5" fill="${st === 'lin' ? '#60a5fa' : 'var(--hl-accent)'}" stroke="#0b1220"/>`;
+            o += devTx(ox + v * ux + (st === 'lin' ? 10 : -8), oy - fetId(2.9, v, .045) * uy - (st === 'lin' ? -2 : 9), '현재 작동점', { a: st === 'lin' ? 'start' : 'end', st: 'font-size:10px;font-weight:800;opacity:1;paint-order:stroke;stroke:var(--tbl-bg);stroke-width:3px' });
+          }
+          return dgSvg('MOSFET: ' + s.label, o, '0 0 400 358');
+        }
+      },
+    });
+    Object.assign(DIAGRAMS, {
+      // ---------- 문턱 전압: 구성 요소와 변화 요인 ----------
+      'vth-build': {
+        title: '문턱 전압: 무엇으로 이루어지고 무엇이 바꾸는가',
+        wide: true,
+        states: [
+          { id: 'sum', label: '① 구성 요소', desc: '문턱 전압은 세 덩어리의 합이다. 먼저 V_FB는 밴드를 평평하게 만드는 데 드는 전압으로, 게이트와 실리콘의 일함수 차이와 산화막 속 전하를 보정한다. 다음 2φ_F는 표면 전자 농도를 기판 정공 농도와 같게 만들 만큼 밴드를 휘는 데 필요한 표면 전위이다. 마지막 항은 그 순간 생긴 공핍층의 −전하(Q_dep)를 게이트가 맞받기 위해 산화막에 걸어야 하는 전압이다. 아래 숫자는 N_A = 10¹⁷ cm⁻³, t_ox = 5 nm, V_FB = 0으로 가정한 예이다.' },
+          { id: 'dop', label: '② 기판 도핑 N_A ↑', desc: '기판 도핑을 높이면 두 항이 함께 커진다. 정공이 많아졌으니 반전을 만들려면 더 크게 휘어야 해서 2φ_F = 2(kT/q)ln(N_A/n_i)가 커지고, 공핍층은 얇아져도 단위 면적당 −전하량 Q_dep ∝ √N_A는 늘어 산화막 전압도 커진다. 그래서 V_th가 오른다. 공정에서는 채널 이온 주입으로 표면 도핑을 조절해 원하는 V_th를 맞춘다.' },
+          { id: 'tox', label: '③ 산화막 t_ox ↑', desc: '산화막이 두꺼워지면 C_ox = ε_ox/t_ox가 작아져 같은 공핍 전하를 맞받는 데 더 큰 전압이 들고, V_th가 오른다. 게이트가 채널을 쥐는 힘이 약해진다는 뜻이기도 하다. 반대로 산화막을 얇게 하면 V_th와 함께 게이트 제어력이 좋아지지만 터널링 누설이 커지므로, 미세 공정에서는 유전율이 높은 High-k로 물리적으로는 두껍게, 전기적으로는 얇게 만든다.' },
+          { id: 'body', label: '④ 바디 효과 (V_SB > 0)', desc: '소스 전압이 기판보다 높아지면(V_SB > 0) 채널 전자 쪽 전위가 올라 반전층을 만들기가 더 어려워진다. 같은 표면 전위를 만들려면 공핍층이 더 깊어져야 하고 Q_dep이 늘어, V_th가 V_th0 + γ(√(2φ_F + V_SB) − √(2φ_F))로 오른다. 직렬로 쌓인 트랜지스터(NAND의 위쪽 등)에서 소스 전위가 떠 있는 소자의 V_th가 오르는 것이 대표적인 사례이다.' },
+        ],
+        svg(s) {
+          const p = 'vth';
+          let o = devDefs(p);
+          if (s.id === 'sum') {
+            const x0 = 64, k = 200; // 1 V = 200 px
+            const rows = [
+              { y: 52, t: 'V_FB', sub: '플랫밴드 전압: 밴드를 평평하게 만드는 전압', v: 0, w: 0, note: '이상적 0 V · n⁺ 폴리 NMOS는 약 −1 V', c: '#94a3b8' },
+              { y: 112, t: '2φ_F', sub: '표면을 기판 도핑만큼 반대형으로 뒤집는 휨', v: .83, w: 166, note: '≈ 0.83 V', c: '#60a5fa', start: 0 },
+              { y: 172, t: 'Q_dep / C_ox', sub: '공핍 −전하를 게이트가 맞받는 산화막 전압', v: .24, w: 48, note: '≈ 0.24 V', c: '#f59e0b', start: 166 },
+              { y: 232, t: 'V_th', sub: '세 항의 합', v: 1.07, w: 214, note: '≈ 1.07 V', c: 'var(--badge-fg)', start: 0 },
+            ];
+            rows.forEach((r, i) => {
+              o += devTx(24, r.y - 12, r.t, { a: 'start', st: 'font-size:12px;font-weight:800;opacity:1' }) + devTx(24 + (r.t.length > 8 ? 100 : 46), r.y - 12, r.sub, { a: 'start', st: 'font-size:9.5px;opacity:.85' });
+              o += pvdR(x0, r.y - 2, 286, 22, 'rgba(148,163,184,.08)', { so: .15, sw: .8 });
+              if (r.w) o += pvdR(x0 + (r.start || 0), r.y - 2, r.w, 22, r.c, { so: .6, sw: 1 }).replace('<rect', '<rect fill-opacity=".72"');
+              else o += pvdL(`M${x0} ${r.y - 4} V${r.y + 22}`, { c: '#94a3b8', sw: 3 }) ;
+              o += devTx(x0 + (r.start || 0) + r.w + 8, r.y + 14, r.note, { a: 'start', st: 'font-size:10.5px;font-weight:800;opacity:1' });
+            });
+            o += pvdL(`M${x0 + 166} 112 V200 M${x0 + 214} 172 V258`, { so: .3, dash: '3 3', sw: 1 }) + pvdL(`M${x0} 52 V258`, { so: .3, dash: '3 3', sw: 1 });
+            o += devTx(200, 292, 'V_th = V_FB + 2φ_F + √(2qε_s N_A · 2φ_F) / C_ox', { a: 'middle', st: 'font-size:12px;font-weight:800;fill:var(--badge-fg);opacity:1' });
+            o += devTx(200, 312, 'φ_F = (kT/q) ln(N_A / n_i)    C_ox = ε_ox / t_ox', { a: 'middle', st: 'font-size:10.5px;opacity:.9' });
+            o += devTx(200, 346, 'V_FB는 게이트 재료, 나머지 두 항은 기판 도핑과 산화막이 정한다', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' });
+            return dgSvg('문턱 전압 구성 요소', o, '0 0 400 358');
+          }
+          // ---- 위: 전/후 미니 단면 ----
+          const mini = (x0, w, tox, dep, nIon, ttl, extra = '') => {
+            let m = pvdR(x0, 28, w, 7, `url(#${p}Mt)`) + pvdR(x0, 35, w, tox, `url(#${p}Ox)`) + pvdR(x0, 35 + tox, w, 112 - 35 - tox, `url(#${p}P)`);
+            m += `<rect x="${x0}" y="${35 + tox}" width="${w}" height="${dep}" style="fill:url(#${p}Dp);stroke:currentColor;stroke-opacity:.5;stroke-width:1;stroke-dasharray:4 3"/>`;
+            const cols = Math.max(2, Math.round(nIon / 3)), rows = Math.max(1, Math.round(nIon / cols));
+            for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) m += `<text class="dg-t" x="${x0 + (c + .5) * w / cols}" y="${35 + tox + (r + .75) * dep / rows}" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#f87171">−</text>`;
+            return m + devTx(x0 + w / 2, 128, ttl, { a: 'middle', st: 'font-size:10.5px;font-weight:800;opacity:1' }) + extra;
+          };
+          const ex = { dop: [[4, 46, 6, 'N_A 낮음'], [4, 30, 15, 'N_A 높음']], tox: [[4, 40, 9, 't_ox 얇음 (C_ox 큼)'], [14, 40, 9, 't_ox 두꺼움 (C_ox 작음)']], body: [[4, 34, 9, 'V_SB = 0'], [4, 56, 14, 'V_SB > 0 (공핍층 더 깊음)']] }[s.id];
+          o += mini(26, 150, ...ex[0]) + mini(224, 150, ...ex[1]);
+          o += devAx(184, 74, 216, 74, 'var(--hl-accent)', .95);
+          const cap = { dop: '−전하량 Q_dep ∝ √N_A 증가, 2φ_F 증가', tox: 'C_ox 감소 → 같은 Q_dep에 더 큰 전압', body: 'Q_dep 증가 → 더 큰 전압' }[s.id];
+          o += devTx(200, 146, cap, { a: 'middle', st: 'font-size:10px;font-weight:700;fill:var(--hl-accent);opacity:1' });
+          // ---- 아래: I_D–V_GS (포화) 이동 ----
+          const ox = 52, oy = 306, ux = 84, uy = 20, v1 = 1.0, v2 = { dop: 1.5, tox: 1.45, body: 1.6 }[s.id];
+          o += pvdL(`M${ox} 160 V${oy} H370`, { so: .55 }) + devTx(376, oy + 4, 'V_GS', { a: 'end', st: 'font-size:10.5px;font-weight:700;opacity:.9' }) + devTx(ox + 6, 168, 'I_D', { st: 'font-size:10.5px;font-weight:700;opacity:.9' });
+          const cv = (vt) => { let d = `M${ox + vt * ux} ${oy}`; for (let v = vt; v <= 3.7; v += .05) d += ` L${(ox + v * ux).toFixed(1)} ${(oy - (v - vt) ** 2 * uy).toFixed(1)}`; return d; };
+          o += pvdL(cv(v1), { c: '#94a3b8', dash: '5 4', sw: 2, so: .9 }) + pvdL(cv(v2), { c: 'var(--hl-accent)', sw: 2.8, so: 1 });
+          o += pvdL(`M${ox + v1 * ux} ${oy} V${oy + 6}`, { so: .7 }) + devTx(ox + v1 * ux, oy + 15, 'V_th 전', { a: 'middle', st: 'font-size:10px;opacity:.85' }) + pvdL(`M${ox + v2 * ux} ${oy} V${oy + 6}`, { c: 'var(--hl-accent)', so: .9 }) + devTx(ox + v2 * ux + 14, oy + 15, 'V_th 후', { a: 'middle', st: 'font-size:10px;font-weight:800;fill:var(--hl-accent);opacity:1' });
+          const lv = 3, my = oy - lv * uy, xa = ox + (v1 + Math.sqrt(lv)) * ux, xb = ox + (v2 + Math.sqrt(lv)) * ux; // 같은 전류 수준에서 두 곡선 사이의 간격
+          o += devAx(xa + 3, my, xb - 3, my, 'var(--hl-accent)', .95) + devTx(xa - 6, my + 4, '오른쪽으로 이동', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:var(--hl-accent);opacity:1;paint-order:stroke;stroke:var(--tbl-bg);stroke-width:3px' });
+          o += devTx(200, 346, '같은 V_GS에서 전류가 줄어든다 = 켜기가 더 어려워진다', { a: 'middle', st: 'font-size:10.5px;font-weight:700;opacity:.95' });
+          return dgSvg('문턱 전압: ' + s.label, o, '0 0 400 358');
+        }
+      },
+    });
+
+
     Object.assign(DIAGRAMS, {
       // ---------- 1. 챔버 단면 (핵심 구조도) ----------
       'pvd-chamber': {
