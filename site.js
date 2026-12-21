@@ -20365,13 +20365,13 @@
       const k = String(keyword || '').trim();
       if (!k) return [];
       const th = allTheories.find(t => t.title === k);
-      const linked = th ? (data || []).filter(x => x.theory_id && x.theory_id === th.id) : [];
+      const linked = th ? (data || []).filter(x => x.theory_id && x.theory_id === th.id && !x.extra) : []; // extra: true 는 '문제 풀이'에만 나오는 추가 문제
       if (linked.length) return linked;
       const low = k.toLowerCase();
       const head = k.split(/\s+/)[0];
       const acro = /^[A-Za-z][A-Za-z0-9\-\/.]*$/.test(head) && head.length >= 2 ? new RegExp('(^|[^a-z0-9])' + head.toLowerCase().replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + '([^a-z0-9]|$)') : null;
       return (data || []).filter(x => {
-        if (x.theory_id) return false; // 다른 이론에 연결된 문항은 제외
+        if (x.theory_id || x.extra) return false; // 다른 이론에 연결된 문항, 추가 문제는 제외
         if ([x.category, x.topic, x.question].some(v => String(v || '').toLowerCase().includes(low))) return true;
         const sameCat = !th || !x.category || x.category === th.category;
         return !!acro && sameCat && [x.topic, x.question].some(v => acro.test(String(v || '').toLowerCase()));
@@ -22543,11 +22543,11 @@
     // 오늘 분량 이론에 연결된 문제. 모자라면 같은 폴더의 다른 이론 문제로 채운다.
     function pathQuestions(ids) {
       const set = new Set(ids), tm = new Map(allTheories.map(t => [t.id, t]));
-      let qs = allQuizData.filter(q => q.theory_id && set.has(q.theory_id));
+      let qs = allQuizData.filter(q => q.theory_id && !q.extra && set.has(q.theory_id));
       if (qs.length < 4) {
         const folders = new Set(ids.map(id => { const t = tm.get(id); return t ? t.category + '||' + t.subject : ''; }));
         const near = new Set(allTheories.filter(t => folders.has(t.category + '||' + t.subject) && !set.has(t.id)).map(t => t.id));
-        qs = qs.concat(allQuizData.filter(q => q.theory_id && near.has(q.theory_id)).sort(() => Math.random() - 0.5).slice(0, 4 - qs.length));
+        qs = qs.concat(allQuizData.filter(q => q.theory_id && !q.extra && near.has(q.theory_id)).sort(() => Math.random() - 0.5).slice(0, 4 - qs.length));
       }
       return qs.sort(() => Math.random() - 0.5).slice(0, 10);
     }
