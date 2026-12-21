@@ -27,7 +27,7 @@
 
 | 이벤트 | 언제 | 같이 보내는 값 |
 | --- | --- | --- |
-| `landing` | 사이트에 처음 들어온 순간(탭당 1번) | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `ref_host`(이전 사이트 주소의 도메인만) |
+| `landing` | 사이트를 열 때(페이지를 불러올 때마다) | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `ref_host`(이전 사이트 주소의 도메인만) |
 | `view` | 화면을 옮길 때 | `view`(화면 이름) |
 | `guide_open` | 사용 안내를 열 때 | - |
 | `guide_cta` | 안내 안의 버튼을 누를 때 | `action`(누른 버튼) |
