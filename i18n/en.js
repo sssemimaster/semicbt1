@@ -1074,7 +1074,7 @@ window.I18N_EN = {
 "브라우저 데이터를 지워도 기록이 남아요": "Your records survive even if you clear browser data",
 "지금까지 이 기기에 쌓은 기록은 그대로 계정으로 합쳐져요": "Everything you've built up on this device merges into your account",
 "구글로 로그인": "Sign in with Google",
-"로그인하지 않아도 모든 기능을 그대로 쓸 수 있어요. 구글 이름·이메일·프로필 사진과 학습 기록만 저장해요.": "Every feature works without signing in. Only your Google name, email, profile photo and study records are saved.",
+"기본 이론·문제·단어장·면접·오답 노트는 로그인 없이 쓸 수 있어요. 토큰 받기, 무료 맛보기, 심화 이론·체험 해금은 로그인이 필요해요. 구글 이름·이메일·프로필 사진과 학습 기록만 저장해요.": "Basic theory, questions, glossary, interview practice and wrong-answer notes work without signing in. Earning tokens, free previews and unlocking advanced theory and experiences need sign-in. Only your Google name, email, profile photo and study records are saved.",
 "{0}월 {1}일 {2}요일": "{0}/{1} {2}",
 "복습할 오답 {0}문제가 기다리고 있어요": "{0} missed questions are waiting for review",
 "✏️ 문제 풀기": "✏️ Solve questions",
@@ -17351,6 +17351,10 @@ Object.assign(window.I18N_EN, {
   "꼬리 질문": "Follow-up questions", "보기": "Show", "숨기기": "Hide",
   "면접 연출": "Interviewer animation",
   "코스 보기 →": "View courses →",
-  "뭐부터 할지 모르겠다면 순서대로 따라가 봐요": "Not sure where to start? Follow it step by step"
+  "뭐부터 할지 모르겠다면 순서대로 따라가 봐요": "Not sure where to start? Follow it step by step",
+  "이번 달 · 웨이퍼 #{0}": "THIS MONTH · WAFER #{0}",
+  "{0}점을 채우면 오늘의 회로가 새겨져요": "Reach {0} points to carve today's circuit",
+  "문제 +{0} · 면접 문항 +{1} · 이론 읽기 +{2}": "Question +{0} · Interview item +{1} · Theory read +{2}",
+  "{0}일차": "DAY {0}",
+  "준비 완료": "READY"
 });
-

@@ -21051,13 +21051,14 @@
       const st = streakNow(), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)), tk = dateStr();
       const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)); return `<span class="${attendDays.includes(d) ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
       const sc = Math.min(DAILY_GOAL, t.pts);
+      const how = doneToday || ready ? '' : `<p class="wf-how"><b>${DAILY_GOAL}점을 채우면 오늘의 회로가 새겨져요</b><span>문제 +1 · 면접 문항 +1 · 이론 읽기 +2</span></p>`;
       const wi = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
       const win = (k, fn, ico, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}"><b>${wi(ico)}${name}</b><small>${sub}</small></button>`;
       const cn = [[24.5, 21, 0], [75.5, 21, 1], [24.5, 89, 2], [75.5, 89, 3]].map(([x, y, k]) => { const nx = 50 + (x < 50 ? -1 : 1) * 19.8, ny = 55 + (y < 50 ? -1 : 1) * 19.8, d = `M${x} ${y}C${x} ${y + (ny - y) * .6} ${nx + (x < 50 ? -6 : 6)} ${ny - (ny - y) * .45} ${nx} ${ny}`;
         return `<path class="ln k${k}" d="${d}"/><path class="fl k${k}" d="${d}"/><circle class="nd k${k}" cx="${nx}" cy="${ny}" r="1.3"/>`; }).join('');
       panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
-          <div><p class="font-mono text-[10px] tracking-[.2em] text-indigo-500 dark:text-cyan-200/70 font-bold">THIS MONTH · WAFER #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
+          <div><p class="text-[11px] tracking-[.06em] text-indigo-500 dark:text-cyan-200/70 font-bold">이번 달 · 웨이퍼 #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
           <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
         </div>
         <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
@@ -21068,7 +21069,8 @@
         <div class="wf-week" aria-label="이번 주 출석">${week}</div>
         <p class="wf-meta">총 ${N}일${st > 1 ? ` · 🔥 ${st}일 연속` : ''}</p>
         <div class="hm-sc hm-only" aria-label="오늘 학습 점수 ${sc} / ${DAILY_GOAL}"><span>오늘 학습 점수</span><b>${sc}<small> / ${DAILY_GOAL}</small></b><div class="hm-sg">${Array.from({ length: DAILY_GOAL }, (_, i) => `<i class="${i < sc ? 'on' : ''}"></i>`).join('')}</div></div>
-        <div class="wf-info">${btn}</div></div></div>`;
+        ${how ? how.replace('class="wf-how"', 'class="wf-how hm-only"') : ''}
+        <div class="wf-info">${how}${btn}</div></div></div>`;
     }
 
     // ---------- 날짜별 기록 보기 ----------
@@ -21658,7 +21660,7 @@
         : `<div class="wl-card ac-card"><div class="wl-top"><div><p class="eyebrow">MY ACCOUNT</p><h3>내 기록을 계정에 저장하기</h3></div><button type="button" class="wl-x" onclick="closeAcct()" aria-label="닫기">✕</button></div>
           <ul class="ac-list"><li>폰과 PC에서 같은 출석·웨이퍼·오답 노트를 이어 쓸 수 있어요</li><li>브라우저 데이터를 지워도 기록이 남아요</li><li>지금까지 이 기기에 쌓은 기록은 그대로 계정으로 합쳐져요</li></ul>
           <button type="button" class="ac-google" onclick="acctSignIn()">${gLogo}<span>구글로 로그인</span></button>${err}
-          <p class="ac-note">로그인하지 않아도 모든 기능을 그대로 쓸 수 있어요. 구글 이름·이메일·프로필 사진과 학습 기록만 저장해요.</p><p class="ac-priv">${priv}</p></div>`;
+          <p class="ac-note">기본 이론·문제·단어장·면접·오답 노트는 로그인 없이 쓸 수 있어요. 토큰 받기, 무료 맛보기, 심화 이론·체험 해금은 로그인이 필요해요. 구글 이름·이메일·프로필 사진과 학습 기록만 저장해요.</p><p class="ac-priv">${priv}</p></div>`;
     }
     idle(acctInit, 3000);
     function updateNav() {
@@ -22662,7 +22664,7 @@ ${skyHTML}
 <div class="gd-map gd-rv" style="--i:2"><div class="gd-grp" id="gdGrp"></div><div class="gd-mrow"><div class="gd-mj"><small>전공</small><b id="gdMj">·&nbsp;·&nbsp;·</b></div><div class="gd-jobs"><small>잘 맞는 직무</small><span id="gdJobs"></span></div></div></div>
 <p class="gd-link gd-rv" style="--i:3"><button type="button" onclick="gdDo('careers')">내 전공으로 직무 찾기 →</button></p></section>
 
-<section class="gd-ch gd-end" id="gd-c5"><div class="gd-hd"><p class="gd-k gd-rv">READY</p><h2 class="gd-h gd-rv" style="--i:1">이제 새겨 볼까요?</h2><p class="gd-p gd-rv" style="--i:2">오늘 5분만 해 봐도 웨이퍼 한 칸이 새겨져요.</p></div>
+<section class="gd-ch gd-end" id="gd-c5"><div class="gd-hd"><p class="gd-k gd-rv">준비 완료</p><h2 class="gd-h gd-rv" style="--i:1">이제 새겨 볼까요?</h2><p class="gd-p gd-rv" style="--i:2">오늘 5분만 해 봐도 웨이퍼 한 칸이 새겨져요.</p></div>
 <div class="gd-cta gd-rv" style="--i:3"><button type="button" class="gd-btn" onclick="gdDo('home')">오늘의 학습 시작하기</button><button type="button" class="gd-btn ghost" onclick="gdDo('course')">학습 코스 보기</button><button type="button" class="gd-btn ghost" onclick="gdDo('experience')">직무 체험하기</button></div>
 <p class="gd-note gd-rv" style="--i:4">이 가이드는 메뉴의 '사이트 가이드'에서 언제든 다시 볼 수 있어요.</p></section></div>`;
     }
@@ -22891,7 +22893,7 @@ ${skyHTML}
         const byId = new Map(c.flat.map(x => [x.t.id, x])), pl = c.plan.ids.map(id => byId.get(id)).filter(Boolean);
         const read = pl.filter(x => pathState.read[x.t.id]).length, allRead = pl.length > 0 && read === pl.length;
         const next = pl.find(x => !pathState.read[x.t.id]);
-        head = `<span class="pt-day">DAY ${c.dayNo}</span><b>오늘 할 일</b>`;
+        head = `<span class="pt-day">${c.dayNo}일차</span><b>오늘 할 일</b>`;
         rows.push(row(allRead, '오늘의 이론', allRead ? `이론 ${pl.length}개를 모두 읽었어요` : `${read}/${pl.length}개 읽음 · ${escH(next ? next.t.title : '')}`, allRead ? '다시 보기' : '읽기 →', 'ptOpen()'));
         n += 1; k += allRead ? 1 : 0;
       }
@@ -22922,7 +22924,7 @@ ${skyHTML}
         today = `<div class="pt-card"><div class="pt-top"><b>🎉 코스를 모두 마쳤어요</b></div><p class="pt-note" style="margin-top:0">이론 ${c.total}개를 모두 읽었어요. 이제 모의고사로 실력을 확인하고, 틀린 문제는 오답 노트로 복습해 보세요. 심화 이론과 직무 체험도 열어 볼 수 있어요.</p><div class="pt-qz"><button type="button" class="pt-btn" onclick="openSetup('quiz', true)">실전 모의고사 →</button><button type="button" class="pt-btn ghost" onclick="navTo('view-note')">오답 노트</button></div></div>`;
       } else {
         const doneToday = allRead;
-        today = `<div class="pt-card"><div class="pt-top"><b><span class="pt-day">DAY ${c.dayNo}</span>오늘의 학습</b><span>${planRows.filter(x => rd[x.t.id]).length}/${planRows.length}</span></div>
+        today = `<div class="pt-card"><div class="pt-top"><b><span class="pt-day">${c.dayNo}일차</span>오늘의 학습</b><span>${planRows.filter(x => rd[x.t.id]).length}/${planRows.length}</span></div>
           <div class="pt-pace"><span>하루 이론</span>${[1, 2, 3].map(n => `<button type="button" class="${c.K === n ? 'on' : ''}" onclick="pathSetPace(${n})">${n}개</button>`).join('')}</div>
           ${planRows.map(rowHtml).join('')}
           ${doneToday ? `<div class="pt-qz"><span class="pt-done">✓ 오늘 분량을 마쳤어요</span><button type="button" class="pt-btn ghost" onclick="pathAddMore()">더 배우기 +${c.K}</button></div>` : ''}</div>`;
