@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>MOSFET 정리 — 트랜지스터 소자 | 반도체 새김</title>
-  <meta name="description" content="게이트 밑 구조는 MOS 커패시터와 같다. 게이트 전압이 문턱 전압()을 넘으면 표면이 반전되어 소스와 드레인을 잇는 채널이 생긴다."><link rel="canonical" href="https://semicarve.com/theory/th-9bb48fbc/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="MOSFET 정리 — 트랜지스터 소자 | 반도체 새김"><meta property="og:description" content="게이트 밑 구조는 MOS 커패시터와 같다. 게이트 전압이 문턱 전압()을 넘으면 표면이 반전되어 소스와 드레인을 잇는 채널이 생긴다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-9bb48fbc/">
+  <meta name="description" content="MOSFET에는 네 개의 단자가 있다. 게이트 밑 구조는 MOS 커패시터와 같다. 게이트 전압이 문턱 전압을 넘으면 게이트 아래 표면이 반전되어 소스와 드레인을 잇는 채널이 생긴다."><link rel="canonical" href="https://semicarve.com/theory/th-9bb48fbc/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="MOSFET 정리 — 트랜지스터 소자 | 반도체 새김"><meta property="og:description" content="MOSFET에는 네 개의 단자가 있다. 게이트 밑 구조는 MOS 커패시터와 같다. 게이트 전압이 문턱 전압을 넘으면 게이트 아래 표면이 반전되어 소스와 드레인을 잇는 채널이 생긴다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-9bb48fbc/">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2158,7 +2158,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MOSFET", "description": "게이트 밑 구조는 MOS 커패시터와 같다. 게이트 전압이 문턱 전압()을 넘으면 표면이 반전되어 소스와 드레인을 잇는 채널이 생긴다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-21", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9bb48fbc/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "MOSFET"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MOSFET", "description": "MOSFET에는 네 개의 단자가 있다. 게이트 밑 구조는 MOS 커패시터와 같다. 게이트 전압이 문턱 전압을 넘으면 게이트 아래 표면이 반전되어 소스와 드레인을 잇는 채널이 생긴다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-21", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9bb48fbc/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "MOSFET"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2859,46 +2859,153 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">MOSFET</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#MOSFET</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>MOSFET의 구조</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">MOSFET</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#MOSFET</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>MOSFET</div>
 
-<p><strong>MOSFET</strong>(Metal-Oxide-Semiconductor Field-Effect Transistor)은 게이트 전압으로 소스와 드레인 사이의 전류를 켜고 끄는 소자이다. 단자는 게이트(G), 소스(S), 드레인(D), 기판(B) 네 개이다. 게이트와 기판 사이에는 얇은 산화막이 있어 게이트로는 직류 전류가 거의 흐르지 않는다. 전계(Field)만 전달되므로 <strong>전압으로 전류를 제어</strong>하는 소자이고, 이 덕분에 대기 전력이 작아 CMOS 논리 회로의 기본 단위가 되었다.</p>
-<ul>
-<li><strong>NMOS</strong>: P형 기판 위에 N⁺ 소스·드레인. 반전층의 <strong>전자</strong>가 전류를 나른다.</li>
-<li><strong>PMOS</strong>: N형 기판(N웰) 위에 P⁺ 소스·드레인. 반전층의 <strong>정공</strong>이 전류를 나른다.</li>
-<li><strong>채널 폭 W와 길이 L</strong>: 전류가 흐르는 통로의 폭과 길이이다. 설계자가 정하는 가장 직접적인 변수이다.</li>
-</ul>
-<p>게이트 밑 구조는 MOS 커패시터와 같다. 게이트 전압이 <strong>문턱 전압</strong>($V_{th}$)을 넘으면 표면이 반전되어 소스와 드레인을 잇는 채널이 생긴다.</p>
+<p><strong>MOSFET</strong>(Metal-Oxide-Semiconductor Field-Effect Transistor, 금속-산화막-반도체 전계 효과 트랜지스터)은 게이트에 거는 전압으로 소스와 드레인 사이의 전류를 켜고 끄는 소자이다. 이름의 <strong>전계 효과</strong>(Field Effect)는 게이트가 전류를 직접 흘려보내는 것이 아니라 전계만 산화막 너머로 전달해 채널을 만든다는 뜻이다. 게이트와 기판 사이에는 절연체인 산화막이 있어 게이트로는 직류 전류가 거의 흐르지 않는다. 그래서 <strong>전압으로 전류를 제어</strong>하는 소자이고, 대기 전력이 작아 CMOS 논리 회로의 기본 단위가 되었다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>단자와 단면</div>
+
+<p>MOSFET에는 네 개의 단자가 있다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>단자</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게이트(Gate, G)</td>
+<td>전압을 걸어 채널의 생성과 크기를 정하는 제어 단자</td>
+</tr>
+<tr>
+<td>소스(Source, S)</td>
+<td>채널에 캐리어를 공급하는 쪽. NMOS에서는 전위가 낮은 쪽</td>
+</tr>
+<tr>
+<td>드레인(Drain, D)</td>
+<td>채널을 지난 캐리어가 빠져나가는 쪽. NMOS에서는 전위가 높은 쪽</td>
+</tr>
+<tr>
+<td>기판(Body, B)</td>
+<td>소자를 만든 반도체 바탕. 보통 소스와 같은 전위이거나 접지·전원에 연결한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>게이트 밑 구조는 MOS 커패시터와 같다. 게이트 전압이 <strong>문턱 전압</strong>을 넘으면 게이트 아래 표면이 반전되어 소스와 드레인을 잇는 <strong>채널</strong>이 생긴다. <strong>채널 길이 L</strong>은 전류가 지나는 방향의 거리, <strong>채널 폭 W</strong>는 그와 수직인 통로의 폭이다. 설계자가 정하는 가장 직접적인 변수가 W/L이다.</p>
+<figure class="dg" data-dg="mosfet-struct" data-cap="MOSFET의 단면, 위에서 본 W와 L, NMOS와 PMOS, 그리고 스위치 모델"></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>NMOS</th>
+<th>PMOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기판(바탕)</td>
+<td>P형</td>
+<td>N형(N웰)</td>
+</tr>
+<tr>
+<td>소스·드레인</td>
+<td>N⁺</td>
+<td>P⁺</td>
+</tr>
+<tr>
+<td>채널 캐리어</td>
+<td>전자</td>
+<td>정공</td>
+</tr>
+<tr>
+<td>켜지는 조건</td>
+<td>게이트가 소스보다 충분히 높을 때</td>
+<td>게이트가 소스보다 충분히 낮을 때</td>
+</tr>
+</tbody>
+</table></div>
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 동작 원리</span>차단·선형·포화</div>
 
-<p>NMOS에서 소스를 0 V로 두고 게이트 전압 $V_{GS}$와 드레인 전압 $V_{DS}$를 바꿔 보면 세 가지 동작이 나타난다.</p>
+<p>NMOS에서 소스를 0 V로 두고 게이트 전압($V_{GS}$)과 드레인 전압($V_{DS}$)을 바꿔 보면 세 가지 동작 영역이 나타난다.</p>
 <ol>
-<li><strong>차단</strong>($V_{GS}&amp;lt;V_{th}$): 채널이 없다. 소스–기판–드레인이 N⁺–P–N⁺이어서 어느 방향으로도 한쪽 PN 접합이 역방향이라 전류가 거의 흐르지 않는다.</li>
-<li><strong>선형</strong>($V_{GS}&gt;V_{th}$, $V_{DS}&amp;lt;V_{GS}-V_{th}$): 채널이 소스에서 드레인까지 이어진다. 채널 전자의 양을 게이트가 정하므로 채널은 <strong>게이트 전압으로 저항값이 바뀌는 저항</strong>처럼 행동한다. 드레인 쪽으로 갈수록 게이트와 채널 사이 전압차가 작아 채널이 조금씩 얇아진다.</li>
-<li><strong>포화</strong>($V_{DS}\ge V_{GS}-V_{th}$): 드레인 끝에서 게이트–채널 전압차가 $V_{th}$ 아래로 떨어져 채널이 사라진다. 이 점을 <strong>핀치오프</strong>라고 한다. 채널 끝의 전자는 드레인 쪽 공핍 영역의 강한 전계에 휩쓸려 드레인으로 넘어가고, 그 뒤로 $V_{DS}$를 올려도 늘어난 전압은 공핍 영역이 떠안아 전류는 거의 일정하다.</li>
+<li><strong>차단</strong>(게이트 전압 &lt; 문턱 전압): 채널이 없다. 소스–기판–드레인이 N⁺–P–N⁺ 구조여서 어느 방향으로든 한쪽 PN 접합이 역방향이라 전류가 거의 흐르지 않는다.</li>
+<li><strong>선형</strong>(게이트 전압 &gt; 문턱 전압, 드레인 전압이 작음): 채널이 소스에서 드레인까지 끊김 없이 이어진다. 채널의 전자 수를 게이트가 정하므로 채널은 <strong>게이트 전압으로 저항이 바뀌는 저항</strong>처럼 행동하고, 전류는 드레인 전압에 비례해 늘어난다.</li>
+<li><strong>포화</strong>(드레인 전압 ≥ 게이트 전압 − 문턱 전압): 드레인 끝에서 게이트와 채널 사이 전압차가 문턱 전압 아래로 떨어져 채널이 사라진다. 이 점을 <strong>핀치오프</strong>라고 한다. 채널 끝의 전자는 드레인 쪽 공핍 영역의 강한 전계에 휩쓸려 드레인으로 넘어가고, 그 뒤로 드레인 전압을 올려도 늘어난 전압은 공핍 영역이 떠안아 전류는 거의 일정하다.</li>
 </ol>
 <figure class="dg" data-dg="mosfet-iv" data-cap="채널 모양에 따른 세 동작 영역, I_D–V_DS 곡선, I_D–V_GS 곡선"></figure>
 
-<div class="custom-highlight-box">[흔한 오해] 핀치오프가 되면 전류가 끊긴다고 생각하기 쉽지만 반대이다. 채널은 드레인 근처에서 얇아질 뿐 전류는 계속 흐른다. 전자가 좁은 구간을 지나 드레인의 전계에 쓸려 들어가므로, 전류는 소스 쪽 채널이 정한다. 그래서 $V_{DS}$에 거의 무관하다.</div>
+<div class="custom-highlight-box">[흔한 오해] 핀치오프가 되면 전류가 끊긴다고 생각하기 쉽지만 반대이다. 채널은 드레인 근처에서 얇아질 뿐 전류는 계속 흐른다. 전자가 좁은 구간을 지나 드레인의 전계에 쓸려 들어가므로, 전류의 크기는 소스 쪽 채널이 정한다. 그래서 포화 전류는 드레인 전압에 거의 무관하다.</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 수식</span>영역별 드레인 전류</div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 드레인 전류</span>영역별 전류식</div>
 
-<p>채널 위의 한 점 $x$에서 채널 전위를 $V(x)$라 하면 그 점의 반전 전하는 $Q_n(x)=-C_{ox}\left[V_{GS}-V_{th}-V(x)\right]$이다. 전류는 $I_D=W\mu_n\left|Q_n\right|\,dV/dx$이므로 소스($V=0$)에서 드레인($V=V_{DS}$)까지 적분하면 선형 영역의 식이 나온다. 이렇게 채널 전위가 천천히 변한다고 보는 것을 <strong>점진적 채널 근사</strong>라고 한다.</p>
+<p>채널의 각 위치에서 반전 전하를 더해 소스부터 드레인까지 적분하면 영역별 드레인 전류($I_D$)가 나온다. 선형 영역과 포화 영역의 식은 다음과 같다.</p>
 <p>$$I_D=\mu_n C_{ox}\frac{W}{L}\left[(V_{GS}-V_{th})V_{DS}-\frac{V_{DS}^2}{2}\right]\quad(\text{선형})$$</p>
-<p>이 식은 $V_{DS}=V_{GS}-V_{th}$에서 최대가 되며, 그 값이 포화 전류이다.</p>
 <p>$$I_D=\frac{1}{2}\mu_n C_{ox}\frac{W}{L}(V_{GS}-V_{th})^2\quad(\text{포화})$$</p>
-<p>$V_{GS}-V_{th}$를 <strong>과구동 전압</strong>(Overdrive Voltage, $V_{ov}$)이라 부른다. 두 식을 읽는 요점은 다음과 같다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>기호</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mu_n$</td>
+<td>전자의 이동도. 같은 전계에서 전자가 얼마나 빨리 움직이는가</td>
+</tr>
+<tr>
+<td>$C_{ox}$</td>
+<td>게이트 산화막의 단위 면적당 용량</td>
+</tr>
+<tr>
+<td>$W$, $L$</td>
+<td>채널 폭, 채널 길이</td>
+</tr>
+<tr>
+<td>$V_{GS}$, $V_{DS}$</td>
+<td>게이트–소스 전압, 드레인–소스 전압</td>
+</tr>
+<tr>
+<td>$V_{th}$</td>
+<td>문턱 전압</td>
+</tr>
+</tbody>
+</table></div>
+<p>$V_{GS}-V_{th}$를 <strong>과구동 전압</strong>(Overdrive Voltage)이라고 한다. 켜진 정도를 나타내는 양이다. 두 식에서 읽을 내용은 다음과 같다.</p>
 <ul>
-<li>선형에서 $V_{DS}$가 작으면 둘째 항을 무시해 $I_D\approx\mu_nC_{ox}\frac{W}{L}V_{ov}V_{DS}$가 된다. 즉 <strong>켜짐 저항</strong> $R_{on}\approx\left[\mu_nC_{ox}\frac{W}{L}V_{ov}\right]^{-1}$인 저항이다.</li>
-<li>포화에서는 $I_D$가 $V_{ov}$의 <strong>제곱</strong>에 비례한다. 게이트 전압을 2배의 과구동으로 올리면 전류는 4배가 된다.</li>
-<li>전류는 $\mu_nC_{ox}\frac{W}{L}$에 비례한다. 이동도 $\mu_n$과 $C_{ox}$는 공정이 정하고, $W/L$은 설계자가 정한다.</li>
+<li>선형 영역에서 드레인 전압이 작으면 전류는 드레인 전압에 비례하며, 이때 소자는 과구동 전압이 클수록 저항이 작은 <strong>켜짐 저항</strong>을 가진 스위치이다.</li>
+<li>포화 영역의 전류는 과구동 전압의 <strong>제곱</strong>에 비례한다. 과구동 전압을 2배로 하면 전류는 4배가 된다.</li>
+<li>전류는 $\mu_n C_{ox}W/L$에 비례한다. 이동도와 산화막 용량은 공정이, W/L은 설계자가 정한다.</li>
 </ul>
-<div class="custom-highlight-box">[수치 예] $\mu_nC_{ox}=200\,\mathrm{\mu A/V^2}$, $W/L=10$, $V_{ov}=0.5\,\mathrm{V}$이면 포화 전류는 $\frac{1}{2}\times200\,\mathrm{\mu A/V^2}\times10\times(0.5)^2=0.25\,\mathrm{mA}$이다. 같은 조건에서 $W/L$만 2배로 하면 전류도 2배가 된다.</div>
-
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>조건</th>
+<th>포화 전류</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mu_nC_{ox}=200\,\mathrm{\mu A/V^2}$, $W/L=10$, 과구동 전압 0.5 V</td>
+<td>0.25 mA</td>
+</tr>
+<tr>
+<td>같은 조건에서 W/L만 2배</td>
+<td>0.5 mA</td>
+</tr>
+<tr>
+<td>같은 조건에서 과구동 전압만 1 V</td>
+<td>1 mA</td>
+</tr>
+</tbody>
+</table></div>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 증폭 특성</span>전달 컨덕턴스와 출력 저항</div>
 
-<p>포화 영역에서 게이트 전압이 전류를 얼마나 잘 바꾸는지를 <strong>전달 컨덕턴스</strong> $g_m=\partial I_D/\partial V_{GS}$로 나타낸다.</p>
-<p>$$g_m=\mu_nC_{ox}\frac{W}{L}V_{ov}=\frac{2I_D}{V_{ov}}$$</p>
-<p>위 수치 예에서는 $g_m=1\,\mathrm{mS}$이다. 포화 영역의 곡선이 완전히 평평하지는 않아서, $V_{DS}$가 커지면 전류가 조금씩 늘어난다(채널 길이 변조). 이를 $I_D\propto(1+\lambda V_{DS})$로 표현하고, 출력 저항은 $r_o\approx 1/(\lambda I_D)$이다. 아날로그 증폭기의 이득은 대략 $g_m r_o$로 정해지므로, 채널을 길게 해 $\lambda$를 줄이는 것이 이득을 확보하는 방법이다. 디지털 회로는 차단과 선형 영역을 오가는 스위치로 쓰고, 아날로그 회로는 포화 영역에서 증폭기로 쓴다.</p>
+<p>포화 영역에서 게이트 전압이 전류를 얼마나 잘 바꾸는지를 <strong>전달 컨덕턴스</strong>($g_m$)로 나타낸다. 게이트 전압을 조금 바꿨을 때 드레인 전류가 바뀌는 비율이다.</p>
+<p>$$g_m=\frac{\partial I_D}{\partial V_{GS}}=\mu_nC_{ox}\frac{W}{L}(V_{GS}-V_{th})$$</p>
+<p>위 표의 첫 조건에서는 1 mS이다. 한편 포화 영역의 곡선은 완전히 평평하지 않고, 드레인 전압이 커지면 전류가 조금씩 늘어난다. 핀치오프 점이 소스 쪽으로 옮겨 실효 채널 길이가 짧아지기 때문이며 이를 <strong>채널 길이 변조</strong>라고 한다. 이 기울기가 <strong>출력 저항</strong>($r_o$)을 정하고, 아날로그 증폭기의 이득은 대략 $g_m r_o$이다. 채널을 길게 하면 이 효과가 줄어 이득을 확보할 수 있다.</p>
+<p>디지털 회로는 차단과 선형 영역을 오가는 스위치로, 아날로그 회로는 포화 영역에서 증폭기로 MOSFET을 쓴다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수</span>전류를 바꾸는 요소</div>
 
 <div class="table-wrap"><table>
@@ -2911,33 +3018,33 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </thead>
 <tbody>
 <tr>
-<td>$W$ (폭)</td>
+<td>W (폭)</td>
 <td>전류 증가</td>
 <td>면적과 기생 용량도 함께 증가</td>
 </tr>
 <tr>
-<td>$L$ (길이)</td>
+<td>L (길이)</td>
 <td>전류 감소</td>
 <td>줄이면 빠르지만 단채널 효과가 커짐</td>
 </tr>
 <tr>
-<td>$C_{ox}$ (얇은 산화막)</td>
+<td>산화막 두께 (얇게)</td>
 <td>전류 증가</td>
 <td>게이트 누설과 신뢰성이 한계</td>
 </tr>
 <tr>
-<td>$\mu_n$ (이동도)</td>
+<td>이동도</td>
 <td>전류 증가</td>
 <td>전자가 정공보다 약 2~3배 크다. PMOS를 더 넓게 만드는 이유</td>
 </tr>
 <tr>
-<td>$V_{th}$ (문턱 전압)</td>
+<td>문턱 전압</td>
 <td>전류 감소</td>
 <td>켜지는 시점이 늦어진다</td>
 </tr>
 <tr>
 <td>온도</td>
-<td>이동도 감소, $V_{th}$ 감소</td>
+<td>이동도 감소, 문턱 전압 감소</td>
 <td>두 효과가 반대 방향이라 바이어스에 따라 전류가 늘 수도 줄 수도 있다</td>
 </tr>
 </tbody>
@@ -2945,31 +3052,33 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-badge-heading"><span class="custom-badge">⚖️ 한계</span>이상적인 식과 실제 소자의 차이</div>
 
 <ul>
-<li><strong>속도 포화</strong>: 채널이 짧아 전계가 매우 크면 전자의 속도가 포화 속도에서 더 오르지 않는다. 그러면 $I_D$가 $V_{ov}$의 제곱이 아니라 거의 1제곱에 가깝게 늘어나, 위 제곱 법칙은 긴 채널에서만 잘 맞는다.</li>
-<li><strong>서브스레숄드 누설</strong>: $V_{GS}&amp;lt;V_{th}$에서도 전류는 지수적으로 작게 흐른다. 꺼진 트랜지스터가 수십억 개 모이면 대기 전력이 된다.</li>
-<li><strong>바디 효과</strong>: 소스 전압이 기판보다 높으면 $V_{th}$가 올라간다.</li>
-<li><strong>DIBL·단채널 효과</strong>: 짧은 채널에서는 드레인 전압이 $V_{th}$를 낮춘다.</li>
+<li><strong>속도 포화</strong>: 채널이 짧아 전계가 매우 크면 전자의 속도가 한계(포화 속도)에서 더 오르지 않는다. 그러면 포화 전류가 과구동 전압의 제곱이 아니라 거의 1제곱에 가깝게 늘어나, 위 제곱 법칙은 긴 채널에서만 잘 맞는다.</li>
+<li><strong>서브스레숄드 누설</strong>: 게이트 전압이 문턱 전압보다 낮아도 전류는 지수적으로 작게 흐른다. 꺼진 트랜지스터가 수십억 개 모이면 대기 전력이 된다.</li>
+<li><strong>바디 효과</strong>: 소스 전압이 기판보다 높으면 문턱 전압이 올라간다.</li>
+<li><strong>DIBL·단채널 효과</strong>: 짧은 채널에서는 드레인 전압이 문턱 전압을 낮춘다.</li>
 </ul>
-<div class="custom-highlight-box">[실무 코멘트] 설계에서는 $W/L$로 원하는 전류와 속도를 맞추고, 공정에서는 $C_{ox}$, 도핑, 게이트 재료로 $V_{th}$와 누설을 맞춘다. 두 쪽이 서로 맞물려 있어서 "트랜지스터를 빠르게 만든다"는 말은 곧 "누설과 전력을 얼마나 감수할 것인가"와 같은 문제이다.</div>
+<div class="custom-highlight-box">[실무 코멘트] 설계에서는 W/L로 원하는 전류와 속도를 맞추고, 공정에서는 산화막 용량, 도핑, 게이트 재료로 문턱 전압과 누설을 맞춘다. 두 쪽이 서로 맞물려 있어서 "트랜지스터를 빠르게 만든다"는 말은 곧 "누설과 전력을 얼마나 감수할 것인가"와 같은 문제이다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방향</span>미세화와 구조 변화</div>
 
 <ul>
-<li><strong>High-k/금속 게이트</strong>: 물리적으로는 두껍게, 전기적으로는 얇게 만들어 누설을 줄이며 $C_{ox}$를 유지한다.</li>
+<li><strong>High-k/금속 게이트</strong>: 물리적으로는 두껍게, 전기적으로는 얇게 만들어 누설을 줄이며 산화막 용량을 유지한다.</li>
 <li><strong>스트레인 실리콘</strong>: 채널에 응력을 가해 이동도를 높인다.</li>
 <li><strong>FinFET, GAA 나노시트</strong>: 게이트가 채널을 여러 면에서 감싸 짧은 채널에서도 게이트의 제어력을 유지한다.</li>
 </ul>
+<figure class="dg" data-dg="finfet-gaa" data-cap="게이트가 채널을 감싸는 방식: 평면, FinFET, GAA 나노시트"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li><strong>동작 3가지</strong>: 차단($V_{GS}&amp;lt;V_{th}$) / 선형($V_{DS}&amp;lt;V_{ov}$, 저항) / 포화($V_{DS}\ge V_{ov}$, 핀치오프, 전류 일정).</li>
-<li><strong>선형식</strong>: $I_D=\mu_nC_{ox}\frac{W}{L}\left[V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right]$.</li>
-<li><strong>포화식</strong>: $I_D=\frac{1}{2}\mu_nC_{ox}\frac{W}{L}V_{ov}^2$, $V_{ov}=V_{GS}-V_{th}$.</li>
-<li><strong>$g_m$</strong>: $\mu_nC_{ox}\frac{W}{L}V_{ov}=2I_D/V_{ov}$. $r_o\approx1/(\lambda I_D)$.</li>
-<li><strong>영역 경계</strong>: $V_{DS}=V_{GS}-V_{th}$.</li>
-<li><strong>한계</strong>: 속도 포화, 서브스레숄드 누설, 바디 효과, 채널 길이 변조.</li>
+<li><strong>구조</strong>: 게이트·소스·드레인·기판 네 단자. W는 통로의 폭, L은 통로의 길이.</li>
+<li><strong>동작 3가지</strong>: 차단(채널 없음) / 선형(채널이 이어져 저항처럼 동작) / 포화(핀치오프, 전류 거의 일정).</li>
+<li><strong>포화 전류</strong>: 과구동 전압의 제곱에 비례하며 $\mu_nC_{ox}W/L$에 비례한다. $I_D=\tfrac12\mu_nC_{ox}\tfrac{W}{L}(V_{GS}-V_{th})^2$.</li>
+<li><strong>전달 컨덕턴스</strong>는 게이트 전압의 전류 제어 능력이고, <strong>출력 저항</strong>은 채널 길이 변조가 정한다. 증폭기 이득은 두 값의 곱.</li>
+<li>NMOS는 전자(P형 기판), PMOS는 정공(N웰)이 나르며 전자의 이동도가 더 크다.</li>
+<li><strong>한계</strong>: 속도 포화, 서브스레숄드 누설, 바디 효과, 단채널 효과.</li>
 </ul>
-<div class="custom-highlight-box">[면접 팁] "MOSFET의 세 영역을 설명하세요"에는 채널 모양(없음 / 끊김 없음 / 드레인 끝 핀치오프)과 $I_D$–$V_{DS}$ 곡선을 함께 그려 말한다. 꼬리 질문으로 "포화에서 전류가 왜 일정한가", "PMOS를 NMOS보다 크게 만드는 이유", "채널 길이 변조란 무엇인가"가 자주 나온다.</div></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-15816e5b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">핫 캐리어 효과</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-11d46005/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">MOS 커패시터 (축적·공핍·반전)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-de1dee15/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">서브스레숄드 전류와 스윙</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-d16eb481/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">문턱 전압</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li></ul></nav></div>
+<div class="custom-highlight-box">[면접 팁] "MOSFET의 세 가지 동작 영역을 설명하세요"는 채널 모양(없음 / 이어짐 / 드레인 쪽 소멸)과 전류의 드레인 전압 의존성(0 / 비례 / 거의 무관)을 함께 말하면 된다. 이어서 핀치오프에서 전류가 왜 안 끊기는지, 채널 길이 변조가 무엇인지 묻는 경우가 많다.</div></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-15816e5b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">핫 캐리어 효과</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-11d46005/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">MOS 커패시터 (축적·공핍·반전)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-de1dee15/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">서브스레숄드 전류와 스윙</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-d16eb481/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">문턱 전압</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
