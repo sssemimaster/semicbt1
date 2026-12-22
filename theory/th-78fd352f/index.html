@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>멀티 패터닝 (SADP·LELE) 정리 — 3. 포토 공정 (Photo) | 반도체 새김</title>
-  <meta name="description" content="반도체 제조에서 선폭이 점점 줄어들며, 기존의 단일 패터닝 방법으로는 원하는 해상도를 얻기 어려워졌다. 이는 특히 포토 공정에서 해상도 한계를 초과하는 경우에 발생한다."><link rel="canonical" href="https://semicarve.com/theory/th-78fd352f/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="멀티 패터닝 (SADP·LELE) 정리 — 3. 포토 공정 (Photo) | 반도체 새김"><meta property="og:description" content="반도체 제조에서 선폭이 점점 줄어들며, 기존의 단일 패터닝 방법으로는 원하는 해상도를 얻기 어려워졌다. 이는 특히 포토 공정에서 해상도 한계를 초과하는 경우에 발생한다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-78fd352f/">
+  <meta name="description" content="설계를 두 마스크로 나누는 일을 레이아웃 분해(색칠하기, 컬러링)라고 한다. 최소 간격보다 가까운 두 패턴은 서로 다른 마스크(색)에 배정해야 하는데, 세 패턴이 서로 모두 가까우면 두 색으로 나눌 수 없는 충돌…"><link rel="canonical" href="https://semicarve.com/theory/th-78fd352f/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="멀티 패터닝 (SADP·LELE) 정리 — 3. 포토 공정 (Photo) | 반도체 새김"><meta property="og:description" content="설계를 두 마스크로 나누는 일을 레이아웃 분해(색칠하기, 컬러링)라고 한다. 최소 간격보다 가까운 두 패턴은 서로 다른 마스크(색)에 배정해야 하는데, 세 패턴이 서로 모두 가까우면 두 색으로 나눌 수 없는 충돌…"><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-78fd352f/">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "멀티 패터닝 (SADP·LELE)", "description": "반도체 제조에서 선폭이 점점 줄어들며, 기존의 단일 패터닝 방법으로는 원하는 해상도를 얻기 어려워졌다. 이는 특히 포토 공정에서 해상도 한계를 초과하는 경우에 발생한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-11-17", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-78fd352f/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "멀티 패터닝 (SADP·LELE)"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "멀티 패터닝 (SADP·LELE)", "description": "설계를 두 마스크로 나누는 일을 레이아웃 분해(색칠하기, 컬러링)라고 한다. 최소 간격보다 가까운 두 패턴은 서로 다른 마스크(색)에 배정해야 하는데, 세 패턴이 서로 모두 가까우면 두 색으로 나눌 수 없는 충돌…", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-78fd352f/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "멀티 패터닝 (SADP·LELE)"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2866,87 +2866,49 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">멀티 패터닝 (SADP·LELE)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#멀티패터닝(SADP·LELE)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>멀티 패터닝 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">멀티 패터닝 (SADP·LELE)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#멀티패터닝(SADP·LELE)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>멀티 패터닝 (SADP·LELE)</div>
 
-<p>반도체 제조에서 선폭이 점점 줄어들며, 기존의 단일 패터닝 방법으로는 원하는 해상도를 얻기 어려워졌다. 이는 특히 포토 공정에서 해상도 한계를 초과하는 경우에 발생한다. 해상도가 부족하면 전기적 특성을 유지하기 어렵고, 소자의 성능과 수율이 떨어진다. 따라서 이러한 문제를 해결하기 위해 <strong>멀티 패터닝</strong> 기술이 필요하다. 멀티 패터닝은 기존 포토 공정의 한계를 극복하고, 더 미세한 패턴을 구현하는 방법을 제공한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>멀티 패터닝의 기본 원리</div>
+<p><strong>멀티 패터닝</strong>은 노광 한 번으로는 찍을 수 없는 촘촘한 패턴을, 여러 번의 노광·식각이나 증착 단계를 거쳐 나누어 만드는 기술이다. 한 번의 노광으로 만들 수 있는 가장 촘촘한 간격(피치)에는 광학적 한계가 있다. 예를 들어 ArF 액침(파장 193 nm, NA 1.35)에서 k₁이 이론적 하한인 0.25라면 반피치는 약 36 nm, 즉 피치는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="0.25 × 193 / 1.35 = 35.7 nm가 반피치이고 이를 두 배 한 값이다. 실제 양산 공정은 이보다 여유를 두고 쓰므로 단일 노광의 실용 한계는 더 크다.">약 72 nm</button>이다. 이보다 촘촘한 선이 필요해지자 EUV가 준비되기 전까지 업계는 노광을 한 번에 끝내는 대신 패턴을 쪼개 여러 번에 걸쳐 만드는 길을 택했다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 방식 1</span>LELE: 두 번 찍고 두 번 식각</div>
 
-<p>멀티 패터닝은 하나의 패턴을 여러 번의 노광과 식각을 통해 반복하여 형성하는 기술이다. 예를 들어, <strong>SADP</strong>(Self-Aligned Double Patterning)와 <strong>LELE</strong>(Litho-Etch-Litho-Etch) 방식이 있다. SADP는 초기 패턴을 형성한 후, 그 패턴을 기준으로 자가 정렬된 추가 패턴을 형성한다. 반면, LELE는 두 번의 노광과 식각을 통해 패턴을 형성한다. 이러한 방식들은 각각의 장단점이 있으며, 소자의 특성과 요구 사항에 따라 선택된다.</p>
-<div class="custom-highlight-box">[면접 팁] 멀티 패터닝의 종류와 각각의 원리를 정확히 이해하고 설명할 수 있어야 한다.</div>
+<p><strong>LELE</strong>(Litho-Etch-Litho-Etch)는 가장 이해하기 쉬운 방식이다. 원래의 설계 패턴을 서로 겹치지 않는 두 묶음(A군, B군)으로 나누어 마스크를 두 장 만든다. 첫 번째 마스크로 노광하고 식각해서 A군을 하드마스크에 옮긴 뒤, 두 번째 마스크로 한 번 더 노광하고 식각해 B군을 사이사이에 넣는다. 각 마스크 안에서는 선 사이가 넉넉해서 기존 장비로 찍을 수 있고, 둘을 합치면 피치가 절반이 된다.</p>
+<figure class="dg" data-dg="lele-flow" data-cap="두 번 노광·식각하는 LELE와 오버레이 오차"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>멀티 패터닝 직관적 이해</div>
+<p>설계를 두 마스크로 나누는 일을 레이아웃 분해(색칠하기, 컬러링)라고 한다. 최소 간격보다 가까운 두 패턴은 서로 다른 마스크(색)에 배정해야 하는데, 세 패턴이 서로 모두 가까우면 두 색으로 나눌 수 없는 충돌이 생긴다. 이럴 때는 한 패턴을 둘로 쪼개서 이어 붙이는 스티치를 넣거나 설계를 고쳐야 하는데, 스티치는 오버레이 오차에 약하다.</p>
+<p>LELE의 가장 큰 약점은 <strong>오버레이</strong>이다. 두 번의 노광이 각각 따로 정렬되므로, 두 번째 노광이 조금만 어긋나도 B군이 한쪽으로 쏠려 이웃 선과의 간격이 한쪽은 좁고 한쪽은 넓어진다. 또 두 번의 노광은 서로 독립이어서 A군과 B군의 선폭 분포가 서로 다른 평균을 갖는 두 봉우리 모양이 되기도 한다. 간격이 좁아진 쪽은 단락 위험이 커지고 선폭이 흔들리면 저항과 용량도 흔들린다. 여기에 마스크 두 장, 노광 두 번, 식각 두 번이 필요해서 비용도 오른다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 방식 2</span>SADP: 스페이서로 피치를 줄인다</div>
 
-<p>멀티 패터닝을 이해하는 간단한 방법은, 하나의 큰 그림을 여러 조각으로 나누어 차례로 그리는 작업을 상상하는 것이다. 각 조각은 단일 패터닝 공정에 해당하며, 조각들을 연결하여 완성된 그림을 형성하는 것이 멀티 패터닝의 목표이다. 이 과정에서 각 패턴이 서로 정확히 맞물려야 하므로, 정밀한 공정 제어가 필수적이다. 이러한 기술적 도전 때문에 멀티 패터닝은 고도의 기술력을 요구한다. </p>
-<figure class="dg" data-dg="multi-patterning" data-cap="SADP로 피치를 절반으로 줄이는 단계와, 마스크 두 장을 쓰는 LELE"></figure>
+<p><strong>SADP</strong>(Self-Aligned Double Patterning, 자기 정렬 이중 패터닝)는 발상이 다르다. 노광으로는 거친 피치의 심 패턴(<strong>맨드릴</strong>)만 만들고, 이 패턴의 옆벽에 만든 얇은 막(스페이서)을 새 마스크로 쓴다. 과정은 다섯 단계이다. 맨드릴을 만들고, 그 위에 막을 균일하게 덮고, 평평한 면의 막을 이방성 식각으로 걷어내 옆벽에만 남기고, 맨드릴을 선택적으로 제거하고, 남은 스페이서를 마스크 삼아 아래 막을 식각한다. 맨드릴 하나가 있던 자리에 스페이서가 두 개 남으므로 선의 수가 두 배, 피치가 절반이 된다.</p>
+<figure class="dg" data-dg="sadp-flow" data-cap="맨드릴에서 피치 절반 패턴까지 다섯 단계"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>SADP의 동작 원리</div>
+<p>SADP의 핵심은 <strong>선폭을 노광이 아니라 막의 두께가 정한다</strong>는 점이다. 증착은 두께를 매우 균일하게 만들 수 있어서 선폭 균일도가 좋고, 두 선이 하나의 맨드릴에서 함께 만들어지므로(자기 정렬) 두 번째 노광이 없어 LELE 같은 정렬 오차가 생기지 않는다. 그래서 규칙적인 선 패턴이 반복되는 낸드 플래시 같은 메모리에서 먼저 양산에 쓰였고, 이후 논리 소자의 미세한 배선과 핀에도 쓰였다. 스페이서 막을 한 번 더 입혀 같은 과정을 되풀이하면 피치가 4분의 1이 되는 <strong>SAQP</strong>(자기 정렬 사중 패터닝)가 된다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 부수 공정</span>컷 마스크</div>
 
-<p>SADP(Sidewall Image Transfer)는 패턴을 두 번 그리는 대신, 보조 패턴의 측벽을 이용해 원하는 패턴을 형성하는 방법이다. 먼저, 기판에 보조 패턴을 형성하고, 그 측벽에 새로운 물질을 증착한다. 이 증착된 물질을 이용해 최종 패턴을 전사한다. 따라서 SADP는 <strong>측벽의 두께</strong>와 <strong>증착된 물질의 균일도</strong>가 패턴의 정확성을 결정한다.</p>
-<p>측벽 두께를 측정하는 것은 SADP의 핵심이다. 측벽 두께는 주로 <strong>전자현미경(SEM)</strong>을 통해 측정한다. 이 두께가 일정하지 않으면 패턴 전사 시 불균일한 패턴이 형성될 수 있다. 또한, 측벽 물질의 균일한 증착은 후속 공정의 성공 여부를 좌우한다.</p>
-<div class="custom-highlight-box">[실무 코멘트] SADP의 성공은 측벽 두께의 균일성과 증착 물질의 선택에 크게 좌우된다.</div>
+<p>SADP로 만들어지는 것은 길게 이어진 선 패턴이다. 실제 배선은 군데군데 끊어져야 하므로 선을 잘라 내는 별도의 마스크(컷 마스크, 블록 마스크)가 필요하다. 이 마스크 노광은 선에 정확히 맞춰야 하므로 여기서도 오버레이가 중요해진다. 7 nm 급에서 금속 피치가 40 nm 이하가 되면서 이처럼 맨드릴 마스크와 블록 마스크 두 장을 쓰는 스페이서 방식이 필수가 되었다고 설명하는 특허도 있다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>피치 워크와 가장자리 배치 오차</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>LELE의 동작 원리</div>
+<p>SADP에도 약점이 있다. 스페이서 두께가 맨드릴 둘레에서 조금씩 다르거나 맨드릴의 선폭이 목표에서 어긋나면, 맨드릴이 있던 자리의 간격(S1)과 이웃 맨드릴 사이 간격(S2)이 달라진다. 모든 선이 같은 간격이어야 하는데 간격이 두 가지로 번갈아 나타나는 현상이 <strong>피치 워크</strong>이다. 맨드릴의 선폭, 스페이서 두께, 스페이서 모양이 어긋나면 생기며, SAQP처럼 단계가 많아지면 오차가 더 쌓인다. 또 에치백 후의 스페이서가 한쪽으로 기울거나 비대칭이면 식각 균일도가 나빠지고 선 가장자리 거칠기도 커진다.</p>
+<figure class="dg" data-dg="pitch-walk" data-cap="스페이서 패턴의 간격이 번갈아 달라지는 피치 워크"></figure>
 
-<p>LELE(Litho-Etch-Litho-Etch)는 노광과 식각을 두 번 반복하여 패턴을 정밀하게 형성하는 방법이다. 첫 번째 노광과 식각에서 큰 패턴을 형성한 후, 두 번째 노광과 식각으로 작은 패턴을 추가로 형성한다. 이 과정에서 <strong>두 번의 노광 정렬 정확도</strong>가 패턴의 해상도를 결정한다.</p>
-<p>LELE의 패턴 정렬 정확도는 <strong>정렬 마크</strong>를 통해 측정한다. 정렬 마크는 두 번의 노광 단계에서 패턴이 정확히 겹쳐지는지 확인하는 기준이 된다. 이 마크의 위치와 정확도는 <strong>광학 현미경</strong>을 사용하여 측정하며, 정렬 오차를 최소화하는 것이 중요하다.</p>
-<div class="custom-highlight-box">[흔한 오해] 멀티 패터닝은 단순히 패턴을 여러 번 그리는 것이 아니라, 정밀한 정렬과 측벽 제어를 통해 패턴 정확성을 높이는 기술이다.</div>
+<p>이런 오차를 모두 합쳐 최종 패턴의 가장자리가 목표 위치에서 벗어난 정도를 <strong>가장자리 배치 오차</strong>(EPE)라고 하며, 멀티 패터닝의 성패는 EPE를 허용 범위 안에 두는 일에 달려 있다. LELE에서는 오버레이, SADP에서는 두께와 모양의 균일도가 EPE의 주된 원인이다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 선택</span>EUV 이후의 멀티 패터닝</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>SADP와 LELE의 변수</div>
+<p>멀티 패터닝은 시간이 많이 든다. 마스크 층이 늘면 그만큼 노광·식각·세정이 되풀이되어, 7 nm 급에서 이를 극단적으로 쓰면 웨이퍼 하나를 출하하는 데 5개월에 가깝게 걸린다는 설명도 있다. EUV가 도입되면서 일부 층은 단일 노광으로 대체되었다. 하지만 한 번의 EUV 노광으로 아주 촘촘한 피치를 안정적으로 찍는 것은 확률적 결함과 처리량 때문에 쉽지 않아, 가장 촘촘한 층에서는 EUV 위에 다시 이중 패터닝을 쓰거나 High-NA 장비를 기다리는 선택지가 논의된다. 결국 어떤 방식을 쓸지는 비용과 불량률, 정렬 요구, 처리 시간을 층마다 비교해 정한다.</p>
+<div class="custom-highlight-box">[흔한 오해] SADP가 LELE보다 항상 낫다고 생각하기 쉽다. SADP는 오버레이에 강하지만 단계가 많고, 2차원적인 불규칙 패턴을 만들기 어려워 1차원 선 패턴에 주로 쓰인다. LELE는 불규칙한 패턴도 만들 수 있는 대신 오버레이가 어렵다. 두 방식은 장단점이 맞바뀐다.</div>
 
-<p>SADP와 LELE의 패턴 형성 과정은 다양한 변수에 의해 영향을 받는다. 특히, 측벽 두께, 증착 균일도, 노광 정렬 정확도 등이 중요하다. 아래 표는 이러한 변수들이 패턴 형성에 미치는 영향을 정리한 것이다.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>변수</th>
-<th>SADP 영향</th>
-<th>LELE 영향</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>측벽 두께</td>
-<td>두께 균일성은 패턴 폭의 균일성을 좌우</td>
-<td>N/A</td>
-</tr>
-<tr>
-<td>증착 균일도</td>
-<td>측벽 물질의 균일한 증착이 필수적</td>
-<td>N/A</td>
-</tr>
-<tr>
-<td>노광 정렬 정확도</td>
-<td>N/A</td>
-<td>두 번의 노광 단계에서 정확한 정렬이 필요</td>
-</tr>
-</tbody>
-</table></div>
-<p>패턴 형성에 영향을 미치는 변수들은 공정의 성공과 직결된다. SADP에서는 측벽의 균일한 두께와 증착이 중요하고, LELE에서는 노광 정렬이 패턴의 해상도를 결정한다. 이 요소들은 각각의 공정에서 최적화되어야 한다.</p>
-<p>$$ 
-R = k_1 \frac{\lambda}{NA}
-$$</p>
-<ul>
-<li>$R$: 해상도</li>
-<li>$k_1$: 공정 상수</li>
-<li>$\lambda$: 광원의 파장</li>
-<li>$NA$: 개구수</li>
-</ul>
-<p>해상도 $R$은 광원의 파장 $\lambda$와 개구수 $NA$에 의해 결정된다. LELE에서 노광 정렬이 정확할수록, 해상도가 더 높아질 수 있다. SADP에서는 측벽 두께와 증착 균일도가 간접적으로 해상도에 영향을 준다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>멀티 패터닝의 문제점</div>
+<div class="custom-highlight-box">[실무 코멘트] 멀티 패터닝 층은 노광 한 번이 아니라 증착, 식각, 세정까지 여러 공정이 이어져서 불량 원인을 찾기도 어렵다. 한 단계의 작은 편차가 뒤 단계에서 증폭되므로, 단계마다 선폭과 두께를 측정해 공정 전체를 함께 최적화한다.</div>
 
-<p>멀티 패터닝 기법은 고해상도의 패턴을 구현하는 데 필수적이지만, 실무에서 여러 문제에 직면한다. <strong>정렬 오차</strong>는 가장 큰 문제 중 하나다. 정확한 패턴 정렬이 요구되지만, 두 번의 노광 과정에서 발생하는 오차는 패턴의 왜곡을 초래할 수 있다. 또한, <strong>공정 복잡성</strong>이 증가하면서 비용과 시간이 늘어난다. 여러 단계의 증착과 식각이 반복되면서 생산성이 떨어질 수 있다. 마지막으로, <strong>측벽의 두께</strong>와 <strong>증착된 물질의 균일도</strong>가 불균일하면 전기적 특성에 영향을 미칠 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>멀티 패터닝 개선 방향</div>
+<div class="custom-highlight-box">[면접 팁] LELE와 SADP를 정의한 뒤 각각의 약점을 함께 말하면 이해도가 드러난다. LELE는 노광 두 번의 오버레이, SADP는 스페이서 두께와 맨드릴 선폭의 균일도(피치 워크)가 약점이고, 둘 다 공정 수와 비용이 늘어난다.</div>
 
-<p>멀티 패터닝의 문제점을 개선하기 위해 다양한 접근이 시도되고 있다. <strong>정렬 마크의 정밀도</strong>를 높이는 방법이 있다. 이를 통해 노광 오차를 줄일 수 있다. 또한, <strong>자동화된 공정 제어 시스템</strong>을 도입하여 공정의 변동성을 최소화할 수 있다. <strong>신소재 개발</strong>도 중요한데, 균일한 두께로 증착할 수 있는 소재를 사용하면 공정의 일관성을 높일 수 있다. 마지막으로, <strong>공정 시뮬레이션</strong>을 통해 잠재적인 문제를 사전에 식별하고 해결하는 방안도 고려된다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li>멀티 패터닝의 주요 문제점: 정렬 오차, 공정 복잡성 증가</li>
-<li>개선 방향: 정렬 마크 정밀도, 자동화된 공정 제어, 신소재 개발</li>
-<li>SADP와 LELE의 차이: SADP는 측벽을 형성, LELE는 두 번의 노광</li>
-<li>실무에서의 주요 고려 사항: 측벽 두께, 증착 균일도</li>
-<li>정렬 마크의 중요성: 두 번의 노광 정렬 정확도에 영향을 줌</li>
-</ul>
-<div class="custom-highlight-box">[면접 팁] 멀티 패터닝의 정렬 오차 문제와 해결책을 설명할 수 있어야 한다.</div></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-fb4b421d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토 공정 단계별 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-a2f8d01b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">OPC와 해상도 향상 기술</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-761ee350/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토레지스트</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-d601e628/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">해상도와 초점 심도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li></ul></nav></div>
+<li>멀티 패터닝은 한 번의 노광으로 찍을 수 없는 촘촘한 피치를 여러 단계로 나눠 만든다.</li>
+<li>LELE는 마스크 두 장으로 노광·식각을 두 번 하며, 오버레이가 약점이다.</li>
+<li>SADP는 맨드릴 옆벽에 스페이서를 만들고 맨드릴을 제거해 피치를 절반으로 만들며, SAQP는 이를 한 번 더 반복한다.</li>
+<li>SADP의 선폭은 스페이서 막의 두께가 정하고, 약점은 피치 워크와 스페이서 균일도이다.</li>
+<li>선을 끊는 컷 마스크가 따로 필요하고, 최종 품질은 EPE로 평가한다.</li>
+</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-fb4b421d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토 공정 단계별 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-a2f8d01b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">OPC와 해상도 향상 기술</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-761ee350/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토레지스트</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-d601e628/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">해상도와 초점 심도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
