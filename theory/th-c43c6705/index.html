@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>어닐링과 RTP 정리 — 2. 산화 공정 (Oxidation) | 반도체 새김</title>
-  <meta name="description" content="반도체 웨이퍼는 여러 공정을 거치면서 물리적, 화학적 스트레스를 받는다. 특히, 이온 주입 공정 후에는 웨이퍼 내부에 결함이 생기고, 전기적 특성이 저하될 수 있다."><link rel="canonical" href="https://semicarve.com/theory/th-c43c6705/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="어닐링과 RTP 정리 — 2. 산화 공정 (Oxidation) | 반도체 새김"><meta property="og:description" content="반도체 웨이퍼는 여러 공정을 거치면서 물리적, 화학적 스트레스를 받는다. 특히, 이온 주입 공정 후에는 웨이퍼 내부에 결함이 생기고, 전기적 특성이 저하될 수 있다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-c43c6705/">
+  <meta name="description" content="이온 주입 직후의 실리콘에는 두 가지 문제가 있다. 결정이 부서져 있어서(손상) 전자의 이동이 방해받고, 도펀트는 대부분 격자 자리가 아닌 틈새에 있어서 전기적으로 일하지 않는다(비활성)."><link rel="canonical" href="https://semicarve.com/theory/th-c43c6705/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="어닐링과 RTP 정리 — 2. 산화 공정 (Oxidation) | 반도체 새김"><meta property="og:description" content="이온 주입 직후의 실리콘에는 두 가지 문제가 있다. 결정이 부서져 있어서(손상) 전자의 이동이 방해받고, 도펀트는 대부분 격자 자리가 아닌 틈새에 있어서 전기적으로 일하지 않는다(비활성)."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-c43c6705/">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "어닐링과 RTP", "description": "반도체 웨이퍼는 여러 공정을 거치면서 물리적, 화학적 스트레스를 받는다. 특히, 이온 주입 공정 후에는 웨이퍼 내부에 결함이 생기고, 전기적 특성이 저하될 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-11-17", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-c43c6705/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "어닐링과 RTP"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "어닐링과 RTP", "description": "이온 주입 직후의 실리콘에는 두 가지 문제가 있다. 결정이 부서져 있어서(손상) 전자의 이동이 방해받고, 도펀트는 대부분 격자 자리가 아닌 틈새에 있어서 전기적으로 일하지 않는다(비활성).", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-c43c6705/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "어닐링과 RTP"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2866,73 +2866,45 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">어닐링과 RTP</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#어닐링과RTP</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>어닐링의 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">어닐링과 RTP</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#어닐링과RTP</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>어닐링과 RTP</div>
 
-<p>반도체 웨이퍼는 여러 공정을 거치면서 물리적, 화학적 스트레스를 받는다. 특히, 이온 주입 공정 후에는 웨이퍼 내부에 결함이 생기고, 전기적 특성이 저하될 수 있다. 이런 결함을 제거하고, 웨이퍼의 물리적 특성을 회복시키기 위해 <strong>어닐링(Annealing)</strong>이 필요하다. 어닐링은 고온에서 웨이퍼를 열처리하여 결함을 줄이고, 결정 구조를 재정렬하여 전기적 특성을 개선한다. 이 과정을 통해 웨이퍼의 전기적 성능이 회복되고, 후속 공정에서의 안정성을 보장할 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>RTP의 정의</div>
+<p><strong>어닐링</strong>(Annealing)은 웨이퍼를 가열했다가 식히는 열처리를 통틀어 부르는 말이다. 반도체 공정에서 가장 중요한 쓰임은 이온 주입 뒤에 격자 손상을 고치고 도펀트를 전기적으로 일하게 만드는 것이다. <strong>RTP</strong>(Rapid Thermal Processing)는 어닐링을 하는 방법 가운데 하나로, 램프로 웨이퍼만 단시간에 가열하는 장비와 그 공정을 가리킨다. 어닐링이라는 큰 범주 안에 RTP가 들어 있고, 열처리의 목적이 아니라 가열 방식의 차이라고 보면 된다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🌱 필요</span>주입 뒤에 남은 것</div>
 
-<p><strong>RTP(Rapid Thermal Processing)</strong>는 어닐링의 한 방법으로, 매우 짧은 시간 동안 웨이퍼를 고온에 노출시키는 공정이다. RTP는 고온에서의 열처리 시간을 줄여 웨이퍼의 과열과 손상을 방지한다. 이 방법은 수 초 내에 온도를 급격히 상승시키고, 다시 빠르게 냉각시킴으로써 웨이퍼의 물리적 변형을 최소화한다. 이런 특성 덕분에 RTP는 고온 공정이 필요한 최신 반도체 제조에서 널리 사용된다.</p>
-<div class="custom-highlight-box">[면접 팁] RTP는 짧은 열처리 시간을 활용해 웨이퍼 손상을 줄이는 방법으로, 최신 반도체 공정에서 사용된다.</div>
+<p>이온 주입 직후의 실리콘에는 두 가지 문제가 있다. 결정이 부서져 있어서(손상) 전자의 이동이 방해받고, 도펀트는 대부분 격자 자리가 아닌 틈새에 있어서 전기적으로 일하지 않는다(비활성). 열을 가하면 원자들이 움직일 수 있게 되어 결정이 복구되고, 도펀트가 격자 자리로 들어가 활성화된다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 딜레마</span>활성화는 필요하고 확산은 싫다</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>두 공정의 직관적 이해</div>
+<p>열은 활성화를 돕지만 동시에 도펀트를 퍼뜨린다. 소자가 작아질수록 접합이 얕아야 해서 도펀트가 퍼지는 양을 아주 작게 억제해야 한다. 퍼지는 양은 온도와 시간을 함께 반영하므로, 같은 활성화를 얻는다면 더 높은 온도에서 더 짧게 가열하는 쪽이 확산이 적다. 이것이 어닐링 기술이 노(furnace)에서 RTP, 스파이크, 밀리초 어닐로 발전해 온 방향이다. 온도와 시간을 합쳐 도펀트가 움직일 수 있는 양을 <strong>열 예산</strong>이라고 부른다.</p>
+<figure class="dg" data-dg="anneal-budget" data-cap="열 예산과 과도 증속 확산, 준안정 활성화"></figure>
 
-<p>어닐링은 반도체 공정에서 웨이퍼의 결함을 제거하고 결정 구조를 최적화한다. 전통적인 어닐링은 상대적으로 긴 시간 동안 온도를 유지하며, 웨이퍼에 안정적인 열처리를 제공한다. 반면, RTP는 짧은 시간 안에 고온 처리를 완료하여 웨이퍼의 열적 스트레스를 줄인다. 두 방법은 반도체 소자의 성능과 신뢰성을 높이는 데 사용되며, 각 공정의 특성에 맞게 선택된다. </p>
-<figure class="dg" data-dg="anneal-rtp" data-cap="주입 손상을 복구하고 도펀트를 활성화하는 열처리와, 짧게 가열하는 RTP"></figure>
+<p>노 어닐은 웨이퍼 수십 장을 석영관에 넣고 수십 분 이상 가열하므로 확산이 크지만 온도가 고르다. RTP의 스파이크 어닐은 수 초 안에 1000~1100 ℃까지 올렸다 내리고, 장비 사양으로 램프 가열의 상승 속도는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="특허 문서에서는 스파이크 어닐 장비의 상승 속도 한계를 초당 150 ℃ 정도로 서술한다. 장비에 따라 다르며 램프 기반 장비가 초당 수백 ℃에 이른다는 논문 초록도 있다.">초당 수십~수백 ℃</button>에 이른다. 더 줄이려면 플래시 램프나 레이저로 표면만 밀리초 동안 가열하는 방법이 쓰이는데, 확산은 거의 없지만 손상 복구가 부족해서 스파이크와 함께 쓰는 경우가 많다고 알려져 있다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 현상</span>과도 증속 확산</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>어닐링의 동작 원리</div>
+<p>주입 때 생긴 틈새 원자는 어닐링 초기에 붕소와 짝을 이루어 붕소를 평소보다 훨씬 빠르게 움직인다. 이 때문에 열을 받는 처음 짧은 시간 동안 붕소가 정상 확산으로 예상한 것보다 깊이 퍼지는데, 틈새 원자가 소진되면 멈추므로 <strong>과도 증속 확산</strong>(TED)이라고 부른다. 접합이 얕은 소자에서 TED는 접합 깊이를 정하는 핵심 변수이다. 상승 속도를 빠르게 해서 짧은 시간에 활성화하면 TED의 영향이 줄어든다는 보고가 있다. 또 탄소나 불소, 질소를 함께 주입해 틈새 원자를 붙잡아 두는 방법(공동 주입)도 쓰인다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 활성</span>평형보다 많이 앉히기</div>
 
-<p>어닐링은 반도체 공정에서 웨이퍼를 일정 온도로 가열하여 불순물을 확산시키거나 결정 구조를 회복시키는 공정이다. 이 과정에서 주요 변수가 되는 것은 <strong>온도와 시간</strong>이다. 온도가 높을수록, 그리고 시간이 길수록 불순물의 확산이 더 활발히 이루어지고, 결정 결함이 더 효과적으로 제거된다. 예를 들어, 높은 온도에서의 장시간 어닐링은 접합 깊이를 증가시키고, 웨이퍼 표면의 결함을 줄이는 데 유리하다. 하지만, 너무 과도한 온도나 시간은 웨이퍼의 손상이나 다른 공정의 불균형을 초래할 수 있으므로 주의가 필요하다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 어닐링 온도와 시간을 조절하여 원하는 확산 깊이와 결함 밀도를 맞추는 것이 중요하다.</div>
+<p>도펀트가 격자 자리에 들어갈 수 있는 양에는 평형 용해도라는 한계가 있다. 그런데 면저항을 낮추려면 이 한계보다 많은 도펀트가 활성화되어야 한다. 이때 실리콘을 먼저 비정질로 만든 뒤 비교적 낮은 온도에서 다시 결정화시키는 <strong>고상 에피택시 재성장</strong>이나 밀리초 어닐을 쓰면, 평형보다 훨씬 많은 도펀트를 격자 자리에 가둘 수 있다. 이 상태는 평형이 아니라서 준안정이라고 하고, 이후 공정의 열을 받으면 도펀트가 다시 비활성 쪽으로 되돌아간다. 그래서 후속 열 이력까지 계산해서 공정을 짠다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 장비</span>램프로 가열하는 RTP</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>RTP의 작동 메커니즘</div>
+<p>RTP 장비는 석영 창 너머의 램프(주로 텅스텐 할로겐)로 웨이퍼 한 장을 직접 가열하고, 챔버 벽은 차갑게 둔다. 열용량이 작아 빠르게 올리고 내릴 수 있다. 온도는 웨이퍼가 내는 적외선을 읽는 고온계(파이로미터)로 재서 램프 출력을 조절한다. 그런데 고온계의 값은 웨이퍼 표면의 방사율에 영향을 받고, 방사율은 막의 종류와 패턴, 온도에 따라 달라진다.</p>
+<figure class="dg" data-dg="rtp-chamber" data-cap="램프 가열 RTP의 구조와 온도 균일성 문제"></figure>
 
-<p>RTP는 <strong>빠른 온도 상승과 하강</strong>을 통해 웨이퍼를 처리하는 방식으로, 어닐링과는 다른 메커니즘을 가진다. 이 공정에서는 웨이퍼가 램프나 레이저에 의해 단시간에 고온으로 가열되고, 곧바로 냉각된다. RTP의 장점은 짧은 시간 내에 <strong>정밀한 온도 제어</strong>가 가능하다는 점이다. 이는 특히 확산 깊이를 최소화하면서도 표면의 산화막을 형성하거나, 스트레스를 줄이는 데 유리하다. RTP의 빠른 처리 속도는 웨이퍼의 열적 손상을 줄이며, 공정 시간을 단축할 수 있다.</p>
-<div class="custom-highlight-box">[흔한 오해] RTP는 어닐링의 한 종류로만 이해되기도 하지만, 실제로는 독립적인 공정으로 빠른 온도 변화를 통해 다른 효과를 얻는다.</div>
+<p>그래서 RTP에서 가장 어려운 문제는 온도의 재현성과 균일성이다. 웨이퍼 위의 패턴이 달라지면 같은 램프 빛에도 구역마다 다른 온도로 오르고, 가장자리는 열이 더 많이 빠져나가 중심과 차이가 난다. 온도 차이가 크면 열 응력으로 결정에 미끄럼선(슬립)이 생기기도 한다. 이를 줄이려고 램프를 여러 구역으로 나눠 독립적으로 제어하고, 여러 지점의 온도를 동시에 읽는다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🛠️ 응용</span>주입 이후의 다른 쓰임</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>어닐링과 RTP 비교</div>
+<p>RTP는 이온 주입 후 활성화 외에도 쓰인다. 금속을 입힌 뒤 짧게 가열해 실리사이드를 만드는 공정이 대표적이다. 또 얇은 산화막이나 질화막을 짧게 형성하는 데도 쓰이고, 제조 마지막에 수소 분위기로 200~450 ℃대에서 진행하는 열처리로 계면의 결함을 수소로 막는 것도 같은 어닐링의 하나이다. 목적에 따라 온도와 분위기가 모두 달라진다.</p>
+<div class="custom-highlight-box">[흔한 오해] RTP를 어닐링과 별개의 공정으로 생각하거나, RTP가 표면 처리용이라고 알기 쉽다. RTP는 어닐링의 한 방식이며, 이온 주입 뒤의 활성화처럼 확산을 억제해야 하는 열처리에 가장 중요하게 쓰인다.</div>
 
-<p>어닐링과 RTP는 온도를 사용해 웨이퍼를 처리한다는 공통점이 있지만, 그 목적과 방법은 다르다. 어닐링은 온도와 시간을 조절하여 불순물 확산과 결정 결함 제거를 주목적으로 하며, 긴 시간 동안 일정한 온도를 유지한다. 반면, RTP는 짧은 시간 내에 온도를 급격히 변화시켜, 웨이퍼의 표면 처리나 스트레스 완화를 주목적으로 한다. 두 공정의 차이를 이해하면, 각각의 장점을 적절히 활용하여 공정 효율을 높일 수 있다.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>공정 유형</th>
-<th>온도 변화</th>
-<th>시간</th>
-<th>주 목적</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>어닐링</td>
-<td>느림</td>
-<td>김</td>
-<td>불순물 확산, 결정 결함 제거</td>
-</tr>
-<tr>
-<td>RTP</td>
-<td>빠름</td>
-<td>짧음</td>
-<td>표면 처리, 스트레스 완화</td>
-</tr>
-</tbody>
-</table></div>
-<p>어닐링과 RTP는 각각의 특성에 따라 공정에서 다른 역할을 수행한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>어닐링과 RTP의 현업 문제</div>
+<div class="custom-highlight-box">[면접 팁] "활성화는 열이 필요하지만 확산은 억제해야 한다"는 딜레마를 먼저 말하고, 해결 방법이 높은 온도에서 짧게 가열하는 방향(노 → RTP → 스파이크 → 밀리초)이라고 연결하자. TED와 준안정 활성화를 곁들이면 깊이가 드러난다.</div>
 
-<p>현업에서는 어닐링과 RTP를 각각의 특성에 맞게 적용하지만, 여전히 몇 가지 문제에 직면한다. 어닐링은 긴 공정 시간과 높은 에너지 소비량이 문제다. 반면 RTP는 빠른 온도 변화에 따른 열 균일성 확보가 어렵다. 각 공정의 특성이 웨이퍼의 물리적, 화학적 특성에 미치는 영향을 면밀히 관리해야 한다. 특히 RTP는 열 균일성 문제로 인해 균일한 산화막 형성이 어려울 수 있다.</p>
-<div class="custom-highlight-box">[면접 팁] 어닐링과 RTP의 장단점을 비교할 때, 에너지 효율성과 열 균일성 문제를 설명한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>효율적인 공정 활용 방안</div>
-
-<p>어닐링과 RTP의 문제를 개선하기 위해서는 몇 가지 전략이 필요하다. 어닐링의 경우, 에너지 효율을 높이기 위해 공정 시간을 최적화하고, 필요에 따라 부분적인 공정 자동화를 고려할 수 있다. RTP는 열 균일성을 개선하기 위해 웨이퍼 표면 온도 모니터링과 제어 시스템을 강화해야 한다. 또한, 공정 조건을 세밀하게 조정하여 웨이퍼의 특정 영역에서 발생할 수 있는 온도 차이를 최소화하는 것이 중요하다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li>어닐링은 긴 공정 시간과 높은 에너지 소비가 문제</li>
-<li>RTP는 열 균일성 확보가 핵심 과제</li>
-<li>어닐링은 에너지 효율 개선을 위해 공정 시간 최적화</li>
-<li>RTP는 웨이퍼 표면 온도 모니터링 강화 필요</li>
-<li>두 공정의 특성에 맞는 적용이 중요</li>
+<li>어닐링은 주입 손상 복구와 도펀트 활성화를 위한 열처리이고, RTP는 램프로 짧게 가열하는 방식이다.</li>
+<li>확산은 온도와 시간(열 예산)이 정하므로, 활성화는 하되 확산은 줄이려면 고온·단시간이 유리하다.</li>
+<li>과도 증속 확산(TED)은 주입이 만든 틈새 원자가 붕소를 빠르게 퍼뜨리는 현상이다.</li>
+<li>비정질화 후 재결정이나 밀리초 어닐은 평형보다 많은 활성화를 만들지만 준안정이다.</li>
+<li>RTP의 과제는 방사율과 패턴 때문에 생기는 온도 오차와 균일성, 슬립이다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-b99c69f3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">LOCOS와 STI 소자 격리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c9ab4d6b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Deal-Grove 모델</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c23a5bb2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">게이트 산화막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-170e1b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">건식 산화</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
