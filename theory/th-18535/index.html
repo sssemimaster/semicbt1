@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>PN 접합 정리 — 반도체 물리 | 반도체 새김</title>
-  <meta name="description" content="두 반도체가 맞닿아 평형에 이르는 과정은 다섯 단계로 나뉜다. 그림 ④의 전위 그래프에서 P쪽과 N쪽의 전위 차이를 내장 전위(Built-in Potential)라고 한다."><link rel="canonical" href="https://semicarve.com/theory/th-18535/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="PN 접합 정리 — 반도체 물리 | 반도체 새김"><meta property="og:description" content="두 반도체가 맞닿아 평형에 이르는 과정은 다섯 단계로 나뉜다. 그림 ④의 전위 그래프에서 P쪽과 N쪽의 전위 차이를 내장 전위(Built-in Potential)라고 한다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-18535/">
+  <meta name="description" content="PN 접합의 모든 성질은 한 가지 사실에서 출발한다. P형에는 정공이, N형에는 전자가 많다는 것이다."><link rel="canonical" href="https://semicarve.com/theory/th-18535/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="PN 접합 정리 — 반도체 물리 | 반도체 새김"><meta property="og:description" content="PN 접합의 모든 성질은 한 가지 사실에서 출발한다. P형에는 정공이, N형에는 전자가 많다는 것이다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-18535/">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2158,7 +2158,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PN 접합", "description": "두 반도체가 맞닿아 평형에 이르는 과정은 다섯 단계로 나뉜다. 그림 ④의 전위 그래프에서 P쪽과 N쪽의 전위 차이를 내장 전위(Built-in Potential)라고 한다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-21", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-18535/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "PN 접합"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PN 접합", "description": "PN 접합의 모든 성질은 한 가지 사실에서 출발한다. P형에는 정공이, N형에는 전자가 많다는 것이다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-18535/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "PN 접합"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2859,189 +2859,77 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 9분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">PN 접합</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#PN접합</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>PN 접합</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">PN 접합</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#PN접합</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>PN 접합</div>
 
-<p><strong>PN 접합</strong>(PN Junction)은 <strong>P형 반도체</strong>와 <strong>N형 반도체</strong>가 하나의 결정 안에서 맞닿아 있는 구조이다. 이 접합 하나가 한쪽 방향으로만 전류를 통과시키는 <strong>다이오드</strong>(Diode)가 된다. PN 접합은 다이오드에만 쓰이지 않는다. 트랜지스터의 소스·드레인과 기판 사이, 웰(well)과 기판 사이에도 PN 접합이 들어 있어서, MOSFET과 CMOS를 이해하려면 먼저 PN 접합을 알아야 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 용어</span>먼저 알아둘 말</div>
-
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>용어</th>
-<th>뜻</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>도핑(Doping)</td>
-<td>순수한 실리콘에 다른 원소를 일부러 소량 섞어 전기 전도 특성을 바꾸는 일</td>
-</tr>
-<tr>
-<td>도너·억셉터</td>
-<td>도너(donor)는 전자를 내놓는 불순물(인, 비소 등), 억셉터(acceptor)는 전자를 받아들여 정공을 만드는 불순물(붕소 등)</td>
-</tr>
-<tr>
-<td>캐리어(Carrier)</td>
-<td>전류를 나르는 입자. 전자(음전하)와 정공(전자가 빠진 자리, 양전하처럼 움직임)</td>
-</tr>
-<tr>
-<td>N형·P형</td>
-<td>도너를 넣어 전자가 많아진 반도체 / 억셉터를 넣어 정공이 많아진 반도체</td>
-</tr>
-<tr>
-<td>다수·소수 캐리어</td>
-<td>그 반도체에서 수가 많은 쪽(N형은 전자, P형은 정공) / 적은 쪽</td>
-</tr>
-<tr>
-<td>확산(Diffusion)</td>
-<td>농도가 높은 곳에서 낮은 곳으로 입자가 퍼지는 현상</td>
-</tr>
-<tr>
-<td>드리프트(Drift)</td>
-<td>전계(전기장)가 캐리어를 끌어 움직이는 현상</td>
-</tr>
-<tr>
-<td>재결합(Recombination)</td>
-<td>전자가 정공을 만나 함께 사라지는 현상</td>
-</tr>
-</tbody>
-</table></div>
+<p><strong>PN 접합</strong>(PN Junction)은 P형 반도체와 N형 반도체가 하나의 결정 안에서 맞닿은 구조이다. 이 접합 하나로 전류가 한쪽 방향으로만 흐르는 다이오드가 만들어진다. 다이오드만의 이야기가 아니다. 트랜지스터의 소스·드레인과 기판 사이, 웰과 기판 사이에도 PN 접합이 있어서, 뒤에 나오는 MOS 커패시터와 MOSFET은 모두 이 접합의 성질 위에서 동작한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 형성</span>접합이 만들어지는 과정</div>
 
-<p>두 반도체가 맞닿아 평형에 이르는 과정은 다섯 단계로 나뉜다.</p>
+<p>PN 접합의 모든 성질은 한 가지 사실에서 출발한다. P형에는 정공이, N형에는 전자가 많다는 것이다. 각각의 덩어리 안에서는 움직이는 캐리어의 전하를 박혀 있는 도핑 이온이 상쇄하므로 전기적으로 중성이지만, 둘을 붙이면 접합면 양쪽의 캐리어 농도가 극단적으로 달라진다. 이 농도 차이가 다음 과정을 일으킨다.</p>
 <ol>
-<li><strong>접촉 전</strong>: P형에는 정공이, N형에는 전자가 많다. 각 덩어리 안에서는 움직이는 캐리어의 전하를 도핑으로 박혀 있는 이온(P형은 −, N형은 +)이 상쇄하므로 전기적으로 중성이다.</li>
-<li><strong>확산</strong>: 붙이면 접합면 양쪽의 캐리어 농도가 극단적으로 다르다. P쪽 정공은 N쪽으로, N쪽 전자는 P쪽으로 퍼지고, 건너간 캐리어는 반대편의 다수 캐리어와 만나 재결합한다.</li>
-<li><strong>공핍층</strong>: 접합면 근처의 캐리어가 사라지면 도핑 이온만 남는다. P쪽에는 −이온(억셉터), N쪽에는 +이온(도너)이 드러난다. 이동할 수 있는 캐리어가 거의 없는 이 구간을 <strong>공핍층</strong>(Depletion Region)이라고 한다.</li>
-<li><strong>내부 전계</strong>: 공핍층의 −이온과 +이온이 N쪽에서 P쪽을 향하는 <strong>내부 전계</strong>를 만든다. 이 전계는 정공을 P쪽으로, 전자를 N쪽으로 되돌려 보내는 드리프트 전류를 일으킨다.</li>
-<li><strong>열평형</strong>: 확산이 진행될수록 공핍층과 전계가 커지고, 전계가 커질수록 드리프트가 커져 확산을 상쇄한다. 두 전류가 같아지면 더 이상 변하지 않는다. 이것이 <strong>열평형</strong>이며, 이때 외부로 흐르는 순 전류는 0이다.</li>
+<li><strong>확산</strong>: 농도가 높은 쪽에서 낮은 쪽으로 퍼지는 것은 입자의 기본 성질이다. P쪽의 정공은 N쪽으로, N쪽의 전자는 P쪽으로 퍼지고, 건너간 캐리어는 그곳의 다수 캐리어와 만나 재결합해 사라진다.</li>
+<li><strong>이온의 노출</strong>: 접합면 근처에서 캐리어가 사라지면 그 자리에는 움직이지 못하는 도핑 이온만 남는다. P쪽에는 −이온이, N쪽에는 +이온이 드러난다. 이렇게 캐리어가 비어 이온만 남은 구간이 <strong>공핍층</strong>이다.</li>
+<li><strong>내부 전계</strong>: 한쪽에는 −전하, 반대쪽에는 +전하가 쌓였으므로 N쪽에서 P쪽을 향하는 전계가 생긴다. 이 전계는 확산과 반대 방향으로 캐리어를 되돌린다(드리프트).</li>
+<li><strong>평형</strong>: 확산이 진행될수록 전계가 커지고, 전계가 커질수록 되돌리는 힘도 커진다. 두 흐름이 같아지는 순간 더 이상 변하지 않는다. 이 상태가 열평형이다.</li>
 </ol>
 <figure class="dg" data-dg="pn-build" data-cap="접촉 전, 확산, 평형, 그리고 평형 상태의 전하 밀도·전계·전위 분포"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 공핍층</span>내장 전위와 폭</div>
+<p>그림의 ④는 같은 공핍층을 위치에 따라 그린 것이다. 전하 밀도를 한 번 적분하면 전계가, 전계를 한 번 더 적분하면 전위가 된다. 그래서 전하는 직사각형, 전계는 삼각형, 전위는 S자 곡선이다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 평형</span>평형의 의미</div>
 
-<p>그림 ④의 전위 그래프에서 P쪽과 N쪽의 전위 차이를 <strong>내장 전위</strong>(Built-in Potential)라고 한다. 평형에서 캐리어가 접합을 넘으려면 이만큼의 전위 장벽을 넘어야 한다.</p>
-<p>$$V_{bi} = \frac{kT}{q}\ln\frac{N_A N_D}{n_i^2}$$</p>
+<p>평형에서 전류가 0이라는 말은 캐리어가 멈췄다는 뜻이 아니다. 확산과 드리프트가 같은 크기로 반대 방향에 있어서 합이 0이라는 뜻이다. 에너지 밴드 그림에서는 <strong>페르미 준위가 접합 전체에서 한 줄로 평평</strong>한 것으로 나타나고, 그 때문에 P쪽과 N쪽의 밴드가 어긋나 접합 부근에서 휜다. 이 어긋남의 높이가 <strong>내장 전위</strong>이며, 캐리어가 접합을 넘어가기 위해 넘어야 할 장벽이다.</p>
+<p>두 가지 크기 관계를 알아 두면 된다.</p>
 <ul>
-<li>$kT/q$: 열전압. 상온에서 약 26 mV이다.</li>
-<li>$N_A$, $N_D$: P쪽 억셉터 농도, N쪽 도너 농도.</li>
-<li>$n_i$: 진성 캐리어 농도. 도핑하지 않은 실리콘의 전자 농도(정공 농도와 같다).</li>
+<li><strong>내장 전위</strong>는 양쪽 도핑 농도의 곱의 로그에 비례한다. 도핑이 진할수록 커지고, 실리콘에서는 보통 0.6~0.9 V이다.</li>
+<li><strong>공핍층 폭</strong>은 도핑이 진할수록 얇다. 양쪽의 전하량이 같아야 하므로 도핑이 옅은 쪽으로 더 깊이 뻗는다. 역방향 전압을 걸면 전압의 제곱근에 비례해 넓어진다.</li>
 </ul>
-<p>도핑이 진할수록 내장 전위가 커지며, 실리콘에서는 보통 0.6~0.9 V이다. 양쪽을 $10^{17}\,\mathrm{cm^{-3}}$로 도핑하면 약 0.83 V이다.</p>
-<div class="custom-highlight-box">[흔한 오해] 내장 전위는 접합 양 끝에 전압계를 대서 읽을 수 있는 전압이 아니다. 금속 전극과 반도체 사이에도 같은 크기의 접촉 전위가 생겨 전체로는 상쇄되기 때문이다. 내장 전위는 캐리어가 넘어야 할 <strong>장벽 높이</strong>로 이해하는 편이 정확하다.</div>
+<div class="custom-highlight-box">[흔한 오해] 내장 전위는 접합 양 끝에 전압계를 대서 읽을 수 있는 전압이 아니다. 금속 전극과 반도체 사이에도 같은 크기의 접촉 전위가 생겨 전체로는 상쇄된다. 내장 전위는 캐리어가 넘어야 할 <strong>장벽 높이</strong>로 이해하는 편이 정확하다.</div>
 
-<p>공핍층 안의 전하 총량은 0이어야 하므로 P쪽의 음전하량과 N쪽의 양전하량이 같다. 그래서 <strong>도핑이 옅은 쪽으로 공핍층이 더 깊이 뻗는다</strong>. 양쪽을 합친 공핍층 폭 $W$는 다음과 같다.</p>
-<p>$$W = \sqrt{\frac{2\varepsilon_s}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)\left(V_{bi}-V\right)}$$</p>
-<p>$V$는 P쪽에 건 외부 전압(순방향이 +)이고 $\varepsilon_s$는 실리콘의 유전율이다. 이 식에서 두 가지를 읽는다. 도핑이 진할수록 공핍층이 얇아지고, 역방향 전압을 걸수록 $V_{bi}-V$가 커져 공핍층이 넓어진다. 양쪽 $10^{17}\,\mathrm{cm^{-3}}$이면 외부 전압이 없을 때 $W$는 약 0.15 µm이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 밴드</span>에너지 밴드로 본 평형</div>
-
-<p>에너지 밴드로 보면 평형에서는 <strong>페르미 준위가 접합 전체에서 한 줄로 평평</strong>하다. P쪽의 페르미 준위는 가전자대 가까이에, N쪽은 전도대 가까이에 있으므로 두 쪽의 밴드는 서로 어긋나고, 이 어긋남이 공핍층 구간에서 밴드가 휘는 모양으로 나타난다. 밴드의 높이 차이가 내장 전위에 전자 전하를 곱한 값, 즉 전자가 넘어야 할 장벽의 에너지이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 바이어스</span>순방향과 역방향</div>
 
-<p>접합에 외부 전압(바이어스)을 걸면 그 전압은 공핍층에 거의 그대로 걸린다. 공핍층에는 캐리어가 거의 없어 저항이 중성 영역보다 훨씬 크기 때문이다. 그러면 밴드 장벽의 높이가 바뀐다.</p>
+<p>외부 전압을 걸면 그 전압은 공핍층에 거의 그대로 걸린다. 공핍층에는 캐리어가 거의 없어 저항이 중성 영역보다 훨씬 크기 때문이다. 그 결과 장벽의 높이가 바뀐다.</p>
 <ul>
-<li><strong>순방향</strong>(P쪽 +): 장벽이 낮아지고 공핍층이 좁아진다. 장벽을 넘을 수 있는 캐리어가 지수적으로 늘어나 전류가 급격히 커진다. 넘어간 전자는 P쪽에서 <strong>소수 캐리어</strong>가 되어 확산하다가 재결합하며, 이 소수 캐리어 확산이 순방향 전류의 주된 경로이다.</li>
-<li><strong>역방향</strong>(P쪽 −): 장벽이 높아지고 공핍층이 넓어진다. 다수 캐리어는 넘지 못한다. 흐르는 것은 공핍층 가장자리에서 열로 생긴 소수 캐리어가 전계에 쓸려 가는 전류뿐이며, 이를 <strong>역방향 포화 전류</strong>라고 한다. 전압이 커져도 거의 변하지 않는다.</li>
+<li><strong>순방향</strong>(P쪽이 +): 장벽이 낮아지고 공핍층이 좁아진다. 장벽을 넘는 캐리어가 크게 늘어 전류가 급격히 커진다. 넘어간 캐리어는 반대편에서 소수 캐리어가 되어 퍼지다가 재결합하며, 이 흐름이 순방향 전류이다.</li>
+<li><strong>역방향</strong>(P쪽이 −): 장벽이 높아지고 공핍층이 넓어진다. 다수 캐리어는 넘지 못한다. 공핍층 가장자리에서 열로 생긴 소수 캐리어가 전계에 쓸려 가는 작은 전류만 남으며, 전압을 키워도 거의 변하지 않는다. 이것이 역방향 포화 전류이다.</li>
 </ul>
 <figure class="dg" data-dg="pn-bands" data-cap="평형·순방향·역방향에서의 단면, 에너지 밴드, 그리고 I–V 곡선"></figure>
 
-<div class="custom-highlight-box">[면접 팁] "PN 접합이 한쪽으로만 전류를 흘리는 이유"는 <strong>장벽 높이</strong>로 답한다. "순방향은 장벽이 낮아져 다수 캐리어가 넘어가고, 역방향은 장벽이 높아져 막힌다. 역방향에는 소수 캐리어가 만드는 작은 포화 전류만 남는다." 세 문장이면 충분하고, 밴드 그림을 그리며 설명하면 더 좋다.</div>
+<div class="custom-highlight-box">[면접 팁] "PN 접합이 한쪽으로만 전류를 흘리는 이유"는 장벽 높이로 답한다. "순방향은 장벽이 낮아져 다수 캐리어가 넘어가고, 역방향은 장벽이 높아져 막힌다. 역방향에는 소수 캐리어가 만드는 작은 포화 전류만 남는다." 밴드 그림을 그리며 말하면 더 좋다.</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 전류식</span>다이오드 전류식</div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 전류</span>전류가 지수로 늘어나는 이유</div>
 
-<p>이상적인 PN 접합의 전류와 전압의 관계는 다음과 같다.</p>
+<p>장벽을 넘을 수 있는 캐리어의 수는 열에너지의 분포(볼츠만 분포)가 정한다. 장벽이 낮아질수록 넘을 수 있는 캐리어가 <strong>지수적으로</strong> 늘어나므로, 순방향 전압 $V$를 걸어 장벽을 $qV$만큼 낮추면 전류는 $e^{qV/kT}$배가 된다. 이것이 이상적인 다이오드의 전류식이다.</p>
 <p>$$I = I_s\left(e^{\frac{qV}{kT}}-1\right)$$</p>
-<p>$I_s$는 역방향 포화 전류, $V$는 P쪽에 건 전압이다. 읽는 방법은 세 가지이다.</p>
+<p>$I_s$는 역방향 포화 전류이다. 전압이 0이면 전류도 0이고, 충분히 큰 양의 전압에서는 지수로 증가하며, 충분히 큰 음의 전압에서는 $-I_s$에 가까워져 일정해진다. 지수 의존성 때문에 상온에서 이상적으로는 약 60 mV 오를 때마다 전류가 10배가 된다. 실리콘 다이오드가 0.6~0.7 V에서 "켜진다"고 말하는 것은 이 곡선에서 전류가 눈에 띄는 크기가 되는 지점을 편하게 부른 것이다.</p>
+<p><strong>온도</strong>는 두 가지 방식으로 영향을 준다. 포화 전류는 열로 생기는 캐리어에 비례하므로 온도에 민감해서 실리콘에서 약 5~10 °C마다 2배가 된다. 같은 전류를 흘리는 순방향 전압은 반대로 약 −2 mV/°C씩 내려간다.</p>
+<div class="custom-highlight-box">[실무 코멘트] 고온에서 접합 누설이 급격히 늘어나는 것은 이 성질 때문이다. DRAM의 리프레시 주기와 대기 전류가 온도에 크게 좌우되는 이유이기도 하다. 순방향 전압이 온도에 비례해 변하는 성질은 다이오드를 온도 센서로 쓰는 원리이다.</div>
+
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 항복</span>역방향에서 일어나는 일</div>
+
+<p>역방향 전압을 계속 키우면 어느 지점에서 전류가 급증하는 <strong>항복</strong>이 일어난다. 원인은 두 가지이다.</p>
 <ul>
-<li>$V=0$이면 괄호 안이 0이라 전류도 0이다. 평형 상태이다.</li>
-<li>$V$가 열전압보다 충분히 큰 양수이면 $-1$을 무시할 수 있고, 전류는 $V$에 대해 <strong>지수로 증가</strong>한다. 이상적인 경우 약 60 mV 오를 때마다 전류가 10배가 되며, 실제 소자는 이상 계수(1~2)가 붙어 최대 120 mV까지 늘어난다.</li>
-<li>$V$가 음수로 충분히 크면 전류는 $-I_s$에 가까워져 일정해진다.</li>
+<li><strong>애벌런치 항복</strong>: 강한 전계에서 가속된 캐리어가 충돌로 새 전자–정공 쌍을 만들고, 이것이 다시 충돌을 일으켜 연쇄적으로 불어난다. 도핑이 옅고 항복 전압이 약 6 V 이상일 때 주로 나타나며, 온도가 오르면 항복 전압도 오른다.</li>
+<li><strong>제너 항복</strong>: 도핑이 진해 공핍층이 매우 좁으면 전자가 밴드 사이를 터널링으로 직접 넘는다. 항복 전압이 약 5 V 이하일 때 주로 나타나며, 온도가 오르면 항복 전압이 내려간다.</li>
 </ul>
-<p>실리콘 다이오드가 0.6~0.7 V에서 "켜진다"고 하는 것은, 지수 곡선 위에서 전류가 눈에 띄는 크기가 되는 지점을 편하게 부른 것이다. 그 전압에서 갑자기 스위치가 켜지는 것이 아니다.</p>
-<p>$I_s$는 진성 캐리어 농도의 제곱에 비례하므로 <strong>온도에 매우 민감</strong>하다. 실리콘에서는 대략 5~10 °C 오를 때마다 2배가 된다. 같은 전류를 흘리는 순방향 전압은 반대로 약 −2 mV/°C씩 내려간다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 이 두 온도 의존성(역방향 누설 증가, 순방향 전압 감소)은 다이오드를 온도 센서로 쓰거나, 고온에서 접합 누설이 늘어 DRAM 리프레시와 대기 전류가 불어나는 문제를 설명할 때 그대로 쓰인다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 용량과 항복</span>역방향에서 생기는 일</div>
-
-<p>역방향에서는 공핍층이 <strong>유전체</strong>, 양쪽 중성 영역이 <strong>전극</strong>인 커패시터가 된다. 공핍층 폭이 전압에 따라 변하므로 접합 용량도 전압에 따라 변한다. 역방향 전압이 커질수록 공핍층이 넓어져 용량은 줄어든다. 이 성질을 이용한 소자가 전압으로 용량을 바꾸는 가변 용량 다이오드(바랙터)이다. MOSFET에서는 소스·드레인 접합 용량이 회로 속도를 떨어뜨리는 기생 용량으로 작용한다.</p>
-<p>역방향 전압을 계속 키우면 어느 지점에서 전류가 급증하는 <strong>항복</strong>(Breakdown)이 일어난다. 원인은 두 가지이다.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>항복</th>
-<th>원리</th>
-<th>주로 나타나는 조건</th>
-<th>온도가 오르면</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>애벌런치</strong></td>
-<td>강한 전계에서 가속된 캐리어가 충돌로 전자–정공 쌍을 연쇄적으로 만든다</td>
-<td>도핑이 옅고 항복 전압이 약 6 V보다 높을 때</td>
-<td>항복 전압이 올라간다</td>
-</tr>
-<tr>
-<td><strong>제너(터널링)</strong></td>
-<td>매우 좁은 공핍층에서 전자가 밴드 사이를 터널링한다</td>
-<td>도핑이 진하고 항복 전압이 약 5 V보다 낮을 때</td>
-<td>항복 전압이 내려간다</td>
-</tr>
-</tbody>
-</table></div>
-<p>두 기구는 약 5~6 V 부근에서 섞이며 온도 계수가 서로 상쇄된다. 항복 자체가 소자를 곧바로 망가뜨리는 것은 아니고, 전류를 제한하지 않으면 발열로 파괴된다. 제너 다이오드는 이 영역을 일부러 써서 기준 전압을 만든다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🗂️ 분류</span>접합을 응용한 소자</div>
-
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>종류</th>
-<th>설명</th>
-<th>용도</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>정류 다이오드</td>
-<td>순방향만 통과시키는 기본 PN 다이오드</td>
-<td>전원 장치의 정류</td>
-</tr>
-<tr>
-<td>제너 다이오드</td>
-<td>항복 영역에서 일정한 전압을 유지</td>
-<td>전압 기준, 보호 회로</td>
-</tr>
-<tr>
-<td>쇼트키 다이오드</td>
-<td>금속–반도체 접합(PN 접합이 아님). 소수 캐리어 저장이 없어 빠르고 순방향 전압 강하가 낮다</td>
-<td>고속 스위칭, 전원 회로</td>
-</tr>
-<tr>
-<td>광다이오드·태양전지</td>
-<td>공핍층에서 빛으로 생긴 전자–정공 쌍이 내부 전계에 쓸려 전류가 된다</td>
-<td>광센서, 이미지 센서, 발전</td>
-</tr>
-</tbody>
-</table></div>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>반도체 소자에서 PN 접합이 문제가 되는 곳</div>
+<p>항복 자체가 소자를 곧바로 망가뜨리지는 않는다. 전류를 제한하지 않아 발열로 타 버리는 것이 파괴 원인이다. 제너 다이오드는 이 영역에서 전압이 거의 일정한 성질을 일부러 이용해 기준 전압을 만든다. 또한 역방향의 공핍층은 유전체와 같은 역할을 하므로 접합은 <strong>전압에 따라 용량이 변하는 커패시터</strong>로도 동작한다. 역전압이 커지면 공핍층이 넓어져 용량이 줄어든다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>반도체 공정에서 PN 접합이 문제가 되는 곳</div>
 
 <ul>
-<li><strong>접합 누설</strong>: 소스·드레인과 기판 사이의 역방향 접합에서도 포화 전류와 공핍층 속 생성 전류가 샌다. 결정 결함, 금속 오염, 이온 주입 손상이 남아 있으면 이 누설이 크게 늘어나므로 어닐링과 세정이 중요하다.</li>
-<li><strong>웰 격리</strong>: CMOS에서 N웰과 P기판은 항상 <strong>역방향</strong>으로 유지되어 서로 전기적으로 갈라진다. 이 격리가 깨지면 기생 사이리스터가 켜지는 <strong>래치업</strong>이 생긴다.</li>
-<li><strong>접합 깊이와 도핑 분포</strong>: 이온 주입 뒤 열처리로 도펀트가 퍼져 접합 위치가 변한다. 얕고 가파른 접합을 만들수록 단채널 효과를 줄일 수 있다.</li>
-<li><strong>항복 설계</strong>: 접합 모서리에서 전계가 몰려 일찍 항복하는 현상을 막기 위해 가드 링 같은 구조를 둔다.</li>
+<li><strong>접합 누설</strong>: 소스·드레인과 기판 사이의 역방향 접합에서도 전류가 샌다. 결정 결함, 금속 오염, 이온 주입 손상이 남아 있으면 누설이 크게 늘어나므로 어닐링과 세정이 중요하다.</li>
+<li><strong>웰 격리</strong>: CMOS에서 N웰과 P기판은 항상 역방향으로 유지되어 서로 전기적으로 갈라진다. 이 격리가 깨지면 기생 사이리스터가 켜지는 래치업이 생긴다.</li>
+<li><strong>접합 위치</strong>: 이온 주입 뒤 열처리로 도펀트가 퍼져 접합 위치가 이동한다. 얕고 가파른 접합을 만들수록 단채널 효과를 줄일 수 있다.</li>
+<li><strong>접합 모서리 항복</strong>: 모서리에 전계가 몰려 일찍 항복하는 것을 가드 링 같은 구조로 막는다.</li>
 </ul>
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li><strong>공핍층</strong>: 이동 가능한 캐리어가 빠져나가 이온만 남은 구간. 도핑이 옅은 쪽으로 더 넓다.</li>
-<li><strong>평형</strong>: 확산 전류와 드리프트 전류가 같고, 순 전류는 0이며, 페르미 준위가 평평하다.</li>
-<li><strong>내장 전위</strong>: 평형에서 캐리어가 넘어야 할 장벽 높이. 도핑이 진할수록 크다.</li>
-<li><strong>순방향</strong>은 장벽이 낮아져 다수 캐리어가 확산하고, <strong>역방향</strong>은 장벽이 높아져 소수 캐리어의 작은 전류만 흐른다. 공핍층은 순방향에서 좁아지고 역방향에서 넓어진다.</li>
-<li><strong>전류식</strong> $I=I_s(e^{qV/kT}-1)$: 약 60 mV마다 10배, $I_s$는 온도에 민감하다.</li>
-<li><strong>항복</strong>: 약 6 V 이상은 애벌런치, 약 5 V 이하는 제너 터널링.</li>
+<li><strong>인과 사슬</strong>: 농도 차 → 확산 → 이온 노출(공핍층) → 내부 전계 → 드리프트 → 확산과 같아지면 평형.</li>
+<li><strong>평형</strong>은 전류가 없는 상태가 아니라 두 흐름이 같은 상태이다. 페르미 준위는 평평하고 내장 전위는 넘어야 할 장벽이다.</li>
+<li><strong>순방향</strong>은 장벽이 낮아져 다수 캐리어가 넘고 전류가 지수로 증가, <strong>역방향</strong>은 장벽이 높아져 소수 캐리어의 작은 포화 전류만 남는다.</li>
+<li>전류가 지수인 이유는 장벽을 넘는 캐리어 수가 볼츠만 분포를 따르기 때문이다. 상온에서 약 60 mV마다 10배이다.</li>
+<li>포화 전류는 온도에 민감하고, 순방향 전압은 약 −2 mV/°C이다.</li>
+<li>항복: 약 6 V 이상은 애벌런치, 약 5 V 이하는 제너 터널링.</li>
 </ul>
-<div class="custom-highlight-box">[면접 팁] 평형의 의미(전류가 0이 되는 이유), 바이어스에 따른 장벽 변화, 전류식의 지수 의존성, 온도 영향을 차례로 말할 수 있으면 PN 접합 질문은 대부분 대응된다. 꼬리 질문으로 "역방향에서 공핍층이 넓어지면 용량은 어떻게 되는가"가 자주 나온다.</div></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-32ed38c1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">드리프트와 확산 전류</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-900d0317/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">캐리어 농도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-9f216132/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">유효 질량</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-cde4e3c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">에너지 밴드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li></ul></nav></div>
+<div class="custom-highlight-box">[면접 팁] 평형의 의미, 바이어스에 따른 장벽 변화, 전류의 지수 의존성과 그 이유, 온도 영향을 차례로 말하면 PN 접합 질문은 대부분 대응된다. 꼬리 질문으로 "역방향에서 공핍층이 넓어지면 용량은 어떻게 되는가"가 자주 나온다.</div></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-32ed38c1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">드리프트와 확산 전류</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-900d0317/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">캐리어 농도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-9f216132/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">유효 질량</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-cde4e3c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">에너지 밴드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
