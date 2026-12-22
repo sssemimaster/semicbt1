@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>ALD 공정 정리 — 5. 박막 증착 공정 (Deposition) | 반도체 새김</title>
-  <meta name="description" content="반도체 소자의 크기가 점점 줄어들면서, 제조 공정의 정밀도와 균일성이 중요해졌다. 기존의 화학 기상 증착(CVD) 방식은 표면의 복잡한 구조에 따라 두께가 비일관적으로 나타날 수 있다."><link rel="canonical" href="https://semicarve.com/theory/th-f360b13a/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="ALD 공정 정리 — 5. 박막 증착 공정 (Deposition) | 반도체 새김"><meta property="og:description" content="반도체 소자의 크기가 점점 줄어들면서, 제조 공정의 정밀도와 균일성이 중요해졌다. 기존의 화학 기상 증착(CVD) 방식은 표면의 복잡한 구조에 따라 두께가 비일관적으로 나타날 수 있다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-f360b13a/">
+  <meta name="description" content="소자가 작아지면서 막은 수 nm까지 얇아졌고 막을 입혀야 하는 구조는 깊고 좁아졌다. 이런 조건에서는 두 가지가 동시에 필요하다."><link rel="canonical" href="https://semicarve.com/theory/th-f360b13a/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="ALD 공정 정리 — 5. 박막 증착 공정 (Deposition) | 반도체 새김"><meta property="og:description" content="소자가 작아지면서 막은 수 nm까지 얇아졌고 막을 입혀야 하는 구조는 깊고 좁아졌다. 이런 조건에서는 두 가지가 동시에 필요하다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-f360b13a/">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ALD 공정", "description": "반도체 소자의 크기가 점점 줄어들면서, 제조 공정의 정밀도와 균일성이 중요해졌다. 기존의 화학 기상 증착(CVD) 방식은 표면의 복잡한 구조에 따라 두께가 비일관적으로 나타날 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-11-14", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f360b13a/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "ALD 공정"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ALD 공정", "description": "소자가 작아지면서 막은 수 nm까지 얇아졌고 막을 입혀야 하는 구조는 깊고 좁아졌다. 이런 조건에서는 두 가지가 동시에 필요하다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f360b13a/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "ALD 공정"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2866,75 +2866,89 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">ALD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#ALD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>ALD의 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">ALD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#ALD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>ALD</div>
 
-<p>반도체 소자의 크기가 점점 줄어들면서, 제조 공정의 정밀도와 균일성이 중요해졌다. 기존의 화학 기상 증착(CVD) 방식은 표면의 복잡한 구조에 따라 두께가 비일관적으로 나타날 수 있다. 이로 인해 소자의 성능이 떨어지거나, 공정 불량이 발생할 수 있다. 이러한 문제를 해결하기 위해 <strong>원자층 증착(Atomic Layer Deposition, ALD)</strong> 공정이 필요하다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>ALD 공정의 기본 원리</div>
+<p><strong>ALD</strong>(Atomic Layer Deposition, 원자층 증착)는 박막을 한 층씩 쌓아 올리는 증착 방식이다. 막을 이루는 재료를 두 가지 이상의 가스(전구체와 반응물)로 나누어, 한 번에 하나씩 번갈아 넣는다. 각 가스는 웨이퍼 표면에서만 반응하고 표면이 가득 차면 더 반응하지 못하므로, 한 번의 반복(사이클)에서 쌓이는 두께가 일정하게 정해진다. 원하는 두께는 사이클 수로 정하며, 이 점이 CVD처럼 시간이 흐를수록 연속해서 쌓이는 방식과 가장 다르다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🌱 배경</span>CVD와 PVD로는 부족한 이유</div>
 
-<p>ALD는 박막을 원자 단위로 증착하는 기술이다. 이 공정은 화학 반응을 이용해 <button type="button" class="th-term" data-def="칩이나 회로를 올려놓는 바탕이 되는 판이다.">기판</button> 표면에 한 층씩 원자층을 쌓아가는 방식으로 진행된다. ALD의 가장 큰 특징은 두 가지 이상의 전구체(Precursor) 가스를 교대로 주입하여, 표면에서 순차적으로 화학 반응이 일어나도록 하는 것이다. 이렇게 하면 한 사이클에 대략 한 원자층이 형성되며, 이를 통해 매우 균일한 두께의 박막을 형성할 수 있다. 각 단계가 스스로 멈추는 특성 때문에, 증착 두께를 원자 단위로 조절할 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>ALD의 직관적 이해</div>
+<p>소자가 작아지면서 막은 수 nm까지 얇아졌고 막을 입혀야 하는 구조는 깊고 좁아졌다. 이런 조건에서는 두 가지가 동시에 필요하다. 하나는 두께를 원자 몇 층 단위로 맞추는 정밀도이고, 다른 하나는 깊은 홈의 바닥과 옆면까지 같은 두께로 덮는 능력이다. PVD는 방향성이 강해 홈 바닥이 얇아지고, CVD는 가스가 입구에서 먼저 소모되어 입구가 두꺼워지는 경향이 있다. ALD는 반응이 표면에서 한 층씩 끝나는 구조 덕분에 이 두 요구를 함께 만족시킨다.</p>
+<figure class="dg" data-dg="ald-vs" data-cap="PVD와 CVD, ALD가 깊은 홈을 덮는 모양"></figure>
 
-<p>ALD 공정은 마치 레고 블록을 하나씩 쌓아가는 것과 비슷하다. 각 전구체가 기판 표면에 도달하면, 그 표면에만 반응하고 더 이상 반응하지 않기 때문에 두께가 일정하게 유지된다. 이 방식 덕분에 ALD는 복잡한 3차원 구조에서도 균일한 증착이 가능하다. 다만, 블록을 쌓는 것과 달리 ALD는 화학 반응을 통해 층을 형성하기 때문에, 반응 조건이 잘못 설정되면 원하는 결과를 얻기 어렵다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 동작 원리</span>ALD 공정의 동작 원리</div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 사이클</span>네 단계의 반복</div>
 
-<p>ALD(Atomic Layer Deposition)는 원자 단위로 층을 쌓아가는 박막 증착 방법이다. 이 공정은 주로 전구체(Precursor)와 반응가스의 순차적 주입을 통해 이루어진다. 각각의 전구체 주입은 <strong>반응 주기</strong>를 형성하며, 각각의 주기는 단일 원자층을 형성한다. 이러한 주기는 <strong>자기제한적</strong>이다. 즉, 표면에 흡착된 전구체가 포화 상태에 도달하면 더 이상의 반응이 발생하지 않아 매우 균일한 박막을 형성할 수 있다.</p>
-<p>ALD 공정은 두 가지 주요 단계로 나뉜다. 첫 번째는 전구체 주입 단계로, 반응할 수 있는 표면에 전구체가 흡착된다. 두 번째는 반응가스 주입 단계로, 흡착된 전구체와 반응하여 최종 박막을 형성한다. 각 단계 사이에는 남은 가스를 불활성 가스로 쓸어 내는 퍼지(purge) 단계를 넣어 두 가스가 기상에서 섞이지 않게 한다. 이렇게 '전구체 주입 → 퍼지 → 반응가스 주입 → 퍼지'를 한 사이클로 하여 반복하면 사이클 수만큼 원하는 두께의 박막을 얻을 수 있다. </p>
-<figure class="dg" data-dg="ald-cycle" data-cap="ALD 한 사이클에서 전구체와 반응물을 번갈아 넣는 순서"></figure>
+<p>ALD의 한 사이클은 전구체 주입, 퍼지, 반응물 주입, 퍼지의 네 단계로 이루어진다. 알루미늄 산화막(Al₂O₃)을 만드는 대표적인 조합인 트리메틸알루미늄(TMA)과 물을 예로 보자.</p>
+<ol>
+<li><strong>전구체 주입</strong>: TMA가 웨이퍼 표면의 수산기(–OH)와 반응해 달라붙는다. 이때 TMA의 메틸기 일부가 메탄 기체로 떨어져 나가고, 표면은 메틸기로 덮인다.</li>
+<li><strong>퍼지</strong>: 표면에 붙지 못한 TMA와 부산물을 질소나 아르곤으로 쓸어 낸다.</li>
+<li><strong>반응물 주입</strong>: 물이 들어와 표면의 메틸기를 수산기로 바꾸면서 알루미늄 산화막 한 겹이 생긴다.</li>
+<li><strong>퍼지</strong>: 남은 물과 부산물을 쓸어 낸다.</li>
+</ol>
+<figure class="dg" data-dg="ald-react" data-cap="TMA와 물로 알루미늄 산화막을 한 층 쌓는 네 단계"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>변수에 따른 ALD 결과</div>
+<p>퍼지 단계가 중요한 이유는 두 가스가 웨이퍼 위가 아닌 공간에서 만나는 것을 막기 위해서이다. 공간에서 만나면 CVD처럼 기상 반응이 일어나 입자가 생기고, 표면 반응만으로 두께를 정한다는 ALD의 전제가 무너진다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>자기 제한</div>
 
-<p>ALD 공정에서는 여러 변수가 박막의 특성에 영향을 미친다. 반응 온도, 전구체의 특성, 반응가스의 종류 등이 대표적이다. 이러한 변수들은 박막의 두께 균일성, 표면 거칠기, 증착 속도 등을 결정짓는다.</p>
+<p>각 단계가 스스로 멈추는 성질을 <strong>자기 제한</strong>이라 한다. 전구체 분자는 표면에 반응할 자리가 남아 있는 동안만 붙고, 자리가 모두 차면 더 이상 붙지 않는다. 전구체 분자끼리는 반응하지 않도록 안정한 물질을 고르므로, 표면에 이미 붙은 층 위에 다시 쌓이지 않는다. 그 결과 전구체를 더 많이 넣어도 두께가 늘지 않는 포화 상태가 되고, 이 포화 구간에서 공정을 운영하면 주입량이 조금 흔들려도 두께가 같다.</p>
+<figure class="dg" data-dg="ald-sat" data-cap="전구체 주입량을 늘려도 한 사이클의 두께는 포화되어 일정하다"></figure>
+
+<p>그렇다면 한 사이클에 정확히 원자 한 층이 쌓일까. 그렇지 않다. 한 사이클에 쌓이는 두께(GPC, 사이클당 성장량)는 보통 원자 한 층보다 얇다. 전구체 분자가 크면 이웃한 자리를 가려서 모든 반응 자리를 채우지 못하고, 표면의 반응 자리 수도 한정되어 있기 때문이다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="TMA와 물로 만드는 Al₂O₃는 사이클당 약 1 Å로, 벌크 단일 층의 두께를 쌓는 데 세 사이클에서 네 사이클이 든다고 알려져 있다.">알루미늄 산화막의 예</button> 그래서 ALD를 두고 한 사이클에 정확히 한 층이라고 말하면 틀리며, 사이클당 성장량이 일정하다고 말해야 정확하다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 온도 창</span>자기 제한이 유지되는 온도</div>
+
+<p>ALD가 성립하려면 온도가 알맞아야 한다. 온도가 자기 제한이 유지되는 범위(<strong>ALD 창</strong>) 안에 있을 때 사이클당 두께가 온도에 거의 상관없이 일정하다. 창을 벗어나는 경우는 양쪽이 서로 다르다.</p>
 <ul>
-<li><strong>반응 온도</strong>: 적절한 온도를 유지해야 전구체의 흡착과 반응이 최적화된다. 너무 낮은 온도에서는 흡착이 불완전하며, 너무 높은 온도에서는 전구체가 스스로 분해되거나 표면에서 떨어져 나가 자기제한 성장이 깨지고 불균일한 증착이 발생할 수 있다. 자기제한 성장이 유지되는 온도 범위를 ALD 윈도우라고 한다.</li>
-<li><strong>전구체 특성</strong>: 전구체의 화학적 특성과 휘발성은 박막 형성에 직접적인 영향을 준다. 휘발성이 높을수록 전구체의 이동이 원활하나, 반응성이 낮으면 박막 형성이 어렵다.</li>
-<li><strong>반응가스 종류</strong>: 반응가스의 선택은 최종 박막의 구성 원소와 결합 특성에 영향을 미친다. 적절한 반응가스를 선택해야 원하는 물리적·화학적 특성을 얻을 수 있다.</li>
+<li><strong>너무 낮으면</strong>: 전구체가 표면에서 응결되어 여러 겹으로 붙거나, 반응이 너무 느려 끝나지 못한다. 앞의 경우는 두께가 늘고, 뒤의 경우는 줄어든다.</li>
+<li><strong>너무 높으면</strong>: 전구체가 스스로 분해되어 표면 반응과 무관하게 쌓이면 CVD 성분이 섞여 두께가 늘고 불균일해진다. 또는 붙었던 전구체가 열을 받아 떨어져 나가면 두께가 줄어든다.</li>
 </ul>
-<p>다음 표는 이러한 변수들이 ALD 공정에 미치는 영향을 요약한 것이다.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>변수</th>
-<th>영향</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>반응 온도</td>
-<td>박막의 두께 균일성, 탈리 방지</td>
-</tr>
-<tr>
-<td>전구체 특성</td>
-<td>흡착 효율성, 박막 형성의 용이성</td>
-</tr>
-<tr>
-<td>반응가스 종류</td>
-<td>화학적 결합 특성, 박막의 최종 구성 원소</td>
-</tr>
-</tbody>
-</table></div>
-<div class="custom-highlight-box">[실무 코멘트] ALD는 속도가 느려서 얇고 정밀해야 하는 층(High-k 게이트 절연막, 구리 배선의 배리어 등)에 주로 쓰고, 두꺼운 막은 CVD로 쌓는다. 전구체 가격과 퍼지 시간이 생산 비용에 직접 영향을 준다.</div>
+<figure class="dg" data-dg="ald-window" data-cap="ALD 창 안에서는 사이클당 두께가 일정하다"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교 분석</span>ALD의 단차 피복성 비교</div>
+<p>창의 위치는 전구체와 반응물의 조합마다 다르다. 예를 들어 DMAI와 산소 플라즈마로 알루미늄 산화막을 만들 때는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 연구에서 이 조합이 약 1.5 Å/사이클의 성장 창을 보인 범위이다. 전구체와 반응물에 따라 창은 크게 달라진다.">25~220 ℃</button>가 보고되었다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 깊은 홈</span>바닥까지 덮는 조건</div>
 
-<p>ALD는 CVD나 PVD(Physical Vapor Deposition)와 비교하여 <strong>단차 피복성</strong>이 우수한 것으로 알려져 있다. 이는 ALD의 자기제한적 특성 덕분에 홈이나 복잡한 구조에서도 균일한 두께의 박막을 형성할 수 있기 때문이다. </p>
-<p>단차 피복성을 비교할 때, ALD는 복잡한 구조의 표면에 대해서도 동일한 두께로 증착이 가능하다. 이는 ALD가 원자 단위로 증착을 진행하기 때문이다. 반면, PVD는 방향성이 강해 홈 안쪽이 얇아지기 쉽고, CVD도 <button type="button" class="th-term" data-def="구멍이나 기둥의 깊이(높이)를 폭으로 나눈 값이다. 클수록 깊고 좁다.">종횡비</button>가 커지면 홈 입구가 먼저 두꺼워질 수 있다. 이러한 특성은 특히 미세 패턴에서 ALD의 장점을 부각시킨다.</p>
-<p>ALD의 단차 피복성은 미세 구조를 갖는 반도체 소자에서 필수적인 요소로, 이러한 특성 덕분에 미세 패턴에서도 균일한 박막을 유지할 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>ALD 공정의 현업 문제</div>
+<p>ALD가 깊은 홈을 균일하게 덮는다는 말은 조건을 맞췄을 때의 이야기이다. 가스는 확산으로 홈 안쪽으로 들어가는데, 그 사이에 입구 쪽 표면에 먼저 흡착하며 소모된다. 입구가 포화된 뒤에야 안쪽으로 전구체가 전달되므로, 홈이 깊을수록 바닥까지 포화시키려면 더 오래, 더 많이 넣어야 한다. 전구체 노출이 부족하면 입구는 두껍고 바닥은 얇아진다. 필요한 노출량은 종횡비의 제곱에 비례해 늘어난다고 알려져 있다.</p>
+<figure class="dg" data-dg="ald-conformal" data-cap="펄스가 짧거나 홈이 깊으면 바닥이 덜 덮인다"></figure>
 
-<p>ALD(원자층 증착) 공정은 뛰어난 단차 피복성과 균일성을 제공하지만, 실무에서는 몇 가지 문제를 마주한다. 첫째, <strong>증착 속도가 느리다</strong>. ALD는 반응 주기가 반복되는 방식이라, 다른 증착 공정에 비해 생산성이 떨어질 수 있다. 둘째, <strong>전구체 선택</strong>이 까다롭다. 전구체가 반응 주기 동안 충분히 반응하지 않으면, 증착층의 균일성이 저하될 수 있다. 마지막으로, <strong>공정 조건</strong>이 민감하다. 온도, 압력, 가스 흐름 등 다양한 변수가 ALD 공정에 영향을 주므로, 최적화가 필요하다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>ALD 공정의 개선 방향</div>
+<details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">바닥까지 포화시키는 데 필요한 노출은 종횡비의 제곱에 비례한다. $E \propto AR^2$ ($E$: 필요한 전구체 노출, $AR$: 종횡비). 종횡비가 10배가 되면 노출은 약 100배가 필요하다.</div></details>
 
-<p>ALD 공정의 문제점을 개선하기 위해 몇 가지 접근이 가능하다. <strong>고속 ALD</strong> 기술은 반응 주기를 가속화하여 증착 속도를 높인다. 이를 위해 반응가스의 농도와 유량을 조절하거나, 반응 시간을 줄이는 방법이 있다. <strong>전구체 개발</strong>도 중요한 개선 방향이다. 반응성이 높고 휘발성이 적절한 전구체를 찾으면, 공정 효율성을 높일 수 있다. 또한, <strong>공정 자동화</strong>를 통해 변수 제어를 정밀하게 하여, 일관된 증착 결과를 얻을 수 있다.</p>
-<div class="custom-highlight-box">[면접 팁] ALD는 전구체 노출과 퍼지를 번갈아 하는 자기제한 반응으로 한 사이클에 원자층 하나 수준의 막이 쌓인다고 설명한다. 단차 피복성과 두께 정밀도가 장점이고 느린 속도가 단점이라는 장단점 쌍으로 답한다.</div>
+<p>열을 쓰는 ALD(열 ALD)에서는 전구체가 표면에 붙는 확률이 이 과정을 정한다. 반응물로 플라즈마의 라디칼을 쓰는 ALD(플라즈마 ALD)는 낮은 온도에서도 반응하는 장점이 있지만, 라디칼이 홈 안쪽 벽에서 서로 결합해 사라지는 재결합 때문에 깊은 곳에 닿기 어렵다. 종횡비가 수십에서 수백 정도까지는 재결합이 크게 문제 되지 않는다는 연구도 있으나, 아주 깊은 구조에서는 플라즈마 ALD의 바닥 덮임이 열 ALD보다 나빠지기 쉽다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 장비 방식</span>느린 속도를 보완하는 방법</div>
+
+<p>ALD의 가장 큰 약점은 느린 속도이다. 한 사이클이 네 단계를 거치고 한 번에 한 층 미만이 쌓이기 때문이다. 이를 보완하려고 장비 방식이 갈린다.</p>
+<ul>
+<li><strong>단일 웨이퍼 장비</strong>: 웨이퍼를 한 장씩 처리하며 균일도와 제어가 좋다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 연구자는 단일 웨이퍼 공정에서 웨이퍼당 2분을 비용 면에서 허용되는 한계로 보았고, 그 시간에 쌓이는 막은 2 nm 정도라고 추정했다.">처리 시간의 한계</button></li>
+<li><strong>배치(퍼니스) 장비</strong>: 많은 웨이퍼를 한꺼번에 처리해 웨이퍼당 시간을 줄이며, 상대적으로 두꺼운 막에도 쓴다.</li>
+<li><strong>공간 분할 장비</strong>: 가스를 시간 순서가 아니라 공간의 영역으로 나누고 웨이퍼가 영역을 지나가게 해 가스 전환 시간을 없앤다. 시간 분할 방식보다 증착 속도가 훨씬 빠르다.</li>
+</ul>
+<p>그래서 ALD는 얇고 정밀해야 하는 층에 쓰고, 두꺼운 막은 CVD로 쌓는 분업이 일반적이다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 용도</span>어디에 쓰이는가</div>
+
+<ul>
+<li><strong>고유전율 게이트 절연막</strong>: 게이트 산화막이 얇아져 누설이 커지자 산화하프늄(HfO₂) 같은 고유전율 막을 ALD로 쌓아 쓴다. 이 구조가 양산에 쓰인 것은 2007년 인텔의 고유전율·금속 게이트 도입이다.</li>
+<li><strong>DRAM 커패시터</strong>: 깊은 3차원 커패시터 안쪽에 얇은 유전막을 균일하게 입히는 일은 ALD 말고는 방법이 없다고 평가된다.</li>
+<li><strong>멀티 패터닝의 스페이서</strong>: SADP에서 맨드릴을 덮는 막의 두께가 곧 선폭이므로 두께 균일도가 필수이다.</li>
+<li><strong>3D 낸드와 GAA 트랜지스터</strong>: 깊은 구멍 안쪽과 나노시트 사이의 좁은 공간을 채울 수 있다.</li>
+</ul>
+<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>속도와 전구체, 공정 창</div>
+
+<ul>
+<li><strong>속도와 비용</strong>: 사이클 수와 퍼지 시간이 곧 처리량이므로 시간과 가스 비용이 직접 영향을 받는다.</li>
+<li><strong>전구체</strong>: 휘발성이 있고 열에 안정하며 표면과 잘 반응해야 한다. TMA는 반응성이 높아 공기와 닿으면 불이 붙을 수 있어 취급에 안전 관리가 필요하다. 이런 이유로 더 안전한 전구체를 찾는 연구가 이어진다.</li>
+<li><strong>퍼지 부족</strong>: 퍼지가 모자라면 두 가스가 섞여 입자와 CVD 성분이 생긴다. 반대로 퍼지가 길면 처리량이 떨어지므로 최소 시간을 찾아야 한다.</li>
+<li><strong>잔류 불순물</strong>: 전구체의 리간드가 덜 반응하면 탄소나 염소가 막에 남을 수 있어 온도와 반응물로 이를 줄인다.</li>
+</ul>
+<div class="custom-highlight-box">[흔한 오해] ALD가 한 사이클에 원자 한 층씩 쌓는다고 단순화해서 알고 있는 경우가 많다. 실제로는 한 층보다 얇게 쌓이며, 사이클마다 두께가 같다는 점이 핵심이다.</div>
+
+<div class="custom-highlight-box">[실무 코멘트] ALD는 이론대로 균일하다고 믿기보다, 포화 곡선과 ALD 창을 실제로 측정해 공정 조건을 정한다. 주입 시간과 퍼지 시간을 바꿔 가며 두께가 더 늘지 않는 지점을 찾는 것이 ALD 레시피 개발의 출발점이다.</div>
+
+<div class="custom-highlight-box">[면접 팁] ALD를 설명할 때는 네 단계의 순서, 자기 제한이 왜 균일도로 이어지는지, 단점인 느린 속도와 그 보완책을 함께 말한다. 단차 피복성이 좋은 이유를 물으면 표면에서 한 층씩 포화되어 반응하므로 위치에 상관없이 같은 두께가 된다고 답한다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li>ALD 공정은 반응 주기가 반복되어 증착 속도가 느리다.</li>
-<li>전구체 선택이 ALD의 균일성과 효율성에 직결된다.</li>
-<li>고속 ALD와 전구체 개발은 공정 개선의 주요 방법이다.</li>
-<li>ALD는 온도, 압력, 가스 흐름 등 공정 조건에 민감하다.</li>
-<li>공정 자동화로 ALD의 변수 제어를 정밀하게 할 수 있다.</li>
+<li>ALD는 전구체와 반응물을 번갈아 넣고 사이에 퍼지하는 네 단계를 반복하며, 두께는 사이클 수로 정한다.</li>
+<li>각 단계는 표면 반응 자리가 차면 멈추는 자기 제한이라서 포화 구간에서는 주입량이 늘어도 두께가 같다.</li>
+<li>사이클당 성장량은 보통 원자 한 층보다 얇다.</li>
+<li>ALD 창을 벗어나면 낮은 온도에서는 응결·반응 부족이, 높은 온도에서는 분해(CVD 성분)·탈리가 생긴다.</li>
+<li>깊은 홈에는 더 긴 노출이 필요하며, 속도가 느린 것이 약점이다. 얇고 정밀한 층에 쓴다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-8f966f95/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">이온 주입</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-1b001cd2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-a749ea08/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-2c6a2107/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">단차 피복성</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
