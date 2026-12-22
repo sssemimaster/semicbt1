@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>에너지 밴드 정리 — 반도체 물리 | 반도체 새김</title>
-  <meta name="description" content="반도체는 그 자체로 전기가 잘 흐르지 않는다. 그러나 외부 에너지를 받으면 전류가 흐를 수 있다. 이때, 전자가 어떤 상태에서 어떻게 이동하는지를 설명하는 것이 에너지 밴드이다."><link rel="canonical" href="https://semicarve.com/theory/th-cde4e3c7/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="에너지 밴드 정리 — 반도체 물리 | 반도체 새김"><meta property="og:description" content="반도체는 그 자체로 전기가 잘 흐르지 않는다. 그러나 외부 에너지를 받으면 전류가 흐를 수 있다. 이때, 전자가 어떤 상태에서 어떻게 이동하는지를 설명하는 것이 에너지 밴드이다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-cde4e3c7/">
+  <meta name="description" content="결정 속의 전자는 아무 에너지나 가질 수 있는 것이 아니라, 가질 수 있는 에너지 구간과 가질 수 없는 구간이 번갈아 나타난다."><link rel="canonical" href="https://semicarve.com/theory/th-cde4e3c7/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="에너지 밴드 정리 — 반도체 물리 | 반도체 새김"><meta property="og:description" content="결정 속의 전자는 아무 에너지나 가질 수 있는 것이 아니라, 가질 수 있는 에너지 구간과 가질 수 없는 구간이 번갈아 나타난다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-cde4e3c7/">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "에너지 밴드", "description": "반도체는 그 자체로 전기가 잘 흐르지 않는다. 그러나 외부 에너지를 받으면 전류가 흐를 수 있다. 이때, 전자가 어떤 상태에서 어떻게 이동하는지를 설명하는 것이 에너지 밴드이다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-11-14", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-cde4e3c7/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "에너지 밴드"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "에너지 밴드", "description": "결정 속의 전자는 아무 에너지나 가질 수 있는 것이 아니라, 가질 수 있는 에너지 구간과 가질 수 없는 구간이 번갈아 나타난다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-cde4e3c7/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "에너지 밴드"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2866,76 +2866,57 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">에너지 밴드</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#에너지밴드</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>에너지 밴드</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">에너지 밴드</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#에너지밴드</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>에너지 밴드</div>
 
-<p>반도체는 그 자체로 전기가 잘 흐르지 않는다. 그러나 외부 에너지를 받으면 전류가 흐를 수 있다. 이때, 전자가 어떤 상태에서 어떻게 이동하는지를 설명하는 것이 <strong>에너지 밴드</strong>이다. 에너지 밴드가 없으면 전자의 이동 경로가 불명확해지고, 반도체의 전기적 특성을 예측하기 어려워진다. 반도체의 전기적 특성은 결국 이 에너지 밴드에 의해 결정된다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>에너지 밴드의 개념</div>
+<p>결정 속의 전자는 아무 에너지나 가질 수 있는 것이 아니라, 가질 수 있는 에너지 구간과 가질 수 없는 구간이 번갈아 나타난다. 가질 수 있는 구간을 에너지 밴드(띠)라 하고, 띠와 띠 사이의 빈 틈을 밴드갭이라 한다. 반도체에서 중요한 띠는 전자로 가득 차 있는 가장 위의 띠인 가전자대와, 그 바로 위에서 비어 있는 전도대이다. 두 띠의 경계 에너지를 각각 $E_v$, $E_c$로 쓰고, 둘의 차이가 밴드갭 $E_g$이다. 밴드 그림에서 세로축은 전자의 에너지이고, 소자 단면과 함께 그릴 때는 가로축이 위치가 된다.</p>
+<p>반도체가 전기를 어느 정도 통하고 그 정도를 조절할 수 있는 성질은 대부분 이 구조에서 나온다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 형성</span>원자가 모여 띠가 되는 과정</div>
 
-<p>에너지 밴드는 전자가 가질 수 있는 에너지를 구간으로 나눈 것이다. 원자들이 모여 고체를 이룰 때, 개별 원자의 에너지 준위가 겹치면서 여러 개의 연속적인 에너지 준위가 형성된다. 이 연속적인 에너지 준위들이 모여 <strong>전도대</strong>와 <strong>가전자대</strong>라는 두 개의 밴드를 이룬다. <strong>전도대</strong>는 전자가 자유롭게 이동할 수 있는 상태를 말하며, <strong>가전자대</strong>는 전자가 원자와 결합된 상태를 의미한다. 이 두 밴드 사이에는 전자가 존재할 수 없는 에너지 영역인 <strong>밴드갭</strong>이 존재한다.</p>
-<div class="custom-highlight-box">[면접 팁] 에너지 밴드와 밴드갭의 차이를 명확히 설명할 수 있어야 한다. 밴드갭은 전자가 전도대로 이동하기 위해 필요한 최소 에너지를 의미한다.</div>
+<p>띠는 원자들이 결정을 이루면서 생긴다. 떨어져 있는 원자 하나의 전자는 띄엄띄엄한 에너지 준위에만 머물고, 실리콘의 바깥 전자 네 개는 3s와 3p 준위에 있다. 두 원자가 가까워져 전자의 파동이 겹치면, 두 파동이 서로 보강하는 조합과 상쇄하는 조합이 생긴다. 보강하는 쪽은 두 핵 사이에 전자가 모여 에너지가 낮은 결합 준위가 되고, 상쇄하는 쪽은 핵 사이가 비어 에너지가 높은 반결합 준위가 된다. 전자는 낮은 곳부터 채워지므로 결합 준위에 앉으며, 이것이 공유 결합이 안정한 이유이다.</p>
+<p>원자가 수없이 모이면 이런 갈라짐이 원자 수만큼 되풀이된다. 1 cm³의 실리콘에는 원자가 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="실리콘의 원자 밀도는 약 5×10²² cm⁻³이다(물성 데이터베이스 기준).">약 5×10²² 개</button> 들어 있어서 준위의 개수가 그만큼 많고 간격은 상상할 수 없을 만큼 촘촘하다. 그래서 준위들이 사실상 이어진 띠로 보이고, 결합 준위들이 만든 띠와 반결합 준위들이 만든 띠 사이에는 준위가 하나도 없는 틈이 남는다. 실리콘에서는 s와 p 궤도가 섞인 네 개의 궤도가 이웃 원자와 결합을 이루며, 결합 준위의 띠가 가전자대, 반결합 준위의 띠가 전도대이다.</p>
+<figure class="dg" data-dg="band-formation" data-cap="원자 하나에서 결정까지, 준위가 갈라져 띠와 밴드갭이 만들어지는 과정과 정공의 생성"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>전도대와 가전자대의 차이</div>
+<details class="th-toggle"><summary>상태 수 세어 보기</summary><div class="th-tg-body">원자 N개 · 원자마다 혼성 궤도 4개이므로 모두 4N개 · 이 궤도들이 결합 궤도 2N개와 반결합 궤도 2N개로 갈라짐 · 궤도 하나에 전자가 스핀 방향 둘로 2개씩 들어가므로 가전자대는 4N개 자리 · 실리콘의 바깥 전자도 원자마다 4개로 모두 4N개 · 그래서 가전자대가 정확히 가득 차고 전도대는 완전히 빔</div></details>
 
-<p>전도대와 가전자대는 전자의 위치와 역할이 다르다. 가전자대에 있는 전자는 원자와 결합하여 고정된 상태에 있다. 반면, 전도대의 전자는 자유롭게 이동할 수 있다. 이 차이 때문에 전도대의 전자는 전기 전도성을 띠게 되고, 가전자대의 전자는 그렇지 않다. 밴드갭의 크기에 따라 전자의 이동이 쉬워지거나 어려워지며, 이로 인해 반도체의 전기적 특성이 결정된다. </p>
-<figure class="dg" data-dg="band-doping" data-cap="에너지 밴드 다이어그램과 도핑의 영향"></figure>
+<p>위의 설명은 띠가 생기는 이유를 이해하기 위한 직관이다. 실제 띠의 모양은 원자가 주기적으로 늘어선 결정 속에서 전자의 파동 방정식을 풀어 구한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 전도</span>가전자대와 전도대의 전기적 성질</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>에너지 밴드 갭 측정</div>
+<p>전류가 흐르려면 전자가 전계에서 에너지를 얻어 더 높은 에너지 상태로 옮겨 가야 한다. 가득 찬 띠에서는 옮겨 갈 빈 상태가 없어 전자가 전계에 반응하지 못하고, 빈 띠에는 움직일 전자가 없다. 그래서 0 K의 순수한 실리콘은 절연체와 다르지 않다.</p>
+<p>온도가 오르면 일부 전자가 열에너지를 받아 밴드갭을 넘어 전도대로 올라간다. 전도대의 전자는 주변에 빈 상태가 많아 전계에 쉽게 반응한다. 전자가 떠난 가전자대에는 빈자리가 남고, 이웃 전자가 그 자리를 차례로 메우면 빈자리는 반대 방향으로 옮겨 간다. 이 빈자리를 양전하를 띤 입자처럼 다루어 정공이라 하고, 전자와 정공을 합쳐 캐리어라고 한다. 전자가 한 번 올라갈 때마다 전자와 정공이 한 쌍씩 생긴다.</p>
+<p>전자를 올리는 에너지는 열이나 빛에서 얻으며, 최소한 밴드갭만큼 필요하다. 빛으로 올릴 때는 광자 하나의 에너지가 밴드갭 이상이어야 하므로, 이 조건이 태양전지와 광검출기가 반응하는 파장의 한계를 정한다. 실리콘의 밴드갭 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="상온 실리콘의 밴드갭은 약 1.12 eV이다. 광자 에너지(eV)는 1.24를 파장(µm)으로 나눈 값이므로 이 에너지는 파장 약 1.1 µm에 해당한다(계산).">1.12 eV</button>는 근적외선의 광자 에너지에 해당한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🗂️ 분류</span>금속, 반도체, 절연체</div>
 
-<p>에너지 밴드 갭은 반도체의 전기적 특성을 결정하는 중요한 요소이다. 이를 측정하기 위해 일반적으로 <strong>광학적 방법</strong>과 <strong>전기적 방법</strong>을 사용한다. 광학적 방법으로는 <strong>광흡수 스펙트럼</strong>을 측정하는 방식이 있다. 특정 파장 이하의 빛이 물질에 흡수되면서 전자가 가전자대에서 전도대로 이동하는 현상을 이용한다. 이때 흡수 에지를 통해 밴드 갭을 추정할 수 있다. 전기적 방법으로는 <strong>온도에 따른 전도도 변화</strong>를 측정하는 방식이 있다. 반도체의 전도도는 온도에 따라 변하며, 이 변화를 통해 밴드 갭을 계산할 수 있다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 실리콘은 간접 천이 반도체라 흡수 에지 근처의 광흡수가 약하다. 그래서 광흡수만으로 밴드 갭을 정확히 읽기 어렵고, 온도에 따른 전도도 변화 같은 전기적 방법도 함께 쓴다.</div>
+<p>금속은 띠가 전자로 일부만 차 있거나 두 띠가 겹쳐 있어서, 전자 바로 옆에 빈 상태가 있다. 상온에서도 전자가 자유롭게 움직여 전류가 잘 흐른다. 반도체와 절연체는 둘 다 가전자대가 가득 차고 전도대가 비어 있는 구조이고, 차이는 밴드갭의 크기이다. 갭이 작으면 열에너지로 전도대에 올라가는 전자가 의미 있는 수가 되고, 갭이 크면 상온에서 올라가는 전자가 사실상 없다. 대표적인 절연체인 게이트 산화막 SiO₂의 갭은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="SiO₂의 밴드갭은 약 9 eV로 알려져 있다. 실리콘의 약 8배이다.">실리콘의 8배 정도</button>이다.</p>
+<figure class="dg" data-dg="band-doping" data-cap="물질별 밴드 구조와 도핑에 따른 페르미 준위의 위치"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>밴드 갭 영향 요인</div>
+<p>반도체와 절연체의 경계는 분명하지 않다. SiC(약 3.3 eV)나 GaN(약 3.4 eV)처럼 갭이 큰 재료도 도핑으로 전도도를 조절해 소자로 쓰며, 이를 와이드 밴드갭 반도체라고 한다. 반도체가 특별한 것은 갭이 작아서가 아니라, 불순물을 넣어 캐리어 수를 몇 자릿수씩 바꿀 수 있기 때문이다. 이때 도핑이 하는 일은 밴드 구조를 바꾸는 것이 아니라, 도너나 억셉터 준위를 통해 전자나 정공의 수를 정하고 페르미 준위를 옮기는 것이다.</p>
+<div class="custom-highlight-box">[흔한 오해] 도핑을 하면 밴드갭이 달라진다고 생각하기 쉽다. 보통의 도핑 농도에서 갭은 그대로이고, 달라지는 것은 전자와 정공의 수와 페르미 준위의 위치이다.</div>
 
-<p>밴드 갭은 여러 요인에 의해 변할 수 있다. <strong>온도</strong>는 대표적인 변수로, 온도가 증가하면 밴드 갭이 줄어드는 경향이 있다. 이는 격자의 열 진동이 증가하면서 에너지 상태가 변하기 때문이다. <strong>압력</strong> 또한 영향을 미치는데, 압력을 가하면 원자 간 거리가 줄어 밴드 갭이 변한다. 변하는 방향은 물질과 밴드 구조에 따라 다르다. 마지막으로 <strong>결정 구조</strong>와 <strong>도핑</strong>도 밴드 갭에 영향을 준다. 도핑 농도가 매우 높으면 밴드 갭이 약간 줄어드는 밴드갭 축소가 나타나지만, 보통 수준의 도핑에서는 밴드 갭이 거의 변하지 않는다. 도핑이 바꾸는 것은 밴드 갭이 아니라 페르미 준위의 위치이다.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>요인</th>
-<th>변화 방향</th>
-<th>밴드 갭 영향</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>온도</td>
-<td>증가</td>
-<td>감소</td>
-</tr>
-<tr>
-<td>압력</td>
-<td>증가</td>
-<td>물질에 따라 다름</td>
-</tr>
-<tr>
-<td>도핑</td>
-<td>매우 고농도</td>
-<td>약간 감소</td>
-</tr>
-</tbody>
-</table></div>
-<div class="custom-highlight-box">[흔한 오해] 밴드 갭이 크면 곧바로 절연체라고 오해하기 쉽다. 반도체와 절연체의 경계는 분명하지 않고, SiC(약 3.3eV)나 GaN(약 3.4eV)처럼 밴드 갭이 큰 반도체도 도핑으로 전도도를 조절해 소자로 쓴다.</div>
+<div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>직접 천이와 간접 천이</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>에너지 밴드 발생 원인</div>
+<p>전자의 에너지는 결정 속에서 전자가 가진 운동량(파수 $k$)에 따라서도 달라진다. 그래서 밴드를 에너지와 $k$의 곡선으로 그릴 수 있고, 곡선이 휜 정도가 유효 질량을 정한다. 전도대의 가장 낮은 점과 가전자대의 가장 높은 점이 같은 $k$에 있으면 직접 천이 반도체(GaAs, GaN 등)이고, 어긋나 있으면 간접 천이 반도체이다. 실리콘은 가전자대 꼭대기가 $k=0$에, 전도대 바닥은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="전도대 바닥은 브릴루앙 영역의 X점 근처에 있는 여섯 개의 등가 골짜기이다. 같은 파수의 Γ점에서 곧바로 올라가는 직접 전이는 약 3.4 eV로 밴드갭보다 훨씬 크다.">X점 근처의 여섯 곳</button>에 있어 간접 천이 반도체이다.</p>
+<p>간접 천이에서는 전자가 올라가면서 운동량도 바뀌어야 하므로 격자의 진동(포논)이 함께 관여해야 한다. 이런 과정은 일어날 확률이 낮아서, 실리콘은 전자와 정공이 만나도 빛을 잘 내지 못한다. LED와 레이저에 GaAs나 GaN 계열을 쓰는 이유이다. 반대로 빛을 흡수할 때도 약하게 흡수하므로 실리콘 태양전지는 두껍게 만들어야 한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>밴드갭을 바꾸는 요인</div>
 
-<p>에너지 밴드는 원자들이 결합하여 고체를 형성할 때 발생한다. 개별 원자의 전자 궤도가 겹쳐지면서 에너지 상태가 분리되고, 많은 에너지 준위들이 모여 연속적인 밴드를 형성한다. 이 과정에서 전자들이 차지할 수 있는 에너지 상태의 범위가 정해지며, 전도대와 가전자대가 형성된다. 이때, 두 밴드 사이의 <strong>밴드 갭</strong>은 전자들이 전도대와 가전자대를 오가는 데 필요한 에너지 차이를 나타낸다.</p>
-<p>에너지 밴드는 원자 간의 결합과 상호작용에 의해 결정되며, 이는 물질의 특성을 좌우하는 중요한 요소이다. 밴드 구조는 물질의 전기적, 광학적 성질과 밀접하게 관련되어 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>에너지 밴드 문제</div>
+<p>온도가 오르면 격자가 팽창하고 진동이 커져서 갭이 조금 줄어든다. 실리콘은 0 K에서 약 1.17 eV이고 상온에서 약 1.12 eV이며, <button type="button" class="th-term th-val" data-t="정확한 값" data-def="경험식 Eg = 1.17 − 4.73×10⁻⁴·T²/(T+636) eV로 정리되어 있다(물성 데이터베이스). 이 식을 300 K 부근에서 미분하면 약 −0.25 meV/K이다(계산).">상온 부근의 변화율</button>은 1 K당 0.25 meV 정도이다. 갭이 줄어드는 것도 열로 생기는 캐리어를 늘리지만, 열에너지가 커지는 효과가 훨씬 크다.</p>
+<p>압력은 원자 사이 거리를 바꿔 갭을 움직이며, 방향은 재료와 띠의 위치에 따라 다르다. 실리콘에 게르마늄을 섞은 SiGe처럼 합금의 조성을 바꾸거나 결정에 변형(스트레인)을 주면 갭과 띠 모양이 함께 달라진다. 도핑이 아주 진해지면 갭이 조금 줄어드는 밴드갭 축소가 나타난다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="이 범위에서 갭 감소량은 대략 3.5×10⁻⁸·N^(1/3) eV로 정리되어 있다(물성 데이터베이스). 계산하면 약 16~23 meV이다.">10¹⁷~3×10¹⁷ cm⁻³ 부근</button>에서 십수 meV 수준이므로 보통의 도핑에서는 무시한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>밴드갭을 읽는 방법</div>
 
-<p>에너지 밴드는 반도체의 전기적 특성을 결정하는 핵심 요소다. 실무에서는 특히 <strong>밴드갭</strong>의 크기가 중요하다. 밴드갭이 너무 크면 열로 생기는 캐리어가 거의 없어 전도도가 매우 낮고, 도핑으로 캐리어를 만들기도 어려워진다. 반대로 밴드갭이 너무 작으면 열로 생기는 캐리어(진성 캐리어)가 많아 온도가 오를 때 누설 전류가 커지고 도핑으로 정한 특성이 흐려진다. 그래서 용도에 맞는 밴드갭의 재료를 고르고, <strong>도핑</strong>으로 캐리어 농도를 조절한다. 도핑은 밴드 구조를 바꾸는 것이 아니라 전자나 <button type="button" class="th-term" data-def="전자가 빠져나가 비어 버린 자리를 말한다. 이 빈자리가 양(+)의 전하를 띤 입자처럼 움직여 전류를 만든다.">정공</button>의 수를 정하고 페르미 준위를 옮기는 역할을 한다.</p>
-<div class="custom-highlight-box">[면접 팁] 에너지 밴드 문제를 물을 때는, 온도가 밴드갭과 진성 캐리어 수에 미치는 영향과 도핑이 페르미 준위를 옮기는 원리를 구분해서 설명할 수 있어야 한다.</div>
+<p>광학적 방법은 빛의 에너지를 바꿔 가며 흡수를 재서, 흡수가 시작되는 에너지를 읽는다. 실리콘은 간접 천이여서 흡수가 시작되는 부분이 완만해 읽기 어렵고, 흡수 곡선을 가공해 직선 구간을 연장하는 방법(Tauc 도시)을 많이 쓴다.</p>
+<p>전기적 방법은 진성 영역에서 전도도가 온도에 따라 $e^{-E_g/2kT}$로 변하는 것을 이용한다. 전도도의 로그를 온도의 역수에 대해 그리면 기울기가 밴드갭에 비례한다. 실리콘의 갭은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="Pearson과 Bardeen이 87~900 K에서 저항과 홀 효과를 측정해 실리콘 밴드갭을 약 1.12 eV로 보고했다. DOI 10.1103/PhysRev.75.865">1949년</button>에 이런 전기적 측정으로 이미 약 1.12 eV로 구해졌다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무</span>밴드갭이 소자에 미치는 영향</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>밴드갭 조절 성능 개선</div>
-
-<p>반도체 소자의 성능을 개선하려면, 에너지 밴드를 조절해야 한다. 밴드갭의 크기는 <strong>온도</strong>, <strong>결정 구조</strong>, <strong>도핑</strong> 등의 변수에 의해 영향을 받는다. 온도가 높아지면 밴드갭이 약간 줄어들지만, 전도도가 늘어나는 주된 이유는 열에너지로 전도대에 올라가는 전자가 늘기 때문이다. 밴드갭 자체는 재료를 바꾸거나 SiGe 같은 합금 조성, 스트레인으로 조절하고, 도핑은 캐리어 농도를 정하는 데 쓴다. 예를 들어 실리콘에 인(P)을 도핑하면 전도대 바로 아래에 도너 준위가 생겨 전자가 쉽게 전도대로 올라가는 n형 반도체가 된다. 이러한 조절 방법을 통해 반도체의 성능을 맞춤형으로 개선할 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 체크</div>
+<p>밴드갭이 작은 재료는 상온에서도 열로 생기는 캐리어가 많아 누설 전류가 크고, 온도가 오르면 도핑으로 정한 특성이 흐려진다. 갭이 큰 재료는 열 캐리어가 적어 고온과 고전압에서 안정적이어서 전력 소자에 쓰이지만, 도펀트의 이온화 에너지가 커서 도핑으로 캐리어를 만들기 어렵다는 부담이 따른다. 갭 차이가 얼마나 큰 영향을 주는지는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="갭이 0.1 eV 달라지면 상온의 진성 캐리어 농도는 약 7배 달라진다. e^(0.1/(2×0.0259)) = 6.9로 계산한 값이다.">열 캐리어 수의 변화</button>로 짐작할 수 있다. 소자 설계에서는 용도에 맞는 갭을 가진 재료를 고르고, SiGe나 스트레인처럼 갭과 띠 모양을 조금씩 조절해 속도나 누설을 맞춘다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li>에너지 밴드는 전도대와 가전자대로 나뉜다.</li>
-<li>밴드갭은 온도가 오르면 줄어들고, 보통 수준의 도핑으로는 거의 변하지 않는다.</li>
-<li>도핑은 반도체의 전기적 특성을 조절하는 방법이다.</li>
-<li>밴드갭이 크면 열로 생기는 캐리어가 적어 전도도가 낮고, 작으면 열 누설이 커진다.</li>
-<li>도핑은 밴드갭이 아니라 페르미 준위와 캐리어 수를 바꾼다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-32ed38c1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">드리프트와 확산 전류</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-900d0317/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">캐리어 농도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-9f216132/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">유효 질량</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-18535/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PN 접합</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li></ul></nav></div>
+<li>에너지 밴드는 원자가 모여 결정이 될 때 준위가 갈라져 만들어진 띠이고, 그 사이의 틈이 밴드갭이다.</li>
+<li>실리콘은 가전자대가 가득 차고 전도대가 비어 있다. 전자가 열이나 빛으로 갭을 넘으면 전자와 정공이 한 쌍씩 생긴다.</li>
+<li>금속은 띠가 겹치거나 일부만 차 있고, 반도체와 절연체는 갭의 크기로 구분하되 경계는 분명하지 않다.</li>
+<li>실리콘은 간접 천이 반도체여서 빛을 잘 내지 못한다.</li>
+<li>갭은 온도가 오르면 조금 줄고, 보통의 도핑으로는 변하지 않는다. 도핑이 바꾸는 것은 캐리어 수와 페르미 준위이다.</li>
+</ul>
+<div class="custom-highlight-box">[면접 팁] "도핑하면 무엇이 바뀌나요"에는 밴드갭이 아니라 캐리어 수와 페르미 준위가 바뀐다고 답한다. 꼬리 질문으로 간접 천이와 빛, 갭이 작을 때와 클 때의 누설과 고온 특성이 자주 이어진다.</div></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-32ed38c1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">드리프트와 확산 전류</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-900d0317/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">캐리어 농도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-9f216132/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">유효 질량</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-18535/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PN 접합</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
