@@ -1,9 +1,11 @@
 # 기초 이론 보강 7차 (PVD 공정·ALD 공정·단차 피복성·식각 선택비·건식 식각) — 출처와 확인 기록
 
 작성: 2026-12-22. 대상: PVD 공정(TH-1b001cd2), ALD 공정(TH-f360b13a), 단차 피복성(TH-2c6a2107), 식각 선택비(TH-b942bbf5), 건식 식각(TH-bf6c60f4).
-새 그림 5개(`sc-sticking`, `sel-overetch`, `sel-polymer`, `dry-spectrum`, `pvd-evap`)를 site.js 에 넣고 scripts/diagram_rules.py 에 등록했다. 기존 그림 `pvd-principle`, `pvd-magnetron`, `pvd-stepcov`, `pvd-knobs`, `ald-vs`, `ald-react`, `ald-sat`, `ald-window`, `ald-conformal`, `step-coverage`, `selectivity`, `etch-arde`, `etch-profile`, `etch-synergy`, `etch-sidewall`, `ccp-icp`, `etch-knobs` 는 장비 이론 글에서 만든 것을 그대로 불러 썼다. 본문에서 이 그림들이 보여 주는 내용은 장비 글 쪽 출처 기록을 따른다.
+새 그림은 17개이다. 증착·식각 그림 5개(`sc-sticking`, `sel-overetch`, `sel-polymer`, `dry-spectrum`, `pvd-evap`)를 처음 그렸고, 유료 장비 가이드 전용 그림을 무료 이론에 쓰지 않으려고 12개를 따로 그렸다: `sp-cascade`, `sp-magnet`, `sp-knobs`, `sp-hole`(PVD 공정), `ald-surf`, `ald-curve`, `ald-temp`, `ald-trench`(ALD 공정), `dry-wall`, `dry-plasma`, `dry-ctrl`(건식 식각), `na-water`(해상도와 초점 심도, 6차에서 쓴 `immersion-na`를 교체). 모두 site.js 에 넣고 scripts/diagram_rules.py 에 등록했다.
+무료 이론에서 쓰는 기존 그림은 유료 전용 표시가 없는 `step-coverage`, `selectivity`, `etch-profile`, `etch-synergy`, `etch-arde` 뿐이다.
+유료 전용 그림이 무료 이론에 섞이지 않도록 `scripts/check_paid_diagrams.py` 를 추가했다. 그림 설명에 "글 전용"이 붙은 그림을 심화 이론이 아닌 이론이 쓰면 오류로 알려 준다.
 단어장(data/glossary.json)에 22개를 더했다(409→431): 스퍼터링 수율, 마그네트론 스퍼터링, 반응성 스퍼터링, 롱 스로, 콜리메이터, 이온화 PVD, 리스퍼터링, 방착판, 오버행, 보이드, 부착 확률, 사이클당 성장량, 자기 제한 반응, ALD 창, 퍼지, 과식각, 비정질 탄소 하드마스크, 측벽 보호막, 마이크로 로딩, 차징 효과, 노칭, 마이크로 트렌칭. (종점 검출은 이미 EPD 항목이 있어 더하지 않았다.)
-`site.js?v=47` 을 `v=48` 로 올렸다.
+`site.js?v=47` 을 `v=49` 로 올렸다.
 
 ## 확인 방법과 규모
 - 웹 검색 12회를 했고 페이지를 직접 열람한 것은 없다. 아래 내용은 모두 검색 결과의 요약·초록·특허 발췌·강의 자료 수준에서 대조했다.
