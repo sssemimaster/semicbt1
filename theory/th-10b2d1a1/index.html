@@ -433,6 +433,8 @@
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
+    .th-term.th-val { border-bottom: 0; background: rgba(99,102,241,.1); border-radius: 4px; padding: 0 .22em; color: inherit; cursor: pointer; } html.dark .th-term.th-val { background: rgba(103,232,249,.12); }   /* 말로 쓴 수치: 눌러서 정확한 값 */
+    .th-term.th-val::after { content: '\24D8'; font-size: .72em; margin-left: .2em; color: #6366f1; vertical-align: .08em; } html.dark .th-term.th-val::after { color: #67e8f9; }
     .th-term:hover, .th-term[aria-expanded="true"] { background: rgba(99,102,241,.12); border-radius: 3px; } html.dark .th-term:hover, html.dark .th-term[aria-expanded="true"] { background: rgba(103,232,249,.14); }
     .th-tip { position: fixed; z-index: 120; max-width: min(300px, calc(100vw - 16px)); padding: .65rem .85rem; border-radius: .8rem; font-size: 13px; line-height: 1.65; background: #0f172a; color: #f1f5f9; box-shadow: 0 10px 28px rgba(15,23,42,.35); border: 1px solid rgba(255,255,255,.08); } html.dark .th-tip { background: #1e293b; border-color: rgba(103,232,249,.3); }
     .th-tip-go { display: block; margin-top: .55rem; padding: .3rem 0 0; background: none; border: 0; font: inherit; font-weight: 800; color: #a5b4fc; cursor: pointer; } html.dark .th-tip-go { color: #67e8f9; }
@@ -794,6 +796,11 @@
     .custom-table-container table { border-radius: 16px !important; font-size: .95rem; }
     .custom-table-container tbody tr:nth-child(even) td { background: rgba(148,163,184,.07); }
 
+    /* 좁은 화면의 표: 글자·여백을 줄이고 단어 중간에서 끊지 않아 세로로 길어지지 않게 */
+    @media (max-width: 560px) {
+      .custom-table-container table { font-size: .8rem !important; border-radius: 12px !important; margin-top: .6rem; margin-bottom: 1.4rem; }
+      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; vertical-align: top; }
+    }
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }

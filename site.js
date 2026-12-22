@@ -1247,15 +1247,16 @@
     const TRY_RE = /^[ \t]*\{\{\s*try:(lab|jx):([a-z0-9-]+)\|([^|}\n]+)(?:\|([^}\n]*))?\}\}[ \t]*$/gm;   // 이론 글 속 '직접 해 보기' 버튼 (장비 체험 또는 직무 체험으로 바로가기)
     // 용어 풀이·접는 설명: 비전문가가 모를 말이나 본문에 넣기엔 애매한 곁가지 설명을 눌러서 보게 한다.
     //   문장 속 어디서나  {{term:용어|풀이}}   /   한 줄로  {{toggle:제목|내용}}
+    const VAL_RE = /\{\{\s*val:([^|}\n]+)\|([^}\n]+)\}\}/g;   // 글 속 수치·조건: 문장에는 말로만 쓰고 정확한 값은 눌러서 본다  {{val:보이는 말|정확한 값}}
     const TERM_RE = /\{\{\s*term:([^|}\n]+)\|([^}\n]+)\}\}/g, TOGGLE_RE = /^[ \t]*\{\{\s*toggle:([^|}\n]+)\|([^}\n]+)\}\}[ \t]*$/gm;
     function thTip(btn) {
       let tip = document.getElementById('thTip');
       if (tip && tip._for === btn) return hideThTip();
       hideThTip();
       tip = document.createElement('div'); tip.id = 'thTip'; tip.className = 'th-tip'; tip.setAttribute('role', 'tooltip'); tip._for = btn;
-      const h = document.createElement('b'); h.textContent = btn.textContent; const p = document.createElement('span'); p.textContent = btn.dataset.def || '';
+      const h = document.createElement('b'); h.textContent = btn.dataset.t || btn.textContent; const p = document.createElement('span'); p.textContent = btn.dataset.def || '';
       tip.append(h, p);
-      const gi = btn.dataset.gl != null ? +btn.dataset.gl : glFind(btn.textContent);
+      const gi = btn.dataset.gl != null ? +btn.dataset.gl : btn.classList.contains('th-val') ? -1 : glFind(btn.textContent);
       if (btn.dataset.gl != null && glData) p.textContent = glData.terms[gi].d;
       if (gi >= 0) { const go = document.createElement('button'); go.type = 'button'; go.className = 'th-tip-go'; go.textContent = '단어장에서 보기 →'; go.onclick = (e) => { e.stopPropagation(); glFromTheory(gi); }; tip.append(go); }
       document.body.appendChild(tip); btn.setAttribute('aria-expanded', 'true');
@@ -21021,6 +21022,7 @@
       const math = stashMath(t.content); let rawMarkdown = math.text;
       // '**용어(영문)**는' 처럼 괄호 뒤에 한글이 바로 붙으면 marked가 굵게 처리를 못 해서 ** 가 그대로 보임 -> 직접 변환
       rawMarkdown = rawMarkdown.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+      rawMarkdown = rawMarkdown.replace(VAL_RE, (m, w, d) => `<button type="button" class="th-term th-val" data-t="정확한 값" data-def="${escH(d.trim())}">${escH(w.trim())}</button>`);
       rawMarkdown = rawMarkdown.replace(TERM_RE, (m, w, d) => `<button type="button" class="th-term" data-def="${escH(d.trim())}">${escH(w.trim())}</button>`);
       rawMarkdown = rawMarkdown.replace(TOGGLE_RE, (m, ti, body) => `\n\n<details class="th-toggle"><summary>${escH(ti.trim())}</summary><div class="th-tg-body">${safeHtml(marked.parseInline(body.trim()))}</div></details>\n\n`);
       rawMarkdown = rawMarkdown.replace(DG_RE, (m, id, cap) => `\n\n<figure class="dg" data-dg="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
