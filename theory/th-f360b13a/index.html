@@ -2872,7 +2872,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-badge-heading"><span class="custom-badge">🌱 배경</span>CVD와 PVD로는 부족한 이유</div>
 
 <p>소자가 작아지면서 막은 수 nm까지 얇아졌고 막을 입혀야 하는 구조는 깊고 좁아졌다. 이런 조건에서는 두 가지가 동시에 필요하다. 하나는 두께를 원자 몇 층 단위로 맞추는 정밀도이고, 다른 하나는 깊은 홈의 바닥과 옆면까지 같은 두께로 덮는 능력이다. PVD는 방향성이 강해 홈 바닥이 얇아지고, CVD는 가스가 입구에서 먼저 소모되어 입구가 두꺼워지는 경향이 있다. ALD는 반응이 표면에서 한 층씩 끝나는 구조 덕분에 이 두 요구를 함께 만족시킨다.</p>
-<figure class="dg" data-dg="ald-vs" data-cap="PVD와 CVD, ALD가 깊은 홈을 덮는 모양"></figure>
+<figure class="dg" data-dg="step-coverage" data-cap="PVD와 CVD, ALD가 깊은 홈을 덮는 모양"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 사이클</span>네 단계의 반복</div>
 
@@ -2883,13 +2883,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>반응물 주입</strong>: 물이 들어와 표면의 메틸기를 수산기로 바꾸면서 알루미늄 산화막 한 겹이 생긴다.</li>
 <li><strong>퍼지</strong>: 남은 물과 부산물을 쓸어 낸다.</li>
 </ol>
-<figure class="dg" data-dg="ald-react" data-cap="TMA와 물로 알루미늄 산화막을 한 층 쌓는 네 단계"></figure>
+<figure class="dg" data-dg="ald-surf" data-cap="TMA와 물로 산화막을 한 층 쌓는 네 단계"></figure>
 
 <p>퍼지 단계가 중요한 이유는 두 가스가 웨이퍼 위가 아닌 공간에서 만나는 것을 막기 위해서이다. 공간에서 만나면 CVD처럼 기상 반응이 일어나 입자가 생기고, 표면 반응만으로 두께를 정한다는 ALD의 전제가 무너진다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>자기 제한</div>
 
 <p>각 단계가 스스로 멈추는 성질을 <strong>자기 제한</strong>이라 한다. 전구체 분자는 표면에 반응할 자리가 남아 있는 동안만 붙고, 자리가 모두 차면 더 이상 붙지 않는다. 전구체 분자끼리는 반응하지 않도록 안정한 물질을 고르므로, 표면에 이미 붙은 층 위에 다시 쌓이지 않는다. 그 결과 전구체를 더 많이 넣어도 두께가 늘지 않는 포화 상태가 되고, 이 포화 구간에서 공정을 운영하면 주입량이 조금 흔들려도 두께가 같다.</p>
-<figure class="dg" data-dg="ald-sat" data-cap="전구체 주입량을 늘려도 한 사이클의 두께는 포화되어 일정하다"></figure>
+<figure class="dg" data-dg="ald-curve" data-cap="전구체 주입량을 늘려도 한 사이클의 두께는 포화되어 일정하다"></figure>
 
 <p>그렇다면 한 사이클에 정확히 원자 한 층이 쌓일까. 그렇지 않다. 한 사이클에 쌓이는 두께(GPC, 사이클당 성장량)는 보통 원자 한 층보다 얇다. 전구체 분자가 크면 이웃한 자리를 가려서 모든 반응 자리를 채우지 못하고, 표면의 반응 자리 수도 한정되어 있기 때문이다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="TMA와 물로 만드는 Al₂O₃는 사이클당 약 1 Å로, 벌크 단일 층의 두께를 쌓는 데 세 사이클에서 네 사이클이 든다고 알려져 있다.">알루미늄 산화막의 예</button> 그래서 ALD를 두고 한 사이클에 정확히 한 층이라고 말하면 틀리며, 사이클당 성장량이 일정하다고 말해야 정확하다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 온도 창</span>자기 제한이 유지되는 온도</div>
@@ -2899,13 +2899,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>너무 낮으면</strong>: 전구체가 표면에서 응결되어 여러 겹으로 붙거나, 반응이 너무 느려 끝나지 못한다. 앞의 경우는 두께가 늘고, 뒤의 경우는 줄어든다.</li>
 <li><strong>너무 높으면</strong>: 전구체가 스스로 분해되어 표면 반응과 무관하게 쌓이면 CVD 성분이 섞여 두께가 늘고 불균일해진다. 또는 붙었던 전구체가 열을 받아 떨어져 나가면 두께가 줄어든다.</li>
 </ul>
-<figure class="dg" data-dg="ald-window" data-cap="ALD 창 안에서는 사이클당 두께가 일정하다"></figure>
+<figure class="dg" data-dg="ald-temp" data-cap="ALD 창 안에서는 사이클당 두께가 일정하다"></figure>
 
 <p>창의 위치는 전구체와 반응물의 조합마다 다르다. 예를 들어 DMAI와 산소 플라즈마로 알루미늄 산화막을 만들 때는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 연구에서 이 조합이 약 1.5 Å/사이클의 성장 창을 보인 범위이다. 전구체와 반응물에 따라 창은 크게 달라진다.">25~220 ℃</button>가 보고되었다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 깊은 홈</span>바닥까지 덮는 조건</div>
 
 <p>ALD가 깊은 홈을 균일하게 덮는다는 말은 조건을 맞췄을 때의 이야기이다. 가스는 확산으로 홈 안쪽으로 들어가는데, 그 사이에 입구 쪽 표면에 먼저 흡착하며 소모된다. 입구가 포화된 뒤에야 안쪽으로 전구체가 전달되므로, 홈이 깊을수록 바닥까지 포화시키려면 더 오래, 더 많이 넣어야 한다. 전구체 노출이 부족하면 입구는 두껍고 바닥은 얇아진다. 필요한 노출량은 종횡비의 제곱에 비례해 늘어난다고 알려져 있다.</p>
-<figure class="dg" data-dg="ald-conformal" data-cap="펄스가 짧거나 홈이 깊으면 바닥이 덜 덮인다"></figure>
+<figure class="dg" data-dg="ald-trench" data-cap="펄스가 짧거나 홈이 깊으면 바닥이 덜 덮인다"></figure>
 
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">바닥까지 포화시키는 데 필요한 노출은 종횡비의 제곱에 비례한다. $E \propto AR^2$ ($E$: 필요한 전구체 노출, $AR$: 종횡비). 종횡비가 10배가 되면 노출은 약 100배가 필요하다.</div></details>
 

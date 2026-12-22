@@ -2879,14 +2879,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>스퍼터링</div>
 
 <p>스퍼터링은 진공 챔버에 아르곤 같은 비활성 가스를 소량 넣고, 원료로 만든 타깃에 음의 전압을 걸어 플라즈마를 켜는 것에서 시작한다. 플라즈마 속에서 생긴 아르곤 양이온(Ar⁺)은 음전압에 이끌려 타깃으로 달려가 표면을 때린다. 이온이 부딪히면 충격이 타깃 속 원자들 사이에서 연쇄 충돌로 번지고, 그 충격이 표면 가까이의 원자에게 되돌아와 결합을 끊을 만큼의 에너지를 주면 그 원자가 튕겨 나온다. 튕겨 나온 금속 원자는 진공 속을 날아가 웨이퍼에 달라붙어 막이 된다.</p>
-<figure class="dg" data-dg="pvd-principle" data-cap="이온이 타깃을 때리면 원자가 튕겨 나와 웨이퍼 위에 쌓인다"></figure>
+<figure class="dg" data-dg="sp-cascade" data-cap="이온이 타깃을 때리면 충격이 번져 원자가 튕겨 나온다"></figure>
 
 <p>이온 하나가 때릴 때 튕겨 나오는 원자의 평균 개수를 <strong>스퍼터링 수율</strong>이라 한다. 수율은 타깃 재료, 부딪히는 이온의 종류, 이온의 에너지와 입사 각도에 따라 달라지며, 수율이 클수록 같은 이온 수로 더 많은 원자가 나와 증착 속도가 빨라진다. 아르곤을 쓰는 것은 타깃과 화학 반응을 하지 않고 다루기 쉬운 비활성 기체이기 때문이다. 질소나 산소를 아르곤과 함께 넣으면 타깃 원자가 날아오는 도중이나 웨이퍼 위에서 이 가스와 반응해 질화물이나 산화물 막이 되는데, 이를 <strong>반응성 스퍼터링</strong>이라 한다. 티타늄 타깃에 질소를 섞어 TiN을 만드는 것이 대표적이다. 이때 타깃 표면에도 질화막이 생기면 스퍼터링이 잘 안 되어 증착 속도가 크게 떨어지므로, 전력과 가스 유량을 정밀하게 맞춰야 한다.</p>
 <p>원자가 튕겨 나오는 방향도 중요하다. 타깃에서 나온 원자는 한 방향이 아니라 타깃 면의 수직 방향을 중심으로 넓게 퍼지는 분포를 갖는다. 이 넓은 퍼짐이 뒤에서 다룰 깊은 구멍 안쪽 증착 문제의 원인이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장치</span>마그네트론</div>
 
 <p>그냥 전압만 걸면 플라즈마가 약해서 타깃에서 원자가 나오는 속도가 느리다. 그래서 타깃 뒤에 자석을 두어 자기장을 만든다. 자기장은 전자를 타깃 표면 가까이에 붙들어 두고, 전자가 오래 머물수록 그곳의 가스를 더 많이 이온화시키므로 이온 밀도가 올라 스퍼터링 속도가 빨라진다. 이렇게 자석을 쓰는 방식이 <strong>마그네트론 스퍼터링</strong>이며, 반도체 산업에서 쓰는 DC 스퍼터링은 대부분 이 방식이다.</p>
-<figure class="dg" data-dg="pvd-magnetron" data-cap="자기장이 전자를 가두어 타깃 가까이 플라즈마를 모은다"></figure>
+<figure class="dg" data-dg="sp-magnet" data-cap="자기장이 전자를 가두어 타깃 앞에 플라즈마를 모은다"></figure>
 
 <p>자기장이 센 자리에 이온이 몰리므로 타깃이 균일하게 닳지 않고 고리 모양으로 깊게 파인다. 이를 줄이려고 자석을 타깃 뒤에서 회전시키거나 훑게 하며, 타깃이 닳을수록 막 두께 균일도와 증착 속도가 달라지므로 타깃 수명 관리가 중요하다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수</span>증착 속도와 막 성질을 정하는 조건</div>
@@ -2898,14 +2898,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>타깃과 웨이퍼 사이 거리</strong>: 가까우면 속도가 빠르고 넓은 면에서 고르게 쌓이지만 비스듬한 원자가 많다. 멀리 두면 수직에 가까운 원자만 도달해 구멍 바닥에는 유리하지만 증착 속도가 떨어진다.</li>
 <li><strong>웨이퍼 온도와 바이어스</strong>: 웨이퍼 온도는 증착 속도가 아니라 막의 결정립 크기, 응력, 저항, 밀착 같은 성질에 영향을 준다. 웨이퍼에 거는 바이어스 전압은 이온의 에너지를 키워 구멍 바닥 증착을 돕지만, 너무 세면 이미 쌓인 막을 깎고 웨이퍼를 가열한다.</li>
 </ul>
-<figure class="dg" data-dg="pvd-knobs" data-cap="압력, 거리, 전력과 바이어스가 바꾸는 것"></figure>
+<figure class="dg" data-dg="sp-knobs" data-cap="압력, 거리, 바이어스가 바꾸는 것"></figure>
 
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">증착 속도는 타깃에 부딪히는 이온의 흐름과 수율에 비례한다. $R \propto J_{ion} \cdot Y$ ($J_{ion}$: 이온 전류 밀도, $Y$: 스퍼터링 수율). 전력을 올리면 $J_{ion}$이 커져 $R$이 오르고, 수율은 타깃 재료와 이온 에너지가 정한다.</div></details>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>깊은 구멍 안쪽의 막</div>
 
 <p>PVD의 가장 큰 약점은 깊고 좁은 구멍이나 홈 안쪽이다. 튕겨 나온 원자는 넓은 각도로 날아오는데, 비스듬히 오는 원자는 구멍 입구 모서리에 먼저 붙는다. 그러면 입구에 튀어나온 <strong>오버행</strong>이 자라 입구를 더 좁히고, 안쪽으로 들어가는 원자는 줄어 옆면과 바닥은 얇아진다. 심하면 입구가 막혀 안쪽이 빈 채로 남는다. 일반 스퍼터링은 대부분 중성 원자를 날리기 때문에 전기장으로 방향을 바꿀 수도 없다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="종횡비 5 대 1인 비아에서 일반 스퍼터링의 바닥 피복이 5% 안팎이라고 서술한 특허가 있다. 장비와 조건마다 달라지는 한 예이다.">바닥 피복의 예</button></p>
-<figure class="dg" data-dg="pvd-stepcov" data-cap="구멍이 깊을수록 입구에 먼저 쌓이고 바닥은 얇아진다"></figure>
+<figure class="dg" data-dg="sp-hole" data-cap="구멍 안으로 원자를 보내는 방식별 단면"></figure>
 
 <p>이 문제를 줄이는 방법은 모두 원자의 방향을 모으는 쪽이다.</p>
 <ul>
