@@ -5106,6 +5106,280 @@
           return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
         },
       },
+      // ===== 배치 4: 핫 캐리어·채널 길이 변조·게이트 산화막·FinFET·GAA =====
+      'hci-bias': {
+        title: '핫 캐리어가 가장 많이 생기는 조건',
+        states: [
+          { id: 'peak', label: '① 기판 전류의 정점', desc: '드레인 전압을 고정하고 게이트 전압을 올리면 드레인 전류는 계속 늘지만, 충돌 이온화로 생기는 기판 전류는 중간에서 가장 크다. 게이트 전압이 낮으면 흐르는 전자가 적고, 높으면 드레인 끝의 전계가 약해지기 때문이다. 이 정점(게이트 전압이 드레인 전압의 절반 안팎)이 NMOS 핫 캐리어 열화의 최악 조건이다.' },
+          { id: 'ldd', label: '② 드레인 끝의 전계', desc: '핫 캐리어를 만드는 것은 드레인 끝에 몰린 강한 가로 방향 전계이다. 드레인 가장자리에 옅게 도핑한 영역(LDD)을 두면 전압이 더 넓은 거리에 나뉘어 전계의 정점이 낮아지고, 같은 전압에서도 뜨거워지는 전자가 줄어든다.' },
+          { id: 'temp', label: '③ 온도', desc: '핫 캐리어 열화는 온도가 낮을수록 대체로 심해진다. 낮은 온도에서는 격자 진동이 줄어 전자가 부딪히지 않고 달릴 수 있는 거리(평균 자유 행로)가 길어져, 같은 전계에서도 더 큰 에너지를 얻는다. 열에 의해 망가지는 다른 열화 현상과 경향이 반대인 점이 특징이다.' },
+        ],
+        svg(s) {
+          let o = '';
+          const X = (v) => 70 + v * 280;
+          const isub = (v) => { const x = v / 0.45; return Math.pow(x, 3) * Math.exp(3 * (1 - x)); };
+          const path = (fy, from = 0, to = 1) => { const p = []; for (let v = from; v <= to + 1e-6; v += 0.01) p.push(X(v).toFixed(1) + ' ' + fy(v).toFixed(1)); return 'M' + p.join(' L'); };
+          if (s.id === 'peak') {
+            o += pvdL('M70 36 V270 H350', { so: .6 }) + devTx(64, 46, '전류', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(350, 298, '게이트 전압 →', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+            o += pvdL(`M${X(0.45)} 40 V270`, { dash: '4 4', so: .5 }) + devTx(X(0.45), 286, 'VG ≈ VD/2', { a: 'middle', st: 'font-size:10.5px;font-weight:700' });
+            o += pvdL(path((v) => 270 - 60 * Math.pow(v, 1.6)), { c: '#3b82f6', sw: 2.4, so: .95 });
+            o += pvdL(path((v) => 270 - 150 * isub(v)), { c: '#8b5cf6', sw: 3, so: .95 });
+            o += devTx(X(0.45) - 8, 112, '기판 전류(충돌 이온화)', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#7c3aed' });
+            o += devTx(346, 194, '드레인 전류', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#2563eb' });
+            o += devTx(78, 64, '게이트 전압이 낮으면', { st: 'font-size:10.5px;opacity:.85' }) + devTx(78, 77, '전자가 적다', { st: 'font-size:10.5px;opacity:.85' });
+            o += devTx(346, 64, '높으면 드레인 끝의', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(346, 77, '전계가 약해진다', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+          } else if (s.id === 'ldd') {
+            o += pvdR(70, 40, 50, 36, 'rgba(52,211,153,.45)') + pvdR(120, 40, 14, 36, 'rgba(52,211,153,.2)') + pvdR(134, 40, 122, 36, 'rgba(148,163,184,.18)') + pvdR(256, 40, 14, 36, 'rgba(52,211,153,.2)') + pvdR(270, 40, 60, 36, 'rgba(52,211,153,.45)');
+            o += devTx(95, 62, '소스', { a: 'middle', st: 'font-size:10.5px;font-weight:700' }) + devTx(195, 62, '채널', { a: 'middle', st: 'font-size:10.5px;font-weight:700' }) + devTx(300, 62, '드레인', { a: 'middle', st: 'font-size:10.5px;font-weight:700' });
+            o += devTx(263, 90, 'LDD', { a: 'middle', st: 'font-size:10px;font-weight:800;fill:#059669' });
+            o += pvdL('M70 112 V270 H350', { so: .6 }) + devTx(64, 124, '가로 전계', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(350, 298, '소스 → 드레인', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+            const g = (cx, amp, w) => (x) => 270 - amp * Math.exp(-Math.pow((x - cx) / w, 2));
+            const gp = (f) => { const p = []; for (let x = 70; x <= 350; x += 3) p.push(x + ' ' + f(x).toFixed(1)); return 'M' + p.join(' L'); };
+            o += pvdL(gp(g(268, 130, 22)), { c: '#ef4444', sw: 2.6, so: .95, dash: '5 4' }) + pvdL(gp(g(262, 80, 40)), { c: '#10b981', sw: 3, so: .95 });
+            o += devTx(246, 150, '일반 드레인: 정점이 뾰족하다', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+            o += devTx(222, 196, 'LDD: 낮고 넓게 퍼진다', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#059669' });
+          } else {
+            o += pvdL('M70 36 V270 H350', { so: .6 }) + devTx(64, 46, '기판 전류', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(350, 298, '게이트 전압 →', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+            o += pvdL(path((v) => 270 - 100 * isub(v)), { c: '#3b82f6', sw: 3, so: .95 }) + pvdL(path((v) => 270 - 135 * isub(v)), { c: '#ef4444', sw: 3, so: .95 });
+            o += devTx(X(0.45) + 8, 270 - 135 - 4, '낮은 온도', { st: 'font-size:10.5px;font-weight:800;fill:#dc2626' }) + devTx(X(0.45) + 52, 270 - 100 + 14, '상온', { st: 'font-size:10.5px;font-weight:800;fill:#2563eb' });
+            o += devTx(78, 60, '낮은 온도에서 더 심하다', { st: 'font-size:10.5px;font-weight:800' }) + devTx(78, 74, '평균 자유 행로가 길어져', { st: 'font-size:10.5px;opacity:.85' }) + devTx(78, 87, '같은 전계에서도 더 뜨거워진다', { st: 'font-size:10.5px;opacity:.85' });
+          }
+          const cap = { peak: '기판 전류가 가장 큰 곳이 최악의 조건', ldd: 'LDD는 전계의 정점을 낮춘다', temp: '핫 캐리어는 낮은 온도에서 심해진다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
+        },
+      },
+      'hci-bond': {
+        title: '수소 결합이 끊겨 생기는 계면 결함',
+        states: [
+          { id: 'pass', label: '① 수소로 막은 계면', desc: '실리콘 표면 원자는 산화막과 맞닿는 계면에서 결합 손 하나가 남는다. 이것을 그대로 두면 전자를 붙잡는 결함이 되므로, 제조 마지막 열처리에서 수소를 붙여 결합을 막아 둔다.' },
+          { id: 'break', label: '② 뜨거운 전자가 끊는다', desc: '충분한 에너지의 전자가 계면의 실리콘-수소 결합에 부딪치면 수소가 떨어져 나간다. 막혀 있던 결합 손이 다시 열려 계면 결함이 하나 생긴다. 한 번의 충돌이 아니라 여러 번의 충돌이 겹쳐 끊는 경우도 많다고 알려져 있다.' },
+          { id: 'shift', label: '③ 특성이 변한다', desc: '결함이 늘수록 전자가 계면에 붙잡혀 문턱 전압이 올라가고, 이동도가 줄어 전류의 기울기도 완만해진다. 스트레스를 가한 뒤의 곡선이 처음보다 오른쪽 아래로 밀린 모양이 된다.' },
+        ],
+        svg(s) {
+          let o = '';
+          if (s.id !== 'shift') {
+            o += pvdR(70, 60, 270, 70, 'rgba(148,163,184,.22)', { so: .35 }) + devTx(80, 78, 'SiO₂ (산화막)', { st: 'font-size:10.5px;font-weight:700;opacity:.9' });
+            o += pvdL('M70 130 H340', { dash: '5 4', so: .55 }) + devTx(336, 148, '계면', { a: 'end', st: 'font-size:10px;opacity:.8' });
+            o += pvdR(70, 130, 270, 140, 'rgba(96,165,250,.16)', { so: .25 }) + devTx(80, 266, '실리콘', { st: 'font-size:10.5px;font-weight:700;opacity:.9' });
+            for (let i = 0; i < 5; i++) {
+              const x = 100 + i * 50, broken = s.id === 'break' && i === 2;
+              o += pvdL(`M${x} 182 V250`, { so: .6 }) + `<circle cx="${x}" cy="250" r="10" fill="#60a5fa"/><circle cx="${x}" cy="182" r="10" fill="#60a5fa"/>`;
+              if (!broken) o += pvdL(`M${x} 172 V150`, { c: '#f59e0b', sw: 1.6, so: .9 }) + `<circle cx="${x}" cy="146" r="6" fill="#f59e0b"/>`;
+              else o += pvdL(`M${x} 172 V158`, { c: '#ef4444', sw: 1.8, so: .95, dash: '2 3' }) + devTx(x + 14, 160, '결합 손', { st: 'font-size:10px;font-weight:800;fill:#dc2626' });
+            }
+            o += devTx(318, 122, '수소(H)', { a: 'middle', st: 'font-size:10px;font-weight:800;fill:#d97706' });
+            if (s.id === 'pass') {
+              o += pvdL('M318 126 L254 142', { c: '#f59e0b', sw: 1, so: .7 });
+            } else {
+              o += `<circle cx="215" cy="100" r="6" fill="#f59e0b"/>` + devAx(206, 132, 213, 108, '#f59e0b', .9);
+              o += `<circle cx="86" cy="214" r="5" fill="#3b82f6"/>` + devAx(94, 212, 188, 192, '#3b82f6', .95) + devTx(80, 232, '뜨거운 전자', { st: 'font-size:10.5px;font-weight:800;fill:#2563eb' });
+              o += devTx(200, 288, '끊어진 자리 = 계면 결함(트랩)', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+            }
+          } else {
+            const X = (v) => 70 + v * 280;
+            const cur = (vt, k) => { const p = []; for (let v = 0; v <= 1.0001; v += 0.02) { const h = Math.max(0, v - vt); p.push(X(v).toFixed(1) + ' ' + (270 - 190 * k * Math.pow(h, 1.15)).toFixed(1)); } return 'M' + p.join(' L'); };
+            o += pvdL('M70 36 V270 H350', { so: .6 }) + devTx(64, 46, '드레인 전류', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(350, 298, '게이트 전압 →', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+            o += pvdL(cur(0.3, 1.4), { c: '#3b82f6', sw: 3, so: .95 }) + pvdL(cur(0.38, 1.2), { c: '#ef4444', sw: 3, so: .95, dash: '6 4' });
+            o += devTx(X(0.55), 150, '처음', { a: 'end', st: 'font-size:11px;font-weight:800;fill:#2563eb' }) + devTx(X(0.78), 224, '스트레스 후', { a: 'start', st: 'font-size:11px;font-weight:800;fill:#dc2626' });
+            o += devAx(X(0.3), 256, X(0.38), 256, '#f59e0b', .95) + devTx(X(0.34), 246, '문턱 전압 상승', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+            o += devAx(X(0.85), 136, X(0.85), 172, '#f59e0b', .95) + devTx(X(0.85) - 8, 144, '전류 감소', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+          }
+          const cap = { pass: '실리콘 표면 원자마다 수소가 붙어 있다', break: '수소가 떨어지면 결함이 생긴다', shift: '문턱 전압이 오르고 전류가 줄어든다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
+        },
+      },
+      'clm-output': {
+        title: '출력 특성의 기울기와 채널 길이',
+        states: [
+          { id: 'ideal', label: '① 이상적인 전류원', desc: '이상적인 트랜지스터는 포화 영역에서 드레인 전압을 올려도 전류가 변하지 않는다. 그러면 곡선이 수평이고 출력 저항이 무한대라서 완벽한 전류원이 된다.' },
+          { id: 'real', label: '② 실제 곡선', desc: '실제 소자의 포화 영역 곡선은 오른쪽으로 갈수록 조금씩 올라간다. 이 기울기가 출력 전도도이고 역수가 출력 저항이다. 게이트 전압이 클수록(전류가 클수록) 같은 비율의 기울기가 더 큰 전류 변화를 만든다.' },
+          { id: 'length', label: '③ 채널 길이에 따라', desc: '같은 게이트 전압에서 채널이 긴 소자의 곡선은 거의 평평하고 짧은 소자의 곡선은 더 가파르게 올라간다. 채널이 짧을수록 줄어든 길이가 전체에서 차지하는 비율이 크기 때문이다.' },
+        ],
+        svg(s) {
+          let o = '';
+          const curve = (h, vs, lam, c, sw, dash) => { const p = []; for (let vd = 0; vd <= 280; vd += 4) { const t = vd / vs; const y = vd < vs ? h * (1 - Math.pow(1 - t, 2)) : h * (1 + lam * (vd - vs)); p.push((70 + vd).toFixed(1) + ' ' + (270 - y).toFixed(1)); } return pvdL('M' + p.join(' L'), { c, sw, so: .95, dash }); };
+          o += pvdL('M70 36 V270 H350', { so: .6 }) + devTx(64, 46, '드레인 전류', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(350, 298, '드레인 전압 →', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+          if (s.id === 'ideal' || s.id === 'real') {
+            const lam = s.id === 'ideal' ? 0 : 0.0022;
+            [[60, 52, 'VGS₁'], [105, 68, 'VGS₂'], [150, 84, 'VGS₃']].forEach(([h, vs, nm]) => {
+              o += curve(h, vs, lam, '#3b82f6', 2.6);
+              o += devTx(346, 270 - h * (1 + lam * (280 - vs)) - 6, nm, { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#2563eb' });
+            });
+            if (s.id === 'ideal') {
+              o += devTx(78, 64, '포화 영역: 기울기 0', { st: 'font-size:10.5px;font-weight:800;fill:#059669' }) + devTx(78, 77, '출력 저항 무한대', { st: 'font-size:10.5px;opacity:.85' });
+            } else {
+              const x1 = 70 + 170, x2 = 70 + 250, h = 150, y1 = 270 - h * (1 + lam * (170 - 84)), y2 = 270 - h * (1 + lam * (250 - 84));
+              o += pvdL(`M${x1} ${y1} H${x2} V${y2}`, { c: '#f59e0b', sw: 1.4, so: .9, dash: '3 3' });
+              o += devTx((x1 + x2) / 2, y1 + 14, 'ΔVDS', { a: 'middle', st: 'font-size:10px;font-weight:800;fill:#d97706' }) + devTx(x2 + 6, (y1 + y2) / 2 + 4, 'ΔID', { st: 'font-size:10px;font-weight:800;fill:#d97706' });
+              o += devTx(78, 64, '포화 영역의 기울기 = 1/ro', { st: 'font-size:10.5px;font-weight:800;fill:#d97706' }) + devTx(78, 77, '(출력 전도도의 역수)', { st: 'font-size:10.5px;opacity:.85' });
+            }
+          } else {
+            o += curve(120, 64, 0, 'currentColor', 1.4, '4 4');
+            o += curve(120, 64, 0.0006, '#3b82f6', 3) + curve(120, 64, 0.003, '#ef4444', 3);
+            o += devTx(346, 62, '짧은 채널: 기울기 큼', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+            o += devTx(346, 126, '긴 채널: 거의 평평', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#2563eb' });
+            o += devTx(346, 170, '이상적(수평)', { a: 'end', st: 'font-size:10.5px;opacity:.8' });
+          }
+          const cap = { ideal: '이상적인 전류원은 곡선이 수평이다', real: '실제 곡선은 포화 영역에서도 기울어 있다', length: '짧은 채널일수록 기울기가 크다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
+        },
+      },
+      'oxide-growth': {
+        title: '열산화막의 성장',
+        states: [
+          { id: 'reg', label: '① 직선에서 포물선으로', desc: '산화막이 얇을 때는 실리콘 표면에서의 반응이 속도를 정해 두께가 시간에 비례해 자란다. 막이 두꺼워지면 산소가 이미 생긴 산화막을 뚫고 확산해 가야 하므로 성장이 느려져, 두께가 시간의 제곱근에 가깝게 늘어난다. 이 두 구간을 이은 것이 딜-그로브(Deal-Grove) 모델이다.' },
+          { id: 'thin', label: '② 얇은 막은 더 빠르다', desc: '건식 산화로 아주 얇은 막(약 25 nm 이하)을 키울 때는 실제 성장이 모델 예측보다 빠르다. 모델은 두꺼운 막에 잘 맞기 때문에, 게이트 산화막처럼 얇은 막에는 초기 구간을 따로 보정한 모델(Massoud 등)을 쓴다.' },
+          { id: 'temp', label: '③ 온도의 영향', desc: '온도가 높을수록 반응과 확산이 모두 빨라져 같은 시간에 더 두꺼운 막이 자란다. 같은 두께에 이르는 시간으로 보면, 온도를 올릴수록 시간이 크게 짧아진다. 얇은 게이트 산화막은 제어하기 쉽도록 낮은 온도나 짧은 시간으로 키운다.' },
+        ],
+        svg(s) {
+          let o = '';
+          const tau = 0.08, X = (t) => 70 + t * 280;
+          const xt = (t, c) => c * (Math.sqrt(1 + t / tau) - 1);
+          const path = (f, a = 0, b = 1) => { const p = []; for (let t = a; t <= b + 1e-6; t += 0.01) p.push(X(t).toFixed(1) + ' ' + (270 - f(t)).toFixed(1)); return 'M' + p.join(' L'); };
+          o += pvdL('M70 36 V270 H350', { so: .6 }) + devTx(64, 46, '산화막 두께', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(350, 298, '산화 시간 →', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+          const c0 = 63.7;
+          if (s.id === 'reg' || s.id === 'thin') {
+            o += pvdL(path((t) => xt(t, c0)), { c: '#3b82f6', sw: 3, so: .95 });
+            if (s.id === 'reg') {
+              const sl = c0 * (1 / (2 * tau));
+              o += pvdL(`M70 270 L${X(0.3)} ${270 - sl * 0.3}`, { c: '#f59e0b', sw: 1.6, so: .9, dash: '4 3' });
+              o += pvdL(path((t) => c0 * (Math.sqrt(t / tau) - 1), 0.4, 1), { c: '#10b981', sw: 1.6, so: .9, dash: '4 3' });
+              o += devTx(176, 244, '초기: 직선(반응이 속도를 정함)', { st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+              o += devTx(346, 60, '이후: √시간에 비례', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#059669' }) + devTx(346, 73, '(산소 확산이 속도를 정함)', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+            } else {
+              o += pvdL(path((t) => xt(t, c0) + 20 * (1 - Math.exp(-t / 0.04))), { c: '#ef4444', sw: 3, so: .95 });
+              o += devTx(78, 60, '얇은 구간(약 25 nm 이하)에서는', { st: 'font-size:10.5px;opacity:.85' }) + devTx(78, 73, '실제(빨강)가 모델(파랑)보다 빠르다', { st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+              o += devTx(346, 190, '모델', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#2563eb' }) + devTx(346, 66, '실제', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+            }
+          } else {
+            const T = 75;
+            [[31.8, '낮은 온도', '#059669'], [63.7, '중간', '#3b82f6'], [82.8, '높은 온도', '#ef4444']].forEach(([c, nm, col]) => {
+              o += pvdL(path((t) => xt(t, c)), { c: col, sw: 2.8, so: .95 });
+              const t = tau * (Math.pow(T / c + 1, 2) - 1);
+              if (t <= 1) o += pvdL(`M${X(t)} ${270 - T} V270`, { c: col, sw: 1.2, so: .8, dash: '3 3' });
+              o += devTx(346, 270 - xt(1, c) - 6, nm, { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:' + col });
+            });
+            o += pvdL(`M70 ${270 - T} H350`, { dash: '4 4', so: .45 }) + devTx(76, 270 - T - 6, '목표 두께', { st: 'font-size:10px;opacity:.85' });
+            o += devTx(78, 60, '같은 두께에 이르는 시간이', { st: 'font-size:10.5px;opacity:.85' }) + devTx(78, 73, '온도가 높을수록 짧아진다', { st: 'font-size:10.5px;font-weight:800' });
+          }
+          const cap = { reg: '얇을 땐 직선, 두꺼워지면 제곱근', thin: '아주 얇은 막은 모델보다 빨리 자란다', temp: '온도가 높을수록 빨리 자란다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
+        },
+      },
+      'oxide-defects': {
+        title: '산화막 속 결함이 쌓여 파괴로 이어지는 과정',
+        states: [
+          { id: 'new', label: '① 처음 상태', desc: '막 만든 산화막에는 결함이 거의 없다. 게이트와 채널 사이는 확실한 절연체이고 누설 전류도 작다.' },
+          { id: 'stress', label: '② 결함이 쌓인다', desc: '게이트에 전압이 걸린 채 오래 쓰면 산화막을 지나는 전하가 결합을 끊어 결함(트랩)이 무작위로 생겨난다. 결함이 늘수록 전자가 결함을 징검다리 삼아 새는 전류가 서서히 커진다.' },
+          { id: 'break', label: '③ 길이 이어지면 파괴', desc: '결함이 우연히 게이트에서 채널까지 한 줄로 이어지면 그 길로 전류가 쏟아져 절연이 깨진다(시간 의존 절연 파괴, TDDB). 산화막이 얇을수록 이어야 할 거리가 짧아서 적은 결함으로도 파괴가 일어난다.' },
+        ],
+        svg(s) {
+          let o = '';
+          o += pvdR(80, 50, 240, 30, 'rgba(251,191,36,.5)') + devTx(200, 70, '게이트', { a: 'middle', st: 'font-size:11px;font-weight:800' });
+          o += pvdR(80, 80, 240, 90, 'rgba(148,163,184,.22)') + devTx(326, 128, '산화막', { st: 'font-size:10.5px;font-weight:700' });
+          o += pvdR(80, 170, 240, 46, 'rgba(96,165,250,.3)') + devTx(200, 198, '실리콘 채널', { a: 'middle', st: 'font-size:11px;font-weight:800' });
+          o += devAx(62, 80, 62, 170, 'currentColor', .6) + devAx(62, 170, 62, 80, 'currentColor', .6) + devTx(56, 130, 'tox', { a: 'end', st: 'font-size:10.5px;font-weight:800' });
+          const pts = [[100, 98], [140, 150], [180, 110], [225, 138], [270, 95], [300, 160], [120, 125], [205, 160], [250, 118], [160, 92], [290, 128], [110, 160], [235, 160], [150, 128], [265, 150]];
+          const mark = (x, y, c) => pvdL(`M${x - 3.5} ${y - 3.5} L${x + 3.5} ${y + 3.5} M${x + 3.5} ${y - 3.5} L${x - 3.5} ${y + 3.5}`, { c, sw: 1.8, so: .95 });
+          const n = { new: 2, stress: 11, break: 15 }[s.id];
+          pts.slice(0, n).forEach(([x, y]) => { o += mark(x, y, '#64748b'); });
+          if (s.id === 'break') {
+            const ch = [[196, 86], [186, 104], [194, 122], [186, 142], [196, 160], [192, 168]];
+            o += pvdL('M' + ch.map(a => a.join(' ')).join(' L'), { c: '#ef4444', sw: 2.2, so: .9, dash: '3 3' });
+            ch.forEach(([x, y]) => { o += mark(x, y, '#ef4444'); });
+            o += devAx(250, 70, 204, 108, '#ef4444', .9) + devTx(254, 70, '전류 경로', { st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+          }
+          const note = { new: ['새 산화막: 결함이 거의 없다', '누설 전류가 작다'], stress: ['오래 쓸수록 결함이 늘어난다', '(약한 누설이 서서히 커진다)'], break: ['얇을수록 이어야 할 거리가 짧아', '적은 결함으로도 파괴가 일어난다'] }[s.id];
+          o += devTx(200, 250, note[0], { a: 'middle', st: 'font-size:11px;font-weight:800' }) + devTx(200, 266, note[1], { a: 'middle', st: 'font-size:10.5px;opacity:.85' });
+          const cap = { new: '결함이 없는 산화막', stress: '결함이 무작위로 쌓인다', break: '결함의 길이 이어지면 절연이 깨진다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
+        },
+      },
+      'fin-width': {
+        title: '핀의 크기와 전류',
+        states: [
+          { id: 'weff', label: '① 유효 폭', desc: '핀 하나에서 전류가 흐르는 길은 윗면과 양옆 두 면이다. 그래서 핀 하나의 유효 폭은 핀 높이의 두 배에 핀 폭을 더한 값이 된다. 높고 좁은 핀일수록 같은 바닥 면적에서 유효 폭이 크다.' },
+          { id: 'quant', label: '② 개수 단위의 전류', desc: '핀의 높이는 공정으로 정해져 있어서 설계자는 핀 개수로만 전류를 정한다. 전류가 한 칸씩 뛰는 이 성질을 폭의 양자화라고 부른다. 나노시트는 시트의 폭을 설계로 바꿀 수 있어서 전류를 더 촘촘하게 고를 수 있다.' },
+          { id: 'trade', label: '③ 핀 폭의 두 얼굴', desc: '핀이 얇을수록 게이트가 채널을 꽉 잡아 단채널 효과가 줄지만, 너무 얇으면 전자가 계면에 더 자주 부딪혀 이동도가 떨어지고 소스·드레인으로 이어지는 저항이 커진다. 그래서 두 요구의 균형점에서 폭을 고른다.' },
+        ],
+        svg(s) {
+          let o = '';
+          if (s.id === 'weff') {
+            o += pvdR(60, 215, 100, 40, 'rgba(148,163,184,.3)', { so: .4 }) + pvdR(240, 215, 100, 40, 'rgba(148,163,184,.3)', { so: .4 }) + devTx(110, 240, '절연층', { a: 'middle', st: 'font-size:10px;opacity:.85' });
+            o += pvdR(160, 215, 80, 40, 'rgba(96,165,250,.3)', { so: .4 });
+            o += pvdR(170, 98, 60, 117, 'rgba(251,191,36,.55)');
+            o += pvdR(182, 110, 36, 145, 'rgba(96,165,250,.55)');
+            o += pvdL('M182 215 V110 H218 V215', { c: '#10b981', sw: 3.2, so: .95 });
+            o += devAx(182, 90, 218, 90, 'currentColor', .7) + devAx(218, 90, 182, 90, 'currentColor', .7) + devTx(200, 80, '핀 폭', { a: 'middle', st: 'font-size:10.5px;font-weight:800' });
+            o += devAx(256, 110, 256, 215, 'currentColor', .7) + devAx(256, 215, 256, 110, 'currentColor', .7) + devTx(264, 168, '핀 높이', { st: 'font-size:10.5px;font-weight:800' });
+            o += devTx(70, 112, '게이트', { st: 'font-size:10.5px;font-weight:800' }) + devTx(70, 270, '실리콘 기판', { st: 'font-size:10.5px;font-weight:700;opacity:.9' });
+            o += devTx(64, 150, '초록 선: 전류가', { st: 'font-size:10px;font-weight:800;fill:#059669' }) + devTx(64, 163, '흐르는 면', { st: 'font-size:10px;font-weight:800;fill:#059669' });
+            o += devTx(330, 112, '유효 폭', { a: 'end', st: 'font-size:11px;font-weight:800' }) + devTx(330, 128, '= 2 × 높이', { a: 'end', st: 'font-size:10.5px;opacity:.9' }) + devTx(330, 142, '+ 핀 폭', { a: 'end', st: 'font-size:10.5px;opacity:.9' });
+          } else if (s.id === 'quant') {
+            o += pvdL('M70 36 V270 H350', { so: .6 }) + devTx(64, 46, '구동 전류', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(350, 298, '핀 개수 →', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+            [1, 2, 3, 4].forEach((n, i) => {
+              const x = 100 + i * 62, h = 38 * n;
+              o += pvdR(x - 18, 270 - h, 36, h, 'rgba(96,165,250,.5)') + devTx(x, 284, String(n), { a: 'middle', st: 'font-size:10.5px;font-weight:700' });
+            });
+            o += pvdL('M80 246 L330 98', { c: '#8b5cf6', sw: 2.6, so: .95, dash: '6 4' });
+            o += devTx(78, 60, 'FinFET: 핀 개수 단위로만', { st: 'font-size:10.5px;font-weight:800;fill:#2563eb' });
+            o += devTx(78, 74, '나노시트: 시트 폭으로 촘촘히(보라 점선)', { st: 'font-size:10.5px;font-weight:800;fill:#7c3aed' });
+          } else {
+            o += pvdL('M70 36 V270 H350', { so: .6 }) + devTx(350, 298, '핀 폭 →', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(64, 46, '불리한 정도', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+            const p1 = [], p2 = [];
+            for (let x = 80; x <= 340; x += 5) { const t = (x - 80) / 260; p1.push(x + ' ' + (250 - 190 * Math.pow(t, 1.5)).toFixed(1)); p2.push(x + ' ' + (60 + 190 * Math.pow(1 - t, 1.8) * 0.9).toFixed(1)); }
+            o += pvdL('M' + p1.join(' L'), { c: '#ef4444', sw: 3, so: .95 }) + pvdL('M' + p2.join(' L'), { c: '#3b82f6', sw: 3, so: .95 });
+            o += devTx(340, 214, '단채널 효과', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+            o += devTx(340, 227, '(핀이 넓을수록 커짐)', { a: 'end', st: 'font-size:10px;opacity:.85' });
+            o += devTx(84, 56, '이동도 저하·접촉 저항', { st: 'font-size:10.5px;font-weight:800;fill:#2563eb' }) + devTx(84, 69, '(핀이 얇을수록 커짐)', { st: 'font-size:10px;opacity:.85' });
+            o += pvdL('M168 40 V270', { dash: '4 4', so: .55 }) + devTx(172, 282, '균형점에서 고른다', { st: 'font-size:10.5px;font-weight:800' });
+          }
+          const cap = { weff: '핀 하나의 유효 폭은 윗면과 양옆을 합친 값', quant: '핀은 개수 단위, 나노시트는 폭도 조절', trade: '얇을수록 좋은 점과 나쁜 점이 함께 온다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
+        },
+      },
+      'nanosheet-flow': {
+        title: '나노시트 트랜지스터를 만드는 순서',
+        states: [
+          { id: 'stack', label: '① 번갈아 쌓기', desc: '기판 위에 실리콘과 실리콘 게르마늄(SiGe)을 번갈아 에피택시로 얇게 쌓는다. 실리콘 층이 나중에 채널(나노시트)이 되고 SiGe 층은 자리를 잡아 주다가 사라지는 희생층이다.' },
+          { id: 'sd', label: '② 게이트 자리와 소스·드레인', desc: '쌓인 층을 핀 모양으로 식각하고, 그 위에 진짜 게이트가 들어갈 자리를 임시 게이트(더미)로 만든다. 양옆의 적층을 파내고 소스·드레인 결정을 새로 키워 채운다.' },
+          { id: 'spacer', label: '③ 안쪽 스페이서', desc: '더미 게이트 아래 SiGe 층의 끝을 옆에서 조금씩 파낸 뒤 절연체로 채운다. 이 안쪽 스페이서가 나중에 들어올 게이트와 소스·드레인 사이를 갈라 기생 용량을 줄인다.' },
+          { id: 'release', label: '④ 채널 해방과 게이트', desc: '더미 게이트를 걷어 내고 SiGe만 골라 식각하면 실리콘 시트가 공중에 떠 있는 틈이 생긴다. 그 틈으로 게이트 절연막과 금속을 채우면 게이트가 시트의 사방을 감싼다.' },
+        ],
+        svg(s) {
+          let o = '';
+          const SI = 'rgba(96,165,250,.6)', GE = 'rgba(244,114,182,.5)', SD = 'rgba(52,211,153,.5)', DI = 'rgba(71,85,105,.85)', GT = 'rgba(251,191,36,.6)';
+          const lv = [{ t: 'ge', y: 238 }, { t: 'si', y: 222 }, { t: 'ge', y: 212 }, { t: 'si', y: 196 }, { t: 'ge', y: 186 }, { t: 'si', y: 170 }];
+          const hh = (t) => (t === 'si' ? 16 : 10);
+          o += pvdR(50, 250, 300, 36, 'rgba(148,163,184,.3)', { so: .4 }) + devTx(60, 272, '실리콘 기판', { st: 'font-size:10.5px;font-weight:700;opacity:.9' });
+          if (s.id === 'stack') {
+            lv.forEach(({ t, y }) => { o += pvdR(60, y, 190, hh(t), t === 'si' ? SI : GE, { so: .5 }); });
+            o += pvdL('M252 178 H260', { so: .6 }) + pvdL('M252 217 H260', { so: .6 });
+            o += devTx(264, 182, '실리콘(채널이 될 층)', { st: 'font-size:10.5px;font-weight:800;fill:#2563eb' });
+            o += devTx(264, 221, 'SiGe(사라질 희생층)', { st: 'font-size:10.5px;font-weight:800;fill:#db2777' });
+            o += devTx(200, 296, '실리콘과 SiGe를 번갈아 쌓는다', { a: 'middle', st: 'font-size:10.5px;font-weight:800' });
+          } else {
+            if (s.id !== 'release') {
+              o += pvdR(60, 170, 100, 80, SD, { so: .5 }) + pvdR(240, 170, 100, 80, SD, { so: .5 });
+              lv.forEach(({ t, y }) => { o += pvdR(160, y, 80, hh(t), t === 'si' ? SI : GE, { so: .5 }); });
+              if (s.id === 'spacer') lv.forEach(({ t, y }) => { if (t === 'ge') o += pvdR(160, y, 10, hh(t), DI, { so: .4 }) + pvdR(230, y, 10, hh(t), DI, { so: .4 }); });
+              o += pvdR(150, 110, 100, 60, 'rgba(148,163,184,.5)', { so: .5, dash: '4 3' }) + devTx(200, 144, '더미 게이트', { a: 'middle', st: 'font-size:10.5px;font-weight:800' });
+              o += pvdR(140, 130, 10, 40, DI, { so: .4 }) + pvdR(250, 130, 10, 40, DI, { so: .4 });
+            } else {
+              o += pvdR(150, 110, 100, 140, GT, { so: .5 });
+              o += pvdR(60, 170, 90, 80, SD, { so: .5 }) + pvdR(250, 170, 90, 80, SD, { so: .5 });
+              lv.forEach(({ t, y }) => { if (t === 'ge') o += pvdR(150, y, 10, hh(t), DI, { so: .4 }) + pvdR(240, y, 10, hh(t), DI, { so: .4 }); else o += pvdR(160, y, 80, 16, SI, { so: .6 }); });
+              o += devTx(200, 132, '금속 게이트', { a: 'middle', st: 'font-size:10.5px;font-weight:800' });
+            }
+            o += devTx(110, 214, '소스', { a: 'middle', st: 'font-size:11px;font-weight:800' }) + devTx(290, 214, '드레인', { a: 'middle', st: 'font-size:11px;font-weight:800' });
+            const lab = { sd: ['소스·드레인 결정을 새로 키운다', ''], spacer: ['SiGe 끝을 파내고 절연체로 채운다', '(어두운 칸이 안쪽 스페이서)'], release: ['SiGe를 걷어 내고 게이트로 감싼다', '(시트 사이 틈도 게이트가 채운다)'] }[s.id];
+            o += devTx(200, 298, lab[0], { a: 'middle', st: 'font-size:10.5px;font-weight:800' });
+            if (lab[1]) o += devTx(200, 311, lab[1], { a: 'middle', st: 'font-size:10px;opacity:.85' });
+          }
+          const cap = { stack: '희생층과 채널층을 번갈아 쌓는다', sd: '임시 게이트를 세우고 소스·드레인을 키운다', spacer: '안쪽 스페이서가 게이트와 소스·드레인을 가른다', release: '희생층을 걷어 내고 게이트를 채운다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 328, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 338');
+        },
+      },
     });
 
 
