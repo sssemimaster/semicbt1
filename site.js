@@ -4820,6 +4820,292 @@
           return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
         },
       },
+      // ===== 배치 3: 유효 질량 · 서브스레숄드 · 단채널 · 누설 =====
+      'mass-band': {
+        title: '밴드의 모양과 유효 질량',
+        states: [
+          { id: 'vel', label: '① 에너지와 속도', desc: '결정 속 전자의 속도는 에너지 곡선의 기울기이다. 밴드 바닥과 꼭대기에서는 곡선이 평평해서 속도가 0이고, 가운데에서 가장 빠르다. 같은 힘을 받아도 속도가 바뀌는 정도는 곡선의 모양에 따라 달라진다.' },
+          { id: 'curv', label: '② 곡률이 질량을 정한다', desc: '속도가 바뀌는 정도, 즉 가속의 크기는 곡선이 얼마나 휘어 있는지로 정해진다. 바닥 근처에서는 곡선이 포물선과 닮아 있고 휘어짐이 커서 가볍게 반응한다. 곡선이 직선에 가까워지는 가운데에서는 힘을 줘도 속도가 거의 바뀌지 않아 질량이 매우 큰 것처럼 보인다.' },
+          { id: 'neg', label: '③ 꼭대기와 정공', desc: '밴드 꼭대기 근처에서는 곡선이 아래로 휘어 있어서, 전자는 힘을 받으면 힘의 반대 방향으로 가속된다. 질량이 음수인 것처럼 보이는 이 구간의 거동은, 전자가 빠진 빈 상태를 양전하와 양의 질량을 가진 입자(정공)로 보면 자연스럽게 설명된다.' },
+        ],
+        svg(s) {
+          const KX = (k) => 210 + k / Math.PI * 138;
+          const eY = (k) => 134 - 46 * (1 - Math.cos(k));
+          const vY = (k) => 196 - 26 * Math.sin(k);
+          const mY = (k) => 266 - 26 * Math.cos(k);
+          const ks = []; for (let k = -Math.PI; k <= Math.PI + 1e-6; k += 0.1) ks.push(k);
+          const curve = (fy, c, sw = 2.6, from = -Math.PI, to = Math.PI) => pvdL('M' + ks.filter(k => k >= from - 1e-6 && k <= to + 1e-6).map(k => KX(k).toFixed(1) + ' ' + fy(k).toFixed(1)).join(' L'), { c, sw, so: .95 });
+          let o = '';
+          // 축과 눈금
+          o += pvdL('M70 134 H352', { so: .35 }) + pvdL('M70 196 H352', { so: .3, dash: '3 4' }) + pvdL('M70 266 H352', { so: .3, dash: '3 4' });
+          o += devTx(64, 92, '에너지', { a: 'end', st: 'font-size:11px;font-weight:700' });
+          o += devTx(64, 200, '속도', { a: 'end', st: 'font-size:11px;font-weight:700;opacity:' + (s.id === 'curv' ? '.35' : '1') });
+          o += devTx(64, 262, '곡률', { a: 'end', st: 'font-size:11px;font-weight:700;opacity:' + (s.id === 'vel' ? '.35' : '1') });
+          o += devTx(64, 276, '(1/질량)', { a: 'end', st: 'font-size:10px;opacity:' + (s.id === 'vel' ? '.3' : '.8') });
+          o += devTx(KX(-Math.PI), 304, '−π/a', { a: 'middle', st: 'font-size:10.5px;opacity:.75' }) + devTx(KX(0), 304, '0', { a: 'middle', st: 'font-size:10.5px;opacity:.75' }) + devTx(KX(Math.PI), 304, 'π/a', { a: 'middle', st: 'font-size:10.5px;opacity:.75' });
+          o += devTx(366, 304, 'k', { a: 'start', st: 'font-size:11px;font-weight:700' });
+          if (s.id === 'vel') {
+            o += curve(eY, 'currentColor') + curve(vY, '#3b82f6');
+            o += pvdL(`M${KX(1.05) - 34} ${eY(1.05) + 34 * Math.sin(1.05) * 46 / 138 * Math.PI} L${KX(1.05) + 34} ${eY(1.05) - 34 * Math.sin(1.05) * 46 / 138 * Math.PI}`, { c: '#f59e0b', sw: 2, so: .95 });
+            o += `<circle cx="${KX(1.05)}" cy="${eY(1.05)}" r="3.8" fill="#f59e0b"/>` + `<circle cx="${KX(1.05)}" cy="${vY(1.05)}" r="3.8" fill="#f59e0b"/>` + pvdL(`M${KX(1.05)} ${eY(1.05)} V${vY(1.05)}`, { c: '#f59e0b', sw: 1, dash: '2 3', so: .8 });
+            o += devTx(KX(1.05) + 12, eY(1.05) + 14, '기울기', { st: 'font-size:11px;font-weight:800;fill:#d97706' });
+            o += devTx(KX(0), 122, '바닥: 기울기 0', { a: 'middle', st: 'font-size:10.5px;opacity:.85' });
+            o += devTx(KX(-Math.PI) + 4, 30, '꼭대기: 기울기 0', { st: 'font-size:10.5px;opacity:.85' });
+            o += devTx(KX(1.57) + 22, vY(1.57) - 12, '속도 최대', { a: 'middle', st: 'font-size:10.5px;font-weight:700;fill:#3b82f6' });
+          } else if (s.id === 'curv') {
+            o += curve(eY, 'currentColor');
+            const par = []; for (let k = -1.5; k <= 1.5; k += 0.1) par.push(KX(k).toFixed(1) + ' ' + (134 - 46 * (k * k / 2)).toFixed(1));
+            o += pvdL('M' + par.join(' L'), { c: '#f59e0b', sw: 2, dash: '5 4', so: .95 });
+            o += devTx(KX(0), 150, '바닥: 포물선과 닮음', { a: 'middle', st: 'font-size:10.5px;font-weight:700;fill:#d97706' });
+            o += curve(mY, '#10b981', 2.6, -Math.PI / 2, Math.PI / 2) + curve(mY, '#ef4444', 2.6, Math.PI / 2, Math.PI) + curve(mY, '#ef4444', 2.6, -Math.PI, -Math.PI / 2);
+            o += `<circle cx="${KX(0)}" cy="${mY(0)}" r="3.8" fill="#10b981"/>` + `<circle cx="${KX(Math.PI / 2)}" cy="${mY(Math.PI / 2)}" r="3.8" fill="currentColor"/>`;
+            o += devTx(KX(0), 222, '휘어짐 큼 → 가벼움', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:#059669' });
+            o += devTx(352, 248, '0 → 질량 매우 큼', { a: 'end', st: 'font-size:10px;opacity:.9' });
+          } else {
+            o += curve(eY, 'currentColor') + curve(eY, '#ef4444', 3.4, Math.PI / 2, Math.PI) + curve(eY, '#ef4444', 3.4, -Math.PI, -Math.PI / 2);
+            o += curve(mY, '#10b981', 2.6, -Math.PI / 2, Math.PI / 2) + curve(mY, '#ef4444', 2.6, Math.PI / 2, Math.PI) + curve(mY, '#ef4444', 2.6, -Math.PI, -Math.PI / 2);
+            o += devH(KX(Math.PI) - 18, eY(Math.PI) + 3, 4.6) + devTx(KX(Math.PI) - 30, eY(Math.PI) - 8, '빈 상태 = 정공', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+            o += devTx(KX(0), 152, '전자 (양의 질량)', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:#059669' });
+            o += devTx(KX(2.55), 238, '곡률이 음 → 음의 질량처럼 거동', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+          }
+          const cap = { vel: '속도는 에너지 곡선의 기울기', curv: '곡률이 클수록 유효 질량이 작다', neg: '꼭대기의 빈 자리는 양의 질량의 정공' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 326, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 338');
+        },
+      },
+      'mass-valleys': {
+        title: '실리콘 전도대의 여섯 골짜기와 변형의 효과',
+        states: [
+          { id: 'one', label: '① 한 골짜기', desc: '실리콘의 전도대 바닥은 브릴루앙 영역 중심이 아니라 축 방향으로 치우친 곳에 있고, 그 주변의 같은 에너지 면은 한쪽으로 길쭉한 타원체이다. 길쭉한 방향(종 방향)으로는 에너지가 천천히 올라가 무겁게(약 0.98) 반응하고, 짧은 두 방향(횡 방향)으로는 가볍게(약 0.19) 반응한다.' },
+          { id: 'six', label: '② 여섯 골짜기', desc: '같은 모양의 골짜기가 세 축의 양쪽에 모두 6개 있다. 방향마다 질량이 다르지만 여섯 개가 서로 다른 방향을 향하고 있어서 결정 전체의 전기 전도는 방향에 상관없이 같다. 전도를 따질 때와 상태 수를 셀 때는 서로 다른 방식으로 평균한 값(전도 유효 질량 약 0.26, 상태 밀도 유효 질량 약 1.08)을 쓴다.' },
+          { id: 'strain', label: '③ 변형을 주면', desc: '실리콘 층을 면 방향으로 잡아당기면 여섯 골짜기의 에너지가 갈라진다. 면에 수직인 방향의 두 골짜기가 내려가 전자가 주로 여기에 모이고, 이 골짜기에서 면 안의 방향은 가벼운 횡 질량에 해당한다. 가벼워진 질량과 줄어든 골짜기 사이 산란이 이동도를 높인다.' },
+        ],
+        svg(s) {
+          const ell = (cx, cy, ang, rl, rt, fill, st) => `<ellipse cx="${cx}" cy="${cy}" rx="${rl}" ry="${rt}" transform="rotate(${ang} ${cx} ${cy})" fill="${fill}" stroke="${st}" stroke-width="1.6"/>`;
+          let o = '';
+          if (s.id === 'one') {
+            o += devAx(60, 160, 340, 160, 'currentColor', .45) + devTx(344, 164, 'k', { st: 'font-size:11px;font-weight:700' });
+            o += devAx(200, 280, 200, 36, 'currentColor', .45) + devTx(206, 42, 'k', { st: 'font-size:11px;font-weight:700' });
+            o += ell(262, 160, 0, 62, 26, 'rgba(96,165,250,.28)', '#2563eb');
+            o += `<circle cx="262" cy="160" r="3" fill="#2563eb"/>`;
+            o += devAx(262, 160, 324, 160, '#d97706', .95) + devTx(294, 204, '길쭉한 방향: 무거움 약 0.98', { a: 'middle', st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+            o += devAx(262, 160, 262, 134, '#059669', .95) + devTx(268, 122, '짧은 방향: 가벼움 약 0.19', { st: 'font-size:10.5px;font-weight:800;fill:#059669' });
+            o += devTx(262, 222, '에너지가 같은 면(타원체)', { a: 'middle', st: 'font-size:10.5px;opacity:.85' });
+            o += devTx(100, 120, '타원이 길쭉할수록', { st: 'font-size:10.5px;opacity:.85' }) + devTx(100, 134, '그 방향 질량이 무겁다', { st: 'font-size:10.5px;opacity:.85' });
+            o += devTx(200, 300, '골짜기 중심은 영역 중심에서 떨어져 있다', { a: 'middle', st: 'font-size:10.5px;opacity:.75' });
+          } else if (s.id === 'six') {
+            o += devAx(60, 160, 340, 160, 'currentColor', .4) + devTx(344, 164, 'k', { st: 'font-size:11px;font-weight:700' });
+            o += devAx(200, 280, 200, 30, 'currentColor', .4) + devTx(206, 36, 'k', { st: 'font-size:11px;font-weight:700' });
+            o += devAx(120, 230, 285, 90, 'currentColor', .4) + devTx(290, 90, 'k', { st: 'font-size:11px;font-weight:700' });
+            const f = 'rgba(96,165,250,.3)', st = '#2563eb';
+            o += ell(268, 160, 0, 44, 18, f, st) + ell(132, 160, 0, 44, 18, f, st);
+            o += ell(200, 78, 90, 38, 16, f, st) + ell(200, 242, 90, 38, 16, f, st);
+            o += ell(246, 112, -40, 34, 14, 'rgba(167,139,250,.32)', '#7c3aed') + ell(154, 208, -40, 34, 14, 'rgba(167,139,250,.32)', '#7c3aed');
+            o += devTx(30, 40, '골짜기 6개', { st: 'font-size:11.5px;font-weight:800' });
+            o += devTx(30, 56, '(세 축의 양쪽)', { st: 'font-size:10.5px;opacity:.8' });
+            o += devTx(30, 268, '전도 유효 질량 약 0.26', { st: 'font-size:10.5px;font-weight:700;fill:#059669' }) + devTx(30, 284, '상태 밀도 유효 질량 약 1.08', { st: 'font-size:10.5px;font-weight:700;fill:#d97706' });
+            o += devTx(30, 298, '(전자 질량 m0 기준, 계산값)', { st: 'font-size:10px;opacity:.7' });
+          } else {
+            o += phEAxis(70, 296, 30);
+            o += phLv(90, 210, 200, '#6b7280', 2.2, .75) + devTx(100, 192, '변형 전: 6개가 같은 높이', { st: 'font-size:10.5px;opacity:.9' });
+            o += devAx(214, 200, 246, 200, 'currentColor', .6);
+            o += phLv(252, 352, 252, '#2563eb', 3) + devTx(256, 270, '2개: 면에 수직으로 긴 골짜기', { st: 'font-size:10.5px;font-weight:800;fill:#2563eb' });
+            o += phLv(252, 352, 140, '#9ca3af', 2.2, .8) + devTx(256, 130, '4개: 면 안에서 긴 골짜기', { st: 'font-size:10.5px;opacity:.9' });
+            for (let i = 0; i < 6; i++) o += devE(264 + i * 14, 244 - (i % 2) * 5);
+            o += devAx(236, 150, 236, 242, '#f59e0b', .95) + devTx(244, 176, '갈라짐', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+            o += devTx(86, 284, '전자는 낮은 두 골짜기에 모이고,', { st: 'font-size:10px;opacity:.85' }) + devTx(86, 297, '면 안 방향 질량은 가벼운 횡 질량(약 0.19)', { st: 'font-size:10px;opacity:.85' });
+          }
+          const cap = { one: '길쭉한 타원체: 방향마다 다른 질량', six: '여섯 골짜기가 합쳐져 등방적인 전도', strain: '면 방향 인장: 골짜기가 갈라져 가벼워진다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
+        },
+      },
+      'sub-barrier': {
+        title: '서브스레숄드 전류: 장벽을 넘는 열의 꼬리',
+        states: [
+          { id: 'tail', label: '① 장벽과 열의 꼬리', desc: '꺼진 트랜지스터에서도 소스와 채널 사이에는 에너지 장벽이 있다. 소스의 전자는 열에너지 때문에 에너지가 제각각이고, 장벽보다 큰 에너지를 가진 전자가 극히 일부 있다. 이 전자들이 장벽을 넘어 드레인으로 가는 것이 서브스레숄드 전류이며, 전자들의 이동은 전계가 아니라 농도 차이에 의한 확산이다.' },
+          { id: 'lower', label: '② 게이트가 장벽을 낮춘다', desc: '게이트 전압을 올리면 채널 표면의 전위가 올라가 장벽이 낮아진다. 장벽이 낮아질수록 넘을 수 있는 전자의 비율은 지수 함수처럼 급격히 늘어난다. 그래서 문턱 전압 아래에서도 전류가 게이트 전압에 지수적으로 반응한다.' },
+          { id: 'cap', label: '③ 게이트 전압의 일부만 전달', desc: '게이트 전압은 산화막 용량과 공핍층 용량으로 나뉜다. 표면 전위로 전달되는 몫은 Cox/(Cox+Cd)이고, 나머지는 공핍층이 가져간다. 몸체 계수 m(1+Cd/Cox)가 1보다 클수록 같은 게이트 전압 변화가 장벽을 덜 낮추고, 스윙이 그만큼 커진다.' },
+          { id: 'temp', label: '④ 온도가 오르면', desc: '전자 수를 에너지에 따라 로그로 그리면 기울기가 −1/kT인 직선이다. 온도가 오르면 기울기가 완만해져서, 같은 장벽을 넘는 전자가 크게 늘어난다. 이 때문에 스윙은 절대온도에 비례한다.' },
+        ],
+        svg(s) {
+          let o = '';
+          const prof = (lift, drop) => {
+            const pts = [];
+            for (let x = 70; x <= 350; x += 5) {
+              const t = (x - 70) / 280;
+              let y;
+              if (x < 150) y = 214;
+              else if (x < 210) y = 214 - lift * (0.5 - 0.5 * Math.cos(Math.PI * (x - 150) / 60));
+              else if (x < 270) y = 214 - lift + (lift + drop) * (0.5 - 0.5 * Math.cos(Math.PI * (x - 210) / 60));
+              else y = 214 + drop;
+              pts.push([x, +y.toFixed(1)]);
+            }
+            return pts;
+          };
+          const poly = (p) => 'M' + p.map(a => a.join(' ')).join(' L');
+          if (s.id === 'tail' || s.id === 'lower') {
+            o += phEAxis(52, 296, 30);
+            const lift0 = 88, lift1 = s.id === 'lower' ? 50 : lift0;
+            if (s.id === 'lower') o += pvdL(poly(prof(lift0, 18)), { sw: 2, dash: '5 4', so: .45 });
+            o += pvdL(poly(prof(lift1, 18)), { c: '#d97706', sw: 3, so: .95 });
+            o += devTx(110, 252, '소스', { a: 'middle', st: 'font-size:11.5px;font-weight:800' }) + devTx(240, 252, '채널', { a: 'middle', st: 'font-size:11.5px;font-weight:800' }) + devTx(318, 252, '드레인', { a: 'middle', st: 'font-size:11.5px;font-weight:800' });
+            o += devTx(352, 224, '전도대 바닥', { a: 'end', st: 'font-size:10px;opacity:.7' });
+            // 소스의 전자: 에너지가 높을수록 드물다
+            const rows = [[206, 7], [196, 5], [186, 3], [176, 2], [164, 1]];
+            rows.forEach(([y, n]) => { for (let i = 0; i < n; i++) o += devE(76 + i * 11 + (y % 3) * 2, y); });
+            const top = 214 - lift1;
+            const topY = top + 0;
+            o += pvdL(`M126 ${topY} H280`, { dash: '3 4', so: .5 });
+            o += devTx(286, topY + 4, s.id === 'lower' ? '낮아진 장벽' : '장벽 높이', { st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+            const nOver = s.id === 'lower' ? 3 : 1;
+            for (let i = 0; i < nOver; i++) o += devE(224 + i * 12, topY - 8 - (i % 2) * 6);
+            o += devAx(236 + nOver * 6, topY - 14, 300, topY + 14 + (s.id === 'lower' ? 0 : 6), '#3b82f6', .95);
+            o += devTx(72, 142, '에너지가 높을수록', { st: 'font-size:10.5px;opacity:.85' }) + devTx(72, 155, '전자가 드물다(꼬리)', { st: 'font-size:10.5px;opacity:.85' });
+            if (s.id === 'lower') {
+              o += devAx(166, 214 - lift0 + 6, 166, 214 - lift1 + 2, '#10b981', .95);
+              o += devTx(160, 186, '게이트 ↑', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#059669' });
+              o += devTx(200, 282, '장벽이 낮아질수록 넘는 전자가 지수적으로 증가', { a: 'middle', st: 'font-size:10px;opacity:.85' });
+            } else {
+              o += devTx(200, 282, '전자는 열에너지로 장벽을 넘는다 (확산 전류)', { a: 'middle', st: 'font-size:10px;opacity:.85' });
+            }
+          } else if (s.id === 'cap') {
+            // 직렬 용량 모형
+            const cap = (y, label, sub) => pvdL(`M150 ${y} H250`, { sw: 2.6, so: .9 }) + pvdL(`M150 ${y + 10} H250`, { sw: 2.6, so: .9 }) + pvdL(`M200 ${y - 22} V${y}`, { so: .8 }) + pvdL(`M200 ${y + 10} V${y + 32}`, { so: .8 }) + devTx(262, y + 9, label, { st: 'font-size:11.5px;font-weight:800' }) + devTx(262, y + 23, sub, { st: 'font-size:10px;opacity:.8' });
+            o += pvdL('M200 40 V60', { so: .8 }) + devTx(200, 32, '게이트', { a: 'middle', st: 'font-size:11.5px;font-weight:800' });
+            o += cap(82, 'Cox', '산화막 용량');
+            o += `<circle cx="200" cy="146" r="4" fill="#f59e0b"/>` + devTx(212, 150, '표면(채널)', { st: 'font-size:11px;font-weight:800;fill:#d97706' });
+            o += pvdL('M200 114 V146', { so: .8 }) + pvdL('M200 146 V170', { so: .8 });
+            o += cap(172, 'Cd', '공핍층 용량');
+            o += pvdL('M200 214 V232', { so: .8 }) + pvdL('M184 232 H216', { sw: 2, so: .9 }) + pvdL('M190 238 H210', { sw: 2, so: .9 }) + pvdL('M195 244 H205', { sw: 2, so: .9 });
+            o += devTx(200, 258, '기판(0 V)', { a: 'middle', st: 'font-size:10.5px;opacity:.85' });
+            o += devAx(110, 60, 110, 142, '#3b82f6', .95) + devTx(100, 100, '게이트 전압', { a: 'end', st: 'font-size:11px;font-weight:800;fill:#2563eb' }) + devTx(100, 114, '변화 ΔV', { a: 'end', st: 'font-size:11px;font-weight:800;fill:#2563eb' });
+            o += devAx(330, 146, 330, 112, '#d97706', .95) + devTx(336, 98, '표면 전위', { st: 'font-size:10.5px;font-weight:800;fill:#d97706' }) + devTx(336, 111, '변화 ΔV/m', { st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+            o += devTx(200, 286, 'm = 1 + Cd/Cox  (보통 1.2~1.5)', { a: 'middle', st: 'font-size:11px;font-weight:800' });
+          } else {
+            // 로그 분포
+            o += pvdL('M70 40 V270 H350', { so: .6 });
+            o += devTx(64, 48, '전자 수', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(64, 60, '(로그)', { a: 'end', st: 'font-size:10px;opacity:.7' }) + devTx(350, 286, '전자의 에너지 →', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+            o += pvdL('M70 80 L350 204', { c: '#3b82f6', sw: 2.8, so: .95 }) + pvdL('M70 80 L350 154', { c: '#ef4444', sw: 2.8, so: .95 });
+            o += devTx(330, 240, '낮은 온도: 기울기 가파름', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#2563eb' }) + devTx(344, 116, '높은 온도: 완만', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+            o += pvdL('M260 40 V270', { dash: '4 4', so: .6 }) + devTx(262, 50, '장벽 높이', { st: 'font-size:10.5px;font-weight:700' });
+            o += `<circle cx="260" cy="${80 + (260 - 70) / 280 * 124}" r="4" fill="#3b82f6"/><circle cx="260" cy="${80 + (260 - 70) / 280 * 74}" r="4" fill="#ef4444"/>`;
+            o += pvdL(`M260 ${80 + (260 - 70) / 280 * 74} V${80 + (260 - 70) / 280 * 124}`, { c: '#f59e0b', sw: 1.6, so: .9 });
+            o += devTx(252, 190, '장벽을 넘는', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#d97706' }) + devTx(252, 203, '전자가 크게 늘어남', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+            o += devTx(210, 300, '스윙 = m (kT/q) ln10 → 절대온도에 비례', { a: 'middle', st: 'font-size:10.5px;opacity:.85' });
+          }
+          const cap = { tail: '열 분포의 꼬리가 장벽을 넘는다', lower: '장벽이 낮아지면 전류가 지수적으로 늘어난다', cap: '게이트 전압은 용량 비율로 나뉜다', temp: '온도가 오르면 같은 장벽에서 전류가 늘어난다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
+        },
+      },
+      'sce-curves': {
+        title: '단채널 효과가 드러나는 곡선들',
+        states: [
+          { id: 'roll', label: '① 문턱 전압 롤오프', desc: '채널이 충분히 길면 문턱 전압은 길이와 상관없이 일정하다. 채널이 어느 길이 아래로 짧아지면 소스와 드레인이 채널 아래 전하의 일부를 대신 만들어 게이트가 만들어야 할 전하가 줄고, 문턱 전압이 급격히 내려간다.' },
+          { id: 'dibl', label: '② DIBL', desc: '드레인 전압을 높이면 드레인의 전계가 소스 쪽 장벽을 낮춰서, 같은 게이트 전압에서 전류가 늘고 곡선이 왼쪽으로 옮겨 간다. 이동한 전압을 드레인 전압의 차이로 나눈 값이 DIBL이고, 게이트 전압이 0인 꺼짐 상태의 전류가 이만큼 커진다.' },
+          { id: 'ss', label: '③ 스윙 악화', desc: '긴 채널의 곡선은 가파르게 꺼진다. 짧은 채널에서는 게이트가 채널 전위를 충분히 잡지 못해 기울기가 완만해지고, 같은 문턱 전압이어도 게이트 전압 0에서의 꺼짐 전류가 훨씬 커진다.' },
+          { id: 'lam', label: '④ 구조별 척도 길이', desc: '짧은 채널 효과가 채널 길이에 따라 줄어드는 정도는 척도 길이라는 값으로 정리된다. 게이트가 채널을 더 많은 면에서 감싸는 구조일수록 척도 길이가 짧아서, 같은 채널 길이에서도 영향이 작고 더 짧은 채널까지 쓸 수 있다. 그림은 경향만 나타낸 개략도이다.' },
+        ],
+        svg(s) {
+          let o = '';
+          const dec = (v, vt, ss) => { const d = (v - vt) / ss; return d > 0 ? 1.3 * (1 - Math.exp(-d / 1.3)) : d; };
+          // 로그 전류 그래프 틀: x=게이트 전압(0~1 V), y=10^-6~10^1(상대)
+          const gx = (v) => 70 + v * 270, gy = (d) => 120 - d * 22;
+          const logPts = (vt, ss, shift = 0) => { const p = []; for (let v = 0; v <= 1.001; v += 0.02) { const y = Math.min(Math.max(gy(dec(v, vt, ss)), 34), 282); p.push(gx(v).toFixed(1) + ' ' + y.toFixed(1)); } return 'M' + p.join(' L'); };
+          const axes = (xl, yl) => pvdL('M70 36 V284 H350', { so: .6 }) + devTx(64, 46, yl, { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(350, 298, xl, { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+          if (s.id === 'roll') {
+            o += axes('채널 길이 L →', '문턱 전압');
+            const pts = []; for (let L = 0; L <= 1.001; L += 0.02) { const x = 70 + L * 270; const y = 90 + 120 * Math.exp(-L * 4.6) * 0.99; pts.push(x.toFixed(1) + ' ' + Math.min(y, 270).toFixed(1)); }
+            // 오른쪽이 긴 채널: L이 클수록 y가 위로(문턱 전압 일정)
+            o += pvdL('M' + pts.join(' L'), { c: '#d97706', sw: 3, so: .95 });
+            o += pvdL('M70 90 H350', { dash: '4 4', so: .45 }) + devTx(346, 82, '긴 채널의 문턱 전압', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+            o += devTx(84, 258, '짧은 채널: 급격히 낮아짐', { st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+            o += devTx(210, 126, '충분히 길면 일정', { a: 'middle', st: 'font-size:10.5px;font-weight:700;fill:#059669' });
+            o += devAx(84, 242, 84, 214, '#d97706', .8);
+            o += devTx(150, 196, '선폭이 흔들리면 문턱 전압도', { st: 'font-size:10px;opacity:.8' }) + devTx(150, 208, '이 기울기만큼 흔들린다', { st: 'font-size:10px;opacity:.8' });
+          } else if (s.id === 'dibl') {
+            o += axes('게이트 전압 →', '전류(로그)');
+            o += pvdL(logPts(0.5, 0.075), { c: '#3b82f6', sw: 3, so: .95 }) + pvdL(logPts(0.38, 0.082), { c: '#ef4444', sw: 3, so: .95 });
+            o += pvdL(`M${gx(0)} 36 V284`, { so: 0 }) ;
+            o += devTx(gx(0.62), gy(-1.2), '낮은 드레인 전압', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:#2563eb' });
+            o += devTx(gx(0.34), gy(0.45), '높은 드레인 전압', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+            const yA = gy(dec(0, 0.5, 0.075)), yB = gy(dec(0, 0.38, 0.082));
+            o += `<circle cx="${gx(0)}" cy="${yA}" r="4" fill="#3b82f6"/><circle cx="${gx(0)}" cy="${yB}" r="4" fill="#ef4444"/>`;
+            o += pvdL(`M${gx(0)} ${yB - 0} V${yA}`, { c: '#f59e0b', sw: 1.6, so: .9 });
+            o += devTx(64, 236, '꺼짐 전류', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#d97706' }) + devTx(64, 249, '증가', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+            const yc = gy(-2.5), xb = gx(0.5 - 2.5 * 0.075), xr = gx(0.38 - 2.5 * 0.082);
+            o += devAx(xb - 2, yc, xr + 2, yc, '#f59e0b', .95) + devTx(xb + 8, yc + 4, '이동폭', { a: 'start', st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+            o += devTx(210, 314, 'DIBL = 이동폭 ÷ 드레인 전압 차이 (mV/V)', { a: 'middle', st: 'font-size:10px;opacity:.8' });
+          } else if (s.id === 'ss') {
+            o += axes('게이트 전압 →', '전류(로그)');
+            o += pvdL(logPts(0.42, 0.065), { c: '#3b82f6', sw: 3, so: .95 }) + pvdL(logPts(0.42, 0.11), { c: '#ef4444', sw: 3, so: .95 });
+            o += devTx(gx(0.5), gy(-1.2), '긴 채널: 가파름', { st: 'font-size:10.5px;font-weight:800;fill:#2563eb' }) + devTx(78, 58, '짧은 채널: 완만함', { st: 'font-size:10.5px;font-weight:800;fill:#dc2626' });
+            const yA = gy(dec(0, 0.42, 0.065)), yB = gy(dec(0, 0.42, 0.11));
+            o += `<circle cx="${gx(0)}" cy="${Math.min(yA, 282)}" r="4" fill="#3b82f6"/><circle cx="${gx(0)}" cy="${yB}" r="4" fill="#ef4444"/>`;
+            o += devTx(78, 72, '게이트 0 V(점)의 꺼짐 전류가 큼', { st: 'font-size:10.5px;font-weight:700' });
+            o += devTx(210, 314, '문턱 전압이 같아도 기울기가 완만하면 더 많이 샌다', { a: 'middle', st: 'font-size:10px;opacity:.8' });
+          } else {
+            o += pvdL('M70 36 V284 H350', { so: .6 }) + devTx(64, 46, '단채널 효과', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(64, 58, '크기', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(350, 300, '채널 길이 →', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+            const cv = (lam, c) => { const p = []; for (let L = 0.04; L <= 1.001; L += 0.02) p.push((70 + L * 270).toFixed(1) + ' ' + (284 - 232 * Math.exp(-L / lam)).toFixed(1)); return pvdL('M' + p.join(' L'), { c, sw: 3, so: .95 }); };
+            o += cv(0.34, '#ef4444') + cv(0.2, '#d97706') + cv(0.11, '#059669');
+            o += devTx(346, 58, '벌크 평면: 척도 길이 큼', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#dc2626' }) + devTx(346, 72, '(영향이 멀리까지)', { a: 'end', st: 'font-size:10px;opacity:.8' });
+            o += devTx(250, 170, 'FinFET (게이트 세 면)', { st: 'font-size:10.5px;font-weight:800;fill:#b45309' });
+            o += devTx(250, 232, 'GAA (게이트 사방)', { st: 'font-size:10.5px;font-weight:800;fill:#059669' });
+            o += pvdL('M150 36 V284', { dash: '4 4', so: .55 }) + devTx(154, 280, '같은 길이', { st: 'font-size:10px;opacity:.8' });
+            o += devTx(210, 316, '개략도: 실제 값이 아니라 경향', { a: 'middle', st: 'font-size:10px;opacity:.7' });
+          }
+          const cap = { roll: '짧아질수록 문턱 전압이 내려간다', dibl: '드레인 전압이 높으면 곡선이 왼쪽으로', ss: '게이트 제어력이 약하면 완만하게 꺼진다', lam: '게이트가 많이 감쌀수록 짧은 채널을 견딘다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 334, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 342');
+        },
+      },
+      'leak-iv': {
+        title: '꺼짐 전류의 성분과 변수',
+        states: [
+          { id: 'parts', label: '① 성분', desc: '게이트 전압에 따른 드레인 전류를 로그 눈금으로 그리면 서브스레숄드 전류는 문턱 전압 아래에서 직선으로 줄어든다. 게이트 전압을 더 낮추면 게이트와 드레인이 겹친 곳의 터널링(GIDL)이 오히려 늘어나 곡선이 다시 올라가고, 게이트 터널링과 접합 누설은 거의 일정한 바닥을 만든다. 실제 꺼짐 전류는 이들의 합이다.' },
+          { id: 'temp', label: '② 온도', desc: '온도가 오르면 문턱 전압이 내려가고 스윙도 커져 서브스레숄드 곡선이 크게 올라간다. 터널링으로 흐르는 전류는 온도에 둔감해서 거의 그대로이다. 그래서 고온에서는 서브스레숄드 전류가 꺼짐 전류를 지배하게 된다. 그림의 곡선은 이해를 돕는 개략도이다.' },
+          { id: 'vt', label: '③ 문턱 전압 선택', desc: '같은 소자에서 문턱 전압을 낮추면 켜짐 전류는 조금 늘지만 꺼짐 전류는 크게 늘어난다. 곡선이 100 mV 옮겨지면 꺼짐 전류는 스윙으로 정해지는 배수만큼 늘어난다. 그래서 설계에서는 빨라야 하는 경로에만 낮은 문턱 전압의 트랜지스터를 쓰고 나머지에는 높은 값을 쓴다.' },
+        ],
+        svg(s) {
+          let o = '';
+          const X0 = 70, XW = 280, V0 = -0.5, V1 = 1.0;
+          const gx = (v) => X0 + (v - V0) / (V1 - V0) * XW;
+          const gy = (d) => 64 - 26 * d;
+          const sub = (v, vt, ss) => { const d = (v - vt) / ss; return d > 0 ? 1.5 * (1 - Math.exp(-d / 1.5)) : d; };
+          const sum = (arr) => Math.log10(arr.reduce((a, b) => a + Math.pow(10, b), 0));
+          const gidl = (v) => -7.3 - 6.6 * v;
+          const gate = (v) => -6.2 + 1.0 * v;
+          const jn = () => -7.6;
+          const pts = (f) => { const p = []; for (let v = V0; v <= V1 + 1e-6; v += 0.02) { const y = Math.min(Math.max(gy(f(v)), 34), 284); p.push(gx(v).toFixed(1) + ' ' + y.toFixed(1)); } return 'M' + p.join(' L'); };
+          const tot = (vt, ss) => (v) => sum([sub(v, vt, ss), gidl(v), gate(v), jn()]);
+          o += pvdL(`M${X0} 36 V284 H350`, { so: .6 }) + devTx(64, 46, '전류(로그)', { a: 'end', st: 'font-size:10.5px;opacity:.85' }) + devTx(350, 300, '게이트 전압 →', { a: 'end', st: 'font-size:10.5px;opacity:.85' });
+          o += pvdL(`M${gx(0)} 36 V284`, { dash: '4 4', so: .55 }) + devTx(gx(0) + 5, 48, '꺼짐 (0 V)', { st: 'font-size:10.5px;font-weight:700' });
+          if (s.id === 'parts') {
+            const f = (v) => sub(v, 0.5, 0.085);
+            o += pvdL(pts(f), { c: '#3b82f6', sw: 2.4, so: .95 }) + pvdL(pts(gidl), { c: '#8b5cf6', sw: 2.4, so: .95 }) + pvdL(pts(gate), { c: '#d97706', sw: 2.4, so: .95 }) + pvdL(pts(jn), { c: '#059669', sw: 2.4, so: .95 });
+            o += pvdL(pts(tot(0.5, 0.085)), { sw: 3.4, so: .95 });
+            o += devTx(gx(0.62), gy(f(0.62)) + 16, '서브스레숄드', { st: 'font-size:10.5px;font-weight:800;fill:#2563eb' });
+            o += devTx(gx(-0.47), 212, 'GIDL', { st: 'font-size:10.5px;font-weight:800;fill:#7c3aed' });
+            o += devTx(gx(0.25), gy(gate(0.25)) + 18, '게이트 터널링', { st: 'font-size:10.5px;font-weight:800;fill:#b45309' });
+            o += devTx(gx(0.32), gy(jn()) + 15, '접합 누설', { st: 'font-size:10.5px;font-weight:800;fill:#059669' });
+            o += devTx(gx(-0.47), 96, '굵은 선: 합계', { st: 'font-size:10.5px;font-weight:800' });
+          } else if (s.id === 'temp') {
+            const t1 = tot(0.5, 0.085), t2 = tot(0.42, 0.102);
+            o += pvdL(pts(gidl), { c: '#8b5cf6', sw: 1.6, so: .6, dash: '4 3' }) + pvdL(pts(gate), { c: '#d97706', sw: 1.6, so: .6, dash: '4 3' });
+            o += pvdL(pts(t1), { c: '#3b82f6', sw: 3, so: .95 }) + pvdL(pts(t2), { c: '#ef4444', sw: 3, so: .95 });
+            o += `<circle cx="${gx(0)}" cy="${gy(t1(0))}" r="4" fill="#3b82f6"/><circle cx="${gx(0)}" cy="${gy(t2(0))}" r="4" fill="#ef4444"/>`;
+            o += devTx(gx(0.78), gy(t1(0.78)) + 16, '상온', { st: 'font-size:11px;font-weight:800;fill:#2563eb' });
+            o += devTx(gx(0.26), gy(t2(0.26)) - 8, '고온', { a: 'end', st: 'font-size:11px;font-weight:800;fill:#dc2626' });
+            o += devTx(350, 252, '터널링 성분은 온도에 둔감(점선)', { a: 'end', st: 'font-size:10px;opacity:.85' });
+            o += devTx(gx(0) - 6, 62, '점 = 꺼짐 전류', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+          } else {
+            const cs = [[0.65, '#059669'], [0.5, '#3b82f6'], [0.35, '#ef4444']];
+            cs.forEach(([vt, c]) => { const t = tot(vt, 0.085); o += pvdL(pts(t), { c, sw: 3, so: .95 }); o += `<circle cx="${gx(0)}" cy="${gy(t(0))}" r="3.8" fill="${c}"/>`; });
+            [['낮은 문턱 전압', '#ef4444', 84], ['중간', '#3b82f6', 98], ['높은 문턱 전압', '#059669', 112]].forEach(([t, c, y]) => { o += pvdL(`M76 ${y - 4} H90`, { c, sw: 3, so: .95 }) + devTx(96, y, t, { st: 'font-size:10.5px;font-weight:800;fill:' + c }); });
+            o += devTx(gx(0) - 6, 62, '점 = 꺼짐 전류', { a: 'end', st: 'font-size:10.5px;font-weight:800;fill:#d97706' });
+            o += devTx(350, 244, '낮은 문턱 전압: 꺼짐 전류는 크게 늘고', { a: 'end', st: 'font-size:10px;opacity:.9' }) + devTx(350, 257, '켜짐 전류는 조금만 늘어난다', { a: 'end', st: 'font-size:10px;opacity:.9' });
+          }
+          const cap = { parts: '꺼짐 전류는 여러 경로의 합이다', temp: '온도가 오르면 서브스레숄드 전류가 지배한다', vt: '문턱 전압을 낮추면 꺼짐 전류가 급증한다' }[s.id];
+          return dgSvg(s.label, o + devTx(200, 322, cap, { a: 'middle', st: 'font-size:11.5px;font-weight:800;fill:var(--badge-fg)' }), '0 0 400 334');
+        },
+      },
     });
 
 
