@@ -929,7 +929,7 @@
       renderBreadcrumb(); const container = document.getElementById('learningContainer'); container.className = "grid grid-cols-1 sm:grid-cols-2 gap-4"; container.innerHTML = '';
       // 이론 백과사전 첫 화면: 기본 이론 / 심화 이론 두 갈래. 기본 이론 안에서 분류 폴더를 고른다.
       const nBasic = basicCats().reduce((a, c) => a + allTheories.filter(t => t.category === c).length, 0), nAdv = allTheories.filter(t => t.category === ADV_CAT).length;
-      container.insertAdjacentHTML('beforeend', `<button type="button" class="bs-fd" onclick="navTo('view-learning',{level:'basic',category:'',subject:''})"><span class="bs-fd-ic" aria-hidden="true">📖</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>BASIC<span class="bs-fd-c">${nBasic}편</span></span><h3>기본 이론</h3><p>반도체 기초 · 소자 · 8대 공정 · 차세대 기술을 폴더별로 정리했어요. 순서대로 읽으며 개념을 쌓아 가요.</p></div><span class="bs-fd-n">${nBasic}편 →</span></button>`);
+      container.insertAdjacentHTML('beforeend', `<button type="button" class="bs-fd" onclick="navTo('view-learning',{level:'basic',category:'',subject:''})"><span class="bs-fd-ic" aria-hidden="true">📖</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>BASIC</span><h3>기본 이론</h3><p>반도체 기초 · 소자 · 8대 공정 · 차세대 기술을 폴더별로 정리했어요. 순서대로 읽으며 개념을 쌓아 가요.</p></div><span class="bs-fd-n">${nBasic}편 →</span></button>`);
       if (CATEGORY_TREE[ADV_CAT] || nAdv) {   // 심화 이론: 어두운 기술 문서 테마의 넓은 카드
         const btn = document.createElement('button');
         btn.className = 'adv-folder'; btn.onclick = () => navTo('view-learning', { level: 'category', category: ADV_CAT });
@@ -995,7 +995,7 @@
       cats.forEach(cat => {
         const n = allTheories.filter(t => t.category === cat).length, btn = document.createElement('button');
         btn.type = 'button'; btn.className = 'bs-fd'; btn.onclick = () => navTo('view-learning', { level: 'category', category: cat });
-        btn.innerHTML = `<span class="bs-fd-ic" aria-hidden="true">📁</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>FOLDER<span class="bs-fd-c">${n}편</span></span><h3>${escH(cat)}</h3><p>${escH(BASIC_DESC[cat] || '')}</p></div><span class="bs-fd-n">${n}편 →</span>`;
+        btn.innerHTML = `<span class="bs-fd-ic" aria-hidden="true">📁</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>FOLDER</span><h3>${escH(cat)}</h3><p>${escH(BASIC_DESC[cat] || '')}</p></div><span class="bs-fd-n">${n}편 →</span>`;
         container.appendChild(btn);
       });
     }
