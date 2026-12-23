@@ -49,7 +49,7 @@
 },
 {
 "id": "Q-61e35538",
-"_h": "ba830b0c",
+"_h": "c22ed8ff",
 "question": "A chip using FOWLP has developed a thermal management problem. What is the most likely cause?",
 "options": [
 "Higher chip density makes heat concentrate more easily.",
@@ -57,7 +57,7 @@
 "High upfront investment cost left thermal management technology lacking.",
 "Heat dissipation dropped because there is no substrate."
 ],
-"explanation": "Answer explanation\nFOWLP packs chips densely, so heat tends to concentrate. That makes efficient heat dissipation essential.\n\nWhy the others are wrong\n· Option 2: FOWLP packages are thin, which is actually an advantage for heat dissipation.\n· Option 3: Cost relates to technical capability, but it isn't a direct cause of the thermal problem.\n· Option 4: The issue isn't the lack of a substrate; the fan-out structure should actually help heat escape.\n\n💡 Key point: FOWLP's thermal problems are directly tied to chip density."
+"explanation": "Answer explanation\nFOWLP packs chips densely, so heat tends to concentrate. That makes efficient heat dissipation essential.\n\nWhy the others are wrong\n· Option 2: FOWLP packages are thin, which is actually an advantage for heat dissipation.\n· Option 3: Cost relates to technical capability, but it isn't a direct cause of the thermal problem.\n· Option 4: Without a package substrate the path for heat is shorter, so that in itself is not the cause of the thermal problem.\n\n💡 Key point: FOWLP's thermal problems are directly tied to chip density."
 },
 {
 "id": "Q-5f6a95a0",
@@ -277,7 +277,7 @@
 },
 {
 "id": "Q-2cba662b",
-"_h": "a2dad657",
+"_h": "c56807c0",
 "question": "What problem can occur if a wafer gets too thin during back grinding?",
 "options": [
 "Cracking or weakened mechanical strength.",
@@ -285,11 +285,11 @@
 "The wafer's heat dissipation drops sharply.",
 "Dicing becomes impossible."
 ],
-"explanation": "Answer explanation\nWhen a wafer gets too thin, its mechanical strength drops and the risk of cracking rises. This shows how important thickness control is during manufacturing.\n\nWhy the others are wrong\n· Option 2: Thinning has no direct relationship to rotation speed, which is a separate variable.\n· Option 3: Thinning doesn't directly ruin heat dissipation; the concern here is mechanical.\n· Option 4: Dicing is still possible on thin wafers; what matters is minimizing damage and keeping cut quality high.\n\n💡 Key point: Wafers that are too thin crack and lose strength."
+"explanation": "Answer explanation\nWhen a wafer gets too thin, its mechanical strength drops and the risk of cracking rises. This shows how important thickness control is during manufacturing.\n\nWhy the others are wrong\n· Option 2: Thinning has no direct relationship to rotation speed, which is a separate variable.\n· Option 3: A thinner wafer gives heat a shorter path, so heat actually escapes better.\n· Option 4: Dicing is still possible on thin wafers; what matters is minimizing damage and keeping cut quality high.\n\n💡 Key point: Wafers that are too thin crack and lose strength."
 },
 {
 "id": "Q-9f5e5b0c",
-"_h": "2afeac92",
+"_h": "d83f1de7",
 "question": "What is the main purpose of wafer back grinding?",
 "options": [
 "To make the wafer surface smoother.",
@@ -297,7 +297,7 @@
 "To reduce the wafer's thickness and make it flat.",
 "To improve the wafer's electrical performance."
 ],
-"explanation": "Answer explanation\nBack grinding optimizes thickness and flatness to prevent problems during packaging and preserve chip performance. It's closely tied to the wafer's heat dissipation and operating reliability.\n\nWhy the others are wrong\n· Option 1: The core of back grinding isn't smoothing the surface but reducing thickness and securing uniformity.\n· Option 2: Back grinding doesn't directly aim to raise heat dissipation; its main job is thinning.\n· Option 4: Back grinding is a physical thickness adjustment and doesn't directly improve electrical performance.\n\n💡 Key point: Back grinding controls wafer thickness and flatness."
+"explanation": "Answer explanation\nBack grinding optimizes thickness and flatness to prevent problems during packaging and preserve chip performance. It's closely tied to the wafer's heat dissipation and operating reliability.\n\nWhy the others are wrong\n· Option 1: The core of back grinding isn't smoothing the surface but reducing thickness and securing uniformity.\n· Option 2: Heat does escape better from a thinner wafer, but that is an effect of thinning; the main purpose of the process is to set the thickness.\n· Option 4: Back grinding is a physical thickness adjustment and doesn't directly improve electrical performance.\n\n💡 Key point: Back grinding controls wafer thickness and flatness."
 },
 {
 "id": "Q-f5a2cdbe",

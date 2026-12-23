@@ -2893,7 +2893,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 1. 웨이퍼 제조 공정 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">웨이퍼 세정 (RCA 세정)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#웨이퍼세정(RCA세정)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>웨이퍼 세정이 어긋나면 생기는 문제</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 1. 웨이퍼 제조 공정 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">웨이퍼 세정 (RCA 세정)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#웨이퍼세정(RCA세정)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>웨이퍼 세정이 어긋나면 생기는 문제</div>
 
 <p class="th-gist">표면에 남은 먼지나 불순물은 이후 공정에서 패턴 불량으로 이어진다. 회로가 미세할수록 작은 오염도 문제가 된다.</p>
 
@@ -2902,22 +2902,28 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>RCA 세정</div>
 
-<p class="th-gist">웨이퍼 표면의 오염을 화학 용액으로 차례차례 제거하는 표준 세정 방법이다.</p>
+<p class="th-gist">웨이퍼 표면의 오염을 SC-1과 SC-2 두 용액으로 차례차례 제거하는 표준 세정 방법이다. 필요하면 그 사이에 불산 처리를 넣는다.</p>
 
-<p>RCA 세정은 웨이퍼 표면의 오염물질을 제거하기 위한 표준 세정 방법이다. 이 방법은 두 가지 주요 단계로 이루어진다. 첫 번째는 SC1 세정으로, 알칼리성 용액을 사용해 유기물과 금속을 제거한다. 두 번째는 SC2 세정으로, 산성 용액을 통해 남아 있는 금속 이온을 제거한다. 이 과정을 통해 웨이퍼 표면은 깨끗하게 유지될 수 있다.</p>
-<div class="custom-highlight-box">[면접 팁] RCA 세정은 SC1과 SC2 두 단계로 이루어져 있으며, 각각의 단계에서 제거하는 오염물질이 다르다는 점을 기억하세요.</div>
+<p>RCA 세정은 1965년 미국 RCA의 베르너 케른(Werner Kern)이 개발하고 1970년에 발표한 습식 세정 방법이다. 뼈대는 두 단계이다. 알칼리성 용액인 SC-1이 유기물과 파티클을 떼어 내고, 산성 용액인 SC-2가 금속 이온을 녹여 낸다. SC는 Standard Clean의 줄임말이다.</p>
+<p>두 단계 사이에 묽은 불산(DHF)으로 얇은 산화막을 벗기는 단계를 넣기도 한다. 이 단계는 선택 사항이라서, 자료에 따라 RCA 세정을 두 단계로도 세 단계로도 설명한다.</p>
+<div class="custom-highlight-box">[면접 팁] 단계 수를 물으면 "기본은 SC-1과 SC-2 두 단계이고, 사이에 불산 처리를 넣으면 세 단계"라고 답한다. 단계마다 제거하는 오염이 다르다는 점까지 이어서 말한다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>웨이퍼 세정의 중요성</div>
 
 <p class="th-gist">세정은 패턴 정확도와 전기적 특성을 함께 지키는 공정이어서 수율을 좌우한다.</p>
 
 <p>웨이퍼 세정은 반도체 공정 초기 단계에서 불량을 방지하는 데 핵심적인 역할을 한다. 웨이퍼 표면이 깨끗하지 않으면, 이후 공정에서 패턴이 정확히 형성되지 않거나 전기적 특성이 저하될 수 있다. 따라서 웨이퍼 세정은 반도체의 성능과 수율을 좌우하는 중요한 과정이다. RCA 세정은 이러한 세정 과정에서 표준으로 자리 잡고 있으며, 반도체 제조업체들이 안정적인 품질을 유지하는 데 기여하고 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>RCA 세정의 단계</div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 순서</span>RCA 세정의 단계</div>
 
-<p class="th-gist">SC1은 유기물과 파티클, SC2는 금속 이온, HF는 자연 산화막을 제거한다.</p>
+<p class="th-gist">SC-1은 유기물과 파티클, 불산은 산화막, SC-2는 금속 이온을 제거한다.</p>
 
-<p>RCA 세정은 반도체 제조 공정에서 웨이퍼 표면을 깨끗이 하는 방법으로, 세 가지 주요 단계로 구성된다. 첫 번째는 'SC1' 단계로, 암모니아(NH₄OH)와 과산화수소(H₂O₂)를 혼합하여 유기물과 일부 금속 오염을 제거한다. 두 번째 'SC2' 단계에서는 염산(HCl)과 과산화수소(H₂O₂)를 사용해 금속 오염을 제거한다. 마지막으로 'HF' 단계에서는 불산(HF)을 사용해 실리콘 산화층을 얇게 하거나 제거한다. 각 단계는 서로 다른 오염을 목표로 하여 웨이퍼 표면을 최적의 상태로 만든다.</p>
-<div class="custom-highlight-box">[실무 코멘트] RCA 세정은 모든 단계가 순서대로 중요하며, 하나라도 빠뜨리면 오염 제거 효과가 떨어질 수 있다.</div>
+<ol>
+<li><strong>SC-1</strong> (암모니아수·과산화수소·물, 약 75~80 ℃): 유기물과 파티클 제거</li>
+<li><strong>DHF</strong> (묽은 불산, 상온, 선택): SC-1에서 생긴 얇은 산화막 제거</li>
+<li><strong>SC-2</strong> (염산·과산화수소·물, 약 75~85 ℃): 금속 이온 제거</li>
+</ol>
+<p>단계 사이에는 초순수로 충분히 헹구고, 마지막에 말린다. SC-1을 거친 표면에는 얇은 산화막이 새로 생기고 철 같은 금속이 조금 남을 수 있다. 불산은 그 산화막을 벗기고, SC-2는 남은 금속을 녹여 낸다. 순서가 SC-1, DHF, SC-2인 이유이다.</p>
+<div class="custom-highlight-box">[실무 코멘트] 불산 처리는 늘 넣는 단계가 아니다. 표면에 남겨야 할 산화막이 있으면 불산이 그 막까지 깎으므로 빼고, 산화막이 없는 실리콘 면이 필요하면 불산 처리를 맨 끝에 둔다(HF-last).</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>세정 효과에 영향을 미치는 변수</div>
 
@@ -2955,12 +2961,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tr>
 </tbody>
 </table></div>
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>RCA 세정의 메커니즘</div>
+<div class="custom-badge-heading"><span class="custom-badge">⚙️ 동작 원리</span>단계별 화학 반응</div>
 
-<p class="th-gist">단계마다 다른 화학 반응으로 서로 다른 오염을 떼어 낸다.</p>
+<p class="th-gist">SC-1은 표면을 조금씩 깎으며 파티클을 띄우고, SC-2는 금속을 물에 녹는 형태로 바꾸고, 불산은 산화막만 녹인다.</p>
 
-<p>RCA 세정의 메커니즘은 SC1, SC2, HF 단계의 화학적 반응을 통해 오염을 제거하는 것이다. SC1 단계에서는 암모니아와 과산화수소가 반응하여 유기물과 일부 금속 오염을 산화하여 제거한다. SC2 단계에서는 염산과 과산화수소가 결합하여 금속 이온을 복합체로 만들어 제거한다. 마지막 HF 단계는 실리콘 산화층을 용해시켜 얇게 하거나 제거하여 표면을 더욱 깨끗하게 만든다. 이러한 단계별 반응을 통해 웨이퍼 표면의 다양한 오염을 효과적으로 제거할 수 있다.</p>
-<div class="custom-highlight-box">[흔한 오해] RCA 세정은 단순한 세척 방법이 아니라, 각 단계별로 다른 화학 반응을 통해 다양한 오염을 제거하는 복합적인 공정이다.</div>
+<p>SC-1에서는 두 가지 일이 함께 일어난다. 과산화수소가 유기물을 분해하고 실리콘 표면을 얇게 산화시키면, 암모니아가 그 산화막을 녹인다. 이 과정이 되풀이되면서 표면에 붙어 있던 파티클의 밑이 깎여 떨어진다. 떨어진 파티클과 웨이퍼 표면은 알칼리 용액 속에서 서로 밀어내는 전하를 띠어 다시 달라붙지 않는다.</p>
+<p>SC-2에서는 염산이 금속 이온과 결합해 물에 잘 녹는 화합물을 만든다. 과산화수소는 금속을 산화시켜 녹기 쉽게 한다. 불산은 산화막을 녹이지만 실리콘은 거의 깎지 않는다.</p>
+<div class="custom-highlight-box">[흔한 오해] 과산화수소가 들어간 용액을 거치면 표면에 약 1 nm의 얇은 산화막이 남는다. 세정을 마친 표면이 항상 순수한 실리콘 면은 아니다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>현업에서의 문제점</div>
 
@@ -2977,11 +2984,11 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li>RCA 세정은 세 가지 주요 단계로 구성된다: SC1, SC2, HF.</li>
-<li>온도와 화학물 농도는 세정 효과에 큰 영향을 미친다.</li>
-<li>불완전한 세정은 소자의 성능과 신뢰성을 저하시킬 수 있다.</li>
-<li>자동화 시스템과 실시간 모니터링은 세정 공정 개선에 도움이 된다.</li>
-<li>화학물의 순도와 농도 조절이 중요하다.</li>
+<li>RCA 세정의 기본은 SC-1과 SC-2 두 단계이고, 사이에 불산(DHF) 처리를 선택적으로 넣는다.</li>
+<li>SC-1은 암모니아수와 과산화수소로 유기물과 파티클을, SC-2는 염산과 과산화수소로 금속 이온을 제거한다.</li>
+<li>불산은 산화막을 벗긴다. 남겨야 할 산화막이 있으면 넣지 않는다.</li>
+<li>온도, 농도, 시간을 키우면 세정력과 표면 손상 위험이 함께 커진다.</li>
+<li>약액의 순도와 농도를 일정하게 유지해야 한다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-3f354574/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">초크랄스키 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-dd4a160d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 연마(CMP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-6aca4a19/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">실리콘 잉곳</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-74292fee/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">에피택시 성장</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
