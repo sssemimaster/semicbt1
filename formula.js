@@ -51,11 +51,17 @@
       return '\\htmlClass{fm-p ' + k + (opt.filled && opt.filled.indexOf(k) >= 0 ? ' fm-ok' : '') + '}{' + p.tex + '}';
     });
   }
+  // 큰 수식이 판보다 넓으면 잘리지 않을 만큼만 줄인다
+  function fit(el) {
+    const box = el.closest('.fm-big'); if (!box) return;
+    const cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), k = el.querySelector('.katex'); if (!k || room <= 0) return;
+    const w = Math.max(k.getBoundingClientRect().width, k.scrollWidth); if (w > room) el.style.fontSize = Math.max(.6, room / w * .97).toFixed(3) + 'em';
+  }
   function paint(scope) {
     mathReady(() => {
       (scope || root).querySelectorAll('[data-tex]').forEach((el) => {
         if (el.dataset.done === el.dataset.tex) return;
-        tex(el, el.dataset.tex, el.dataset.disp === '1'); el.dataset.done = el.dataset.tex;
+        tex(el, el.dataset.tex, el.dataset.disp === '1'); el.dataset.done = el.dataset.tex; fit(el);
       });
     });
   }
@@ -69,34 +75,45 @@
 
   // ---------- 스타일 ----------
   const CSS = `
-#fmRoot{--fm-ink:#14181f;--fm-sub:#5a6370;--fm-mute:#8d96a3;--fm-line:#e6e8ec;--fm-card:#fff;--fm-soft:#f5f6f8;--fm-acc:#2b3a55;--fm-accbg:#eceff4;--fm-onacc:#fff;--fm-ok:#2f7a55;--fm-okbg:#eef6f1;--fm-no:#b4443f;--fm-nobg:#fbefee;--fm-c1:#3b6ea5;--fm-c2:#b0651f;--fm-c3:#4d7c5a;--fm-c4:#7a5a8c;color:var(--fm-ink);max-width:560px;margin:0 auto;width:100%;padding-bottom:6rem;word-break:keep-all}
-html.dark #fmRoot{--fm-ink:#e8eaee;--fm-sub:#a3acb9;--fm-mute:#6e7886;--fm-line:#262d38;--fm-card:#151b24;--fm-soft:#1a212c;--fm-acc:#b8c6e0;--fm-accbg:#222b3b;--fm-onacc:#10151d;--fm-ok:#6cc29a;--fm-okbg:#14261e;--fm-no:#e58b86;--fm-nobg:#2a1a1b;--fm-c1:#7fa8d6;--fm-c2:#d9a066;--fm-c3:#86b896;--fm-c4:#b99ac9}
+#fmRoot{--fm-ink:#14181f;--fm-sub:#525c6b;--fm-mute:#7b8594;--fm-line:#e6e8ec;--fm-card:#fff;--fm-soft:#f5f6f8;--fm-acc:#2b3a55;--fm-accbg:#eceff4;--fm-onacc:#fff;--fm-ok:#2f7a55;--fm-okbg:#eef6f1;--fm-no:#b4443f;--fm-nobg:#fbefee;--fm-c1:#3b6ea5;--fm-c2:#b0651f;--fm-c3:#4d7c5a;--fm-c4:#7a5a8c;color:var(--fm-ink);max-width:560px;margin:0 auto;width:100%;padding-bottom:6rem;word-break:keep-all}
+html.dark #fmRoot{--fm-ink:#e8eaee;--fm-sub:#a3acb9;--fm-mute:#8390a2;--fm-line:#262d38;--fm-card:#151b24;--fm-soft:#1a212c;--fm-acc:#b8c6e0;--fm-accbg:#222b3b;--fm-onacc:#10151d;--fm-ok:#6cc29a;--fm-okbg:#14261e;--fm-no:#e58b86;--fm-nobg:#2a1a1b;--fm-c1:#7fa8d6;--fm-c2:#d9a066;--fm-c3:#86b896;--fm-c4:#b99ac9}
 #fmRoot *{box-sizing:border-box}
-#fmRoot button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fmRoot button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #fmRoot sub{font-size:.75em;line-height:0}
 .fm-h{display:flex;align-items:flex-end;justify-content:space-between;gap:.6rem;margin:.1rem 0 1.1rem}
 .fm-h h2{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:0}
 .fm-eb{font-size:.74rem;font-weight:600;color:var(--fm-mute);margin:0 0 .2rem;letter-spacing:.01em}
 .fm-en{font-size:.78rem;color:var(--fm-mute);margin-top:.15rem}
-.fm-link{border:0;background:none;color:var(--fm-sub);font-size:.82rem;font-weight:600;padding:.3rem 0}
 .fm-lb{font-size:.76rem;font-weight:700;color:var(--fm-mute);margin:1.5rem 0 .55rem;letter-spacing:.02em}
 .fm-tex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
-.fm-big{display:block;text-align:center;padding:1.1rem .5rem;background:var(--fm-card);border:1px solid var(--fm-line);border-radius:1rem;font-size:1.3rem;overflow-x:auto;min-height:4rem}
+.fm-plate{--fm-c1:#93bdee;--fm-c2:#eab884;--fm-c3:#9ed1af;--fm-c4:#cdb0e0;--fm-line:rgba(255,255,255,.14);--fm-mute:#8796b3;color:#f3f6fb;background:radial-gradient(120% 140% at 88% 0%,#33466f 0%,rgba(51,70,111,0) 55%),linear-gradient(165deg,#22304e,#131c2f)}
+html.dark .fm-plate{background:radial-gradient(120% 140% at 88% 0%,#2a3a5e 0%,rgba(42,58,94,0) 55%),linear-gradient(165deg,#1a2540,#111a2c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.fm-big{display:block;text-align:center;padding:1.35rem .6rem;border-radius:1.1rem;font-size:1.3rem;overflow-x:auto;min-height:4rem}
 .fm-big .fm-tex{overflow:visible}
 .fm-p.p1{color:var(--fm-c1)}.fm-p.p2{color:var(--fm-c2)}.fm-p.p3{color:var(--fm-c3)}.fm-p.p4{color:var(--fm-c4)}
 .fm-p{transition:opacity .15s;border-radius:.3rem}
-.fm-dim .fm-p{opacity:.22}.fm-dim .fm-p.hl{opacity:1}
+.fm-dim .fm-p{opacity:.38}.fm-dim .fm-p.hl{opacity:1}
 .fm-gap{display:inline-block;border-bottom:3px solid var(--fm-line);color:var(--fm-mute);margin:0 .12rem}
-.fm-gap.on{border-color:var(--fm-acc);color:var(--fm-acc)}
-.fm-ok{background:var(--fm-okbg);border-radius:.3rem}
-.fm-tiles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.fm-tile{border:1px solid var(--fm-line);background:var(--fm-card);border-radius:1rem;padding:.95rem .95rem .9rem;text-align:left;color:var(--fm-ink);transition:background .15s}
-.fm-tile:active{background:var(--fm-soft)}
-.fm-tile b{display:block;font-size:.98rem;font-weight:700;letter-spacing:-.01em}
-.fm-tile span{display:block;font-size:.76rem;color:var(--fm-mute);margin-top:.25rem;line-height:1.4}
-.fm-sum{display:flex;border:1px solid var(--fm-line);background:var(--fm-card);border-radius:1rem;margin-top:.7rem}
-.fm-sum div{flex:1;padding:.7rem .3rem;text-align:center}.fm-sum div+div{border-left:1px solid var(--fm-line)}
-.fm-sum b{display:block;font-size:1.05rem;font-weight:700}.fm-sum span{font-size:.72rem;color:var(--fm-mute)}
+.fm-gap.on{border-color:#fff;color:#fff}
+.fm-ok{background:rgba(255,255,255,.13);border-radius:.3rem}
+.fm-hero{position:relative;overflow:hidden;border-radius:1.4rem;padding:1.15rem 1rem 1rem}
+.fm-hh{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0 .1rem 1rem}
+.fm-hh h2{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;margin:0;color:#fff}
+.fm-link{border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#e6ecf7;font-size:.78rem;font-weight:600;padding:.42rem .8rem}
+.fm-tiles{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.fm-tile{display:flex;flex-direction:column;justify-content:flex-start;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.07);border-radius:1rem;padding:.8rem .85rem .85rem;text-align:left;color:#fff;transition:background .15s,transform .15s}
+.fm-tile:hover{background:rgba(255,255,255,.12)}.fm-tile:active{background:rgba(255,255,255,.17);transform:scale(.985)}
+.fm-tile svg{display:block;width:100%;height:2.1rem;margin-bottom:.6rem;fill:none;stroke:#c4d2ea;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.fm-tile svg .h{stroke:#eab884}.fm-tile svg .hf{fill:#eab884;stroke:none}.fm-tile svg .f{fill:#c4d2ea;stroke:none}.fm-tile svg .w{stroke-opacity:.35}
+.fm-tile b{display:block;font-size:.97rem;font-weight:700;letter-spacing:-.01em}
+.fm-tile span{display:block;font-size:.75rem;color:#a9b6cf;margin-top:.15rem;line-height:1.4}
+.fm-sum{border:1px solid var(--fm-line);background:var(--fm-card);border-radius:1.1rem;margin-top:.7rem;padding:.9rem 1rem}
+.fm-sum p{display:flex;align-items:baseline;gap:.35rem;margin:0;font-size:.8rem;color:var(--fm-sub)}
+.fm-sum p b{font-size:1.15rem;font-weight:800;color:var(--fm-ink)}.fm-sum p em{margin-left:auto;font-style:normal;color:var(--fm-mute);font-size:.78rem}
+.fm-seg{display:flex;gap:3px;margin-top:.65rem}.fm-seg i{flex:1;height:.42rem;border-radius:2px;background:var(--fm-line);position:relative;overflow:hidden}
+.fm-seg i::after{content:'';position:absolute;inset:0;background:var(--fm-acc);opacity:var(--o,0)}
+.fm-sym{flex:none;display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:.8rem;background:var(--fm-accbg);color:var(--fm-acc);font-size:.98rem}
+.fm-sym .fm-tex{overflow:visible}
 .fm-list{border:1px solid var(--fm-line);background:var(--fm-card);border-radius:1rem;overflow:hidden}
 .fm-it{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;border:0;background:none;color:var(--fm-ink);padding:.85rem 1rem}
 .fm-it+.fm-it{border-top:1px solid var(--fm-line)}
@@ -104,16 +121,19 @@ html.dark #fmRoot{--fm-ink:#e8eaee;--fm-sub:#a3acb9;--fm-mute:#6e7886;--fm-line:
 .fm-it .fm-t{flex:1;min-width:0}.fm-it .fm-t>b{display:block;font-size:.93rem;font-weight:600}.fm-it .fm-t>span{display:block;font-size:.76rem;color:var(--fm-mute);margin-top:.12rem;line-height:1.4}
 .fm-it .fm-m{font-size:.78rem;color:var(--fm-mute);flex:none}
 .fm-chev{flex:none;width:1rem;height:1rem;fill:none;stroke:var(--fm-mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fm-bar{height:3px;background:var(--fm-line);border-radius:9px;overflow:hidden;margin-top:.45rem}.fm-bar i{display:block;height:100%;background:var(--fm-acc)}
+.fm-it .fm-seg{width:auto;flex:none;margin:0}.fm-it .fm-seg i{flex:none;width:.55rem;height:.3rem}
+.fm-it .fm-pv{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fm-it .fm-pv .fm-tex{font-size:.92em;max-width:none;overflow:visible}
+.fm-strip{display:block;margin:.6rem 0 .55rem;padding:.75rem .85rem;border-radius:.8rem;background:var(--fm-soft);overflow-x:auto;font-size:.98rem;color:var(--fm-ink)}
 .fm-dots{display:inline-flex;gap:3px;vertical-align:middle}.fm-dots i{width:.34rem;height:.34rem;border-radius:50%;background:var(--fm-line)}.fm-dots i.on{background:var(--fm-acc)}
 .fm-hook{font-size:.93rem;line-height:1.7;color:var(--fm-sub);margin:0 0 1rem}
 .fm-leg{display:flex;flex-direction:column;margin-top:.7rem;border:1px solid var(--fm-line);border-radius:1rem;background:var(--fm-card);overflow:hidden}
-.fm-lg{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:left;border:0;background:none;color:var(--fm-ink);padding:.7rem .9rem;border-left:3px solid transparent}
+.fm-plate+.fm-leg{margin-top:0;border-top:0;border-radius:0 0 1.1rem 1.1rem}.fm-plate:has(+.fm-leg){border-radius:1.1rem 1.1rem 0 0}
+.fm-lg{display:flex;gap:.8rem;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--fm-ink);padding:.75rem 1rem}
 .fm-lg+.fm-lg{border-top:1px solid var(--fm-line)}
-.fm-lg .fm-lt{flex:none;min-width:3.2rem;max-width:40%;overflow-x:auto;overflow-y:hidden}
+.fm-lg .fm-lt{flex:none;min-width:3.2rem;max-width:40%;text-align:center;font-size:1.05rem;overflow-x:auto;overflow-y:hidden}
 .fm-lg .fm-ld{font-size:.82rem;line-height:1.6;color:var(--fm-sub)}
 .fm-lg.on{background:var(--fm-soft)}
-.fm-lg.sw1{border-left-color:var(--fm-c1)}.fm-lg.sw2{border-left-color:var(--fm-c2)}.fm-lg.sw3{border-left-color:var(--fm-c3)}.fm-lg.sw4{border-left-color:var(--fm-c4)}
+.fm-lg.sw1 .fm-lt{color:var(--fm-c1)}.fm-lg.sw2 .fm-lt{color:var(--fm-c2)}.fm-lg.sw3 .fm-lt{color:var(--fm-c3)}.fm-lg.sw4 .fm-lt{color:var(--fm-c4)}
 .fm-chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .fm-chip{border:1px solid var(--fm-line);background:var(--fm-card);color:var(--fm-ink);border-radius:999px;padding:.38rem .8rem;font-size:.8rem}
 .fm-chip.k{background:var(--fm-accbg);border-color:transparent;color:var(--fm-acc);font-weight:600}
@@ -140,7 +160,7 @@ body:not([data-view="view-formula"]) .fm-dock{display:none}
 .fm-fb .fm-lt{display:inline-block;vertical-align:middle;margin-right:.3rem}
 .fm-vars{display:grid;gap:.5rem}
 .fm-var{display:flex;gap:.8rem;align-items:center;font-size:.86rem;color:var(--fm-sub);line-height:1.5}
-.fm-var .fm-tex{flex:none;min-width:2.8rem;color:var(--fm-ink)}
+.fm-var .fm-tex{flex:none;min-width:3.3rem;padding:.4rem .5rem;border-radius:.6rem;background:var(--fm-accbg);text-align:center;color:var(--fm-acc)}
 .fm-note{margin:1rem 0 0;font-size:.82rem;line-height:1.6;color:var(--fm-sub);padding-top:.8rem;border-top:1px solid var(--fm-line)}
 .fm-st{display:grid;gap:.55rem;margin:.2rem 0 0;padding:0;list-style:none;counter-reset:s}
 .fm-st li{counter-increment:s;display:flex;gap:.65rem;font-size:.88rem;line-height:1.65;color:var(--fm-sub)}
@@ -158,7 +178,7 @@ body:not([data-view="view-formula"]) .fm-dock{display:none}
 .fm-tr[open] summary::after{transform:rotate(-135deg);top:1.3rem}
 .fm-tr .fm-a{padding:0 0 .9rem;font-size:.86rem;line-height:1.7;color:var(--fm-sub)}.fm-tr .fm-a b{color:var(--fm-ink)}
 .fm-mem{font-size:.92rem;line-height:1.75;margin:0}
-.fm-end{text-align:center;padding:1.6rem .8rem}.fm-end h3{font-size:1.15rem;margin:.1rem 0 .3rem;font-weight:700}.fm-end p{margin:0;font-size:.84rem;color:var(--fm-sub)}
+.fm-end{text-align:center;padding:1.7rem 1rem 1.5rem;border-radius:1.3rem}.fm-end strong{display:block;font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}.fm-end strong small{font-size:1.2rem;font-weight:600;opacity:.6}.fm-end h3{font-size:.95rem;margin:.25rem 0 0;font-weight:600}.fm-end p{margin:.9rem 0 0;font-size:.8rem;color:#a9b6cf}
 .fm-sheet-g{display:grid;gap:.5rem}
 .fm-sheet-g .fm-card{padding:.8rem .9rem;text-align:left;width:100%;color:var(--fm-ink)}.fm-sheet-g h4{font-size:.88rem;margin:0 0 .35rem;font-weight:600}.fm-sheet-g p{margin:.35rem 0 0;font-size:.78rem;color:var(--fm-sub);line-height:1.55}
 .fm-ov{position:fixed;inset:0;z-index:140;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,14,22,0);transition:background .2s}
@@ -174,6 +194,17 @@ body.fm-lock{overflow:hidden}
 `;
   function injectCss() { let s = document.getElementById('fmCss'); if (!s) { s = document.createElement('style'); s.id = 'fmCss'; document.head.appendChild(s); } s.textContent = CSS; }
 
+  // 막대 한 칸이 수식 하나, 진하기가 기억 단계
+  const seg = (fs) => '<span class="fm-seg" aria-hidden="true">' + fs.map((f) => '<i style="--o:' + (st(f.id).b / 5) + '"></i>').join('') + '</span>';
+  // 모드 그림: 무엇을 연습하는지 한눈에 보이게
+  const svg = (b) => '<svg viewBox="0 0 120 34" preserveAspectRatio="xMinYMid meet" aria-hidden="true">' + b + '</svg>';
+  const ART = {
+    cloze: svg('<path d="M2 11l12 13M14 11L2 24M24 14h11M24 21h11"/><rect class="h" x="45" y="5" width="25" height="25" rx="5" stroke-dasharray="4 4"/><path d="M79 17.5h11M84.5 12v11"/><path d="M99 11l5.5 7.5L110 11M104.5 18.5V25"/>'),
+    trend: svg('<path class="w" d="M3 3v27h66"/><path d="M8 25c16-1 22-17 52-19"/><path class="w" d="M8 8c14 1 24 14 52 17" stroke-dasharray="3 4"/><path class="h" d="M84 28V8M77 15l7-7 7 7"/><path class="w" d="M105 7v20M98 20l7 7 7-7"/>'),
+    scene: svg('<path class="w" d="M3 7h27M3 17h34M3 27h21"/><path d="M47 17h17M58 11l6 6-6 6"/><rect class="h" x="75" y="4" width="41" height="26" rx="6"/><path d="M83 13l7 8M90 13l-7 8M97 15h10M97 20h10"/>'),
+    say: svg('<path class="w" d="M4 14v6M12 10v14"/><path d="M20 13v8M28 6v22M36 11v12"/><path class="h" d="M44 3v28M52 9v16"/><path d="M60 13v8M68 7v20M76 12v10"/><path class="w" d="M84 9v16M92 14v6M100 12v10M108 15v4"/>')
+  };
+
   // ---------- 화면: 홈 ----------
   function counts() {
     const ids = F().map((f) => f.id);
@@ -181,14 +212,13 @@ body.fm-lock{overflow:hidden}
   }
   function home() {
     const c = counts();
-    let h = '<div class="fm-h"><div><h2>수식 암기</h2></div><button class="fm-link" data-a="sheet">한 장 요약</button></div>';
-    h += '<div class="fm-tiles">' + [['cloze', '빈칸 채우기', '수식 조각 맞히기'], ['trend', '방향 감각', '변수 변화에 따른 증감'], ['scene', '상황 → 수식', '쓰임새로 수식 찾기'], ['say', '말하기', '면접 답변 연습']]
-      .map((m) => '<button class="fm-tile" data-a="mode" data-m="' + m[0] + '"><b>' + m[1] + '</b><span>' + m[2] + '</span></button>').join('') + '</div>';
-    h += '<div class="fm-sum"><div><b>' + c.mast + '<small style="font-weight:500;color:var(--fm-mute)"> / ' + c.total + '</small></b><span>외운 수식</span></div><div><b>' + c.due + '</b><span>복습 대기</span></div><div><b>' + streak() + '일</b><span>연속 학습</span></div></div>';
+    let h = '<section class="fm-hero fm-plate"><div class="fm-hh"><h2>수식 암기</h2><button class="fm-link" data-a="sheet">한 장 요약</button></div>'
+      + '<div class="fm-tiles">' + [['cloze', '빈칸 채우기', '수식 조각 맞히기'], ['trend', '방향 감각', '변수 변화에 따른 증감'], ['scene', '상황 → 수식', '쓰임새로 수식 찾기'], ['say', '말하기', '면접 답변 연습']]
+        .map((m) => '<button class="fm-tile" data-a="mode" data-m="' + m[0] + '">' + ART[m[0]] + '<b>' + m[1] + '</b><span>' + m[2] + '</span></button>').join('') + '</div></section>';
+    h += '<div class="fm-sum"><p>외운 수식 <b>' + c.mast + '</b>/ ' + c.total + '<em>복습 대기 ' + c.due + ' · 연속 ' + streak() + '일</em></p>' + seg(F()) + '</div>';
     h += '<div class="fm-lb">분야</div><div class="fm-list">' + data.folders.map((fo) => {
-      const ids = F().filter((f) => f.f === fo.id).map((f) => f.id); if (!ids.length) return '';
-      const m = ids.filter(isMastered).length;
-      return '<button class="fm-it" data-a="folder" data-f="' + A(fo.id) + '"><span class="fm-t"><b>' + E(fo.name) + '</b><span>' + E(fo.desc) + '</span><div class="fm-bar"><i style="width:' + Math.round(m / ids.length * 100) + '%"></i></div></span><span class="fm-m">' + ids.length + '</span>' + CHEV + '</button>';
+      const fs = F().filter((f) => f.f === fo.id); if (!fs.length) return '';
+      return '<button class="fm-it" data-a="folder" data-f="' + A(fo.id) + '"><span class="fm-sym">' + T(fo.sym) + '</span><span class="fm-t"><b>' + E(fo.name) + '</b><span>' + E(fo.desc) + '</span></span>' + seg(fs) + CHEV + '</button>';
     }).join('') + '</div>';
     h += '<div class="fm-lb">면접</div><div class="fm-list"><button class="fm-it" data-a="iv"><span class="fm-t"><b>면접 질문 모음</b><span>수식별 질문, 답변 뼈대, 꼬리질문</span></span>' + CHEV + '</button></div>';
     root.innerHTML = h;
@@ -198,7 +228,7 @@ body.fm-lock{overflow:hidden}
   function list(p) {
     const fo = folder(p.f), fs = F().filter((f) => f.f === p.f);
     let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>' + E(fo.name) + '</h2></div></div><div class="fm-list">';
-    h += fs.map((f) => '<button class="fm-it" data-a="card" data-id="' + f.id + '" style="align-items:flex-start"><span class="fm-t"><b>' + E(f.name) + '</b><span>' + E(f.hook) + '</span><div style="margin-top:.6rem;overflow-x:auto;font-size:.92rem;color:var(--fm-ink)">' + T(build(f, { color: true })) + '</div></span>' + dots(f.id) + '</button>').join('');
+    h += fs.map((f) => '<button class="fm-it" data-a="card" data-id="' + f.id + '" style="display:block"><span class="fm-t" style="display:block"><span style="display:flex;align-items:center;justify-content:space-between;margin:0"><b style="font-size:.97rem;font-weight:700;color:var(--fm-ink)">' + E(f.name) + '</b>' + dots(f.id) + '</span><div class="fm-strip">' + T(build(f, { color: true })) + '</div><span>' + E(f.hook) + '</span></span></button>').join('');
     root.innerHTML = h + '</div>';
   }
 
@@ -206,12 +236,12 @@ body.fm-lock{overflow:hidden}
   function card(p) {
     const f = byId(p.id); if (!f) return home();
     const fo = folder(f.f), fs = F().filter((x) => x.f === f.f), i = fs.findIndex((x) => x.id === f.id);
-    const rows = [['vars', f.vars.length + '개'], ['trend', f.trends.length + '문항'], ['scope', ''], ['say', f.say.length + '단계'], ['iv', f.iv.length + '문항'], ['mem', '']];
+    const rows = [['vars', T(f.vars.map((v) => v[0]).join(',\\ '))], ['trend', E(f.trends[0].q)], ['scope', E(f.when)], ['say', f.say.map((x) => E(x[0])).join(' › ')], ['iv', E(f.iv[0].q)], ['mem', E(f.mem)]];
     let h = '<div data-page="card" data-id="' + f.id + '"><div class="fm-h"><div><p class="fm-eb">' + E(fo.name) + '</p><h2>' + E(f.name) + '</h2><div class="fm-en">' + E(f.en) + '</div></div>' + dots(f.id) + '</div>';
     h += '<p class="fm-hook">' + E(f.hook) + '</p>';
-    h += '<div class="fm-big" id="fmFormula">' + T(build(f, { color: true }), 1) + '</div><div class="fm-leg">'
+    h += '<div class="fm-big fm-plate" id="fmFormula">' + T(build(f, { color: true }), 1) + '</div><div class="fm-leg">'
       + f.pieces.map((pc) => '<button class="fm-lg sw' + pc.k.slice(1) + '" data-a="piece" data-k="' + pc.k + '"><span class="fm-lt">' + T(pc.tex) + '</span><span class="fm-ld">' + E(pc.role) + '</span></button>').join('') + '</div>';
-    h += '<div class="fm-lb">상세</div><div class="fm-list">' + rows.map((r) => '<button class="fm-it" data-a="sheet-open" data-k="' + r[0] + '"><span class="fm-t"><b>' + SHEETS[r[0]] + '</b></span>' + (r[1] ? '<span class="fm-m">' + r[1] + '</span>' : '') + CHEV + '</button>').join('') + '</div>';
+    h += '<div class="fm-lb">상세</div><div class="fm-list">' + rows.map((r) => '<button class="fm-it" data-a="sheet-open" data-k="' + r[0] + '"><span class="fm-t"><b>' + SHEETS[r[0]] + '</b><span class="fm-pv">' + r[1] + '</span></span>' + CHEV + '</button>').join('') + '</div>';
     const th = ctx.theoryId(f.th), rel = related(f);
     h += '<div class="fm-lb">연결</div><div class="fm-chips">'
       + (th ? '<button class="fm-chip k" data-a="theory" data-id="' + th + '">이론 · ' + E(f.th) + '</button>' : '')
@@ -240,7 +270,7 @@ body.fm-lock{overflow:hidden}
     ov.innerHTML = '<div class="fm-pn" role="dialog" aria-modal="true" aria-label="' + A(SHEETS[k]) + '"><div class="fm-gr"><i></i><button class="fm-x" data-a="sheet-x" aria-label="닫기">✕</button></div><div class="fm-pb"><h3>' + SHEETS[k] + '<span>' + E(f.name) + '</span></h3>' + sheetBody(f, k) + '</div></div>';
     root.appendChild(ov); document.body.classList.add('fm-lock');
     ov.addEventListener('click', (e) => { if (e.target === ov) ctx.back(); });
-    swipe(ov); paint(ov);
+    ctx.drag(ov, '.fm-pn', () => { if (pos().sheet) ctx.back(); }); paint(ov);
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('on')));
   }
   function closeSheetDom(quick) {
@@ -248,14 +278,6 @@ body.fm-lock{overflow:hidden}
     if (quick) { ov.remove(); document.body.classList.remove('fm-lock'); return; }
     ov.removeAttribute('id'); ov.classList.remove('on'); document.body.classList.remove('fm-lock'); setTimeout(() => ov.remove(), 260);
   }
-  function swipe(ov) {
-    const pn = ov.querySelector('.fm-pn'), gr = ov.querySelector('.fm-gr'); let y0 = 0, dy = 0, on = false;
-    gr.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; dy = 0; on = true; pn.style.transition = 'none'; }, { passive: true });
-    gr.addEventListener('touchmove', (e) => { if (!on) return; dy = Math.max(0, e.touches[0].clientY - y0); pn.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
-    const end = () => { if (!on) return; on = false; pn.style.transition = ''; pn.style.transform = ''; if (dy > 80) ctx.back(); };
-    gr.addEventListener('touchend', end); gr.addEventListener('touchcancel', end);
-  }
-
   // ---------- 화면: 한 장 요약 · 면접 ----------
   function sheetPage() {
     let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>한 장 요약</h2></div></div>';
@@ -326,10 +348,10 @@ body.fm-lock{overflow:hidden}
   }
   function next(ok) { finishStep(ok); sess.i++; render(); }
   const dockBtn = (dock, label, fn, cls) => { const b = document.createElement('button'); b.className = 'fm-btn full ' + (cls || ''); b.textContent = label; b.onclick = fn; dock.appendChild(b); return b; };
-  const legend = (f) => '<div class="fm-leg" style="margin-top:.8rem">' + f.pieces.map((pc) => '<div class="fm-lg sw' + pc.k.slice(1) + '"><span class="fm-lt">' + T(pc.tex) + '</span><span class="fm-ld">' + E(pc.role) + '</span></div>').join('') + '</div>';
+  const legend = (f) => '<div class="fm-leg">' + f.pieces.map((pc) => '<div class="fm-lg sw' + pc.k.slice(1) + '"><span class="fm-lt">' + T(pc.tex) + '</span><span class="fm-ld">' + E(pc.role) + '</span></div>').join('') + '</div>';
 
   function stLook(s, f, el, dock) {
-    el.innerHTML = '<p class="fm-q">' + E(f.hook) + '</p><div class="fm-big">' + T(build(f, { color: true }), 1) + '</div>' + legend(f) + '<p class="fm-note">' + E(f.mem) + '</p>';
+    el.innerHTML = '<p class="fm-q">' + E(f.hook) + '</p><div class="fm-big fm-plate">' + T(build(f, { color: true }), 1) + '</div>' + legend(f) + '<p class="fm-note" style="border:0;padding:0">' + E(f.mem) + '</p>';
     dockBtn(dock, '다음', () => next(true));
   }
   function stCloze(s, f, el, dock) {
@@ -337,7 +359,7 @@ body.fm-lock{overflow:hidden}
     let cur = 0, anyWrong = false;
     const draw = () => {
       const k = ks[cur], pc = f.pieces.find((p) => p.k === k), done = cur >= ks.length;
-      let h = '<p class="fm-q">' + (done ? '완성' : '빈칸에 들어갈 조각') + '</p><div class="fm-big">' + T(build(f, { gaps: ks, filled, active: done ? '' : k, color: true }), 1) + '</div>';
+      let h = '<p class="fm-q">' + (done ? '완성' : '빈칸에 들어갈 조각') + '</p><div class="fm-big fm-plate">' + T(build(f, { gaps: ks, filled, active: done ? '' : k, color: true }), 1) + '</div>';
       if (!done) {
         const opts = shuffle([{ t: pc.tex, ok: 1 }].concat(pc.decoys.map((d) => ({ t: d, ok: 0 }))));
         h += '<div class="fm-opts" style="margin-top:.9rem;grid-template-columns:1fr 1fr">' + opts.map((o, i) => '<button class="fm-opt' + (wrongHit[o.t] ? ' no' : '') + '" data-o="' + i + '"' + (wrongHit[o.t] ? ' disabled' : '') + '>' + T(o.t) + '</button>').join('') + '</div>';
@@ -368,14 +390,14 @@ body.fm-lock{overflow:hidden}
     el.querySelectorAll('.fm-opt').forEach((b) => { b.onclick = () => {
       if (done) return; done = true; const ok = opts[+b.dataset.i].id === f.id;
       el.querySelectorAll('.fm-opt').forEach((x) => { if (opts[+x.dataset.i].id === f.id) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
-      document.getElementById('fmFb').innerHTML = '<div class="fm-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '정답' : '오답 · 정답은 ' + E(f.name)) + '</b>' + E(f.hook) + '<div class="fm-big" style="margin-top:.7rem">' + T(build(f, { color: true }), 1) + '</div><p style="margin:.6rem 0 0">' + E(f.when) + '</p></div>';
+      document.getElementById('fmFb').innerHTML = '<div class="fm-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '정답' : '오답 · 정답은 ' + E(f.name)) + '</b>' + E(f.hook) + '<div class="fm-big fm-plate" style="margin-top:.7rem">' + T(build(f, { color: true }), 1) + '</div><p style="margin:.6rem 0 0">' + E(f.when) + '</p></div>';
       paint(el); dockBtn(dock, '다음', () => next(ok));
     }; });
   }
   function stRecall(s, f, el, dock) {
-    el.innerHTML = '<p class="fm-q">' + E(f.name) + ' — 식과 각 조각의 의미</p><p class="fm-par" style="color:var(--fm-sub)">' + E(f.hook) + '</p><div class="fm-vars" style="margin-top:.9rem">' + f.vars.map((v) => '<div class="fm-var">' + T(v[0]) + '<span>' + E(v[1]) + '</span></div>').join('') + '</div><div id="fmFb"></div>';
+    el.innerHTML = '<p class="fm-q">' + E(f.name) + '의 식과 각 조각의 의미</p><p class="fm-par" style="color:var(--fm-sub)">' + E(f.hook) + '</p><div class="fm-vars" style="margin-top:.9rem">' + f.vars.map((v) => '<div class="fm-var">' + T(v[0]) + '<span>' + E(v[1]) + '</span></div>').join('') + '</div><div id="fmFb"></div>';
     dockBtn(dock, '정답 보기', () => {
-      document.getElementById('fmFb').innerHTML = '<div class="fm-big" style="margin-top:.9rem">' + T(build(f, { color: true }), 1) + '</div>' + legend(f);
+      document.getElementById('fmFb').innerHTML = '<div class="fm-big fm-plate" style="margin-top:.9rem">' + T(build(f, { color: true }), 1) + '</div>' + legend(f);
       paint(el); dock.innerHTML = '';
       dockBtn(dock, '틀림', () => next(false), 'line'); dockBtn(dock, '맞음', () => next(true));
     });
@@ -391,7 +413,7 @@ body.fm-lock{overflow:hidden}
   function endView() {
     const tot = sess.right + sess.wrong, c = counts();
     const weak = Object.keys(sess.bad).map(byId).filter(Boolean);
-    let h = '<div class="fm-card fm-end"><h3>' + (tot ? tot + '문항 중 ' + sess.right + '개 정답' : '학습 완료') + '</h3><p>외운 수식 ' + c.mast + ' / ' + c.total + ' · 연속 ' + streak() + '일</p></div>';
+    let h = '<div class="fm-plate fm-end">' + (tot ? '<strong>' + sess.right + '<small> / ' + tot + '</small></strong><h3>정답</h3>' : '<h3>학습 완료</h3>') + '<p>외운 수식 ' + c.mast + ' / ' + c.total + ' · 연속 ' + streak() + '일</p></div>';
     if (weak.length) h += '<div class="fm-lb">다시 볼 수식</div><div class="fm-list">' + weak.map((f) => '<button class="fm-it" data-a="card" data-id="' + f.id + '"><span class="fm-t"><b>' + E(f.name) + '</b><span>' + E(f.hook) + '</span></span>' + CHEV + '</button>').join('') + '</div>';
     h += '<div class="fm-dock"><button class="fm-btn full" data-a="home">홈으로</button></div>';
     root.innerHTML = h;
