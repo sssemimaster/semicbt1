@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>DRAM 동작 원리 정리 — 메모리 반도체 | 반도체 새김</title>
-  <meta name="description" content="DRAM은 고속 데이터 접근과 대용량 저장이 필요한 컴퓨터 및 전자기기에서 필수적이다. 주로 주기억장치로 사용되며, CPU와의 빠른 데이터 전송을 통해 시스템 성능을 향상시킨다."><link rel="canonical" href="https://semicarve.com/theory/th-00391f63/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="DRAM 동작 원리 정리 — 메모리 반도체 | 반도체 새김"><meta property="og:description" content="DRAM은 고속 데이터 접근과 대용량 저장이 필요한 컴퓨터 및 전자기기에서 필수적이다. 주로 주기억장치로 사용되며, CPU와의 빠른 데이터 전송을 통해 시스템 성능을 향상시킨다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-00391f63/">
+  <meta name="description" content="트랜지스터는 커패시터를 데이터 선에 이었다 끊는 스위치이다. 스위치가 꺼져 있는 동안 커패시터는 전하를 가두지만 완벽하게 막지는 못해서, 전하는 시간이 지나며 조금씩 샌다."><link rel="canonical" href="https://semicarve.com/theory/th-00391f63/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="DRAM 동작 원리 정리 — 메모리 반도체 | 반도체 새김"><meta property="og:description" content="트랜지스터는 커패시터를 데이터 선에 이었다 끊는 스위치이다. 스위치가 꺼져 있는 동안 커패시터는 전하를 가두지만 완벽하게 막지는 못해서, 전하는 시간이 지나며 조금씩 샌다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-00391f63/">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DRAM 동작 원리", "description": "DRAM은 고속 데이터 접근과 대용량 저장이 필요한 컴퓨터 및 전자기기에서 필수적이다. 주로 주기억장치로 사용되며, CPU와의 빠른 데이터 전송을 통해 시스템 성능을 향상시킨다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-03", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-00391f63/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "DRAM 동작 원리"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DRAM 동작 원리", "description": "트랜지스터는 커패시터를 데이터 선에 이었다 끊는 스위치이다. 스위치가 꺼져 있는 동안 커패시터는 전하를 가두지만 완벽하게 막지는 못해서, 전하는 시간이 지나며 조금씩 샌다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-00391f63/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "DRAM 동작 원리"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2866,113 +2866,75 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">DRAM 동작 원리</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#DRAM동작원리</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>DRAM</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">DRAM 동작 원리</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#DRAM동작원리</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>1T1C 셀</div>
 
-<p><strong>DRAM</strong>(Dynamic Random Access Memory)은 데이터를 저장하기 위해 <strong>커패시터</strong>와 <strong>트랜지스터</strong>를 사용하는 메모리 소자이다. DRAM은 전하를 저장하여 정보를 유지하며, 주기적으로 리프레시(refresh)하지 않으면 데이터가 소실된다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🌱 등장 배경</span>DRAM의 필요성</div>
+<p><strong>DRAM</strong>(Dynamic Random Access Memory)의 셀은 트랜지스터 하나와 커패시터 하나(1T1C)로 이루어진다. 커패시터에 전하가 채워져 있으면 1, 비어 있으면 0으로 읽는다. 구조가 단순해서 셀 하나가 차지하는 면적이 작고, 같은 면적에 많은 비트를 담을 수 있다. 컴퓨터의 주기억장치가 DRAM인 것도 이 때문이다.</p>
+<p>트랜지스터는 커패시터를 데이터 선에 이었다 끊는 스위치이다. 스위치가 꺼져 있는 동안 커패시터는 전하를 가두지만 완벽하게 막지는 못해서, 전하는 시간이 지나며 조금씩 샌다. 그래서 값이 사라지기 전에 주기적으로 다시 써 넣어야 하고, 이름의 '다이내믹'도 여기서 왔다.</p>
+<figure class="dg" data-dg="dram-cell" data-cap="1T1C 셀의 쓰기와 읽기"></figure>
 
-<p>DRAM은 <strong>고속 데이터 접근</strong>과 <strong>대용량 저장</strong>이 필요한 컴퓨터 및 전자기기에서 필수적이다. 주로 <strong>주기억장치</strong>로 사용되며, CPU와의 빠른 데이터 전송을 통해 시스템 성능을 향상시킨다. 또한, 가격이 저렴하여 대량 생산이 가능하다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>DRAM 동작 원리</div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 배열</span>워드라인과 비트라인</div>
 
+<p>셀은 격자 모양으로 배열된다. 같은 행의 트랜지스터 게이트는 하나의 <strong>워드라인</strong>에 묶이고, 같은 열의 셀은 하나의 <strong>비트라인</strong>에 이어진다. 워드라인에 전압을 주면 그 행의 모든 셀이 동시에 각자의 비트라인과 연결된다.</p>
+<p>한 행이 열리면 비트라인마다 달린 센스 앰프가 그 행 전체의 값을 한꺼번에 붙잡아 둔다. 이 한 행 분량의 데이터가 외부로 나가는 단위이다. 그래서 DRAM에 접근할 때는 행을 여는 단계, 열린 행에서 필요한 열을 읽고 쓰는 단계, 행을 닫는 단계를 차례로 거친다. 같은 행 안의 데이터를 연달아 읽으면 빠르고, 행을 바꿀 때마다 시간이 더 드는 까닭이 여기에 있다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 읽기</span>전하 공유와 센스 앰프</div>
+
+<p>DRAM의 읽기는 순서가 정해져 있다.</p>
 <ol>
-<li>
-<p><strong>데이터 저장</strong>: DRAM 셀은 커패시터와 트랜지스터로 구성된다. 커패시터는 전하를 저장하고, 트랜지스터는 데이터 접근을 제어한다. 데이터가 저장될 때, 커패시터에 전하가 축적된다.</p>
-</li>
-<li>
-<p><strong>데이터 읽기</strong>: 데이터를 읽을 때, 워드라인 신호로 트랜지스터를 켜면 커패시터의 전하가 비트라인으로 퍼지면서 비트라인 전압이 아주 조금 변한다. 센스 앰프가 이 작은 변화를 증폭해 <strong>1</strong> 또는 <strong>0</strong>으로 판단한다.</p>
-</li>
-<li>
-<p><strong>데이터 쓰기</strong>: 데이터를 쓸 때는 트랜지스터를 켜고 비트라인 전압으로 커패시터를 충전(1)하거나 방전(0)시킨다.</p>
-</li>
-<li>
-<p><strong>리프레시</strong>: DRAM은 저장된 데이터의 전하가 자연스럽게 소실되기 때문에, 정기적으로 모든 셀을 읽고 다시 써서 전하를 재충전해야 한다. 이 과정이 없으면 데이터가 유실된다.</p>
-</li>
+<li><strong>프리차지</strong>: 읽기 전에 비트라인을 전원 전압의 절반으로 맞춰 둔다.</li>
+<li><strong>행 열기</strong>: 워드라인을 올려 트랜지스터를 켠다. 셀 커패시터와 비트라인이 이어지면서 전하를 나눠 갖는다.</li>
+<li><strong>증폭</strong>: 비트라인 전압이 절반 값에서 아주 조금 오르거나 내린다. 센스 앰프가 이 작은 차이를 끝까지 키워 전원 전압 또는 0 V로 만든다.</li>
+<li><strong>복원</strong>: 증폭된 전압이 켜져 있는 트랜지스터를 거쳐 셀로 되돌아가, 셀의 값이 원래대로 채워진다.</li>
 </ol>
-<figure class="dg" data-dg="dram-cell" data-cap="DRAM 셀에서 워드라인과 비트라인 전압이 바뀌며 값을 쓰고 읽는 과정"></figure>
+<p>비트라인을 절반으로 맞춰 두는 이유는 센스 앰프가 '절반보다 높은가, 낮은가'만 보면 되도록 하기 위해서이다. 기준이 있으면 1과 0이 서로 반대 방향의 신호를 내므로 구분이 쉽다.</p>
+<p>전압 변화가 작은 까닭은 비트라인이 셀 하나보다 훨씬 크기 때문이다. 비트라인에는 많은 셀이 붙어 있고 길이도 길어서 전기를 담는 용량이 셀 커패시터보다 크다. 작은 커패시터의 전하를 큰 비트라인에 풀어 놓으니 전압이 조금밖에 달라지지 않는다. 이 과정에서 셀에 있던 전하는 비트라인으로 흩어져 원래 값이 사라지므로, 읽기가 곧 셀을 망가뜨리는 동작(파괴 읽기)이 되고 복원 단계가 반드시 따라붙는다.</p>
+<figure class="dg" data-dg="dram-sense" data-cap="읽기 동안 비트라인 전압이 변하는 과정"></figure>
 
-<div class="custom-highlight-box">[면접 팁] DRAM의 리프레시 주기와 동작 원리를 명확히 이해하고 설명할 수 있어야 한다.</div>
+<details class="th-toggle"><summary>전압 변화의 크기</summary><div class="th-tg-body">셀이 1을 저장했다면 전하 공유 뒤 비트라인 전압은 $V_{BL}=\dfrac{C_S V_{DD}+C_{BL}V_{DD}/2}{C_S+C_{BL}}$ 이고, 처음 값 $V_{DD}/2$ 에서 벗어난 크기는 $\Delta V=\dfrac{V_{DD}}{2}\cdot\dfrac{C_S}{C_S+C_{BL}}$ 이다. 0을 저장했다면 같은 크기만큼 내려간다. 비트라인 용량 $C_{BL}$ 이 셀 용량 $C_S$ 보다 클수록 $\Delta V$ 가 작아져 센스 앰프가 구분하기 어렵다.</div></details>
 
-<div class="custom-badge-heading"><span class="custom-badge">🔬 메커니즘</span>DRAM 동작의 세부 메커니즘</div>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="강의 자료에서는 비트라인에 생기는 전압 차이가 대략 250 mV 안팎이라고 예로 든다. 셀 용량이 비트라인 용량보다 훨씬 작기 때문에 이 정도로 작다.">신호의 크기</button></p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 커패시터</span>셀 용량의 확보</div>
 
-<ol>
-<li>
-<p><strong>데이터 저장 과정</strong>: DRAM 셀에서 커패시터는 전하를 저장하여 정보를 표현한다. 트랜지스터는 평소에는 꺼져 있어 커패시터의 전하를 가두고 있다가, 워드라인 신호를 받으면 켜져서 셀을 비트라인과 연결해 읽거나 쓸 수 있게 한다.</p>
-</li>
-<li>
-<p><strong>데이터 읽기 과정</strong>: 트랜지스터가 켜지면 커패시터의 전하가 <strong>비트라인</strong>(Bitline)으로 퍼지고(전하 공유), 센스 앰프가 그 미세한 전압 변화를 증폭해 <strong>1</strong> 또는 <strong>0</strong>으로 판단한다. 읽는 동안 셀의 전하가 변하므로(파괴 읽기) 증폭된 값을 셀에 다시 써 넣어 복원한다.</p>
-</li>
-<li>
-<p><strong>데이터 쓰기 과정</strong>: 비트라인에 원하는 전압을 걸어 커패시터를 충전하거나 방전시킨다. 충전 시간이 충분해야 전하량이 목표값에 도달한다. </p>
-</li>
-<li>
-<p><strong>리프레시 과정</strong>: DRAM은 주기적으로 모든 셀을 읽고 다시 써서 전하를 재충전해야 한다. 이 과정이 없으면 데이터가 소실된다.</p>
-</li>
-</ol>
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>DRAM 동작에 영향을 미치는 변수</div>
+<p>읽기 신호의 크기는 셀 커패시터의 용량에 비례한다. 셀이 작아져도 용량을 일정 수준 이상 지켜야 하는 이유이다. 용량이 작아지면 센스 앰프가 구분할 신호가 줄고, 같은 누설에도 값이 더 빨리 사라진다.</p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="특허 문헌에서는 DRAM 셀 커패시터 용량을 대략 10~25 fF(펨토패럿) 수준으로 서술한다. 세대에 따라 값은 조금씩 다르다.">셀 용량의 크기</button></p>
+<p>커패시터의 용량은 전극의 면적과 유전체의 유전율에 비례하고 유전체의 두께에 반비례한다. 그래서 면적이 줄어드는 만큼 세 방향에서 보충해 왔다. 전극을 입체로 키우고, 유전체를 얇게 만들고, 유전율이 높은 물질을 쓰는 것이다.</p>
+<p>전극을 입체로 키우는 방법은 두 갈래로 갈렸다. <strong>트렌치 커패시터</strong>는 실리콘 기판에 깊은 구멍을 파고 그 벽면을 전극으로 쓴다. <strong>스택 커패시터</strong>는 반대로 트랜지스터와 비트라인 위에 높은 원통을 세운다. 트렌치 방식은 IBM, 인피니언, 큐몬다 같은 곳이 썼고, 지금 대량 생산되는 DRAM은 스택 방식이 주류이다.</p>
+<figure class="dg" data-dg="dram-cap" data-cap="트렌치와 스택 커패시터, 그리고 높아질 때의 문제"></figure>
 
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>변수</th>
-<th>결과</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>전하의 크기</td>
-<td>커패시터의 전하 저장 능력에 영향</td>
-</tr>
-<tr>
-<td>리프레시 주기</td>
-<td>데이터 유실 가능성에 영향</td>
-</tr>
-<tr>
-<td>트랜지스터의 저항</td>
-<td>데이터 접근 속도에 영향</td>
-</tr>
-<tr>
-<td>온도</td>
-<td>전하 소실 속도에 영향</td>
-</tr>
-</tbody>
-</table></div>
-<div class="custom-highlight-box">[실무 코멘트] DRAM의 전하 소실 속도는 온도와 밀접한 관계가 있으므로, 온도 관리가 중요하다.</div>
+<p>스택 방식은 원통을 높이 세울수록 용량이 커진다. 대신 폭에 비해 너무 높아지면 원통이 휘거나 이웃과 달라붙기 쉽고, 구멍을 파고 막을 입히는 것도 어려워진다.</p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="특허 문헌에서는 원통형 커패시터의 종횡비를 보통 20~30, 높이를 약 1.5~2 μm 수준으로 서술하고, 높아질수록 기계적으로 약해지는 점을 문제로 든다.">원통 커패시터의 치수</button></p>
+<p>유전체는 얇아지면 전자가 직접 통과해 새므로 두께만 줄일 수는 없다. 그래서 전극 사이에 유전율이 높은 산화물 박막을 넣은 금속-절연체-금속(MIM) 구조를 쓴다. 특허 문헌에서는 DRAM 커패시터 유전체의 유전율이 40보다 큰 것이 바람직하다고 서술한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 누설</span>전하가 새는 길</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 수식</span>DRAM의 전하 저장량</div>
+<p>저장된 전하는 여러 길로 샌다. 가장 큰 몫은 커패시터에 이어진 트랜지스터의 접합 쪽이다. 트랜지스터가 꺼져 있어도 접합 부근에서 전하가 기판으로 빠지고, 채널로도 조금씩 흐른다(서브스레숄드 누설). 게이트와 접합이 겹친 곳에서는 전기장이 세서 전자가 밴드 사이를 터널링해 빠지는 GIDL이 생긴다. 커패시터 유전체를 직접 통과하는 누설도 있다.</p>
+<p>셀 트랜지스터는 채널 길이를 확보하려고 게이트를 실리콘 안으로 파묻는 구조(리세스 채널, 매몰 워드라인)로 발전했다. 이 구조에서도 드레인 쪽의 GIDL이 대기 중 전하 손실의 주된 원인으로 꼽힌다.</p>
+<p>누설을 줄이려고 채널 도핑을 높이면 접합의 전기장이 커져 접합 누설이 늘기 쉽다. 그래서 셀 트랜지스터는 서브스레숄드 누설을 줄이는 쪽과 접합 누설을 줄이는 쪽이 서로 부딪히는 균형 위에서 설계된다.</p>
+<p>누설은 온도가 오를수록 빠르게 늘어 데이터가 버티는 시간(리텐션)이 짧아진다. 그래서 고온에서는 더 자주 다시 써야 한다.</p>
+<figure class="dg" data-dg="dram-leak" data-cap="누설 경로와 온도에 따른 갱신 주기"></figure>
 
-<p>전하 저장량은 다음과 같이 표현할 수 있다:</p>
-<p>$$ Q = C \cdot V $$</p>
-<ul>
-<li>$Q$: 저장된 전하량 (Coulombs)</li>
-<li>$C$: 커패시터의 용량 (Farads)</li>
-<li>$V$: 커패시터의 전압 (Volts)</li>
-</ul>
-<p>이 수식은 커패시터의 용량과 전압이 전하 저장량에 미치는 영향을 나타낸다. DRAM 셀의 성능을 최적화하기 위해서는 커패시터의 용량과 전압을 적절히 설정해야 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚖️ 장단점</span>DRAM의 장단점</div>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="DDR4 데이터시트 기준으로 모든 행을 한 번씩 갱신하는 주기는 85 ℃ 이하에서 64 ms, 85~95 ℃에서 32 ms, 95~105 ℃에서 16 ms로 짧아진다. 64 ms 동안 8192번에 나눠 갱신하면 약 7.8 μs마다 한 번 갱신하는 셈이다.">온도별 갱신 주기</button></p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 셀 면적</span>6F²와 그 다음</div>
 
-<p><strong>장점</strong>:
-- <strong>고속 데이터 접근</strong>: DRAM은 빠른 읽기/쓰기 속도로 시스템 성능을 향상시킨다.
-- <strong>대용량 저장</strong>: 상대적으로 저렴한 가격으로 대량 생산이 가능하여 대용량 메모리 솔루션을 제공한다.</p>
-<p><strong>단점</strong>:
-- <strong>전력 소모</strong>: 리프레시 과정으로 인해 지속적인 전력 소모가 발생한다.
-- <strong>휘발성</strong>: 전원이 꺼지면 데이터가 사라지며, 전원이 켜져 있어도 전하가 새므로 주기적인 리프레시가 필요하다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>DRAM에서의 문제와 해결 방향</div>
+<p>DRAM 셀 면적은 최소 선폭 F의 제곱을 단위로 센다. 과거에는 셀 하나가 8F²였고, 지금은 6F² 구조가 10년 넘게 쓰이고 있다. 6F²로 줄이려면 비트라인의 배치도 바꿔야 했다. 이웃한 두 비트라인이 한 쌍으로 센스 앰프에 들어가는 접힌 구조는 두 선이 같은 잡음을 받아 상쇄되므로 잡음에 강하지만 셀을 촘촘히 놓기 어렵다. 열린 구조는 촘촘하게 놓을 수 있지만 잡음 대책이 더 필요하다.</p>
+<p>6F² 다음 단계는 4F²이다. 셀의 면적을 3분의 1 줄일 수 있지만 트랜지스터를 수직으로 세워야 한다. 삼성과 SK하이닉스는 수직 채널 또는 수직 게이트 구조로 4F²를 추진하고, 마이크론은 이득 대비 복잡도와 비용이 크다며 건너뛰겠다고 알려졌다. 이 뒤에는 3D NAND처럼 셀을 층층이 쌓는 3D DRAM이 연구 단계에서 논의된다.</p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="6F²는 가로 3F, 세로 2F를 차지하는 배치이다. 4F²는 6F²보다 면적이 약 33% 작다. 다만 면적이 줄어도 커패시터와 센스 앰프가 따라가야 의미가 있다.">세대별 셀 면적</button></p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 오류</span>로우 해머</div>
 
-<ul>
-<li><strong>온도 관리</strong>: 높은 온도에서 전하 소실 속도가 증가한다. 따라서 <strong>냉각 시스템</strong>을 통해 온도를 조절하는 것이 중요하다.</li>
-<li><strong>리프레시 주기 최적화</strong>: 리프레시 주기를 최적화하여 전력 소모를 줄이고 성능을 향상시킬 수 있다. 온도에 따라 리프레시 주기를 조절하는 방식을 활용하는 방향이 있다.</li>
-<li><strong>트랜지스터 성능</strong>: 트랜지스터의 저항이 높으면 데이터 접근 속도가 느려진다. <strong>고성능 트랜지스터</strong>로 교체하거나 구조를 개선하는 방법이 있다.</li>
-</ul>
-<div class="custom-highlight-box">[면접 팁] DRAM의 장단점과 실무에서의 문제 해결 방안을 명확히 이해하고 설명할 수 있어야 한다.</div>
+<p>같은 행을 짧은 시간에 반복해서 열고 닫으면 이웃한 행의 셀 값이 뒤집히는 현상이 보고되었다. 행을 열 때마다 워드라인 전압이 흔들리며 이웃 셀의 전하가 조금씩 빠지기 때문으로 설명된다. 셀이 가까워질수록 쉽게 일어나서, 초기 연구에서는 시험한 DRAM 칩의 대부분에서 재현되었다. 이를 이용해 메모리 보호를 우회하는 공격도 시연되었고, 최근 DRAM 규격에는 이를 막는 갱신 기능이 들어간다.</p>
+<div class="custom-highlight-box">[면접 팁] DRAM 읽기를 설명할 때는 '프리차지 → 전하 공유 → 센스 앰프 증폭 → 복원' 순서를 말하고, 신호가 작은 이유를 '셀 용량이 비트라인 용량보다 훨씬 작기 때문'으로 연결하면 원리를 이해했다는 인상을 준다.</div>
+
+<div class="custom-highlight-box">[흔한 오해] 리프레시는 읽기 뒤의 복원과 다른 동작이다. 복원은 읽은 행에만 일어나고, 리프레시는 읽지 않은 행까지 포함해 모든 행을 정해진 주기마다 돌아가며 다시 쓰는 것이다.</div>
+
+<div class="custom-highlight-box">[실무 코멘트] 현장에서 DRAM 성능을 말할 때는 용량과 속도 못지않게 리텐션과 신뢰성이 중요하다. 셀이 작아질수록 용량과 누설이 함께 나빠져서 공정 개발의 대부분이 이 두 가지를 지키는 데 쓰인다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li><strong>DRAM의 기본 구조</strong>: 커패시터와 트랜지스터로 구성</li>
-<li><strong>리프레시 필요성</strong>: 데이터 유실 방지를 위한 주기적 리프레시</li>
-<li><strong>온도 영향</strong>: 전하 소실 속도에 미치는 영향</li>
-<li><strong>전력 소모</strong>: 리프레시로 인한 지속적인 전력 소비</li>
-<li><strong>고속 데이터 접근</strong>: 시스템 성능 향상에 기여</li>
+<li>1T1C 셀: 커패시터의 전하 유무가 0과 1이다. 전하가 새므로 주기적으로 다시 써야 한다.</li>
+<li>읽기 순서: 프리차지(비트라인 절반) → 워드라인 켜기 → 전하 공유 → 센스 앰프 증폭 → 복원. 읽기는 셀의 값을 지우는 파괴 읽기이다.</li>
+<li>신호가 작은 이유는 셀 용량이 비트라인 용량보다 훨씬 작기 때문이다.</li>
+<li>커패시터는 면적을 입체로 키우고(트렌치, 스택), 유전율이 높은 물질을 써서 용량을 지킨다. 지금은 스택이 주류이다.</li>
+<li>누설의 주역은 접합 누설과 GIDL이고 온도가 오르면 갱신 주기가 짧아진다.</li>
+<li>셀 면적은 8F²에서 6F²로 왔고, 다음 후보는 수직 트랜지스터를 쓰는 4F²이다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-2db3a428/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">3D NAND 적층 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-70ee80b0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">리프레시 동작</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-f9ac60c0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">SRAM 셀 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-c78add93/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">NAND 플래시 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
