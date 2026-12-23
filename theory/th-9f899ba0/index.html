@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RC 지연", "description": "배선도 전선이어서 저항(R)이 있고, 이웃한 도체와 마주 보면서 정전용량(C)이 생긴다. 신호가 배선을 지나가려면 저항을 거쳐 이 정전용량을 충전해야 하므로 시간이 걸린다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f899ba0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "RC 지연"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RC 지연", "description": "배선도 전선이어서 저항(R)이 있고, 이웃한 도체와 마주 보면서 정전용량(C)이 생긴다. 신호가 배선을 지나가려면 저항을 거쳐 이 정전용량을 충전해야 하므로 시간이 걸린다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f899ba0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "RC 지연"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2874,6 +2874,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">지연은 대략 $\tau \propto R \times C$이다. 길이 $L$, 폭 $W$, 두께 $t$의 배선 저항은 $R = \rho L / (W t)$이고, 배선 사이 간격이 $S$일 때 옆 배선과의 정전용량은 대략 $C \propto \varepsilon \, t L / S$이다. 두 값이 모두 $L$에 비례하므로 $\tau \propto \rho \varepsilon L^2$ 꼴이 된다.</div></details>
 
+<div class="custom-highlight-box">[흔한 오해] 저항만 낮추면 RC 지연이 해결되는 것은 아니다. 구리로 저항을 낮추어도 배선 간격이 좁아지면 정전용량이 늘어나므로 low-k를 함께 써야 한다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 원인</span>저항과 정전용량</div>
 
 <p><strong>저항</strong>은 배선의 단면적이 작을수록, 길이가 길수록, 재료의 비저항이 클수록 커진다. 선폭과 두께가 줄면 같은 전류가 훨씬 좁은 길을 지나게 되므로 저항이 빠르게 올라간다.</p>
@@ -2910,8 +2912,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>구조와 설계</strong>: 긴 배선은 두껍고 넓은 위쪽 금속층에 배치하고 필요하면 리피터를 넣는다. 짧은 국소 배선은 아래쪽의 촘촘한 층에 둔다.</li>
 </ul>
 <div class="custom-highlight-box">[면접 팁] 'R은 구리와 얇은 배리어, C는 low-k와 에어갭'으로 R과 C를 나누어 답한 뒤, 긴 배선은 길이의 제곱에 비례하므로 층 배치와 리피터로 푼다고 이어 말하면 깔끔하다.</div>
-
-<div class="custom-highlight-box">[흔한 오해] 저항만 낮추면 RC 지연이 해결되는 것은 아니다. 구리로 저항을 낮추어도 배선 간격이 좁아지면 정전용량이 늘어나므로 low-k를 함께 써야 한다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 

@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Low-k 절연막", "description": "배선 사이의 절연막은 이웃한 두 배선이 마주 보는 커패시터의 유전체이다. 이 커패시터의 정전용량은 절연막의 비유전율 k에 비례한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-5ecb8601/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "Low-k 절연막"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Low-k 절연막", "description": "배선 사이의 절연막은 이웃한 두 배선이 마주 보는 커패시터의 유전체이다. 이 커패시터의 정전용량은 절연막의 비유전율 k에 비례한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-5ecb8601/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "Low-k 절연막"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2898,6 +2898,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="lowk-tradeoff" data-cap="기공률에 따른 유전율과 기계적 강도, 쓸 수 있는 한계"></figure>
 
 <p>그래서 같은 기공률에서 강도를 높인 재료, 기공을 작고 고르게 만든 재료, 막 뼈대의 결합 구조를 단단하게 한 재료가 연구된다.</p>
+<div class="custom-highlight-box">[흔한 오해] k가 낮을수록 무조건 좋은 것은 아니다. 기공이 많을수록 막이 약해지고 수분과 구리 이온이 스며들기 쉬워서, 실제 공정은 k와 강도·신뢰성 사이의 균형점을 고른다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 집적 공정</span>Low-k를 쓸 때 생기는 문제</div>
 
 <p><strong>플라즈마 손상</strong>: 다공성 SiOCH는 식각과 감광막 제거(애싱) 플라즈마에 약하다. 기공 벽을 덮고 있던 메틸기가 플라즈마의 라디칼과 이온, 자외선에 의해 떨어져 나가 탄소가 고갈되고, 그 자리가 공기 중의 수분을 흡수하는 곳이 된다. 물은 유전율이 매우 커서 손상된 층의 k가 올라간다.</p>
@@ -2911,13 +2913,11 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 에어갭</span>배선 사이를 비우는 방법</div>
 
 <p>에어갭은 같은 층의 인접한 배선 사이 절연막 일부를 비워 공기로 남기는 구조이다. 가장 촘촘하고 종횡비가 높아 옆 배선 사이의 용량이 큰 층에 선택적으로 만든다. 문제는 위층의 비아를 식각할 때 에어갭의 윗부분을 뚫어 버릴 수 있다는 점이다. 비아 식각에 잘 견디는 절연막을 에어갭 위에 덮어서 식각이 멈추게 하는 방식으로 풀어낸다. 인텔은 2014년에 14 nm 공정에 에어갭을 쓴다고 밝혔다.</p>
+<div class="custom-highlight-box">[면접 팁] low-k는 '유전율이 낮은 절연막'으로 끝내지 말고, 낮추는 방법(결합 바꾸기, 기공, 에어갭)과 대가(기계적 강도, 플라즈마 손상, 구리 확산 문제)를 함께 말하면 이해도가 드러난다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>유전율의 측정</div>
 
 <p>유전율은 금속-절연체-금속(MIM) 구조에서 정전용량을 재서 구한다. 막 두께와 전극 면적을 알면 측정한 정전용량으로 k를 계산할 수 있다. 다공성 막은 수분을 흡수하면 값이 달라지므로 측정 전 건조 같은 시료 처리와 측정 환경을 같게 맞춰야 한다.</p>
-<div class="custom-highlight-box">[면접 팁] low-k는 '유전율이 낮은 절연막'으로 끝내지 말고, 낮추는 방법(결합 바꾸기, 기공, 에어갭)과 대가(기계적 강도, 플라즈마 손상, 구리 확산 문제)를 함께 말하면 이해도가 드러난다.</div>
-
-<div class="custom-highlight-box">[흔한 오해] k가 낮을수록 무조건 좋은 것은 아니다. 기공이 많을수록 막이 약해지고 수분과 구리 이온이 스며들기 쉬워서, 실제 공정은 k와 강도·신뢰성 사이의 균형점을 고른다.</div>
-
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>

@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "3D NAND 적층 구조", "description": "평면 NAND는 셀을 작게 만들어 용량을 늘렸다. 그런데 셀이 작아지고 서로 가까워질수록 한 셀에 갇힌 전하가 이웃 셀의 문턱 전압을 흔드는 간섭이 커졌고, 한 상태를 구분하는 전자의 수도 수십 개 수준까지 줄었…", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-2db3a428/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "3D NAND 적층 구조"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "3D NAND 적층 구조", "description": "평면 NAND는 셀을 작게 만들어 용량을 늘렸다. 그런데 셀이 작아지고 서로 가까워질수록 한 셀에 갇힌 전하가 이웃 셀의 문턱 전압을 흔드는 간섭이 커졌고, 한 상태를 구분하는 전자의 수도 수십 개 수준까지 줄었…", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-2db3a428/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "3D NAND 적층 구조"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2870,6 +2870,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p>평면 NAND는 셀을 작게 만들어 용량을 늘렸다. 그런데 셀이 작아지고 서로 가까워질수록 한 셀에 갇힌 전하가 이웃 셀의 문턱 전압을 흔드는 간섭이 커졌고, 한 상태를 구분하는 전자의 수도 수십 개 수준까지 줄었다. 패턴을 새기는 포토 공정도 더 이상 쉽게 따라가지 못했다. 가로 방향으로 더 줄이기가 한계에 이르자 셀을 위로 쌓는 길이 열렸다.</p>
 <p>삼성전자는 2013년에 24단을 쌓은 128 Gb 3D V-NAND를 양산했다고 발표했고, 이듬해에는 32단 3비트 제품을 내놓았다. 이때부터 3D NAND가 주류가 되었다.</p>
+<div class="custom-highlight-box">[흔한 오해] 3D NAND는 칩을 여러 장 쌓아 붙인 것이 아니다. 한 장의 웨이퍼 위에서 셀 층을 한꺼번에 쌓고 구멍을 한꺼번에 뚫는다. 칩을 쌓는 것은 HBM이나 패키징 단계의 적층이다. 또 3D NAND의 셀이 모두 플로팅 게이트인 것도 아니다. 주류는 전하 트랩이다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>수직 채널 셀</div>
 
 <p>3D NAND의 셀은 평면 트랜지스터를 90도 세워 둔 모양이다. 게이트 역할을 하는 워드라인 층이 수평으로 겹겹이 쌓여 있고, 이 층들을 수직으로 관통하는 구멍(채널 홀)이 뚫려 있다. 구멍 안쪽 벽에는 바깥쪽부터 블로킹 산화막, 전하를 가두는 질화막, 터널 산화막이 입혀지고, 한가운데에는 실리콘 채널이 지나간다. 구멍과 워드라인 층이 만나는 자리가 셀 하나가 된다. 그래서 층이 늘어나는 만큼 같은 면적에서 셀이 늘어난다.</p>
@@ -2893,6 +2895,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>가장 어려운 곳은 채널 홀 식각이다. 지름은 100 nm 안팎인데 깊이는 수 μm 이상에 이르러, 종횡비가 50을 넘는 구멍을 위에서 아래까지 곧고 일정한 굵기로 뚫어야 한다. 구멍이 중간에서 불룩해지거나(보잉) 비틀어지면 셀 크기가 달라져 특성이 흔들린다.</p>
 <p>계단 쪽에서는 층마다 깊이가 다른 접점 구멍을 함께 뚫어야 하고, 층 수가 늘면 마스크와 식각 횟수도 늘어난다. 또 서로 응력이 다른 막을 수백 겹 쌓으므로 웨이퍼가 휘어서 이후 공정의 정렬과 균일도가 나빠진다. 쌓는 높이가 올라갈수록 이 문제가 커진다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="채널 홀 식각은 깊이와 폭의 비가 50:1을 넘는 구멍을 수십억 개 뚫는 일로 소개된다. 웨이퍼 휨은 막의 응력에 두께를 곱하고 기판 두께의 제곱으로 나눈 값에 비례한다고 특허에서 서술한다.">구멍의 종횡비</button></p>
+<div class="custom-highlight-box">[면접 팁] 3D NAND의 핵심은 '한 번에 쌓고 한 번에 뚫는다'는 점이다. 면접에서는 장점(같은 면적에 용량 증가, 셀을 크게 쓸 수 있음)과 함께 단수가 늘수록 식각의 종횡비, 웨이퍼 휨, 채널 전류가 문제가 된다는 점까지 한 묶음으로 말하면 균형이 맞는다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 단수 확대</span>나눠 쌓고, 회로를 옮기기</div>
 
 <p>층을 더 올리려는 방법은 두 가지이다.</p>
@@ -2906,10 +2910,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>채널은 구멍 안쪽 벽에 증착한 폴리실리콘이라 결정립 경계가 많다. 전자는 결정립 경계에서 잘 흩어져서 이동도가 단결정 실리콘보다 훨씬 낮고, 층이 늘어 스트링이 길어질수록 읽을 때 흐르는 전류가 줄어든다. 전류가 작으면 읽기 여유가 줄어서 단수를 늘리는 데 걸림돌이 된다. 채널을 얇게 하거나 결정립을 키우는 연구가 이어지고, 단결정 실리콘을 에피택셜로 키운 채널도 제안되었다.</p>
 <p>워드라인은 층이 얇아지면서 저항이 커지고, 이웃 층과의 용량도 커져 RC 지연이 늘어난다. 텅스텐보다 저항이 낮은 금속(몰리브덴 등)을 쓰려는 시도가 거론된다.</p>
 <p>지우기도 평면과 다르다. 평면에서는 기판에 높은 전압을 걸어 지웠지만, 3D NAND는 채널이 수직으로 길고 기판과 이어진 길이 가늘다. 그래서 채널 끝의 선택 트랜지스터 근처에서 GIDL로 정공을 만들어 채널에 공급하는 방식이 알려져 있다.</p>
-<div class="custom-highlight-box">[면접 팁] 3D NAND의 핵심은 '한 번에 쌓고 한 번에 뚫는다'는 점이다. 면접에서는 장점(같은 면적에 용량 증가, 셀을 크게 쓸 수 있음)과 함께 단수가 늘수록 식각의 종횡비, 웨이퍼 휨, 채널 전류가 문제가 된다는 점까지 한 묶음으로 말하면 균형이 맞는다.</div>
-
-<div class="custom-highlight-box">[흔한 오해] 3D NAND는 칩을 여러 장 쌓아 붙인 것이 아니다. 한 장의 웨이퍼 위에서 셀 층을 한꺼번에 쌓고 구멍을 한꺼번에 뚫는다. 칩을 쌓는 것은 HBM이나 패키징 단계의 적층이다. 또 3D NAND의 셀이 모두 플로팅 게이트인 것도 아니다. 주류는 전하 트랩이다.</div>
-
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>

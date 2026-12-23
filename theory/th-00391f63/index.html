@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DRAM 동작 원리", "description": "트랜지스터는 커패시터를 데이터 선에 이었다 끊는 스위치이다. 스위치가 꺼져 있는 동안 커패시터는 전하를 가두지만 완벽하게 막지는 못해서, 전하는 시간이 지나며 조금씩 샌다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-00391f63/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "DRAM 동작 원리"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DRAM 동작 원리", "description": "트랜지스터는 커패시터를 데이터 선에 이었다 끊는 스위치이다. 스위치가 꺼져 있는 동안 커패시터는 전하를 가두지만 완벽하게 막지는 못해서, 전하는 시간이 지나며 조금씩 샌다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-00391f63/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "DRAM 동작 원리"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2892,6 +2892,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>전압 변화의 크기</summary><div class="th-tg-body">셀이 1을 저장했다면 전하 공유 뒤 비트라인 전압은 $V_{BL}=\dfrac{C_S V_{DD}+C_{BL}V_{DD}/2}{C_S+C_{BL}}$ 이고, 처음 값 $V_{DD}/2$ 에서 벗어난 크기는 $\Delta V=\dfrac{V_{DD}}{2}\cdot\dfrac{C_S}{C_S+C_{BL}}$ 이다. 0을 저장했다면 같은 크기만큼 내려간다. 비트라인 용량 $C_{BL}$ 이 셀 용량 $C_S$ 보다 클수록 $\Delta V$ 가 작아져 센스 앰프가 구분하기 어렵다.</div></details>
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="강의 자료에서는 비트라인에 생기는 전압 차이가 대략 250 mV 안팎이라고 예로 든다. 셀 용량이 비트라인 용량보다 훨씬 작기 때문에 이 정도로 작다.">신호의 크기</button></p>
+<div class="custom-highlight-box">[면접 팁] DRAM 읽기를 설명할 때는 '프리차지 → 전하 공유 → 센스 앰프 증폭 → 복원' 순서를 말하고, 신호가 작은 이유를 '셀 용량이 비트라인 용량보다 훨씬 작기 때문'으로 연결하면 원리를 이해했다는 인상을 준다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 커패시터</span>셀 용량의 확보</div>
 
 <p>읽기 신호의 크기는 셀 커패시터의 용량에 비례한다. 셀이 작아져도 용량을 일정 수준 이상 지켜야 하는 이유이다. 용량이 작아지면 센스 앰프가 구분할 신호가 줄고, 같은 누설에도 값이 더 빨리 사라진다.</p>
@@ -2912,20 +2914,18 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="dram-leak" data-cap="누설 경로와 온도에 따른 갱신 주기"></figure>
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="DDR4 데이터시트 기준으로 모든 행을 한 번씩 갱신하는 주기는 85 ℃ 이하에서 64 ms, 85~95 ℃에서 32 ms, 95~105 ℃에서 16 ms로 짧아진다. 64 ms 동안 8192번에 나눠 갱신하면 약 7.8 μs마다 한 번 갱신하는 셈이다.">온도별 갱신 주기</button></p>
+<div class="custom-highlight-box">[흔한 오해] 리프레시는 읽기 뒤의 복원과 다른 동작이다. 복원은 읽은 행에만 일어나고, 리프레시는 읽지 않은 행까지 포함해 모든 행을 정해진 주기마다 돌아가며 다시 쓰는 것이다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 셀 면적</span>6F²와 그 다음</div>
 
 <p>DRAM 셀 면적은 최소 선폭 F의 제곱을 단위로 센다. 과거에는 셀 하나가 8F²였고, 지금은 6F² 구조가 10년 넘게 쓰이고 있다. 6F²로 줄이려면 비트라인의 배치도 바꿔야 했다. 이웃한 두 비트라인이 한 쌍으로 센스 앰프에 들어가는 접힌 구조는 두 선이 같은 잡음을 받아 상쇄되므로 잡음에 강하지만 셀을 촘촘히 놓기 어렵다. 열린 구조는 촘촘하게 놓을 수 있지만 잡음 대책이 더 필요하다.</p>
 <p>6F² 다음 단계는 4F²이다. 셀의 면적을 3분의 1 줄일 수 있지만 트랜지스터를 수직으로 세워야 한다. 삼성과 SK하이닉스는 수직 채널 또는 수직 게이트 구조로 4F²를 추진하고, 마이크론은 이득 대비 복잡도와 비용이 크다며 건너뛰겠다고 알려졌다. 이 뒤에는 3D NAND처럼 셀을 층층이 쌓는 3D DRAM이 연구 단계에서 논의된다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="6F²는 가로 3F, 세로 2F를 차지하는 배치이다. 4F²는 6F²보다 면적이 약 33% 작다. 다만 면적이 줄어도 커패시터와 센스 앰프가 따라가야 의미가 있다.">세대별 셀 면적</button></p>
+<div class="custom-highlight-box">[실무 코멘트] 현장에서 DRAM 성능을 말할 때는 용량과 속도 못지않게 리텐션과 신뢰성이 중요하다. 셀이 작아질수록 용량과 누설이 함께 나빠져서 공정 개발의 대부분이 이 두 가지를 지키는 데 쓰인다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 오류</span>로우 해머</div>
 
 <p>같은 행을 짧은 시간에 반복해서 열고 닫으면 이웃한 행의 셀 값이 뒤집히는 현상이 보고되었다. 행을 열 때마다 워드라인 전압이 흔들리며 이웃 셀의 전하가 조금씩 빠지기 때문으로 설명된다. 셀이 가까워질수록 쉽게 일어나서, 초기 연구에서는 시험한 DRAM 칩의 대부분에서 재현되었다. 이를 이용해 메모리 보호를 우회하는 공격도 시연되었고, 최근 DRAM 규격에는 이를 막는 갱신 기능이 들어간다.</p>
-<div class="custom-highlight-box">[면접 팁] DRAM 읽기를 설명할 때는 '프리차지 → 전하 공유 → 센스 앰프 증폭 → 복원' 순서를 말하고, 신호가 작은 이유를 '셀 용량이 비트라인 용량보다 훨씬 작기 때문'으로 연결하면 원리를 이해했다는 인상을 준다.</div>
-
-<div class="custom-highlight-box">[흔한 오해] 리프레시는 읽기 뒤의 복원과 다른 동작이다. 복원은 읽은 행에만 일어나고, 리프레시는 읽지 않은 행까지 포함해 모든 행을 정해진 주기마다 돌아가며 다시 쓰는 것이다.</div>
-
-<div class="custom-highlight-box">[실무 코멘트] 현장에서 DRAM 성능을 말할 때는 용량과 속도 못지않게 리텐션과 신뢰성이 중요하다. 셀이 작아질수록 용량과 누설이 함께 나빠져서 공정 개발의 대부분이 이 두 가지를 지키는 데 쓰인다.</div>
-
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
