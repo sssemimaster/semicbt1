@@ -1799,30 +1799,30 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
 }
 </style>
   <style id="appCss">
-/* ===== 📱 바로가기·더보기 ===== */
-#appMenuWrap { display: none; }
+/* ===== 📱 더보기 ===== */
 
 
-/* 홈 카드: 이론 백과사전 폴더 카드(.bs-fd · .adv-folder)와 같은 모양. .g 는 모눈 바탕 */
-.hk-list { display: flex; flex-direction: column; gap: .6rem; } .hk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; } @media (min-width: 1024px) { .hk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.hk, #view-lobby { --hk-a: #6366f1; --hk-tx: #4338ca; --hk-ln: #e2e8f0; --hk-ib: #eef2ff; --hk-il: #c7d2fe; --hk-gr: rgba(14,116,144,.08); }
-html.dark .hk, html.dark #view-lobby { --hk-a: #22d3ee; --hk-tx: #67e8f9; --hk-ln: rgba(255,255,255,.1); --hk-ib: #0f2233; --hk-il: #1e3a5f; --hk-gr: rgba(90,209,230,.06); }
-.hk { display: flex; align-items: center; gap: .85rem; width: 100%; padding: .95rem 1rem; text-align: left; border: 1px solid var(--hk-ln); border-left: 4px solid var(--hk-a); border-radius: 1rem; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.05); -webkit-tap-highlight-color: transparent; transition: transform .15s, border-color .15s, box-shadow .15s; } html.dark .hk { background: #0f1729; box-shadow: none; }
-.hk:active { transform: scale(.985); }
-.hk.g { --hk-a: #b45309; --hk-tx: #0e7490; --hk-ln: #d0d9e8; --hk-ib: rgba(180,83,9,.08); --hk-il: #d0d9e8; background: linear-gradient(var(--hk-gr) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(90deg, var(--hk-gr) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(135deg, #eaf0fa, #f6f8fc 70%); }
-html.dark .hk.g { --hk-a: #f5b942; --hk-tx: #5ad1e6; --hk-ln: #1f2d49; --hk-ib: rgba(245,185,66,.08); --hk-il: #2b3854; background: linear-gradient(var(--hk-gr) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(90deg, var(--hk-gr) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(135deg, #0b1630, #060b16 70%); }
-.hk-i { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .75rem; border: 1px solid var(--hk-il); background: var(--hk-ib); color: var(--hk-a); } .hk-i svg, .hk-d svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } html:not(.dark) .hk:not(.g) .hk-i { color: #4f46e5; }
-.hk-m { flex: 1; min-width: 0; } .hk-m > b { display: block; margin: .4rem 0 .15rem; font-size: 1.02rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; color: #0f172a; } html.dark .hk-m > b { color: #fff; } .hk-m > small { display: block; font-size: .8rem; line-height: 1.5; color: #64748b; word-break: keep-all; } html.dark .hk-m > small { color: #94a3b8; }
-.hk-t { display: flex; align-items: center; gap: .55rem; min-height: 1.1rem; font: 700 .66rem/1 'JetBrains Mono', ui-monospace, Consolas, monospace; letter-spacing: .06em; color: var(--hk-tx); } .hk-t i { flex: none; width: 7px; height: 7px; margin-left: 3px; background: var(--hk-a); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hk-a) 18%, transparent); }
-.hk-tag { margin-left: auto; padding: .22rem .5rem; border-radius: 999px; font: 700 .66rem/1.2 'IBM Plex Sans KR', sans-serif; letter-spacing: 0; color: #047857; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.28); } html.dark .hk-tag { color: #6ee7b7; }
-.hk-go { flex: none; font-size: .85rem; font-weight: 700; color: #4f46e5; } html.dark .hk-go { color: #67e8f9; }
-.hk-d { display: flex; align-items: center; gap: .8rem; width: 100%; padding: .85rem 1rem; text-align: left; font-size: .84rem; line-height: 1.5; color: #64748b; border: 1px dashed #cbd5e1; border-radius: 1rem; background: #fff; word-break: keep-all; -webkit-tap-highlight-color: transparent; } html.dark .hk-d { color: #94a3b8; background: #0f1729; border-color: rgba(255,255,255,.17); }
-.hk-d svg { flex: none; color: #4f46e5; } html.dark .hk-d svg { color: #67e8f9; } .hk-d > span { flex: 1; min-width: 0; } .hk-d b { color: #1e293b; font-weight: 700; } html.dark .hk-d b { color: #f1f5f9; } .hk-d u { flex: none; text-decoration: none; font-weight: 700; color: #4f46e5; } html.dark .hk-d u { color: #67e8f9; }
-.hk-d em { flex: none; min-width: 1.3rem; padding: 0 .35rem; border-radius: 999px; text-align: center; font-size: .7rem; line-height: 1.3rem; font-style: normal; font-weight: 800; color: #fff; background: #e11d48; } .hk-d em.hidden { display: none; }
-/* 웨이퍼 판은 모눈 종이, 오늘의 루틴은 흰 카드 */
-#waferPanel > .hm-card { border-color: #d0d9e8; border-left: 4px solid var(--hk-a); background: linear-gradient(var(--hk-gr) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(90deg, var(--hk-gr) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(150deg, #fff, #f1f5fc); }
-html.dark #waferPanel > .hm-card { border-color: #1f2d49; border-left-color: var(--hk-a); background: linear-gradient(var(--hk-gr) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(90deg, var(--hk-gr) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(150deg, #0f1a30, #0a1224); }
-#routineBox .pt-card { border-left: 4px solid var(--hk-a); }
+/* ===== 홈 ===== */
+#view-lobby { --ho-ink: #0f172a; --ho-sub: #64748b; --ho-ln: #e6eaf3; --ho-card: #fff; --ho-acc: #4f46e5; --ho-a2: #a5b0f5; --ho-a3: #e4e8fd; --ho-hot: #f59e0b; --ho-sh: 0 1px 2px rgba(30,41,90,.04), 0 10px 24px -18px rgba(30,41,90,.28); }
+html.dark #view-lobby { --ho-ink: #f1f5f9; --ho-sub: #94a3b8; --ho-ln: rgba(255,255,255,.09); --ho-card: #111a2e; --ho-acc: #67e8f9; --ho-a2: #3d5a80; --ho-a3: #1a2b47; --ho-hot: #fbbf24; --ho-sh: none; }
+#appMenuWrap { order: 9; }
+.ho-h { margin: 0 0 .7rem; font-size: 1.05rem; font-weight: 800; letter-spacing: -.02em; color: var(--ho-ink); } * + .ho-h { margin-top: 1.7rem; }
+.ho-jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.ho-c { display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-align: left; border: 1px solid var(--ho-ln); border-radius: 1.25rem; background: var(--ho-card); box-shadow: var(--ho-sh); -webkit-tap-highlight-color: transparent; transition: transform .15s, box-shadow .15s; }
+.ho-c:active, .ho-rec button:active { transform: scale(.985); }
+.ho-c > svg { width: 100%; height: 6.1rem; padding: .7rem .8rem .1rem; background: linear-gradient(180deg, color-mix(in srgb, var(--ho-a3) 62%, transparent), transparent); }
+.ho-t { display: block; padding: .55rem 1rem 1rem; } .ho-t b { display: block; font-size: 1rem; font-weight: 800; letter-spacing: -.02em; color: var(--ho-ink); } .ho-t small { display: block; margin-top: .15rem; font-size: .79rem; line-height: 1.5; color: var(--ho-sub); word-break: keep-all; }
+.ho-c.w { grid-column: 1 / -1; flex-direction: row; align-items: center; background: linear-gradient(105deg, var(--ho-card) 38%, color-mix(in srgb, var(--ho-a3) 80%, var(--ho-card))); } .ho-c.w .ho-t { flex: 1; min-width: 0; padding: 1.1rem 0 1.1rem 1.1rem; } .ho-c.w > svg { flex: none; width: 44%; max-width: 13rem; height: auto; padding: .9rem .9rem .6rem .6rem; background: none; }
+.ho-t em { display: inline-block; margin-top: .6rem; padding: .2rem .55rem; border-radius: 999px; font-size: .69rem; font-style: normal; font-weight: 700; color: #047857; background: rgba(16,185,129,.12); } html.dark .ho-t em { color: #6ee7b7; }
+.ha { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ha .s { stroke: var(--ho-sub); } .ha .p { stroke: var(--ho-acc); } .ha .l { stroke: var(--ho-a2); } .ha .w { fill: var(--ho-card); stroke: var(--ho-a2); } .ha .f { fill: var(--ho-a3); } .ha .pf { fill: var(--ho-acc); } .ha .lf { fill: var(--ho-a2); } .ha .h, .ha .hp { fill: var(--ho-hot); } .ha .hr { stroke: var(--ho-hot); stroke-opacity: .4; } .ha .wd { fill: var(--ho-card); }
+.ho-rec { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ho-ln); border-radius: 1.25rem; background: var(--ho-card); box-shadow: var(--ho-sh); } .ho-rec button { padding: 1rem 1.1rem; text-align: left; } .ho-rec button + button { border-left: 1px solid var(--ho-ln); }
+.ho-rec small { display: block; font-size: .8rem; font-weight: 700; color: var(--ho-sub); } .ho-rec b { display: flex; align-items: baseline; gap: .25rem; margin: .2rem 0 .45rem; font-size: 1.7rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; color: var(--ho-ink); } .ho-rec b i { font-style: normal; font-size: .8rem; font-weight: 700; letter-spacing: 0; color: var(--ho-sub); } .ho-rec u { text-decoration: none; font-size: .8rem; font-weight: 700; color: var(--ho-acc); }
+.ho-learn { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; } .ho-l { display: flex; flex-direction: column; align-items: flex-start; padding: 1.25rem 1.2rem; text-align: left; border: 1px solid var(--ho-ln); border-radius: 1.25rem; background: var(--ho-card); box-shadow: var(--ho-sh); } .ho-l svg { width: 2.1rem; height: 2.1rem; margin-bottom: .9rem; } .ho-l b { display: block; font-size: 1rem; font-weight: 800; letter-spacing: -.02em; color: var(--ho-ink); } .ho-l small { display: block; margin-top: .25rem; font-size: .82rem; line-height: 1.55; color: var(--ho-sub); word-break: keep-all; }
+@media (min-width: 768px) { .ho-jobs { grid-template-columns: 1.5fr 1fr 1fr; gap: .9rem; } .ho-c.w { grid-column: auto; } }
+/* 웨이퍼 판: 가운데가 은은하게 밝은 무대 */
+#waferPanel > .hm-card { border-color: var(--ho-ln); border-radius: 1.5rem; background: radial-gradient(circle at 50% 46%, #dfe5fd 0, #eef1fe 34%, #fff 70%); box-shadow: var(--ho-sh); } html.dark #waferPanel > .hm-card { border-color: var(--ho-ln); background: radial-gradient(circle at 50% 46%, #22365f 0, #14203a 38%, #111a2e 70%); }
+@media (min-width: 1024px) { #waferPanel > .hm-card { background: radial-gradient(circle at 24% 50%, #dfe5fd 0, #eef1fe 26%, #fff 56%); } html.dark #waferPanel > .hm-card { background: radial-gradient(circle at 24% 50%, #22365f 0, #14203a 28%, #111a2e 56%); } }
+#routineBox .pt-card { border-color: var(--ho-ln); border-radius: 1.5rem; box-shadow: var(--ho-sh); }
 /* 두 색 선 그림: 먹색 선 + 포인트 선 + 옅은 면 */
 .du { --di: #334155; --da: #4f46e5; --df: #e0e7ff; fill: none; stroke: var(--di); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } html.dark .du { --di: #d3dbe8; --da: #67e8f9; --df: rgba(103,232,249,.17); }
 .du .f { fill: var(--df); stroke: none; } .du .a, .du .f.a { stroke: var(--da); }
@@ -1851,7 +1851,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   header .app-burger, header #themeToggleBtn { display: none !important; }
   .mt-btn { font-size: 11px; }
   /* 홈: 원래 모습 그대로 두고, 큰 소개 카드 대신 맨 아래에 바로가기를 둔다 */
-  #appMenuWrap { display: block; order: 5; }
+  
   #view-lobby > section:nth-of-type(3), #view-lobby > section:nth-of-type(4), #view-lobby > section:nth-of-type(5) { display: none; }
   /* 홈 순서: 인사·검색 → 웨이퍼 → 오늘의 루틴 → 처음이세요? → 바로가기 */
   #view-lobby > .grid > section:last-child { order: 2; } #view-lobby > .grid > section:first-child { order: 4; }
@@ -1868,23 +1868,22 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #waferPanel > div.hm-card { padding: .9rem .9rem 1rem; overflow: hidden; }
   #waferPanel .hm-card .wf-body { display: flex; flex-direction: column; align-items: center; }
   .hm-card .hw { display: block; width: 100%; max-width: 400px; margin: .6rem auto .2rem; container-type: inline-size; }
-  .hm-card .hw-g { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 21cqw 62cqw 21cqw; gap: 3cqw 2cqw; --hw0: #6366f1; --hw1: #6366f1; --hw2: #b45309; --hw3: #b45309; }
-  html.dark .hm-card .hw-g { --hw0: #22d3ee; --hw1: #22d3ee; --hw2: #f5b942; --hw3: #f5b942; }
+  .hm-card .hw-g { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 21cqw 62cqw 21cqw; gap: 3cqw 2cqw; --c: #4f46e5; }
+  html.dark .hm-card .hw-g { --c: #67e8f9; }
   #waferPanel .hm-card .hw-g > .wf-svg { grid-column: 1 / -1; grid-row: 2; justify-self: center; align-self: center; width: 62cqw; height: 62cqw; max-width: none; margin: 0 !important; }
-  .hm-card .hw-win { display: flex; position: relative; z-index: 1; flex-direction: column; justify-content: center; gap: .1rem; min-width: 0; padding: .3rem .75rem; border-radius: 14px; text-align: left; border: 1px solid #dbe2ee; border-left: 3px solid var(--c); background: #fff; box-shadow: 0 1px 3px rgba(15,23,42,.07); -webkit-tap-highlight-color: transparent; transition: transform .12s, border-color .2s; }
-  html.dark .hw-win { background: rgba(12,19,40,.9); border-color: #24334f; border-left-color: var(--c); box-shadow: none; }
+  .hm-card .hw-win { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; column-gap: .6rem; position: relative; z-index: 1; min-width: 0; padding: .3rem .6rem; border-radius: 1.05rem; text-align: left; border: 1px solid #e3e8f6; background: rgba(255,255,255,.94); box-shadow: 0 8px 18px -12px rgba(49,46,129,.38); -webkit-tap-highlight-color: transparent; transition: transform .12s; }
+  html.dark .hm-card .hw-win { background: rgba(17,26,46,.94); border-color: rgba(255,255,255,.12); box-shadow: none; }
   .hw-win:active { transform: scale(.97); }
-  html.lang-en .hw-win { padding-inline: .5rem .3rem; } html.lang-en .hw-win b { font-size: 12px; gap: .25rem; } @media (max-width: 359px) { .hm-card .hw-win small { -webkit-line-clamp: 1; } }
-  .hw-win b { display: flex; align-items: center; gap: .35rem; font-size: 13.5px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; color: #0f172a; } html.dark .hw-win b { color: #fff; }
-  .hw-win b svg { width: 18px; height: 18px; flex: none; color: var(--c); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .hw-win small { font-size: 11px; line-height: 1.3; word-break: keep-all; color: #64748b; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } html.dark .hw-win small { color: #a8b3c7; }
-  .hw-k0 { grid-column: 1; grid-row: 1; --c: var(--hw0); } .hw-k1 { grid-column: 2; grid-row: 1; --c: var(--hw1); } .hw-k2 { grid-column: 1; grid-row: 3; --c: var(--hw2); } .hw-k3 { grid-column: 2; grid-row: 3; --c: var(--hw3); }
+  .hw-win > svg { grid-row: 1 / 3; width: 2.2rem; height: 2.2rem; padding: .45rem; border-radius: .7rem; color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hw-win b { align-self: end; font-size: 13.5px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } html.dark .hw-win b { color: #fff; }
+  .hw-win small { align-self: start; font-size: 11px; line-height: 1.4; color: #64748b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } html.dark .hw-win small { color: #a8b3c7; }
+  html.lang-en .hw-win b { font-size: 12px; line-height: 1.2; white-space: normal; } @media (max-width: 359px) { .hm-card .hw-win { padding: .3rem .4rem; column-gap: .4rem; } .hw-win > svg { width: 1.7rem; height: 1.7rem; padding: .3rem; } .hw-win b { font-size: 12.5px; } }
+  .hw-k0 { grid-column: 1; grid-row: 1; } .hw-k1 { grid-column: 2; grid-row: 1; } .hw-k2 { grid-column: 1; grid-row: 3; } .hw-k3 { grid-column: 2; grid-row: 3; }
   /* 창에서 웨이퍼 가장자리의 점까지 이어지는 휘어진 회로선 (뷰박스 1단위 = 가로폭의 1%) */
-  .hm-card .hw-cn { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .hm-card .hw-cn { color: var(--c); display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
   .hw-cn .ln { fill: none; stroke: currentColor; stroke-width: .4; stroke-linecap: round; opacity: .4; }
   .hw-cn .fl { fill: none; stroke: currentColor; stroke-width: .5; stroke-linecap: round; stroke-dasharray: 1 2.4; animation: hwflow 2.4s linear infinite; }
-  .hw-cn .nd { fill: #f8fafc; stroke: currentColor; stroke-width: .45; } html.dark .hw-cn .nd { fill: #060a16; }
-  .hw-cn .k0 { color: var(--hw0); } .hw-cn .k1 { color: var(--hw1); } .hw-cn .k2 { color: var(--hw2); } .hw-cn .k3 { color: var(--hw3); }
+  .hw-cn .nd { fill: currentColor; stroke: #fff; stroke-width: .6; } html.dark .hw-cn .nd { stroke: #14203a; }
   @keyframes hwflow { to { stroke-dashoffset: -3.4; } }
   #waferPanel .hm-card .wf-week { display: none; }                                    /* 요일 점은 휴대폰 홈에서 뺀다 */
   #waferPanel .hm-card .wf-meta { margin: .3rem 0 .6rem; }
@@ -2257,7 +2256,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <!-- 인사 + 오늘 요약 -->
       <section class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <p class="eyebrow mb-1.5" data-noi18n>TODAY</p>
           <h2 class="text-[26px] sm:text-[30px] font-bold tracking-[-.03em] text-slate-900 dark:text-white leading-tight" style="text-wrap:balance;word-break:keep-all"><span class="text-indigo-600 dark:text-cyan-300">오늘의 학습을</span> 웨이퍼에 새겨보세요</h2>
           <p id="homeSummary" class="mt-2 text-sm text-slate-500 dark:text-slate-400">우리만의 반도체 학습공간</p>
         </div>
@@ -2274,14 +2272,18 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       </section>
 
 
-      <!-- 모바일 홈 아래쪽 바로가기 (PC 에서는 위의 카드들이 대신한다) -->
+      <!-- 홈 아래쪽: 직무·내 기록 (화면 순서는 CSS order 로 맨 아래) -->
       <div id="appMenuWrap">
-        <div class="hk-list">
-          <button type="button" class="hk g" onclick="navTo('view-experience')"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v5a3 3 0 01-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 01-3-3zM8 11.5h.01M16 11.5h.01"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>HANDS-ON</span><em class="hk-tag">무료 맛보기 포함</em></span><b>직무 체험</b><small>알람 대응·장비 조작을 직접 해 보며 현장 일을 미리 겪어 봐요</small></span></button>
-          <button type="button" class="hk" onclick="navTo('view-careers')"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zM9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>CAREER</span></span><b>직무 지도</b><small>건물을 눌러 그곳에서 일하는 직무를 찾아봐요</small></span></button>
-          <button type="button" class="hk" onclick="navTo('view-roadmap')"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6h10.4M6.8 18H10l4-4h3.2M3.2 6a1.8 1.8 0 103.6 0 1.8 1.8 0 10-3.6 0M17.2 6a1.8 1.8 0 103.6 0 1.8 1.8 0 10-3.6 0M17.2 14a1.8 1.8 0 103.6 0 1.8 1.8 0 10-3.6 0M3.2 18a1.8 1.8 0 103.6 0 1.8 1.8 0 10-3.6 0"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>MAJOR</span></span><b>전공 로드맵</b><small>내 전공 과목이 반도체 어디에 쓰이는지 눌러 봐요</small></span></button>
-          <button type="button" class="hk-d" onclick="navTo('view-note')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6zM9 3v18M12 8h4M12 12h4"/></svg><span><b>오답 노트</b> 틀린 문제만 모아 다시 봐요</span><em id="amNoteN" class="hidden"></em><u>노트 보기 →</u></button>
-          <button type="button" class="hk-d" onclick="navTo('view-subjects')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>학습 통계</b> 과목별 정답률을 확인해요</span><u>통계 보기 →</u></button>
+        <h3 class="ho-h">직무 살펴보기</h3>
+        <div class="ho-jobs">
+          <button type="button" class="ho-c w" onclick="navTo('view-experience')"><span class="ho-t"><b>직무 체험</b><small>알람 대응·장비 조작을 직접 해 보며 현장 일을 미리 겪어 봐요</small><em>무료 맛보기 포함</em></span><svg viewBox="0 0 150 104" class="ha" aria-hidden="true"><rect class="w" x="8" y="8" width="134" height="76" rx="9"/><path class="f" d="M8 17a9 9 0 019-9h116a9 9 0 019 9v7H8z"/><path class="l" d="M8 24h134"/><circle class="lf" cx="18" cy="16" r="2.4"/><circle class="lf" cx="26" cy="16" r="2.4"/><path class="l" stroke-dasharray="3 4" d="M18 38h76M18 72h76"/><path class="p" d="M18 60l11-5 11 7 11-9 11 5 11-10 11 1 8-10"/><circle class="h" cx="92" cy="38" r="4.2"/><circle class="hr" cx="92" cy="38" r="8"/><rect class="pf" x="106" y="34" width="26" height="12" rx="4"/><rect class="f" x="106" y="51" width="26" height="9" rx="3"/><rect class="f" x="106" y="65" width="26" height="9" rx="3"/><path class="s" d="M62 84l-4 12M88 84l4 12M50 96h50"/></svg></button>
+          <button type="button" class="ho-c" onclick="navTo('view-careers')"><svg viewBox="0 0 150 78" class="ha" aria-hidden="true"><path class="l" d="M4 72h142"/><rect class="w" x="12" y="24" width="28" height="48" rx="2"/><path class="l" d="M18 32h5M29 32h5M18 41h5M29 41h5M18 50h5M29 50h5M18 59h5M29 59h5"/><path class="f" d="M50 72V44l14-10v10l14-10v10l14-10v38z"/><path class="p" d="M50 72V44l14-10v10l14-10v10l14-10v38z"/><path class="p" d="M58 60h8M74 60h8"/><rect class="w" x="102" y="38" width="34" height="34" rx="2"/><path class="l" d="M109 47h6M123 47h6M109 57h6M123 57h6"/><path class="hp" d="M71 24c-5-5.5-7-8.3-7-11.5a7 7 0 0114 0c0 3.2-2 6-7 11.5z"/><circle class="wd" cx="71" cy="12.5" r="2.4"/></svg><span class="ho-t"><b>직무 지도</b><small>건물별로 하는 일</small></span></button>
+          <button type="button" class="ho-c" onclick="navTo('view-roadmap')"><svg viewBox="0 0 150 78" class="ha" aria-hidden="true"><path class="l" d="M22 20h36c12 0 12 20 24 20M22 60h36c12 0 12-20 24-20M58 20h44"/><path class="p" d="M22 40h60M94 40h20"/><circle class="w" cx="22" cy="20" r="6"/><circle class="w" cx="58" cy="20" r="6"/><circle class="w" cx="102" cy="20" r="6"/><circle class="w" cx="22" cy="60" r="6"/><circle class="w" cx="58" cy="60" r="6"/><circle class="pf" cx="22" cy="40" r="6"/><circle class="pf" cx="52" cy="40" r="6"/><circle class="pf" cx="84" cy="40" r="6"/><rect class="f" x="112" y="26" width="28" height="28" rx="5"/><rect class="p" x="112" y="26" width="28" height="28" rx="5"/><rect class="h" x="120" y="34" width="12" height="12" rx="2"/><path class="p" d="M119 26v-4M126 26v-4M133 26v-4M119 58v-4M126 58v-4M133 58v-4"/></svg><span class="ho-t"><b>전공 로드맵</b><small>내 전공이 쓰이는 곳</small></span></button>
+        </div>
+        <h3 class="ho-h">내 기록</h3>
+        <div class="ho-rec">
+          <button type="button" onclick="navTo('view-note')"><small>오답 노트</small><b><span id="hvWrong" data-noi18n>0</span><i>복습할 문제</i></b><u>다시 풀기</u></button>
+          <button type="button" onclick="navTo('view-subjects')"><small>학습 통계</small><b><span id="hvRate" data-noi18n>–</span><i>정답률</i></b><u>과목별 보기</u></button>
         </div>
       </div>
 
@@ -2300,20 +2302,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <!-- 학습 메뉴 -->
       <section>
         <div class="flex items-end justify-between mb-4"><h3 class="text-lg font-bold text-slate-900 dark:text-white">원하는 방식으로 학습하기</h3></div>
-        <div class="stagger hk-grid">
-          <button type="button" class="hk feature-card" onclick="navTo('view-learning', {level:'home'})"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>THEORY</span></span><b>이론 백과사전</b><small>기초 · 소자 · 8대 공정 · 첨단 기술을 폴더별로 정리</small></span></button>
-          <button type="button" class="hk feature-card" onclick="glOpenView()"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM7 10h10M7 14h6"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>WORDS</span></span><b>반도체 용어 단어장</b><small>용어를 찾아보고, 가려 놓고 외워 봐요</small></span></button>
-          <button type="button" class="hk feature-card" onclick="openSetup('quiz')"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>QUIZ</span></span><b>문제 풀이</b><small>과목과 문항 수를 골라 한 문제씩 즉시 채점</small></span></button>
-          <button type="button" class="hk feature-card" onclick="openSetup('interview')"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8.5 9.5h7M8.5 12.5h4"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>INTERVIEW</span></span><b>실무 면접 대비</b><small>핵심 키워드와 모범 답안으로 말하기 연습</small></span></button>
-          <button type="button" class="hk feature-card" onclick="navTo('view-note')"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6zM9 3v18M12 8h4M12 12h4"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>REVIEW</span></span><b>오답 노트</b><small id="homeNoteDesc">틀린 문제는 자동으로 모이고 메모도 남길 수 있어요</small></span></button>
-          <button type="button" class="hk feature-card" onclick="navTo('view-subjects')"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>STATS</span></span><b>학습 통계</b><small>과목별 이론·문제와 정답률, 약점을 한곳에서</small></span></button>
+        <div class="stagger ho-learn">
+          <button type="button" class="ho-l feature-card" onclick="navTo('view-learning', {level:'home'})"><svg viewBox="0 0 24 24" class="du" aria-hidden="true"><path class="f" d="M12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5z"/><path d="M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5z"/><path class="a" d="M12 6v13.5M15 9.8c1.5-.5 2.8-.5 4-.2M15 13c1.5-.5 2.8-.5 4-.2"/></svg><b>이론 백과사전</b><small>기초 · 소자 · 8대 공정 · 첨단 기술을 폴더별로 정리</small></button>
+          <button type="button" class="ho-l feature-card" onclick="glOpenView()"><svg viewBox="0 0 24 24" class="du" aria-hidden="true"><rect class="f" x="3" y="5" width="18" height="14" rx="2.5"/><path d="M5.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9A2.5 2.5 0 015.5 5z"/><path class="a" d="M7.5 10h9M7.5 14h5"/></svg><b>반도체 용어 단어장</b><small>용어를 찾아보고, 가려 놓고 외워 봐요</small></button>
+          <button type="button" class="ho-l feature-card" onclick="openSetup('quiz')"><svg viewBox="0 0 24 24" class="du" aria-hidden="true"><path class="f" d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M4 20l4-1 11-11-3-3L5 16z"/><path class="a" d="M14 6l3 3M13 20h7"/></svg><b>문제 풀이</b><small>과목과 문항 수를 골라 한 문제씩 즉시 채점</small></button>
+          <button type="button" class="ho-l feature-card" onclick="openSetup('interview')"><svg viewBox="0 0 24 24" class="du" aria-hidden="true"><path class="f" d="M4 5h16v11H9l-5 4z"/><path d="M4 5h16v11H9l-5 4z"/><path class="a" d="M8 9h8M8 12.5h5"/></svg><b>실무 면접 대비</b><small>핵심 키워드와 모범 답안으로 말하기 연습</small></button>
         </div>
-      </section>
-
-      <section class="hk-list">
-        <button type="button" class="hk g feature-card" onclick="navTo('view-experience')"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v5a3 3 0 01-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 01-3-3zM8 11.5h.01M16 11.5h.01"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>HANDS-ON</span></span><b>직무 체험</b><small>알람 대응·SPC·파형 디버깅·타이밍 ECO를 직접 해 보고, 공정 장비도 조작해요. 일부는 무료 맛보기, 나머지는 토큰으로 열어요</small></span><span class="hk-go">체험하기 →</span></button>
-        <button type="button" class="hk feature-card" onclick="navTo('view-careers')"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zM9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>CAREER</span></span><b>반도체 직무 지도</b><small>건물을 눌러 그곳에서 일하는 직무를 찾아보세요 · 회사 유형별 국내 예시도 있어요</small></span><span class="hk-go">탐색하기 →</span></button>
-        <button type="button" class="hk feature-card" onclick="navTo('view-roadmap')"><span class="hk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6h10.4M6.8 18H10l4-4h3.2M3.2 6a1.8 1.8 0 103.6 0 1.8 1.8 0 10-3.6 0M17.2 6a1.8 1.8 0 103.6 0 1.8 1.8 0 10-3.6 0M17.2 14a1.8 1.8 0 103.6 0 1.8 1.8 0 10-3.6 0M3.2 18a1.8 1.8 0 103.6 0 1.8 1.8 0 10-3.6 0"/></svg></span><span class="hk-m"><span class="hk-t"><i></i><span data-noi18n>MAJOR</span></span><b>전공 로드맵</b><small>내 전공 과목이 반도체 어디에 쓰이는지 눌러 봐요</small></span><span class="hk-go">로드맵 보기 →</span></button>
       </section>
 
     </div>
