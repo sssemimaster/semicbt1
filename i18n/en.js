@@ -17427,5 +17427,18 @@ Object.assign(window.I18N_EN, {
   "{0}점을 채우면 오늘의 회로가 새겨져요": "Reach {0} points to carve today's circuit",
   "문제 +{0} · 면접 문항 +{1} · 이론 읽기 +{2}": "Question +{0} · Interview item +{1} · Theory read +{2}",
   "{0}일차": "DAY {0}",
-  "준비 완료": "READY"
+  "준비 완료": "READY",
+  "High-k": "High-k",
+  "일함수": "Work function",
+  "열 전압": "Thermal voltage",
+  "개구수": "Numerical aperture",
+  "이동도": "Mobility",
+  "진성 캐리어 농도": "Intrinsic carrier concentration",
+  "Low-k": "Low-k",
+  "페르미 준위": "Fermi level",
+  "해상도": "Resolution",
+  "서브스레숄드 스윙": "Subthreshold swing",
+  "플랫밴드": "Flat band",
+  "바디 효과": "Body effect",
+  "포화 영역": "Saturation region"
 });
