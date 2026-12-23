@@ -20435,5 +20435,6 @@ Object.assign(window.I18N_EN, {
   "삭제하면 환불받을 수 없어요.": "After deletion, refunds are not possible.",
   "계정에 저장된 학습 기록을 모두 삭제할까요?": "Delete all study records saved to your account?",
   "이 기기에 있는 기록은 그대로 남지만, 다른 기기와의 동기화는 끊겨요.": "Records on this device will stay, but syncing with other devices stops.",
-  "삭제한 기록은 되돌릴 수 없어요.": "Deleted records cannot be restored."
+  "삭제한 기록은 되돌릴 수 없어요.": "Deleted records cannot be restored.",
+  "숫자 키로 고르기 · Enter로 다음": "Number keys to choose · Enter for next"
 });
