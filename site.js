@@ -891,7 +891,7 @@
       if (viewId === 'view-subjects') renderHomeSubjects();
       if (viewId === 'view-menu') renderMenu();
       if (viewId === 'view-roadmap') enterRoadmap(); else delete learnState.rm;
-      if (viewId === 'view-formula') enterFormula(); else delete learnState.fm;
+      if (viewId === 'view-formula') enterFormula(); else { delete learnState.fm; document.body.classList.remove('fm-lock'); }
       rmSync();
       if (viewId === 'view-search') { const si = document.getElementById('globalSearchInput'); runGlobalSearch(); setTimeout(() => si.focus(), 50); }
       if (viewId === 'view-learning') {
@@ -25800,24 +25800,29 @@
     function fmLoad() {
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=1'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=2'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
-    function fmGo(pos) {
+    function fmGo(pos, keep) {
       if (navLog[navIdx]) navLog[navIdx].y = window.scrollY;
-      learnState = { ...learnState, fm: pos }; pushNav('view-formula'); window.FM && window.FM.render(); window.scrollTo({ top: 0 }); updateNav(); mBarSync();
+      learnState = { ...learnState, fm: pos }; pushNav('view-formula'); window.FM && window.FM.render(); if (!keep) window.scrollTo({ top: 0 }); updateNav(); mBarSync();
+    }
+    // 아래에서 올라온 창은 뒤로가기로 닫는다. 앞 기록이 수식 화면이 아니면(새로고침 등) 상태만 바꿔 닫는다
+    function fmBack() {
+      const p = prevNav();
+      if (p && p.v === 'view-formula') history.back();
+      else { const x = { ...fmPos() }; delete x.sheet; learnState = { ...learnState, fm: x }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; window.FM && window.FM.render(); }
     }
     function fmOpenView() { navTo('view-formula', { fm: { p: 'home' } }); }
     function fmCtx() {
       return {
-        esc: escH, base: ROOT, pos: fmPos, go: fmGo,
+        esc: escH, base: ROOT, pos: fmPos, go: fmGo, back: fmBack,
         set: (pos) => { learnState = { ...learnState, fm: pos }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; },
         theoryId: (title) => { const t = (typeof allTheories !== 'undefined' ? allTheories : []).find((x) => x.title === title); return t ? t.id : ''; },
         hasInterview: (title) => matchItems(allInterviewData, title).length > 0,
         mini: startMiniInterview, openTheory,
         openTerm: (name) => { loadGlossary().then(() => { const i = glFind(name); if (i >= 0) glFromTheory(i); else glOpenView(); }); },
-        after: () => { window.scrollTo({ top: 0 }); applyMathRendering(); }
       };
     }
     // 이론 아래 '수식 암기' 버튼: 이 이론에 연결된 수식 카드가 있을 때만 보인다 (수식 목록은 처음 한 번만 불러온다)
@@ -25829,7 +25834,7 @@
         if (!mine.length || !grid || grid.querySelector('.fm-th-btn')) return;
         const b = document.createElement('button'); b.type = 'button';
         b.style.gridColumn = '1 / -1'; b.className = 'fm-th-btn w-full bg-white dark:bg-[#0a1020] border-2 border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-sm py-3.5 rounded-xl transition flex items-center justify-center gap-2';
-        b.innerHTML = '<span class="text-lg">∑</span> 이 이론의 수식 외우기 <span class="text-xs font-bold opacity-70">' + mine.length + '개</span>';
+        b.innerHTML = '수식 암기 <span class="text-xs font-bold opacity-60">' + mine.length + '개</span>';
         b.onclick = () => navTo('view-formula', { fm: { p: 'card', id: mine[0].id } });
         grid.appendChild(b);
       });
