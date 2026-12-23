@@ -5601,6 +5601,8 @@ window.I18N_EN = {
     [/^DAY (\d+), (\d+)월 (\d+)일 (.)요일$/, function (m) { return 'DAY ' + m[1] + ', ' + (WD[m[4]] || m[4]) + ', ' + MO[+m[2] - 1] + ' ' + m[3]; }],
     [/^DAY (\d+), (\d+\/\d+) (.)요일$/, function (m) { return 'DAY ' + m[1] + ', ' + (WD[m[3]] || m[3]) + ' ' + m[2]; }],
     [/^(\d+\/\d+) \((.)\)$/, function (m) { return WD[m[2]] ? m[1] + ' (' + WD[m[2]] + ')' : m[0]; }],
+    [/^(.+) 정리 — (.+) \| 반도체 새김$/, function (m, tr) { return tr(m[1]) + ' — ' + tr(m[2]) + ' | SemiSaegim'; }],
+    [/^반도체 이론 백과사전 — .+ \| 반도체 새김$/, 'Semiconductor Theory Encyclopedia | SemiSaegim'],
     [/^(.)요일$/, function (m) { return WD[m[1]] || m[0]; }],
     [/^([\d.,]+) ?초$/, function (m) { return m[1] + ' s'; }],
     [/^([\d.,~]+) ?분$/, function (m) { return m[1] + ' min'; }],
