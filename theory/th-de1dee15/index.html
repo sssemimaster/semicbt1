@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2223,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "서브스레숄드 전류와 스윙", "description": "문턱 전압 아래에서도 트랜지스터는 완전히 꺼지지 않는다. 게이트 전압이 문턱 전압보다 낮은 구간에서 흐르는 전류를 서브스레숄드 전류라고 한다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-de1dee15/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "서브스레숄드 전류와 스윙"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "서브스레숄드 전류와 스윙", "description": "문턱 전압 아래에서도 트랜지스터는 완전히 꺼지지 않는다. 게이트 전압이 문턱 전압보다 낮은 구간에서 흐르는 전류를 서브스레숄드 전류라고 한다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-de1dee15/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "서브스레숄드 전류와 스윙"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2897,12 +2893,16 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">서브스레숄드 전류와 스윙</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#서브스레숄드전류와스윙</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>서브스레숄드 전류와 스윙</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">서브스레숄드 전류와 스윙</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#서브스레숄드전류와스윙</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>서브스레숄드 전류와 스윙</div>
+
+<p class="th-gist">문턱 전압 아래에서도 흐르는 작은 전류이다. 이 전류를 10배 바꾸는 데 필요한 게이트 전압이 스윙이고, 작을수록 날카롭게 꺼진다.</p>
 
 <p>문턱 전압 아래에서도 트랜지스터는 완전히 꺼지지 않는다. 게이트 전압이 문턱 전압보다 낮은 구간에서 흐르는 전류를 <strong>서브스레숄드 전류</strong>라고 한다. 이 구간에서는 채널에 전자가 모인 반전층이 아직 만들어지지 않았지만, 소스에서 넘어오는 전자가 소량 있고 그 양이 게이트 전압에 지수적으로 반응한다. 그래서 전류를 로그 눈금으로 그리면 곡선이 직선이 되고, 이 직선의 기울기를 나타내는 값이 <strong>서브스레숄드 스윙</strong>이다. 드레인 전류를 10배 바꾸는 데 필요한 게이트 전압이며, 단위는 mV/dec이고 작을수록 날카롭게 꺼진다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$SS=\dfrac{dV_{GS}}{d(\log_{10}I_D)}=m\,\dfrac{kT}{q}\ln 10$ · $m=1+\dfrac{C_d}{C_{ox}}$ 몸체 계수 · $C_d$ 공핍층 용량, $C_{ox}$ 게이트 산화막 용량</div></details>
 
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>장벽을 넘는 열의 꼬리</div>
+
+<p class="th-gist">열에너지가 큰 소수의 전자가 장벽을 넘어서 생긴다. 장벽이 낮아지면 넘는 전자가 지수적으로 늘어난다.</p>
 
 <p>꺼진 트랜지스터에서 소스와 채널 사이에는 전자가 넘어야 하는 에너지 장벽이 있다. 소스 안의 전자들은 열에너지 때문에 에너지가 제각각이고, 에너지가 높은 전자일수록 지수적으로 드물다. 장벽보다 큰 에너지를 가진 전자는 이 분포의 꼬리에 해당하는 아주 일부이며, 이들이 장벽을 넘어 드레인으로 가는 것이 서브스레숄드 전류이다.</p>
 <p>게이트 전압을 올리면 채널 표면의 전위가 올라가 장벽이 낮아지고, 장벽 위로 올라갈 수 있는 전자의 비율이 지수적으로 늘어난다. 전류가 게이트 전압에 지수적으로 반응하는 까닭이 이것이다. 이 구간의 전류는 전계가 끌어가는 드리프트가 아니라 소스 쪽의 높은 전자 농도에서 드레인 쪽의 낮은 농도로 퍼지는 <strong>확산</strong> 전류이다. 채널에 반전층이 없어 채널 방향의 전계가 작기 때문이다. 드레인 전압이 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="열 전압의 3배는 상온에서 약 78 mV이다. 이보다 드레인 전압이 크면 서브스레숄드 전류는 드레인 전압에 거의 무관하다.">열 전압의 3배</button>만 넘으면 드레인 쪽에서 되돌아오는 전자가 거의 없어서, 전류는 드레인 전압에 거의 상관없다.</p>
@@ -2910,22 +2910,32 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 분압</span>몸체 계수와 스윙의 하한</div>
 
+<p class="th-gist">상온에서 스윙은 60 mV/dec보다 작아질 수 없다. 산화막 용량을 키울수록 이 한계에 가까워진다.</p>
+
 <p>게이트 전압이 모두 장벽을 낮추는 데 쓰이지는 않는다. 게이트와 기판 사이에는 산화막 용량과 공핍층 용량이 직렬로 놓여 있어서, 게이트 전압의 변화는 두 용량의 비율대로 나뉜다. 표면 전위로 전달되는 몫이 $C_{ox}/(C_{ox}+C_d)$이고, 나머지는 공핍층이 가져간다. 이 비율의 역수를 <strong>몸체 계수</strong> $m$이라고 하며 $1+C_d/C_{ox}$와 같다.</p>
 <p>전류를 10배로 늘리려면 장벽을 $(kT/q)\ln 10$만큼 낮춰야 하고, 이 값이 상온에서 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="상온(300 K)에서 계산하면 59.5 mV이다.">약 60 mV</button>이다. 게이트 전압은 이보다 $m$배 더 올려야 하므로 스윙은 $m$에 60 mV/dec를 곱한 값이 된다. $m$은 1보다 작을 수 없으므로 상온의 스윙은 60 mV/dec보다 작아지지 못한다. 한계의 원인이 장벽을 넘는 전자의 열 분포에 있어서 소자의 구조를 바꿔도 넘을 수 없다. 이를 볼츠만 한계라고 부른다.</p>
 <p>일반적인 평면 트랜지스터의 $m$은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="일반적인 MOSFET의 몸체 계수는 1.2~1.5이다. 기판 도핑 10¹⁸ cm⁻³, 산화막 3 nm인 예에서 m은 1.25이므로 스윙은 약 74 mV/dec이다(계산).">1.2~1.5</button> 정도이다. 실제 소자의 스윙도 이 범위에서 움직인다. 28 nm 평면 트랜지스터는 약 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="강연 자료에 실린 28 nm 평면 트랜지스터의 상온 값이다.">100~110 mV/dec</button>이고, 인텔의 22 nm 트라이게이트 트랜지스터는 약 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="인텔이 2012년 VLSI 심포지엄에서 최소 게이트 길이 소자에서 약 70 mV/dec의 스윙과 약 50 mV/V의 DIBL을 보고했다.">70 mV/dec</button>를 보고했다.</p>
 <p>스윙을 낮추는 방법은 $m$을 1에 가깝게 만드는 것이다. 산화막 용량 $C_{ox}$를 키우려면 등가 산화막 두께를 줄이거나 high-k 재료를 쓴다. 공핍층 용량 $C_d$를 줄이려면 채널 도핑을 낮추고, 완전히 공핍된 얇은 몸체를 쓴다. FinFET이나 GAA는 게이트가 몸체를 감싸 공핍층 용량의 영향이 작아서 $m$이 1에 더 가깝다. 계면의 결함 준위도 공핍층처럼 전하를 가져가므로 $m$을 키운다. 반대로 캐리어 이동도는 스윙을 정하는 요인이 아니다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 온도</span>스윙은 절대온도에 비례한다</div>
 
+<p class="th-gist">온도가 오르면 스윙이 커지고 문턱 전압도 낮아져, 꺼짐 전류가 크게 늘어난다.</p>
+
 <p>스윙의 식에 열 전압이 들어 있으므로 스윙은 절대온도에 비례한다. 상온 59.5 mV/dec는 85 °C(358 K)에서 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="이상적인 경우(m=1)의 계산값이다.">약 71 mV/dec</button>로 늘어난다. 온도가 낮아지면 이론상 스윙은 계속 줄어들지만, 극저온에서는 값이 더 내려가지 않는다. 4.2 K에서 측정한 값은 이론 한계(약 0.8 mV/dec)보다 훨씬 큰 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="여러 연구에서 4.2 K 부근의 측정값이 볼츠만 한계 0.8 mV/dec보다 훨씬 큰 약 11 mV/dec에서 포화한다고 보고했다.">약 11 mV/dec</button>에서 포화하는데, 밴드 가장자리가 완전히 날카롭지 않기 때문으로 해석된다.</p>
 <p>온도가 오르면 스윙만 나빠지는 것이 아니다. 문턱 전압도 낮아지므로 두 효과가 겹쳐 꺼짐 전류가 더 크게 늘어난다. 몸체 계수 1.25, 상온 문턱 전압 0.30 V라고 가정하고 계산하면, 문턱 전압이 변하지 않아도 85 °C에서 꺼짐 전류는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="계산: 문턱 전압을 0.30 V로 고정하고 온도만 300 K에서 358 K로 올렸을 때의 비율이다.">약 6배</button>가 되고, 문턱 전압이 K당 1 mV씩 내려간다면 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="계산: 문턱 전압이 K당 1 mV 내려가면 약 29배, 2 mV 내려가면 약 130배이다.">약 30배</button>가 된다. 고온에서 꺼짐 전류를 따로 평가하는 이유이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 꺼짐 전류</span>스윙과 문턱 전압의 관계</div>
+
+<p class="th-gist">스윙이 작아야 문턱 전압을 낮춰도 꺼짐 전류가 적다. 그만큼 전원 전압과 전력을 줄일 수 있다.</p>
 
 <p>게이트 전압이 0일 때 흐르는 꺼짐 전류는 문턱 전압이 스윙 몇 개 분만큼 위에 있는지로 거칠게 정해진다. 문턱 전압이 0.3 V이고 스윙이 60 mV/dec이면 켜짐 전류보다 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="0.3 V ÷ 60 mV/dec = 5 decade이다. 스윙이 80 mV/dec이면 3.75 decade, 100 mV/dec이면 3 decade이다(계산).">5자릿수</button> 작고, 스윙이 80 mV/dec이면 4자릿수에 못 미친다. 같은 문턱 전압을 100 mV 낮추면 꺼짐 전류는 스윙이 60 mV/dec일 때 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="계산: 10의 (100/60)제곱. 스윙 80이면 약 18배, 100이면 10배이다.">약 46배</button>, 80 mV/dec일 때 약 18배 늘어난다.</p>
 <p>이 때문에 전원 전압을 낮추기가 어렵다. 낮은 전압에서도 빠르게 동작하려면 문턱 전압을 낮추어야 하는데, 문턱 전압을 낮추면 꺼짐 전류가 지수적으로 커진다. 스윙이 작은 소자는 같은 꺼짐 전류에서 문턱 전압을 더 낮출 수 있으므로, 전원 전압과 소비 전력을 줄이는 데 유리하다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>로그 전류 곡선</div>
 
+<p class="th-gist">드레인 전류를 로그 눈금으로 그려, 문턱 전압 아래 직선 구간의 기울기에서 읽는다.</p>
+
 <p>드레인 전압을 일정하게 두고 게이트 전압을 훑으며 드레인 전류를 로그 눈금으로 그린다. 문턱 전압 아래에서 직선으로 보이는 구간의 기울기에서 스윙을 읽는다. 곡선의 아래쪽은 게이트와 접합 누설, 측정 장비의 한계가 만드는 바닥에 닿아 평평해지므로, 직선 구간만 골라 기울기를 계산한다. 드레인 전압을 낮게 둔 곡선과 높게 둔 곡선을 모두 재면 DIBL까지 한 번에 얻는다. 온도와 바이어스, 스윕 조건에 따라 값이 달라지므로 비교하는 시료는 같은 조건에서 측정한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 응용</span>스윙이 쓰이는 곳</div>
+
+<p class="th-gist">대기 전력이 중요한 모바일과 SRAM에서 핵심 지표이다. 60 mV/dec의 한계를 넘으려는 소자도 연구된다.</p>
 
 <p>대기 전력이 중요한 모바일과 SRAM에서는 스윙이 작을수록 같은 성능에서 꺼짐 전류를 줄일 수 있다. 일부 저전력 아날로그 회로는 일부러 서브스레숄드 영역에서 동작시켜 전류가 지수적으로 변하는 성질을 이용한다. 볼츠만 한계를 넘으려는 연구도 활발하다. 열 분포의 꼬리가 아니라 터널링처럼 다른 방식으로 전류를 켜는 소자는 60 mV/dec보다 가파르게 켜질 가능성이 있다.</p>
 <div class="custom-highlight-box">[면접 팁] 스윙이 상온에서 60 mV/dec보다 작아질 수 없는 이유를 물으면 장벽을 넘는 전자가 볼츠만 분포를 따르기 때문이라고 답하고, 실제 소자가 그보다 큰 이유로 산화막과 공핍층의 용량 분압을 이어서 설명한다. 스윙에 이동도가 영향을 준다고 답하는 실수가 흔하다.</div>
@@ -2982,7 +2992,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

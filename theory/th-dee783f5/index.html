@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2223,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "웨이퍼 세정 (RCA 세정)", "description": "반도체 제조에서 웨이퍼 표면의 오염은 큰 문제를 일으킨다. 미세한 먼지나 불순물이 남아 있으면, 이후 공정에서 패턴이 왜곡되거나 불량이 발생할 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-03", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-dee783f5/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "웨이퍼 세정 (RCA 세정)"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "웨이퍼 세정 (RCA 세정)", "description": "반도체 제조에서 웨이퍼 표면의 오염은 큰 문제를 일으킨다. 미세한 먼지나 불순물이 남아 있으면, 이후 공정에서 패턴이 왜곡되거나 불량이 발생할 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-dee783f5/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "웨이퍼 세정 (RCA 세정)"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2899,23 +2895,33 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
       <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 1. 웨이퍼 제조 공정 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">웨이퍼 세정 (RCA 세정)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#웨이퍼세정(RCA세정)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>웨이퍼 세정이 어긋나면 생기는 문제</div>
 
+<p class="th-gist">표면에 남은 먼지나 불순물은 이후 공정에서 패턴 불량으로 이어진다. 회로가 미세할수록 작은 오염도 문제가 된다.</p>
+
 <p>반도체 제조에서 웨이퍼 표면의 오염은 큰 문제를 일으킨다. 미세한 먼지나 불순물이 남아 있으면, 이후 공정에서 패턴이 왜곡되거나 불량이 발생할 수 있다. 특히, 회로가 점점 미세화되면서 웨이퍼의 청정도가 더욱 중요해졌다. 이 때문에 웨이퍼 세정은 반도체 제조 초기 단계에서 오염을 제거하여 불량을 방지한다.</p>
 <figure class="dg" data-dg="rca-clean" data-cap="SC-1, HF, SC-2가 각각 제거하는 오염물과 진행 순서"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>RCA 세정</div>
+
+<p class="th-gist">웨이퍼 표면의 오염을 화학 용액으로 차례차례 제거하는 표준 세정 방법이다.</p>
 
 <p>RCA 세정은 웨이퍼 표면의 오염물질을 제거하기 위한 표준 세정 방법이다. 이 방법은 두 가지 주요 단계로 이루어진다. 첫 번째는 SC1 세정으로, 알칼리성 용액을 사용해 유기물과 금속을 제거한다. 두 번째는 SC2 세정으로, 산성 용액을 통해 남아 있는 금속 이온을 제거한다. 이 과정을 통해 웨이퍼 표면은 깨끗하게 유지될 수 있다.</p>
 <div class="custom-highlight-box">[면접 팁] RCA 세정은 SC1과 SC2 두 단계로 이루어져 있으며, 각각의 단계에서 제거하는 오염물질이 다르다는 점을 기억하세요.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>웨이퍼 세정의 중요성</div>
 
+<p class="th-gist">세정은 패턴 정확도와 전기적 특성을 함께 지키는 공정이어서 수율을 좌우한다.</p>
+
 <p>웨이퍼 세정은 반도체 공정 초기 단계에서 불량을 방지하는 데 핵심적인 역할을 한다. 웨이퍼 표면이 깨끗하지 않으면, 이후 공정에서 패턴이 정확히 형성되지 않거나 전기적 특성이 저하될 수 있다. 따라서 웨이퍼 세정은 반도체의 성능과 수율을 좌우하는 중요한 과정이다. RCA 세정은 이러한 세정 과정에서 표준으로 자리 잡고 있으며, 반도체 제조업체들이 안정적인 품질을 유지하는 데 기여하고 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>RCA 세정의 단계</div>
+
+<p class="th-gist">SC1은 유기물과 파티클, SC2는 금속 이온, HF는 자연 산화막을 제거한다.</p>
 
 <p>RCA 세정은 반도체 제조 공정에서 웨이퍼 표면을 깨끗이 하는 방법으로, 세 가지 주요 단계로 구성된다. 첫 번째는 'SC1' 단계로, 암모니아(NH₄OH)와 과산화수소(H₂O₂)를 혼합하여 유기물과 일부 금속 오염을 제거한다. 두 번째 'SC2' 단계에서는 염산(HCl)과 과산화수소(H₂O₂)를 사용해 금속 오염을 제거한다. 마지막으로 'HF' 단계에서는 불산(HF)을 사용해 실리콘 산화층을 얇게 하거나 제거한다. 각 단계는 서로 다른 오염을 목표로 하여 웨이퍼 표면을 최적의 상태로 만든다.</p>
 <div class="custom-highlight-box">[실무 코멘트] RCA 세정은 모든 단계가 순서대로 중요하며, 하나라도 빠뜨리면 오염 제거 효과가 떨어질 수 있다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>세정 효과에 영향을 미치는 변수</div>
+
+<p class="th-gist">온도, 농도, 시간을 키우면 세정력은 좋아지지만 표면 손상 위험도 커진다.</p>
 
 <p>RCA 세정의 효과는 온도, 화학물 농도, 세정 시간, 용액 순환 등의 변수에 의해 좌우된다. <strong>온도</strong>는 반응 속도를 결정하는 중요한 요소로, 온도가 높을수록 세정 속도가 증가하지만 과도하게 높으면 웨이퍼 손상이 발생할 수 있다. <strong>화학물의 농도</strong> 역시 중요한 변수로, 농도가 높으면 세정 효과는 강해지지만 웨이퍼 표면에 부정적인 영향을 줄 가능성도 있다. 세정 시간 또한 중요하다. 충분한 시간이 주어지면 오염이 잘 제거되지만, 시간이 너무 길어지면 웨이퍼 표면의 손상 위험이 커진다. 마지막으로 <strong>세정 용액의 순환</strong>은 용액 내 오염물의 농도를 줄여 세정 효과를 극대화하는 데 필수적이다.</p>
 <div class="table-wrap"><table>
@@ -2951,13 +2957,19 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </table></div>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>RCA 세정의 메커니즘</div>
 
+<p class="th-gist">단계마다 다른 화학 반응으로 서로 다른 오염을 떼어 낸다.</p>
+
 <p>RCA 세정의 메커니즘은 SC1, SC2, HF 단계의 화학적 반응을 통해 오염을 제거하는 것이다. SC1 단계에서는 암모니아와 과산화수소가 반응하여 유기물과 일부 금속 오염을 산화하여 제거한다. SC2 단계에서는 염산과 과산화수소가 결합하여 금속 이온을 복합체로 만들어 제거한다. 마지막 HF 단계는 실리콘 산화층을 용해시켜 얇게 하거나 제거하여 표면을 더욱 깨끗하게 만든다. 이러한 단계별 반응을 통해 웨이퍼 표면의 다양한 오염을 효과적으로 제거할 수 있다.</p>
 <div class="custom-highlight-box">[흔한 오해] RCA 세정은 단순한 세척 방법이 아니라, 각 단계별로 다른 화학 반응을 통해 다양한 오염을 제거하는 복합적인 공정이다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>현업에서의 문제점</div>
 
+<p class="th-gist">세정이 불완전하거나 용액이 오염되면 이물질이 남고, 이후 공정에서 결함으로 쌓인다.</p>
+
 <p>RCA 세정 과정에서 발생할 수 있는 문제로는 불완전한 세정과 화학물의 오염이 있다. 세정 과정이 제대로 이루어지지 않으면 이물질이 남아 소자의 성능과 신뢰성을 저하시킬 수 있다. 또한, 화학물의 오염은 세정 용액의 효과를 감소시키고, 이는 세정 효율을 떨어뜨린다. 이러한 문제는 공정 초기 단계에서 발생할 경우, 이후 공정에서 누적되어 더 큰 결함을 초래할 수 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>세정 공정 개선 방향</div>
+
+<p class="th-gist">자동화로 조건을 일정하게 유지하고, 실시간 감시로 이상을 일찍 잡아낸다.</p>
 
 <p>세정 공정을 개선하기 위해서는 자동화 시스템과 실시간 모니터링을 도입하는 것이 효과적이다. 자동화 시스템은 세정 조건을 일관되게 유지하여 변수를 최소화한다. 실시간 모니터링은 세정이 제대로 이루어지고 있는지를 확인할 수 있게 해준다. 이를 통해 불완전한 세정을 조기에 발견하여 수정할 수 있다. 또한, 화학물의 순도를 높이고, 그 농도를 정확히 조절하는 것도 중요하다. 이러한 개선은 세정 효율을 높이고, 결함 발생을 줄이는 데 기여한다.</p>
 <div class="custom-highlight-box">[면접 팁] RCA 세정에서 화학물의 농도와 온도 조절이 왜 중요한지 설명할 수 있어야 한다.</div>
@@ -3014,7 +3026,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

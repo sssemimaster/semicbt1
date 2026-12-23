@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2223,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "리프레시 동작", "description": "메모리 반도체에서 리프레시 동작이란 저장된 데이터를 주기적으로 새로 고치는 과정을 말한다. 이는 주로 휘발성 메모리인 DRAM에서 필수적이다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-11-17", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-70ee80b0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "리프레시 동작"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "리프레시 동작", "description": "메모리 반도체에서 리프레시 동작이란 저장된 데이터를 주기적으로 새로 고치는 과정을 말한다. 이는 주로 휘발성 메모리인 DRAM에서 필수적이다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-70ee80b0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "리프레시 동작"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2897,21 +2893,31 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">리프레시 동작</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#리프레시동작</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>리프레시 동작의 개념</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">리프레시 동작</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#리프레시동작</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>리프레시 동작의 개념</div>
+
+<p class="th-gist">DRAM에 저장된 값이 사라지기 전에 주기적으로 읽어서 다시 쓰는 동작이다.</p>
 
 <p>메모리 반도체에서 <strong>리프레시 동작</strong>이란 저장된 데이터를 주기적으로 새로 고치는 과정을 말한다. 이는 주로 휘발성 메모리인 DRAM에서 필수적이다. DRAM은 각 셀이 <button type="button" class="th-term" data-def="전하를 모아 두는 부품이다. DRAM에서는 여기에 전하가 있는지 없는지로 0과 1을 저장한다.">커패시터</button>로 구성되어 있으며, 시간이 지나면서 이 커패시터에 저장된 전하가 자연적으로 누출된다. 리프레시 동작은 이러한 전하의 손실을 막기 위해 정기적으로 데이터를 읽고 다시 쓰는 과정이다.</p>
 <figure class="dg" data-dg="dram-refresh" data-cap="전하가 새는 모습, 주기적으로 다시 쓰는 방식, 리프레시의 비용"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>리프레시 동작이 필요한 이유</div>
 
+<p class="th-gist">커패시터의 전하는 시간이 지나면 저절로 샌다. 다시 채우지 않으면 값을 읽을 수 없게 된다.</p>
+
 <p>DRAM의 데이터 저장 방식 때문에 리프레시 동작이 필요하다. DRAM 셀은 작은 커패시터와 <button type="button" class="th-term" data-def="전기 신호로 전류를 켜고 끄는 반도체 스위치이다.">트랜지스터</button>로 구성되어 있어, 시간이 지나면서 전하가 누출되어 데이터가 손실될 수 있다. 리프레시 동작을 통해 이러한 전하 손실을 막고 데이터를 유지한다. 이 과정이 없으면, 저장된 데이터가 점차 손상되어 결국에는 읽을 수 없게 된다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>리프레시가 데이터 유지에 미치는 영향</div>
+
+<p class="th-gist">주기가 너무 길면 값이 사라지고, 알맞으면 DRAM도 데이터를 안정적으로 유지한다.</p>
 
 <p>리프레시 동작은 DRAM의 데이터 안정성에 직접적인 영향을 미친다. 주기적으로 데이터를 새로 고침으로써, DRAM 셀에 저장된 데이터의 무결성을 보장한다. 리프레시 주기가 적절하지 않으면 데이터 손실이 발생할 수 있으므로, 시스템 설계에서 리프레시 주기를 정확히 설정하는 것이 중요하다. 리프레시 동작 덕분에 DRAM은 휘발성 메모리임에도 불구하고 안정적으로 데이터를 저장하고 읽을 수 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>리프레시 주기 측정 방법</div>
 
+<p class="th-gist">셀이 값을 얼마나 오래 유지하는지 재서 정한다. 온도가 높으면 누설이 늘어 주기를 줄여야 한다.</p>
+
 <p>리프레시 주기는 메모리 셀에 저장된 데이터가 유효하게 유지되는 시간을 의미한다. 이 주기를 측정하는 방법은 주로 <strong>데이터 보존 시간</strong>을 기준으로 한다. 데이터 보존 시간은 특정 온도와 전압 조건에서 메모리 셀이 데이터를 잃지 않고 유지할 수 있는 최대 시간을 측정하여 얻는다. 이때 온도와 전압의 변화는 데이터 보존 시간에 큰 영향을 미치므로, 다양한 환경에서 측정이 필요하다. 특히, 온도가 높아지면 리프레시 주기가 짧아지는데, 이는 열에 의한 <button type="button" class="th-term" data-def="꺼져 있어야 할 소자에서 의도하지 않게 새어 흐르는 전류이다.">누설 전류</button> 증가 때문이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>리프레시 동작의 성능 지표</div>
+
+<p class="th-gist">자주 할수록 데이터는 안전하지만 전력을 더 쓴다.</p>
 
 <p>리프레시 동작의 성능을 평가할 때는 주로 <strong>전력 소모</strong>, <strong>데이터 보존 시간</strong>, <strong>리프레시 주기</strong> 등의 지표를 사용한다. 전력 소모는 리프레시 주기가 짧을수록 커지며, 이는 메모리 셀을 자주 리프레시해야 하기 때문이다. 데이터 보존 시간은 메모리의 안정성과 직결되며, 긴 보존 시간은 리프레시 주기를 늘릴 수 있어 전력 소모를 줄일 수 있다. 이들 지표는 서로 상호작용하며, 최적화 과정에서 균형을 맞추는 것이 중요하다.</p>
 <div class="table-wrap"><table>
@@ -2936,11 +2942,17 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>리프레시 실패율 정의</div>
 
+<p class="th-gist">리프레시를 해도 값이 사라지는 비율이다. 주기 설정과 온도, 전압의 변화가 원인이다.</p>
+
 <p>리프레시 실패율은 리프레시 동작 중 데이터가 손실되는 확률을 의미한다. 이는 주로 <strong>리프레시 주기의 설정 오류</strong>나 <strong>환경 변화</strong>로 인해 발생한다. 리프레시 실패율은 메모리의 신뢰성과 직결되며, 이를 최소화하기 위해서는 정확한 주기 설정과 환경 변화에 대한 대응이 필요하다. 환경 변화에는 온도, 전압, 그리고 전자기적 간섭 등이 포함된다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>리프레시 동작의 현업 문제</div>
 
+<p class="th-gist">리프레시하는 동안 전력을 쓰고, 그 시간에는 읽고 쓰지 못해 성능이 떨어진다.</p>
+
 <p>리프레시 동작은 DRAM에서 데이터 보존을 위해 필수적이지만, 실무에서는 여러 문제가 발생한다. 가장 큰 문제는 <strong>전력 소모</strong> 증가다. 리프레시 주기가 짧아질수록 전력 소모가 커지며, 이는 배터리 수명에 직접적인 영향을 준다. 또한, 리프레시 주기의 설정 오류는 데이터 무결성을 해칠 수 있다. 너무 긴 주기는 데이터 손실을 초래하고, 너무 짧은 주기는 불필요한 전력 소모를 유발한다. 환경 변화, 특히 온도 변화는 리프레시 주기에 영향을 미쳐, 온도가 높아질수록 더 짧은 주기를 요구한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>리프레시 동작 개선 기술</div>
+
+<p class="th-gist">온도에 맞춰 주기를 바꾸거나 필요한 부분만 리프레시해 전력을 아낀다.</p>
 
 <p>리프레시 동작의 단점을 보완하기 위한 여러 기술이 연구되고 있다. 하나의 방법은 <strong>적응형 리프레시(adaptive refresh)</strong> 기술로, 환경 조건에 따라 리프레시 주기를 동적으로 조절한다. 이 기술은 불필요한 리프레시를 줄여 전력 소모를 감소시킬 수 있다. 또 다른 방법은 <strong>온도 센서</strong>를 사용해 온도에 따라 주기를 조절하는 방식이다. 이러한 방법들은 모두 데이터 무결성을 유지하면서도 전력 효율을 높이는 데 기여한다.</p>
 <div class="custom-highlight-box">[면접 팁] 리프레시가 필요한 이유를 셀 커패시터의 전하가 누설로 줄어들기 때문이라고 원인부터 말한다. 표준 온도 범위에서 64 ms 안에 모든 행을 다시 쓰는 것이 통상 기준이라는 수치도 알아 둔다.</div>
@@ -2997,7 +3009,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

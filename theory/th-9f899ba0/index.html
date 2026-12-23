@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2897,7 +2893,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">RC 지연</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#RC지연</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 개념</span>RC 지연</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">RC 지연</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#RC지연</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 개념</span>RC 지연</div>
+
+<p class="th-gist">배선의 저항과 정전용량 때문에 신호가 늦게 도착하는 현상이다. 미세화할수록 트랜지스터보다 배선이 속도를 좌우한다.</p>
 
 <p>배선도 전선이어서 저항(R)이 있고, 이웃한 도체와 마주 보면서 정전용량(C)이 생긴다. 신호가 배선을 지나가려면 저항을 거쳐 이 정전용량을 충전해야 하므로 시간이 걸린다. 이렇게 배선의 저항과 정전용량 때문에 신호가 늦어지는 현상이 <strong>RC 지연</strong>이다.</p>
 <p>미세화가 진행되면 트랜지스터는 더 작고 빨라지지만 배선은 그렇지 않다. 배선이 가늘어지고 서로 가까워져 저항과 정전용량이 함께 커지기 때문이다. 1995년 인텔의 Mark Bohr는 배선 간격을 줄이면 집적도는 좋아지지만 RC 지연은 나빠진다고 지적했고, 첨단 공정에서는 배선 지연이 전체 속도를 좌우하게 되었다. 칩 안 짧은 국소 배선은 길이도 함께 줄어 지연이 크게 늘지 않지만, 칩을 가로지르는 긴 배선은 길이가 줄지 않아 문제가 더 심해진다.</p>
@@ -2909,17 +2907,23 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 원인</span>저항과 정전용량</div>
 
+<p class="th-gist">저항은 배선이 가늘고 길수록, 정전용량은 배선 사이가 좁고 절연막의 유전율이 클수록 커진다.</p>
+
 <p><strong>저항</strong>은 배선의 단면적이 작을수록, 길이가 길수록, 재료의 비저항이 클수록 커진다. 선폭과 두께가 줄면 같은 전류가 훨씬 좁은 길을 지나게 되므로 저항이 빠르게 올라간다.</p>
 <p><strong>정전용량</strong>은 서로 마주 보는 도체의 면적이 클수록, 간격이 좁을수록, 사이 절연막의 유전율이 클수록 커진다. 한 배선이 감당하는 정전용량은 같은 층의 옆 배선과의 용량, 위층·아래층 배선과의 용량이 모두 더해진 값이다. 배선이 촘촘하고 높이가 높을수록 옆 배선과의 용량이 큰 비중을 차지한다.</p>
 <figure class="dg" data-dg="rc-wire" data-cap="배선 사이의 정전용량이 생기는 곳과 간격의 영향"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 길이</span>길이의 제곱에 비례하는 지연</div>
 
+<p class="th-gist">지연은 배선 길이의 제곱에 비례한다. 긴 배선은 중간에 리피터를 넣어 나눈다.</p>
+
 <p>저항과 정전용량이 모두 배선 길이에 비례하므로 둘의 곱인 지연은 길이의 제곱에 비례한다. 길이가 두 배가 되면 지연은 약 네 배가 된다. 그래서 긴 배선이 문제가 된다.</p>
 <p>긴 배선은 중간에 리피터(버퍼)를 넣어 짧은 구간으로 나누면 지연이 길이에 거의 비례하는 정도로 줄어든다. 리피터도 지연과 면적, 전력을 쓰기 때문에 배선이 짧을 때는 넣지 않는 편이 낫다. 구간 길이와 리피터 크기는 지연이 최소가 되도록 최적화한다.</p>
 <figure class="dg" data-dg="rc-length" data-cap="배선 길이와 지연, 리피터의 효과"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 미세화</span>배선이 가늘어질 때 저항이 더 커지는 이유</div>
+
+<p class="th-gist">선폭이 줄면 배리어가 차지하는 비율이 커지고 전자가 표면에 자주 부딪힌다. 그래서 저항이 단면적이 준 것보다 더 커진다.</p>
 
 <p>배선이 가늘어질 때의 저항 증가는 단면적이 줄어드는 것만으로 설명되지 않는다. 두 가지가 더해진다.</p>
 <p>첫째, <strong>배리어가 차지하는 비율</strong>이 커진다. 배리어는 구리 확산을 막을 수 있어야 해서 선폭만큼 얇게 줄이기 어렵다. 선폭이 좁아지면 같은 두께의 배리어가 단면에서 차지하는 비율이 커져 전류가 지나는 구리의 단면이 줄어든다.</p>
@@ -2932,10 +2936,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>배선 높이를 키우면 단면적이 늘어 저항이 줄지만 옆 배선과 마주 보는 면적도 커져 정전용량이 늘어난다. Bohr의 분석에서는 높이와 폭의 비(종횡비)를 키우는 효과가 약 2 근처에서 한계에 이른다고 했다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>RC 지연의 평가</div>
 
+<p class="th-gist">배선 저항은 4단자 방식으로, 정전용량은 C-V로 재고, 링 오실레이터로 실제 지연을 확인한다.</p>
+
 <p>저항과 정전용량을 따로 재고 실제 지연을 확인한다. 배선 저항은 테스트용 배선 패턴에 전류를 흘려 4단자(켈빈) 방식으로 재고, 배선 사이의 정전용량은 LCR 미터나 C-V 측정으로 구한다. 배선이 포함된 링 오실레이터의 발진 주파수를 재면 실제 신호 지연을 직접 볼 수 있다.</p>
 <div class="custom-highlight-box">[실무 코멘트] 테스트 구조와 실제 회로는 배선 길이와 주변 환경이 다르므로, 측정값을 그대로 쓰지 말고 실제 회로에 맞게 해석해야 한다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 해결</span>저항과 정전용량을 나누어 줄이기</div>
+
+<p class="th-gist">저항은 구리와 얇은 배리어로, 정전용량은 low-k와 에어갭으로 줄인다.</p>
 
 <ul>
 <li><strong>저항(R)을 줄이는 방법</strong>: 알루미늄 대신 구리를 쓴다. 배리어를 가능한 한 얇게 만들고 비아 바닥의 배리어도 줄인다. 아주 좁은 배선에서는 코발트나 루테늄 같은 대체 금속을 쓴다.</li>
@@ -2996,7 +3004,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

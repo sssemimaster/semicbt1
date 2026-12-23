@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2223,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "유효 질량", "description": "결정 안의 전자는 전기장을 받으면 가속되지만, 그 정도는 진공 속 전자의 질량으로 계산한 값과 다르다. 전자가 원자들이 규칙적으로 늘어선 퍼텐셜 속을 지나며 격자와 끊임없이 힘을 주고받기 때문이다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f216132/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "유효 질량"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "유효 질량", "description": "결정 안의 전자는 전기장을 받으면 가속되지만, 그 정도는 진공 속 전자의 질량으로 계산한 값과 다르다. 전자가 원자들이 규칙적으로 늘어선 퍼텐셜 속을 지나며 격자와 끊임없이 힘을 주고받기 때문이다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f216132/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "유효 질량"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2897,12 +2893,16 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">유효 질량</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#유효질량</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>유효 질량</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">유효 질량</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#유효질량</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>유효 질량</div>
+
+<p class="th-gist">결정 속 전자가 힘을 받을 때 얼마나 무겁게 반응하는지를 나타내는 질량이다. 격자의 영향을 질량 하나에 담은 값이다.</p>
 
 <p>결정 안의 전자는 전기장을 받으면 가속되지만, 그 정도는 진공 속 전자의 질량으로 계산한 값과 다르다. 전자가 원자들이 규칙적으로 늘어선 퍼텐셜 속을 지나며 격자와 끊임없이 힘을 주고받기 때문이다. 이 힘을 하나하나 따지는 대신 외부에서 가한 힘만 남기고 격자의 영향은 질량 값에 모두 넣어 버리면, 전자를 진공 속 입자처럼 $F = m^* a$로 다룰 수 있다. 이때의 $m^*$가 <strong>유효 질량</strong>이다. 값은 보통 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="전자의 질량 m0는 약 9.11×10⁻³¹ kg이다. 유효 질량은 이 값의 몇 배인지로 적는다.">자유 전자의 질량 m0</button>의 배수로 적고, 반도체에서는 0.01배 남짓에서 1배를 넘는 값까지 나타난다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$\dfrac{1}{m^*}=\dfrac{1}{\hbar^2}\dfrac{d^2E}{dk^2}$ · $E$ 전자의 에너지, $k$ 전자의 운동 상태를 나타내는 파수 · 에너지 곡선이 많이 휘어 있을수록(곡률이 클수록) 질량이 작다 · 3차원에서는 방향마다 값이 달라서 하나의 수가 아니라 방향별 값의 묶음이다</div></details>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 원인</span>밴드의 모양이 질량을 정한다</div>
+
+<p class="th-gist">에너지 곡선이 많이 휘어 있을수록 가볍고, 평평할수록 무겁다.</p>
 
 <p>진공 속 자유 전자의 에너지는 $k$의 제곱에 비례해서, 에너지 곡선이 곡률이 일정한 포물선이다. 곡률이 일정하니 질량도 어디서나 같다. 결정 안에서는 전자의 파동이 규칙적인 원자 배열에 반사되면서 일부 에너지 구간이 사라지고(밴드갭), 남은 에너지 곡선, 곧 밴드가 포물선에서 벗어난다.</p>
 <p>외부 힘이 하는 일은 $k$를 일정한 비율로 바꾸는 것이고, 전자의 속도는 에너지 곡선의 기울기로 정해진다. 따라서 같은 힘으로 속도가 얼마나 바뀌는지는 곡선이 얼마나 휘어 있는지에 달려 있다. 밴드 바닥 근처에서는 곡선이 포물선처럼 크게 휘어서 속도가 쉽게 바뀌고, 이 구간의 전자는 가볍게 반응한다.</p>
@@ -2913,6 +2913,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 방향</span>실리콘 전도대의 골짜기</div>
 
+<p class="th-gist">실리콘의 전자는 움직이는 방향에 따라 질량이 다르다. 그래서 전류를 따질 때와 전자 수를 셀 때 다른 평균값을 쓴다.</p>
+
 <p>실리콘의 전도대 바닥은 영역 중심이 아니라 축 방향으로 치우친 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="전도대 바닥이 되는 골짜기는 X점 근처에 여섯 개이며, 세 결정축의 양쪽에 하나씩 있다.">여섯 곳</button>에 있다. 이런 극소점을 골짜기(밸리)라고 부르며, 골짜기 하나하나에서 에너지가 같은 면은 한쪽으로 길쭉한 타원체이다. 길쭉한 방향으로는 에너지가 천천히 올라가서 무겁게 반응하고, 짧은 두 방향으로는 가볍게 반응한다. 종 방향 질량은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="실리콘의 종 방향 전자 질량은 약 0.98, 횡 방향은 약 0.19이다(물성 데이터베이스). 1955년 사이클로트론 공명 실험은 0.97과 0.19로 보고했다.">약 0.98</button>, 횡 방향 질량은 약 0.19이다.</p>
 <figure class="dg" data-dg="mass-valleys" data-cap="실리콘의 여섯 골짜기와 면 방향 인장 변형이 골짜기를 가르는 모습"></figure>
 
@@ -2920,14 +2922,20 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>정공은 가전자대 꼭대기에서 곡률이 다른 두 밴드가 겹쳐 있어서, 무거운 정공(약 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="무거운 정공 약 0.49, 가벼운 정공 약 0.16(물성 데이터베이스). 자료에 따라 0.46~0.54로 실려 있다.">0.49</button>)과 가벼운 정공(약 0.16)으로 나눈다. 모양이 복잡해서 하나의 숫자로 다 설명되지는 않는다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>사이클로트론 공명</div>
 
+<p class="th-gist">자기장 속에서 전자가 도는 주파수를 재면 질량을 알 수 있다. 가벼울수록 빨리 돈다.</p>
+
 <p>유효 질량은 저울에 달 수 없어서 전하가 자기장 안에서 도는 모습으로 구한다. 자기장 $B$ 안의 캐리어는 원을 그리며 도는데, 이 회전 주파수가 질량에 반비례한다. 이 주파수에 맞는 마이크로파나 적외선을 쪼이면 흡수가 크게 일어나므로, 흡수 봉우리의 위치로 질량을 읽는다. 이를 <strong>사이클로트론 공명</strong>이라고 한다. 캐리어가 충돌하기 전에 여러 바퀴를 돌아야 해서 순도가 높은 시료와 극저온이 필요하다. 1955년에 이 방법으로 실리콘의 전도대가 길쭉한 타원체라는 사실이 확인되었고, 자기장의 방향을 바꾸면 종 질량과 횡 질량을 따로 구할 수 있다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$\omega_c=\dfrac{qB}{m^*}$ · $\omega_c$ 회전 각주파수, $q$ 전하량, $B$ 자기장 세기 · 흡수 봉우리의 위치에서 $m^*$를 구한다</div></details>
 
 <p>저항이 자기장에 따라 주기적으로 진동하는 양자 진동의 온도 의존성에서도 질량을 얻는다. 밴드 구조를 광전자 분광으로 직접 그려서 곡률을 읽는 방법도 쓴다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>질량을 바꾸는 요인</div>
 
+<p class="th-gist">재료가 가장 크게 좌우하고, 결정에 변형을 줘도 달라진다. 도핑은 질량을 바꾸지 않는다.</p>
+
 <p>가장 큰 요인은 재료이다. 밴드 구조가 재료마다 다르기 때문에 같은 전자도 질량이 크게 달라진다. 같은 재료 안에서는 방향에 따라 값이 다르다. 결정에 응력을 주어 원자 간격을 바꾸면 밴드의 모양이 바뀌어 질량이 변한다. 이것이 변형을 이용하는 채널 설계의 바탕이다. 온도의 영향은 작은 편이고, 캐리어의 에너지가 밴드 바닥에서 멀어질수록 곡선이 포물선에서 벗어나 질량이 조금씩 달라진다. 도핑은 캐리어 수를 바꿀 뿐 유효 질량을 바꾸지 않는다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 소자</span>이동도와 채널 재료</div>
+
+<p class="th-gist">가벼울수록 이동도가 높다. 채널에 변형을 주거나 재료를 바꿔 이동도를 올린다.</p>
 
 <p>질량이 작으면 같은 힘으로 더 빨리 가속된다. 캐리어가 충돌 없이 움직이는 평균 시간을 $\tau$라고 하면 이동도는 질량에 반비례한다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$\mu=\dfrac{q\tau}{m^*}$ · $\mu$ 이동도, $\tau$ 충돌 사이의 평균 시간 · 산란 시간이 같다면 유효 질량이 작을수록 이동도가 크다</div></details>
@@ -2989,7 +2997,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

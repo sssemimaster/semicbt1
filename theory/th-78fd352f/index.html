@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2899,10 +2895,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
       <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">멀티 패터닝 (SADP·LELE)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#멀티패터닝(SADP·LELE)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>멀티 패터닝 (SADP·LELE)</div>
 
+<p class="th-gist">노광 한 번으로 찍을 수 없는 촘촘한 패턴을 여러 단계로 나누어 만드는 기술이다.</p>
+
 <p><strong>멀티 패터닝</strong>은 노광 한 번으로는 찍을 수 없는 촘촘한 패턴을, 여러 번의 노광·식각이나 증착 단계를 거쳐 나누어 만드는 기술이다. 한 번의 노광으로 만들 수 있는 가장 촘촘한 간격(피치)에는 광학적 한계가 있다. 예를 들어 ArF 액침(파장 193 nm, NA 1.35)에서 k₁이 이론적 하한인 0.25라면 반피치는 약 36 nm, 즉 피치는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="0.25 × 193 / 1.35 = 35.7 nm가 반피치이고 이를 두 배 한 값이다. 실제 양산 공정은 이보다 여유를 두고 쓰므로 단일 노광의 실용 한계는 더 크다.">약 72 nm</button>이다. 이보다 촘촘한 선이 필요해지자 EUV가 준비되기 전까지 업계는 노광을 한 번에 끝내는 대신 패턴을 쪼개 여러 번에 걸쳐 만드는 길을 택했다.</p>
 <div class="custom-highlight-box">[흔한 오해] SADP가 LELE보다 항상 낫다고 생각하기 쉽다. SADP는 오버레이에 강하지만 단계가 많고, 2차원적인 불규칙 패턴을 만들기 어려워 1차원 선 패턴에 주로 쓰인다. LELE는 불규칙한 패턴도 만들 수 있는 대신 오버레이가 어렵다. 두 방식은 장단점이 맞바뀐다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 방식 1</span>LELE: 두 번 찍고 두 번 식각</div>
+
+<p class="th-gist">패턴을 마스크 두 장으로 나눠 두 번 찍고 두 번 식각한다. 두 노광의 위치가 어긋나면 간격이 달라지는 것이 약점이다.</p>
 
 <p><strong>LELE</strong>(Litho-Etch-Litho-Etch)는 가장 이해하기 쉬운 방식이다. 원래의 설계 패턴을 서로 겹치지 않는 두 묶음(A군, B군)으로 나누어 마스크를 두 장 만든다. 첫 번째 마스크로 노광하고 식각해서 A군을 하드마스크에 옮긴 뒤, 두 번째 마스크로 한 번 더 노광하고 식각해 B군을 사이사이에 넣는다. 각 마스크 안에서는 선 사이가 넉넉해서 기존 장비로 찍을 수 있고, 둘을 합치면 피치가 절반이 된다.</p>
 <figure class="dg" data-dg="lele-flow" data-cap="두 번 노광·식각하는 LELE와 오버레이 오차"></figure>
@@ -2911,14 +2911,20 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>LELE의 가장 큰 약점은 <strong>오버레이</strong>이다. 두 번의 노광이 각각 따로 정렬되므로, 두 번째 노광이 조금만 어긋나도 B군이 한쪽으로 쏠려 이웃 선과의 간격이 한쪽은 좁고 한쪽은 넓어진다. 또 두 번의 노광은 서로 독립이어서 A군과 B군의 선폭 분포가 서로 다른 평균을 갖는 두 봉우리 모양이 되기도 한다. 간격이 좁아진 쪽은 단락 위험이 커지고 선폭이 흔들리면 저항과 용량도 흔들린다. 여기에 마스크 두 장, 노광 두 번, 식각 두 번이 필요해서 비용도 오른다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 방식 2</span>SADP: 스페이서로 피치를 줄인다</div>
 
+<p class="th-gist">심 패턴의 옆벽에 막을 입혀 새 마스크로 쓴다. 선폭을 막 두께가 정하고 정렬 오차가 생기지 않는다.</p>
+
 <p><strong>SADP</strong>(Self-Aligned Double Patterning, 자기 정렬 이중 패터닝)는 발상이 다르다. 노광으로는 거친 피치의 심 패턴(<strong>맨드릴</strong>)만 만들고, 이 패턴의 옆벽에 만든 얇은 막(스페이서)을 새 마스크로 쓴다. 과정은 다섯 단계이다. 맨드릴을 만들고, 그 위에 막을 균일하게 덮고, 평평한 면의 막을 이방성 식각으로 걷어내 옆벽에만 남기고, 맨드릴을 선택적으로 제거하고, 남은 스페이서를 마스크 삼아 아래 막을 식각한다. 맨드릴 하나가 있던 자리에 스페이서가 두 개 남으므로 선의 수가 두 배, 피치가 절반이 된다.</p>
 <figure class="dg" data-dg="sadp-flow" data-cap="맨드릴에서 피치 절반 패턴까지 다섯 단계"></figure>
 
 <p>SADP의 핵심은 <strong>선폭을 노광이 아니라 막의 두께가 정한다</strong>는 점이다. 증착은 두께를 매우 균일하게 만들 수 있어서 선폭 균일도가 좋고, 두 선이 하나의 맨드릴에서 함께 만들어지므로(자기 정렬) 두 번째 노광이 없어 LELE 같은 정렬 오차가 생기지 않는다. 그래서 규칙적인 선 패턴이 반복되는 낸드 플래시 같은 메모리에서 먼저 양산에 쓰였고, 이후 논리 소자의 미세한 배선과 핀에도 쓰였다. 스페이서 막을 한 번 더 입혀 같은 과정을 되풀이하면 피치가 4분의 1이 되는 <strong>SAQP</strong>(자기 정렬 사중 패터닝)가 된다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 부수 공정</span>컷 마스크</div>
 
+<p class="th-gist">SADP는 길게 이어진 선만 만들기 때문에, 선을 끊어 줄 컷 마스크가 따로 필요하다.</p>
+
 <p>SADP로 만들어지는 것은 길게 이어진 선 패턴이다. 실제 배선은 군데군데 끊어져야 하므로 선을 잘라 내는 별도의 마스크(컷 마스크, 블록 마스크)가 필요하다. 이 마스크 노광은 선에 정확히 맞춰야 하므로 여기서도 오버레이가 중요해진다. 7 nm 급에서 금속 피치가 40 nm 이하가 되면서 이처럼 맨드릴 마스크와 블록 마스크 두 장을 쓰는 스페이서 방식이 필수가 되었다고 설명하는 특허도 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>피치 워크와 가장자리 배치 오차</div>
+
+<p class="th-gist">스페이서 두께나 심의 폭이 고르지 않으면 선 간격이 번갈아 달라진다. 관건은 패턴 가장자리의 위치 오차이다.</p>
 
 <p>SADP에도 약점이 있다. 스페이서 두께가 맨드릴 둘레에서 조금씩 다르거나 맨드릴의 선폭이 목표에서 어긋나면, 맨드릴이 있던 자리의 간격(S1)과 이웃 맨드릴 사이 간격(S2)이 달라진다. 모든 선이 같은 간격이어야 하는데 간격이 두 가지로 번갈아 나타나는 현상이 <strong>피치 워크</strong>이다. 맨드릴의 선폭, 스페이서 두께, 스페이서 모양이 어긋나면 생기며, SAQP처럼 단계가 많아지면 오차가 더 쌓인다. 또 에치백 후의 스페이서가 한쪽으로 기울거나 비대칭이면 식각 균일도가 나빠지고 선 가장자리 거칠기도 커진다.</p>
 <figure class="dg" data-dg="pitch-walk" data-cap="스페이서 패턴의 간격이 번갈아 달라지는 피치 워크"></figure>
@@ -2927,6 +2933,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-highlight-box">[면접 팁] LELE와 SADP를 정의한 뒤 각각의 약점을 함께 말하면 이해도가 드러난다. LELE는 노광 두 번의 오버레이, SADP는 스페이서 두께와 맨드릴 선폭의 균일도(피치 워크)가 약점이고, 둘 다 공정 수와 비용이 늘어난다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 선택</span>EUV 이후의 멀티 패터닝</div>
+
+<p class="th-gist">EUV가 나온 뒤에도 층마다 비용, 불량률, 정렬 요구를 비교해 방식을 고른다.</p>
 
 <p>멀티 패터닝은 시간이 많이 든다. 마스크 층이 늘면 그만큼 노광·식각·세정이 되풀이되어, 7 nm 급에서 이를 극단적으로 쓰면 웨이퍼 하나를 출하하는 데 5개월에 가깝게 걸린다는 설명도 있다. EUV가 도입되면서 일부 층은 단일 노광으로 대체되었다. 하지만 한 번의 EUV 노광으로 아주 촘촘한 피치를 안정적으로 찍는 것은 확률적 결함과 처리량 때문에 쉽지 않아, 가장 촘촘한 층에서는 EUV 위에 다시 이중 패터닝을 쓰거나 High-NA 장비를 기다리는 선택지가 논의된다. 결국 어떤 방식을 쓸지는 비용과 불량률, 정렬 요구, 처리 시간을 층마다 비교해 정한다.</p>
 <div class="custom-highlight-box">[실무 코멘트] 멀티 패터닝 층은 노광 한 번이 아니라 증착, 식각, 세정까지 여러 공정이 이어져서 불량 원인을 찾기도 어렵다. 한 단계의 작은 편차가 뒤 단계에서 증폭되므로, 단계마다 선폭과 두께를 측정해 공정 전체를 함께 최적화한다.</div>
@@ -2983,7 +2991,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

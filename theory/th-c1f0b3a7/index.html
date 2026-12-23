@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2223,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CMOS 인버터 한 개를 8대 공정으로 만들어 보기", "description": "보통 8대 공정을 웨이퍼 → 산화 → 포토 → 식각 → 증착·이온 주입 → 금속 배선 → EDS → 패키징 순서로 외운다. 그런데 칩 하나를 처음부터 끝까지 따라가 보면 이 순서대로 한 번씩만 지나가지 않는다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-11-28", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-c1f0b3a7/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "CMOS 인버터 한 개를 8대 공정으로 만들어 보기"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CMOS 인버터 한 개를 8대 공정으로 만들어 보기", "description": "보통 8대 공정을 웨이퍼 → 산화 → 포토 → 식각 → 증착·이온 주입 → 금속 배선 → EDS → 패키징 순서로 외운다. 그런데 칩 하나를 처음부터 끝까지 따라가 보면 이 순서대로 한 번씩만 지나가지 않는다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-c1f0b3a7/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "CMOS 인버터 한 개를 8대 공정으로 만들어 보기"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2897,12 +2893,16 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 9. 공정 통합 (Integration) <span class="opacity-50">·</span> 약 11분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">CMOS 인버터 한 개를 8대 공정으로 만들어 보기</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#CMOS공정흐름</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#8대공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#공정통합</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>8대 공정은 순서표가 아닌 동작 모음</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 9. 공정 통합 (Integration) <span class="opacity-50">·</span> 약 12분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">CMOS 인버터 한 개를 8대 공정으로 만들어 보기</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#CMOS공정흐름</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#8대공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#공정통합</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>8대 공정은 순서표가 아닌 동작 모음</div>
+
+<p class="th-gist">8대 공정은 한 번씩 지나가는 순서가 아니라, 칩의 층을 만들 때마다 골라 쓰는 동작의 이름이다.</p>
 
 <p>보통 8대 공정을 웨이퍼 → 산화 → 포토 → 식각 → 증착·이온 주입 → 금속 배선 → EDS → 패키징 순서로 외운다. 그런데 칩 하나를 처음부터 끝까지 따라가 보면 이 순서대로 한 번씩만 지나가지 않는다. 포토와 식각은 수십 번 나오고, 산화와 증착과 이온 주입도 사이사이에 계속 끼어든다.</p>
 <p>이유는 간단하다. 8대 공정은 '무엇을 하는 동작인가'로 붙인 이름이고, 칩은 '어디를 만드는가'에 따라 한 곳씩 쌓이기 때문이다. 마치 요리의 '썰기, 굽기, 볶기'가 동작 이름이고, 한 접시는 그 동작들을 여러 번 섞어서 완성하는 것과 같다.</p>
 <p>그래서 이 글은 가장 작은 회로인 CMOS 인버터 하나(NMOS 1개 + PMOS 1개)를 만들면서, 장면마다 8대 공정의 어떤 동작이 쓰이는지 본다. 이 한 개를 이해하면 훨씬 큰 칩도 같은 동작의 반복으로 보인다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>모든 장면에 숨어 있는 3박자</div>
+
+<p class="th-gist">어디를 만들든 막을 깔고, 포토로 틀을 만들고, 열린 곳만 깎거나 불순물을 넣는 일이 되풀이된다.</p>
 
 <p>어디를 만들든 공정은 거의 같은 3박자로 돈다.</p>
 <ol>
@@ -2917,11 +2917,15 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>만들 것: 입력을 뒤집는 스위치 한 쌍</div>
 
+<p class="th-gist">인버터는 입력을 뒤집어 내보내는 회로이다. PMOS와 NMOS 가운데 하나만 켜져 출력을 전원이나 접지에 잇는다.</p>
+
 <p>인버터는 입력이 0이면 1을, 1이면 0을 내보낸다. PMOS는 입력이 0일 때 켜져 출력을 전원(VDD)에 잇고, NMOS는 입력이 1일 때 켜져 출력을 접지(GND)에 잇는다. 둘 중 하나만 켜지므로 값이 유지되는 동안은 전류가 거의 흐르지 않는다.</p>
 <p>이 스위치 한 쌍을 웨이퍼 위에 만드는 과정을 아래 그림 하나로 먼저 훑어 보자. 단계를 누를 때마다 새로 생긴 부분에 하늘색 테두리가 생기고, 그림 아래 알약에는 그 장면에서 쓰인 8대 공정이 켜진다.</p>
 <figure class="dg" data-dg="cmos-build" data-cap="웨이퍼에서 인버터 한 개가 완성되기까지 여덟 장면의 단면"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 한눈에</span>장면 8개와 공정의 대응표</div>
+
+<p class="th-gist">인버터는 여덟 장면으로 만들어지고, 소자 분리부터 배선까지 거의 모든 장면에 포토가 들어간다.</p>
 
 <div class="table-wrap"><table>
 <thead>
@@ -2979,9 +2983,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장면 1</span>웨이퍼: 아무것도 없는 바탕</div>
 
+<p class="th-gist">붕소를 조금 섞은 p형 실리콘 웨이퍼가 바탕이다. 모든 회로가 이 위에 쌓인다.</p>
+
 <p>바탕은 붕소를 조금 섞은 p형 실리콘 웨이퍼다. 정제한 실리콘을 단결정 잉곳으로 키우고, 얇게 잘라 거울처럼 연마해 만든다. 이 장면은 한 번뿐이고, 이후 모든 회로가 이 위에 쌓인다.</p>
 <p>웨이퍼가 투입되기 전에 표면의 먼지와 유기물, 금속 오염은 습식 세정으로 닦아 낸다. 사실 세정은 8대 공정의 이름에는 없지만, 거의 모든 장면 사이에 끼어 있다. 오염이 남은 채 다음 막을 올리면 소자 특성이 틀어지기 때문이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장면 2</span>소자 분리: 트랜지스터 사이에 벽 세우기</div>
+
+<p class="th-gist">이웃한 두 트랜지스터 사이에 홈을 파고 산화막을 채워 절연 벽을 세운다.</p>
 
 <p>나란히 놓인 NMOS와 PMOS가 서로 전기를 주고받으면 안 된다. 그래서 둘 사이에 절연 벽을 먼저 세운다. 이 벽이 STI(얕은 트렌치 소자 분리)다. 3박자가 그대로 나온다.</p>
 <ol>
@@ -2998,12 +3006,16 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장면 3</span>웰: PMOS가 앉을 자리를 n형으로</div>
 
+<p class="th-gist">PMOS가 놓일 자리만 열고 인을 깊게 주입해 n형 웰을 만든다. 겉모양은 그대로이고 성질만 바뀐다.</p>
+
 <p>기판이 p형이라 NMOS는 그대로 만들 수 있다. 그런데 PMOS는 n형 바닥에 놓여야 동작한다. 그래서 PMOS 자리에만 n형 영역(n-well)을 따로 만든다.</p>
 <p>여기에 3박자가 다시 나온다. 포토로 PMOS 자리만 열어 두고, 그 구멍으로 인 같은 n형 불순물을 이온 주입으로 깊게 박아 넣는다. 감광막이 덮은 곳은 이온이 막혀 그대로 p형으로 남는다. 주입으로 어지러워진 결정은 열처리로 다시 정돈하고, 불순물이 제 자리에서 일하도록 만든다.</p>
 <figure class="dg" data-dg="cmos-well" data-cap="PMOS 자리에만 n-well이 생기는 과정"></figure>
 
 <p>이 장면은 '스텐실 위에서 스프레이 뿌리기'의 대표 사례다. 식각처럼 아무것도 깎지 않았는데도 웨이퍼의 전기적 성질이 영역별로 달라졌다는 점이 중요하다. 겉모양은 그대로이고 속성만 바뀐다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장면 4</span>게이트: 트랜지스터의 손잡이 만들기</div>
+
+<p class="th-gist">얇은 산화막을 키우고 그 위에 게이트 재료를 올린 뒤, 가는 줄만 남기고 깎는다. 줄의 폭이 채널 길이가 된다.</p>
 
 <p>게이트는 채널 위에 놓이는 손잡이로, 전압을 걸면 아래에 전류가 지나는 길이 생긴다. 만드는 순서는 다음과 같다.</p>
 <ol>
@@ -3018,6 +3030,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-highlight-box">[실무 코멘트] 게이트 선폭은 칩 성능과 직결되어 포토·식각·계측이 한 팀처럼 움직인다. 폭이 관리 한계 근처로 슬금슬금 올라가면 SPC 경고가 먼저 알려 준다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장면 5</span>소스·드레인: 전류가 드나드는 문</div>
+
+<p class="th-gist">게이트 양옆에 불순물을 진하게 넣는다. 게이트가 이온을 막아 주어 채널 자리가 저절로 남는다.</p>
 
 <p>게이트 양옆에 소스와 드레인을 만든다. 이번에도 포토와 이온 주입이 짝이다.</p>
 <ol>
@@ -3036,6 +3050,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장면 6</span>콘택: 위로 올라가는 금속 기둥</div>
 
+<p class="th-gist">절연막에 깊은 구멍을 뚫고 텅스텐으로 채워 트랜지스터와 배선을 잇는 기둥을 만든다.</p>
+
 <p>트랜지스터는 만들어졌지만 아직 바깥과 이어지는 길이 없다. 위쪽 배선과 닿을 기둥을 세운다.</p>
 <ol>
 <li><strong>증착</strong>: 트랜지스터 전체를 두꺼운 절연막으로 덮는다. 위가 울퉁불퉁하므로 CMP로 평평하게 간다.</li>
@@ -3051,6 +3067,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장면 7</span>배선: 흩어진 소자를 회로로 묶기</div>
 
+<p class="th-gist">금속선으로 두 트랜지스터를 이으면 비로소 인버터가 된다. 구리는 홈을 파고 채우는 방식으로 놓는다.</p>
+
 <p>이제 선을 긋는다. 금속 1층에서 NMOS의 소스는 접지로, PMOS의 소스는 전원으로, 두 드레인은 서로 이어 출력으로 모은다. 두 게이트는 위층으로 올라가 입력 하나로 합친다. 같은 NMOS와 PMOS라도 어떻게 잇느냐에 따라 인버터가 되기도 하고 다른 회로가 되기도 한다.</p>
 <p>배선에는 구리가 주로 쓰인다. 구리는 식각으로 깎기 어려워서 순서를 뒤집는다. 절연막을 먼저 깔고, 포토와 식각으로 선이 놓일 홈을 판 뒤, 배리어 막과 구리를 채우고 CMP로 갈아 낸다. 이를 다마신 방식이라 하며, 위층으로 갈수록 이 과정이 층마다 되풀이된다.</p>
 <figure class="dg" data-dg="cmos-wire" data-cap="홈을 먼저 파고 구리를 채워 배선을 만드는 다마신 과정"></figure>
@@ -3058,6 +3076,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-highlight-box">[실무 코멘트] 배선이 가늘고 길수록 신호가 느려지는 RC 지연이 커진다. 그래서 칩이 미세화될수록 트랜지스터 속도보다 배선 속도가 병목이 되기 쉽다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장면 8</span>검사와 포장: 웨이퍼가 부품이 되기까지</div>
+
+<p class="th-gist">웨이퍼째로 칩을 검사해 합격한 칩만 자르고 포장한다. 앞 장면의 작은 편차가 여기서 수율로 드러난다.</p>
 
 <p>웨이퍼 한 장에는 같은 칩이 격자로 수백~수천 개 찍혀 있다. 먼저 웨이퍼째로 EDS를 한다. 프로브 카드의 바늘을 칩 패드에 대고 신호를 넣어 합격과 불량을 가리고, 결과는 웨이퍼 위치별 지도로 남는다. 불량이 한 곳에 몰려 있으면 앞 장면들 가운데 어느 공정이 문제인지 단서가 된다.</p>
 <figure class="dg" data-dg="cmos-wafer-chip" data-cap="웨이퍼 위 칩이 검사, 절단, 포장을 거쳐 부품이 되는 과정"></figure>
@@ -3138,7 +3158,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

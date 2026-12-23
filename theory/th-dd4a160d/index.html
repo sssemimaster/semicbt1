@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2223,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "웨이퍼 연마(CMP)", "description": "반도체 제조에서 웨이퍼 표면이 울퉁불퉁하면 문제가 생긴다. 표면이 고르지 않으면 이후 공정에서 패턴이 왜곡될 수 있고, 이는 회로의 성능 저하로 이어진다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-11-17", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-dd4a160d/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "웨이퍼 연마(CMP)"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "웨이퍼 연마(CMP)", "description": "반도체 제조에서 웨이퍼 표면이 울퉁불퉁하면 문제가 생긴다. 표면이 고르지 않으면 이후 공정에서 패턴이 왜곡될 수 있고, 이는 회로의 성능 저하로 이어진다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-dd4a160d/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "웨이퍼 연마(CMP)"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2899,19 +2895,29 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
       <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 1. 웨이퍼 제조 공정 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">웨이퍼 연마(CMP)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#웨이퍼연마(CMP)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>웨이퍼 연마가 필요한 이유</div>
 
+<p class="th-gist">표면이 울퉁불퉁하면 다음 층의 패턴이 왜곡된다. CMP는 표면을 평평하게 만들어 이 문제를 막는다.</p>
+
 <p>반도체 제조에서 웨이퍼 표면이 울퉁불퉁하면 문제가 생긴다. 표면이 고르지 않으면 이후 공정에서 패턴이 왜곡될 수 있고, 이는 회로의 성능 저하로 이어진다. 특히, 다층 구조를 가지는 현대 반도체에서는 층간의 불균형이 누적되어 더욱 심각한 문제를 일으킨다. 이를 해결하기 위해 웨이퍼 표면을 평탄하게 만드는 과정이 필요하다. <strong>웨이퍼 연마(CMP, Chemical Mechanical Planarization)</strong>는 이러한 표면 불균형을 해결하기 위한 공정이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>CMP의 본질</div>
 
+<p class="th-gist">슬러리의 화학 반응과 패드의 기계적 마찰을 함께 써서 표면을 평탄하게 만드는 공정이다.</p>
+
 <p>CMP는 화학적 반응과 기계적 마찰을 결합하여 웨이퍼 표면을 평탄하게 만드는 공정이다. 화학적 슬러리(연마제)와 패드가 함께 사용되어 웨이퍼 표면의 돌출된 부분을 제거한다. 이 과정에서 슬러리는 화학적으로 물질을 부드럽게 하고, 패드는 물리적으로 이를 닦아내는 역할을 한다. 결과적으로, 웨이퍼 표면은 균일하게 평탄해진다. CMP는 반도체 제조의 여러 단계에서 필요하며, 특히 다층 <button type="button" class="th-term" data-def="칩 안에서 소자들을 서로 이어 전기 신호를 전달하는 금속선이다.">배선</button> 공정에서 그 중요성이 더욱 강조된다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>CMP의 직관적 이해</div>
+
+<p class="th-gist">단순히 갈아 내는 것이 아니라, 튀어나온 부분과 불필요한 물질만 골라 제거한다.</p>
 
 <p>CMP는 일상적인 연마 작업과 비슷한 면이 있다. 그러나 CMP는 단순한 연마와 달리 화학적 반응을 활용해 물질을 선택적으로 제거하기 때문에, 정밀도가 훨씬 더 높다. CMP에서 중요한 것은 얼마나 평탄하게 만드느냐가 아니라, 불필요한 부분만을 얼마나 정밀하게 제거하느냐다. 이 과정에서 사용되는 슬러리와 패드는 각각 웨이퍼의 특정 물질과 반응하여 선택적으로 제거를 돕는다. </p>
 <figure class="dg" data-dg="cmp" data-cap="CMP 장비 구조와 구리를 평탄하게 갈아내는 과정, 과연마 문제"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>CMP 균일성 평가</div>
 
+<p class="th-gist">표면이 얼마나 평평한지와 얼마나 빨리 깎이는지, 즉 평탄도와 제거율로 평가한다.</p>
+
 <p>CMP(화학 기계적 연마)는 웨이퍼 표면의 평탄도를 높이는 과정이다. 이 과정의 성과를 평가하기 위해 <strong>평탄도</strong>와 <strong>제거율</strong>을 측정한다. 평탄도는 웨이퍼 표면의 높낮이 차이를 나타내며, 주로 광학적 방법으로 측정한다. 제거율은 단위 시간당 연마된 물질의 두께를 의미하며, 주로 두께 측정 장비를 통해 확인한다. 이 두 가지 측정 결과는 CMP 공정의 성공 여부를 판단하는 중요한 지표이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>공정 변수와 결과</div>
+
+<p class="th-gist">압력과 속도를 높이면 빨리 깎이지만 표면 손상과 불균일이 늘어난다.</p>
 
 <p>CMP 공정의 결과는 여러 변수에 의해 좌우된다. <strong>압력</strong>, <strong>속도</strong>, <strong>슬러리 조성</strong>이 주요 변수이다. 압력은 연마 패드가 웨이퍼에 가하는 힘으로, 증가하면 제거율이 높아지지만 과도한 압력은 표면 손상을 초래할 수 있다. 연마 속도는 패드와 웨이퍼의 상대적 움직임 속도로, 빠를수록 제거율이 높아지지만 균일성이 저하될 수 있다. 슬러리 조성은 화학적 반응에 영향을 주며, 슬러리의 pH나 입자 크기 등이 연마 효율과 표면 품질에 영향을 미친다.</p>
 <div class="table-wrap"><table>
@@ -2940,6 +2946,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 동작 원리</span>CMP의 물리·화학적 작용</div>
 
+<p class="th-gist">화학 반응이 표면을 무르게 만들고 마찰이 그 층을 깎아 낸다. 제거율은 압력과 속도에 비례한다.</p>
+
 <p>CMP는 물리적 연마와 화학적 반응이 결합된 공정이다. 물리적으로는 연마 패드와 슬러리 입자가 웨이퍼 표면을 마모한다. 화학적으로는 슬러리 내 화학 물질이 웨이퍼 표면의 특정 층을 선택적으로 반응시켜 제거를 돕는다. 이러한 작용은 다음 수식으로 나타낼 수 있다:</p>
 <p>$$
 R = k \cdot P \cdot V \cdot C
@@ -2954,8 +2962,12 @@ $$</p>
 <p>위 수식은 CMP의 물리적, 화학적 작용을 정량적으로 설명하며, 각 변수의 변화가 제거율에 미치는 영향을 명확히 보여준다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>CMP에서 발생하는 문제들</div>
 
+<p class="th-gist">가장 흔한 문제는 스크래치와 파티클이다. 패드 마모도 공정을 흔든다.</p>
+
 <p>CMP 공정에서는 여러 가지 실무적인 문제가 발생한다. 가장 흔한 문제는 <strong>스크래치</strong>와 <strong>파티클</strong>이다. 이들은 웨이퍼 표면에 결함을 유발해 후속 공정에 영향을 미친다. 또한, <strong>균일성</strong> 문제가 발생할 수 있다. 이는 제거율($R$)이 웨이퍼 전체에 고르게 분포하지 않을 때 나타난다. 제거율의 불균일성은 결국 칩의 성능과 <button type="button" class="th-term" data-def="만든 칩 가운데 정상 동작하는 칩의 비율이다.">수율</button>에 영향을 줄 수 있다. 이 외에도 슬러리 조성($C$)이나 패드 마모로 인한 공정 변동성이 문제가 될 수 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>CMP 공정의 품질 향상</div>
+
+<p class="th-gist">슬러리 조성과 패드를 막질에 맞추고, 압력과 속도를 조절해 품질을 높인다.</p>
 
 <p>CMP에서 품질을 향상시키기 위한 방법으로는 여러 가지가 있다. <strong>슬러리 조성</strong>과 <strong>패드</strong>의 조정이 대표적이다. 슬러리 조성은 연마 효율과 제거율($R$)에 직접적으로 영향을 미치므로, 적절한 조성을 유지하는 것이 중요하다. 패드의 경우, 마모가 심하면 균일성이 떨어지므로 주기적인 패드 교체가 필요하다. 또한, <strong>압력</strong>($P$)과 <strong>속도</strong>($V$)를 최적화하여 균일성을 향상시킬 수 있다. 이 두 변수는 제거율과 밀접하게 관련되어 있으므로, 공정 조건에 맞게 조절해야 한다.</p>
 <div class="custom-highlight-box">[면접 팁] CMP를 화학적 작용과 기계적 작용이 함께 일어나는 평탄화로 정의하고, 슬러리는 화학 작용을, 패드와 연마 입자는 기계 작용을 맡는다고 나눠 답한다. 대표 결함인 디싱과 침식(erosion)까지 말하면 좋다.</div>
@@ -3012,7 +3024,7 @@ $$</p>
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

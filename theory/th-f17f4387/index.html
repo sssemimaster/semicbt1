@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2223,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "패키지 열 방출", "description": "반도체 소자가 정상 작동하지 않거나 수명이 짧아지는 문제는 주로 열 관리 실패에서 비롯된다. 소자 내부에서 발생하는 열을 제대로 방출하지 못하면 온도가 상승하고, 이는 소자의 전기적 특성을 변형시켜 성능을 저하시…", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-03", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f17f4387/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "패키지 열 방출"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "패키지 열 방출", "description": "반도체 소자가 정상 작동하지 않거나 수명이 짧아지는 문제는 주로 열 관리 실패에서 비롯된다. 소자 내부에서 발생하는 열을 제대로 방출하지 못하면 온도가 상승하고, 이는 소자의 전기적 특성을 변형시켜 성능을 저하시…", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f17f4387/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "패키지 열 방출"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2897,21 +2893,31 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">패키지 열 방출</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#패키지열방출</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>열 방출 문제와 성능 저하</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">패키지 열 방출</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#패키지열방출</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>열 방출 문제와 성능 저하</div>
+
+<p class="th-gist">칩의 열이 빠져나가지 못하면 온도가 올라 성능이 떨어지고 수명이 줄어든다.</p>
 
 <p>반도체 소자가 정상 작동하지 않거나 수명이 짧아지는 문제는 주로 열 관리 실패에서 비롯된다. 소자 내부에서 발생하는 열을 제대로 방출하지 못하면 온도가 상승하고, 이는 소자의 전기적 특성을 변형시켜 성능을 저하시킨다. 또한, 과도한 열은 소자의 물리적 손상을 초래할 수 있어 고장 가능성을 높인다. 따라서 열을 효과적으로 방출하는 패키지 설계는 소자의 안정성과 성능을 유지하는 데 필수적이다.</p>
 <figure class="dg" data-dg="thermal-path" data-cap="칩에서 방열판까지 열이 지나는 길, 직렬 열 저항, 접촉 틈을 없애는 방법"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>패키지 열 방출의 정의</div>
 
+<p class="th-gist">칩에서 생긴 열을 패키지를 거쳐 밖으로 내보내 온도를 일정 범위로 유지하는 일이다.</p>
+
 <p><strong>패키지 열 방출</strong>이란 소자 내부에서 발생한 열을 외부로 전달하여 소자의 온도를 조절하는 과정이다. 반도체 소자는 전류가 흐를 때 열을 발생시키며, 이 열이 쌓이면 소자의 온도가 상승하게 된다. 패키지는 이 열을 외부로 방출하는 역할을 하여 소자의 온도를 특정 범위 내로 유지한다. </p>
 <div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>열 방출의 개념적 이해</div>
+
+<p class="th-gist">열을 빼내는 것만큼, 한곳에 몰리지 않게 고르게 퍼뜨리는 것도 중요하다.</p>
 
 <p>열 방출은 마치 뜨거운 물체를 식히기 위해 바람을 불어 식히는 것과 비슷하다. 패키지는 열을 효과적으로 외부로 전달하여 소자의 온도를 조절하는데, 이는 소자의 안정적인 작동을 보장한다. 패키지 설계에서 열 방출은 단순히 열을 제거하는 것이 아니라, 열이 고르게 퍼지도록 하여 특정 부위가 과열되지 않도록 하는 것을 포함한다. 이러한 열 관리 전략은 소자의 신뢰성을 높이고, 장기적으로는 수명을 연장하는 데 기여한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>열 방출을 측정하는 다양한 방법</div>
 
+<p class="th-gist">열이 얼마나 빠져나가기 어려운지는 열 저항으로, 온도 분포는 적외선 카메라로 본다.</p>
+
 <p>패키지 열 방출을 정확히 측정하는 것은 소자 성능과 안정성을 평가하기 위해 필수적이다. 열 방출 측정 방법에는 여러 가지가 있는데, 대표적으로 <strong>열 저항 측정</strong>과 <strong>적외선 열화상</strong>이 있다. 열 저항 측정은 소자의 온도와 소비 전력을 이용해 열 저항을 계산하는 방식이다. 이때 패키지의 열 저항은 $R_{\text{th}} = \frac{\Delta T}{P}$로 나타내며, $\Delta T$는 온도 차이, $P$는 전력이다. 적외선 열화상은 적외선 카메라를 사용해 소자의 표면 온도를 시각적으로 확인하는 방법이다. 이 방법은 비접촉식으로 빠르게 온도를 측정할 수 있어 실무에서 널리 사용된다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>열 방출에 영향을 미치는 주요 요인</div>
+
+<p class="th-gist">열전도가 좋은 재료, 짧은 열 경로, 낮은 주위 온도가 열 방출을 돕는다.</p>
 
 <p>패키지 열 방출의 효율은 여러 요인에 의해 좌우된다. <strong>패키지 재료</strong>는 열 전도도에 직접적인 영향을 미친다. 높은 열 전도도를 가진 재료는 열을 더 효과적으로 방출할 수 있다. <strong>패키지 설계</strong> 또한 중요하다. 예를 들어, 핀이나 히트 싱크와 같은 구조적 요소들은 열 방출을 촉진한다. <strong>환경 조건</strong>도 고려해야 한다. 주위 온도가 낮을수록 열 방출이 더 원활하다. 이러한 변수들은 서로 상호작용하며, 최적의 열 방출을 위해서는 모든 요소를 균형 있게 설계해야 한다.</p>
 <div class="table-wrap"><table>
@@ -2938,13 +2944,19 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </table></div>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>열 발생의 원인</div>
 
+<p class="th-gist">칩이 쓰는 전력이 열로 바뀐다. 전류가 클수록 열도 많아진다.</p>
+
 <p>패키지 내에서 열이 발생하는 주요 원인은 <strong>전력 소비</strong>와 <strong>전류 흐름</strong>이다. 소자가 작동하면서 전력을 소비할 때, 일부 에너지가 열로 변환된다. 이는 주로 저항성 손실과 관련된다. 또한, 전류가 흐르면서 접합부에서 발생하는 <strong>캐리어 재결합</strong>도 열 발생의 원인 중 하나이다. 이러한 열 발생은 소자 내부의 온도를 상승시키고, 적절한 열 방출이 이루어지지 않으면 소자의 성능 저하와 손상을 초래할 수 있다.</p>
 <div class="custom-highlight-box">[실무 코멘트] 실제 패키지에서는 칩과 방열판 사이의 열 계면 재료(TIM)가 전체 열 저항에서 큰 비중을 차지하는 경우가 많다. 그래서 방열 설계에서는 TIM의 종류와 접합 두께 관리가 중요하다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>열 방출 문제 사례</div>
 
+<p class="th-gist">열 저항이 예상보다 높으면 온도가 올라 특성이 변하고, 일부가 과열되기도 한다.</p>
+
 <p>현장에서 패키지 열 방출 문제는 다양한 방식으로 나타난다. 예를 들어, <strong>열 저항 값</strong>이 예상보다 높아지면 소자의 온도가 상승해 전기적 특성이 변화할 수 있다. 이는 시스템의 성능 저하나 수명 단축으로 이어질 수 있다. 또 다른 사례로는 <strong>패키지 재료</strong>의 열 전도성이 낮아 열이 효과적으로 방출되지 않는 경우가 있다. 이러한 문제는 고전력 소자에서 특히 두드러진다. 해결하지 않으면 소자의 안정성에 큰 영향을 줄 수 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>열 방출 성능 향상</div>
+
+<p class="th-gist">열이 지나는 길을 짧게 설계하고, 열전도가 좋은 재료와 방열판을 함께 쓴다.</p>
 
 <p>패키지 열 방출 성능을 개선하기 위해 여러 접근법을 사용할 수 있다. 첫째, <strong>패키지 설계</strong>를 최적화해 열이 쉽게 전달될 수 있는 구조로 만든다. 예를 들어 히트 싱크나 열 파이프를 추가해 열 방출 경로를 확장할 수 있다. 둘째, <strong>재료 선택</strong>을 통해 열 전도성이 높은 소재를 사용한다. 이는 열이 빠르게 전파될 수 있어 열 저항을 줄이는 데 도움이 된다. 셋째, <strong>환경 조건</strong>을 조절해 외부 냉각 시스템을 활용하거나 주변 온도를 낮추는 방법도 있다. 이는 열 방출을 보조하며 소자의 열 안정성을 높인다.</p>
 <div class="custom-highlight-box">[면접 팁] 열 저항 $R_{th} = \Delta T / P$ 식과 접합부에서 케이스, 주변으로 이어지는 열 경로를 함께 말한다. 소자 온도가 높아지면 수명과 성능이 모두 나빠진다는 결과로 이어서 답한다.</div>
@@ -3001,7 +3013,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

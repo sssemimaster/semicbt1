@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2897,15 +2893,21 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">CVD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#CVD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>CVD 공정</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">CVD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#CVD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>CVD 공정</div>
+
+<p class="th-gist">기체 원료를 웨이퍼 표면에서 반응시켜 고체 막으로 쌓는 증착이다. 절연막과 폴리실리콘 대부분을 이 방식으로 만든다.</p>
 
 <p><strong>CVD</strong>(Chemical Vapor Deposition, 화학 기상 증착)는 기체 상태의 원료(전구체)를 챔버에 넣고, 웨이퍼 표면에서 화학 반응을 일으켜 고체 박막으로 쌓는 증착 방식이다. 이산화규소(SiO₂), 질화규소(Si₃N₄), 폴리실리콘처럼 반도체 공정에서 가장 많이 쓰는 절연막과 도전막의 대부분이 CVD로 만들어진다. 금속을 스퍼터링으로 쳐서 붙이는 PVD가 물리적 이동이라면, CVD는 기체가 반응해 새로운 물질이 되어 쌓인다는 점이 다르다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>기체가 막이 되기까지</div>
+
+<p class="th-gist">기체가 표면까지 이동해 달라붙고, 반응해 막이 되며, 부산물은 빠져나간다.</p>
 
 <p>CVD에서 막이 만들어지는 길은 몇 단계로 나눠 볼 수 있다. 먼저 전구체 기체가 챔버 안으로 들어와 웨이퍼 쪽으로 이동하고, 웨이퍼 표면 가까이의 정체된 얇은 기체층을 확산으로 통과해 표면에 도착한다. 표면에 흡착된 분자가 반응해 고체 막이 되고, 반응에서 나온 부산물은 다시 떨어져 나와 배기된다. 예를 들어 실란(SiH₄)이 열을 받으면 실리콘이 남고 수소가 나오며, 질화규소는 실란이나 다이클로로실란에 암모니아(NH₃)를 반응시켜 만든다.</p>
 <figure class="dg" data-dg="cvd-reactor" data-cap="CVD 챔버에서 기체가 표면 반응으로 막이 되는 과정"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 속도</span>무엇이 증착 속도를 정하는가</div>
+
+<p class="th-gist">온도가 낮으면 표면 반응이, 높으면 기체 공급이 속도를 정한다. 어느 쪽인지에 따라 장비 구조가 달라진다.</p>
 
 <p>위의 여러 단계는 직렬로 이어져 있어서 가장 느린 단계가 전체 속도를 정한다. 두 단계가 특히 중요하다. 표면에서의 화학 반응과 기체가 표면까지 도달하는 속도이다. 낮은 온도에서는 반응이 느려서 표면 반응이 병목이 된다. 이 구간에서는 온도가 조금만 올라가도 속도가 크게 늘어나므로 온도를 아주 정밀하게 맞춰야 한다. 온도가 충분히 높아지면 반응은 빨라져서 기체 공급이 병목이 되고, 이때는 온도를 더 올려도 속도가 거의 늘지 않으며 대신 기체의 흐름과 농도 분포가 결과를 정한다.</p>
 <figure class="dg" data-dg="cvd-regime" data-cap="반응 한계와 물질 이동 한계, LPCVD와 PECVD"></figure>
@@ -2917,19 +2919,29 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">🗂️ 종류</span>열, 플라즈마, 원자층</div>
 
+<p class="th-gist">열로 반응시키는 LPCVD·APCVD, 플라즈마로 온도를 낮춘 PECVD, 한 층씩 쌓는 ALD로 나뉜다.</p>
+
 <p>반응에 필요한 에너지를 어디서 얻느냐로 나뉜다. LPCVD와 APCVD는 열로 반응을 일으킨다. <strong>PECVD</strong>(플라즈마 강화 CVD)는 전극 사이에 RF 전력을 걸어 플라즈마를 만들고, 플라즈마가 전구체를 쪼개 반응성이 큰 조각(라디칼)을 만든다. 열 대신 플라즈마가 에너지를 대 주므로 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="PECVD 질화막을 300~400 ℃에서 증착한다고 소개한 자료가 있다. 장비와 막에 따라 다르다.">300~400 ℃ 정도</button>의 낮은 온도에서 막을 만들 수 있어, 금속 배선을 이미 만든 웨이퍼처럼 높은 열을 견디지 못하는 구조에 쓰인다. 단차 피복성을 극한까지 끌어올려야 할 때는 <strong>ALD</strong>(원자층 증착)로 넘어간다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 막의 성질</span>만드는 방식에 따라 달라진다</div>
+
+<p class="th-gist">같은 물질이라도 LPCVD 막은 치밀하고, PECVD 막은 낮은 온도에서 만드는 대신 수소가 많이 남는다.</p>
 
 <p>같은 질화규소라도 LPCVD로 만든 막은 조성이 화학량론에 가깝고 치밀하다. PECVD로 만든 막은 낮은 온도에서 만들어지는 대신 수소를 많이 품고(SiN:H), 조성이 정확히 Si₃N₄가 아닌 경우가 많다. 막 안의 수소는 밀도를 낮추고 불산 계열 용액에서의 식각 속도를 높이며, 소자의 열화(예를 들어 핫 캐리어로 인한 열화)에 영향을 준다는 연구도 있다. 그래서 SiH₄와 NH₃의 비율, 전력 같은 공정 조건으로 수소 함량과 응력을 조절한다. 산화막도 마찬가지로, 실란 대신 유기 전구체인 TEOS를 쓴 PECVD 산화막은 단차 피복성이 좋고 응력이 낮은 장점이 있지만 수소를 포함한 비화학량론 산화막이다.</p>
 <div class="custom-highlight-box">[흔한 오해] CVD는 항상 고온에서만 한다고 알기 쉽지만 PECVD처럼 플라즈마로 낮은 온도에서 하는 방식도 있다. 다만 낮은 온도로 만든 막은 수소를 많이 품어 치밀도와 신뢰성이 다를 수 있다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 공정 변수</span>온도, 압력, 가스</div>
 
+<p class="th-gist">온도는 속도와 치밀함을, 압력은 균일도를, 가스 비율은 막의 조성을 바꾼다.</p>
+
 <p>온도는 속도와 막질 모두에 영향을 준다. 반응 한계 구간에서는 온도가 속도를 직접 정하고, 높은 온도에서는 막이 치밀해지고 불순물(수소 등)이 줄어드는 경향이 있다. 압력은 기체가 퍼지는 속도와 기체 안에서 일어나는 반응에 영향을 준다. 압력이 높으면 기체 상태에서 먼저 반응이 일어나 입자(파티클)가 생겨 막에 떨어질 수 있다. 가스 비율은 막의 조성과 균일도를 정한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>두께와 균일도</div>
 
+<p class="th-gist">두께와 굴절률은 빛의 편광 변화로 웨이퍼를 깨지 않고 잰다.</p>
+
 <p>박막의 두께와 굴절률은 <strong>타원 편광법</strong>(엘립소메트리)이나 반사율 측정으로 웨이퍼를 파괴하지 않고 잰다. 빛이 막에서 반사될 때 편광 상태가 바뀌는 정도를 분석하는 방식이어서 생산 라인에서 쓰기 좋다. 조성이나 불순물 분포를 알고 싶을 때는 별도로 SIMS나 FTIR(수소 결합 확인)을 쓴다. 웨이퍼 안과 웨이퍼 사이의 두께 균일도는 모니터링용 웨이퍼로 주기적으로 확인한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>단차 피복과 입자</div>
+
+<p class="th-gist">홈의 입구가 먼저 막히면 안쪽에 빈 공간이 남는다. 챔버 벽에 쌓인 막도 입자가 되므로 주기적으로 씻어 낸다.</p>
 
 <p>CVD 막은 홈이나 단차가 있는 표면에 어떻게 쌓이는가가 중요하다. 반응 분자가 홈 입구에 먼저 붙으면 입구가 좁아지고 안쪽은 비어 버리는데, 이것이 보이드(void)나 키홀(seam)이다. 표면에서 반응할 확률이 낮은 전구체일수록 홈 안쪽까지 들어가므로 단차 피복성이 좋아진다. 입자는 기체 상태에서 일어난 반응으로 생긴 덩어리나 챔버 벽에서 떨어진 막 조각이 웨이퍼에 떨어져 생긴다. 챔버 벽에도 막이 계속 쌓이므로, 정기적으로 플라즈마로 불소계 가스를 활성화해 벽의 막을 걷어 내는 챔버 세정을 한다.</p>
 <div class="custom-highlight-box">[실무 코멘트] 챔버가 오래 쓰이면 벽에 쌓인 막의 상태가 바뀌어 증착 속도가 서서히 변한다. 그래서 세정 후 시즈닝(챔버 벽을 일정 상태로 맞추는 얇은 증착)과 모니터링 웨이퍼 확인을 정기적으로 한다.</div>
@@ -2986,7 +2998,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2897,20 +2893,28 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">포토 공정 단계별 흐름</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#포토공정단계별흐름</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>포토 공정의 흐름</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">포토 공정 단계별 흐름</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#포토공정단계별흐름</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>포토 공정의 흐름</div>
+
+<p class="th-gist">감광막에 회로 패턴을 만들고, 이를 보호막 삼아 아래 막을 가공하는 공정이다. 칩 하나를 만드는 동안 수십 번 되풀이된다.</p>
 
 <p><strong>포토 공정</strong>은 설계된 회로 패턴을 웨이퍼 위로 옮기는 공정이다. 웨이퍼 위에 빛에 반응하는 감광막(포토레지스트)을 입히고, 마스크를 통해 빛을 쪼여 감광막에 패턴을 만든 뒤, 그 감광막을 보호막으로 삼아 아래의 막을 식각하거나 이온을 주입한다. 이 과정은 한 층마다 되풀이되며, 칩 하나를 만드는 동안 수십 번 반복된다. 노광 장비가 주목받지만, 패턴의 품질은 노광 앞뒤의 여러 단계가 함께 정한다.</p>
 <figure class="dg" data-dg="photo-process" data-cap="감광막 도포에서 제거까지, 패턴이 막에 옮겨지는 과정"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 구성</span>트랙과 스캐너</div>
 
+<p class="th-gist">스캐너는 노광을, 트랙은 도포·가열·현상을 맡는다. 두 장비가 붙어 있어 웨이퍼가 기다리지 않는다.</p>
+
 <p>양산 라인에서 이 단계들은 두 종류의 장비가 나누어 맡는다. <strong>스캐너</strong>는 마스크의 패턴을 웨이퍼 위 감광막에 투영해 노광한다. <strong>트랙</strong>(코터·디벨로퍼)은 노광 전에 감광액을 입히고 굽는 일과, 노광 후에 굽고 현상하는 일을 맡는다. 두 장비가 인라인으로 붙어 있어서 웨이퍼가 대기하지 않고 오가며, 이 묶음을 리소 셀이라고도 한다.</p>
 <figure class="dg" data-dg="ph-track" data-cap="트랙과 스캐너가 나누어 맡는 단계"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 표면 처리</span>접착을 위한 준비</div>
 
+<p class="th-gist">표면의 물기를 없애고 접착제(HMDS)를 입혀, 현상할 때 감광막이 벗겨지지 않게 한다.</p>
+
 <p>감광막이 웨이퍼에 잘 붙어야 현상할 때 패턴이 벗겨지지 않는다. 그러나 실리콘이나 산화막 표면에는 물 분자가 붙어 있고 이 표면은 물을 좋아하는 성질을 띤다. 그래서 먼저 가열해 수분을 날리고(탈수 베이크), HMDS(헥사메틸디실라잔)를 증기로 입혀 표면을 물을 싫어하는 성질로 바꾼다. 이 처리를 <strong>프라이밍</strong>이라고 하며, 감광막의 접착력을 높인다. 이어서 웨이퍼를 일정한 온도로 식혀 감광액을 입힐 준비를 마친다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 코팅</span>감광막 입히기</div>
+
+<p class="th-gist">감광액을 떨어뜨리고 웨이퍼를 빠르게 돌려 얇고 고르게 편다. 빨리 돌릴수록 막이 얇아진다.</p>
 
 <p>웨이퍼 가운데에 감광액을 떨어뜨리고 빠르게 돌려 원심력으로 고르게 펼친다. 대부분의 감광액은 바깥으로 날아가고 얇은 막만 남는다. 감광막의 두께를 크게 정하는 것은 감광액의 점도이고, 회전 속도는 그 범위 안에서 두께를 미세하게 조정한다. 속도가 높을수록 얇아진다. 가장자리에 볼록하게 쌓이는 에지 비드는 용제로 제거한다.</p>
 <figure class="dg" data-dg="ph-coat" data-cap="스핀 코팅의 과정"></figure>
@@ -2918,13 +2922,19 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>첨단 공정에서는 감광막 아래에 반사를 줄이는 막(BARC)을 먼저 입히고, 액침 노광에서는 위에 보호막을 입히는 등 코팅 모듈이 여러 개 쓰인다. 감광막의 두께는 노광 파장과 패턴 크기에 맞춰 정한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 소프트 베이크</span>용매 제거</div>
 
+<p class="th-gist">가열판에서 구워 감광막 속 용매를 날리고 막을 단단하게 만든다.</p>
+
 <p>코팅한 직후의 감광막에는 용매가 많이 남아 있다. 웨이퍼를 가열판 위에서 구우면 용매가 날아가 막이 단단해지고 접착력도 좋아진다. 보통 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="90~110 ℃ 정도로 서술한 자료가 많다. 감광액 종류와 두께에 따라 다르다.">소프트 베이크 온도</button>에서 굽는다. 용매가 너무 빨리 빠지면 막에 기포가 생기고, 덜 날아가면 노광과 현상의 특성이 달라진다. 구운 뒤에는 다시 일정한 온도로 식혀 웨이퍼 사이의 편차를 줄인다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 정렬과 노광</span>패턴을 새기기</div>
+
+<p class="th-gist">웨이퍼의 정렬 마크를 읽어 앞 층과 위치를 맞춘 뒤 마스크의 상을 투영한다.</p>
 
 <p>스캐너는 웨이퍼를 앞 공정에서 이미 새겨 둔 패턴에 맞추어 정렬한다. 웨이퍼의 정렬 마크를 읽어 위치를 맞추고, 정렬된 상태에서 마스크의 상을 투영해 노광한다. 위 층과 아래 층이 어긋난 정도가 <strong>오버레이</strong>이며, 오버레이가 크면 층 사이의 연결이 끊어지거나 단락된다. 노광에서 중요한 변수는 빛의 양(도즈)과 초점이다. 해상도와 초점 심도는 별도의 이론에서 다룬다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">해상도는 $R = k_1 \lambda / NA$, 초점 심도는 $DOF = k_2 \lambda / NA^2$이다. 파장 $\lambda$가 짧을수록, 개구수 $NA$가 클수록 작은 패턴을 만들 수 있지만, 초점 심도는 $NA$가 커질수록 더 빠르게 줄어든다.</div></details>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 노광 후 가열</span>PEB</div>
+
+<p class="th-gist">노광 뒤 한 번 더 가열해 선 옆면의 물결무늬를 줄이고 화학 증폭 반응을 일으킨다. 온도가 선폭을 바꾸므로 엄격히 관리한다.</p>
 
 <p>노광 직후의 감광막에는 눈에 보이지 않는 화학적 상(잠상)만 있다. 이 상태에서 한 번 더 가열하는 것이 <strong>노광 후 가열</strong>(PEB)이다. 이 단계는 두 가지 일을 한다.</p>
 <p>첫째는 정재파를 줄이는 것이다. 노광한 빛이 아래층에서 반사되어 들어오는 빛과 간섭하면 감광막 깊이 방향으로 밝고 어두운 줄무늬가 생기고, 현상하면 선의 옆면에 물결 모양 요철이 남는다. 가열하면 노광으로 생긴 물질이 퍼져서 줄무늬를 평균내듯 섞어 옆면이 매끈해진다.</p>
@@ -2936,10 +2946,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 현상</span>패턴 드러내기</div>
 
+<p class="th-gist">현상액이 감광막의 일부를 녹여 패턴을 드러낸다. 포지티브는 빛을 받은 부분이, 네거티브는 받지 않은 부분이 녹는다.</p>
+
 <p>현상은 현상액으로 감광막을 녹여 패턴을 드러내는 단계이다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="감광막 현상에는 보통 2.38% 농도의 TMAH(테트라메틸암모늄 하이드록사이드) 수용액이 쓰인다.">현상액의 종류</button> 포지티브 감광막은 빛을 받은 부분이 현상액에 녹고, 네거티브 감광막은 빛을 받지 않은 부분이 녹는다. 현상 뒤에는 순수로 씻고 말린다. 좁은 선 사이의 물이 마르면서 표면장력으로 선을 끌어당기면 패턴이 쓰러질 수 있으므로 린스 방법을 신경 써서 정한다.</p>
 <div class="custom-highlight-box">[흔한 오해] 포지티브와 네거티브는 노광 때 빛을 받은 부분의 거동이 다른 것이다. 포지티브는 빛을 받은 부분이 현상액에 녹고 네거티브는 빛을 받은 부분이 남는다. 식각 선택비는 현상이 아니라 그다음의 식각 단계에서 중요한 개념이다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 검사와 제거</span>다음 공정으로 넘기기 전에</div>
+
+<p class="th-gist">선폭과 오버레이를 재서 불량이면 감광막을 벗기고 다시 한다. 식각으로 넘어간 뒤에는 되돌릴 수 없다.</p>
 
 <p>현상이 끝나면 선폭과 오버레이를 측정해 규격 안인지 확인한다. 이 시점에서는 아직 감광막을 벗겨 다시 하면 되므로, 불량이면 감광막을 제거하고 처음부터 다시 하는 재작업이 가능하다. 식각이나 이온 주입으로 넘어간 뒤에는 되돌릴 수 없으므로 검사가 중요하다. 필요하면 감광막을 한 번 더 구워(하드 베이크) 식각에 대한 내성을 높인다.</p>
 <p>식각이나 이온 주입이 끝나면 쓰임을 다한 감광막을 벗겨 낸다. 산소 플라즈마로 태워 없애는 애싱과 약액 세정을 함께 쓴다. 이어서 다음 층의 포토 공정이 시작된다.</p>
@@ -2997,7 +3011,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

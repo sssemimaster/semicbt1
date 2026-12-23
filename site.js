@@ -929,7 +929,7 @@
       renderBreadcrumb(); const container = document.getElementById('learningContainer'); container.className = "grid grid-cols-1 sm:grid-cols-2 gap-4"; container.innerHTML = '';
       // 이론 백과사전 첫 화면: 기본 이론 / 심화 이론 두 갈래. 기본 이론 안에서 분류 폴더를 고른다.
       const nBasic = basicCats().reduce((a, c) => a + allTheories.filter(t => t.category === c).length, 0), nAdv = allTheories.filter(t => t.category === ADV_CAT).length;
-      container.insertAdjacentHTML('beforeend', `<button type="button" class="bs-fd" onclick="navTo('view-learning',{level:'basic',category:'',subject:''})"><span class="bs-fd-ic" aria-hidden="true">📖</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>BASIC<span class="bs-fd-c">${nBasic}편</span></span><h3>기본 이론</h3><p>반도체 기초 · 소자 · 8대 공정 · 차세대 기술을 폴더별로 정리했어요. 순서대로 읽으며 개념을 쌓아 가요.</p></div><span class="bs-fd-n">${nBasic}편 →</span></button>`);
+      container.insertAdjacentHTML('beforeend', `<button type="button" class="bs-fd" onclick="navTo('view-learning',{level:'basic',category:'',subject:''})"><span class="bs-fd-ic" aria-hidden="true">📖</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>BASIC</span><h3>기본 이론</h3><p>반도체 기초 · 소자 · 8대 공정 · 차세대 기술을 폴더별로 정리했어요. 순서대로 읽으며 개념을 쌓아 가요.</p></div><span class="bs-fd-n">${nBasic}편 →</span></button>`);
       if (CATEGORY_TREE[ADV_CAT] || nAdv) {   // 심화 이론: 어두운 기술 문서 테마의 넓은 카드
         const btn = document.createElement('button');
         btn.className = 'adv-folder'; btn.onclick = () => navTo('view-learning', { level: 'category', category: ADV_CAT });
@@ -995,7 +995,7 @@
       cats.forEach(cat => {
         const n = allTheories.filter(t => t.category === cat).length, btn = document.createElement('button');
         btn.type = 'button'; btn.className = 'bs-fd'; btn.onclick = () => navTo('view-learning', { level: 'category', category: cat });
-        btn.innerHTML = `<span class="bs-fd-ic" aria-hidden="true">📁</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>FOLDER<span class="bs-fd-c">${n}편</span></span><h3>${escH(cat)}</h3><p>${escH(BASIC_DESC[cat] || '')}</p></div><span class="bs-fd-n">${n}편 →</span>`;
+        btn.innerHTML = `<span class="bs-fd-ic" aria-hidden="true">📁</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>FOLDER</span><h3>${escH(cat)}</h3><p>${escH(BASIC_DESC[cat] || '')}</p></div><span class="bs-fd-n">${n}편 →</span>`;
         container.appendChild(btn);
       });
     }
@@ -1229,6 +1229,8 @@
     // 글 목록에 보여 줄 한 문장: "제목은 …이다"처럼 뜻을 알려 주는 문장을 먼저 찾고, 없으면 첫 문장. 제목·그림·상자·표는 건너뛴다
     function theoryLead(t) {
       if (t._lead != null && t._leadOf === t.content) return t._lead;
+      const gs = [...String(t.content || '').matchAll(/^### \[([^\]]*)\].*\n+\{\{gist:([^}\n]+)\}\}/gm)], g0 = gs.find(m => /^(정의|개념|Definition|Concept)$/.test(m[1].trim())) || gs[0];   // 핵심 문장이 있는 글은 뜻을 적은 절의 첫 문장을 쓴다
+      if (g0) { t._leadOf = t.content; return (t._lead = (g0[2].match(/.+?[.!?](?=\s|$)/) || [g0[2]])[0].trim()); }
       const clean = (p) => p.replace(/\{\{term:([^|}]*)\|[^}]*\}\}/g, '$1').replace(/\{\{[^}]*\}\}/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<\/?[a-z][^>]*>/gi, '').replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\(text|mathrm)\{([^}]*)\}/g, '$2').replace(/[\\{}]/g, '')).replace(/[*`]/g, '').replace(/\s+/g, ' ').trim();
       const ss = String(t.content || '').split('\n').map(x => x.trim()).filter(x => x && !/^(#|\{\{|>|\||<|-|\*\s|\d+\.|\$\$|:::)/.test(x)).flatMap(x => clean(x).match(/.+?[.!?](?=\s|$)|.+$/g) || []).map(x => x.trim());
       const bare = (x) => x.toLowerCase().replace(/^(the|an?|how) /, '');
@@ -23950,16 +23952,20 @@
       linkTheoryTerms(t, card);
       if (t.content.includes('{{term:') || t.content.includes('{{ term:')) loadGlossary();
       buildMobileToc(card);
-      theoryView(card);
+      theoryView(card, t);
       applyMathRendering();
     }
     // 핵심 문장({{gist:}})이 있는 글은 두 가지로 볼 수 있다. 핵심만: 절마다 핵심 문장·그림·목록만 보이고 설명은 절마다 펼친다 / 전체: 모두 펼친 글.
     // 고른 보기는 기억해서 다음 글에도 쓴다.
-    function theoryView(card) {
+    function theoryView(card, t) {
       const body = card.querySelector('.theory-body'), gs = body ? [...body.querySelectorAll(':scope > .th-gist')] : []; if (!gs.length) return;
       const len = (els) => els.reduce((n, e) => n + (e.matches('figure') ? 0 : e.textContent.trim().length), 0);
       const secs = gs.map((g, i) => {
-        const more = []; for (let n = g.nextElementSibling; n && !n.classList.contains('custom-badge-heading'); n = n.nextElementSibling) if (!n.matches('figure, ul, ol, .table-wrap, table, .th-try')) more.push(n);
+        const more = [];
+        for (let n = g.nextElementSibling; n && !n.classList.contains('custom-badge-heading'); n = n.nextElementSibling) {
+          const list = n.matches('ul, ol') && n.textContent.trim().length <= (window.LANG === 'en' ? 560 : 280) && !/^\$\$/.test(n.previousElementSibling.textContent.trim());   // 짧은 목록은 핵심에서도 보인다. 긴 목록과 수식의 기호 풀이는 설명에 넣는다
+          if (!list && !n.matches('figure, .table-wrap, table, .th-try')) more.push(n);
+        }
         if (!more.length) return null;
         more.forEach((n, k) => { n.classList.add('th-x'); n.id = n.id || `thx-${i}-${k}`; });
         const b = document.createElement('button'); b.type = 'button'; b.className = 'th-more'; b.setAttribute('aria-controls', more.map(n => n.id).join(' ')); g.after(b);
@@ -23968,13 +23974,13 @@
         return s;
       }).filter(Boolean);
       if (!secs.length) return;
-      const all = len([...body.children].filter(n => !n.matches('.th-more'))), core = all - len(secs.flatMap(s => s.more)), mins = (n) => Math.max(1, Math.round(n / MIN_CH));
+      const all = len([...body.children].filter(n => !n.matches('.th-more'))), core = all - len(secs.flatMap(s => s.more)), full = genMins(t), part = Math.max(1, Math.round(full * core / all));   // 전체 시간은 글 목록에 적힌 시간과 같게
       const bar = document.createElement('div'); bar.className = 'th-mode'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '글 보기 방식');
       const set = (m) => {
         body.classList.toggle('th-core', m === 'core'); secs.forEach(s => s.set(m !== 'core'));
         bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
       };
-      [['core', '핵심만', mins(core)], ['full', window.LANG === 'en' ? 'Full text' : '전체', mins(all)]].forEach(([m, lb, n]) => {
+      [['core', '핵심만', part], ['full', window.LANG === 'en' ? 'Full text' : '전체', full]].forEach(([m, lb, n]) => {
         const b = document.createElement('button'); b.type = 'button'; b.dataset.m = m; b.innerHTML = `<b>${lb}</b><span>${window.LANG === 'en' ? n + ' min' : `약 ${n}분`}</span>`;
         b.onclick = () => { set(m); try { localStorage.setItem('thView', m); } catch (e) {} };
         bar.appendChild(b);

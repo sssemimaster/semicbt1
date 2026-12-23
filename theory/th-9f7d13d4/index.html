@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2223,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "리페어와 리던던시", "description": "반도체 칩은 생산 과정에서 미세한 결함이 발생할 수 있다. 이런 결함은 칩의 기능을 저하시켜 최종 제품에서 불량으로 이어질 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-11-17", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f7d13d4/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "리페어와 리던던시"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "리페어와 리던던시", "description": "반도체 칩은 생산 과정에서 미세한 결함이 발생할 수 있다. 이런 결함은 칩의 기능을 저하시켜 최종 제품에서 불량으로 이어질 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f7d13d4/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "리페어와 리던던시"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2897,18 +2893,26 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">리페어와 리던던시</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#리페어와리던던시</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>리페어의 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">리페어와 리던던시</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#리페어와리던던시</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>리페어의 필요성</div>
+
+<p class="th-gist">작은 결함 하나 때문에 칩 전체를 버리면 손실이 크다. 리페어는 결함 부분만 바꿔 칩을 살린다.</p>
 
 <p>반도체 칩은 생산 과정에서 미세한 결함이 발생할 수 있다. 이런 결함은 칩의 기능을 저하시켜 최종 제품에서 불량으로 이어질 수 있다. 리페어는 이러한 결함을 보완하여 칩의 정상적인 동작을 유지하도록 돕는 과정이다. 칩의 생산 비용과 시간을 절감하기 위해서, 결함이 있는 칩을 완전히 버리는 대신, 리페어를 통해 활용할 수 있는 것이 경제적이다.</p>
 <figure class="dg" data-dg="repair-redundancy" data-cap="여분 행을 두고 불량 주소를 찾아 퓨즈로 바꿔 치는 과정"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>리던던시의 정의</div>
 
+<p class="th-gist">리던던시는 고장에 대비해 여분의 회로를 미리 넣어 두는 설계이다. 메모리의 여분 셀이 대표적이다.</p>
+
 <p>리던던시는 반도체 칩에서 발생할 수 있는 결함을 대비해 여분의 회로나 부품을 미리 설계에 포함시키는 방식이다. 이러한 여분은 칩의 일부가 고장 나더라도 기능을 유지할 수 있도록 한다. 주로 메모리 칩에서 사용되며, 예를 들어 결함이 있는 메모리 셀을 비활성화하고 리던던트 셀을 활성화해 문제를 해결한다. 리던던시는 칩의 신뢰성과 <button type="button" class="th-term" data-def="만든 칩 가운데 정상 동작하는 칩의 비율이다.">수율</button>을 높인다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>리페어와 리던던시의 차이</div>
 
+<p class="th-gist">리던던시는 설계할 때 준비해 둔 여분이고, 리페어는 제조 뒤에 그 여분으로 결함을 대신하는 작업이다.</p>
+
 <p>리페어와 리던던시는 모두 결함을 보완하기 위한 방법이지만, 접근 방식에서 차이가 있다. 리페어는 결함이 발생한 후 이를 수정하는 과정이며, 리던던시는 결함을 미리 대비하는 설계적 접근이다. 리페어는 칩이 제조된 후에 이루어지는 반면, 리던던시는 설계 단계에서부터 계획된다. 이 두 방법은 결함을 최소화하고 칩의 성능을 최적화하는 데 서로 보완적이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>리페어 성공률 측정</div>
+
+<p class="th-gist">결함이 있던 칩 가운데 양품으로 살아난 비율로 평가한다. 높을수록 수율이 오른다.</p>
 
 <p>리페어는 칩의 결함을 수정하여 사용 가능한 상태로 만드는 과정이다. 성공률은 리페어가 얼마나 효과적으로 이루어졌는지를 보여준다. 이를 측정하기 위해, 결함이 발생한 칩 중에서 리페어를 통해 정상적으로 작동하는 칩의 비율을 계산한다. 이 비율은 <strong>리페어 성공률</strong>로 불리며, 리페어 과정의 효율성을 평가하는 중요한 지표이다. 리페어 성공률이 높을수록 반도체 제조 공정의 수율이 높아진다.</p>
 <blockquote>
@@ -2916,10 +2920,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </blockquote>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>리던던시 평가 기준</div>
 
+<p class="th-gist">결함을 몇 개까지 견디는지와, 바꾼 뒤에도 성능이 유지되는지로 평가한다.</p>
+
 <p>리던던시는 시스템 내에 여분의 자원을 두어 결함 발생 시 이를 대체하는 방법이다. 리던던시의 효과를 평가하기 위해서는 주로 <strong>결함 허용도</strong>와 <strong>성능 유지</strong> 두 가지 기준을 사용한다. 결함 허용도는 시스템이 몇 개의 결함을 견딜 수 있는지를 나타내며, 성능 유지는 리던던시 적용 후에도 시스템이 원래의 성능을 얼마나 유지하는지를 평가한다. 이 두 가지 기준을 통해 리던던시의 효율성을 판단할 수 있으며, 시스템의 신뢰성을 높이는 데 기여한다.</p>
 <div class="custom-highlight-box">[흔한 오해] 리던던시는 항상 비용이 많이 든다는 오해가 있다. 그러나 리던던시를 적절히 설계하면 초기 비용보다 장기적인 유지보수 비용을 절감할 수 있다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>값을 좌우하는 요인</div>
+
+<p class="th-gist">결함이 단순하고 여분이 많을수록 살릴 수 있는 칩이 늘어난다. 대신 여분은 면적과 복잡성을 키운다.</p>
 
 <p>리페어 성공률과 리던던시 평가에는 여러 요인이 영향을 미친다. 리페어 성공률은 주로 <strong>결함의 유형</strong>과 <strong>리페어 기술</strong>에 따라 달라진다. 결함이 단순할수록 리페어가 용이하며, 최신 리페어 기술을 사용할수록 성공률이 높아진다. 반면, 리던던시의 효율성은 <strong>리던던트 자원의 수</strong>와 <strong>시스템 아키텍처</strong>에 크게 좌우된다. 리던던트 자원이 많을수록 결함 허용도가 높아지지만, 시스템의 복잡성이 증가할 수 있다.</p>
 <div class="table-wrap"><table>
@@ -2957,11 +2965,17 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>현업에서의 리페어 문제</div>
 
+<p class="th-gist">모든 결함을 고칠 수는 없고 비용과 시간이 든다. 살린 칩의 장기 신뢰성도 확인해야 한다.</p>
+
 <p>리페어 기술은 결함이 있는 반도체 칩을 복구하는 데 사용되지만, 실무에서는 여러 문제가 발생한다. 첫 번째 문제는 리페어 성공률이다. 리페어가 완료되더라도 성능이 완전히 회복되지 않거나, 결함이 재발하는 경우가 있다. 이는 결함의 유형과 리페어 기술의 한계에 기인한다. 두 번째 문제는 리페어에 소요되는 시간과 비용이다. 리페어 작업은 세밀하고 복잡하여 시간이 많이 걸리고, 그에 따른 비용도 증가한다. 마지막으로, 리페어 후 칩의 신뢰성에 대한 우려가 있다. 리페어가 성공적으로 이루어졌더라도, 장기적인 사용 중에 결함이 다시 나타날 가능성은 여전히 존재한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>리던던시 적용 사례</div>
 
+<p class="th-gist">메모리는 여분의 셀을, 서버는 여분의 전원과 통신 경로를 두어 고장에 대비한다.</p>
+
 <p>리던던시는 시스템의 신뢰성을 높이기 위해 설계 단계에서부터 고려된다. 예를 들어, 서버나 데이터센터에서는 다중 전원 공급 장치나 네트워크 경로를 통해 리던던시를 구현한다. 이는 시스템이 특정 구성 요소의 고장에도 불구하고 계속해서 작동할 수 있도록 하여, 서비스 중단을 최소화한다. 반도체 설계에서는 리던던트 셀을 추가하여 결함이 발생한 셀을 대체하는 방식으로 리던던시를 구현한다. 이러한 방식은 주로 메모리 칩에서 사용되어, 결함 허용도를 높이고 성능을 유지할 수 있게 한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>리페어와 리던던시의 효율성 향상</div>
+
+<p class="th-gist">결함을 미리 예측하고, 여분의 양을 알맞게 정해 면적 손실을 줄인다.</p>
 
 <p>리페어와 리던던시의 효율성을 높이기 위해서는 몇 가지 개선 방법이 고려된다. 먼저, 결함 예측 기술을 활용하여 잠재적인 결함을 사전에 인식하고 예방할 수 있다. 또한, 리페어 기술의 자동화와 최적화를 통해 시간을 단축하고 비용을 절감할 수 있다. 리던던시 측면에서는, 리던던트 자원의 수를 최적화하여 불필요한 자원을 줄이고, 시스템 아키텍처를 개선하여 결함 대응 능력을 높일 수 있다.</p>
 <div class="custom-highlight-box">[면접 팁] 리던던시는 예비 자원을 미리 만들어 두는 것이고, 리페어는 불량 위치를 그 예비 자원으로 바꿔 연결하는 동작이라는 구분을 분명히 말한다. 메모리에서 예비 행과 열로 대체하는 방식을 예로 든다.</div>
@@ -3018,7 +3032,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

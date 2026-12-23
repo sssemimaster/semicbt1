@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2223,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "누설 전류", "description": "누설은 한 가지가 아니라 서로 다른 물리 현상의 합이다. 대표적인 경로는 네 가지이다. 첫째는 서브스레숄드 누설이다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-10579be8/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "누설 전류"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "누설 전류", "description": "누설은 한 가지가 아니라 서로 다른 물리 현상의 합이다. 대표적인 경로는 네 가지이다. 첫째는 서브스레숄드 누설이다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-10579be8/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "누설 전류"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2899,8 +2895,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
       <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">누설 전류</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#누설전류</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>누설 전류</div>
 
+<p class="th-gist">트랜지스터가 꺼져 있을 때 원하지 않는 길로 새는 전류이다. 칩이 쉬는 동안에도 전력을 쓰는 원인이다.</p>
+
 <p><strong>누설 전류</strong>는 트랜지스터가 꺼진 상태에서 의도하지 않은 경로로 흐르는 전류이다. 스위치가 꺼져 있어도 이 전류는 전원에서 계속 빠져나가므로, 칩이 아무 일도 하지 않을 때 쓰는 대기 전력은 꺼짐 전류에 전원 전압을 곱한 값에서 시작한다. 스마트폰이 가만히 두어도 배터리가 줄어드는 이유의 일부가 이것이고, 트랜지스터 수가 수십억 개로 늘어난 지금은 작은 누설이 모여 열과 전력 문제가 된다. 문턱 전압, 채널 길이, 게이트 산화막 두께가 함께 줄어들면서 누설이 전력의 큰 부분을 차지하게 되었다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 경로</span>새는 길의 종류</div>
+
+<p class="th-gist">새는 길은 채널, 게이트 산화막, 드레인 접합, 게이트와 드레인이 겹친 곳으로 나뉜다. 한 가지만 막아서는 총량이 줄지 않는다.</p>
 
 <p>누설은 한 가지가 아니라 서로 다른 물리 현상의 합이다. 대표적인 경로는 네 가지이다.</p>
 <p>첫째는 <strong>서브스레숄드 누설</strong>이다. 게이트 전압이 0이어도 소스의 전자 가운데 열에너지가 큰 일부가 장벽을 넘어 드레인으로 간다. 현재의 트랜지스터에서 꺼짐 전류의 가장 큰 몫을 차지하는 경로이다. 둘째는 <strong>게이트 터널링</strong>이다. 산화막이 얇아지면 전자가 장벽을 뚫고 채널에서 게이트로 곧바로 넘어간다. 셋째는 <strong>GIDL</strong>이다. 게이트와 드레인이 겹친 곳에서는 게이트와 드레인의 전압 차가 커질 때 강한 전계가 생기고, 밴드 사이를 전자가 터널링하여 드레인에서 기판으로 전류가 흐른다. 넷째는 <strong>접합 누설</strong>이다. 소스·드레인과 기판 사이의 PN 접합에는 역방향으로도 작은 전류가 흐르며, 접합이 아주 진하게 도핑된 곳에서는 밴드 사이 터널링이 더해진다.</p>
@@ -2909,22 +2909,32 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>이 밖에도 채널이 짧아지면 단채널 효과로 문턱 전압이 낮아져 서브스레숄드 누설이 늘고, 소스와 드레인의 공핍층이 맞닿는 펀치스루가 일어나면 게이트와 상관없는 경로가 열린다. 각 경로의 비중은 공정 세대와 소자 종류에 따라 달라지지만, 어느 한 가지만 줄여서는 총량이 줄지 않는다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수</span>무엇이 누설을 키우는가</div>
 
+<p class="th-gist">채널 누설은 온도와 문턱 전압에, 게이트 누설은 산화막 두께에, 접합 누설은 도핑에 민감하다.</p>
+
 <p>각 경로는 서로 다른 변수에 민감하다. 서브스레숄드 누설은 문턱 전압과 스윙에 지수적으로 반응하고, 온도에 가장 민감하다. 온도가 오르면 문턱 전압이 내려가고 스윙이 커져서 꺼짐 전류가 크게 늘어난다. 게이트 터널링은 산화막 두께에 지수적으로 민감하지만 온도에는 둔감하다. 산화막이 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="터널링은 산화막이 5 nm보다 두꺼우면 파울러-노드하임 터널링이 지배하고, 3 nm보다 얇아지면 직접 터널링이 지배한다. 35 Å 아래에서는 게이트 전류가 지나치게 커진다는 강의 자료도 있다.">3 nm 아래</button>로 내려가면 직접 터널링이 커지고, 이 전류는 두께가 조금만 줄어도 급격히 늘어난다. GIDL은 게이트-드레인 겹침 영역의 전계에 따라 정해지며 산화막이 얇을수록, 드레인 전압이 높을수록 커진다. 이 터널링 전류 역시 온도 의존성이 약하다. 접합 누설은 도핑 농도와 접합의 면적, 둘레에 비례한다.</p>
 <figure class="dg" data-dg="leak-iv" data-cap="로그 전류 곡선에서 본 꺼짐 전류의 성분, 온도와 문턱 전압의 영향"></figure>
 
 <p>따라서 같은 칩이라도 고온에서는 서브스레숄드 누설이 꺼짐 전류를 지배하고, 상온 이하에서는 터널링 성분의 비중이 커진다. 문턱 전압이 낮은 트랜지스터일수록 서브스레숄드 누설이 먼저 커진다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 게이트 산화막</span>두께와 high-k</div>
 
+<p class="th-gist">유전율이 높은 재료를 쓰면 막을 두껍게 하면서도 게이트의 제어력을 지켜, 터널링 누설을 크게 줄인다.</p>
+
 <p>게이트 터널링을 줄이려면 산화막을 두껍게 해야 하지만, 두꺼워지면 게이트와 채널의 결합이 약해져 단채널 효과가 심해진다. 이 모순을 푼 것이 high-k 재료이다. 유전율이 높으면 산화막보다 훨씬 두꺼운 막으로도 같은 게이트 용량을 얻는다. 이 용량을 산화막 두께로 환산한 값이 <strong>등가 산화막 두께</strong>이다. 예를 들어 유전율이 25인 재료를 쓰면 등가 산화막 두께 2 nm를 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="계산: 2 nm × (25 ÷ 3.9). 3.9는 실리콘 산화막의 비유전율이다.">약 12.8 nm</button>의 물리적 두께로 만들 수 있다. 두꺼워진 막을 전자가 통과하기 어려워서 터널링 전류가 크게 줄고, 인텔의 45 nm 세대 high-k와 금속 게이트는 같은 성능에서 꺼짐 전류를 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="인텔 자료를 옮긴 강의 노트에 구동 전류가 평균 30% 늘거나 꺼짐 전류가 5배 이상 줄었다고 실려 있다.">5배 이상</button> 줄이는 것으로 소개되었다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>꺼짐 전류를 재는 방법</div>
+
+<p class="th-gist">게이트를 0 V로 두고 드레인에 전원 전압을 걸어 잰다. 단자별 전류를 나누어 재면 새는 길을 구분할 수 있다.</p>
 
 <p>게이트 전압을 0으로 두고 드레인 전압을 전원 전압으로 걸었을 때의 드레인 전류가 꺼짐 전류이다. 트랜지스터의 폭에 비례하므로 폭 1 µm당 전류로 정규화하여 비교한다. 서로 다른 소자는 꺼짐 전류를 같게 맞춘 상태에서 켜짐 전류를 비교하는 것이 공정하다. 인텔의 22 nm 저전력 SoC 논문은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="NMOS와 PMOS의 포화 구동 전류를 꺼짐 전류 30 pA/µm, 0.75 V 조건에서 각각 0.41, 0.37 mA/µm으로 비교했다.">30 pA/µm</button>의 꺼짐 전류에서 구동 전류를 비교했다.</p>
 <p>성분을 나누려면 드레인, 게이트, 기판 단자의 전류를 각각 따로 잰다. 게이트 전류는 게이트 터널링 성분을, 기판 전류는 접합과 GIDL 성분을 반영한다. 곡선을 로그 눈금으로 그리면 서브스레숄드 직선과 그 아래의 터널링 바닥이 구분되어 보인다. 온도는 상온과 85 °C 이상의 고온에서 모두 평가한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 대책</span>누설을 줄이는 방법</div>
 
+<p class="th-gist">소자에서는 구조와 재료로 새는 길을 막고, 회로에서는 문턱 전압을 나눠 쓰거나 쉬는 블록의 전원을 끊는다.</p>
+
 <p>소자 수준의 대책은 앞의 원인에 대응한다. 서브스레숄드 누설에는 스윙을 낮추는 구조(FinFET, GAA)와 문턱 전압의 조정이 쓰인다. 게이트 터널링에는 high-k와 금속 게이트를, 단채널에 의한 누설에는 할로 도핑과 역행 웰을 쓴다. GIDL에는 게이트와 드레인이 겹치는 부분의 도핑 프로파일을 완만하게 하고 겹침을 줄인다.</p>
 <p>회로 수준에서는 문턱 전압이 다른 트랜지스터를 섞어 쓴다. 빨라야 하는 경로에만 낮은 문턱 전압을 쓰고 나머지는 높은 문턱 전압으로 만들어 꺼짐 전류를 줄인다. 쓰지 않는 블록의 전원을 끊는 파워 게이팅, 트랜지스터를 직렬로 쌓아 누설을 줄이는 스택 효과, 동작 중에 문턱 전압이나 전원 전압을 바꾸는 기법도 쓴다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무</span>칩에서의 누설</div>
+
+<p class="th-gist">모바일에서는 사용 시간을, 서버에서는 발열을, DRAM에서는 리프레시 주기를 좌우한다.</p>
 
 <p>모바일과 IoT처럼 배터리로 오래 동작하는 제품은 대기 상태의 누설이 사용 시간을 정한다. 서버 칩은 누설이 열로 바뀌어 냉각 부담이 커지고, 온도가 오르면 누설이 다시 늘어나는 악순환이 생길 수 있다. DRAM은 셀의 저장 전하가 접합 누설과 GIDL, 선택 트랜지스터의 서브스레숄드 누설로 빠져나가므로 누설이 리프레시 주기를 정한다.</p>
 <div class="custom-highlight-box">[면접 팁] 누설 전류를 서브스레숄드, 게이트 터널링, GIDL, 접합 누설처럼 종류별로 나눠 말하면 구조적인 답이 된다. 소자가 작아지며 게이트 터널링이 커졌고 그 대책으로 high-k가 도입되었으며, 이후 서브스레숄드 누설을 잡으려는 FinFET이 나왔다는 흐름으로 이어서 설명한다.</div>
@@ -2981,7 +2991,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

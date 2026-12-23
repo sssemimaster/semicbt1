@@ -818,49 +818,44 @@
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
     .katex-display > .katex { font-size: 1.5em; }
-    /* ===== 이론 고르는 화면: 글 제목을 크게, 상자 안 상자를 걷어 내 한 줄에 글 하나 ===== */
-    .bs-fd h3, .adv-folder h3, .adv-sub h3 { font-size: 1.3rem; } .bs-fd p, .adv-folder p, .adv-sub p { font-size: .94rem; }
-    .bs-fd-c { margin-left: .1rem; letter-spacing: 0; color: #64748b; } html.dark .bs-fd-c { color: #94a3b8; }
-    @media (min-width: 641px) { .bs-fd-c { display: none; } }
-    .gr-top { font-size: .92rem; } .gr-top span { font-size: .84rem; }
-    .gr-st { padding-bottom: 1.1rem; } .gr-cd { border-radius: 1.15rem; }
-    .gr-h { padding: 1.15rem 1.25rem 1rem; gap: .95rem; } .gr-nd { width: 2.9rem; height: 2.9rem; font-size: 1.4rem; border-radius: .9rem; }
-    .gr-hx b { font-size: 1.3rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .2rem; font-size: .94rem; } .gr-hm { font-size: .82rem; gap: .2rem; color: #64748b; }
-    .gr-bar { margin: 0 1.25rem; } .gr-il { padding: .35rem 1.25rem .6rem; gap: 0 2.2rem; }
+    /* ===== 이론 고르는 화면(폴더 안): 상자 안 상자를 걷어 내 한 줄에 글 하나. 폴더 카드(.bs-fd, .adv-folder, .adv-sub)는 건드리지 않는다 ===== */
+    .gr-st { padding-bottom: .95rem; } .gr-cd { border-radius: 1.05rem; }
+    .gr-h { padding: 1rem 1.2rem .85rem; gap: .85rem; } .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.28rem; border-radius: .85rem; }
+    .gr-hx b { font-size: 1.16rem; letter-spacing: -.02em; } .gr-hx em { margin-top: .15rem; font-size: .86rem; } .gr-hm { font-size: .76rem; gap: .15rem; color: #64748b; }
+    .gr-bar { margin: 0 1.2rem; } .gr-il { padding: .3rem 1.2rem .5rem; gap: 0 2.2rem; }
     .gr-il li { border-top: 1px solid #eef1f6; } .gr-il li:first-child, .gr-il li:nth-child(2) { border-top: 0; }
-    .gr-it { gap: .85rem; min-height: 3.9rem; padding: .8rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
+    .gr-it { gap: .75rem; min-height: 3.2rem; padding: .55rem .6rem; margin: 0 -.6rem; width: calc(100% + 1.2rem); background: transparent; border: 0; border-radius: .8rem; }
     .gr-it:hover, .gr-it:active { background: #f1f4ff; }
-    .gr-ix { width: 2rem; height: 2rem; font-size: .92rem; } .gr-ix .ic { width: 1.05rem; height: 1.05rem; }
-    .gr-tt b { font-size: 1.08rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
-    .gr-mn { flex: none; font-style: normal; font-size: .86rem; font-weight: 600; color: #64748b; white-space: nowrap; }
-    .gr-ch { flex: none; font-size: 1.4rem; line-height: 1; color: #cbd5e1; }
-    .tc { display: flex; align-items: flex-start; gap: .95rem; width: 100%; padding: 1.15rem 1.2rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.15rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .gr-ix { width: 1.75rem; height: 1.75rem; font-size: .8rem; } .gr-ix .ic { width: .95rem; height: .95rem; }
+    .gr-tt b { font-size: .97rem; line-height: 1.4; color: #0f172a; letter-spacing: -.015em; }
+    .gr-mn { flex: none; font-style: normal; font-size: .78rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .gr-ch { flex: none; font-size: 1.25rem; line-height: 1; color: #cbd5e1; }
+    .tc { display: flex; align-items: flex-start; gap: .85rem; width: 100%; padding: .95rem 1.1rem; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.05rem; box-shadow: 0 1px 2px rgba(15,23,42,.05); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .tc:hover { border-color: #a5b4fc; box-shadow: 0 6px 24px rgba(79,70,229,.12); }
     .tc.done .gr-ix { color: #fff; background: #10b981; }
     .tc .gr-ch { align-self: center; }
-    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
-    .tc-b em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; font-style: normal; font-size: .96rem; line-height: 1.6; color: #475569; word-break: keep-all; }
-    .tc-b small { display: block; margin-top: .5rem; font-size: .86rem; font-weight: 600; color: #64748b; }
+    .tc-b { flex: 1; min-width: 0; } .tc-b b { display: block; font-size: 1.06rem; font-weight: 800; line-height: 1.4; color: #0f172a; letter-spacing: -.02em; word-break: keep-all; }
+    .tc-b em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .2rem; font-style: normal; font-size: .87rem; line-height: 1.55; color: #475569; word-break: keep-all; }
+    .tc-b small { display: block; margin-top: .35rem; font-size: .77rem; font-weight: 600; color: #64748b; }
     html.dark .gr-hm, html.dark .gr-mn, html.dark .tc-b small { color: #94a3b8; } html.dark .gr-il li { border-color: rgba(255,255,255,.07); }
     html.dark .gr-it { background: transparent; } html.dark .gr-it:hover, html.dark .gr-it:active { background: #0f2233; }
     html.dark .gr-tt b, html.dark .tc-b b { color: #f1f5f9; } html.dark .tc-b em { color: #b4c0d3; } html.dark .gr-ch { color: #475569; }
     html.dark .tc { background: #0f1729; border-color: rgba(255,255,255,.1); box-shadow: none; } html.dark .tc:hover { border-color: #1e3a5f; } html.dark .tc.done .gr-ix { color: #052e1f; background: #34d399; }
     /* 심화 이론 로드맵: 제목·설명이 한 줄씩 온전히 들어가고, 등급·시간·토큰은 그 아래 한 줄로 */
-    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .84rem; }
-    .adv-pt-h b { font-size: 1.3rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .86rem; line-height: 1.4; letter-spacing: 0; }
-    .adv-sc-h { padding: .85rem 1.1rem; } .adv-sc-h b { font-size: 1.08rem; } .adv-sc-h em { font-size: .88rem; }
-    .adv-it { padding: 1rem 1.1rem; gap: .5rem .9rem; } .adv-mo { font-size: .74rem; }
-    .adv-tx b { font-size: 1.08rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .2rem; font-family: inherit; font-weight: 500; font-size: .94rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
-    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .86rem; } .adv-it .fd-sn { font-size: .78rem; } .adv-it .tk-pr { font-size: .8rem; padding: .28rem .7rem; }
+    .adv-rm-flow { font-family: inherit; font-weight: 700; font-size: .84rem; line-height: 1.5; letter-spacing: -.01em; color: var(--adv-ink); } .tk-key { font-size: .79rem; }
+    .adv-pt-h b { font-size: 1.18rem; } .adv-pt-h em { font-family: inherit; font-weight: 700; font-size: .78rem; line-height: 1.4; letter-spacing: 0; }
+    .adv-sc-h { padding: .75rem 1rem; } .adv-sc-h b { font-size: 1.03rem; } .adv-sc-h em { font-size: .83rem; }
+    .adv-it { padding: .85rem 1rem; gap: .45rem .85rem; } .adv-mo { font-size: .71rem; }
+    .adv-tx b { font-size: 1rem; letter-spacing: -.015em; } .adv-tx em { margin-top: .15rem; font-family: inherit; font-weight: 500; font-size: .84rem; line-height: 1.5; font-style: normal; word-break: keep-all; }
+    .adv-rm .adv-it .fd-rt { font-family: inherit; font-weight: 600; font-size: .78rem; } .adv-it .fd-sn { font-size: .73rem; } .adv-it .tk-pr { font-size: .74rem; padding: .24rem .65rem; }
     .adv-it:has(.tk-pr) .pm-lk:not(.on):not(.free) { display: none; }   /* 토큰 칩이 이미 잠긴 글임을 알려 준다 */
     @media (max-width: 640px) {
-      .gr-nd { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; border-radius: .8rem; }
-      .gr-h { padding: 1.1rem 1rem .85rem; gap: .65rem .8rem; } .gr-hm { gap: .75rem; } .gr-hx b { font-size: 1.25rem; }
-      .gr-bar { margin: 0 1rem; } .gr-il { padding: .3rem 1rem .5rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
-      .tc { padding: 1.1rem 1rem; gap: .8rem; }
+      .gr-nd { width: 2.35rem; height: 2.35rem; font-size: 1.15rem; border-radius: .75rem; }
+      .gr-h { padding: .9rem .95rem .75rem; gap: .5rem .7rem; } .gr-hm { gap: .7rem; } .gr-hx b { font-size: 1.14rem; }
+      .gr-bar { margin: 0 .95rem; } .gr-il { padding: .25rem .95rem .4rem; } .gr-il li:nth-child(2) { border-top: 1px solid #eef1f6; } html.dark .gr-il li:nth-child(2) { border-color: rgba(255,255,255,.07); }
       .adv-pt { border: 0; border-radius: 0; background: none; overflow: visible; } .adv-pt-h { padding: .7rem 0 .8rem .9rem; border-bottom: 0; background: none; } .adv-pt-n { font-size: 1.7rem; }
-      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .94rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .85rem 1rem; gap: .75rem; } .adv-nd { width: 1.9rem; height: 1.9rem; font-size: .8rem; }
-      .adv-it { padding: 1.05rem 1rem; gap: .6rem .7rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.12rem; } .adv-mo { min-width: 0; padding: .3rem .5rem; font-size: .72rem; }
+      .adv-pt-l { padding: .55rem 0 0; } .adv-hero p { font-size: .9rem; } .adv-sc { border-radius: 1rem; } .adv-sc-h { padding: .72rem .9rem; gap: .7rem; } .adv-nd { width: 1.8rem; height: 1.8rem; font-size: .74rem; }
+      .adv-it { padding: .85rem .9rem; gap: .5rem .65rem; } .adv-it .adv-tx { order: -1; flex: 1 0 100%; } .adv-tx b { font-size: 1.02rem; } .adv-mo { min-width: 0; padding: .28rem .45rem; font-size: .68rem; }
       .adv-rm .adv-it .fd-rt { margin-left: 0; } .adv-rm .adv-it .tk-meta, .adv-rm .adv-it .fd-sn { margin-left: auto; } .adv-rm .adv-it .tk-meta + .fd-sn { margin-left: 0; }
     }
   </style>
@@ -1792,10 +1787,11 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
   /* 폴더를 들어가도 카드가 같은 높이에 오도록 머리글·현재 위치 바를 그대로 두고, 글을 읽는 화면(detail)에서만 머리글을 접는다 */
   body[data-lvl="detail"] #view-learning > .mb-6:not(#breadcrumbContainer) { display: none; }
   #breadcrumbContainer { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: .55rem .8rem; margin-bottom: .9rem; scrollbar-width: none; }
-  #learningContainer.grid { gap: .7rem; }
-  #learningContainer > button { padding: 1.05rem 1rem; gap: .85rem; border-radius: 1.1rem; }
-  #learningContainer > button:not(.tc) > span:first-child { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; border-radius: .8rem; margin-right: 0; }
-  #learningContainer > button h3 { font-size: 1.25rem; }
+  #learningContainer.grid { gap: .5rem; }
+  #learningContainer > button { padding: .7rem .85rem; gap: .75rem; border-radius: 1rem; }
+  #learningContainer > button:not(.tc) > span:first-child { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; border-radius: .75rem; margin-right: 0; }
+  #learningContainer > button h3 { font-size: 15.5px; }
+  #learningContainer > .tc { padding: .9rem .95rem; }
   #view-learning > button.mt-10 { margin-top: 1.25rem; padding: .8rem 1rem; }
   /* 폴더 목록 아래 '이 분류로 연습하기': 가운데 떠 보이지 않게 목록 바로 밑에 붙이고, 두 버튼을 한 줄에 */
   #learningContainer > .col-span-full { margin-top: .75rem; padding-top: .8rem; }
@@ -2899,8 +2895,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
       <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">해상도와 초점 심도</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#해상도와초점심도</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>해상도와 초점 심도</div>
 
+<p class="th-gist">해상도는 얼마나 작은 패턴을 찍는지, 초점 심도는 높이가 어긋나도 찍히는 범위이다. 한쪽이 좋아지면 다른 쪽이 나빠진다.</p>
+
 <p>노광 장비의 성능은 크게 두 가지로 나뉜다. 얼마나 작은 패턴까지 선명하게 그릴 수 있는가가 <strong>해상도</strong>이고, 웨이퍼의 높이가 조금 어긋나도 패턴이 제대로 찍히는 범위가 얼마나 넓은가가 <strong>초점 심도</strong>(DOF)이다. 이 두 성능은 같은 원인에서 나오지만 서로 반대로 움직이기 때문에, 리소그래피의 역사는 둘 사이의 균형을 어떻게 맞출지의 역사라고 할 수 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>빛은 왜 한계가 있는가</div>
+
+<p class="th-gist">렌즈가 회절된 빛을 충분히 모아야 상이 맺힌다. 해상도는 파장이 짧을수록, NA가 클수록, k₁이 작을수록 좋아진다.</p>
 
 <p>마스크의 패턴이 미세하면 빛이 마스크를 지날 때 직진하지 않고 퍼지는 회절이 일어난다. 선과 간격이 반복되는 패턴은 빛을 몇 개의 방향(차수)으로 나누어 보내고, 렌즈가 그중 일부만 모아야 웨이퍼에 줄무늬 상이 맺힌다. 패턴이 미세할수록 회절각이 커져서 렌즈 바깥으로 벗어나는 빛이 늘어나고, 렌즈가 충분히 모으지 못하면 상이 흐려지거나 아예 맺히지 않는다. 결국 해상도는 렌즈가 얼마나 넓은 각도의 빛을 모을 수 있는가에 달려 있고, 이 능력을 나타내는 값이 <strong>개구수</strong>(NA)이다. 렌즈에 들어오는 빛의 최대 각도의 사인(sin)에 렌즈와 웨이퍼 사이 매질의 굴절률을 곱한 값으로, 렌즈가 클수록 커진다.</p>
 <p>이를 정리한 것이 <strong>레일리 기준</strong>이다. 해상할 수 있는 가장 작은 반피치(선과 간격 한 쌍 길이의 절반)는 파장에 비례하고 NA에 반비례한다. 따라서 해상도를 높이는 길은 크게 세 가지, 파장을 줄이거나 NA를 키우거나 공정 계수를 낮추는 것이다.</p>
@@ -2910,10 +2910,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 계수</span>k₁이 말해 주는 것</div>
 
+<p class="th-gist">k₁은 같은 장비로 얼마나 작게 찍어 내는지를 나타내는 공정 계수이다. 이론적 하한은 0.25이다.</p>
+
 <p>식에서 파장과 NA는 장비가 정하지만 k₁은 공정이 정한다. k₁은 "같은 장비로 얼마나 잘 뽑아내는가"를 나타내는 계수로 작을수록 좋다. 한 번의 노광으로 만들 수 있는 이론적 하한은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 번 노광으로 선과 간격을 해상하는 k₁의 이론적 한계가 0.25라고 ASML 설명과 여러 특허 문서가 서술한다.">약 0.25</button>이고, 실제 양산에서는 이보다 위에서 여유를 두고 쓴다. 한 ArF 액침 스캐너의 실험에서는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="PMC9696816 연구가 ArF 액침 스캐너에서 측정한 k₁ ≈ 0.288, k₂ ≈ 0.745이다. 조건에 따라 달라지는 값이다.">k₁ 약 0.29</button> 정도가 얻어진 보고가 있다. 조명을 바꾸고 마스크를 고치는 해상도 향상 기술은 모두 이 k₁을 낮추는 일이다. 예를 들어 파장 193 nm, NA 1.35에 k₁ 0.3을 넣으면 반피치가 약 43 nm로 나온다.</p>
 <div class="custom-highlight-box">[면접 팁] 레일리 식을 쓰되 각 항이 무엇을 바꾸는 것인지로 설명하면 좋다. 파장 감소는 광원, NA 증가는 액침과 High-NA, k₁ 감소는 조명·마스크 기술이고, 각각이 초점 심도에 미치는 대가를 함께 말한다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ NA</span>렌즈를 키우는 것과 액침</div>
+
+<p class="th-gist">공기 중에서는 NA가 1을 넘지 못한다. 렌즈와 웨이퍼 사이를 물로 채우면 1.35까지 커진다.</p>
 
 <p>NA를 키우려면 빛이 들어오는 각도를 넓혀야 한다. 그런데 렌즈와 웨이퍼 사이가 공기(굴절률 1)이면 각도의 사인이 1을 넘을 수 없으므로 NA도 1을 넘지 못한다. 이 벽을 넘은 아이디어가 <strong>액침</strong>(immersion) 노광이다. 렌즈와 웨이퍼 사이의 틈을 193 nm에서 굴절률이 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="193 nm에서 초순수의 굴절률은 약 1.44로 알려져 있다(Smith 등, SPIE 논문). 온도에 따라 약간 변한다.">약 1.44</button>인 초순수로 채우는 것이다. 물속에서는 빛의 파장이 짧아지는 것과 같은 효과가 생겨, 같은 렌즈로 더 큰 NA를 쓸 수 있다.</p>
 <figure class="dg" data-dg="na-water" data-cap="공기와 물일 때 개구수의 상한"></figure>
@@ -2921,11 +2925,15 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>실제 상용 ArF 액침 장비의 NA는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="상용 ArF 액침 스캐너 NA는 1.35이다(Nikon 사양서). 렌즈 재료와 레지스트의 굴절률도 NA를 제한하는 요소로 논의된다.">1.35</button>이다. 이론상 물의 굴절률 1.44까지 가능하지만 렌즈 마지막 소자와 레지스트의 굴절률, 렌즈 설계의 한계가 겹쳐 더 올리기 어렵다. 굴절률이 더 높은 액체를 쓰려는 시도도 있었지만 양산에 도입되지는 못했다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 초점 심도</span>해상도가 오르면 여유가 줄어든다</div>
 
+<p class="th-gist">초점 심도는 NA의 제곱에 반비례해 줄어든다. 그래서 표면을 평탄하게 만드는 CMP와 얇은 감광막이 필요하다.</p>
+
 <p>초점 심도는 NA의 제곱에 반비례한다. 렌즈가 빛을 넓은 각도로 모을수록, 초점에서 위아래로 조금만 벗어나도 빛이 만나는 모양이 급격히 흐려지기 때문이다. 그래서 NA를 키워 해상도를 높이면 초점 심도는 더 큰 비율로 줄어든다. 파장을 줄이는 경우도 비슷해서, 같은 NA에서 초점 심도는 파장에 비례하므로 파장이 짧아지면 초점 심도도 줄어든다. 해상도와 초점 심도가 동시에 좋아지는 방법은 없고, 한쪽을 얻으면 다른 쪽이 희생된다는 것이 이 이론의 핵심이다.</p>
 <p>초점 심도가 줄어드는 것은 공정 전체에 부담이 된다. 웨이퍼 표면이 앞선 공정의 단차로 울퉁불퉁하면 그 높낮이가 초점 심도 안에 들어와야 하므로, CMP로 표면을 평탄하게 만드는 일이 필수가 되고, 감광막도 얇게 도포한다. 정렬 장비의 레벨링이 정밀해야 하는 것도 같은 이유이다.</p>
 <div class="custom-highlight-box">[흔한 오해] NA가 클수록 무조건 좋다고 생각하기 쉽다. NA를 키우면 해상도는 오르지만 초점 심도는 제곱으로 줄어서 웨이퍼 평탄도와 장비 정밀도에 대한 요구가 훨씬 까다로워진다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 여유</span>프로세스 윈도우</div>
+
+<p class="th-gist">선폭이 허용 범위에 드는 초점과 노광량의 영역이 프로세스 윈도우이다. 이 영역이 넓을수록 수율이 안정된다.</p>
 
 <p>현장에서는 초점 심도를 이론식으로만 말하지 않고 실험으로 구한다. 초점과 노광량을 격자처럼 바꿔 가며 같은 패턴을 찍고 선폭(CD)을 재면, 초점에 따라 선폭이 변하는 곡선(보쉬엉 곡선)이 노광량별로 얻어진다. 이 중 선폭이 허용 범위에 드는 초점과 노광량의 조합이 <strong>프로세스 윈도우</strong>이다. 이 영역 안에서 만들 수 있는 가장 큰 직사각형의 폭이 초점 심도이고 높이가 노광량 여유(노광량 관용도)이다. 둘은 한쪽을 키우면 다른 쪽이 줄어드는 맞바꿈이 있다.</p>
 <figure class="dg" data-dg="litho-window" data-cap="초점과 노광량이 함께 만드는 프로세스 윈도우"></figure>
@@ -2985,7 +2993,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=62"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
