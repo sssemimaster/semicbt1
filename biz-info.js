@@ -15,11 +15,11 @@ window.BIZ = {
   // 영어 화면에 쓰는 표기 (등록된 정식 표기는 위의 한국어)
   en: {
     name: 'SemiSaegim (반도체새김)',
-    rep: 'Chae Je-uk (채제욱)',
+    rep: 'Chae Jae Wook (채제욱)',
     mailOrderNo: '2026-Bucheon Wonmi-2460',
     address: 'No. 301, Bldg. 2710, 25 Sangdong-ro, Wonmi-gu, Bucheon-si, Gyeonggi-do, Republic of Korea',
     host: 'GitHub, Inc. (web hosting) · Cloudflare, Inc. (payment and token server)',
-    privacyOfficer: 'Chae Je-uk (채제욱)',
+    privacyOfficer: 'Chae Jae Wook (채제욱)',
     termsEffective: 'November 25, 2026',
     privacyEffective: 'November 25, 2026',
   },
