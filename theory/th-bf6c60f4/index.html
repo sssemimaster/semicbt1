@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>건식 식각 정리 — 4. 식각 공정 (Etching) | 반도체 새김</title>
-  <meta name="description" content="식각은 패턴대로 막을 깎아 내어 회로 모양을 만드는 공정이다. 식각이 제대로 되지 않으면 설계한 모양이 나오지 않아 소자 성능이 떨어진다."><link rel="canonical" href="https://semicarve.com/theory/th-bf6c60f4/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="건식 식각 정리 — 4. 식각 공정 (Etching) | 반도체 새김"><meta property="og:description" content="식각은 패턴대로 막을 깎아 내어 회로 모양을 만드는 공정이다. 식각이 제대로 되지 않으면 설계한 모양이 나오지 않아 소자 성능이 떨어진다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-bf6c60f4/">
+  <meta name="description" content="건식 식각은 화학적 작용과 물리적 작용의 비율에 따라 성격이 달라진다. RIE가 가능한 이유는 두 작용을 합쳤을 때 효과가 단순한 합보다 커지기 때문이다."><link rel="canonical" href="https://semicarve.com/theory/th-bf6c60f4/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="건식 식각 정리 — 4. 식각 공정 (Etching) | 반도체 새김"><meta property="og:description" content="건식 식각은 화학적 작용과 물리적 작용의 비율에 따라 성격이 달라진다. RIE가 가능한 이유는 두 작용을 합쳤을 때 효과가 단순한 합보다 커지기 때문이다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-bf6c60f4/">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "건식 식각", "description": "식각은 패턴대로 막을 깎아 내어 회로 모양을 만드는 공정이다. 식각이 제대로 되지 않으면 설계한 모양이 나오지 않아 소자 성능이 떨어진다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-11-14", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-bf6c60f4/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "건식 식각"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "건식 식각", "description": "건식 식각은 화학적 작용과 물리적 작용의 비율에 따라 성격이 달라진다. RIE가 가능한 이유는 두 작용을 합쳤을 때 효과가 단순한 합보다 커지기 때문이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-bf6c60f4/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "건식 식각"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2866,91 +2866,86 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 4. 식각 공정 (Etching) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">건식 식각</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#건식식각</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>건식 식각</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 4. 식각 공정 (Etching) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">건식 식각</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#건식식각</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>건식 식각</div>
 
-<p>식각은 패턴대로 막을 깎아 내어 회로 모양을 만드는 공정이다. 식각이 제대로 되지 않으면 설계한 모양이 나오지 않아 소자 성능이 떨어진다. 그중 <strong>건식 식각</strong>은 액체 화학물질 대신 플라즈마를 써서 미세한 패턴을 수직에 가깝게 깎을 수 있다. 원하는 부분만 선택적으로 제거하고 나머지는 남기는 것이 핵심이다.</p>
+<p><strong>건식 식각</strong>은 액체 약품 대신 진공 챔버 안의 가스를 플라즈마로 만들어 막을 깎는 방식이다. 챔버에 반응 가스를 넣고 고주파(RF) 전력을 걸면 가스가 전자, 이온, 중성 입자가 섞인 플라즈마가 된다. 이 플라즈마 속에는 반응성이 큰 <strong>라디칼</strong>(전기적으로 중성인 활성 입자)과, 전기장에 가속되어 웨이퍼로 날아가는 <strong>이온</strong>이 함께 들어 있다. 건식 식각은 이 두 가지가 협력해서 마스크가 열어 둔 곳만 아래로 깎아 내려가는 공정이다. 패턴이 미세해질수록 약품이 옆으로 퍼져 깎는 습식 식각으로는 폭을 지킬 수 없어서, 현재 미세 패턴의 식각은 거의 건식이 맡는다.</p>
 <figure class="dg" data-dg="etch-profile" data-cap="식각 방식에 따라 달라지는 단면 모양"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>건식 식각의 원리</div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 구성</span>화학과 물리의 비율</div>
 
-<p><strong>건식 식각</strong>은 진공 챔버 안에서 기체에 고주파(RF) 전력을 걸어 만든 <strong>플라즈마</strong>로 <button type="button" class="th-term" data-def="반도체 칩의 재료가 되는, 실리콘 등을 얇고 둥글게 잘라 만든 원판이다.">웨이퍼</button> 표면을 깎는 공정이다. 플라즈마에는 이온, 전자, 반응성이 큰 라디칼이 섞여 있다. 라디칼은 표면과 화학 반응을 일으켜 물질을 휘발성 기체로 바꾸고, 이온은 웨이퍼를 향해 가속되어 표면을 때려 반응을 돕거나 물질을 직접 깎아 낸다. 이 화학 작용과 물리 작용이 함께 일어나 정밀한 식각이 가능하다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>건식 식각의 직관적 이해</div>
-
-<p>조각할 때 칼날로 파면 방향을 정할 수 있지만 약품으로 녹이면 사방으로 퍼진다. 건식 식각은 이온이 위에서 아래로 내리꽂히므로 칼날처럼 <strong>아래 방향(수직)으로 잘 깎인다</strong>. 그 위에 라디칼의 화학 반응이 더해져 원하는 물질만 골라 깎는다. 다만 이 비유는 단순화한 것으로, 실제로는 측벽을 보호하는 막이 생기는 등 더 복잡한 과정이 일어난다.</p>
-<div class="custom-highlight-box">[면접 팁] 건식 식각의 장점을 '이온의 방향성 덕분에 수직하고 미세한 패턴이 가능하다'로 요약하면 좋다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>건식 식각의 결과를 평가하는 법</div>
-
-<p>건식 식각의 결과는 <strong>식각 깊이</strong>, <strong>식각 속도</strong>, <strong>식각 선택비</strong>, 그리고 단면 모양(프로파일)으로 평가한다. 식각 깊이는 단차 측정기(프로파일러)나 주사 전자 현미경(SEM) 단면으로 잰다.</p>
-<p><strong>식각 선택비</strong>는 깎아야 할 물질과 남겨야 할 물질(마스크 또는 아래층)의 식각 속도 비율이다.</p>
-<p>$$
-S = \frac{R_A}{R_B}
-$$</p>
+<p>건식 식각은 화학적 작용과 물리적 작용의 비율에 따라 성격이 달라진다.</p>
 <ul>
-<li>$S$: 식각 선택비</li>
-<li>$R_A$: 식각할 물질의 식각 속도</li>
-<li>$R_B$: 보호할 물질(마스크나 하부막)의 식각 속도</li>
+<li><strong>화학적 식각</strong>: 라디칼이 표면과 반응해 휘발성 기체를 만들어 깎는다. 입자가 사방에서 오기 때문에 마스크 밑으로도 파고드는 등방성 단면이 된다. 대신 대상 막과 잘 반응하는 물질만 골라 깎아 선택비가 높고 이온에 의한 손상이 적다.</li>
+<li><strong>물리적 식각</strong>: 이온을 가속해 충돌시켜 표면의 원자를 튕겨 낸다. 이온이 수직에 가깝게 오므로 단면이 곧지만, 충돌은 막의 종류를 가리지 않아 선택비가 낮고 속도가 느리며 손상과 떨어져 나온 물질이 다시 붙는 문제가 있다.</li>
+<li><strong>이온 보조 식각(RIE)</strong>: 두 작용을 함께 쓴다. 대부분의 건식 식각이 여기에 해당한다.</li>
 </ul>
-<p>선택비가 클수록 마스크나 아래층이 덜 깎여, 식각을 끝낼 때까지 패턴을 보호할 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>건식 식각의 결과를 좌우하는 요소들</div>
+<figure class="dg" data-dg="dry-spectrum" data-cap="화학적 식각에서 물리적 식각까지 단면이 달라진다"></figure>
 
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>변수</th>
-<th>결과에 미치는 영향</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>반응 기체의 종류·조성</td>
-<td>어떤 물질이 잘 깎이는지(선택비), 측벽 보호막이 생기는 정도</td>
-</tr>
-<tr>
-<td>압력</td>
-<td>낮을수록 이온이 충돌 없이 곧게 날아와 수직 식각에 유리하다.</td>
-</tr>
-<tr>
-<td>소스 전력(플라즈마 밀도)</td>
-<td>클수록 라디칼과 이온이 많아져 식각 속도가 빨라진다.</td>
-</tr>
-<tr>
-<td>바이어스 전력(이온 에너지)</td>
-<td>클수록 이온이 세게 부딪혀 수직성이 좋아지지만 선택비는 떨어지고 손상이 커진다.</td>
-</tr>
-<tr>
-<td>가스 유량</td>
-<td>반응 기체 공급량과 균일도에 영향을 준다.</td>
-</tr>
-</tbody>
-</table></div>
-<p>식각은 크게 <strong>화학적 식각</strong>과 <strong>물리적 식각</strong>의 균형으로 이해한다. 화학적 성분이 크면 선택비는 높지만 사방으로 깎이는 <button type="button" class="th-term" data-def="모든 방향으로 성질이나 반응 속도가 똑같다는 뜻이다.">등방성</button>이 되고, 물리적 성분이 크면 수직으로 잘 깎이지만 선택비가 낮고 손상이 커진다. RIE는 이 둘을 섞어 쓴다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 소스 전력은 '라디칼·이온의 양'을, 바이어스 전력은 '이온의 세기'를 각각 조절한다. 둘을 따로 조절하는 것이 현대 식각 장비의 특징이다.</div>
+<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>이온과 라디칼의 협력</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>건식 식각의 실제 문제</div>
+<p>RIE가 가능한 이유는 두 작용을 합쳤을 때 효과가 단순한 합보다 커지기 때문이다. 라디칼만 있을 때는 반응이 느리고 사방으로 일어나며, 이온만 있을 때는 선택비가 낮다. 그런데 이온이 표면을 때리면 표면의 결합이 끊어져 라디칼이 붙을 반응 자리가 생기고, 반응 생성물이 떨어져 나가는 것도 쉬워진다. 그래서 이온이 때리는 바닥에서만 화학 반응이 빨라지고, 이온이 거의 닿지 않는 옆벽에서는 반응이 느리다. 이것이 수직 단면이 만들어지는 가장 기본적인 이유이다.</p>
+<figure class="dg" data-dg="etch-synergy" data-cap="이온이 화학 반응을 도와 깎는 원리"></figure>
 
+<p>옆벽을 더 확실히 지키는 장치도 있다. 식각 중에 가스 속 탄소 성분이나 식각 생성물이 옆벽에 얇은 보호막(폴리머)을 쌓는다. 바닥은 이온이 계속 때려서 보호막을 벗겨 내므로 아래로만 깎이고, 이온이 거의 닿지 않는 옆벽은 보호막이 남아 옆으로 깎이지 않는다. 이 보호막 두께가 모자라면 옆벽이 파여 둥글어지고, 너무 두꺼우면 홈이 위아래로 좁아지는 테이퍼 모양이 된다.</p>
+<figure class="dg" data-dg="dry-wall" data-cap="옆벽 보호막이 옆으로 깎이는 것을 막는다"></figure>
+
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 가스</span>휘발성 생성물이 있어야 깎인다</div>
+
+<p>화학적 식각이 성립하려면 반응 생성물이 기체가 되어 빠져나가야 한다. 생성물이 휘발하지 않으면 표면에 남아 식각을 막는다. 그래서 막의 종류마다 쓰는 가스가 다르다.</p>
 <ul>
-<li><strong>선택비와 수직성의 맞교환</strong>: 이온을 세게 때려 수직성을 높이면 마스크와 하부막도 많이 깎여 선택비가 떨어진다. 반대로 화학적 성분을 늘려 선택비를 높이면 옆으로 파고드는 언더컷이 생긴다.</li>
-<li><strong>언더컷과 측벽 형상</strong>: 마스크 아래가 둥글게 파이거나 벽이 기울어지면 패턴 폭이 설계와 달라진다.</li>
-<li><strong>마이크로 로딩</strong>: 패턴이 촘촘한 곳과 성긴 곳에서 식각 속도가 달라진다.</li>
-<li><strong>잔여물과 손상</strong>: 식각 부산물(폴리머)이 남거나 이온에 의해 하부 막이 손상될 수 있다.</li>
+<li><strong>실리콘 계열(산화막, 질화막)</strong>: 불소계 가스(CF₄, CHF₃, C₄F₈, SF₆ 등)를 쓴다. 실리콘이 불소와 반응해 SiF₄ 기체가 된다.</li>
+<li><strong>폴리실리콘과 실리콘</strong>: 염소(Cl₂)와 브롬화수소(HBr)를 쓴다. 휘발성 SiClₓ 같은 생성물이 되어 배기된다.</li>
+<li><strong>알루미늄</strong>: 염소계(Cl₂, BCl₃)를 쓴다. 생성물인 염화알루미늄이 휘발해 빠져나간다.</li>
 </ul>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>조건 최적화 방향</div>
+<p>가스를 섞는 비율도 단면과 선택비를 조절하는 수단이다. 예를 들어 불소 공급이 많은 가스와 폴리머를 만드는 가스의 비율을 바꾸면 옆벽 보호막이 두꺼워지거나 얇아져 단면 기울기가 달라진다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 장비</span>소스와 바이어스를 따로 조절하기</div>
 
+<p>식각 챔버는 플라즈마를 만드는 전력과 이온을 가속하는 전력을 따로 조절하도록 만들어져 있다.</p>
 <ul>
-<li><strong>가스 조성 조정</strong>: 측벽에 보호 폴리머를 만드는 가스를 섞어 수직성을 유지하면서 선택비를 확보한다.</li>
-<li><strong>압력·전력 조정</strong>: 압력을 낮추고 바이어스를 높이면 수직성이 좋아지고, 반대로 하면 선택비와 손상이 개선된다. 둘의 균형점을 찾는다.</li>
-<li><strong>종점 검출(EPD)</strong>: 플라즈마 발광 신호 등으로 식각이 끝나는 시점을 감지해 과도한 식각을 막는다.</li>
-<li><strong>실시간 모니터링과 피드백 제어</strong>: 장비 상태를 관찰하면서 조건을 보정해 일관성을 높인다.</li>
+<li><strong>소스 전력</strong>은 플라즈마의 밀도를 정한다. 클수록 라디칼과 이온이 많아져 식각 속도가 빨라진다.</li>
+<li><strong>바이어스 전력</strong>은 웨이퍼 쪽으로 이온을 가속하는 정도(이온 에너지)를 정한다. 클수록 이온이 세게 부딪혀 수직성과 속도가 좋아지지만, 선택비가 떨어지고 손상이 커진다.</li>
+<li><strong>압력</strong>은 이온이 가는 길에 가스와 부딪히는 횟수를 정한다. 낮을수록 이온이 곧게 날아와 수직성이 좋고, 높을수록 흩어진다.</li>
 </ul>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 요약</div>
+<p>플라즈마를 만드는 방식은 크게 축전 결합(CCP)과 유도 결합(ICP)이 있다. CCP는 한 쌍의 전극 사이에 전기장을 걸어 플라즈마를 만들고 이온 에너지가 높다. ICP는 코일의 유도 전기장으로 높은 밀도의 플라즈마를 만들고 바이어스를 따로 걸어 이온 에너지를 독립적으로 조절한다.</p>
+<figure class="dg" data-dg="dry-plasma" data-cap="축전 결합(CCP)과 유도 결합(ICP) 식각 챔버"></figure>
+
+<figure class="dg" data-dg="dry-ctrl" data-cap="소스 전력, 바이어스, 압력, 가스가 바꾸는 것"></figure>
+
+<details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">바닥의 식각 속도는 이온이 오는 양과 이온 에너지, 그리고 라디칼이 오는 양이 함께 정한다. 대략 $R \propto \Gamma_{rad} \cdot f(E_{ion})$ ($\Gamma_{rad}$: 라디칼이 오는 양, $E_{ion}$: 이온 에너지)로 나타내며, 어느 한쪽이 모자라면 그쪽이 속도를 막는다.</div></details>
+
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>식각에서 생기는 이상 단면과 불균일</div>
 
 <ul>
-<li>건식 식각은 플라즈마의 라디칼(화학)과 이온(물리)으로 깎는다.</li>
-<li>장점은 이온의 방향성 덕분에 수직하고 미세한 패턴이 가능한 것이다.</li>
-<li>선택비 $S = R_A/R_B$: 클수록 마스크·하부막이 잘 남는다.</li>
-<li>바이어스(이온 에너지)가 크면 수직성은 좋아지지만 선택비는 떨어진다.</li>
-<li>소스 전력은 식각 속도, 바이어스는 이온 에너지, 압력은 방향성에 영향을 준다.</li>
+<li><strong>언더컷과 테이퍼</strong>: 화학적 작용이 너무 크거나 보호막이 모자라면 마스크 밑이 파인다. 보호막이 너무 두꺼우면 홈이 좁아진다.</li>
+<li><strong>보잉</strong>: 깊은 홈에서 옆벽 가운데가 불룩해지는 현상이다. 이온이 옆벽에 비스듬히 부딪히거나 보호막이 위쪽에서 부족하면 생긴다.</li>
+<li><strong>차징과 노칭</strong>: 절연 마스크와 절연막 위에 전하가 쌓이면 전기장이 이온의 경로를 휘게 해 옆벽을 때리게 한다. 홈 바닥 가장자리가 더 깊이 파이는 마이크로 트렌칭이나, 하부막 경계에서 옆으로 파이는 노칭이 이로 인해 생길 수 있다.</li>
+<li><strong>마이크로 로딩</strong>: 패턴이 촘촘한 곳은 반응 가스가 더 빨리 소모되어 식각 속도가 달라진다. 패턴 밀도에 따른 속도 차이이다. 웨이퍼 전체의 식각 면적이 달라서 생기는 차이는 매크로 로딩이라 한다.</li>
+<li><strong>종횡비 의존 식각(ARDE, RIE lag)</strong>: 좁고 깊은 홈일수록 이온과 라디칼이 바닥에 덜 도달해 식각 속도가 느려진다.</li>
+</ul>
+<figure class="dg" data-dg="etch-arde" data-cap="좁고 깊은 홈일수록 식각이 늦어진다"></figure>
+
+<p>종횡비가 100을 넘는 3D 낸드의 산화막·질화막 적층 식각에서는 선폭을 지키면서 선택비를 확보하는 것이 어렵다. 이 구조에서는 바이어스를 올리면 식각 속도는 오르지만 홈이 불룩해지는 보잉이 나타나므로, 조건의 균형이 더 까다롭다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 제어</span>종점 검출과 개선</div>
+
+<ul>
+<li><strong>종점 검출</strong>: 식각이 끝나는 시점을 플라즈마의 발광에서 읽는다. 식각 중인 막이 있는 동안에는 그 생성물의 발광이 나타나고, 막이 다 깎이면 그 발광이 줄어든다. 알루미늄 식각에서는 염화알루미늄에서 나오는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 특허가 알루미늄 식각의 종점을 염화알루미늄(AlCl₃)의 370 nm 발광으로 검출한다고 서술한다. 막과 가스에 따라 보는 파장이 다르다.">370 nm 부근</button>의 빛을 본다. 종점 신호를 쓰면 과식각 시간을 줄일 수 있다.</li>
+<li><strong>단계별 레시피</strong>: 한 번에 끝내지 않고 여러 단계로 나눈다. 주 식각에서 빠르고 수직하게 깎고, 하부막이 드러날 즈음 선택비가 높은 조건으로 바꿔 과식각한다.</li>
+<li><strong>펄스 플라즈마와 원자층 식각</strong>: 전력을 켜고 끄며 차징과 손상을 줄이거나, 한 층씩 식각하는 원자층 식각(ALE)으로 미세한 깊이 제어를 하는 방법이 연구·도입되고 있다.</li>
+</ul>
+<div class="custom-highlight-box">[흔한 오해] 건식 식각이 항상 이방성이라고 알고 있는 경우가 있다. 이방성은 이온의 방향성과 옆벽 보호막이 만든 결과이며, 조건에 따라 건식 식각도 등방성 단면이 된다. 화학적 성분이 큰 플라즈마 식각이 그런 예이다.</div>
+
+<div class="custom-highlight-box">[실무 코멘트] 소스 전력은 라디칼·이온의 양을, 바이어스 전력은 이온의 세기를 각각 조절한다. 둘을 따로 조절할 수 있다는 점이 현대 식각 장비의 특징이며, 레시피는 두 전력과 압력, 가스의 균형점을 찾는 일이다.</div>
+
+<div class="custom-highlight-box">[면접 팁] 건식 식각의 장점을 이온의 방향성 덕분에 수직하고 미세한 패턴이 가능하다는 한 문장으로 말하고, 곧바로 그 대가로 선택비와 수직성이 맞바뀌는 것, 로딩 효과와 ARDE 같은 문제를 이어서 말하면 이해도가 드러난다.</div>
+
+<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
+
+<ul>
+<li>건식 식각은 플라즈마의 라디칼(화학)과 이온(물리)으로 깎으며, 둘을 함께 쓰는 RIE가 기본이다.</li>
+<li>수직 단면은 이온의 방향성과 옆벽 보호막이 만든다. 이온이 닿는 바닥에서만 반응이 빨라진다.</li>
+<li>휘발성 생성물이 만들어지는 가스를 골라야 식각이 된다. 산화막은 불소계, 폴리실리콘은 염소·브롬계이다.</li>
+<li>소스 전력은 속도, 바이어스는 이온 에너지, 압력은 이온의 방향성에 영향을 준다. 바이어스가 크면 수직성은 좋아지지만 선택비는 떨어진다.</li>
+<li>문제는 언더컷·테이퍼·보잉, 차징에 의한 노칭, 마이크로 로딩, ARDE이며 종점 검출과 단계별 레시피로 제어한다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-d61158aa/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">습식 식각</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-edea9c66/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Bowing 현상</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-b942bbf5/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">식각 선택비</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-38867/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">플라즈마 식각</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
