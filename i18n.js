@@ -47,7 +47,9 @@
   document.documentElement.lang = 'en';
   document.documentElement.classList.add('lang-en');
   // 사전은 영어일 때만 받는다(한국어 사용자는 추가 다운로드 없음). 그려지기 전에 있어야 깜빡임이 없어 동기로 불러온다.
-  document.write('<script src="i18n/en.js?v=43"><\/script>');
+  // 이론 정적 페이지(theory/<id>/)에서도 찾도록 이 파일이 있는 곳을 기준으로 주소를 만든다.
+  var BASE = ''; try { BASE = document.currentScript.src.replace(/i18n\.js.*$/, ''); } catch (e) {}
+  document.write('<script src="' + BASE + 'i18n/en.js?v=47"><\/script>');
 
   var HAN = /[가-힣ㄱ-ㆎ]/;
   var NUM = /[-−]?\d+(?:[.,]\d+)*(?:×10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/g;
@@ -62,7 +64,7 @@
       var parts = key.split(/\{(\d+)\}/), lit = '', re = '^', idx = [];
       for (var i = 0; i < parts.length; i++) { if (i % 2 === 0) { lit += parts[i]; re += parts[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); } else { re += '(.+?)'; idx.push(+parts[i]); } }
       if (!HAN.test(lit)) continue;
-      PH.push([new RegExp(re + '$'), key, idx, lit.length]);
+      PH.push([new RegExp(re + '$'), key, idx, lit.length, (lit.match(/[\uac00-\ud7a3]/g) || []).length]);
     }
     PH.sort(function (a, b) { return b[3] - a[3]; });
     return PH;
@@ -78,12 +80,14 @@
     var P = phs();
     for (var j = 0; j < P.length; j++) {
       var mm = k.match(P[j][0]); if (!mm) continue;
+      // '{0}장'·'{0}분'처럼 한글이 단위 한두 글자뿐인 틀은 숫자용이다. '표면 반응·막 성장' 같은 글에 걸리지 않게 한다
+      if (P[j][4] <= 2 && !/[:→!]| 중심$|\} 외 /.test(P[j][1]) && mm.slice(1).some(function (g) { return HAN.test(g); })) continue;
       var idx = P[j][2];
       return d[P[j][1]].replace(/\{(\d+)\}/g, function (_, i) { var g = mm[idx.indexOf(+i) + 1]; return g == null ? '' : tr(g); });
     }
     // '그림 이름: 상태' 형태(그림 접근성 문구 등): 사전에 '그림 이름: ' 키가 있으면 앞뒤를 따로 번역
-    var mc = k.match(/^(.+?: )(.+)$/);
-    if (mc && d[mc[1]] != null) { var rest = look(mc[2]); if (rest != null) return d[mc[1]] + rest; }
+    var mc = k.match(/^(.+?): (.+)$/);
+    if (mc) { var hd = d[mc[1] + ': '], rest = null; if (hd == null) { hd = HAN.test(mc[1]) ? look(mc[1]) : mc[1]; if (hd != null) hd += ': '; } if (hd != null) { rest = HAN.test(mc[2]) ? look(mc[2]) : mc[2]; if (rest != null) return hd + rest; } }
     // 'A · B', 'A — B' 처럼 이어 붙인 글은 조각마다 번역
     var SEP = [' · ', ' — ', ' / ', ' | ', ', '];
     for (var si = 0; si < SEP.length; si++) {
@@ -95,7 +99,7 @@
     var mq = k.match(/^(.+?)\s*\(([^()]+)\)$/);
     if (mq) { var a1 = look(mq[1]), a2 = HAN.test(mq[2]) ? look(mq[2]) : mq[2]; if (a1 != null && a2 != null) return a1 + ' (' + a2 + ')'; }
     // 앞에 붙은 이모지·기호(📂 #, ★ 등)는 그대로 두고 뒤만 번역
-    var mp = k.match(/^([^\uac00-\ud7a3A-Za-z0-9(]+?)(\s*)([\uac00-\ud7a3].*)$/);
+    var mp = k.match(/^([^\uac00-\ud7a3A-Za-z0-9(]+?)(\s*)([\uac00-\ud7a3A-Za-z].*)$/);
     if (mp) { var x2 = look(mp[3]); if (x2 != null) return mp[1] + mp[2] + x2; }
     return null;
   }
@@ -145,10 +149,53 @@
     while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else if (SKIP[n.nodeName] || (n.hasAttribute('data-noi18n'))) { /* 하위는 doText에서 걸러짐 */ } else doAttrs(n); }
   }
   window.i18nWalk = walk;
+
+  /* 그림(SVG) 글자 맞춤: 영어가 한국어보다 길어 그림 밖으로 잘리거나 옆 글자와 겹치면 글자를 조금씩(최소 68%) 줄인다.
+     그래도 밖으로 나가면 안쪽으로 밀어 넣는다. 보이지 않을 때는 크기를 잴 수 없어 화면에 나타날 때 맞춘다. */
+  var base = new WeakMap(), io = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); fit(e.target); } }); }) : null;
+  function fit(sv) {
+    var vb = sv.viewBox && sv.viewBox.baseVal; if (!vb || !vb.width || vb.width < 120) return true;
+    var R = sv.getBoundingClientRect(); if (!R.width) return false;
+    var W = vb.width, k = W / R.width, L = [], ts = sv.querySelectorAll('text');
+    if (ts.length > 220) return true;
+    for (var i = 0; i < ts.length; i++) {
+      var e = ts[i], tx = e.textContent.trim(); if (!tx || e.closest('[transform*="rotate"]')) continue;
+      var cs = getComputedStyle(e), b = base.get(e); if (b == null) { b = parseFloat(cs.fontSize) || 10; base.set(e, b); }
+      L.push({ e: e, t: tx, b: b, s: 1, o: +cs.opacity > .05, d: 0 });
+    }
+    function box(a) { var q = a.e.getBoundingClientRect(); a.x0 = (q.left - R.left) * k; a.x1 = (q.right - R.left) * k; a.y0 = q.top; a.y1 = q.bottom; }
+    L.forEach(function (a) { if (a.e.style.fontSize && a.e.hasAttribute('data-fit')) a.e.style.fontSize = a.b + 'px'; });
+    for (var pass = 0; pass < 6; pass++) {
+      L.forEach(box); var hit = [];
+      L.forEach(function (a, i) {
+        if (a.x1 <= a.x0) return;
+        if (a.x0 < 0 || a.x1 > W) hit.push(a);
+        for (var j = i + 1; j < L.length; j++) {
+          var c = L[j]; if (!a.o || !c.o || a.t === c.t) continue;
+          if (Math.min(a.x1, c.x1) - Math.max(a.x0, c.x0) > -1 && Math.min(a.y1, c.y1) - Math.max(a.y0, c.y0) > Math.min(a.y1 - a.y0, c.y1 - c.y0) * .45) hit.push(a, c);
+        }
+      });
+      hit = hit.filter(function (a, i) { return hit.indexOf(a) === i && a.s > .69; }); if (!hit.length) break;
+      hit.forEach(function (a) { a.s = Math.max(.68, a.s * .93); a.e.setAttribute('data-fit', ''); a.e.style.fontSize = (a.b * a.s).toFixed(2) + 'px'; });
+    }
+    L.forEach(function (a) {
+      box(a); var d = a.x0 < 2 && a.x1 < W ? 2 - a.x0 : a.x1 > W - 2 && a.x0 > 0 ? W - 2 - a.x1 : 0;
+      if ((a.x0 < -1 || a.x1 > W + 1) && d && !a.e.querySelector('tspan[x]')) { d = d > 0 ? Math.min(d, W - 2 - a.x1) : Math.max(d, 2 - a.x0); a.e.setAttribute('x', (parseFloat(a.e.getAttribute('x')) || 0) + d); }
+    });
+    return true;
+  }
+  function fitSvg(sv) { try { if (!fit(sv) && io) io.observe(sv); } catch (e) {} }
+  window.i18nFit = function (root) { (root.nodeName === 'svg' ? [root] : [].slice.call(root.querySelectorAll('svg'))).forEach(fitSvg); };
+  function fitAfter(root) {
+    if (!root || root.nodeType !== 1) return;
+    var own = root.ownerSVGElement || (root.nodeName === 'svg' ? root : null);
+    if (own) { if (root.nodeName === 'svg' || root.nodeName === 'text' || root.querySelector('text')) fitSvg(own); return; }
+    if (root.querySelector('svg text')) window.i18nFit(root);
+  }
   var mo = new MutationObserver(function (list) {
     for (var i = 0; i < list.length; i++) {
       var m = list[i];
-      if (m.type === 'childList') for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+      if (m.type === 'childList') for (var j = 0; j < m.addedNodes.length; j++) { walk(m.addedNodes[j]); fitAfter(m.addedNodes[j]); }
       else if (m.type === 'characterData') doText(m.target);
       else if (m.type === 'attributes') doAttrs(m.target);
     }

@@ -239,7 +239,7 @@ body.fm-lock{overflow:hidden}
     const f = byId(p.id); if (!f) return home();
     const fo = folder(f.f), fs = F().filter((x) => x.f === f.f), i = fs.findIndex((x) => x.id === f.id);
     const rows = [['vars', T(f.vars.map((v) => v[0]).join(',\\ '))], ['trend', E(f.trends[0].q)], ['scope', E(f.when)], ['say', f.say.map((x) => E(x[0])).join(' › ')], ['iv', E(f.iv[0].q)], ['mem', E(f.mem)]];
-    let h = '<div data-page="card" data-id="' + f.id + '"><div class="fm-h"><div><p class="fm-eb">' + E(fo.name) + '</p><h2>' + E(f.name) + '</h2><div class="fm-en">' + E(f.en) + '</div></div>' + dots(f.id) + '</div>';
+    let h = '<div data-page="card" data-id="' + f.id + '"><div class="fm-h"><div><p class="fm-eb">' + E(fo.name) + '</p><h2>' + E(f.name) + '</h2>' + (f.en.toLowerCase() === f.name.toLowerCase() ? '' : '<div class="fm-en">' + E(f.en) + '</div>') + '</div>' + dots(f.id) + '</div>';
     h += '<p class="fm-hook">' + E(f.hook) + '</p>';
     h += '<div class="fm-big fm-plate" id="fmFormula">' + T(build(f, { color: true }), 1) + '</div><div class="fm-leg">'
       + f.pieces.map((pc) => '<button class="fm-lg sw' + pc.k.slice(1) + '" data-a="piece" data-k="' + pc.k + '"><span class="fm-lt">' + T(pc.tex) + '</span><span class="fm-ld">' + E(pc.role) + '</span></button>').join('') + '</div>';
@@ -462,10 +462,18 @@ body.fm-lock{overflow:hidden}
     injectCss(); S = S || load();
     if (!root.__fm) { root.__fm = 1; root.addEventListener('click', onClick); }
   }
+  // 영어 화면: 데이터의 한국어 문장을 data/en/formulas.json(한국어 → 영어)으로 바꾼다. 이론 제목·용어는 다른 데이터와 이어 주는 열쇠라 그대로 둔다
+  function english(x, m, key) {
+    if (Array.isArray(x)) return key === 'terms' ? x : x.map((v) => english(v, m));
+    if (x && typeof x === 'object') { const o = {}; for (const k in x) o[k] = k === 'th' ? x[k] : english(x[k], m, k); return o; }
+    return typeof x === 'string' && m[x] != null ? m[x] : x;
+  }
   function fetchData() {
     if (data) return Promise.resolve();
     if (loading) return loading;
-    loading = fetch(ctx.base + 'data/formulas.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then((j) => { data = j; }).catch((e) => { loading = null; throw e; });
+    loading = fetch(ctx.base + 'data/formulas.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then((j) => (window.LANG !== 'en' ? j : fetch(ctx.base + 'data/en/formulas.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((m) => english(j, m))))
+      .then((j) => { data = j; }).catch((e) => { loading = null; throw e; });
     return loading;
   }
   window.FM = {

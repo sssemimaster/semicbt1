@@ -12,4 +12,15 @@ window.BIZ = {
   privacyOfficer: '채제욱',            // 개인정보 보호책임자
   termsEffective: '2026년 11월 25일',                  // 이용약관·환불정책 시행일 (예: 2026년 12월 1일)
   privacyEffective: '2026년 11월 25일',                // 개인정보 처리방침 시행일
+  // 영어 화면에 쓰는 표기 (등록된 정식 표기는 위의 한국어)
+  en: {
+    name: 'SemiSaegim (반도체새김)',
+    rep: 'Chae Je-uk (채제욱)',
+    mailOrderNo: '2026-Bucheon Wonmi-2460',
+    address: 'No. 301, Bldg. 2710, 25 Sangdong-ro, Wonmi-gu, Bucheon-si, Gyeonggi-do, Republic of Korea',
+    host: 'GitHub, Inc. (web hosting) · Cloudflare, Inc. (payment and token server)',
+    privacyOfficer: 'Chae Je-uk (채제욱)',
+    termsEffective: 'November 25, 2026',
+    privacyEffective: 'November 25, 2026',
+  },
 };
