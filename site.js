@@ -853,7 +853,7 @@
       const c = returnCtx; if (!c) return;
       const p = prevNav(); if (p && p.v === c.view) history.back(); else navTo(c.view);
     }
-    const RETURN_LABEL = { 'view-quiz': '풀던 문제로 돌아가기', 'view-interview': '풀던 면접으로 돌아가기', 'view-result': '결과로 돌아가기', 'view-exam': '시험으로 돌아가기', 'view-note': '오답 노트로 돌아가기', 'view-search': '검색 결과로 돌아가기', 'view-careers': '직무 지도로 돌아가기', 'view-flow': '한눈에 보기로 돌아가기', 'view-lab': '체험으로 돌아가기', 'view-glossary': '단어장으로 돌아가기', 'view-path': '학습 코스로 돌아가기', 'view-roadmap': '전공 로드맵으로 돌아가기' };
+    const RETURN_LABEL = { 'view-quiz': '풀던 문제로 돌아가기', 'view-interview': '풀던 면접으로 돌아가기', 'view-result': '결과로 돌아가기', 'view-exam': '시험으로 돌아가기', 'view-note': '오답 노트로 돌아가기', 'view-search': '검색 결과로 돌아가기', 'view-careers': '직무 지도로 돌아가기', 'view-flow': '한눈에 보기로 돌아가기', 'view-lab': '체험으로 돌아가기', 'view-glossary': '단어장으로 돌아가기', 'view-path': '학습 코스로 돌아가기', 'view-roadmap': '전공 로드맵으로 돌아가기', 'view-formula': '수식 암기로 돌아가기' };
     // 이론을 읽을 때 글을 가리지 않게: 아래로 스크롤하면 숨고, 위로 올리면 다시 나타난다. ✕를 누르면 ↩ 아이콘만 남는다(다음에도 기억).
     let retMini = false; try { retMini = localStorage.getItem('semiCbtRetMini') === '1'; } catch (e) {}
     function returnMini(on) { retMini = !!on; try { localStorage.setItem('semiCbtRetMini', on ? '1' : '0'); } catch (e) {} updateReturnBtn(); }
@@ -869,7 +869,7 @@
       ly = y;
     }, { passive: true }); })();
     function applyState(viewId, state) {
-      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula'].forEach(id => document.getElementById(id).classList.add('hidden'));
       const vEl = document.getElementById(viewId); vEl.classList.remove('hidden'); currentViewId = viewId; vEl.classList.remove('view-enter'); void vEl.offsetWidth; vEl.classList.add('view-enter');
       if (viewId !== 'view-exam') stopExamTimer();
       if (viewId !== 'view-learning') returnCtx = null;
@@ -891,6 +891,7 @@
       if (viewId === 'view-subjects') renderHomeSubjects();
       if (viewId === 'view-menu') renderMenu();
       if (viewId === 'view-roadmap') enterRoadmap(); else delete learnState.rm;
+      if (viewId === 'view-formula') enterFormula(); else delete learnState.fm;
       rmSync();
       if (viewId === 'view-search') { const si = document.getElementById('globalSearchInput'); runGlobalSearch(); setTimeout(() => si.focus(), 50); }
       if (viewId === 'view-learning') {
@@ -23915,6 +23916,7 @@
         </div>
       `;
       container.appendChild(card);
+      appendTheoryFormula(t, card);
       appendTheoryExp(t, card);
       appendTheoryCareers(t, card);
       hydrateDiagrams(card);
@@ -25248,8 +25250,8 @@
     }
     idle(acctInit, 3000);
     function updateNav() {
-      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
-      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'experience', 'note', 'subjects'].includes(map[v])))));
+      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
+      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'note', 'subjects'].includes(map[v])))));
       document.body.dataset.view = v; document.body.dataset.lvl = learnState.level;   // 모바일 화면 조정용 (하단 탭 숨김, 이론 머리글 숨김)
     }
     // 모바일 '더보기' 탭
@@ -25792,6 +25794,51 @@
         jxTitle: (k) => T((EXP_JX[k] || {}).t || '직무 체험'),
         open: rmOpenSheet, close: rmCloseSheet, openTheory, openLab: labOpen, openJx: jxOpen, practice: rmPractice
       };
+    }
+    // ===== ∑ 수식 암기창: 화면을 처음 열 때만 formula.js 를 불러온다. 지금 위치는 learnState.fm 에 담아 방문 기록에 쌓는다 =====
+    let fmLoading = null;
+    function fmLoad() {
+      if (window.FM) return Promise.resolve();
+      if (fmLoading) return fmLoading;
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=1'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      return fmLoading;
+    }
+    const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
+    function fmGo(pos) {
+      if (navLog[navIdx]) navLog[navIdx].y = window.scrollY;
+      learnState = { ...learnState, fm: pos }; pushNav('view-formula'); window.FM && window.FM.render(); window.scrollTo({ top: 0 }); updateNav(); mBarSync();
+    }
+    function fmOpenView() { navTo('view-formula', { fm: { p: 'home' } }); }
+    function fmCtx() {
+      return {
+        esc: escH, base: ROOT, pos: fmPos, go: fmGo,
+        set: (pos) => { learnState = { ...learnState, fm: pos }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; },
+        theoryId: (title) => { const t = (typeof allTheories !== 'undefined' ? allTheories : []).find((x) => x.title === title); return t ? t.id : ''; },
+        hasInterview: (title) => matchItems(allInterviewData, title).length > 0,
+        mini: startMiniInterview, openTheory,
+        openTerm: (name) => { loadGlossary().then(() => { const i = glFind(name); if (i >= 0) glFromTheory(i); else glOpenView(); }); },
+        after: () => { window.scrollTo({ top: 0 }); applyMathRendering(); }
+      };
+    }
+    // 이론 아래 '수식 암기' 버튼: 이 이론에 연결된 수식 카드가 있을 때만 보인다 (수식 목록은 처음 한 번만 불러온다)
+    let fmIndex = null;
+    function appendTheoryFormula(t, card) {
+      if (!fmIndex) fmIndex = fetch(ROOT + 'data/formulas.json').then((r) => (r.ok ? r.json() : null)).then((j) => (j && j.formulas) || []).catch(() => { fmIndex = null; return []; });
+      fmIndex.then((list) => {
+        const mine = list.filter((f) => f.th === t.title); const grid = card.querySelector('.grid');
+        if (!mine.length || !grid || grid.querySelector('.fm-th-btn')) return;
+        const b = document.createElement('button'); b.type = 'button';
+        b.style.gridColumn = '1 / -1'; b.className = 'fm-th-btn w-full bg-white dark:bg-[#0a1020] border-2 border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-sm py-3.5 rounded-xl transition flex items-center justify-center gap-2';
+        b.innerHTML = '<span class="text-lg">∑</span> 이 이론의 수식 외우기 <span class="text-xs font-bold opacity-70">' + mine.length + '개</span>';
+        b.onclick = () => navTo('view-formula', { fm: { p: 'card', id: mine[0].id } });
+        grid.appendChild(b);
+      });
+    }
+    function enterFormula() {
+      const root = document.getElementById('fmRoot');
+      if (!window.FM) root.innerHTML = '<div class="jx-load">' + escH('수식 암기창을 불러오는 중…') + '</div>';
+      fmLoad().then(() => { if (currentViewId === 'view-formula') window.FM.show(root, fmCtx()); })
+        .catch(() => { root.innerHTML = '<div class="jx-load">' + escH('수식 암기창을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.') + '</div>'; });
     }
     function enterRoadmap() {
       const root = document.getElementById('rmRoot');
