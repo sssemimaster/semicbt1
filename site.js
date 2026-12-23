@@ -479,7 +479,7 @@
     // 푸터: 약관 링크와 사업자 정보 (전자상거래법상 사이트에 표시해야 하는 항목). 값은 biz-info.js 한 곳에서 고친다
     function bizFooterInit() {
       [['termsFooterLink', 'terms.html'], ['refundFooterLink', 'refund.html']].forEach(([id, f]) => { const a = document.getElementById(id); if (a) a.href = ROOT + f; });
-      const sc = document.createElement('script'); sc.src = ROOT + 'biz-info.js?v=2';
+      const sc = document.createElement('script'); sc.src = ROOT + 'biz-info.js?v=3';
       sc.onload = () => {
         const B = window.LANG === 'en' && window.BIZ ? Object.assign({}, window.BIZ, window.BIZ.en) : window.BIZ, box = document.getElementById('bizInfo'); if (!B || !box) return;
         const it = (k, v) => v ? `<span class="inline-block mr-3"><span>${k}</span> <span data-noi18n>${escH(v)}</span></span>` : '';
@@ -528,6 +528,7 @@
     //  - 클라이언트 키는 nicepay-config.js 에만 둔다. 시크릿 키는 이 저장소에 절대 두지 않는다.
     // =====================================================
     // 아이콘: index.html 맨 위의 SVG 스프라이트(#i-…)를 가리킨다. 이모지 대신 쓰는 선 아이콘(ico)과 토큰 코인(TK)
+    const MIN_CH = window.LANG === 'en' ? 1400 : 650;   // 1분에 읽는 글자 수. 같은 글도 영어는 글자 수가 두 배쯤 많다
     const ico = (n, c) => `<svg class="ic ln${c ? ' ' + c : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
     const TK = (c) => `<svg class="ic tk${c ? ' ' + c : ''}" aria-hidden="true"><use href="#i-tok"/></svg>`;
     const PAY = { view: 'store', policy: null, rf: null, packs: [{ id: 'p15', tokens: 15, amount: 3000 }, { id: 'p40', tokens: 40, amount: 7500 }, { id: 'p100', tokens: 100, amount: 17000 }], orders: null, busy: false, busyPack: '', faqOpen: false, err: '', note: '', sdkP: null, cfgP: null, key: undefined, resuming: false };   // 금액은 화면 안내용일 뿐, 실제 금액은 서버가 정한다
@@ -928,7 +929,7 @@
       renderBreadcrumb(); const container = document.getElementById('learningContainer'); container.className = "grid grid-cols-1 sm:grid-cols-2 gap-4"; container.innerHTML = '';
       // 이론 백과사전 첫 화면: 기본 이론 / 심화 이론 두 갈래. 기본 이론 안에서 분류 폴더를 고른다.
       const nBasic = basicCats().reduce((a, c) => a + allTheories.filter(t => t.category === c).length, 0), nAdv = allTheories.filter(t => t.category === ADV_CAT).length;
-      container.insertAdjacentHTML('beforeend', `<button type="button" class="bs-fd" onclick="navTo('view-learning',{level:'basic',category:'',subject:''})"><span class="bs-fd-ic" aria-hidden="true">📖</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>BASIC</span><h3>기본 이론</h3><p>반도체 기초 · 소자 · 8대 공정 · 차세대 기술을 폴더별로 정리했어요. 순서대로 읽으며 개념을 쌓아 가요.</p></div><span class="bs-fd-n">${nBasic}편 →</span></button>`);
+      container.insertAdjacentHTML('beforeend', `<button type="button" class="bs-fd" onclick="navTo('view-learning',{level:'basic',category:'',subject:''})"><span class="bs-fd-ic" aria-hidden="true">📖</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>BASIC<span class="bs-fd-c">${nBasic}편</span></span><h3>기본 이론</h3><p>반도체 기초 · 소자 · 8대 공정 · 차세대 기술을 폴더별로 정리했어요. 순서대로 읽으며 개념을 쌓아 가요.</p></div><span class="bs-fd-n">${nBasic}편 →</span></button>`);
       if (CATEGORY_TREE[ADV_CAT] || nAdv) {   // 심화 이론: 어두운 기술 문서 테마의 넓은 카드
         const btn = document.createElement('button');
         btn.className = 'adv-folder'; btn.onclick = () => navTo('view-learning', { level: 'category', category: ADV_CAT });
@@ -994,7 +995,7 @@
       cats.forEach(cat => {
         const n = allTheories.filter(t => t.category === cat).length, btn = document.createElement('button');
         btn.type = 'button'; btn.className = 'bs-fd'; btn.onclick = () => navTo('view-learning', { level: 'category', category: cat });
-        btn.innerHTML = `<span class="bs-fd-ic" aria-hidden="true">📁</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>FOLDER</span><h3>${escH(cat)}</h3><p>${escH(BASIC_DESC[cat] || '')}</p></div><span class="bs-fd-n">${n}편 →</span>`;
+        btn.innerHTML = `<span class="bs-fd-ic" aria-hidden="true">📁</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>FOLDER<span class="bs-fd-c">${n}편</span></span><h3>${escH(cat)}</h3><p>${escH(BASIC_DESC[cat] || '')}</p></div><span class="bs-fd-n">${n}편 →</span>`;
         container.appendChild(btn);
       });
     }
@@ -1022,7 +1023,7 @@
     }
 
     // 일반 이론 로드맵: 폴더(주제)를 읽는 순서의 단계로, 글을 그 안의 노드로 보여 준다. 순서·설명·아이콘은 학습 코스(data/course.json)와 같은 것을 쓴다
-    const genMins = (t) => t.mins || Math.max(1, Math.round(String(t.content).length / 650));
+    const genMins = (t) => t.mins || Math.max(1, Math.round(String(t.content).length / MIN_CH));
     function genOrdered(category, sub) {
       const list = allTheories.filter(t => t.category === category && t.subject === sub);
       const u = courseData && courseData.units.find(x => (x.match || []).some(m => m.c === category && m.s === sub));
@@ -1037,7 +1038,7 @@
       const total = steps.reduce((a, st) => a + st.items.length, 0), done = steps.reduce((a, st) => a + st.items.filter(t => rd[t.id]).length, 0);
       const html = steps.map(st => {
         const n = st.items.length, r = st.items.filter(t => rd[t.id]).length, mins = st.items.reduce((a, t) => a + genMins(t), 0), full = r === n;
-        const items = st.items.map((t, i) => `<li><button type="button" class="gr-it${rd[t.id] ? ' done' : ''}" onclick="navTo('view-learning',{level:'detail',theoryId:'${t.id}'})"><span class="gr-ix" aria-hidden="true">${rd[t.id] ? '✓' : i + 1}</span><span class="gr-tt"><b>${escH(t.title)}${t.premium ? pmLk(t.id) : ''}</b><em>약 ${genMins(t)}분 읽기</em></span></button></li>`).join('');
+        const items = st.items.map((t, i) => `<li><button type="button" class="gr-it${rd[t.id] ? ' done' : ''}" onclick="navTo('view-learning',{level:'detail',theoryId:'${t.id}'})"><span class="gr-ix" aria-hidden="true">${rd[t.id] ? '✓' : i + 1}</span><span class="gr-tt"><b>${escH(t.title)}${t.premium ? pmLk(t.id) : ''}</b></span><em class="gr-mn">${genMins(t)}분</em><span class="gr-ch" aria-hidden="true">›</span></button></li>`).join('');
         return `<li class="gr-st${full ? ' full' : ''}"><div class="gr-cd"><button type="button" class="gr-h" onclick="navTo('view-learning',{level:'subject',category:'${jsq(category)}',subject:'${jsq(st.sub)}'})"><span class="gr-nd" aria-hidden="true">${st.u && st.u.icon ? st.u.icon : '📂'}</span><span class="gr-hx"><b>${escH(st.sub)}</b>${st.u && st.u.desc ? `<em>${escH(st.u.desc)}</em>` : ''}</span><span class="gr-hm"><span>문서 ${n}개</span><span>약 ${mins}분 읽기</span><span class="gr-rd">읽음 ${r}/${n}</span></span><span class="gr-go" aria-hidden="true">›</span></button><div class="gr-bar" aria-hidden="true"><i style="width:${Math.round(r / n * 100)}%"></i></div><ol class="gr-il">${items}</ol></div></li>`;
       }).join('');
       container.insertAdjacentHTML('beforeend', `<div class="gr-rm"><div class="gr-top"><p>위에서 아래로 차례대로 읽거나, 궁금한 글을 바로 눌러 보세요</p><span>읽음 ${done}/${total}편</span></div><ol class="gr-sl">${html}</ol></div>`);
@@ -1175,7 +1176,10 @@
       if (category === ADV_CAT) container.insertAdjacentHTML('beforeend', advHero(subject, '읽은 뒤 장비 체험에서 같은 조건으로 바로 따라 해 볼 수 있어요.'));
       if (list.length === 0) container.innerHTML = `<div class="bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 p-8 text-center text-slate-400 rounded-xl text-sm">아직 등록된 이론이 없습니다.<br>곧 업데이트될 예정이에요.</div>`;
       if (category === ADV_CAT && list.some(t => t.lab)) renderAdvRoadmap(list, container);   // 장비 사용 가이드는 장비 체험처럼 공정 순서 로드맵으로 보여준다
-      else list.forEach(t => renderTitleCard(t, container));
+      else {   // 분류 로드맵과 같은 읽는 순서로 번호를 매긴다
+        if (!courseData && !courseFailed) loadCourse().then(j => { if (j && currentViewId === 'view-learning' && learnState.level === 'subject' && learnState.category === category && learnState.subject === subject) renderTitlesDOM(category, subject); });
+        genOrdered(category, subject).items.forEach((t, i) => renderTitleCard(t, container, i + 1));
+      }
       container.insertAdjacentHTML('beforeend', folderBar(category, subject));
     }
 
@@ -1209,7 +1213,7 @@
           const items = st.labs.map(([k, mo, nm]) => {
             const g = byLab[k];
             if (!g) return `<div class="adv-it soon" aria-disabled="true"><span class="adv-mo" aria-hidden="true">${mo}</span><span class="adv-tx"><b>${nm}</b><em>가이드 준비 중</em></span></div>`;
-            const mins = g.mins || Math.max(1, Math.round(String(g.content).length / 650));
+            const mins = g.mins || Math.max(1, Math.round(String(g.content).length / MIN_CH));
             return `<button type="button" class="adv-it" onclick="navTo('view-learning',{level:'detail',theoryId:'${g.id}'})"><span class="adv-mo" aria-hidden="true">${mo}</span><span class="adv-tx"><b>${escH(g.title)}${g.premium ? pmLk(g.id) : ''}</b><em>약 ${mins}분 읽기</em></span>${g.premium ? tkMeta(PRICE_HINT.theory) : ''}<span class="adv-go" aria-hidden="true">→</span></button>`;
           }).join('');
           return `<li class="adv-st${ready ? '' : ' soon'}"><div class="adv-sc"><div class="adv-sc-h"><span class="adv-nd">${pad(no)}</span><div><b>${st.t}</b><em>${st.d}</em></div></div>${items}</div></li>`;
@@ -1222,16 +1226,27 @@
     }
 
     const advHero = (title, sub) => `<div class="adv-hero"><span class="adv-tick"><i></i>ADVANCED · FIELD GUIDE</span><h3>${escH(title)}</h3><p>${escH(sub)}</p></div>`;
-    function renderTitleCard(t, container) {
+    // 글 목록에 보여 줄 한 문장: "제목은 …이다"처럼 뜻을 알려 주는 문장을 먼저 찾고, 없으면 첫 문장. 제목·그림·상자·표는 건너뛴다
+    function theoryLead(t) {
+      if (t._lead != null && t._leadOf === t.content) return t._lead;
+      const clean = (p) => p.replace(/\{\{term:([^|}]*)\|[^}]*\}\}/g, '$1').replace(/\{\{[^}]*\}\}/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<\/?[a-z][^>]*>/gi, '').replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\(text|mathrm)\{([^}]*)\}/g, '$2').replace(/[\\{}]/g, '')).replace(/[*`]/g, '').replace(/\s+/g, ' ').trim();
+      const ss = String(t.content || '').split('\n').map(x => x.trim()).filter(x => x && !/^(#|\{\{|>|\||<|-|\*\s|\d+\.|\$\$|:::)/.test(x)).flatMap(x => clean(x).match(/.+?[.!?](?=\s|$)|.+$/g) || []).map(x => x.trim());
+      const bare = (x) => x.toLowerCase().replace(/^(the|an?|how) /, '');
+      const key = bare(String(window.T ? T(t.title) : t.title)).split(/[ (·/]|[와과] /)[0];
+      const says = (x) => x.length < 170 && !/이러한|이런 |\b(these|this|therefore)\b/i.test(x) && /((이|한|린|낸|킨)다\.$)| (is|are|refers to|means) /.test(x);
+      const def = [ss[0] || ''].filter(x => says(x) && x.toLowerCase().includes(key)).concat(ss.slice(0, 14).filter(x => says(x) && bare(x).startsWith(key)))[0];
+      t._leadOf = t.content; return (t._lead = def || ss[0] || '');
+    }
+    function renderTitleCard(t, container, no) {
       const btn = document.createElement('button');
       if (t.category === ADV_CAT) {
         btn.className = 'adv-title-card'; btn.onclick = () => navTo('view-learning', { level: 'detail', theoryId: t.id });
-        btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">${t.lab ? '🔧' : '📘'}</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>${escH(t.equip || 'GUIDE')}${t.premium ? pmLk(t.id) : ''}</span><h3>${escH(t.title)}</h3><p><span>약 ${t.mins || Math.max(1, Math.round(String(t.content).length / 650))}분 읽기</span>${t.lab && LABS[t.lab] ? ' · <span>연계 체험:</span> <span>' + escH(LABS[t.lab].title) + '</span>' : ''}</p></div><span class="adv-folder-n">읽기 →</span>`;
+        btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">${t.lab ? '🔧' : '📘'}</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>${escH(t.equip || 'GUIDE')}${t.premium ? pmLk(t.id) : ''}</span><h3>${escH(t.title)}</h3><p><span>약 ${t.mins || Math.max(1, Math.round(String(t.content).length / MIN_CH))}분 읽기</span>${t.lab && LABS[t.lab] ? ' · <span>연계 체험:</span> <span>' + escH(LABS[t.lab].title) + '</span>' : ''}</p></div><span class="adv-folder-n">읽기 →</span>`;
         container.appendChild(btn); return;
       }
-      btn.className = "bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 hover:border-indigo-400 dark:hover:border-[#67e8f9] hover:shadow-md p-5 rounded-xl text-left transition flex items-center w-full shadow-sm";
-      btn.onclick = () => navTo('view-learning', { level: 'detail', theoryId: t.id });
-      btn.innerHTML = `<span class="text-2xl mr-4">📄</span><div><h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">${escH(t.title)}</h3><div class="mt-2 flex flex-wrap gap-1">${(t.tags || []).map(tag => `<span class="bg-indigo-50 dark:bg-[#0f2233] text-indigo-700 dark:text-[#67e8f9] text-[10px] px-2 py-0.5 rounded font-bold">#${tag}</span>`).join('')}</div></div>`;
+      const rd = !!((pathState && pathState.read) || {})[t.id], lead = theoryLead(t);
+      btn.type = 'button'; btn.className = 'tc' + (rd ? ' done' : ''); btn.onclick = () => navTo('view-learning', { level: 'detail', theoryId: t.id });
+      btn.innerHTML = `<span class="gr-ix" aria-hidden="true">${rd ? '✓' : no || ico('book')}</span><span class="tc-b"><b>${escH(t.title)}</b>${lead ? `<em data-noi18n>${escH(lead)}</em>` : ''}<small>${no ? '' : `<span>${escH(t.subject || '')}</span> · `}<span>약 ${genMins(t)}분 읽기</span></small></span><span class="gr-ch" aria-hidden="true">›</span>`;
       container.appendChild(btn);
     }
 
@@ -23894,7 +23909,7 @@
             <dl class="adv-meta">
               <div><dt>분류</dt><dd>${escH(t.category)} / ${escH(t.subject)}</dd></div>
               ${fldK ? `<div><dt>등급</dt><dd>${escH(FLD_TIER[fldK].n)} · ${FLD_TIER[fldK].p ? FLD_TIER[fldK].p + ' 토큰' : '무료'}</dd></div>` : `<div><dt>대상 장비</dt><dd>${escH(t.equip || '-')}</dd></div>`}
-              <div><dt>읽는 시간</dt><dd>약 ${t0.premium && t0.mins ? t0.mins : Math.max(1, Math.round(String(t.content).length / 650))}분</dd></div>
+              <div><dt>읽는 시간</dt><dd>약 ${t0.premium && t0.mins ? t0.mins : Math.max(1, Math.round(String(t.content).length / MIN_CH))}분</dd></div>
               ${fldK ? `<div><dt>눌러 보는 그림</dt><dd>${t0.premium && t0.figs ? t0.figs : (String(t.content).match(/\{\{diagram:/g) || []).length}개</dd></div>` : `<div><dt>연계 체험</dt><dd>${labK ? escH(LABS[labK].title) : '준비 중'}</dd></div>`}
             </dl>
           </header>
@@ -23906,7 +23921,7 @@
       
       card.innerHTML = `
         <div class="p-6 md:p-8">
-          <p class="eyebrow mb-2">${escH(t.category)} <span class="opacity-50">/</span> ${escH(t.subject)} <span class="opacity-50">·</span> 약 ${Math.max(1, Math.round(String(t.content).length / 650))}분 읽기</p>
+          <p class="eyebrow mb-2">${escH(t.category)} <span class="opacity-50">/</span> ${escH(t.subject)} <span class="opacity-50">·</span> 약 ${Math.max(1, Math.round(String(t.content).length / MIN_CH))}분 읽기</p>
           <h2 class="page-title text-slate-900 dark:text-white mb-3">${escH(t.title)}</h2>
           <div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10">${(t.tags || []).map(tag => `<span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#${escH(tag)}</span>`).join('')}</div>
           <div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none">
