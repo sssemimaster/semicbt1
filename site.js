@@ -25854,7 +25854,7 @@
     function fmLoad() {
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=6'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=7'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
@@ -25886,11 +25886,15 @@
       fmIndex.then((list) => {
         const mine = list.filter((f) => f.th === t.title); const grid = card.querySelector('.grid');
         if (!mine.length || !grid || grid.querySelector('.fm-th-btn')) return;
-        const b = document.createElement('button'); b.type = 'button';
-        b.style.gridColumn = '1 / -1'; b.className = 'fm-th-btn w-full bg-white dark:bg-[#0a1020] border-2 border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-sm py-3.5 rounded-xl transition flex items-center justify-center gap-2';
-        b.innerHTML = '수식 암기 <span class="text-xs font-bold opacity-60">' + mine.length + '개</span>';
-        b.onclick = () => navTo('view-formula', { fm: { p: 'card', id: mine[0].id } });
-        grid.appendChild(b);
+        const box = document.createElement('div'); box.className = 'fm-th-btn'; box.style.cssText = 'grid-column:1/-1;display:grid;grid-template-columns:repeat(' + (mine.length > 1 ? 2 : 1) + ',minmax(0,1fr));gap:.5rem';
+        mine.forEach((f, k) => {   // 이 이론의 수식마다 단추 하나
+          const b = document.createElement('button'); b.type = 'button'; if (mine.length % 2 && mine.length > 1 && !k) b.style.gridColumn = '1 / -1';
+          b.className = 'w-full bg-white dark:bg-[#0a1020] border-2 border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-sm py-3 px-2 rounded-xl transition leading-snug';
+          b.innerHTML = '<span class="block text-[11px] font-bold opacity-60">수식 암기</span><span>' + escH(window.LANG === 'en' ? f.en : f.name) + '</span>';
+          b.onclick = () => navTo('view-formula', { fm: { p: 'card', id: f.id } });
+          box.appendChild(b);
+        });
+        grid.appendChild(box);
       });
     }
     function enterFormula() {
