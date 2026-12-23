@@ -340,7 +340,7 @@
         <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">${escH(b.one)}</p>
         <p class="c-own text-xs text-slate-500 dark:text-slate-400 mt-1">이 건물이 있는 회사 유형</p>
         <div class="c-own flex flex-wrap gap-1.5">${owners}</div>${here}
-        ${b.bays ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">클린룸 안의 공정 구역</p><div class="flex flex-wrap gap-1.5">${b.bays.map(x => `<span class="text-[11px] px-2.5 py-1 rounded-md bg-amber-50 dark:bg-white/5 text-amber-800 dark:text-amber-200">${escH(x)}</span>`).join('')}</div>` : ''}`;
+        ${b.bays ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">클린룸 안의 공정 구역</p><div class="flex flex-wrap gap-1.5">${b.bays.map(x => `<span class="text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">${escH(x)}</span>`).join('')}</div>` : ''}`;
     }
 
     function renderCareerPanels() {
@@ -928,25 +928,32 @@
       renderBreadcrumb(); const container = document.getElementById('learningContainer'); container.className = "grid grid-cols-1 sm:grid-cols-2 gap-4"; container.innerHTML = '';
       // 이론 백과사전 첫 화면: 기본 이론 / 심화 이론 두 갈래. 기본 이론 안에서 분류 폴더를 고른다.
       const nBasic = basicCats().reduce((a, c) => a + allTheories.filter(t => t.category === c).length, 0), nAdv = allTheories.filter(t => t.category === ADV_CAT).length;
-      container.insertAdjacentHTML('beforeend', `<button type="button" class="bs-fd" onclick="navTo('view-learning',{level:'basic',category:'',subject:''})"><span class="bs-fd-ic" aria-hidden="true">📖</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>BASIC</span><h3>기본 이론</h3><p>반도체 기초 · 소자 · 8대 공정 · 차세대 기술을 폴더별로 정리했어요. 순서대로 읽으며 개념을 쌓아 가요.</p></div><span class="bs-fd-n">${nBasic}편 →</span></button>`);
+      container.insertAdjacentHTML('beforeend', `<button type="button" class="bs-fd" onclick="navTo('view-learning',{level:'basic',category:'',subject:''})"><span class="bs-fd-ic" aria-hidden="true">📖</span><div class="min-w-0 flex-1"><h3>기본 이론</h3><p>반도체 기초 · 소자 · 8대 공정 · 차세대 기술을 폴더별로 정리했어요. 순서대로 읽으며 개념을 쌓아 가요.</p></div><span class="bs-fd-n">${nBasic}편 →</span></button>`);
       if (CATEGORY_TREE[ADV_CAT] || nAdv) {   // 심화 이론: 어두운 기술 문서 테마의 넓은 카드
         const btn = document.createElement('button');
         btn.className = 'adv-folder'; btn.onclick = () => navTo('view-learning', { level: 'category', category: ADV_CAT });
-        btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">⚙</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>ADVANCED<span class="pm-lk">${ico('lock')} 토큰 해금</span></span><h3>${escH(ADV_CAT)}</h3><p>장비 사용 · 레시피 설정 · 트러블슈팅 · 현장 직무 · 분석·품질 직무 · 설계 직무. 장비 체험에 들어가기 전에 읽는 현장 가이드예요.</p></div><span class="adv-folder-n">${nAdv}편 →</span>`;
+        btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">⚙</span><div class="min-w-0 flex-1"><span class="adv-tick"><span class="pm-lk">${ico('lock')} 토큰 해금</span></span><h3>${escH(ADV_CAT)}</h3><p>장비 사용 · 레시피 설정 · 트러블슈팅 · 현장 직무 · 분석·품질 직무 · 설계 직무. 장비 체험에 들어가기 전에 읽는 현장 가이드예요.</p></div><span class="adv-folder-n">${nAdv}편 →</span>`;
         container.appendChild(btn);
       }
-      container.insertAdjacentHTML('beforeend', `<button onclick="fjOpen()" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">🧭</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">처음이세요?</b> 모래에서 칩이 되기까지 8단계 여정을 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">여정 보기 →</span></button>`);
-      container.insertAdjacentHTML('beforeend', `<button onclick="navTo('view-learning',{level:'courses'})" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">📚</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">학습 코스</b> 뭐부터 할지 모르겠다면 순서대로 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">코스 보기 →</span></button>`);
+      container.insertAdjacentHTML('beforeend', `<button onclick="fjOpen()" class="col-span-full group bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">🧭</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">처음이세요?</b> 모래에서 칩이 되기까지 8단계 여정을 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">여정 보기 →</span></button>`);
+      container.insertAdjacentHTML('beforeend', `<button onclick="navTo('view-learning',{level:'courses'})" class="col-span-full group bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">📚</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">학습 코스</b> 뭐부터 할지 모르겠다면 순서대로 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">코스 보기 →</span></button>`);
     }
 
     // 학습 코스 고르기: 전체 코스와, 단원을 묶은 짧은 코스들. 고른 코스가 오늘의 학습·코스 지도에 쓰인다 (읽은 기록은 코스와 상관없이 공유).
     const COURSES = [
-      { id: 'all', title: '전체 코스', desc: '처음부터 끝까지 한 번에 순서대로', units: null, c: '#34d399' },
-      { id: 'intro', title: '입문 코스', desc: '반도체가 뭔지부터 한눈에', units: ['intro', 'physics'], c: '#22d3ee' },
-      { id: 'device', title: '소자 코스', desc: '트랜지스터와 메모리의 원리', units: ['transistor', 'memory'], c: '#fbbf24' },
-      { id: 'process', title: '공정 코스', desc: '8대 공정을 순서대로 따라가요', units: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'], c: '#818cf8' },
-      { id: 'adv', title: '첨단 기술 코스', desc: '차세대 소자와 어드밴스드 패키징', units: ['nextdev', 'advpkg'], c: '#f472b6' }
+      { id: 'all', title: '전체 코스', desc: '처음부터 끝까지 한 번에 순서대로', units: null },
+      { id: 'intro', title: '입문 코스', desc: '반도체가 뭔지부터 한눈에', units: ['intro', 'physics'] },
+      { id: 'device', title: '소자 코스', desc: '트랜지스터와 메모리의 원리', units: ['transistor', 'memory'] },
+      { id: 'process', title: '공정 코스', desc: '8대 공정을 순서대로 따라가요', units: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'] },
+      { id: 'adv', title: '첨단 기술 코스', desc: '차세대 소자와 어드밴스드 패키징', units: ['nextdev', 'advpkg'] }
     ];
+    const CRS_ART = {
+      all: '<path class="f" d="M12 3l9 4.5-9 4.5-9-4.5z"/><path class="a" d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/>',
+      intro: '<circle class="f" cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 110 18 9 9 0 010-18z"/><path class="a" d="M9.5 4v16M14.5 4v16M4 9.5h16M4 14.5h16"/>',
+      device: '<path class="f" d="M7 6h3v12H7z"/><path d="M2.5 12H7M7 6v12M20 3v4.5h-9M20 21v-4.5h-9"/><path class="a" d="M11 5.5v13"/>',
+      process: '<rect class="f" x="3" y="14" width="18" height="6" rx="1"/><path d="M3 15a1 1 0 011-1h16a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1zM5 14v-3h4v3M15 14v-3h4v3"/><path class="a" d="M12 3v6.5M9.5 7.5L12 10l2.5-2.5"/>',
+      adv: '<rect class="f" x="6" y="4" width="12" height="4" rx="1"/><path d="M6 10.5h12v4H6zM3 18h18v3H3zM8 14.5V18M12 14.5V18M16 14.5V18"/><path class="a" d="M7 4h10a1 1 0 011 1v2a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1zM8 8v2.5M12 8v2.5M16 8v2.5"/>'
+    };
     const courseDef = () => COURSES.find(c => c.id === (pathState.course || 'all')) || COURSES[0];
     function hcStart(id) { pathState.course = id === 'all' ? '' : id; pathState.plan = null; pathOpen = null; pathSave(); ptOpen(); }
     function renderCoursesDOM() {
@@ -957,14 +964,17 @@
         box.innerHTML = `<p class="hc-sub">${courseFailed && !courseData ? '학습 코스를 불러오지 못했어요.' : '학습 코스를 불러오는 중이에요…'}</p>`; return;
       }
       const rd = pathState.read, cur = courseDef().id;
-      box.insertAdjacentHTML('beforeend', `<div class="hc-hd"><h3>학습 코스</h3><p class="hc-sub">뭐부터 할지 모르겠다면 골라서 따라가요</p></div>`);
-      COURSES.forEach(cs => {
-        const us = cs.units ? units.filter(x => cs.units.includes(x.id)) : units, items = us.flatMap(x => x.items), N = items.length; if (!N) return;
-        const n = items.filter(x => rd[x.id]).length, m = N * 5, h = Math.floor(m / 60), r = m % 60;
-        const tm = m < 60 ? `${N}편 · 약 ${m}분` : r ? `${N}편 · 약 ${h}시간 ${r}분` : `${N}편 · 약 ${h}시간`;
-        const lb = n >= N ? '다시 보기' : n ? '이어하기' : '시작';
-        box.insertAdjacentHTML('beforeend', `<button type="button" class="crs-card${cs.id === cur ? ' cur' : ''}" style="--c:${cs.c}" onclick="hcStart('${cs.id}')"><span class="crs-top"><b>${cs.title}</b><u>${lb} →</u></span><em class="crs-d">${cs.desc}</em><span class="crs-bot"><span class="crs-m">${tm}</span><i class="crs-bar"><s style="width:${Math.round(n / N * 100)}%"></s></i><span class="crs-n">${n}/${N}</span></span></button>`);
-      });
+      // 지금 고른 코스는 위에 크게, 나머지는 한 목록으로
+      const info = (cs) => {
+        const us = cs.units ? units.filter(x => cs.units.includes(x.id)) : units, items = us.flatMap(x => x.items), N = items.length, n = items.filter(x => rd[x.id]).length;
+        const m = N * 5, h = Math.floor(m / 60), r = m % 60, tm = m < 60 ? `${N}편 · 약 ${m}분` : r ? `${N}편 · 약 ${h}시간 ${r}분` : `${N}편 · 약 ${h}시간`;
+        return { us, N, n, tm, lb: n >= N ? '다시 보기' : n ? '이어하기' : '시작' };
+      };
+      const now = COURSES.find(cs => cs.id === cur), a = info(now);
+      box.insertAdjacentHTML('beforeend', `<button type="button" class="crs-hero" onclick="hcStart('${now.id}')"><small>선택한 코스</small><h3>${now.title}</h3><p>${now.desc}</p>
+        <span class="crs-seg" aria-hidden="true">${a.us.map(x => `<i style="--n:${x.items.length};--p:${Math.round(x.items.filter(y => rd[y.id]).length / Math.max(1, x.items.length) * 100)}"></i>`).join('')}</span><span class="crs-cnt"><span>${a.tm}</span><span>${a.n} / ${a.N}</span></span><span class="crs-go">${a.lb}</span></button>
+        <p class="crs-lb">다른 코스</p>
+        <div class="crs-list">${COURSES.filter(cs => cs.id !== cur).map(cs => { const c = info(cs); return c.N ? `<button type="button" class="crs-card" onclick="hcStart('${cs.id}')"><span class="crs-ic"><svg viewBox="0 0 24 24" class="du" aria-hidden="true">${CRS_ART[cs.id]}</svg></span><span class="crs-b"><b>${cs.title}</b><em>${cs.desc}</em><small><span>${c.tm}</span>${c.n ? `<span> · ${c.n}/${c.N}</span>` : ''}</small></span><u>${c.lb}</u></button>` : ''; }).join('')}</div>`);
     }
 
     // 기본 이론: 심화 이론을 뺀 분류들. 분류마다 폴더 카드 하나 (심화 이론의 폴더 카드와 같은 크기)
@@ -984,7 +994,7 @@
       cats.forEach(cat => {
         const n = allTheories.filter(t => t.category === cat).length, btn = document.createElement('button');
         btn.type = 'button'; btn.className = 'bs-fd'; btn.onclick = () => navTo('view-learning', { level: 'category', category: cat });
-        btn.innerHTML = `<span class="bs-fd-ic" aria-hidden="true">📁</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>FOLDER</span><h3>${escH(cat)}</h3><p>${escH(BASIC_DESC[cat] || '')}</p></div><span class="bs-fd-n">${n}편 →</span>`;
+        btn.innerHTML = `<span class="bs-fd-ic" aria-hidden="true">📁</span><div class="min-w-0 flex-1"><h3>${escH(cat)}</h3><p>${escH(BASIC_DESC[cat] || '')}</p></div><span class="bs-fd-n">${n}편 →</span>`;
         container.appendChild(btn);
       });
     }
@@ -1000,7 +1010,7 @@
         if (category === ADV_CAT) {
           const n = allTheories.filter(t => t.category === category && t.subject === sub).length, fld = !!JOB_CFG[sub], fN = fld ? jobTotal(sub) : 0;
           btn.className = 'adv-sub'; btn.onclick = () => navTo('view-learning', { level: 'subject', category: category, subject: sub });
-          btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">📂</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>FOLDER<span class="pm-lk">${fld ? '무료 · 토큰' : ico('lock') + ' 토큰 해금'}</span></span><h3>${escH(sub)}</h3><p>${fld ? JOB_CFG[sub].folder : '장비마다 개요 · 구조 · 레시피 · 트러블슈팅을 한 편에 담았어요.'}</p></div><span class="adv-folder-n">${fld ? (n ? `${n}/${fN}편 →` : '준비 중 →') : `${n}편 →`}</span>`;
+          btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">📂</span><div class="min-w-0 flex-1"><span class="adv-tick"><span class="pm-lk">${fld ? '무료 · 토큰' : ico('lock') + ' 토큰 해금'}</span></span><h3>${escH(sub)}</h3><p>${fld ? JOB_CFG[sub].folder : '장비마다 개요 · 구조 · 레시피 · 트러블슈팅을 한 편에 담았어요.'}</p></div><span class="adv-folder-n">${fld ? (n ? `${n}/${fN}편 →` : '준비 중 →') : `${n}편 →`}</span>`;
           container.appendChild(btn); return;
         }
         btn.className = "group bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 hover:border-indigo-400 dark:hover:border-[#67e8f9] hover:shadow-md p-5 rounded-2xl text-left transition flex items-center gap-4 shadow-sm";
@@ -1211,7 +1221,7 @@
       list.filter((t) => !t.lab || !mapped.has(t.lab)).forEach((t) => renderTitleCard(t, container));   // 공정 순서에 없는 글은 아래에 카드로
     }
 
-    const advHero = (title, sub) => `<div class="adv-hero"><span class="adv-tick"><i></i>ADVANCED · FIELD GUIDE</span><h3>${escH(title)}</h3><p>${escH(sub)}</p></div>`;
+    const advHero = (title, sub) => `<div class="adv-hero"><h3 style="margin-top:0">${escH(title)}</h3><p>${escH(sub)}</p></div>`;
     function renderTitleCard(t, container) {
       const btn = document.createElement('button');
       if (t.category === ADV_CAT) {
@@ -25811,7 +25821,7 @@
     function rmLoad() {
       if (window.RM) return Promise.resolve();
       if (rmLoading) return rmLoading;
-      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=8'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
+      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=9'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
       return rmLoading;
     }
     function rmCtx() {
@@ -25831,7 +25841,7 @@
     function fmLoad() {
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=3'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=4'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
