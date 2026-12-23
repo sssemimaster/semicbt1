@@ -15,16 +15,16 @@
 },
 {
 "id": "INT-51c502a3",
-"_h": "bcf66f3e",
+"_h": "46aa6638",
 "question": "Could you explain the concept of chiplets?",
 "follow_up": "So why do you think chiplets are needed?",
 "follow_up_answer": "Chiplets reduce design complexity and let each function use the process best suited to it. That leads to lower manufacturing cost and better performance, which strengthens a company's competitiveness in the chip industry.",
-"interview_answer": "Chiplets are a way of building one system by combining several small chips. Because each function can be optimized independently, design complexity goes down and manufacturing cost drops. The structure is also modular, so new functions can be added or swapped as needed — a real advantage for responding quickly to market changes.",
+"interview_answer": "Chiplets divide one large chip by function into small chips that are made separately and then connected in one package. Smaller chips are less likely to hit a defect, so yield rises, and each can use the process that suits it: a leading-edge process for compute, a mature one for I/O. A chiplet design can also be reused in the next product. In exchange, the circuits connecting the chips use area and power, and if a defect appears after assembly, good chiplets are thrown away too, so testing for good dies before attaching is important.",
 "key_points": [
-"Design complexity",
-"Cost reduction",
-"Performance gains",
-"Per-function optimization"
+"Higher yield",
+"Process choice per chiplet",
+"Design reuse",
+"Connection cost and known-good dies"
 ]
 },
 {
@@ -43,16 +43,16 @@
 },
 {
 "id": "INT-15eabee7",
-"_h": "6126a513",
+"_h": "fec0939c",
 "question": "Could you explain the basic concept of FOWLP?",
 "follow_up": "Why is that approach needed?",
-"follow_up_answer": "FOWLP lets you shrink the package while increasing connectivity. That's essential for raising integration and maximizing performance in the many applications that demand high-performance chips.",
-"interview_answer": "FOWLP, or fan-out wafer-level packaging, is a technology that packages chips at the wafer level so their external connections can be extended outward. It improves space efficiency, which in turn improves electrical performance and thermal management. It evolved to overcome the limits of conventional packaging and meet the needs of high-performance chips.",
+"follow_up_answer": "Because chips shrank while functions grew, the balls no longer fit within the chip’s area. Ball spacing has to match the main board and cannot be narrowed at will, so the surface is widened beyond the chip to place terminals.",
+"interview_answer": "FOWLP is a wafer-level package that widens the area around the chip with mold resin and builds a redistribution layer on it, spreading terminals beyond the chip. The wafer is cut first, only good chips are laid out again with gaps and fixed in resin, and then the redistribution layer and solder balls are added. The package is larger than the chip, but with no package substrate it is thin and signal paths are short. In exchange, chips shifting during molding and the plate warping have to be controlled.",
 "key_points": [
-"Chip size",
-"Connectivity",
-"Integration",
-"High performance"
+"Terminals beyond the chip",
+"Redistribution layer",
+"Thin, no substrate",
+"Die shift and warpage"
 ]
 },
 {
@@ -182,15 +182,16 @@
 },
 {
 "id": "INT-a2800815",
-"_h": "10052a0a",
+"_h": "7c89fcba",
 "question": "What are the key variables in back grinding and in dicing?",
 "follow_up": "What would happen if you raised the grinding wheel's rotation speed?",
-"follow_up_answer": "Raising the wheel speed increases the removal rate, so the wafer can get thinner. But if it's too fast, cracks or surface-roughness problems can appear, so speed control matters.",
-"interview_answer": "In back grinding, the grinding wheel's rotation speed and grinding pressure are key; in dicing, blade thickness and cutting speed are the core variables. These directly affect the quality and reliability of the final product, so they need precise control. Optimizing each variable is essential for an efficient process.",
+"follow_up_answer": "Spinning the wheel faster does not make the wafer thinner, because thickness is set by how far the wheel moves down. At the same feed rate, each grain cuts less deeply, so the surface tends to become finer. If it spins too fast, however, frictional heat and wheel wear become a problem.",
+"interview_answer": "In back grinding, the feed rate and grain size of the wheel matter most. A faster feed and larger grains remove material sooner but deepen the damage below the surface. So most of the silicon is removed with a coarse wheel and finished with a fine one. In dicing, blade thickness sets the width of the cut and cutting speed governs edge chipping. Both processes choose conditions between throughput and damage.",
 "key_points": [
-"Variable control",
-"Removal rate",
-"Surface roughness"
+"Feed rate",
+"Grain size",
+"Subsurface damage",
+"Chipping"
 ]
 },
 {
@@ -484,44 +485,44 @@
 },
 {
 "id": "INT-08f5508c",
-"_h": "5f20b0e5",
+"_h": "c3c385c3",
 "question": "Could you explain the SC1 step of RCA cleaning?",
 "follow_up": "Why is it done that way?",
-"follow_up_answer": "In the SC1 step, ammonia and hydrogen peroxide react to oxidize organics and some metal contamination. This raises the wafer surface's cleanliness, which is important for preventing defects in later steps. So it's an essential step for guaranteeing wafer performance and yield.",
-"interview_answer": "The SC1 step of RCA cleaning uses ammonia and hydrogen peroxide to remove organics and some metal contamination. It plays a big role in raising wafer cleanliness and reducing the chance of defects in later steps. If SC1 isn't done properly, pattern distortion or performance loss can occur later, so it's very important.",
+"follow_up_answer": "Hydrogen peroxide breaks down organics and thinly oxidizes the silicon surface, and ammonia dissolves that oxide. As this repeats, the surface under attached particles is etched away and they come loose. In the alkaline solution the particles and the wafer repel each other, so they do not stick again.",
+"interview_answer": "SC1 is the step that removes organics and particles by dipping the wafer in a mix of ammonia water, hydrogen peroxide and water heated to about 75–80 °C. It leaves a thin oxide on the surface and may leave traces of metal. So, when needed, the oxide is stripped with dilute hydrofluoric acid, and SC2, which uses hydrochloric acid, then removes the metal ions.",
 "key_points": [
-"SC1 step",
-"Removing organics",
-"Defect prevention",
-"Better cleanliness"
+"Ammonia water and hydrogen peroxide",
+"Removing organics and particles",
+"Repeated oxidation and etching",
+"Metals removed by SC2"
 ]
 },
 {
 "id": "INT-283439a0",
-"_h": "2ea132a2",
+"_h": "dccc0442",
 "question": "How would you explain the effect of impurity concentration on crystal quality in the Czochralski process?",
 "follow_up": "Then what methods can be used to minimize impurities?",
-"follow_up_answer": "Impurities can cause defects in the crystal, which can lead to poorer electrical characteristics. So to minimize impurities, it's important to keep a cleanroom environment and use high-purity raw materials. These methods improve crystal quality.",
-"interview_answer": "High impurity concentrations create defects inside the crystal, which can degrade electrical characteristics. Impurities such as oxygen and carbon in particular strongly affect crystal reliability, so minimizing them is very important. That requires running the process in a cleanroom and using high-purity raw materials.",
+"follow_up_answer": "Use purer polysilicon and flow argon to carry away gas from the melt. Oxygen dissolves out of the quartz crucible, so it is adjusted through crucible rotation and temperature and the flow and pressure of argon. MCZ, which applies a magnetic field, is also used to suppress melt flow.",
+"interview_answer": "The effect depends on the impurity. Metals cause leakage and shorten carrier lifetime, so less is better, and carbon is also reduced because it easily seeds defects. Oxygen is different. The right amount holds dislocations in place and strengthens the wafer, and oxygen precipitates inside the wafer trap metal impurities. Too much, though, turns into defects in the device region and weakens the wafer. So oxygen is adjusted to the level the use calls for rather than eliminated.",
 "key_points": [
-"Impurities",
-"Crystal quality",
-"Cleanroom environment",
-"High-purity raw materials"
+"Minimizing metals and carbon",
+"Controlling oxygen",
+"Strength and gettering",
+"MCZ"
 ]
 },
 {
 "id": "INT-6041a5a4",
-"_h": "1c024a79",
+"_h": "0c7b1ca8",
 "question": "What problems can occur if crystal growth is too fast in the Czochralski process?",
 "follow_up": "Then how can speed control prevent those problems?",
-"follow_up_answer": "If growth is too fast, the crystal can crack or develop defects. To prevent that, a precision control system should keep the speed in the right range, and temperature and conditions during growth should be optimized. That keeps crystal growth uniform.",
-"interview_answer": "If crystal growth is too fast, defects can form inside the crystal or it can crack. That's because the interaction between the seed crystal and the molten silicon becomes unstable during growth. When the crystal grows too quickly, silicon atoms don't have time to arrange themselves properly, which creates defects. These defects hurt electrical characteristics and can lower device performance and reliability. A cracked crystal also means big losses in production. So controlling the growth rate properly is essential in the Czochralski process. That's how you produce high-quality single-crystal silicon wafers and improve overall device performance.",
+"follow_up_answer": "The diameter is measured in real time while the pull rate and heater temperature are corrected together. Placing heat shields around the crystal to make the temperature gradient steep and even also allows a faster pull at the same defect level.",
+"interview_answer": "First, the diameter gets thinner, because the crystal is pulled faster than the melt solidifies; in severe cases it separates from the melt. There is also a limit to growth rate: the crystal can grow only as fast as it carries away the latent heat released on solidifying. Defects change as well. When V/G, the ratio of pull rate to temperature gradient, rises above a critical value, missing atoms (vacancies) increase, and their clusters reduce gate oxide reliability. So the rate is chosen by weighing productivity against defects.",
 "key_points": [
-"Speed control",
-"Defect formation",
-"Precision control",
-"Uniformity"
+"Thinner diameter",
+"Limit of latent heat removal",
+"V/G and vacancy defects",
+"Correcting pull rate and temperature"
 ]
 },
 {
