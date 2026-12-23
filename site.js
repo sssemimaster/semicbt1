@@ -24726,19 +24726,27 @@
       const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)); return `<span class="${attendDays.includes(d) ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
       const sc = Math.min(DAILY_GOAL, t.pts);
       const how = doneToday || ready ? '' : `<p class="wf-how"><b>${DAILY_GOAL}점을 채우면 오늘의 회로가 새겨져요</b><span>문제 +1 · 면접 문항 +1 · 이론 읽기 +2</span></p>`;
-      const wi = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-      const win = (k, fn, ico, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}">${wi(ico)}<b>${name}</b><small>${sub}</small></button>`;
-      const cn = [[24.5, 21, 0], [75.5, 21, 1], [24.5, 89, 2], [75.5, 89, 3]].map(([x, y, k]) => { const nx = 50 + (x < 50 ? -1 : 1) * 19.8, ny = 55 + (y < 50 ? -1 : 1) * 19.8, d = `M${x} ${y}C${x} ${y + (ny - y) * .6} ${nx + (x < 50 ? -6 : 6)} ${ny - (ny - y) * .45} ${nx} ${ny}`;
+      // 휴대폰 홈의 네 버튼 그림: 단어 카드 · 트랜지스터 단면 · 정답 체크 · 말풍선 (색은 index.html의 .hw-art)
+      const wi = (d) => `<svg class="hw-art" viewBox="0 0 120 50" aria-hidden="true">${d}</svg>`;
+      const art = [
+        '<rect class="d" x="34" y="4" width="62" height="34" rx="6" transform="rotate(7 65 21)"/><rect class="c" x="22" y="10" width="62" height="34" rx="6"/><text x="53" y="32" text-anchor="middle">ALD</text><circle class="y" cx="84" cy="11" r="4.5"/>',
+        '<rect class="d" x="14" y="26" width="92" height="20" rx="3"/><path class="f" d="M20 26h22v6q0 5-5 5H25q-5 0-5-5zM78 26h22v6q0 5-5 5H83q-5 0-5-5z"/><path class="l" d="M40 22h40"/><rect class="c" x="44" y="9" width="32" height="11" rx="2"/><path class="d" d="M31 26V10M89 26V10"/><circle class="y" cx="60" cy="9" r="3.5"/>',
+        '<circle class="d" cx="24" cy="9" r="4.5"/><path class="d" d="M36 9h54"/><circle class="a" cx="24" cy="25" r="6"/><path class="k" d="M21 25l2.2 2.2 4-4.4"/><path class="l" d="M36 25h66"/><circle class="d" cx="24" cy="41" r="4.5"/><path class="d" d="M36 41h44"/>',
+        '<path class="d" d="M14 6h52a5 5 0 015 5v13a5 5 0 01-5 5H32l-10 8v-8h-8a5 5 0 01-5-5V11a5 5 0 015-5zM20 14h38M20 21h26"/><path class="c" d="M60 18h46a5 5 0 015 5v13a5 5 0 01-5 5h-8v8l-10-8H60a5 5 0 01-5-5V23a5 5 0 015-5z"/><circle class="a" cx="72" cy="30" r="2.6"/><circle class="a" cx="83" cy="30" r="2.6"/><circle class="y" cx="94" cy="30" r="2.6"/>',
+      ];
+      const win = (k, fn, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}">${wi(art[k])}<b>${name}</b><small>${sub}</small></button>`;
+      // 연결선 좌표 = .hw-g 크기(cqw 단위): 가로 100 · 세로 138 (버튼 35 + 간격 3 + 웨이퍼 62 + 간격 3 + 버튼 35)
+      const cn = [[24.5, 35, 0], [75.5, 35, 1], [24.5, 103, 2], [75.5, 103, 3]].map(([x, y, k]) => { const nx = 50 + (x < 50 ? -1 : 1) * 19.8, ny = 69 + (y < 69 ? -1 : 1) * 19.8, d = `M${x} ${y}C${x} ${y + (ny - y) * .6} ${nx + (x < 50 ? -6 : 6)} ${ny - (ny - y) * .45} ${nx} ${ny}`;
         return `<path class="ln k${k}" d="${d}"/><path class="fl k${k}" d="${d}"/><circle class="nd k${k}" cx="${nx}" cy="${ny}" r="1.3"/>`; }).join('');
       panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
           <div><p class="text-[11px] tracking-[.02em] text-indigo-600 dark:text-cyan-300 font-bold">이번 달 · 웨이퍼 #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
           <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
         </div>
-        <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
-        ${win(0, 'glOpenView()', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', '단어장', '10개씩 외우기')}${win(1, "navTo('view-learning',{level:'home'})", 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', '이론 백과사전', '개념 읽기')}
+        <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 138" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
+        ${win(0, 'glOpenView()', '단어장', '10개씩 외우기')}${win(1, "navTo('view-learning',{level:'home'})", '이론 백과사전', '개념 읽기')}
         <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="새긴 패턴을 눌러 날짜별 학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${svg}</div>
-        ${win(2, "openSetup('quiz')", 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', '문제 풀이', '과목별 풀이')}${win(3, "openSetup('interview')", 'M4 5h16v11H9l-5 4z', '면접 연습', '직무 질문 답하기')}
+        ${win(2, "openSetup('quiz')", '문제 풀이', '과목별 풀이')}${win(3, "openSetup('interview')", '면접 연습', '직무 질문 답하기')}
         </div></div>
         <div class="wf-week" aria-label="이번 주 출석">${week}</div>
         <p class="wf-meta">총 ${N}일${st > 1 ? ` · 🔥 ${st}일 연속` : ''}</p>
