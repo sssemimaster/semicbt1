@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=28"></script>
+  <script src="../../i18n.js?v=29"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -427,6 +427,18 @@
     .theory-body { font-size: 1.0625rem; line-height: 1.9; color: #334155; word-break: keep-all; }
     html.dark .theory-body { color: #cbd5e1; }
     .theory-body p { margin: .9rem 0; }
+    /* 절의 핵심 문장({{gist:}})과 '핵심만 / 전체' 보기 */
+    .theory-body .th-gist { margin: .5rem 0 .7rem; font-size: 1.07em; line-height: 1.75; font-weight: 600; letter-spacing: -.01em; color: #1e293b; } html.dark .theory-body .th-gist { color: #f1f5f9; }
+    .th-more { display: none; align-items: center; gap: .4rem; min-height: 40px; margin: 0 0 .3rem; padding: 0; background: none; border: 0; font-size: .9rem; font-weight: 600; color: #4f46e5; cursor: pointer; } html.dark .th-more { color: #a5b4fc; }
+    .th-core .th-more { display: inline-flex; }
+    .th-more::after { content: ''; width: .42rem; height: .42rem; border: solid currentColor; border-width: 0 1.7px 1.7px 0; transform: translateY(-2px) rotate(45deg); transition: transform .18s; } .th-more[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+    .th-x[hidden] { display: none !important; }
+    .th-core .th-x { animation: thOpen .22s ease-out; } @keyframes thOpen { from { opacity: 0; transform: translateY(-4px); } } @media (prefers-reduced-motion: reduce) { .th-core .th-x { animation: none; } }
+    .th-core figure.dg { margin-top: .7rem; }
+    .th-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 340px; margin: 0 0 1.1rem; padding: 4px; border-radius: 14px; background: #eef1f7; } html.dark .th-mode { background: rgba(255,255,255,.06); }
+    .th-mode button { display: flex; align-items: baseline; justify-content: center; gap: .45rem; min-height: 42px; padding: .6rem .5rem; border: 0; border-radius: 11px; background: none; color: #64748b; cursor: pointer; } html.dark .th-mode button { color: #94a3b8; }
+    .th-mode b { font-size: .95rem; font-weight: 700; } .th-mode b, .th-mode span { white-space: nowrap; } .th-mode span { font-size: .78rem; opacity: .85; }
+    .th-mode button[aria-pressed="true"] { background: #fff; color: #1e1b4b; box-shadow: 0 1px 3px rgba(15,23,42,.14); } html.dark .th-mode button[aria-pressed="true"] { background: rgba(255,255,255,.13); color: #f8fafc; box-shadow: none; }
     .theory-body strong { font-weight: 700; color: #0f172a; background: linear-gradient(transparent 62%, rgba(250,204,21,.38) 0); padding: 0 .1em; }
     html.dark .theory-body strong { color: #f8fafc; background: linear-gradient(transparent 62%, rgba(103,232,249,.22) 0); }
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
@@ -3172,7 +3184,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=61"></script>
+  <script src="../../site.js?v=62"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

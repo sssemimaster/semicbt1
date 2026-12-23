@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=28"></script>
+  <script src="../../i18n.js?v=29"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -427,6 +427,18 @@
     .theory-body { font-size: 1.0625rem; line-height: 1.9; color: #334155; word-break: keep-all; }
     html.dark .theory-body { color: #cbd5e1; }
     .theory-body p { margin: .9rem 0; }
+    /* 절의 핵심 문장({{gist:}})과 '핵심만 / 전체' 보기 */
+    .theory-body .th-gist { margin: .5rem 0 .7rem; font-size: 1.07em; line-height: 1.75; font-weight: 600; letter-spacing: -.01em; color: #1e293b; } html.dark .theory-body .th-gist { color: #f1f5f9; }
+    .th-more { display: none; align-items: center; gap: .4rem; min-height: 40px; margin: 0 0 .3rem; padding: 0; background: none; border: 0; font-size: .9rem; font-weight: 600; color: #4f46e5; cursor: pointer; } html.dark .th-more { color: #a5b4fc; }
+    .th-core .th-more { display: inline-flex; }
+    .th-more::after { content: ''; width: .42rem; height: .42rem; border: solid currentColor; border-width: 0 1.7px 1.7px 0; transform: translateY(-2px) rotate(45deg); transition: transform .18s; } .th-more[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+    .th-x[hidden] { display: none !important; }
+    .th-core .th-x { animation: thOpen .22s ease-out; } @keyframes thOpen { from { opacity: 0; transform: translateY(-4px); } } @media (prefers-reduced-motion: reduce) { .th-core .th-x { animation: none; } }
+    .th-core figure.dg { margin-top: .7rem; }
+    .th-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 340px; margin: 0 0 1.1rem; padding: 4px; border-radius: 14px; background: #eef1f7; } html.dark .th-mode { background: rgba(255,255,255,.06); }
+    .th-mode button { display: flex; align-items: baseline; justify-content: center; gap: .45rem; min-height: 42px; padding: .6rem .5rem; border: 0; border-radius: 11px; background: none; color: #64748b; cursor: pointer; } html.dark .th-mode button { color: #94a3b8; }
+    .th-mode b { font-size: .95rem; font-weight: 700; } .th-mode b, .th-mode span { white-space: nowrap; } .th-mode span { font-size: .78rem; opacity: .85; }
+    .th-mode button[aria-pressed="true"] { background: #fff; color: #1e1b4b; box-shadow: 0 1px 3px rgba(15,23,42,.14); } html.dark .th-mode button[aria-pressed="true"] { background: rgba(255,255,255,.13); color: #f8fafc; box-shadow: none; }
     .theory-body strong { font-weight: 700; color: #0f172a; background: linear-gradient(transparent 62%, rgba(250,204,21,.38) 0); padding: 0 .1em; }
     html.dark .theory-body strong { color: #f8fafc; background: linear-gradient(transparent 62%, rgba(103,232,249,.22) 0); }
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
@@ -2211,7 +2223,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MOSFET", "description": "MOSFET은 게이트에 거는 전압으로 소스와 드레인 사이의 전류를 켜고 끄는 소자이다. 이름의 전계 효과는 게이트가 전류를 직접 흘려보내는 것이 아니라, 산화막 너머로 전계만 전달해서 반도체 표면에 전류가 지나갈…", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9bb48fbc/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "MOSFET"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MOSFET", "description": "MOSFET은 게이트에 거는 전압으로 소스와 드레인 사이의 전류를 켜고 끄는 소자이다. 이름의 전계 효과는 게이트가 전류를 직접 흘려보내는 것이 아니라, 산화막 너머로 전계만 전달해서 반도체 표면에 전류가 지나갈…", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9bb48fbc/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "MOSFET"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2885,10 +2897,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">MOSFET</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#MOSFET</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>MOSFET</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">MOSFET</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#MOSFET</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>MOSFET</div>
+
+<p class="th-gist">게이트 전압으로 소스와 드레인 사이의 전류를 켜고 끄는 소자이다. 게이트는 산화막 너머로 전계만 전달해 채널을 만든다.</p>
 
 <p>MOSFET은 게이트에 거는 전압으로 소스와 드레인 사이의 전류를 켜고 끄는 소자이다. 이름의 전계 효과는 게이트가 전류를 직접 흘려보내는 것이 아니라, 산화막 너머로 전계만 전달해서 반도체 표면에 전류가 지나갈 길(채널)을 만든다는 뜻이다. 게이트와 기판 사이에는 절연체인 산화막이 있어 게이트로는 직류 전류가 거의 흐르지 않는다. 전압만으로 전류를 제어하고 대기 전력이 작다는 점 때문에 MOSFET은 CMOS 논리 회로의 기본 단위가 되었다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>단자와 단면</div>
+
+<p class="th-gist">단자는 게이트·소스·드레인·기판 네 개이다. 채널이 넓고 짧을수록, 즉 W/L이 클수록 전류가 많이 흐른다.</p>
 
 <p>MOSFET에는 네 개의 단자가 있다. 전류를 조절하는 게이트, 캐리어가 들어오는 소스, 캐리어가 빠져나가는 드레인, 그리고 소자를 만든 바탕인 기판이다. 게이트 아래는 MOS 커패시터와 같은 구조이고 그 양옆에 소스와 드레인이 붙어 있다. 게이트 전압이 문턱 전압을 넘으면 게이트 아래 표면이 반전되어 소스와 드레인을 잇는 채널이 생긴다.</p>
 <p>전류가 지나가는 방향의 거리가 채널 길이 L, 그와 수직인 통로의 폭이 채널 폭 W이다. 통로로 생각하면 L은 길수록 흐름을 방해하고 W는 넓을수록 많이 흐르게 하므로, 설계자가 직접 정하는 가장 중요한 변수는 W/L이다.</p>
@@ -2896,6 +2912,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p>NMOS는 P형 기판에 N⁺ 소스·드레인을 만들어 전자가 흐르는 소자이고, PMOS는 N형 기판(N웰)에 P⁺ 소스·드레인을 만들어 정공이 흐르는 소자이다. NMOS는 게이트가 소스보다 충분히 높을 때, PMOS는 충분히 낮을 때 켜진다. 이 둘을 짝지은 것이 CMOS이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 동작 원리</span>차단·선형·포화</div>
+
+<p class="th-gist">채널이 없으면 차단, 끝까지 이어지면 선형, 드레인 쪽에서 사라지면 포화이다. 포화에서는 드레인 전압을 올려도 전류가 거의 일정하다.</p>
 
 <p>NMOS에서 소스를 0 V로 두고 게이트 전압과 드레인 전압을 바꿔 보면 세 가지 동작이 나타난다.</p>
 <p>게이트 전압이 문턱 전압보다 낮으면 채널이 없다. 소스–기판–드레인은 N⁺–P–N⁺ 구조여서 어느 방향으로든 한쪽 PN 접합이 역방향이 되므로 전류가 거의 흐르지 않는다. 이것이 <strong>차단</strong>이다.</p>
@@ -2908,6 +2926,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 드레인 전류</span>전류를 정하는 요소</div>
 
+<p class="th-gist">포화 전류는 게이트 전압이 문턱 전압을 넘은 만큼(과구동 전압)의 제곱으로 늘어난다. 이동도, 산화막 용량, W/L에도 비례한다.</p>
+
 <p>채널을 따라 반전 전하를 적분하면 영역별 전류식이 나오지만, 식의 모양보다 무엇이 전류를 키우는지를 아는 쪽이 중요하다.</p>
 <p>먼저 게이트 전압이 문턱 전압을 얼마나 넘었는지, 즉 과구동 전압이다. 이 값이 채널의 전자 수를 정한다. 포화에서는 소스에서 핀치오프 지점까지 걸리는 전압도 과구동 전압과 같아지므로, 전자의 수와 그 전자를 미는 전압이 함께 커져 전류는 과구동 전압의 제곱으로 늘어난다. 과구동 전압이 2배가 되면 전류는 4배가 된다.</p>
 <p>다음으로 전자가 얼마나 빨리 움직이는가, 곧 이동도이다. 같은 전계에서 빨리 움직일수록 전류가 크다. 산화막이 얇을수록 같은 게이트 전압에서 더 많은 전자를 끌어낼 수 있으므로 전류가 커진다. 마지막으로 통로의 모양인 W/L이 있어서, 넓고 짧을수록 많이 흐른다. 이동도와 산화막은 공정이 정하고 W/L은 설계자가 정한다.</p>
@@ -2915,19 +2935,27 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 증폭 특성</span>전달 컨덕턴스와 출력 저항</div>
 
+<p class="th-gist">게이트 전압을 조금 바꿨을 때 전류가 바뀌는 비율이 전달 컨덕턴스이다. 여기에 출력 저항을 곱하면 대략 증폭기의 이득이 된다.</p>
+
 <p>포화 영역에서 게이트 전압을 조금 바꿨을 때 전류가 바뀌는 비율이 전달 컨덕턴스이다. 이 값이 클수록 작은 입력 변화로 큰 출력 변화를 얻는다. 과구동 전압이나 W/L을 키우면 커진다(<button type="button" class="th-term th-val" data-t="정확한 값" data-def="위 예(0.25 mA)의 조건에서 전달 컨덕턴스는 약 1 mS이다.">구체적인 값</button>).</p>
 <p>한편 포화 곡선은 완전히 평평하지 않고 드레인 전압이 커지면 전류가 조금씩 늘어난다. 핀치오프 지점이 소스 쪽으로 옮겨 가면서 실효 채널 길이가 짧아지기 때문이며, 이를 채널 길이 변조라고 한다. 곡선의 기울기가 클수록 출력 저항이 작아진다. 아날로그 증폭기의 이득은 대략 전달 컨덕턴스와 출력 저항의 곱이므로, 채널을 길게 하면 이득을 확보할 수 있다.</p>
 <p>디지털 회로는 MOSFET을 차단과 선형 영역을 오가는 스위치로, 아날로그 회로는 포화 영역에서 증폭기로 쓴다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수</span>전류를 바꾸는 요소</div>
 
+<p class="th-gist">W, L, 산화막 두께, 문턱 전압, 온도가 전류를 바꾼다. 전류를 늘리면 면적이나 누설 같은 대가가 따른다.</p>
+
 <p>W를 키우면 전류가 늘지만 면적과 기생 용량도 함께 커진다. L을 줄이면 빨라지지만 단채널 효과가 심해진다. 산화막은 얇을수록 전류가 늘지만 게이트 누설과 신뢰성이 한계가 된다. 문턱 전압이 높으면 켜지는 시점이 늦어져 같은 게이트 전압에서 전류가 줄어든다.</p>
 <p>전자가 정공보다 이동도가 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="실리콘에서 전자의 이동도는 정공의 대략 2~3배이다.">2~3배</button> 커서, 같은 전류를 내려면 PMOS를 NMOS보다 넓게 만들어야 한다. 온도가 오르면 이동도는 떨어지고 문턱 전압도 낮아지는데, 두 효과가 반대 방향으로 작용하므로 바이어스 조건에 따라 전류가 늘어날 수도 줄어들 수도 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">⚖️ 한계</span>이상식과 실제 소자의 차이</div>
+
+<p class="th-gist">짧은 채널에서는 속도 포화 때문에 제곱 법칙이 맞지 않고, 꺼진 상태에서도 전류가 조금씩 샌다.</p>
 
 <p>채널이 짧아 전계가 매우 크면 전자의 속도가 한계에 이르러 더 오르지 않는다. 이 속도 포화 때문에 전류는 과구동 전압의 제곱이 아니라 거의 1제곱에 가깝게 늘어나며, 제곱 법칙은 긴 채널에서만 잘 맞는다. 게이트 전압이 문턱 전압보다 낮아도 전류는 지수적으로 작게 흐르는데(서브스레숄드), 꺼진 트랜지스터가 수십억 개 모이면 이것이 대기 전력이 된다. 소스 전압이 기판보다 높으면 문턱 전압이 올라가는 바디 효과가 있고, 짧은 채널에서는 드레인 전압이 문턱 전압을 낮추는 DIBL이 나타난다.</p>
 <div class="custom-highlight-box">[실무 코멘트] 설계에서는 W/L로 원하는 전류와 속도를 맞추고, 공정에서는 산화막 용량, 도핑, 게이트 재료로 문턱 전압과 누설을 맞춘다. 두 쪽이 맞물려 있어서 트랜지스터를 빠르게 만든다는 말은 곧 누설과 전력을 얼마나 감수할 것인가와 같은 문제이다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방향</span>미세화와 구조 변화</div>
+
+<p class="th-gist">채널이 짧아지면 게이트의 제어력이 약해진다. High-k/금속 게이트, FinFET, GAA는 이 제어력을 되찾으려는 기술이다.</p>
 
 <p>채널이 짧아지면 드레인의 전계가 게이트를 거치지 않고 채널을 직접 침범해서 게이트의 통제력이 약해진다. 개선 방향은 모두 게이트의 제어력을 되찾는 데 맞춰져 있다. High-k/금속 게이트는 물리적으로는 두껍게, 전기적으로는 얇게 만들어 누설을 줄이면서 용량을 유지한다. 스트레인 실리콘은 채널에 응력을 가해 이동도를 높인다. FinFET과 GAA 나노시트는 게이트가 채널을 여러 면에서 감싸 짧은 채널에서도 제어력을 지킨다.</p>
 <figure class="dg" data-dg="finfet-gaa" data-cap="게이트가 채널을 감싸는 방식: 평면, FinFET, GAA 나노시트"></figure>
@@ -2987,7 +3015,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=61"></script>
+  <script src="../../site.js?v=62"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
