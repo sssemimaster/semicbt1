@@ -101,6 +101,8 @@ window.I18N_EN = {
 "이론": "Theory",
 "단어장": "Glossary",
 "직무": "Careers",
+"빈칸 채우기부터 면접 설명까지, 핵심 수식을 뜻과 함께 외우기": "Key formulas and what they mean, from fill-in-the-blank to interview answers",
+"핵심 수식을 뜻과 면접 설명까지 함께 외우기": "Key formulas with their meaning and interview answers",
 "복습할 문제": "to review",
 "직무 살펴보기": "Explore jobs",
 "내 기록": "My record",
