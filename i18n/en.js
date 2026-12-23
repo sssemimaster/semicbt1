@@ -20436,5 +20436,22 @@ Object.assign(window.I18N_EN, {
   "계정에 저장된 학습 기록을 모두 삭제할까요?": "Delete all study records saved to your account?",
   "이 기기에 있는 기록은 그대로 남지만, 다른 기기와의 동기화는 끊겨요.": "Records on this device will stay, but syncing with other devices stops.",
   "삭제한 기록은 되돌릴 수 없어요.": "Deleted records cannot be restored.",
-  "숫자 키로 고르기 · Enter로 다음": "Number keys to choose · Enter for next"
+  "숫자 키로 고르기 · Enter로 다음": "Number keys to choose · Enter for next",
+  "결함 밀도": "Defect density",
+  "과식각": "Over-etch",
+  "내장 전위": "Built-in potential",
+  "단차 피복성": "Step coverage",
+  "도핑": "Doping",
+  "등가 산화막 두께": "Equivalent Oxide Thickness, EOT",
+  "밴드갭": "Bandgap",
+  "번인": "Burn-in",
+  "비저항": "Resistivity",
+  "열 예산": "Thermal budget",
+  "전달 컨덕턴스": "Transconductance",
+  "종횡비": "Aspect ratio",
+  "캐리어 산란": "Carrier scattering",
+  "투영 비정": "Projected range, Rp",
+  "평균 자유 경로": "Mean free path",
+  "플랫밴드 전압": "Flat-band voltage",
+  "이론 · 품질 용어와 지표 (Cpk · DPPM · Excursion)": "Theory · Quality Terms and Metrics (Cpk · DPPM · Excursion)"
 });

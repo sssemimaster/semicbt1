@@ -113,7 +113,7 @@ html.dark .fm-tile{background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1px 
 .fm-sum{border:1px solid var(--fm-line);background:var(--fm-card);border-radius:1.1rem;margin-top:.7rem;padding:.9rem 1rem}
 .fm-sum p{display:flex;align-items:baseline;gap:.35rem;margin:0;font-size:.8rem;color:var(--fm-sub)}
 .fm-sum p b{font-size:1.15rem;font-weight:800;color:var(--fm-ink)}.fm-sum p em{margin-left:auto;font-style:normal;color:var(--fm-mute);font-size:.78rem}
-.fm-seg{display:flex;gap:3px;margin-top:.65rem}.fm-seg i{flex:1;height:.42rem;border-radius:2px;background:var(--fm-line);position:relative;overflow:hidden}
+.fm-seg{display:flex;gap:2px;margin-top:.65rem}.fm-seg i{flex:1;height:.42rem;border-radius:2px;background:var(--fm-line);position:relative;overflow:hidden}
 .fm-seg i::after{content:'';position:absolute;inset:0;background:var(--fm-acc);opacity:var(--o,0)}
 .fm-sym{flex:none;display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:.8rem;background:var(--fm-accbg);color:var(--fm-acc);font-size:.98rem}
 .fm-sym .fm-tex{overflow:visible}
@@ -124,7 +124,7 @@ html.dark .fm-tile{background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1px 
 .fm-it .fm-t{flex:1;min-width:0}.fm-it .fm-t>b{display:block;font-size:.93rem;font-weight:600}.fm-it .fm-t>span{display:block;font-size:.76rem;color:var(--fm-mute);margin-top:.12rem;line-height:1.4}
 .fm-it .fm-m{font-size:.78rem;color:var(--fm-mute);flex:none}
 .fm-chev{flex:none;width:1rem;height:1rem;fill:none;stroke:var(--fm-mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fm-it .fm-seg{width:auto;flex:none;margin:0}.fm-it .fm-seg i{flex:none;width:.55rem;height:.3rem}
+.fm-it .fm-seg{width:3.6rem;flex:none;margin:0;gap:1px}.fm-it .fm-seg i{height:.3rem;border-radius:1px}.fm-it .fm-n{flex:none;font-size:.78rem;font-weight:600;color:var(--fm-mute)}
 .fm-it .fm-pv{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fm-it .fm-pv .fm-tex{font-size:.92em;max-width:none;overflow:visible}
 .fm-strip{display:block;margin:.6rem 0 .55rem;padding:.75rem .85rem;border-radius:.8rem;background:var(--fm-soft);overflow-x:auto;font-size:.98rem;color:var(--fm-ink)}
 .fm-dots{display:inline-flex;gap:3px;vertical-align:middle}.fm-dots i{width:.34rem;height:.34rem;border-radius:50%;background:var(--fm-line)}.fm-dots i.on{background:var(--fm-acc)}
@@ -239,7 +239,7 @@ body.fm-lock{overflow:hidden}
     h += '<div class="fm-sum"><p>외운 수식 <b>' + c.mast + '</b>/ ' + c.total + '<em>복습 대기 ' + c.due + ' · 연속 ' + streak() + '일</em></p>' + seg(F()) + '</div></div><div>';
     h += '<div class="fm-lb">분야</div><div class="fm-list">' + data.folders.map((fo) => {
       const fs = F().filter((f) => f.f === fo.id); if (!fs.length) return '';
-      return '<button class="fm-it" data-a="folder" data-f="' + A(fo.id) + '"><span class="fm-sym">' + T(fo.sym) + '</span><span class="fm-t"><b>' + E(fo.name) + '</b><span>' + E(fo.desc) + '</span></span>' + seg(fs) + CHEV + '</button>';
+      return '<button class="fm-it" data-a="folder" data-f="' + A(fo.id) + '"><span class="fm-sym">' + T(fo.sym) + '</span><span class="fm-t"><b>' + E(fo.name) + '</b><span>' + E(fo.desc) + '</span></span><span class="fm-n">' + fs.length + '개</span>' + CHEV + '</button>';
     }).join('') + '</div>';
     h += '<div class="fm-lb">면접</div><div class="fm-list"><button class="fm-it" data-a="iv"><span class="fm-t"><b>면접 질문 모음</b><span>수식별 질문, 답변 뼈대, 꼬리질문</span></span>' + CHEV + '</button></div></div></div>';
     root.innerHTML = h;
@@ -313,13 +313,14 @@ body.fm-lock{overflow:hidden}
     root.innerHTML = h;
   }
   function iv() {
-    let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>면접 질문 모음</h2></div></div><div class="fm-list">';
-    F().forEach((f) => f.iv.forEach((q, k) => {
+    let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>면접 질문 모음</h2></div></div>';
+    data.folders.forEach((fo) => { const fs = F().filter((f) => f.f === fo.id); if (!fs.length) return; let n = 0; h += '<div class="fm-lb">' + E(fo.name) + '</div><div class="fm-list">';
+    fs.forEach((f) => f.iv.forEach((q, k) => {
       const key = f.id + k, on = openIv[key];
-      h += '<div class="fm-ivw" style="border-top:' + (h.indexOf('fm-ivw') < 0 ? '0' : '1px solid var(--fm-line)') + '"><button class="fm-it" data-a="ivtog" data-k="' + key + '" style="align-items:flex-start"><span class="fm-t"><span style="margin:0 0 .15rem;font-size:.72rem">' + E(f.name) + '</span><b style="line-height:1.55">' + E(q.q) + '</b></span>' + CHEV + '</button>'
+      h += '<div class="fm-ivw" style="border-top:' + (n++ ? '1px solid var(--fm-line)' : '0') + '"><button class="fm-it" data-a="ivtog" data-k="' + key + '" style="align-items:flex-start"><span class="fm-t"><span style="margin:0 0 .15rem;font-size:.72rem">' + E(f.name) + '</span><b style="line-height:1.55">' + E(q.q) + '</b></span>' + CHEV + '</button>'
         + (on ? '<div style="padding:0 1rem 1rem"><ul class="fm-pts">' + q.pts.map((x) => '<li>' + E(x) + '</li>').join('') + '</ul>' + (q.follow && q.follow.length ? '<div class="fm-sec4" style="margin-top:.8rem">꼬리질문</div><p class="fm-par" style="font-size:.86rem;color:var(--fm-sub)">' + q.follow.map(E).join('<br>') + '</p>' : '') + '<div class="fm-chips" style="margin-top:.8rem"><button class="fm-chip k" data-a="card" data-id="' + f.id + '">수식 카드</button>' + (ctx.hasInterview(f.th) ? '<button class="fm-chip k" data-a="mini" data-t="' + A(f.th) + '">면접 연습</button>' : '') + '</div></div>' : '') + '</div>';
-    }));
-    root.innerHTML = h + '</div>';
+    })); h += '</div>'; });
+    root.innerHTML = h;
   }
 
   // ---------- 학습 세션 ----------
