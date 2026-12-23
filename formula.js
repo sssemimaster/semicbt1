@@ -146,6 +146,8 @@ html.dark .fm-tile{background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1px 
 .fm-btn{border:0;border-radius:.9rem;padding:.85rem 1rem;font-weight:700;font-size:.95rem;background:var(--fm-acc);color:var(--fm-onacc)}
 .fm-btn.line{background:var(--fm-card);border:1px solid var(--fm-line);color:var(--fm-ink)}
 .fm-btn.full{flex:1}.fm-btn:disabled{opacity:.4}
+/* 어두운 화면: 넓은 버튼이 눈부시지 않게 가라앉은 색 */
+html.dark #fmRoot .fm-btn:not(.line){background:#173444;color:#b5ecf7;box-shadow:inset 0 0 0 1px #2b5366}
 .fm-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--fm-card) 65%,transparent);display:flex;gap:.5rem;justify-content:center}
 .fm-dock>*{max-width:520px}
 body:not([data-view="view-formula"]) .fm-dock{display:none}
