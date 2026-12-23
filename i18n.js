@@ -47,7 +47,7 @@
   document.documentElement.lang = 'en';
   document.documentElement.classList.add('lang-en');
   // 사전은 영어일 때만 받는다(한국어 사용자는 추가 다운로드 없음). 그려지기 전에 있어야 깜빡임이 없어 동기로 불러온다.
-  document.write('<script src="i18n/en.js?v=43"><\/script>');
+  document.write('<script src="i18n/en.js?v=44"><\/script>');
 
   var HAN = /[가-힣ㄱ-ㆎ]/;
   var NUM = /[-−]?\d+(?:[.,]\d+)*(?:×10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/g;
@@ -62,7 +62,7 @@
       var parts = key.split(/\{(\d+)\}/), lit = '', re = '^', idx = [];
       for (var i = 0; i < parts.length; i++) { if (i % 2 === 0) { lit += parts[i]; re += parts[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); } else { re += '(.+?)'; idx.push(+parts[i]); } }
       if (!HAN.test(lit)) continue;
-      PH.push([new RegExp(re + '$'), key, idx, lit.length]);
+      PH.push([new RegExp(re + '$'), key, idx, lit.length, (lit.match(/[\uac00-\ud7a3]/g) || []).length]);
     }
     PH.sort(function (a, b) { return b[3] - a[3]; });
     return PH;
@@ -78,12 +78,14 @@
     var P = phs();
     for (var j = 0; j < P.length; j++) {
       var mm = k.match(P[j][0]); if (!mm) continue;
+      // '{0}장'·'{0}분'처럼 한글이 단위 한두 글자뿐인 틀은 숫자용이다. '표면 반응·막 성장' 같은 글에 걸리지 않게 한다
+      if (P[j][4] <= 2 && mm.slice(1).some(function (g) { return HAN.test(g); })) continue;
       var idx = P[j][2];
       return d[P[j][1]].replace(/\{(\d+)\}/g, function (_, i) { var g = mm[idx.indexOf(+i) + 1]; return g == null ? '' : tr(g); });
     }
     // '그림 이름: 상태' 형태(그림 접근성 문구 등): 사전에 '그림 이름: ' 키가 있으면 앞뒤를 따로 번역
-    var mc = k.match(/^(.+?: )(.+)$/);
-    if (mc && d[mc[1]] != null) { var rest = look(mc[2]); if (rest != null) return d[mc[1]] + rest; }
+    var mc = k.match(/^(.+?): (.+)$/);
+    if (mc) { var hd = d[mc[1] + ': '], rest = null; if (hd == null) { hd = HAN.test(mc[1]) ? look(mc[1]) : mc[1]; if (hd != null) hd += ': '; } if (hd != null) { rest = HAN.test(mc[2]) ? look(mc[2]) : mc[2]; if (rest != null) return hd + rest; } }
     // 'A · B', 'A — B' 처럼 이어 붙인 글은 조각마다 번역
     var SEP = [' · ', ' — ', ' / ', ' | ', ', '];
     for (var si = 0; si < SEP.length; si++) {
