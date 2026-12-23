@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "HBM 구조", "description": "AI 가속기 같은 프로세서는 연산 능력이 빠르게 늘었지만, 메모리에서 데이터를 가져오는 속도(대역폭)가 따라가지 못하면 연산기가 데이터를 기다리며 놀게 된다.", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-8f8e019c/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "HBM 구조"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "HBM 구조", "description": "AI 가속기 같은 프로세서는 연산 능력이 빠르게 늘었지만, 메모리에서 데이터를 가져오는 속도(대역폭)가 따라가지 못하면 연산기가 데이터를 기다리며 놀게 된다.", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-8f8e019c/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "HBM 구조"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2880,6 +2880,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <figure class="dg" data-dg="hbm-width" data-cap="DDR5와 HBM의 입출력 폭, 핀당 속도, 대역폭"></figure>
 
+<div class="custom-highlight-box">[면접 팁] HBM이 DDR보다 무엇이 좋은지 물으면 '대역폭'과 '전력 효율'을, 무엇이 어려운지 물으면 '적층 수율, 열, 비용'을 한 묶음으로 답하면 균형이 잡힌다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>스택 구조</div>
 
 <p>HBM 패키지는 아래에서 위로 다음과 같이 쌓인다.</p>
@@ -2907,6 +2909,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </ul>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="HBM 패키지 두께는 약 775 μm로 제한된다고 SK하이닉스는 설명한다. HBM3 12단 제품의 코어 다이는 한 장이 약 30 μm 두께로 알려져 있다. 최근 JEDEC은 HBM4의 스택 높이 한도를 늘려 마이크로범프 방식을 더 쓸 수 있게 했다고 보도된다.">높이와 두께의 값</button></p>
 <p>다이를 쌓고 접합하는 방식은 제조사마다 다르다. <strong>TC-NCF</strong>는 열과 압력으로 다이를 한 장씩 접합하면서 접합부 사이에 비전도성 필름(NCF)을 끼워 채우는 방식으로 삼성전자와 마이크론이 쓴다. <strong>MR-MUF</strong>는 다이를 쌓아 한꺼번에 리플로로 접합한 뒤 몰딩 소재로 틈을 채우는 방식으로 SK하이닉스가 쓴다. 각 방식의 열 저항과 휨 대응에 대한 평가는 시점과 제조사에 따라 엇갈려서, 어느 쪽이 항상 낫다고 말하기는 어렵다. 범프 없이 구리끼리 직접 붙이는 하이브리드 본딩은 더 많은 단수를 위해 검토되지만, 비용과 양산 문제로 HBM4E 이후에 도입한다는 보도가 있다.</p>
+<div class="custom-highlight-box">[실무 코멘트] 적층 후 불량이 나면 스택 전체를 버리게 되므로 적층 전에 다이를 검사하는 데 드는 비용이 크다. HBM이 일반 DRAM보다 비싼 이유에는 TSV와 적층 공정, 그리고 이 선별 비용이 모두 들어 있다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>수율과 방열 개선</div>
 
 <ul>
@@ -2915,10 +2919,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>열 경로 확보</strong>: 열전도율이 높은 충진 소재를 쓰고, 열 전달용 더미 범프와 TSV를 배치한다.</li>
 <li><strong>접합 간격 축소</strong>: 하이브리드 본딩으로 다이 사이를 더 좁혀 단수와 열 전달을 함께 개선하려고 한다.</li>
 </ul>
-<div class="custom-highlight-box">[면접 팁] HBM이 DDR보다 무엇이 좋은지 물으면 '대역폭'과 '전력 효율'을, 무엇이 어려운지 물으면 '적층 수율, 열, 비용'을 한 묶음으로 답하면 균형이 잡힌다.</div>
-
-<div class="custom-highlight-box">[실무 코멘트] 적층 후 불량이 나면 스택 전체를 버리게 되므로 적층 전에 다이를 검사하는 데 드는 비용이 크다. HBM이 일반 DRAM보다 비싼 이유에는 TSV와 적층 공정, 그리고 이 선별 비용이 모두 들어 있다.</div>
-
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>

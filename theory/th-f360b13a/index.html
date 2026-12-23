@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ALD 공정", "description": "소자가 작아지면서 막은 수 nm까지 얇아졌고 막을 입혀야 하는 구조는 깊고 좁아졌다. 이런 조건에서는 두 가지가 동시에 필요하다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f360b13a/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "ALD 공정"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ALD 공정", "description": "소자가 작아지면서 막은 수 nm까지 얇아졌고 막을 입혀야 하는 구조는 깊고 좁아졌다. 이런 조건에서는 두 가지가 동시에 필요하다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f360b13a/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "ALD 공정"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2892,6 +2892,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="ald-curve" data-cap="전구체 주입량을 늘려도 한 사이클의 두께는 포화되어 일정하다"></figure>
 
 <p>그렇다면 한 사이클에 정확히 원자 한 층이 쌓일까. 그렇지 않다. 한 사이클에 쌓이는 두께(GPC, 사이클당 성장량)는 보통 원자 한 층보다 얇다. 전구체 분자가 크면 이웃한 자리를 가려서 모든 반응 자리를 채우지 못하고, 표면의 반응 자리 수도 한정되어 있기 때문이다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="TMA와 물로 만드는 Al₂O₃는 사이클당 약 1 Å로, 벌크 단일 층의 두께를 쌓는 데 세 사이클에서 네 사이클이 든다고 알려져 있다.">알루미늄 산화막의 예</button> 그래서 ALD를 두고 한 사이클에 정확히 한 층이라고 말하면 틀리며, 사이클당 성장량이 일정하다고 말해야 정확하다.</p>
+<div class="custom-highlight-box">[흔한 오해] ALD가 한 사이클에 원자 한 층씩 쌓는다고 단순화해서 알고 있는 경우가 많다. 실제로는 한 층보다 얇게 쌓이며, 사이클마다 두께가 같다는 점이 핵심이다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 온도 창</span>자기 제한이 유지되는 온도</div>
 
 <p>ALD가 성립하려면 온도가 알맞아야 한다. 온도가 자기 제한이 유지되는 범위(<strong>ALD 창</strong>) 안에 있을 때 사이클당 두께가 온도에 거의 상관없이 일정하다. 창을 벗어나는 경우는 양쪽이 서로 다르다.</p>
@@ -2902,6 +2904,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="ald-temp" data-cap="ALD 창 안에서는 사이클당 두께가 일정하다"></figure>
 
 <p>창의 위치는 전구체와 반응물의 조합마다 다르다. 예를 들어 DMAI와 산소 플라즈마로 알루미늄 산화막을 만들 때는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 연구에서 이 조합이 약 1.5 Å/사이클의 성장 창을 보인 범위이다. 전구체와 반응물에 따라 창은 크게 달라진다.">25~220 ℃</button>가 보고되었다.</p>
+<div class="custom-highlight-box">[면접 팁] ALD를 설명할 때는 네 단계의 순서, 자기 제한이 왜 균일도로 이어지는지, 단점인 느린 속도와 그 보완책을 함께 말한다. 단차 피복성이 좋은 이유를 물으면 표면에서 한 층씩 포화되어 반응하므로 위치에 상관없이 같은 두께가 된다고 답한다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 깊은 홈</span>바닥까지 덮는 조건</div>
 
 <p>ALD가 깊은 홈을 균일하게 덮는다는 말은 조건을 맞췄을 때의 이야기이다. 가스는 확산으로 홈 안쪽으로 들어가는데, 그 사이에 입구 쪽 표면에 먼저 흡착하며 소모된다. 입구가 포화된 뒤에야 안쪽으로 전구체가 전달되므로, 홈이 깊을수록 바닥까지 포화시키려면 더 오래, 더 많이 넣어야 한다. 전구체 노출이 부족하면 입구는 두껍고 바닥은 얇아진다. 필요한 노출량은 종횡비의 제곱에 비례해 늘어난다고 알려져 있다.</p>
@@ -2935,11 +2939,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>퍼지 부족</strong>: 퍼지가 모자라면 두 가스가 섞여 입자와 CVD 성분이 생긴다. 반대로 퍼지가 길면 처리량이 떨어지므로 최소 시간을 찾아야 한다.</li>
 <li><strong>잔류 불순물</strong>: 전구체의 리간드가 덜 반응하면 탄소나 염소가 막에 남을 수 있어 온도와 반응물로 이를 줄인다.</li>
 </ul>
-<div class="custom-highlight-box">[흔한 오해] ALD가 한 사이클에 원자 한 층씩 쌓는다고 단순화해서 알고 있는 경우가 많다. 실제로는 한 층보다 얇게 쌓이며, 사이클마다 두께가 같다는 점이 핵심이다.</div>
-
 <div class="custom-highlight-box">[실무 코멘트] ALD는 이론대로 균일하다고 믿기보다, 포화 곡선과 ALD 창을 실제로 측정해 공정 조건을 정한다. 주입 시간과 퍼지 시간을 바꿔 가며 두께가 더 늘지 않는 지점을 찾는 것이 ALD 레시피 개발의 출발점이다.</div>
-
-<div class="custom-highlight-box">[면접 팁] ALD를 설명할 때는 네 단계의 순서, 자기 제한이 왜 균일도로 이어지는지, 단점인 느린 속도와 그 보완책을 함께 말한다. 단차 피복성이 좋은 이유를 물으면 표면에서 한 층씩 포화되어 반응하므로 위치에 상관없이 같은 두께가 된다고 답한다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 

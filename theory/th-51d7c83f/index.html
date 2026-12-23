@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "정전기(ESD) 취급", "description": "겨울에 문고리를 잡다가 따끔했던 적이 있을 것이다. 사람이 정전기를 느끼는 때는 보통 약 3,000 V 이상인데, 칩은 이보다 훨씬 낮은 전압에서도 망가진다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2026-12-03", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-51d7c83f/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "정전기(ESD) 취급"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "정전기(ESD) 취급", "description": "겨울에 문고리를 잡다가 따끔했던 적이 있을 것이다. 사람이 정전기를 느끼는 때는 보통 약 3,000 V 이상인데, 칩은 이보다 훨씬 낮은 전압에서도 망가진다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-51d7c83f/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "정전기(ESD) 취급"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2955,6 +2955,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>접지로 해결되는 것은 <strong>전기가 통하는 물체</strong>뿐이다. 플라스틱 캐리어 같은 절연체는 접지해도 전하가 빠지지 않아서 이온화기를 써서 중화한다. 이온화기는 필터와 방전 침이 더러워지면 효과가 떨어지므로 주기적으로 점검한다.</p>
 <details class="th-toggle"><summary>접지띠에 왜 저항이 들어 있나</summary><div class="th-tg-body">접지띠가 저항 없이 몸을 땅에 바로 이으면, 실수로 전기 장치에 닿았을 때 큰 전류가 몸으로 흐를 수 있다. 약 1 MΩ 저항은 이 전류를 위험하지 않은 수준으로 막으면서도 정전기처럼 작은 전하는 충분히 흘려보낸다.</div></details>
 
+<div class="custom-highlight-box">[현장 팁] 정전기는 눈에 보이지 않아서 습관으로만 막을 수 있다. 소재를 옮기기 전에 <strong>'이것이 접지되어 있나, 절연체인가'</strong> 를 먼저 생각해 본다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 구역</span>정전기 보호 구역 지키기</div>
 
 <p>정전기에 민감한 소자를 다루는 곳은 <button type="button" class="th-term" data-def="정전기에 민감한 소자를 안전하게 다루도록 접지, 이온화, 소재 관리를 갖춘 구역. 입구에 ESD 표지를 붙여 구분한다.">EPA(ESD Protected Area)</button>로 정하고 입구에 표지를 붙인다. 구역 안에서는 모든 사람과 물건이 같은 전위를 유지하도록 점검 항목이 정해져 있다.</p>
@@ -3000,8 +3002,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li>접지되지 않은 곳에서 소자를 만지지 않고, 포장은 ESD 구역 안에서 뜯는다.</li>
 </ul>
 <div class="custom-highlight-box">[주의] 접지띠를 차고 있어도 줄이 빠져 있거나 단자에 연결되지 않았다면 소용없다. 작업을 시작하기 전에 매번 테스트기로 확인한다.</div>
-
-<div class="custom-highlight-box">[현장 팁] 정전기는 눈에 보이지 않아서 습관으로만 막을 수 있다. 소재를 옮기기 전에 <strong>'이것이 접지되어 있나, 절연체인가'</strong> 를 먼저 생각해 본다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 사례</span>접지 테스트기가 불합격을 띄운 아침</div>
 

@@ -2165,7 +2165,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "플라즈마 식각", "description": "액체 약품으로 깎는 습식 식각은 모든 방향으로 똑같이 깎는 등방성이라, 마스크 아래쪽으로도 파고 들어가 선폭이 줄어든다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-38867/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "플라즈마 식각"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "플라즈마 식각", "description": "액체 약품으로 깎는 습식 식각은 모든 방향으로 똑같이 깎는 등방성이라, 마스크 아래쪽으로도 파고 들어가 선폭이 줄어든다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-38867/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "플라즈마 식각"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2883,9 +2883,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">식각 속도는 단순히 $R=R_{\text{화학}}+R_{\text{이온}}$이 아니라 $R&gt;R_{\text{화학}}+R_{\text{이온}}$이며, 이온 플럭스 $\Gamma_i$와 이온 에너지 $E_i$에 대해 대략 $R\propto \Gamma_i\sqrt{E_i-E_{th}}$ 꼴로 임계 에너지 $E_{th}$ 이상에서만 크게 증가한다고 모델링한다.</div></details>
 
 <p>이 구조 덕분에 이온이 닿지 않는 측벽은 거의 깎이지 않고 바닥만 깎이는 수직 식각이 가능해진다. 측벽에는 가스에서 생긴 폴리머나 산화막 같은 보호막이 얇게 쌓여 옆으로의 식각을 더 막는다. 예컨대 산화막 식각에는 CF₄, C₄F₈ 같은 플루오로카본 가스가 쓰이는데, 이들은 식각제인 불소를 공급하는 동시에 폴리머 보호막의 재료도 된다.</p>
+<div class="custom-highlight-box">[흔한 오해] 이온은 방향성을, 라디칼은 선택비를 담당한다고 외우기 쉽지만 둘은 따로 일하지 않는다. 이온이 있어야 라디칼의 반응이 빨라지는 이온 보조 효과가 핵심이다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장비</span>이온의 개수와 에너지를 따로 정한다</div>
 
 <p>플라즈마와 웨이퍼 사이에는 전자가 먼저 빠져나가 양전하만 남은 얇은 층인 <strong>시스</strong>가 있고, 이 층에 걸린 전압이 이온을 가속한다. 초기의 단순한 RIE 장비는 한 쌍의 전극에 RF 전력 하나만 걸어서, 플라즈마의 양과 이온의 에너지가 서로 묶여 있었다. 이를 풀기 위해 현재의 장비는 전원을 둘로 나눈다. 플라즈마를 만드는 <strong>소스 전력</strong>은 이온과 라디칼의 개수(밀도)를, 웨이퍼 쪽에 거는 <strong>바이어스 전력</strong>은 이온이 웨이퍼에 닿을 때의 에너지를 주로 정한다. ICP처럼 코일로 유도 결합해 플라즈마를 만드는 장비가 대표적이다. 바이어스 주파수가 낮으면 시스 전압을 크게 만들기 쉽지만, 너무 낮으면 이온이 RF 주기를 따라 움직여 에너지 분포가 넓은 쌍봉 모양이 된다는 것도 알려져 있다.</p>
+<div class="custom-highlight-box">[면접 팁] "라디칼의 화학 + 이온의 방향성이 합쳐질 때 속도가 크게 늘어나고 수직한 식각이 된다"를 먼저 말하고, 소스·바이어스 전력으로 이온의 개수와 에너지를 따로 조절하는 이유, 그리고 선택비와 수직성이 맞바꾸는 관계까지 이어가자.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 선택비와 수직성</span>맞바꾸는 관계</div>
 
 <p>이온 에너지가 높으면 이온이 막을 직접 두들겨 물리적 식각이 늘어서 수직성이 좋아지지만, 마스크와 아래 막도 깎여 선택비가 떨어지고 손상이 커진다. 반대로 에너지가 낮으면 화학 반응이 지배하므로 선택비는 좋아지지만 방향성이 약해진다. 선택비는 주로 어떤 막과 라디칼이 반응하느냐로 정해진다. 산화막(SiO₂)은 불소계 가스, 실리콘과 폴리실리콘은 염소계나 브롬계 가스를 쓰는 것이 일반적이고, 산화막과 질화막 사이의 선택비는 하이드로플루오로카본 가스 조성으로 크게 조절할 수 있다는 보고가 있다.</p>
@@ -2908,10 +2912,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>불균일</strong>: 챔버 안의 플라즈마 밀도, 가스 흐름, 온도가 고르지 않으면 웨이퍼 위치에 따라 속도가 다르다.</li>
 <li><strong>광자의 영향</strong>: 플라즈마가 내는 진공 자외선이 막을 건드려 식각 형상(경사 측벽 등)에 영향을 준다는 연구도 있어, 이온과 라디칼 외의 작용으로 간주된다.</li>
 </ul>
-<div class="custom-highlight-box">[흔한 오해] 이온은 방향성을, 라디칼은 선택비를 담당한다고 외우기 쉽지만 둘은 따로 일하지 않는다. 이온이 있어야 라디칼의 반응이 빨라지는 이온 보조 효과가 핵심이다.</div>
-
-<div class="custom-highlight-box">[면접 팁] "라디칼의 화학 + 이온의 방향성이 합쳐질 때 속도가 크게 늘어나고 수직한 식각이 된다"를 먼저 말하고, 소스·바이어스 전력으로 이온의 개수와 에너지를 따로 조절하는 이유, 그리고 선택비와 수직성이 맞바꾸는 관계까지 이어가자.</div>
-
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
