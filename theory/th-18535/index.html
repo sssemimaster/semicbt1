@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=28"></script>
+  <script src="../../i18n.js?v=29"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -427,6 +427,18 @@
     .theory-body { font-size: 1.0625rem; line-height: 1.9; color: #334155; word-break: keep-all; }
     html.dark .theory-body { color: #cbd5e1; }
     .theory-body p { margin: .9rem 0; }
+    /* 절의 핵심 문장({{gist:}})과 '핵심만 / 전체' 보기 */
+    .theory-body .th-gist { margin: .5rem 0 .7rem; font-size: 1.07em; line-height: 1.75; font-weight: 600; letter-spacing: -.01em; color: #1e293b; } html.dark .theory-body .th-gist { color: #f1f5f9; }
+    .th-more { display: none; align-items: center; gap: .4rem; min-height: 40px; margin: 0 0 .3rem; padding: 0; background: none; border: 0; font-size: .9rem; font-weight: 600; color: #4f46e5; cursor: pointer; } html.dark .th-more { color: #a5b4fc; }
+    .th-core .th-more { display: inline-flex; }
+    .th-more::after { content: ''; width: .42rem; height: .42rem; border: solid currentColor; border-width: 0 1.7px 1.7px 0; transform: translateY(-2px) rotate(45deg); transition: transform .18s; } .th-more[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+    .th-x[hidden] { display: none !important; }
+    .th-core .th-x { animation: thOpen .22s ease-out; } @keyframes thOpen { from { opacity: 0; transform: translateY(-4px); } } @media (prefers-reduced-motion: reduce) { .th-core .th-x { animation: none; } }
+    .th-core figure.dg { margin-top: .7rem; }
+    .th-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 340px; margin: 0 0 1.1rem; padding: 4px; border-radius: 14px; background: #eef1f7; } html.dark .th-mode { background: rgba(255,255,255,.06); }
+    .th-mode button { display: flex; align-items: baseline; justify-content: center; gap: .45rem; min-height: 42px; padding: .6rem .5rem; border: 0; border-radius: 11px; background: none; color: #64748b; cursor: pointer; } html.dark .th-mode button { color: #94a3b8; }
+    .th-mode b { font-size: .95rem; font-weight: 700; } .th-mode b, .th-mode span { white-space: nowrap; } .th-mode span { font-size: .78rem; opacity: .85; }
+    .th-mode button[aria-pressed="true"] { background: #fff; color: #1e1b4b; box-shadow: 0 1px 3px rgba(15,23,42,.14); } html.dark .th-mode button[aria-pressed="true"] { background: rgba(255,255,255,.13); color: #f8fafc; box-shadow: none; }
     .theory-body strong { font-weight: 700; color: #0f172a; background: linear-gradient(transparent 62%, rgba(250,204,21,.38) 0); padding: 0 .1em; }
     html.dark .theory-body strong { color: #f8fafc; background: linear-gradient(transparent 62%, rgba(103,232,249,.22) 0); }
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
@@ -2211,7 +2223,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PN 접합", "description": "PN 접합은 P형 반도체와 N형 반도체가 하나의 결정 안에서 맞닿은 구조이다. 전류를 한 방향으로만 흘리는 다이오드가 이 접합 하나로 만들어진다. 다이오드에서 끝나는 이야기가 아니다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-18535/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "PN 접합"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PN 접합", "description": "PN 접합은 P형 반도체와 N형 반도체가 하나의 결정 안에서 맞닿은 구조이다. 전류를 한 방향으로만 흘리는 다이오드가 이 접합 하나로 만들어진다. 다이오드에서 끝나는 이야기가 아니다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-18535/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "PN 접합"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2885,10 +2897,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">PN 접합</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#PN접합</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>PN 접합</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">PN 접합</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#PN접합</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>PN 접합</div>
+
+<p class="th-gist">P형과 N형 반도체가 한 결정 안에서 맞닿은 구조로, 전류를 한 방향으로만 흘린다.</p>
 
 <p>PN 접합은 P형 반도체와 N형 반도체가 하나의 결정 안에서 맞닿은 구조이다. 전류를 한 방향으로만 흘리는 다이오드가 이 접합 하나로 만들어진다. 다이오드에서 끝나는 이야기가 아니다. 트랜지스터의 소스·드레인과 기판 사이, 웰과 기판 사이에도 PN 접합이 있어서 MOS 커패시터와 MOSFET의 동작은 모두 이 접합의 성질 위에 놓여 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 형성</span>접합 형성 과정</div>
+
+<p class="th-gist">농도 차로 캐리어가 건너가면 접합면에는 이온만 남아 공핍층이 된다. 여기에 생긴 전계가 확산을 되돌려 균형이 잡힌다.</p>
 
 <p>P형에는 정공이, N형에는 전자가 많다. 각각의 덩어리 안에서는 움직이는 캐리어의 전하를 박혀 있는 도핑 이온이 상쇄해서 중성이지만, 둘을 붙이는 순간 접합면 양쪽의 캐리어 농도가 크게 어긋난다. 농도가 높은 곳에서 낮은 곳으로 퍼지는 것은 입자의 기본 성질이어서, P쪽의 정공은 N쪽으로, N쪽의 전자는 P쪽으로 퍼져 나간다. 건너간 캐리어는 그곳의 다수 캐리어를 만나 재결합하고 사라진다.</p>
 <p>캐리어가 빠져나간 접합면 근처에는 움직이지 못하는 도핑 이온만 남는다. P쪽에는 −이온이, N쪽에는 +이온이 드러나고, 캐리어는 없고 이온만 있는 이 구간이 공핍층이다. 양쪽에 부호가 반대인 전하가 쌓였으므로 N쪽에서 P쪽을 향하는 전계가 생기고, 이 전계는 캐리어를 확산과 반대 방향으로 밀어 돌려보낸다.</p>
@@ -2898,6 +2914,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>마지막 그림은 같은 공핍층을 위치별로 그린 것이다. 전하 밀도를 한 번 적분하면 전계가 되고 전계를 한 번 더 적분하면 전위가 되기 때문에, 전하는 직사각형, 전계는 삼각형, 전위는 S자 곡선 모양이 된다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 평형</span>열평형 상태</div>
 
+<p class="th-gist">평형에서 전류가 0인 것은 확산과 드리프트가 같은 크기로 맞서기 때문이다. 캐리어가 넘어야 할 장벽의 높이가 내장 전위이다.</p>
+
 <p>평형에서 전류가 없다는 것은 캐리어가 멈췄다는 뜻이 아니다. 확산과 드리프트가 같은 크기로 서로 반대 방향을 향해 합이 0이 된 것이다. 에너지 밴드로 그리면 접합 전체에서 페르미 준위가 한 줄로 평평하고, 그 때문에 P쪽과 N쪽의 밴드가 어긋나 접합 부근에서 휜다. 어긋난 높이가 내장 전위이고, 캐리어가 접합을 넘어가려면 이 장벽을 넘어야 한다.</p>
 <p>장벽의 높이와 공핍층의 폭은 도핑이 정한다. 도핑이 진할수록 장벽은 높아지고, 같은 전하량을 더 좁은 구간에서 채울 수 있어 공핍층은 얇아진다. 양쪽의 전하량은 같아야 하므로 도핑이 옅은 쪽으로 공핍층이 더 깊게 뻗는다. 실리콘 접합의 장벽은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="실리콘에서 내장 전위는 도핑에 따라 보통 0.6~0.9 V이다. 예를 들어 양쪽 도핑이 각각 10¹⁷ cm⁻³ 근처이면 약 0.83 V이다.">1 V에 못 미치는 정도</button>이다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">내장 전위 $V_{bi}=\frac{kT}{q}\ln\frac{N_AN_D}{n_i^2}$&lt;br&gt;공핍층 폭 $W=\sqrt{\frac{2\varepsilon_s}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)(V_{bi}-V)}$&lt;br&gt;$V$는 외부에서 건 전압(순방향이 +)</div></details>
@@ -2905,6 +2923,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-highlight-box">[흔한 오해] 내장 전위는 접합 양 끝에 전압계를 대서 읽을 수 있는 전압이 아니다. 금속 전극과 반도체 사이에도 같은 크기의 접촉 전위가 생겨 전체로는 상쇄된다. 내장 전위는 캐리어가 넘어야 할 장벽의 높이로 이해하면 정확하다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 바이어스</span>순방향과 역방향</div>
+
+<p class="th-gist">외부 전압은 장벽의 높이를 바꾼다. 순방향은 장벽을 낮춰 전류를 흘리고, 역방향은 높여서 막는다.</p>
 
 <p>외부 전압을 걸면 그 전압은 공핍층에 거의 그대로 걸린다. 공핍층에는 캐리어가 없어서 저항이 중성 영역보다 훨씬 크기 때문이다. 그래서 외부 전압이 하는 일은 장벽의 높이를 바꾸는 것이다.</p>
 <p>P쪽을 +로 걸면 장벽이 낮아지고 공핍층이 좁아진다. 장벽을 넘는 다수 캐리어가 크게 늘고, 넘어간 캐리어는 반대편에서 소수 캐리어가 되어 퍼지다가 재결합한다. 이 흐름이 순방향 전류이다.</p>
@@ -2915,6 +2935,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 전류</span>전류의 지수 특성</div>
 
+<p class="th-gist">장벽이 조금만 낮아져도 넘어가는 캐리어가 몇 배로 늘어서, 순방향 전류는 전압에 따라 지수적으로 커진다.</p>
+
 <p>장벽을 넘을 수 있는 캐리어의 수는 열에너지의 분포가 정한다. 에너지가 높은 캐리어는 드물기 때문에 장벽이 낮아질수록 넘는 캐리어가 지수적으로 불어난다. 순방향 전압을 올리면 한동안 전류가 거의 없다가 어느 지점부터 급격하게 솟는 곡선이 이렇게 나온다. 전압이 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="상온에서 이상적인 다이오드는 전압이 약 60 mV 오를 때마다 전류가 10배가 된다.">조금만</button> 올라도 전류가 몇 배씩 뛰는 것이다. 실리콘 다이오드가 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="실리콘 다이오드는 보통 0.6~0.7 V 부근에서 전류가 눈에 띄는 크기가 되어 켜졌다고 말한다.">켜진다고</button> 말하는 지점은 정해진 문턱이 아니라, 이 곡선에서 전류가 눈에 띄는 크기가 되는 곳을 편하게 부르는 말이다. 역방향에서는 전류가 포화 전류에 가까워지며 평평해진다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">이상적인 다이오드 $I=I_s\left(e^{qV/kT}-1\right)$&lt;br&gt;$I_s$는 역방향 포화 전류&lt;br&gt;$V$가 크게 양이면 지수로 증가하고 크게 음이면 $-I_s$에 가까워진다</div></details>
 
@@ -2923,9 +2945,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 항복</span>역방향 항복</div>
 
+<p class="th-gist">역방향 전압이 한계를 넘으면 전류가 급격히 늘어난다. 도핑이 옅으면 충돌 연쇄(애벌런치), 진하면 터널링(제너)이 원인이다.</p>
+
 <p>역방향 전압을 계속 키우면 어느 지점에서 전류가 급격히 늘어나는 항복이 일어난다. 원인은 두 가지이다. 하나는 강한 전계에서 가속된 캐리어가 충돌하며 새 전자–정공 쌍을 만들고, 그것이 다시 충돌을 일으켜 연쇄적으로 불어나는 애벌런치 항복이다. 도핑이 옅어 공핍층이 넓은 접합에서 주로 나타나며, 온도가 오르면 캐리어가 충돌에서 에너지를 잃기 쉬워 항복 전압이 오른다. 다른 하나는 도핑이 진해 공핍층이 매우 좁을 때 전자가 밴드 사이를 터널링으로 곧바로 넘는 제너 항복이다. 이쪽은 온도가 오르면 항복 전압이 내려간다. 두 효과는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="항복 전압이 약 5 V 이하이면 제너(터널링)가, 약 6 V 이상이면 애벌런치가 주로 나타난다. 그 사이에서는 두 효과가 섞인다.">항복 전압이 대략 5~6 V</button>인 곳을 경계로 갈린다.</p>
 <p>항복 자체가 소자를 곧바로 망가뜨리는 것은 아니다. 전류를 제한하지 않아 발열로 타 버리는 것이 파괴의 원인이다. 제너 다이오드는 항복 영역에서 전압이 거의 일정하게 유지되는 성질을 이용해 기준 전압을 만든다. 또 역방향의 공핍층은 유전체처럼 작용하므로 접합은 전압에 따라 용량이 변하는 커패시터로도 동작한다. 역전압이 커지면 공핍층이 넓어져 용량이 줄어든다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무</span>공정에서의 PN 접합</div>
+
+<p class="th-gist">공정에서 접합을 다룰 때의 과제는 누설을 줄이고, 웰을 서로 분리하고, 접합을 얕게 만드는 것이다.</p>
 
 <p>소스·드레인과 기판 사이의 역방향 접합에서도 전류가 샌다. 결정 결함, 금속 오염, 이온 주입 손상이 남아 있으면 이 누설이 크게 늘어나기 때문에 어닐링과 세정이 중요하다.</p>
 <p>CMOS에서 N웰과 P기판은 항상 역방향으로 유지되어 서로 전기적으로 갈라진다. 이 분리가 깨지면 기생 사이리스터가 켜지는 래치업이 생긴다.</p>
@@ -2985,7 +3011,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=61"></script>
+  <script src="../../site.js?v=62"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

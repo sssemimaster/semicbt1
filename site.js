@@ -1273,6 +1273,7 @@
     const TRY_RE = /^[ \t]*\{\{\s*try:(lab|jx):([a-z0-9-]+)\|([^|}\n]+)(?:\|([^}\n]*))?\}\}[ \t]*$/gm;   // 이론 글 속 '직접 해 보기' 버튼 (장비 체험 또는 직무 체험으로 바로가기)
     // 용어 풀이·접는 설명: 비전문가가 모를 말이나 본문에 넣기엔 애매한 곁가지 설명을 눌러서 보게 한다.
     //   문장 속 어디서나  {{term:용어|풀이}}   /   한 줄로  {{toggle:제목|내용}}
+    const GIST_RE = /^[ \t]*\{\{\s*gist:([^}\n]+)\}\}[ \t]*$/gm;   // 절의 핵심 문장. 소제목 바로 아래 한 줄로 쓴다  {{gist:핵심 문장}}  → '핵심만' 보기에서는 이 문장과 그림만 보이고 설명은 눌러서 펼친다
     const VAL_RE = /\{\{\s*val:([^|}\n]+)\|([^}\n]+)\}\}/g;   // 글 속 수치·조건: 문장에는 말로만 쓰고 정확한 값은 눌러서 본다  {{val:보이는 말|정확한 값}}
     const TERM_RE = /\{\{\s*term:([^|}\n]+)\|([^}\n]+)\}\}/g, TOGGLE_RE = /^[ \t]*\{\{\s*toggle:([^|}\n]+)\|([^}\n]+)\}\}[ \t]*$/gm;
     function thTip(btn) {
@@ -23884,6 +23885,7 @@
       rawMarkdown = rawMarkdown.replace(VAL_RE, (m, w, d) => `<button type="button" class="th-term th-val" data-t="정확한 값" data-def="${escH(d.trim())}">${escH(w.trim())}</button>`);
       rawMarkdown = rawMarkdown.replace(TERM_RE, (m, w, d) => `<button type="button" class="th-term" data-def="${escH(d.trim())}">${escH(w.trim())}</button>`);
       rawMarkdown = rawMarkdown.replace(TOGGLE_RE, (m, ti, body) => `\n\n<details class="th-toggle"><summary>${escH(ti.trim())}</summary><div class="th-tg-body">${safeHtml(marked.parseInline(body.trim()))}</div></details>\n\n`);
+      rawMarkdown = rawMarkdown.replace(GIST_RE, (m, g) => `\n\n<p class="th-gist">${safeHtml(marked.parseInline(g.trim()))}</p>\n\n`);
       rawMarkdown = rawMarkdown.replace(DG_RE, (m, id, cap) => `\n\n<figure class="dg" data-dg="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
       rawMarkdown = rawMarkdown.replace(PR_RE, (m, id, cap) => `\n\n<figure class="dg" data-pr="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
       rawMarkdown = rawMarkdown.replace(TRY_RE, (m, k, id, label, desc) => `\n\n<div class="th-try"><button type="button" class="th-go" data-go="${k}:${id}"><span class="th-go-k">${k === 'jx' ? '직무 체험' : '장비 체험'}</span>${escH(label.trim())}</button>${desc ? `<p>${escH(desc.trim())}</p>` : ''}</div>\n\n`);
@@ -23921,7 +23923,7 @@
       
       card.innerHTML = `
         <div class="p-6 md:p-8">
-          <p class="eyebrow mb-2">${escH(t.category)} <span class="opacity-50">/</span> ${escH(t.subject)} <span class="opacity-50">·</span> 약 ${Math.max(1, Math.round(String(t.content).length / MIN_CH))}분 읽기</p>
+          <p class="eyebrow mb-2">${escH(t.category)} <span class="opacity-50">/</span> ${escH(t.subject)}${t.content.includes('{{gist:') ? '' : ` <span class="opacity-50">·</span> 약 ${Math.max(1, Math.round(String(t.content).length / MIN_CH))}분 읽기`}</p>
           <h2 class="page-title text-slate-900 dark:text-white mb-3">${escH(t.title)}</h2>
           <div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10">${(t.tags || []).map(tag => `<span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#${escH(tag)}</span>`).join('')}</div>
           <div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none">
@@ -23948,7 +23950,38 @@
       linkTheoryTerms(t, card);
       if (t.content.includes('{{term:') || t.content.includes('{{ term:')) loadGlossary();
       buildMobileToc(card);
+      theoryView(card);
       applyMathRendering();
+    }
+    // 핵심 문장({{gist:}})이 있는 글은 두 가지로 볼 수 있다. 핵심만: 절마다 핵심 문장·그림·목록만 보이고 설명은 절마다 펼친다 / 전체: 모두 펼친 글.
+    // 고른 보기는 기억해서 다음 글에도 쓴다.
+    function theoryView(card) {
+      const body = card.querySelector('.theory-body'), gs = body ? [...body.querySelectorAll(':scope > .th-gist')] : []; if (!gs.length) return;
+      const len = (els) => els.reduce((n, e) => n + (e.matches('figure') ? 0 : e.textContent.trim().length), 0);
+      const secs = gs.map((g, i) => {
+        const more = []; for (let n = g.nextElementSibling; n && !n.classList.contains('custom-badge-heading'); n = n.nextElementSibling) if (!n.matches('figure, ul, ol, .table-wrap, table, .th-try')) more.push(n);
+        if (!more.length) return null;
+        more.forEach((n, k) => { n.classList.add('th-x'); n.id = n.id || `thx-${i}-${k}`; });
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'th-more'; b.setAttribute('aria-controls', more.map(n => n.id).join(' ')); g.after(b);
+        const s = { more, set(on) { more.forEach(n => { n.hidden = !on; }); b.setAttribute('aria-expanded', on); b.textContent = on ? '설명 접기' : '설명 펼치기'; } };
+        b.onclick = () => s.set(b.getAttribute('aria-expanded') !== 'true');
+        return s;
+      }).filter(Boolean);
+      if (!secs.length) return;
+      const all = len([...body.children].filter(n => !n.matches('.th-more'))), core = all - len(secs.flatMap(s => s.more)), mins = (n) => Math.max(1, Math.round(n / MIN_CH));
+      const bar = document.createElement('div'); bar.className = 'th-mode'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '글 보기 방식');
+      const set = (m) => {
+        body.classList.toggle('th-core', m === 'core'); secs.forEach(s => s.set(m !== 'core'));
+        bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+      };
+      [['core', '핵심만', mins(core)], ['full', window.LANG === 'en' ? 'Full text' : '전체', mins(all)]].forEach(([m, lb, n]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.dataset.m = m; b.innerHTML = `<b>${lb}</b><span>${window.LANG === 'en' ? n + ' min' : `약 ${n}분`}</span>`;
+        b.onclick = () => { set(m); try { localStorage.setItem('thView', m); } catch (e) {} };
+        bar.appendChild(b);
+      });
+      (card.querySelector('.m-toc') || body).before(bar);
+      let m = 'core'; try { if (localStorage.getItem('thView') === 'full') m = 'full'; } catch (e) {}
+      set(m);
     }
     // 📱 긴 이론을 폰에서 한 번에 훑고 건너뛰도록, 소제목 칩을 맨 위에 둔다 (좁은 화면에서만 보임)
     function buildMobileToc(card) {

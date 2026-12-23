@@ -463,6 +463,7 @@
       // {{term:용어|풀이}} 는 점선 밑줄 용어(사이트에서는 눌러서 풀이를 봄), {{toggle:제목|내용}} 줄은 접는 설명 상자. 여기서는 풀이를 마우스를 올려 보거나 펼쳐 볼 수 있게 한다.
       md = md.replace(/\{\{\s*term:([^|}\n]+)\|([^}\n]+)\}\}/g, (m, w, d) => `<span class="th-term" title="${escHtml(d.trim())}">${escHtml(w.trim())}</span>`);
       md = md.replace(/^[ \t]*\{\{\s*toggle:([^|}\n]+)\|([^}\n]+)\}\}[ \t]*$/gm, (m, ti, body) => `\n\n<details class="th-toggle" open><summary>${escHtml(ti.trim())}</summary><div class="th-tg-body">${marked.parseInline(body.trim())}</div></details>\n\n`);
+      md = md.replace(/^[ \t]*\{\{\s*gist:([^}\n]+)\}\}[ \t]*$/gm, (m, g) => `\n\n<p><strong>${marked.parseInline(g.trim())}</strong></p>\n\n`);   // 절의 핵심 문장
       // {{diagram:id|캡션}} 줄은 사이트에서 눌러 보는 그림으로 바뀐다. 여기서는 자리를 알아보게 표시만 한다.
       md = md.replace(/^[ \t]*\{\{\s*diagram:([^|}\s]+)(?:\|([^}\n]*))?\}\}[ \t]*$/gm, (m, id, cap) => `\n\n<div class="my-3 rounded-lg border-2 border-dashed border-indigo-300 bg-indigo-50 px-3 py-2 text-xs text-indigo-700">🖼 눌러 보는 그림 자리: <b>${escHtml(id)}</b>${cap ? ' — ' + escHtml(cap) : ''} (사이트에서 그림으로 표시됨)</div>\n\n`);
       md = md.replace(/>\s*💡\s*(.*?)(?=\n\n|\n###|$)/gs, (m, p1) => `<div class="custom-highlight-box">${marked.parseInline(p1.trim())}</div>\n\n`);

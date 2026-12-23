@@ -85,6 +85,7 @@ def render_markdown(src):
     t = re.sub(r"\{\{\s*term:([^|}\n]+)\|([^}\n]+)\}\}", lambda m: f'<button type="button" class="th-term" data-def="{esc(m.group(2).strip())}">{esc(m.group(1).strip())}</button>', t)
     t = re.sub(r"^[ \t]*\{\{\s*toggle:([^|}\n]+)\|([^}\n]+)\}\}[ \t]*$",
                lambda m: f'\n\n<details class="th-toggle"><summary>{esc(m.group(1).strip())}</summary><div class="th-tg-body">{inline_md(m.group(2))}</div></details>\n\n', t, flags=re.M)
+    t = re.sub(r"^[ \t]*\{\{\s*gist:([^}\n]+)\}\}[ \t]*$", lambda m: f'\n\n<p class="th-gist">{inline_md(m.group(1))}</p>\n\n', t, flags=re.M)   # 절의 핵심 문장
     t = re.sub(r"^[ \t]*\{\{\s*diagram:([a-z0-9-]+)(?:\|([^}\n]*))?\}\}[ \t]*$",
                lambda m: f'\n\n<figure class="dg" data-dg="{m.group(1)}" data-cap="{esc((m.group(2) or "").strip())}"></figure>\n\n', t, flags=re.M)
     t = re.sub(r"^[ \t]*\{\{\s*try:(lab|jx):([a-z0-9-]+)\|([^|}\n]+)(?:\|([^}\n]*))?\}\}[ \t]*$",
