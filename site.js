@@ -24672,18 +24672,18 @@
       const sc = Math.min(DAILY_GOAL, t.pts);
       const how = doneToday || ready ? '' : `<p class="wf-how"><b>${DAILY_GOAL}점을 채우면 오늘의 회로가 새겨져요</b><span>문제 +1 · 면접 문항 +1 · 이론 읽기 +2</span></p>`;
       const wi = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-      const win = (k, fn, ico, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}"><b>${wi(ico)}${name}</b><small>${sub}</small></button>`;
+      const win = (k, fn, ico, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}">${wi(ico)}<b>${name}</b><small>${sub}</small></button>`;
       const cn = [[24.5, 21, 0], [75.5, 21, 1], [24.5, 89, 2], [75.5, 89, 3]].map(([x, y, k]) => { const nx = 50 + (x < 50 ? -1 : 1) * 19.8, ny = 55 + (y < 50 ? -1 : 1) * 19.8, d = `M${x} ${y}C${x} ${y + (ny - y) * .6} ${nx + (x < 50 ? -6 : 6)} ${ny - (ny - y) * .45} ${nx} ${ny}`;
         return `<path class="ln k${k}" d="${d}"/><path class="fl k${k}" d="${d}"/><circle class="nd k${k}" cx="${nx}" cy="${ny}" r="1.3"/>`; }).join('');
       panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
-          <div><p class="hk-t"><i></i><span data-noi18n>WAFER #${info.m + 1}</span></p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
+          <div><p class="text-[11px] tracking-[.02em] text-indigo-600 dark:text-cyan-300 font-bold">이번 달 · 웨이퍼 #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
           <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
         </div>
         <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
-        ${win(0, 'glOpenView()', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', '단어장', '용어를 가리고 10개씩 외워요')}${win(1, "navTo('view-learning',{level:'home'})", 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', '이론 백과사전', '백과사전에서 개념을 읽어요')}
+        ${win(0, 'glOpenView()', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', '단어장', '10개씩 외우기')}${win(1, "navTo('view-learning',{level:'home'})", 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', '이론 백과사전', '개념 읽기')}
         <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="새긴 패턴을 눌러 날짜별 학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${svg}</div>
-        ${win(2, "openSetup('quiz')", 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', '문제 풀이', '과목별로 골라 풀어요')}${win(3, "openSetup('interview')", 'M4 5h16v11H9l-5 4z', '면접 연습', '직무 면접 질문을 연습해요')}
+        ${win(2, "openSetup('quiz')", 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', '문제 풀이', '과목별 풀이')}${win(3, "openSetup('interview')", 'M4 5h16v11H9l-5 4z', '면접 연습', '직무 질문 답하기')}
         </div></div>
         <div class="wf-week" aria-label="이번 주 출석">${week}</div>
         <p class="wf-meta">총 ${N}일${st > 1 ? ` · 🔥 ${st}일 연속` : ''}</p>
@@ -25314,9 +25314,7 @@
     function renderHome() {
       const el = (id) => document.getElementById(id); if (!el('homeSubjects')) return;
       const T = stats.total, pct = T.t ? Math.round(T.r / T.t * 100) : 0, wc = allQuizData.filter(q => wrongNotes[q.id]).length, t = todayData();
-      const nd = el('homeNoteDesc'); if (nd && !nd.dataset.def) nd.dataset.def = nd.textContent;
-      if (nd) nd.textContent = wc ? `복습할 오답 ${wc}문제가 기다리고 있어요` : nd.dataset.def;
-      const nb = el('amNoteN'); if (nb) { nb.textContent = wc > 99 ? '99+' : wc; nb.classList.toggle('hidden', !wc); }
+      if (el('hvWrong')) { el('hvWrong').textContent = wc; el('hvRate').textContent = T.t ? pct + '%' : '–'; }
       const intro = el('introSec'); if (intro) { let seen = false; try { seen = !!localStorage.getItem('semiCbtIntroSeen'); } catch (e) {} intro.classList.toggle('hidden', seen || attendDays.length > 0 || stats.total.t > 0); }
       renderRoutine();
       if (!attendBusy) renderWaferPanel(false);
