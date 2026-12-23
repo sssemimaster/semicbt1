@@ -820,6 +820,7 @@
         stopExamTimer(); exam = null;
       }
       navIdx = i;
+      if (s && s.v === 'view-formula' && currentViewId === 'view-formula' && fmPopSheet(s.l)) return;
       if (s && s.v === 'view-glossary' && currentViewId === 'view-glossary' && glPopSheet(s.l)) return;
       if (s && s.v === 'view-careers' && currentViewId === 'view-careers') { learnState = { ...s.l }; csSheetSync(); return; }
       if (s && s.v === 'view-roadmap' && currentViewId === 'view-roadmap') { learnState = { ...s.l }; rmSync(); return; }
@@ -25893,7 +25894,7 @@
     function fmLoad() {
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=7'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=8'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
@@ -25906,6 +25907,12 @@
       const p = prevNav();
       if (p && p.v === 'view-formula') history.back();
       else { const x = { ...fmPos() }; delete x.sheet; learnState = { ...learnState, fm: x }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; window.FM && window.FM.render(); }
+    }
+    // 같은 카드에서 창만 여닫는 뒤로·앞으로 이동은 화면을 다시 띄우지 않는다(등장 효과·스크롤 이동으로 깜빡이지 않게)
+    function fmPopSheet(l) {
+      const a = fmPos(), b = (l && l.fm) || { p: 'home' };
+      if (a.p !== 'card' || b.p !== 'card' || a.id !== b.id || (!a.sheet && !b.sheet)) return false;
+      learnState = { ...l }; if (window.FM) window.FM.render(); return true;
     }
     function fmOpenView() { navTo('view-formula', { fm: { p: 'home' } }); }
     function fmCtx() {
