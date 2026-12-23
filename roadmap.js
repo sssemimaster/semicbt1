@@ -747,6 +747,20 @@ body.rm-lock { overflow:hidden; }
 @keyframes rmUp { from { transform:translateY(2.5rem); opacity:0; } to { transform:none; opacity:1; } }
 @media (max-width:767px) { .rm-panel::before { content:''; position:absolute; top:.5rem; left:50%; width:2.5rem; height:.28rem; margin-left:-1.25rem; border-radius:999px; background:var(--rm-sub); opacity:.35; } .rm-panel .rm-head { padding-top:1.35rem; } }
 @media (min-width:768px) { #rmSheet { align-items:center; padding:1rem; } .rm-panel { border-radius:1.4rem; } }
+/* PC: 지도 옆에 과목 내용을 붙여 둔다. 지도를 가리지 않아 과목을 바꿔 가며 볼 수 있다 */
+.rm-cols { display:block; }
+@media (min-width:1080px) {
+  #view-roadmap { max-width:none; } body.rm-lock { overflow:visible; } .rm-cols { display:grid; grid-template-columns:minmax(0,1fr) 23.5rem; gap:1.1rem; align-items:start; }
+  .rm-node { width:calc(100% - .5rem); font-size:.84rem; } html.lang-en .rm-node { font-size:.72rem; } .rm-key, .rm-note { font-size:.8rem; } .rm-procs span { font-size:.78rem; min-height:2.5rem; } .rm-tracks button { font-size:.86rem; }
+  .rm-side .rm-panel { max-width:none; max-height:none; border-radius:1.1rem; border:1px solid var(--rm-line); box-shadow:none; animation:none; }
+  .rm-side .rm-head { padding:1.15rem 1.25rem 1rem; } .rm-side .rm-body { padding:.3rem 1.25rem 1.2rem; overflow:visible; } .rm-side .rm-foot { padding:.85rem 1.25rem 1rem; }
+  .rm-side .rm-tag { font-size:.8rem; } .rm-side .rm-head h3 { font-size:1.45rem; } .rm-side .rm-lv { font-size:.85rem; } .rm-side .rm-head p { font-size:.92rem; }
+  .rm-side .rm-body h4 { font-size:.95rem; } .rm-side .rm-use { font-size:.92rem; } .rm-side .rm-use b { display:block; } .rm-side .rm-q p { font-size:.92rem; } .rm-side .rm-q div { font-size:.8rem; } .rm-side .rm-q button { font-size:.82rem; } .rm-side .rm-link { font-size:.9rem; } .rm-side .rm-foot button { font-size:.86rem; }
+  .rm-side .rm-x { width:2.4rem; height:2.4rem; }
+}
+.rm-core { padding:1.15rem 1.25rem 1.25rem; border:1px solid var(--rm-line); border-radius:1.1rem; background:var(--rm-card); }
+.rm-core h3 { font-size:1.15rem; font-weight:800; letter-spacing:-.02em; } .rm-core > p { margin:.3rem 0 .6rem; font-size:.88rem; line-height:1.6; color:var(--rm-sub); }
+.rm-core button { display:block; width:100%; padding:.8rem 0; text-align:left; border-top:1px solid var(--rm-line); } .rm-core button b { display:flex; align-items:center; gap:.5rem; font-size:1rem; font-weight:800; } .rm-core button b::before { content:''; width:.6rem; height:.6rem; border-radius:3px; background:var(--c); } .rm-core button span { display:block; margin-top:.2rem; padding-left:1.1rem; font-size:.86rem; line-height:1.55; color:var(--rm-sub); } .rm-core button:hover b { color:var(--c); }
 @media (prefers-reduced-motion:reduce) { .rm-panel { animation:none; } .rm-node { transition:none; } }
 .rm-head { display:flex; justify-content:space-between; align-items:flex-start; gap:.75rem; padding:1rem 1.1rem .8rem; border-bottom:1px solid var(--rm-line); }
 .rm-tag { display:inline-block; font-size:.7rem; font-weight:800; color:var(--c); background:var(--cbg); border-radius:.5rem; padding:.1rem .5rem; }
@@ -765,6 +779,7 @@ body.rm-lock { overflow:hidden; }
 `;
 
   let C = null, root = null, major = MAJORS[0], track = '', scrollX = 0, shown = '', opener = null, pickOpen = false;
+  const wideQ = window.matchMedia('(min-width:1080px)'), wide = () => wideQ.matches;
   const L = (p) => p[C.en ? 1 : 0];
   const E = (s) => C.esc(s);
   const cells = (n) => '<span class="rm-cells" aria-hidden="true">' + [0, 1, 2].map((i) => '<i class="' + (i < n ? 'f' : '') + '"></i>').join('') + '</span>';
@@ -804,9 +819,16 @@ body.rm-lock { overflow:hidden; }
     h += '<p class="rm-note">' + E(C.en
       ? 'Terms follow a common curriculum; your school may differ. The importance bars are our guide for chip-industry job hunting, not a statistic.'
       : '여러 학교의 흔한 배치를 따랐어요. 학교마다 과목 이름과 학기는 다를 수 있어요. 중요도는 반도체 취업을 기준으로 정리한 참고값이며 통계 수치는 아니에요.') + '</p>';
+    if (wide()) h = '<div class="rm-cols"><div>' + h + '</div><aside class="rm-side">' + (sel ? panel(sel) : core()) + '</aside></div>';
     const map = root.querySelector('.rm-map'); if (map) scrollX = map.scrollLeft;
     root.innerHTML = h;
     root.querySelector('.rm-map').scrollLeft = scrollX;
+  }
+
+  // PC 에서 아직 과목을 고르지 않았을 때 옆 칸: 이 전공의 핵심 과목
+  function core() {
+    return '<div class="rm-core"><h3>' + (C.en ? 'Core subjects' : '핵심 과목') + '</h3><p>' + (C.en ? 'Pick a subject to see how chips use it and what interviews ask.' : '과목을 고르면 반도체에서의 쓰임과 면접 질문이 여기에 나와요.') + '</p>'
+      + major.subjects.filter((s) => s[3] === 3).map((s) => '<button type="button" class="rm-t' + s[1] + '" data-sub="' + s[0] + '"><b>' + E(L(s[4])) + '</b><span>' + E(L(s[7])) + '</span></button>').join('') + '</div>';
   }
 
   function question(q) {
@@ -817,44 +839,38 @@ body.rm-lock { overflow:hidden; }
     return '<div class="rm-q"><p>' + E(L(q)) + '</p><div><span>' + (C.en ? 'Example question' : '예시 질문') + '</span></div></div>';
   }
 
+  function act(d) {
+    if (d.close !== undefined) C.close();
+    else if (d.go) C.open(d.go);
+    else if (d.practice) C.practice(d.practice);
+    else if (d.theory) C.openTheory(d.theory);
+    else if (d.lab) C.openLab(d.lab);
+    else if (d.jx) C.openJx(d.jx);
+    else return false;
+    return true;
+  }
+
   function sheetEl() {
     let el = document.getElementById('rmSheet');
     if (el) return el;
     el = document.createElement('div'); el.id = 'rmSheet'; el.setAttribute('data-noi18n', '');
     el.addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b) return;
-      const d = b.dataset;
-      if (d.close !== undefined) C.close();
-      else if (d.go) C.open(d.go);
-      else if (d.practice) C.practice(d.practice);
-      else if (d.theory) C.openTheory(d.theory);
-      else if (d.lab) C.openLab(d.lab);
-      else if (d.jx) C.openJx(d.jx);
+      const b = e.target.closest('button'); if (b) act(b.dataset);
     });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.classList.contains('on')) C.close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && C.sel()) C.close(); });
     document.body.appendChild(el);
     return el;
   }
 
-  function sheet() {
-    const s = subject(C.sel()), el = sheetEl();
-    if (!s) {
-      el.classList.remove('on'); el.innerHTML = ''; shown = '';
-      if (opener) { const n = root && root.querySelector('[data-sub="' + opener + '"]'); opener = null; if (n && n.offsetParent) n.focus({ preventScroll: true }); }
-      return;
-    }
-    el.classList.add('on');
-    if (shown === s[0]) return;
-    shown = s[0]; opener = s[0];
+  function panel(s) {
     const same = major.subjects.filter((x) => x[1] === s[1]).sort((a, b) => a[2] - b[2]), i = same.indexOf(s), pv = same[i - 1], nx = same[i + 1];
     const th = C.theory(s[10]);
     const lab = s[11] && (s[11][0] === 'lab' ? C.labTitle(s[11][1]) : C.jxTitle(s[11][1]));
     const sem = L(SEM_LONG[s[2]]);
-    let h = '<button type="button" class="rm-back" data-close aria-label="' + (C.en ? 'Close' : '닫기') + '" tabindex="-1"></button>';
-    h += '<div class="rm-panel rm-t' + s[1] + '" role="dialog" aria-modal="true" aria-labelledby="rmTitle"><div class="rm-head"><div><span class="rm-tag">' + E(L(major.tracks[s[1]]) + ' · ' + (C.en ? 'usually ' + sem : '보통 ' + sem)) + '</span><h3 id="rmTitle">' + E(L(s[4])) + '</h3>';
+    let h = '<div class="rm-panel rm-t' + s[1] + '"' + (wide() ? '' : ' role="dialog" aria-modal="true"') + ' aria-labelledby="rmTitle"><div class="rm-head"><div><span class="rm-tag">' + E(L(major.tracks[s[1]]) + ' · ' + (C.en ? 'usually ' + sem : '보통 ' + sem)) + '</span><h3 id="rmTitle">' + E(L(s[4])) + '</h3>';
     h += '<div class="rm-lv">' + cells(s[3]) + '<span>' + E(L(LEVEL[s[3]])) + '</span></div><p>' + E(L(s[7])) + '</p><p>' + (C.en ? 'You learn: ' : '배우는 것: ') + E(L(s[5])) + '</p></div>';
     h += '<button type="button" class="rm-x" data-close aria-label="' + (C.en ? 'Close' : '닫기') + '">×</button></div>';
-    h += '<div class="rm-body">' + procs(new Set(s[6]), false);
+    h += '<div class="rm-body">' + (wide() ? '' : procs(new Set(s[6]), false));   // PC 는 지도 아래 공정 줄에 이미 불이 켜져 있다
     h += '<h4>' + (C.en ? 'How it is used in chips' : '반도체에서 이렇게 쓰여요') + '</h4>' + s[8].map((u) => '<div class="rm-use"><i></i><p><b>' + E(L(u[0])) + '</b>' + E(L(u[1])) + '</p></div>').join('');
     const qs = s[9].map(question).join('');
     if (qs) h += '<h4>' + (C.en ? 'How interviews ask it' : '면접에서는 이렇게 물어봐요') + '</h4>' + qs;
@@ -867,7 +883,20 @@ body.rm-lock { overflow:hidden; }
     if (pv) h += '<button type="button" data-go="' + pv[0] + '">← ' + E(L(pv[4])) + '</button>';
     if (nx) h += '<button type="button" class="nx" data-go="' + nx[0] + '">' + E(L(nx[4])) + ' →</button>';
     h += '</div></div>';
-    el.innerHTML = h;
+    return h;
+  }
+
+  function sheet() {
+    const s = subject(C.sel()), el = sheetEl();
+    if (!s || wide()) {
+      el.classList.remove('on'); el.innerHTML = ''; shown = '';
+      if (opener) { const n = root && root.querySelector('[data-sub="' + opener + '"]'); opener = null; if (n && n.offsetParent) n.focus({ preventScroll: true }); }
+      return;
+    }
+    el.classList.add('on');
+    if (shown === s[0]) return;
+    shown = s[0]; opener = s[0];
+    el.innerHTML = '<button type="button" class="rm-back" data-close aria-label="' + (C.en ? 'Close' : '닫기') + '" tabindex="-1"></button>' + panel(s);
     el.querySelector('.rm-x').focus({ preventScroll: true });
   }
 
@@ -880,16 +909,18 @@ body.rm-lock { overflow:hidden; }
         root.addEventListener('click', (e) => {
           const b = e.target.closest('button'); if (!b) return;
           const d = b.dataset;
+          if (act(d)) return;
           if (d.sub) C.open(d.sub);
           else if (d.track) {
             track = track === d.track ? '' : d.track; draw();
             // 폰에서는 공정 칸이 화면 아래에 있어서, 계열을 고르면 불 켜진 공정이 보이도록 살짝 내려 준다
-            if (track) root.querySelector('.rm-ps').scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+            if (track && !wide()) root.querySelector('.rm-ps').scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
           }
           else if (d.pick) { pickOpen = !pickOpen; draw(); }
           else if (d.major) { major = MAJORS.find((m) => m.id === d.major) || major; pickOpen = false; track = ''; scrollX = 0; draw(); }
         });
       }
+      if (!wideQ.rm) { wideQ.rm = 1; wideQ.addEventListener('change', () => { if (root && root.offsetParent) { shown = ''; draw(); sheet(); } }); }   // 창 크기를 바꾸면 배치도 바꾼다
       shown = '';
       draw(); sheet();
     },

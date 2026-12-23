@@ -9,7 +9,8 @@
   const TYPE_NAME = { cloze: '빈칸 채우기', trend: '방향 감각', scene: '상황 → 수식', recall: '떠올리기', say: '말하기', look: '새 수식' };
   const UD = ['증가', '감소', '변화 없음'];
   const SHEETS = { vars: '변수', trend: '변수 변화', scope: '적용 범위', say: '설명 순서', iv: '면접 질문', mem: '암기 포인트' };
-  let ctx = null, root = null, data = null, loading = null, S = null, sess = null, openIv = {};
+  let ctx = null, root = null, data = null, loading = null, S = null, sess = null, openIv = {}, cardTab = 'vars';
+  const wideQ = window.matchMedia('(min-width:1024px)'), wide = () => wideQ.matches;
 
   // ---------- 저장 ----------
   function load() { try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.c) return j; } catch (e) { /* 저장소를 못 쓰면 이번 방문에만 기억한다 */ } return { c: {}, days: {} }; }
@@ -192,6 +193,24 @@ body:not([data-view="view-formula"]) .fm-dock{display:none}
 .fm-pb{overflow-y:auto;overscroll-behavior:contain;padding:.3rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom))}
 .fm-pb h3{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;margin:.2rem 0 1rem}.fm-pb h3 span{font-size:.78rem;font-weight:500;color:var(--fm-mute);margin-left:.5rem}
 body.fm-lock{overflow:hidden}
+@media (min-width:768px){.fm-ov{align-items:center;padding:1.5rem}.fm-pn{border-radius:1.3rem;transform:translateY(1.5rem);max-height:80vh}.fm-gr>i{visibility:hidden}}
+.fm-hint{display:none}
+@media (min-width:1024px){
+#fmRoot{max-width:64rem;padding-bottom:2rem}#fmRoot[data-pg=study]{max-width:42rem}#fmRoot[data-pg=iv]{max-width:48rem}
+.fm-cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.4rem;align-items:start}.fm-cols .fm-lb:first-child{margin-top:.2rem}
+.fm-hero{padding:1.5rem 1.4rem 1.4rem}.fm-hh h2{font-size:1.75rem}.fm-tiles{gap:.8rem}.fm-tile{padding:1.2rem 1.2rem 1.25rem}.fm-tile svg{height:2.8rem;margin-bottom:.9rem}.fm-tile b{font-size:1.1rem}.fm-tile span{font-size:.88rem}
+.fm-link,.fm-chip{font-size:.88rem}.fm-sum{padding:1.1rem 1.25rem}.fm-sum p,.fm-sum p em{font-size:.9rem}.fm-lb{font-size:.88rem}
+.fm-h h2{font-size:1.75rem}.fm-eb,.fm-en{font-size:.86rem}.fm-it{padding:1rem 1.2rem}.fm-it:hover{background:var(--fm-soft)}.fm-it .fm-t>b{font-size:1.03rem}.fm-it .fm-t>span{font-size:.88rem}
+.fm-g2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;border:0;background:none;overflow:visible;border-radius:0}.fm-g2>.fm-it{border:1px solid var(--fm-line);border-radius:1.1rem;background:var(--fm-card);transition:border-color .15s}.fm-g2>.fm-it:hover{background:var(--fm-card);border-color:var(--fm-acc)}.fm-g2>.fm-it,.fm-sheet-g .fm-card{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0}.fm-g2 .fm-strip{font-size:1.1rem}
+.fm-sheet-g{grid-template-columns:1fr 1fr;gap:.8rem}.fm-sheet-g .fm-card{padding:1.1rem 1.2rem}.fm-sheet-g .fm-card:hover{border-color:var(--fm-acc)}.fm-sheet-g h4{font-size:1rem}.fm-sheet-g p{font-size:.88rem}
+.fm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.6rem;align-items:start}.fm-two>.fm-lside{position:sticky;top:5.5rem}
+.fm-hook{font-size:1rem}.fm-big{font-size:1.5rem;padding:1.8rem .8rem}.fm-lg .fm-ld{font-size:.93rem}.fm-lg:hover{background:var(--fm-soft)}
+.fm-tabs{display:flex;flex-wrap:wrap;gap:.1rem;margin-bottom:.8rem}.fm-tabs button{border:0;border-radius:999px;padding:.5rem .72rem;font-size:.9rem;font-weight:600;background:none;color:var(--fm-sub)}.fm-tabs button:hover{background:var(--fm-soft)}.fm-tabs button[aria-selected=true]{background:var(--fm-accbg);color:var(--fm-acc)}
+.fm-tabb{padding:1.35rem 1.45rem;min-height:19rem}.fm-tabb .fm-var,.fm-tabb .fm-par,.fm-tabb .fm-st li,.fm-tabb .fm-pts,.fm-tabb .fm-tr .fm-a,.fm-tabb .fm-qa>b,.fm-tabb .fm-tr summary,.fm-mem{font-size:.98rem!important}.fm-tabb .fm-note,.fm-sec4{font-size:.88rem}
+.fm-card .fm-q{font-size:1.15rem}.fm-opt{font-size:1rem;min-height:3.3rem}.fm-opt:not(:disabled):hover{border-color:var(--fm-acc)}.fm-fb{font-size:.95rem}.fm-prog,.fm-tag{font-size:.86rem}
+.fm-dock{position:static;background:none;padding:1rem 0 0}.fm-dock>*{max-width:none}.fm-nav button{font-size:.92rem}
+.fm-hint{display:block;margin:.8rem 0 0;text-align:center;font-size:.84rem;color:var(--fm-mute)}
+}
 @media (prefers-reduced-motion:reduce){.fm-pn,.fm-ov{transition:none}}
 `;
   function injectCss() { let s = document.getElementById('fmCss'); if (!s) { s = document.createElement('style'); s.id = 'fmCss'; document.head.appendChild(s); } s.textContent = CSS; }
@@ -214,22 +233,22 @@ body.fm-lock{overflow:hidden}
   }
   function home() {
     const c = counts();
-    let h = '<section class="fm-hero fm-plate"><div class="fm-hh"><h2>수식 암기</h2><button class="fm-link" data-a="sheet">한 장 요약</button></div>'
+    let h = '<div class="fm-cols"><div><section class="fm-hero fm-plate"><div class="fm-hh"><h2>수식 암기</h2><button class="fm-link" data-a="sheet">한 장 요약</button></div>'
       + '<div class="fm-tiles">' + [['cloze', '빈칸 채우기', '수식 조각 맞히기'], ['trend', '방향 감각', '변수 변화에 따른 증감'], ['scene', '상황 → 수식', '쓰임새로 수식 찾기'], ['say', '말하기', '면접 답변 연습']]
         .map((m) => '<button class="fm-tile" data-a="mode" data-m="' + m[0] + '">' + ART[m[0]] + '<b>' + m[1] + '</b><span>' + m[2] + '</span></button>').join('') + '</div></section>';
-    h += '<div class="fm-sum"><p>외운 수식 <b>' + c.mast + '</b>/ ' + c.total + '<em>복습 대기 ' + c.due + ' · 연속 ' + streak() + '일</em></p>' + seg(F()) + '</div>';
+    h += '<div class="fm-sum"><p>외운 수식 <b>' + c.mast + '</b>/ ' + c.total + '<em>복습 대기 ' + c.due + ' · 연속 ' + streak() + '일</em></p>' + seg(F()) + '</div></div><div>';
     h += '<div class="fm-lb">분야</div><div class="fm-list">' + data.folders.map((fo) => {
       const fs = F().filter((f) => f.f === fo.id); if (!fs.length) return '';
       return '<button class="fm-it" data-a="folder" data-f="' + A(fo.id) + '"><span class="fm-sym">' + T(fo.sym) + '</span><span class="fm-t"><b>' + E(fo.name) + '</b><span>' + E(fo.desc) + '</span></span>' + seg(fs) + CHEV + '</button>';
     }).join('') + '</div>';
-    h += '<div class="fm-lb">면접</div><div class="fm-list"><button class="fm-it" data-a="iv"><span class="fm-t"><b>면접 질문 모음</b><span>수식별 질문, 답변 뼈대, 꼬리질문</span></span>' + CHEV + '</button></div>';
+    h += '<div class="fm-lb">면접</div><div class="fm-list"><button class="fm-it" data-a="iv"><span class="fm-t"><b>면접 질문 모음</b><span>수식별 질문, 답변 뼈대, 꼬리질문</span></span>' + CHEV + '</button></div></div></div>';
     root.innerHTML = h;
   }
 
   // ---------- 화면: 목록 ----------
   function list(p) {
     const fo = folder(p.f), fs = F().filter((f) => f.f === p.f);
-    let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>' + E(fo.name) + '</h2></div></div><div class="fm-list">';
+    let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>' + E(fo.name) + '</h2></div></div><div class="fm-list fm-g2">';
     h += fs.map((f) => '<button class="fm-it" data-a="card" data-id="' + f.id + '" style="display:block"><span class="fm-t" style="display:block"><span style="display:flex;align-items:center;justify-content:space-between;margin:0"><b style="font-size:.97rem;font-weight:700;color:var(--fm-ink)">' + E(f.name) + '</b>' + dots(f.id) + '</span><div class="fm-strip">' + T(build(f, { color: true })) + '</div><span>' + E(f.hook) + '</span></span></button>').join('');
     root.innerHTML = h + '</div>';
   }
@@ -239,19 +258,23 @@ body.fm-lock{overflow:hidden}
     const f = byId(p.id); if (!f) return home();
     const fo = folder(f.f), fs = F().filter((x) => x.f === f.f), i = fs.findIndex((x) => x.id === f.id);
     const rows = [['vars', T(f.vars.map((v) => v[0]).join(',\\ '))], ['trend', E(f.trends[0].q)], ['scope', E(f.when)], ['say', f.say.map((x) => E(x[0])).join(' › ')], ['iv', E(f.iv[0].q)], ['mem', E(f.mem)]];
-    let h = '<div data-page="card" data-id="' + f.id + '"><div class="fm-h"><div><p class="fm-eb">' + E(fo.name) + '</p><h2>' + E(f.name) + '</h2>' + (f.en.toLowerCase() === f.name.toLowerCase() ? '' : '<div class="fm-en">' + E(f.en) + '</div>') + '</div>' + dots(f.id) + '</div>';
+    let h = '<div data-page="card" data-id="' + f.id + '">' + (wide() ? '<div class="fm-two"><div class="fm-lside">' : '') + '<div class="fm-h"><div><p class="fm-eb">' + E(fo.name) + '</p><h2>' + E(f.name) + '</h2>' + (f.en.toLowerCase() === f.name.toLowerCase() ? '' : '<div class="fm-en">' + E(f.en) + '</div>') + '</div>' + dots(f.id) + '</div>';
     h += '<p class="fm-hook">' + E(f.hook) + '</p>';
     h += '<div class="fm-big fm-plate" id="fmFormula">' + T(build(f, { color: true }), 1) + '</div><div class="fm-leg">'
       + f.pieces.map((pc) => '<button class="fm-lg sw' + pc.k.slice(1) + '" data-a="piece" data-k="' + pc.k + '"><span class="fm-lt">' + T(pc.tex) + '</span><span class="fm-ld">' + E(pc.role) + '</span></button>').join('') + '</div>';
-    h += '<div class="fm-lb">상세</div><div class="fm-list">' + rows.map((r) => '<button class="fm-it" data-a="sheet-open" data-k="' + r[0] + '"><span class="fm-t"><b>' + SHEETS[r[0]] + '</b><span class="fm-pv">' + r[1] + '</span></span>' + CHEV + '</button>').join('') + '</div>';
+    const W = wide(), prac = '<div class="fm-dock"><button class="fm-btn full" data-a="one" data-id="' + f.id + '">이 수식 연습</button></div>';
+    if (W) {   // PC: 왼쪽에 수식을 두고 오른쪽에서 탭으로 내용을 바꿔 본다
+      if (!SHEETS[cardTab]) cardTab = 'vars';
+      h += prac;
+    } else h += '<div class="fm-lb">상세</div><div class="fm-list">' + rows.map((r) => '<button class="fm-it" data-a="sheet-open" data-k="' + r[0] + '"><span class="fm-t"><b>' + SHEETS[r[0]] + '</b><span class="fm-pv">' + r[1] + '</span></span>' + CHEV + '</button>').join('') + '</div>';
     const th = ctx.theoryId(f.th), rel = related(f);
     h += '<div class="fm-lb">연결</div><div class="fm-chips">'
       + (th ? '<button class="fm-chip k" data-a="theory" data-id="' + th + '">이론 · ' + E(f.th) + '</button>' : '')
       + (ctx.hasInterview(f.th) ? '<button class="fm-chip k" data-a="mini" data-t="' + A(f.th) + '">면접 연습</button>' : '')
       + f.terms.map((t) => '<button class="fm-chip" data-a="term" data-t="' + A(t) + '">' + E(t) + '</button>').join('')
       + rel.map((r) => '<button class="fm-chip" data-a="card" data-id="' + r.id + '">수식 · ' + E(r.name) + '</button>').join('') + '</div>';
-    h += '<div class="fm-nav">' + (i > 0 ? '<button data-a="card" data-id="' + fs[i - 1].id + '">← ' + E(fs[i - 1].name) + '</button>' : '<span></span>') + (i < fs.length - 1 ? '<button data-a="card" data-id="' + fs[i + 1].id + '">' + E(fs[i + 1].name) + ' →</button>' : '') + '</div></div>';
-    h += '<div class="fm-dock"><button class="fm-btn full" data-a="one" data-id="' + f.id + '">이 수식 연습</button></div>';
+    if (W) h += '</div><div><div class="fm-tabs" role="tablist">' + Object.keys(SHEETS).map((k) => '<button role="tab" data-a="tab" data-k="' + k + '" aria-selected="' + (k === cardTab) + '">' + SHEETS[k] + '</button>').join('') + '</div><div class="fm-card fm-tabb" id="fmTab">' + sheetBody(f, cardTab) + '</div></div></div>';
+    h += '<div class="fm-nav">' + (i > 0 ? '<button data-a="card" data-id="' + fs[i - 1].id + '">← ' + E(fs[i - 1].name) + '</button>' : '<span></span>') + (i < fs.length - 1 ? '<button data-a="card" data-id="' + fs[i + 1].id + '">' + E(fs[i + 1].name) + ' →</button>' : '') + '</div></div>' + (W ? '' : prac);
     root.innerHTML = h;
   }
 
@@ -343,7 +366,7 @@ body.fm-lock{overflow:hidden}
     if (sess.i >= sess.steps.length) return endView();
     const s = sess.steps[sess.i], f = byId(s.id);
     let h = '<div class="fm-prog"><div><i style="width:' + Math.round(sess.i / sess.steps.length * 100) + '%"></i></div><span>' + (sess.i + 1) + ' / ' + sess.steps.length + '</span></div>';
-    h += '<div class="fm-card"><span class="fm-tag">' + TYPE_NAME[s.type] + ' · ' + E(f.name) + '</span><div id="fmStep"></div></div><div class="fm-dock" id="fmDock"></div>';
+    h += '<div class="fm-card"><span class="fm-tag">' + TYPE_NAME[s.type] + ' · ' + E(f.name) + '</span><div id="fmStep"></div></div><div class="fm-dock" id="fmDock"></div><p class="fm-hint">숫자 키로 고르기 · Enter로 다음</p>';
     root.innerHTML = h;
     ({ look: stLook, cloze: stCloze, trend: stTrend, scene: stScene, recall: stRecall, say: stSay }[s.type])(s, f, document.getElementById('fmStep'), document.getElementById('fmDock'));
     paint();
@@ -430,7 +453,7 @@ body.fm-lock{overflow:hidden}
       if (p.sheet && byId(p.id)) showSheet(byId(p.id), p.sheet); else closeSheetDom();
       return;
     }
-    closeSheetDom(true);
+    closeSheetDom(true); root.dataset.pg = p.p;
     ({ home, list: () => list(p), card: () => card(p), sheet: sheetPage, iv, study }[p.p] || home)();
     if (p.p === 'card' && p.sheet && byId(p.id)) showSheet(byId(p.id), p.sheet);
     paint();
@@ -447,6 +470,10 @@ body.fm-lock{overflow:hidden}
     else if (a === 'home') { sess = null; go({ p: 'home' }); }
     else if (a === 'sheet-open') go(Object.assign({}, pos(), { sheet: b.dataset.k }), true);
     else if (a === 'sheet-x') ctx.back();
+    else if (a === 'tab') {
+      cardTab = b.dataset.k; const box = document.getElementById('fmTab'), f = byId(pos().id);
+      root.querySelectorAll('.fm-tabs button').forEach((x) => x.setAttribute('aria-selected', x === b)); box.innerHTML = sheetBody(f, cardTab); paint(box);
+    }
     else if (a === 'theory') ctx.openTheory(b.dataset.id);
     else if (a === 'mini') ctx.mini(b.dataset.t);
     else if (a === 'term') ctx.openTerm(b.dataset.t);
@@ -458,9 +485,18 @@ body.fm-lock{overflow:hidden}
       if (on) b.classList.add('on');
     }
   }
+  // PC 문제 풀이: 숫자 키로 보기를 고르고 Enter 로 넘어간다
+  function onKey(e) {
+    if (!root || !root.offsetParent || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape') { if (pos().sheet) ctx.back(); return; }
+    if (pos().p !== 'study' || !sess || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
+    if (/^[1-9]$/.test(e.key)) { const b = root.querySelectorAll('.fm-opt')[+e.key - 1]; if (b && !b.disabled) b.click(); }
+    else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('button'))) { const b = root.querySelector('.fm-dock button:last-child'); if (b) { e.preventDefault(); b.click(); } }
+  }
   function init() {
     injectCss(); S = S || load();
-    if (!root.__fm) { root.__fm = 1; root.addEventListener('click', onClick); }
+    if (!root.__fm) { root.__fm = 1; root.addEventListener('click', onClick); document.addEventListener('keydown', onKey);
+      wideQ.addEventListener('change', () => { if (data && root.offsetParent && pos().p !== 'study') { root.innerHTML = ''; render(); } }); }   // 창 크기를 바꾸면 배치도 바꾼다
   }
   // 영어 화면: 데이터의 한국어 문장을 data/en/formulas.json(한국어 → 영어)으로 바꾼다. 이론 제목·용어는 다른 데이터와 이어 주는 열쇠라 그대로 둔다
   function english(x, m, key) {
