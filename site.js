@@ -340,7 +340,7 @@
         <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">${escH(b.one)}</p>
         <p class="c-own text-xs text-slate-500 dark:text-slate-400 mt-1">이 건물이 있는 회사 유형</p>
         <div class="c-own flex flex-wrap gap-1.5">${owners}</div>${here}
-        ${b.bays ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">클린룸 안의 공정 구역</p><div class="flex flex-wrap gap-1.5">${b.bays.map(x => `<span class="text-[11px] px-2.5 py-1 rounded-md bg-amber-50 dark:bg-white/5 text-amber-800 dark:text-amber-200">${escH(x)}</span>`).join('')}</div>` : ''}`;
+        ${b.bays ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">클린룸 안의 공정 구역</p><div class="flex flex-wrap gap-1.5">${b.bays.map(x => `<span class="text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">${escH(x)}</span>`).join('')}</div>` : ''}`;
     }
 
     function renderCareerPanels() {
@@ -941,12 +941,19 @@
 
     // 학습 코스 고르기: 전체 코스와, 단원을 묶은 짧은 코스들. 고른 코스가 오늘의 학습·코스 지도에 쓰인다 (읽은 기록은 코스와 상관없이 공유).
     const COURSES = [
-      { id: 'all', title: '전체 코스', desc: '처음부터 끝까지 한 번에 순서대로', units: null, c: '#34d399' },
-      { id: 'intro', title: '입문 코스', desc: '반도체가 뭔지부터 한눈에', units: ['intro', 'physics'], c: '#22d3ee' },
-      { id: 'device', title: '소자 코스', desc: '트랜지스터와 메모리의 원리', units: ['transistor', 'memory'], c: '#fbbf24' },
-      { id: 'process', title: '공정 코스', desc: '8대 공정을 순서대로 따라가요', units: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'], c: '#818cf8' },
-      { id: 'adv', title: '첨단 기술 코스', desc: '차세대 소자와 어드밴스드 패키징', units: ['nextdev', 'advpkg'], c: '#f472b6' }
+      { id: 'all', title: '전체 코스', desc: '처음부터 끝까지 한 번에 순서대로', units: null },
+      { id: 'intro', title: '입문 코스', desc: '반도체가 뭔지부터 한눈에', units: ['intro', 'physics'] },
+      { id: 'device', title: '소자 코스', desc: '트랜지스터와 메모리의 원리', units: ['transistor', 'memory'] },
+      { id: 'process', title: '공정 코스', desc: '8대 공정을 순서대로 따라가요', units: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'] },
+      { id: 'adv', title: '첨단 기술 코스', desc: '차세대 소자와 어드밴스드 패키징', units: ['nextdev', 'advpkg'] }
     ];
+    const CRS_ART = {
+      all: '<path class="f" d="M12 3l9 4.5-9 4.5-9-4.5z"/><path class="a" d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/>',
+      intro: '<circle class="f" cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 110 18 9 9 0 010-18z"/><path class="a" d="M9.5 4v16M14.5 4v16M4 9.5h16M4 14.5h16"/>',
+      device: '<path class="f" d="M7 6h3v12H7z"/><path d="M2.5 12H7M7 6v12M20 3v4.5h-9M20 21v-4.5h-9"/><path class="a" d="M11 5.5v13"/>',
+      process: '<rect class="f" x="3" y="14" width="18" height="6" rx="1"/><path d="M3 15a1 1 0 011-1h16a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1zM5 14v-3h4v3M15 14v-3h4v3"/><path class="a" d="M12 3v6.5M9.5 7.5L12 10l2.5-2.5"/>',
+      adv: '<rect class="f" x="6" y="4" width="12" height="4" rx="1"/><path d="M6 10.5h12v4H6zM3 18h18v3H3zM8 14.5V18M12 14.5V18M16 14.5V18"/><path class="a" d="M7 4h10a1 1 0 011 1v2a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1zM8 8v2.5M12 8v2.5M16 8v2.5"/>'
+    };
     const courseDef = () => COURSES.find(c => c.id === (pathState.course || 'all')) || COURSES[0];
     function hcStart(id) { pathState.course = id === 'all' ? '' : id; pathState.plan = null; pathOpen = null; pathSave(); ptOpen(); }
     function renderCoursesDOM() {
@@ -957,14 +964,17 @@
         box.innerHTML = `<p class="hc-sub">${courseFailed && !courseData ? '학습 코스를 불러오지 못했어요.' : '학습 코스를 불러오는 중이에요…'}</p>`; return;
       }
       const rd = pathState.read, cur = courseDef().id;
-      box.insertAdjacentHTML('beforeend', `<div class="hc-hd"><h3>학습 코스</h3><p class="hc-sub">뭐부터 할지 모르겠다면 골라서 따라가요</p></div>`);
-      COURSES.forEach(cs => {
-        const us = cs.units ? units.filter(x => cs.units.includes(x.id)) : units, items = us.flatMap(x => x.items), N = items.length; if (!N) return;
-        const n = items.filter(x => rd[x.id]).length, m = N * 5, h = Math.floor(m / 60), r = m % 60;
-        const tm = m < 60 ? `${N}편 · 약 ${m}분` : r ? `${N}편 · 약 ${h}시간 ${r}분` : `${N}편 · 약 ${h}시간`;
-        const lb = n >= N ? '다시 보기' : n ? '이어하기' : '시작';
-        box.insertAdjacentHTML('beforeend', `<button type="button" class="crs-card${cs.id === cur ? ' cur' : ''}" style="--c:${cs.c}" onclick="hcStart('${cs.id}')"><span class="crs-top"><b>${cs.title}</b><u>${lb} →</u></span><em class="crs-d">${cs.desc}</em><span class="crs-bot"><span class="crs-m">${tm}</span><i class="crs-bar"><s style="width:${Math.round(n / N * 100)}%"></s></i><span class="crs-n">${n}/${N}</span></span></button>`);
-      });
+      // 지금 고른 코스는 위에 크게, 나머지는 한 목록으로
+      const info = (cs) => {
+        const us = cs.units ? units.filter(x => cs.units.includes(x.id)) : units, items = us.flatMap(x => x.items), N = items.length, n = items.filter(x => rd[x.id]).length;
+        const m = N * 5, h = Math.floor(m / 60), r = m % 60, tm = m < 60 ? `${N}편 · 약 ${m}분` : r ? `${N}편 · 약 ${h}시간 ${r}분` : `${N}편 · 약 ${h}시간`;
+        return { us, N, n, tm, lb: n >= N ? '다시 보기' : n ? '이어하기' : '시작' };
+      };
+      const now = COURSES.find(cs => cs.id === cur), a = info(now);
+      box.insertAdjacentHTML('beforeend', `<button type="button" class="crs-hero" onclick="hcStart('${now.id}')"><small>선택한 코스</small><h3>${now.title}</h3><p>${now.desc}</p>
+        <span class="crs-seg" aria-hidden="true">${a.us.map(x => `<i style="--n:${x.items.length};--p:${Math.round(x.items.filter(y => rd[y.id]).length / Math.max(1, x.items.length) * 100)}"></i>`).join('')}</span><span class="crs-cnt"><span>${a.tm}</span><span>${a.n} / ${a.N}</span></span><span class="crs-go">${a.lb}</span></button>
+        <p class="crs-lb">다른 코스</p>
+        <div class="crs-list">${COURSES.filter(cs => cs.id !== cur).map(cs => { const c = info(cs); return c.N ? `<button type="button" class="crs-card" onclick="hcStart('${cs.id}')"><span class="crs-ic"><svg viewBox="0 0 24 24" class="du" aria-hidden="true">${CRS_ART[cs.id]}</svg></span><span class="crs-b"><b>${cs.title}</b><em>${cs.desc}</em><small><span>${c.tm}</span>${c.n ? `<span> · ${c.n}/${c.N}</span>` : ''}</small></span><u>${c.lb}</u></button>` : ''; }).join('')}</div>`);
     }
 
     // 기본 이론: 심화 이론을 뺀 분류들. 분류마다 폴더 카드 하나 (심화 이론의 폴더 카드와 같은 크기)
@@ -24662,18 +24672,18 @@
       const sc = Math.min(DAILY_GOAL, t.pts);
       const how = doneToday || ready ? '' : `<p class="wf-how"><b>${DAILY_GOAL}점을 채우면 오늘의 회로가 새겨져요</b><span>문제 +1 · 면접 문항 +1 · 이론 읽기 +2</span></p>`;
       const wi = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-      const win = (k, fn, ico, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}"><b>${wi(ico)}${name}</b><small>${sub}</small></button>`;
+      const win = (k, fn, ico, name, sub) => `<button type="button" class="hw-win hw-k${k}" onclick="${fn}">${wi(ico)}<b>${name}</b><small>${sub}</small></button>`;
       const cn = [[24.5, 21, 0], [75.5, 21, 1], [24.5, 89, 2], [75.5, 89, 3]].map(([x, y, k]) => { const nx = 50 + (x < 50 ? -1 : 1) * 19.8, ny = 55 + (y < 50 ? -1 : 1) * 19.8, d = `M${x} ${y}C${x} ${y + (ny - y) * .6} ${nx + (x < 50 ? -6 : 6)} ${ny - (ny - y) * .45} ${nx} ${ny}`;
         return `<path class="ln k${k}" d="${d}"/><path class="fl k${k}" d="${d}"/><circle class="nd k${k}" cx="${nx}" cy="${ny}" r="1.3"/>`; }).join('');
       panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
         <div class="flex justify-between items-start gap-3">
-          <div><p class="text-[11px] tracking-[.06em] text-indigo-500 dark:text-cyan-200/70 font-bold">이번 달 · 웨이퍼 #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
+          <div><p class="text-[11px] tracking-[.02em] text-indigo-600 dark:text-cyan-300 font-bold">이번 달 · 웨이퍼 #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
           <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
         </div>
         <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
-        ${win(0, 'glOpenView()', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', '단어장', '용어를 가리고 10개씩 외워요')}${win(1, "navTo('view-learning',{level:'home'})", 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', '이론 백과사전', '백과사전에서 개념을 읽어요')}
+        ${win(0, 'glOpenView()', 'M3 7h18v10H3zM7.5 10.5h9M7.5 13.5h5', '단어장', '10개씩 외우기')}${win(1, "navTo('view-learning',{level:'home'})", 'M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5zM12 6v13.5', '이론 백과사전', '개념 읽기')}
         <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="새긴 패턴을 눌러 날짜별 학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${svg}</div>
-        ${win(2, "openSetup('quiz')", 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', '문제 풀이', '과목별로 골라 풀어요')}${win(3, "openSetup('interview')", 'M4 5h16v11H9l-5 4z', '면접 연습', '직무 면접 질문을 연습해요')}
+        ${win(2, "openSetup('quiz')", 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', '문제 풀이', '과목별 풀이')}${win(3, "openSetup('interview')", 'M4 5h16v11H9l-5 4z', '면접 연습', '직무 질문 답하기')}
         </div></div>
         <div class="wf-week" aria-label="이번 주 출석">${week}</div>
         <p class="wf-meta">총 ${N}일${st > 1 ? ` · 🔥 ${st}일 연속` : ''}</p>
@@ -25304,9 +25314,7 @@
     function renderHome() {
       const el = (id) => document.getElementById(id); if (!el('homeSubjects')) return;
       const T = stats.total, pct = T.t ? Math.round(T.r / T.t * 100) : 0, wc = allQuizData.filter(q => wrongNotes[q.id]).length, t = todayData();
-      const nd = el('homeNoteDesc'); if (nd && !nd.dataset.def) nd.dataset.def = nd.textContent;
-      if (nd) nd.textContent = wc ? `복습할 오답 ${wc}문제가 기다리고 있어요` : nd.dataset.def;
-      const nb = el('amNoteN'); if (nb) { nb.textContent = wc > 99 ? '99+' : wc; nb.classList.toggle('hidden', !wc); }
+      if (el('hvWrong')) { el('hvWrong').textContent = wc; el('hvRate').textContent = T.t ? pct + '%' : '–'; }
       const intro = el('introSec'); if (intro) { let seen = false; try { seen = !!localStorage.getItem('semiCbtIntroSeen'); } catch (e) {} intro.classList.toggle('hidden', seen || attendDays.length > 0 || stats.total.t > 0); }
       renderRoutine();
       if (!attendBusy) renderWaferPanel(false);
@@ -25811,7 +25819,7 @@
     function rmLoad() {
       if (window.RM) return Promise.resolve();
       if (rmLoading) return rmLoading;
-      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=8'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
+      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=9'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
       return rmLoading;
     }
     function rmCtx() {
@@ -25831,7 +25839,7 @@
     function fmLoad() {
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=3'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=4'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
