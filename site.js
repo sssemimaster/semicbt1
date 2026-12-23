@@ -201,7 +201,7 @@
       el.classList.toggle('on', !!j); document.body.classList.toggle('cs-lock', !!j);
       if (!j) { el.dataset.id = ''; return; }
       if (el.dataset.id === j.id) return;
-      el.dataset.id = j.id;
+      el.dataset.id = j.id; sheetDrag(el, '.cs-sh', () => { if (learnState.cj) csCloseSheet(); });
       document.getElementById('cSheetTitle').textContent = careerBld(j.building).name;
       const body = document.getElementById('cSheetBody'); body.innerHTML = careerDetailHtml(j); body.scrollTop = 0;
     }
@@ -24200,17 +24200,48 @@
     let reviewCtx = null, mixReview = null;
     // 문제 풀이 설정의 톱니바퀴: 복습 문제와 새 문제의 비율 (기본 7:3, 이 기기에 저장)
     // 단어장·면접 연습의 설정 시트 (문제 풀이의 복습 비율 시트와 같은 모양). 값은 이 기기에 저장한다.
-    // 설정 시트를 아래로 끌어내려 닫기 (슬라이더 위에서 시작한 드래그는 무시)
-    function sheetSwipe(s, close) {
-      if (s._sw) return; s._sw = 1;
-      const box = s.querySelector('.rv-box'); let y0 = 0, dy = 0, on = false, t0 = 0;
-      s.addEventListener('touchstart', e => { if (!box.contains(e.target) || e.target.closest('input[type=range]')) return; y0 = e.touches[0].clientY; dy = 0; on = true; t0 = Date.now(); box.style.transition = 'none'; }, { passive: true });
-      s.addEventListener('touchmove', e => { if (!on) return; dy = Math.max(0, e.touches[0].clientY - y0); box.style.transform = `translateY(${dy}px)`; if (dy > 0 && e.cancelable) e.preventDefault(); }, { passive: false });
-      const end = () => {
-        if (!on) return; on = false; box.style.transition = '';
-        if (dy > 90 || (dy > 30 && dy / Math.max(1, Date.now() - t0) > .6)) { box.style.transform = 'translateY(100%)'; close(); setTimeout(() => { box.style.transform = ''; }, 280); } else box.style.transform = '';
+    // 아래에서 올라오는 창(설정·단어·직무·과목·수식)을 쓸어내려 닫기. 창 어디를 잡아도 되고, 안쪽 내용이 맨 위까지 올라와 있을 때만 창이 따라 내려온다.
+    //  ov: 배경까지 덮는 요소, sel: 움직일 창의 선택자(내용을 다시 그려도 되게 매번 찾는다), close: 실제로 닫는 함수
+    function sheetDrag(ov, sel, close) {
+      if (!ov || ov._sd) return; ov._sd = 1;
+      let g = null, busy = false;
+      const slow = window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 200;
+      const dimEl = () => ov.querySelector('.gl-dim, .rm-back');
+      const fade = (k) => {   // k: 1 이면 원래 어둡기, 0 이면 투명
+        const d = dimEl(); if (d) { d.style.opacity = k; return; }
+        const m = (g.bg.match(/[\d.]+/g) || []).map(Number); if (m.length >= 3) ov.style.backgroundColor = `rgba(${m[0]},${m[1]},${m[2]},${(m[3] == null ? 1 : m[3]) * k})`;
       };
-      s.addEventListener('touchend', end); s.addEventListener('touchcancel', end);
+      const clear = (p) => { p.style.transition = p.style.transform = ''; ov.style.backgroundColor = ov.style.transition = ''; const d = dimEl(); if (d) d.style.opacity = d.style.transition = ''; };
+      ov.addEventListener('touchstart', (e) => {
+        g = null; const p = ov.querySelector(sel), t = e.target;
+        if (busy || !p || e.touches.length !== 1 || !p.contains(t) || t.closest('input[type=range], textarea, select')) return;
+        for (let n = t; n && n !== p; n = n.parentElement) if (n.scrollTop > 0) return;   // 내용을 읽는 중이면 평소처럼 스크롤
+        if (p.scrollTop > 0) return;
+        g = { p, x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, on: false, t: Date.now(), h: p.offsetHeight || 1, bg: getComputedStyle(ov).backgroundColor };
+      }, { passive: true });
+      ov.addEventListener('touchmove', (e) => {
+        if (!g) return;
+        const dx = e.touches[0].clientX - g.x, dy = e.touches[0].clientY - g.y;
+        if (!g.on) {
+          if (dy <= 0 || Math.abs(dx) > dy) { if (Math.abs(dx) + Math.abs(dy) > 4) g = null; return; }
+          if (e.cancelable) e.preventDefault(); else { g = null; return; }
+          if (dy < 6) return;
+          g.on = true; g.y += 6; g.p.style.transition = 'none'; const d = dimEl(); if (d) d.style.transition = 'none'; else ov.style.transition = 'none';
+        }
+        if (e.cancelable) e.preventDefault();
+        g.d = Math.max(0, e.touches[0].clientY - g.y); g.p.style.transform = `translateY(${g.d}px)`; fade(1 - Math.min(1, g.d / g.h) * .8);
+      }, { passive: false });
+      const end = () => {
+        if (!g) return; const { p, d, on, t, h } = g; if (!on) { g = null; return; }
+        const go = d > Math.min(110, h * .28) || (d > 24 && d / Math.max(1, Date.now() - t) > .3);
+        const dim = dimEl(); p.style.transition = `transform ${slow}ms ease-out`; if (dim) dim.style.transition = `opacity ${slow}ms`; else ov.style.transition = `background-color ${slow}ms`;
+        p.style.transform = go ? 'translateY(105%)' : 'translateY(0)'; fade(go ? 0 : 1); g = null; busy = true;
+        setTimeout(() => {
+          if (go && ov.isConnected) close();
+          setTimeout(() => { clear(p); busy = false; }, go ? 260 : 0);
+        }, slow);
+      };
+      ov.addEventListener('touchend', end); ov.addEventListener('touchcancel', end);
     }
     const ST_KEY = 'semiCbtSet';
     function stGet() { try { return JSON.parse(localStorage.getItem(ST_KEY)) || {}; } catch (e) { return {}; } }
@@ -24236,7 +24267,7 @@
     function stPick(ri, oi) { const r = ST_DEFS[stKind].rows[ri]; r.set(r.opts[oi][0]); stRender(); }
     function stOpen(kind) {
       stKind = kind; let s = document.getElementById('stSheet');
-      if (!s) { s = document.createElement('div'); s.id = 'stSheet'; s.className = 'rv-sheet hidden'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-labelledby', 'stTitle'); s.onclick = e => { if (e.target === s) stClose(); }; s.innerHTML = '<div class="rv-box"></div>'; document.body.appendChild(s); sheetSwipe(s, stClose); }
+      if (!s) { s = document.createElement('div'); s.id = 'stSheet'; s.className = 'rv-sheet hidden'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-labelledby', 'stTitle'); s.onclick = e => { if (e.target === s) stClose(); }; s.innerHTML = '<div class="rv-box"></div>'; document.body.appendChild(s); sheetDrag(s, '.rv-box', stClose); }
       stRender(); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.add('on'));
     }
     function stClose() { const s = document.getElementById('stSheet'); if (!s) return; s.classList.remove('on'); setTimeout(() => s.classList.add('hidden'), 200); }
@@ -24244,7 +24275,7 @@
     const RV_KEY = 'semiCbtRvShare';
     function rvShare() { try { const v = parseInt(localStorage.getItem(RV_KEY)); if (v >= 0 && v <= 100) return v; } catch (e) {} return 30; }
     function rvSet(v) { v = Math.max(0, Math.min(100, Math.round(v / 10) * 10)); try { localStorage.setItem(RV_KEY, String(v)); } catch (e) {} rvRender(); }
-    function rvOpen() { rvRender(); const s = document.getElementById('rvSheet'); if (s.parentNode !== document.body) document.body.appendChild(s); sheetSwipe(s, rvClose); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.add('on')); }
+    function rvOpen() { rvRender(); const s = document.getElementById('rvSheet'); if (s.parentNode !== document.body) document.body.appendChild(s); sheetDrag(s, '.rv-box', rvClose); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.add('on')); }
     function rvClose() { const s = document.getElementById('rvSheet'); s.classList.remove('on'); setTimeout(() => s.classList.add('hidden'), 200); }
     function rvRender() {
       const v = rvShare(), el = id => document.getElementById(id); if (!el('rvRange')) return;
@@ -25780,7 +25811,7 @@
     function rmLoad() {
       if (window.RM) return Promise.resolve();
       if (rmLoading) return rmLoading;
-      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=7'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
+      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=8'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
       return rmLoading;
     }
     function rmCtx() {
@@ -25800,7 +25831,7 @@
     function fmLoad() {
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=2'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=3'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
@@ -25817,7 +25848,7 @@
     function fmOpenView() { navTo('view-formula', { fm: { p: 'home' } }); }
     function fmCtx() {
       return {
-        esc: escH, base: ROOT, pos: fmPos, go: fmGo, back: fmBack,
+        esc: escH, base: ROOT, pos: fmPos, go: fmGo, back: fmBack, drag: sheetDrag,
         set: (pos) => { learnState = { ...learnState, fm: pos }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; },
         theoryId: (title) => { const t = (typeof allTheories !== 'undefined' ? allTheories : []).find((x) => x.title === title); return t ? t.id : ''; },
         hasInterview: (title) => matchItems(allInterviewData, title).length > 0,
@@ -25867,6 +25898,7 @@
       document.body.classList.toggle('rm-lock', on && !!learnState.rm);
       if (!window.RM) return;
       if (on) window.RM.sync(); else window.RM.hide();
+      sheetDrag(document.getElementById('rmSheet'), '.rm-panel', () => { if (learnState.rm) rmCloseSheet(); });
     }
     function rmPractice(id) {   // 로드맵에서 고른 면접 문항 하나만 연습
       const q = allInterviewData.find((x) => x.id === id); if (!q) return;
@@ -26779,7 +26811,7 @@ ${skyHTML}
       if (!glSheetIds) glSheetIds = glVisible();
       const t = glData.terms[i], k = glSheetIds.indexOf(i), star = glStarred(i), done = glDone(i);
       const had = document.getElementById('glSheet'), el = glLayer('glSheet'), top = had && el.dataset.i === String(i) ? el.querySelector('.gl-panel-b').scrollTop : 0;
-      el.dataset.i = i; el.classList.toggle('in', !had);
+      el.dataset.i = i; el.classList.toggle('in', !had); sheetDrag(el, '.gl-panel', () => { if (glPos().sheet != null) glCloseSheet(); });
       el.innerHTML = `<div class="gl-dim" onclick="glCloseSheet()"></div>
         <div class="gl-panel" role="dialog" aria-modal="true" aria-label="${escH(glName(t))}">
           <div class="gl-grab"><i></i><button type="button" class="gl-close" onclick="glCloseSheet()" aria-label="닫기">✕</button></div>
@@ -27026,26 +27058,24 @@ ${skyHTML}
       frame(top, `<div class="gm-dir"><span class="gm-seg"><button type="button" class="${td ? 'on' : ''}" onclick="gmSetDir('td')">용어 → 뜻</button><button type="button" class="${td ? '' : 'on'}" onclick="gmSetDir('dt')">뜻 → 용어</button></span>${starBtn}</div><div id="gmSwipe">${face}</div>`,
         S.flip ? `<p class="gm-swipehint">카드를 왼쪽으로 밀면 알아요, 오른쪽으로 밀면 헷갈려요</p><div class="gm-btns"><button type="button" class="no" onclick="gmAnswer(false)"><span>헷갈려요</span></button><button type="button" class="ok" onclick="gmAnswer(true)"><span>알아요</span></button></div>` : `<button type="button" class="gl-btn primary" onclick="gmFlip()">정답 보기</button>`);
     }
-    // 정답을 본 카드는 좌우로 밀어서 채점하고(세로로 움직이면 스크롤), 상세 창은 손잡이를 아래로 끌어 닫는다
+    // 정답을 본 카드는 좌우로 밀어서 채점한다(세로로 움직이면 스크롤)
     (() => {
       let st = null;
       const reset = () => { if (st) { st.el.style.transform = ''; st.el.classList.remove('yes', 'nope'); st = null; } };
       document.addEventListener('touchstart', (e) => {
         st = null; if (e.touches.length !== 1 || !e.target.closest) return;
-        const card = e.target.closest('#gmSwipe'), grab = e.target.closest('#glSheet .gl-grab');
-        const el = card && gmSess && gmSess.flip ? card : grab ? grab.parentNode : null;
-        if (el) st = { el, down: !!grab, x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, on: false };
+        const el = e.target.closest('#gmSwipe');
+        if (el && gmSess && gmSess.flip) st = { el, x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, on: false };
       }, { passive: true });
       document.addEventListener('touchmove', (e) => {
         if (!st) return;
         const dx = e.touches[0].clientX - st.x, dy = e.touches[0].clientY - st.y;
-        if (st.down) { st.d = Math.max(0, dy); st.on = true; st.el.style.transform = `translateY(${st.d}px)`; return; }
         if (!st.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { st = null; return; } if (Math.abs(dx) < 12) return; st.on = true; }
         st.d = dx; st.el.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; st.el.classList.toggle('yes', dx < -70); st.el.classList.toggle('nope', dx > 70);
       }, { passive: true });
       document.addEventListener('touchend', () => {
-        if (!st) return; const { d, on, down } = st; reset(); if (!on) return;
-        if (down) { if (d > 80) glCloseSheet(); } else if (Math.abs(d) > 70) gmAnswer(d < 0);
+        if (!st) return; const { d, on } = st; reset(); if (!on) return;
+        if (Math.abs(d) > 70) gmAnswer(d < 0);
       });
       document.addEventListener('touchcancel', reset);
     })();

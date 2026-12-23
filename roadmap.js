@@ -745,6 +745,7 @@ body.rm-lock { overflow:hidden; }
 .rm-back { position:absolute; inset:0; background:rgba(15,23,42,.5); border:0; }
 .rm-panel { position:relative; width:100%; max-width:34rem; max-height:min(88dvh,46rem); display:flex; flex-direction:column; background:var(--rm-card); border-radius:1.4rem 1.4rem 0 0; box-shadow:0 -8px 28px rgba(15,23,42,.22); animation:rmUp .22s ease-out; }
 @keyframes rmUp { from { transform:translateY(2.5rem); opacity:0; } to { transform:none; opacity:1; } }
+@media (max-width:767px) { .rm-panel::before { content:''; position:absolute; top:.5rem; left:50%; width:2.5rem; height:.28rem; margin-left:-1.25rem; border-radius:999px; background:var(--rm-sub); opacity:.35; } .rm-panel .rm-head { padding-top:1.35rem; } }
 @media (min-width:768px) { #rmSheet { align-items:center; padding:1rem; } .rm-panel { border-radius:1.4rem; } }
 @media (prefers-reduced-motion:reduce) { .rm-panel { animation:none; } .rm-node { transition:none; } }
 .rm-head { display:flex; justify-content:space-between; align-items:flex-start; gap:.75rem; padding:1rem 1.1rem .8rem; border-bottom:4px solid var(--c); }

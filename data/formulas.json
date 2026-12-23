@@ -4,31 +4,31 @@
   {
    "id": "phys",
    "name": "반도체 물리",
-   "icon": "⚛️",
+   "sym": "n_i",
    "desc": "캐리어와 전류의 바탕이 되는 식"
   },
   {
    "id": "dev",
    "name": "소자",
-   "icon": "🔌",
+   "sym": "V_{th}",
    "desc": "PN 접합과 MOSFET의 핵심 식"
   },
   {
    "id": "proc",
    "name": "공정",
-   "icon": "🧪",
+   "sym": "\\lambda",
    "desc": "산화와 노광에서 자주 쓰는 식"
   },
   {
    "id": "wire",
    "name": "배선·신뢰성",
-   "icon": "🧵",
+   "sym": "\\rho",
    "desc": "RC 지연과 수명 모델"
   },
   {
    "id": "adv",
    "name": "차세대",
-   "icon": "🚀",
+   "sym": "\\kappa",
    "desc": "High-k처럼 최신 기술을 읽는 식"
   }
  ],
