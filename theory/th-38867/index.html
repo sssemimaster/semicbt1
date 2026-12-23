@@ -2893,13 +2893,19 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 4. 식각 공정 (Etching) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">플라즈마 식각</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#플라즈마식각</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>플라즈마 식각</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 4. 식각 공정 (Etching) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">플라즈마 식각</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#플라즈마식각</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>플라즈마 식각</div>
+
+<p class="th-gist">이온화된 기체인 플라즈마로 막을 깎는 건식 식각이다. 미세 패턴을 수직으로 새기는 대표 방식이다.</p>
 
 <p><strong>플라즈마 식각</strong>(Plasma Etching)은 이온화된 기체인 플라즈마를 이용해 웨이퍼 위의 막을 깎아 내는 건식 식각이다. 감광막이나 하드마스크가 가린 곳은 남기고 드러난 부분만 제거해 회로 패턴을 만든다. 미세 공정에서 패턴을 수직으로 새기는 거의 모든 식각이 이 방식이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🌱 배경</span>왜 건식 식각인가</div>
 
+<p class="th-gist">약액은 옆으로도 깎아 선폭을 지키지 못한다. 전기장으로 가속된 이온은 거의 수직으로 떨어져 아래로만 깎는다.</p>
+
 <p>액체 약품으로 깎는 습식 식각은 모든 방향으로 똑같이 깎는 등방성이라, 마스크 아래쪽으로도 파고 들어가 선폭이 줄어든다. 패턴이 마이크로미터보다 작아지면서 위에서 아래로만 깎는 이방성 식각이 필요해졌고, 이를 가능하게 한 것이 이온의 방향성이다. 플라즈마 속의 이온은 웨이퍼 쪽으로 전기장에 의해 가속되어 거의 수직으로 떨어진다. 다만 이온만으로 깎으면 마스크와 아래 막도 함께 깎여 선택비가 나쁘기 때문에, 화학 반응과 이온을 함께 쓰는 방식으로 발전했다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>라디칼의 화학, 이온의 방향</div>
+
+<p class="th-gist">라디칼은 화학 반응으로 깎고, 이온은 방향을 정하며 그 반응을 돕는다. 함께 작용하면 훨씬 빨라진다.</p>
 
 <p>플라즈마 안에서는 반응 기체가 쪼개지며 두 종류의 활성종이 만들어진다. 하나는 전하가 없는 반응성 조각인 <strong>라디칼</strong>로, 웨이퍼 표면에 흡착해 막과 화학적으로 반응하고 휘발성 물질로 바꾼다. 다른 하나는 <strong>이온</strong>으로, 전기장에 가속되어 표면을 때린다. 중성인 라디칼은 방향이 정해져 있지 않아 모든 방향에서 표면에 닿고, 이온만 수직으로 닿는다.</p>
 <figure class="dg" data-dg="plasma-etch" data-cap="플라즈마에서 만들어진 이온이 가속되어 수직으로 식각하는 과정"></figure>
@@ -2914,24 +2920,36 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장비</span>이온의 개수와 에너지를 따로 정한다</div>
 
+<p class="th-gist">플라즈마를 만드는 전력과 이온을 가속하는 전력을 나누면 이온의 개수와 에너지를 따로 조절할 수 있다.</p>
+
 <p>플라즈마와 웨이퍼 사이에는 전자가 먼저 빠져나가 양전하만 남은 얇은 층인 <strong>시스</strong>가 있고, 이 층에 걸린 전압이 이온을 가속한다. 초기의 단순한 RIE 장비는 한 쌍의 전극에 RF 전력 하나만 걸어서, 플라즈마의 양과 이온의 에너지가 서로 묶여 있었다. 이를 풀기 위해 현재의 장비는 전원을 둘로 나눈다. 플라즈마를 만드는 <strong>소스 전력</strong>은 이온과 라디칼의 개수(밀도)를, 웨이퍼 쪽에 거는 <strong>바이어스 전력</strong>은 이온이 웨이퍼에 닿을 때의 에너지를 주로 정한다. ICP처럼 코일로 유도 결합해 플라즈마를 만드는 장비가 대표적이다. 바이어스 주파수가 낮으면 시스 전압을 크게 만들기 쉽지만, 너무 낮으면 이온이 RF 주기를 따라 움직여 에너지 분포가 넓은 쌍봉 모양이 된다는 것도 알려져 있다.</p>
 <div class="custom-highlight-box">[면접 팁] "라디칼의 화학 + 이온의 방향성이 합쳐질 때 속도가 크게 늘어나고 수직한 식각이 된다"를 먼저 말하고, 소스·바이어스 전력으로 이온의 개수와 에너지를 따로 조절하는 이유, 그리고 선택비와 수직성이 맞바꾸는 관계까지 이어가자.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 선택비와 수직성</span>맞바꾸는 관계</div>
 
+<p class="th-gist">이온 에너지를 높이면 수직성이 좋아지고 선택비가 나빠진다. 낮추면 그 반대이다.</p>
+
 <p>이온 에너지가 높으면 이온이 막을 직접 두들겨 물리적 식각이 늘어서 수직성이 좋아지지만, 마스크와 아래 막도 깎여 선택비가 떨어지고 손상이 커진다. 반대로 에너지가 낮으면 화학 반응이 지배하므로 선택비는 좋아지지만 방향성이 약해진다. 선택비는 주로 어떤 막과 라디칼이 반응하느냐로 정해진다. 산화막(SiO₂)은 불소계 가스, 실리콘과 폴리실리콘은 염소계나 브롬계 가스를 쓰는 것이 일반적이고, 산화막과 질화막 사이의 선택비는 하이드로플루오로카본 가스 조성으로 크게 조절할 수 있다는 보고가 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 종횡비</span>좁은 홈은 느리게 깎인다</div>
+
+<p class="th-gist">좁고 깊은 홈일수록 이온과 라디칼이 바닥에 덜 닿아 식각이 느려진다.</p>
 
 <p>패턴이 좁고 깊어지면 식각 속도가 느려지는 현상이 나타난다. 같은 시간 식각해도 넓은 패턴은 깊게, 좁은 패턴은 얕게 파이는 것이다. 이를 <strong>종횡비 의존 식각</strong>(ARDE, RIE lag)이라고 한다. 깊은 홈 바닥에는 이온과 반응 기체가 덜 도달하고, 부산물도 빠져나오기 어렵기 때문이다. 이온이 벽에 부딪혀 에너지를 잃거나 마스크와 벽에 쌓인 전하가 이온의 길을 휘게 하는 효과도 원인으로 거론된다. 어느 요인이 우세한지는 가스와 장비에 따라 다르며 아직 모델마다 해석이 갈린다. 또 패턴이 조밀한 영역과 성긴 영역의 식각 속도가 다른 로딩 효과도 이와 연관되어 있다.</p>
 <figure class="dg" data-dg="etch-arde" data-cap="종횡비에 따라 식각이 느려지는 현상"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수</span>압력, 전력, 가스</div>
 
+<p class="th-gist">압력이 낮으면 이온이 곧게 날아와 수직으로 깎인다. 가스는 식각 속도와 옆벽 보호막을 함께 정한다.</p>
+
 <p>압력이 낮을수록 이온이 다른 입자와 충돌하지 않고 곧게 날아와 수직성이 좋아지고, 높으면 이온이 흩어져 등방성이 커진다. 바이어스 전력은 이온 에너지를, 소스 전력은 플라즈마 밀도와 속도를 키운다. 온도는 화학 반응과 부산물의 휘발에 영향을 준다. 가스 조성은 식각 대상, 선택비, 측벽 보호막의 형성을 한꺼번에 정한다. 같은 가스를 오래 쓰면 챔버 벽 상태가 변해 플라즈마 조건이 달라지므로 시즈닝과 챔버 세정으로 맞춘다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 응용</span>깊은 식각, 보쉬 공정</div>
 
+<p class="th-gist">깊은 구멍은 짧게 깎고 옆벽을 덮는 일을 번갈아 되풀이해서 판다. 옆벽에 잔물결이 남는 것이 특징이다.</p>
+
 <p>실리콘에 깊고 좁은 구멍(TSV 등)을 파려면 식각과 보호를 번갈아 반복하는 <strong>보쉬 공정</strong>이 쓰인다. SF₆로 등방성 식각을 짧게 한 뒤 C₄F₈로 측벽에 폴리머 보호막을 입히고, 다음 식각 단계에서 바닥의 폴리머만 이온이 걷어 내면서 다시 아래로 파는 방식이다. 이렇게 반복하면 수직에 가까운 깊은 구멍이 얻어지지만 측벽에 주기적인 잔물결(스캘럽)이 생긴다. 가스를 연속해서 섞어 쓰는 방식도 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>실무에서 만나는 것</div>
+
+<p class="th-gist">형상 불량, 하부막 손상, 웨이퍼 안의 불균일이 주로 만나는 문제이다.</p>
 
 <ul>
 <li><strong>형상 불량</strong>: 언더컷(옆으로 파고듦)은 이온의 직진성과 측벽 보호가 부족할 때, 테이퍼(경사진 측벽)는 보호막이 지나치게 두꺼울 때 나타난다. 홈의 중간이 불룩해지는 보잉도 같은 맥락에서 해석된다.</li>
@@ -2991,7 +3009,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=63"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

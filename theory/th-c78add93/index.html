@@ -2895,9 +2895,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
       <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">NAND 플래시 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#NAND플래시구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>문턱 전압으로 저장하는 메모리</div>
 
+<p class="th-gist">게이트 아래에 전자를 가두어 문턱 전압을 바꾸고, 그 차이로 정보를 저장한다. 전원이 꺼져도 값이 남는다.</p>
+
 <p><strong>NAND 플래시</strong>는 전원이 꺼져도 데이터가 남는 비휘발성 메모리이다. 셀은 트랜지스터 하나이고, 게이트 아래에 전하를 가둘 수 있는 층이 하나 더 있다. 이 층에 전자를 가두면 같은 게이트 전압에서 트랜지스터를 켜기가 어려워진다. 문턱 전압이 올라가는 것이다. 전자가 많이 갇혀 있으면 문턱 전압이 높고 비어 있으면 낮으며, 이 차이를 0과 1로 읽는다.</p>
 <p>전하를 가두는 층에는 두 가지가 있다. <strong>플로팅 게이트</strong>는 폴리실리콘 같은 도체 조각이고, <strong>전하 트랩층</strong>은 질화막 같은 절연체이다. 평면 NAND는 플로팅 게이트를 썼고, 3D NAND는 전하 트랩이 주류이다. 어느 쪽이든 저장층 아래에는 전자가 지나갈 만큼 얇은 터널 산화막이, 위에는 전자가 제어 게이트로 빠져나가지 못하게 막는 산화막이 있어서 전자가 갇힌다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>직렬 스트링</div>
+
+<p class="th-gist">셀을 한 줄로 이어 접점을 줄였기 때문에 같은 면적에 많이 담을 수 있다. 대신 셀 하나를 골라 바로 읽기는 어렵다.</p>
 
 <p>NAND는 셀 여러 개를 직렬로 이어 한 줄(스트링)로 만든다. 줄의 양 끝에는 선택 트랜지스터가 있어서 한쪽은 비트라인에, 다른 쪽은 소스 라인에 이어 준다. 이웃한 셀은 소스와 드레인을 서로 공유하므로 셀 사이마다 금속 접점을 둘 필요가 없다. 접점이 차지하던 면적을 아낄 수 있어 같은 면적에 많은 셀을 담을 수 있다.</p>
 <p>반대로 셀을 병렬로 연결하는 NOR 플래시는 셀마다 접점이 있어 면적이 크다. 대신 원하는 셀을 직접 골라 빠르게 읽을 수 있어서 코드 저장에 쓰이고, NAND는 대용량 저장과 순차 입출력에 쓰인다.</p>
@@ -2905,6 +2909,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p>직렬 구조의 값은 읽기에서 치른다. 한 셀의 값을 알려면 같은 스트링의 다른 모든 셀을 일단 켜 줘야 하기 때문이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 프로그램과 지우기</span>터널링으로 전자를 넣고 빼기</div>
+
+<p class="th-gist">높은 전압을 걸면 전자가 얇은 산화막을 터널링해 저장층으로 들어가고, 반대로 걸면 빠져나온다.</p>
 
 <p><strong>프로그램</strong>은 선택한 셀의 제어 게이트에 높은 전압의 펄스를 주고 채널은 0 V 근처에 두는 방식이다. 전기장이 터널 산화막의 에너지 장벽을 얇게 만들어, 채널의 전자가 파울러-노르트하임(FN) 터널링으로 장벽을 넘어 저장층에 들어간다. 전압을 끄면 장벽이 원래대로 돌아와서 전자는 갇힌다.</p>
 <p><strong>지우기</strong>는 반대이다. 기판에 높은 전압을 걸고 워드라인을 0 V로 두면 저장층의 전자가 기판 쪽으로 빠져나간다. 블록에 속한 모든 셀이 같은 기판 영역을 공유하기 때문에 지우기는 셀 하나가 아니라 블록 전체에 한꺼번에 일어난다.</p>
@@ -2914,11 +2920,15 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 읽기</span>기준 전압과 패스 전압</div>
 
+<p class="th-gist">읽을 셀에는 기준 전압을, 나머지 셀에는 높은 전압을 걸어 모두 켠다. 전류가 흐르는지로 값을 판단한다.</p>
+
 <p>읽을 셀의 워드라인에는 두 상태 사이에 놓인 기준 전압을 주고, 같은 스트링의 나머지 워드라인에는 높은 패스 전압을 준다. 패스 전압은 가장 높게 프로그램된 셀의 문턱 전압보다 커서, 나머지 셀은 저장된 값과 상관없이 켜진다. 그러면 스트링에 전류가 흐르는지는 선택한 셀 하나가 결정한다. 전류가 흐르면 문턱 전압이 기준보다 낮은 셀이고, 흐르지 않으면 높은 셀이다. 전류의 유무는 비트라인에 달린 회로가 읽는다.</p>
 <p>지워진 셀의 문턱 전압은 낮고 프로그램된 셀은 높다. 일반적으로 지운 상태를 1, 프로그램한 상태를 0으로 부른다.</p>
 <div class="custom-highlight-box">[면접 팁] NAND 플래시를 설명하라고 하면 '셀(문턱 전압), 스트링(직렬), 페이지와 블록(단위), FTL(관리)'의 네 층으로 나눠 말하면 구조가 잡힌다. 지우기가 블록 단위여서 관리 소프트웨어가 필요하다는 점이 핵심이다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 페이지와 블록</span>쓰는 단위와 지우는 단위</div>
+
+<p class="th-gist">쓰기는 페이지, 지우기는 훨씬 큰 블록 단위로 한다. 그래서 덮어쓰지 못하고 다른 자리에 새로 쓴다.</p>
 
 <p>읽기와 쓰기는 같은 워드라인에 붙은 셀 묶음인 <strong>페이지</strong> 단위로 하고, 지우기는 여러 페이지로 이루어진 <strong>블록</strong> 단위로 한다. 쓰는 단위보다 지우는 단위가 훨씬 크다.</p>
 <p>한 번 쓴 페이지는 그 자리에서 덮어쓸 수 없다. 덮어쓰려면 먼저 지워야 하는데 지우기는 블록 전체에 일어나기 때문이다. 그래서 데이터를 고칠 때는 새 페이지에 쓰고 옛 페이지에는 무효 표시만 한다. 무효 페이지가 쌓이면 가비지 컬렉션이 유효한 페이지만 새 블록으로 옮기고 낡은 블록을 지운다. 블록마다 지울 수 있는 횟수가 정해져 있어서 한쪽 블록만 닳지 않도록 지우는 횟수를 고르게 나누는 웨어 레벨링도 한다. 이런 일은 SSD 안의 컨트롤러가 주소 변환 계층(FTL)에서 처리한다.</p>
@@ -2928,12 +2938,16 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 다중 비트</span>문턱 전압을 나누는 수</div>
 
+<p class="th-gist">문턱 전압을 잘게 나누면 셀 하나에 여러 비트를 담는다. 대신 느려지고 수명이 짧아진다.</p>
+
 <p>문턱 전압의 높낮이를 더 잘게 나누면 셀 하나에 여러 비트를 담을 수 있다. 한 비트를 담는 셀이 SLC, 2비트가 MLC, 3비트가 TLC, 4비트가 QLC이다. n비트를 담으려면 2의 n제곱 가지 문턱 전압 상태가 필요하고, 읽을 때는 상태 사이 경계가 되는 기준 전압이 하나 적게(TLC는 7개) 필요하다.</p>
 <p>문제는 문턱 전압을 쓸 수 있는 범위가 한정된다는 점이다. 상태가 늘어날수록 이웃 상태 사이의 간격이 좁아져 작은 전압 변화에도 값이 틀릴 수 있다. 그래서 비트 수가 많을수록 쓰기와 읽기가 느려지고 견디는 쓰기·지우기 횟수가 줄어든다.</p>
 <p>상태 사이를 정확하게 나누려고 프로그램 때는 펄스를 한 번에 끝내지 않는다. 전압을 한 단계씩 올리며 펄스를 주고 매번 읽어서 목표에 닿은 셀을 막아 가는 방식(ISPP)으로 각 상태의 분포를 좁게 만든다.</p>
 <figure class="dg" data-dg="nand-vth" data-cap="문턱 전압 분포와 읽기 기준 전압"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 신뢰성</span>시간과 사용이 만드는 오류</div>
+
+<p class="th-gist">쓰고 지울수록 산화막이 상해 전자가 샌다. 이웃 셀의 동작도 문턱 전압을 흔들어, 오류는 컨트롤러가 바로잡는다.</p>
 
 <p>플래시의 오류는 셀의 문턱 전압이 원래 자리에서 밀려나는 일이다. 원인은 몇 가지로 나뉜다.</p>
 <ul>
@@ -2998,7 +3012,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=63"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

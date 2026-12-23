@@ -2219,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "EDS 테스트 흐름", "description": "패키징은 비용과 시간이 드는 공정이다. 불량 칩을 모르고 그대로 패키징하면 그 비용이 모두 낭비된다. EDS로 불량을 미리 가려내면 양품만 패키징할 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-03", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-cc0d3a71/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "EDS 테스트 흐름"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "EDS 테스트 흐름", "description": "패키징은 비용과 시간이 드는 공정이다. 불량 칩을 모르고 그대로 패키징하면 그 비용이 모두 낭비된다. EDS로 불량을 미리 가려내면 양품만 패키징할 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-cc0d3a71/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "EDS 테스트 흐름"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2895,11 +2895,17 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
       <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">EDS 테스트 흐름</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#EDS테스트흐름</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>EDS 테스트</div>
 
+<p class="th-gist">웨이퍼를 자르기 전에 칩을 하나씩 전기로 검사해 양품과 불량으로 나누는 공정이다.</p>
+
 <p><strong>EDS</strong>(Electrical Die Sorting)는 웨이퍼 제조가 끝난 뒤, 웨이퍼 위에 만들어진 칩(다이)을 하나씩 전기적으로 검사해 <strong>양품과 불량으로 나누는 공정</strong>이다. 8대 공정에서 웨이퍼 가공(전공정)과 패키징(후공정) 사이에 있다. 이름이 비슷한 EDS(Energy Dispersive Spectroscopy, 일명 EDX)는 전자 현미경에서 원소 성분을 분석하는 재료 분석 기법으로, 이 공정과는 전혀 다르다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>EDS 테스트의 필요성</div>
 
+<p class="th-gist">불량 칩에 패키징 비용을 쓰지 않게 하고, 어느 공정에 문제가 있는지 추적할 자료를 남긴다.</p>
+
 <p>패키징은 비용과 시간이 드는 공정이다. 불량 칩을 모르고 그대로 패키징하면 그 비용이 모두 낭비된다. EDS로 불량을 미리 가려내면 양품만 패키징할 수 있다. 또한 EDS 결과는 수율의 출발점이 되어, 어떤 공정에서 문제가 생겼는지 추적하는 데 쓰인다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>EDS 테스트의 동작 원리</div>
+
+<p class="th-gist">프로브 카드의 탐침을 칩의 패드에 대고, 테스터가 신호를 넣어 출력을 판정한다.</p>
 
 <p>EDS 장비는 크게 <strong>프로버</strong>(웨이퍼를 이동시키는 장비), <strong>프로브 카드</strong>(칩의 패드에 닿는 가는 탐침이 달린 카드), <strong>테스터</strong>(신호를 넣고 측정하는 장비)로 이루어진다.</p>
 <ol>
@@ -2915,6 +2921,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">🔬 메커니즘</span>EDS 테스트의 세부 흐름</div>
 
+<p class="th-gist">기본 전기 특성, 실제 동작과 속도 순서로 검사한다. 메모리는 불량 셀을 여분 셀로 바꿔 살린다.</p>
+
 <p>일반적인 EDS 흐름은 다음과 같다.</p>
 <ol>
 <li><strong>DC(직류) 테스트</strong>: 단락·개방, <button type="button" class="th-term" data-def="꺼져 있어야 할 소자에서 의도하지 않게 새어 흐르는 전류이다.">누설 전류</button>, 동작 전압 같은 기본 전기적 특성을 확인한다.</li>
@@ -2924,6 +2932,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </ol>
 <p>필요하면 웨이퍼 상태에서 번인(가혹 조건 시험)을 먼저 해서 초기에 고장 나는 칩을 걸러내기도 한다. 시험 온도는 상온뿐 아니라 고온·저온으로 바꾸어 칩의 동작 여유를 확인한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>EDS 테스트의 변수와 결과</div>
+
+<p class="th-gist">탐침 상태, 온도, 검사 항목, 판정 기준이 결과를 바꾼다.</p>
 
 <div class="table-wrap"><table>
 <thead>
@@ -2955,6 +2965,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">🗂️ 분류</span>EDS 테스트의 구분</div>
 
+<p class="th-gist">검사 종류, 제품 종류, 시험 온도에 따라 나뉜다.</p>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -2979,6 +2991,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </table></div>
 <div class="custom-badge-heading"><span class="custom-badge">⚖️ 장단점</span>EDS 테스트의 장단점 및 한계</div>
 
+<p class="th-gist">불량을 일찍 걸러 비용을 아끼지만, 패키징 중에 생기는 불량은 찾지 못한다.</p>
+
 <p><strong>장점</strong>:
 - <strong>조기 선별</strong>: 불량 칩을 패키징 전에 걸러 패키징 비용을 아낀다.
 - <strong>공정 피드백</strong>: 웨이퍼 맵의 불량 분포로 원인 공정을 추적한다.
@@ -2988,6 +3002,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 - <strong>접촉 문제</strong>: 탐침 접촉 상태에 따라 판정이 흔들릴 수 있다.
 - <strong>시험 시간과 장비 비용</strong>: 칩 수가 많고 항목이 늘면 비용이 커진다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>EDS 테스트에서 겪는 문제와 해결 방향</div>
+
+<p class="th-gist">자주 겪는 문제는 탐침 접촉 불량으로 인한 오판정, 불량 원인 추적, 검사 비용이다.</p>
 
 <ol>
 <li><strong>접촉 불량으로 인한 오판정</strong>:
@@ -3054,7 +3070,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=63"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

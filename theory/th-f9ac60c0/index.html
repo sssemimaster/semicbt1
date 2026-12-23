@@ -2219,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SRAM 셀 구조", "description": "스마트폰이나 컴퓨터가 순간적인 작업을 빠르게 수행하지 못한다면 사용자는 큰 불편을 겪게 된다. SRAM(Static Random Access Memory)은 이러한 문제를 해결하는 데 중요한 역할을 한다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-11-17", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f9ac60c0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "SRAM 셀 구조"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SRAM 셀 구조", "description": "스마트폰이나 컴퓨터가 순간적인 작업을 빠르게 수행하지 못한다면 사용자는 큰 불편을 겪게 된다. SRAM(Static Random Access Memory)은 이러한 문제를 해결하는 데 중요한 역할을 한다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f9ac60c0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "SRAM 셀 구조"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2893,24 +2893,36 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">SRAM 셀 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#SRAM셀구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>SRAM의 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">SRAM 셀 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#SRAM셀구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>SRAM의 필요성</div>
+
+<p class="th-gist">DRAM보다 크고 비싸지만 훨씬 빠르다. 그래서 CPU 캐시처럼 속도가 중요한 곳에 쓴다.</p>
 
 <p>스마트폰이나 컴퓨터가 순간적인 작업을 빠르게 수행하지 못한다면 사용자는 큰 불편을 겪게 된다. <strong>SRAM</strong>(Static Random Access Memory)은 이러한 문제를 해결하는 데 중요한 역할을 한다. 휘발성 메모리인 SRAM은 전원이 공급되는 동안 데이터를 유지하고, 빠른 데이터 접근 속도를 제공한다. 따라서 중앙처리장치(CPU)나 그래픽처리장치(GPU)의 캐시 메모리로 주로 사용된다. DRAM과 비교해 셀 면적이 크고 비트당 가격이 비싸지만, 속도가 빠르고 리프레시가 필요 없다는 점에서 특정 용도에 적합하다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>SRAM의 정의</div>
 
+<p class="th-gist">전원이 켜져 있는 동안 리프레시 없이 값을 유지하는 메모리이다.</p>
+
 <p>SRAM은 전원이 켜져 있는 동안 데이터를 유지하는 메모리 종류이다. 'Static'이라는 이름은 데이터가 유지되는 동안 재충전이 필요 없다는 점에서 유래한다. 이는 DRAM이 주기적으로 재충전해야 하는 것과 대조적이다. SRAM은 전원이 차단되면 데이터를 잃게 되는 휘발성 메모리로, 비휘발성 메모리와는 다르다. 특히 SRAM은 빠른 읽기와 쓰기 속도로 인해 CPU 캐시와 같은 고속 메모리 응용에 적합하다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>기본 구조</div>
 
+<p class="th-gist">인버터 두 개를 맞물려 값을 붙잡고, 트랜지스터 두 개로 드나드는 문을 만든다. 셀 하나에 트랜지스터가 6개 든다.</p>
+
 <p>SRAM 셀은 일반적으로 여섯 개의 트랜지스터로 구성된다. 이 구조는 두 개의 상호 연결된 인버터와 두 개의 액세스 트랜지스터로 이루어진다. 인버터는 데이터를 저장하는 역할을 하며, 액세스 트랜지스터는 외부 회로와의 연결을 담당한다. 이러한 구조 덕분에 SRAM은 빠른 읽기/쓰기 속도와 높은 신뢰성을 제공한다. DRAM과 달리, SRAM은 리프레시 동작이 필요하지 않지만, 더 많은 트랜지스터를 사용하기 때문에 칩 면적이 커진다. </p>
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 동작 원리</span>SRAM의 동작 방식</div>
+
+<p class="th-gist">맞물린 인버터가 서로의 값을 붙들어 0이나 1을 유지한다. 워드라인을 켜면 그 값을 읽거나 새로 쓴다.</p>
 
 <p>SRAM은 플립플롭(flip-flop) 구조로 데이터를 저장한다. 이 구조는 6개의 트랜지스터로 이루어져 있으며, 두 개의 인버터가 서로 연결되어 안정적인 상태를 만든다. 이 상태는 전원이 공급되는 한 유지된다. SRAM의 <strong>읽기</strong>와 <strong>쓰기</strong> 과정은 워드 라인과 비트 라인의 제어로 이루어진다. 워드 라인은 특정 셀을 선택하며, 비트 라인은 데이터를 주고받는 경로를 제공한다. 읽기 시에는 셀의 저장 상태를 감지하고, 쓰기 시에는 새로운 데이터를 셀에 저장한다.</p>
 <figure class="dg" data-dg="sram-6t" data-cap="6T 셀의 구조와 유지·읽기·쓰기에서 노드 전압이 바뀌는 모습"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>SRAM 성능 측정</div>
 
+<p class="th-gist">읽고 쓰는 데 걸리는 시간과, 대기 중과 동작 중에 쓰는 전력으로 평가한다.</p>
+
 <p>SRAM의 성능을 평가할 때 중요한 두 가지 지표는 <strong>액세스 시간</strong>과 <strong>전력 소모</strong>이다. 액세스 시간은 데이터 읽기와 쓰기에 걸리는 시간이며, 클럭 주파수와 직접적으로 관련된다. 전력 소모는 주로 스탠바이 전력과 동작 전력으로 나뉜다. 스탠바이 전력은 데이터 유지에 필요한 전력이며, 동작 전력은 실제로 데이터를 읽고 쓰는 동안 소모되는 전력이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>SRAM 성능에 영향을 미치는 변수</div>
+
+<p class="th-gist">트랜지스터의 크기, 공정 기술, 온도가 성능을 좌우한다. 온도가 오르면 느려지고 누설이 늘어난다.</p>
 
 <p>SRAM의 성능은 여러 변수에 의해 영향을 받는다. 주요 변수로는 <strong>트랜지스터의 크기</strong>, <strong>공정 기술</strong>, <strong>온도</strong> 등이 있다. 트랜지스터 크기는 셀의 밀도와 직접적으로 관련되며, 크기가 작아질수록 동일한 면적에 더 많은 셀을 배치할 수 있다. 공정 기술은 트랜지스터의 성능을 좌우하며, 최신 공정일수록 더 빠르고 전력 효율이 높은 SRAM을 만들 수 있다. 온도는 전자 <button type="button" class="th-term" data-def="전기장이 걸렸을 때 전자나 정공이 얼마나 빠르게 움직이는지를 나타내는 값이다.">이동도</button>에 영향을 미쳐, 온도가 높아지면 성능이 저하될 수 있다.</p>
 <div class="table-wrap"><table>
@@ -2948,8 +2960,12 @@ $$</p>
 
 <div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>SRAM의 전력 소모와 크기 문제</div>
 
+<p class="th-gist">셀이 커서 칩 면적을 많이 차지하고, 대기 중에도 전력을 쓴다.</p>
+
 <p>SRAM은 고속이며 데이터 보존이 가능한 메모리지만, <strong>전력 소모</strong>와 <strong>크기</strong>가 실무에서 문제로 자주 언급된다. 특히 모바일 기기나 IoT 장치에서는 전력 소모가 중요한 요소다. SRAM은 대기 전력($P_{static}$)이 발생하기 때문에 전력 효율을 높이려면 설계 단계에서 이를 줄이는 방법이 필요하다. 또, 트랜지스터의 크기가 SRAM 셀의 크기를 결정하므로, 공정 기술이 발전함에 따라 셀 크기를 줄이는 것이 중요하다. 작은 크기의 SRAM은 더 높은 집적도를 제공하지만, 제조 공정이 정밀해야 한다는 도전 과제를 동반한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>SRAM 성능 향상의 방향</div>
+
+<p class="th-gist">공정을 미세화해 셀을 줄이고, 설계를 최적화해 전력을 낮춘다.</p>
 
 <p>SRAM의 성능을 향상시키기 위해 <strong>공정 기술</strong>과 <strong>설계 최적화</strong>가 중요하다. 공정 기술이 발전함에 따라 트랜지스터 크기를 줄여 더 작은 셀을 만들 수 있다. 이는 집적도를 높이고 전력 소모를 줄이는 데 기여한다. 설계 측면에서는 전력 소모를 줄이기 위해 대기 전력을 최소화하는 회로 설계가 필요하다. 예를 들어, 전원 공급이 필요 없는 부분을 차단하는 방법이 있다. <strong>온도</strong> 역시 성능에 영향을 미치므로, 온도 변화에 강한 설계를 고려해야 한다. </p>
 <div class="custom-highlight-box">[면접 팁] 6T SRAM 셀이 교차 결합된 인버터 2개와 액세스 트랜지스터 2개로 이뤄졌다는 구조를 먼저 말한다. DRAM과 비교해 빠르지만 셀이 크고 비싸서 캐시에 쓰고, 대용량에는 DRAM을 쓴다는 결론으로 마무리한다.</div>
@@ -3006,7 +3022,7 @@ $$</p>
   </nav>
 
 
-  <script src="../../site.js?v=63"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -2895,15 +2895,21 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
       <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">DRAM 동작 원리</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#DRAM동작원리</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>1T1C 셀</div>
 
+<p class="th-gist">트랜지스터 하나와 커패시터 하나에 1비트를 담는다. 전하가 조금씩 새기 때문에 주기적으로 다시 써야 한다.</p>
+
 <p><strong>DRAM</strong>(Dynamic Random Access Memory)의 셀은 트랜지스터 하나와 커패시터 하나(1T1C)로 이루어진다. 커패시터에 전하가 채워져 있으면 1, 비어 있으면 0으로 읽는다. 구조가 단순해서 셀 하나가 차지하는 면적이 작고, 같은 면적에 많은 비트를 담을 수 있다. 컴퓨터의 주기억장치가 DRAM인 것도 이 때문이다.</p>
 <p>트랜지스터는 커패시터를 데이터 선에 이었다 끊는 스위치이다. 스위치가 꺼져 있는 동안 커패시터는 전하를 가두지만 완벽하게 막지는 못해서, 전하는 시간이 지나며 조금씩 샌다. 그래서 값이 사라지기 전에 주기적으로 다시 써 넣어야 하고, 이름의 '다이내믹'도 여기서 왔다.</p>
 <figure class="dg" data-dg="dram-cell" data-cap="1T1C 셀의 쓰기와 읽기"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 배열</span>워드라인과 비트라인</div>
 
+<p class="th-gist">셀은 행(워드라인)과 열(비트라인)이 만나는 자리에 있다. 한 행을 열면 그 행 전체를 한꺼번에 읽는다.</p>
+
 <p>셀은 격자 모양으로 배열된다. 같은 행의 트랜지스터 게이트는 하나의 <strong>워드라인</strong>에 묶이고, 같은 열의 셀은 하나의 <strong>비트라인</strong>에 이어진다. 워드라인에 전압을 주면 그 행의 모든 셀이 동시에 각자의 비트라인과 연결된다.</p>
 <p>한 행이 열리면 비트라인마다 달린 센스 앰프가 그 행 전체의 값을 한꺼번에 붙잡아 둔다. 이 한 행 분량의 데이터가 외부로 나가는 단위이다. 그래서 DRAM에 접근할 때는 행을 여는 단계, 열린 행에서 필요한 열을 읽고 쓰는 단계, 행을 닫는 단계를 차례로 거친다. 같은 행 안의 데이터를 연달아 읽으면 빠르고, 행을 바꿀 때마다 시간이 더 드는 까닭이 여기에 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 읽기</span>전하 공유와 센스 앰프</div>
+
+<p class="th-gist">셀의 전하를 비트라인에 풀어 생긴 작은 전압 차이를 센스 앰프가 키워 읽는다. 읽으면 값이 사라지므로 다시 써 넣는다.</p>
 
 <p>DRAM의 읽기는 순서가 정해져 있다.</p>
 <ol>
@@ -2923,6 +2929,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 커패시터</span>셀 용량의 확보</div>
 
+<p class="th-gist">셀이 작아져도 용량은 지켜야 한다. 그래서 커패시터를 높이 세우고 유전율이 높은 재료를 쓴다.</p>
+
 <p>읽기 신호의 크기는 셀 커패시터의 용량에 비례한다. 셀이 작아져도 용량을 일정 수준 이상 지켜야 하는 이유이다. 용량이 작아지면 센스 앰프가 구분할 신호가 줄고, 같은 누설에도 값이 더 빨리 사라진다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="특허 문헌에서는 DRAM 셀 커패시터 용량을 대략 10~25 fF(펨토패럿) 수준으로 서술한다. 세대에 따라 값은 조금씩 다르다.">셀 용량의 크기</button></p>
 <p>커패시터의 용량은 전극의 면적과 유전체의 유전율에 비례하고 유전체의 두께에 반비례한다. 그래서 면적이 줄어드는 만큼 세 방향에서 보충해 왔다. 전극을 입체로 키우고, 유전체를 얇게 만들고, 유전율이 높은 물질을 쓰는 것이다.</p>
@@ -2933,6 +2941,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="특허 문헌에서는 원통형 커패시터의 종횡비를 보통 20~30, 높이를 약 1.5~2 μm 수준으로 서술하고, 높아질수록 기계적으로 약해지는 점을 문제로 든다.">원통 커패시터의 치수</button></p>
 <p>유전체는 얇아지면 전자가 직접 통과해 새므로 두께만 줄일 수는 없다. 그래서 전극 사이에 유전율이 높은 산화물 박막을 넣은 금속-절연체-금속(MIM) 구조를 쓴다. 특허 문헌에서는 DRAM 커패시터 유전체의 유전율이 40보다 큰 것이 바람직하다고 서술한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 누설</span>전하가 새는 길</div>
+
+<p class="th-gist">전하는 주로 트랜지스터의 접합과 채널로 샌다. 온도가 오르면 빨라져 더 자주 다시 써야 한다.</p>
 
 <p>저장된 전하는 여러 길로 샌다. 가장 큰 몫은 커패시터에 이어진 트랜지스터의 접합 쪽이다. 트랜지스터가 꺼져 있어도 접합 부근에서 전하가 기판으로 빠지고, 채널로도 조금씩 흐른다(서브스레숄드 누설). 게이트와 접합이 겹친 곳에서는 전기장이 세서 전자가 밴드 사이를 터널링해 빠지는 GIDL이 생긴다. 커패시터 유전체를 직접 통과하는 누설도 있다.</p>
 <p>셀 트랜지스터는 채널 길이를 확보하려고 게이트를 실리콘 안으로 파묻는 구조(리세스 채널, 매몰 워드라인)로 발전했다. 이 구조에서도 드레인 쪽의 GIDL이 대기 중 전하 손실의 주된 원인으로 꼽힌다.</p>
@@ -2945,12 +2955,16 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 셀 면적</span>6F²와 그 다음</div>
 
+<p class="th-gist">셀의 면적은 8F²에서 6F²로 줄었고, 다음 단계로 트랜지스터를 수직으로 세우는 4F²가 추진된다.</p>
+
 <p>DRAM 셀 면적은 최소 선폭 F의 제곱을 단위로 센다. 과거에는 셀 하나가 8F²였고, 지금은 6F² 구조가 10년 넘게 쓰이고 있다. 6F²로 줄이려면 비트라인의 배치도 바꿔야 했다. 이웃한 두 비트라인이 한 쌍으로 센스 앰프에 들어가는 접힌 구조는 두 선이 같은 잡음을 받아 상쇄되므로 잡음에 강하지만 셀을 촘촘히 놓기 어렵다. 열린 구조는 촘촘하게 놓을 수 있지만 잡음 대책이 더 필요하다.</p>
 <p>6F² 다음 단계는 4F²이다. 셀의 면적을 3분의 1 줄일 수 있지만 트랜지스터를 수직으로 세워야 한다. 삼성과 SK하이닉스는 수직 채널 또는 수직 게이트 구조로 4F²를 추진하고, 마이크론은 이득 대비 복잡도와 비용이 크다며 건너뛰겠다고 알려졌다. 이 뒤에는 3D NAND처럼 셀을 층층이 쌓는 3D DRAM이 연구 단계에서 논의된다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="6F²는 가로 3F, 세로 2F를 차지하는 배치이다. 4F²는 6F²보다 면적이 약 33% 작다. 다만 면적이 줄어도 커패시터와 센스 앰프가 따라가야 의미가 있다.">세대별 셀 면적</button></p>
 <div class="custom-highlight-box">[실무 코멘트] 현장에서 DRAM 성능을 말할 때는 용량과 속도 못지않게 리텐션과 신뢰성이 중요하다. 셀이 작아질수록 용량과 누설이 함께 나빠져서 공정 개발의 대부분이 이 두 가지를 지키는 데 쓰인다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 오류</span>로우 해머</div>
+
+<p class="th-gist">한 행을 반복해서 열고 닫으면 이웃 행의 값이 뒤집힐 수 있다. 셀이 가까울수록 쉽게 일어난다.</p>
 
 <p>같은 행을 짧은 시간에 반복해서 열고 닫으면 이웃한 행의 셀 값이 뒤집히는 현상이 보고되었다. 행을 열 때마다 워드라인 전압이 흔들리며 이웃 셀의 전하가 조금씩 빠지기 때문으로 설명된다. 셀이 가까워질수록 쉽게 일어나서, 초기 연구에서는 시험한 DRAM 칩의 대부분에서 재현되었다. 이를 이용해 메모리 보호를 우회하는 공격도 시연되었고, 최근 DRAM 규격에는 이를 막는 갱신 기능이 들어간다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
@@ -3006,7 +3020,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=63"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

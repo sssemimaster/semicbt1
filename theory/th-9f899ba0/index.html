@@ -2893,7 +2893,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">RC 지연</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#RC지연</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 개념</span>RC 지연</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">RC 지연</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#RC지연</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 개념</span>RC 지연</div>
+
+<p class="th-gist">배선의 저항과 정전용량 때문에 신호가 늦게 도착하는 현상이다. 미세화할수록 트랜지스터보다 배선이 속도를 좌우한다.</p>
 
 <p>배선도 전선이어서 저항(R)이 있고, 이웃한 도체와 마주 보면서 정전용량(C)이 생긴다. 신호가 배선을 지나가려면 저항을 거쳐 이 정전용량을 충전해야 하므로 시간이 걸린다. 이렇게 배선의 저항과 정전용량 때문에 신호가 늦어지는 현상이 <strong>RC 지연</strong>이다.</p>
 <p>미세화가 진행되면 트랜지스터는 더 작고 빨라지지만 배선은 그렇지 않다. 배선이 가늘어지고 서로 가까워져 저항과 정전용량이 함께 커지기 때문이다. 1995년 인텔의 Mark Bohr는 배선 간격을 줄이면 집적도는 좋아지지만 RC 지연은 나빠진다고 지적했고, 첨단 공정에서는 배선 지연이 전체 속도를 좌우하게 되었다. 칩 안 짧은 국소 배선은 길이도 함께 줄어 지연이 크게 늘지 않지만, 칩을 가로지르는 긴 배선은 길이가 줄지 않아 문제가 더 심해진다.</p>
@@ -2905,17 +2907,23 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 원인</span>저항과 정전용량</div>
 
+<p class="th-gist">저항은 배선이 가늘고 길수록, 정전용량은 배선 사이가 좁고 절연막의 유전율이 클수록 커진다.</p>
+
 <p><strong>저항</strong>은 배선의 단면적이 작을수록, 길이가 길수록, 재료의 비저항이 클수록 커진다. 선폭과 두께가 줄면 같은 전류가 훨씬 좁은 길을 지나게 되므로 저항이 빠르게 올라간다.</p>
 <p><strong>정전용량</strong>은 서로 마주 보는 도체의 면적이 클수록, 간격이 좁을수록, 사이 절연막의 유전율이 클수록 커진다. 한 배선이 감당하는 정전용량은 같은 층의 옆 배선과의 용량, 위층·아래층 배선과의 용량이 모두 더해진 값이다. 배선이 촘촘하고 높이가 높을수록 옆 배선과의 용량이 큰 비중을 차지한다.</p>
 <figure class="dg" data-dg="rc-wire" data-cap="배선 사이의 정전용량이 생기는 곳과 간격의 영향"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 길이</span>길이의 제곱에 비례하는 지연</div>
 
+<p class="th-gist">지연은 배선 길이의 제곱에 비례한다. 긴 배선은 중간에 리피터를 넣어 나눈다.</p>
+
 <p>저항과 정전용량이 모두 배선 길이에 비례하므로 둘의 곱인 지연은 길이의 제곱에 비례한다. 길이가 두 배가 되면 지연은 약 네 배가 된다. 그래서 긴 배선이 문제가 된다.</p>
 <p>긴 배선은 중간에 리피터(버퍼)를 넣어 짧은 구간으로 나누면 지연이 길이에 거의 비례하는 정도로 줄어든다. 리피터도 지연과 면적, 전력을 쓰기 때문에 배선이 짧을 때는 넣지 않는 편이 낫다. 구간 길이와 리피터 크기는 지연이 최소가 되도록 최적화한다.</p>
 <figure class="dg" data-dg="rc-length" data-cap="배선 길이와 지연, 리피터의 효과"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 미세화</span>배선이 가늘어질 때 저항이 더 커지는 이유</div>
+
+<p class="th-gist">선폭이 줄면 배리어가 차지하는 비율이 커지고 전자가 표면에 자주 부딪힌다. 그래서 저항이 단면적이 준 것보다 더 커진다.</p>
 
 <p>배선이 가늘어질 때의 저항 증가는 단면적이 줄어드는 것만으로 설명되지 않는다. 두 가지가 더해진다.</p>
 <p>첫째, <strong>배리어가 차지하는 비율</strong>이 커진다. 배리어는 구리 확산을 막을 수 있어야 해서 선폭만큼 얇게 줄이기 어렵다. 선폭이 좁아지면 같은 두께의 배리어가 단면에서 차지하는 비율이 커져 전류가 지나는 구리의 단면이 줄어든다.</p>
@@ -2928,10 +2936,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>배선 높이를 키우면 단면적이 늘어 저항이 줄지만 옆 배선과 마주 보는 면적도 커져 정전용량이 늘어난다. Bohr의 분석에서는 높이와 폭의 비(종횡비)를 키우는 효과가 약 2 근처에서 한계에 이른다고 했다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>RC 지연의 평가</div>
 
+<p class="th-gist">배선 저항은 4단자 방식으로, 정전용량은 C-V로 재고, 링 오실레이터로 실제 지연을 확인한다.</p>
+
 <p>저항과 정전용량을 따로 재고 실제 지연을 확인한다. 배선 저항은 테스트용 배선 패턴에 전류를 흘려 4단자(켈빈) 방식으로 재고, 배선 사이의 정전용량은 LCR 미터나 C-V 측정으로 구한다. 배선이 포함된 링 오실레이터의 발진 주파수를 재면 실제 신호 지연을 직접 볼 수 있다.</p>
 <div class="custom-highlight-box">[실무 코멘트] 테스트 구조와 실제 회로는 배선 길이와 주변 환경이 다르므로, 측정값을 그대로 쓰지 말고 실제 회로에 맞게 해석해야 한다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 해결</span>저항과 정전용량을 나누어 줄이기</div>
+
+<p class="th-gist">저항은 구리와 얇은 배리어로, 정전용량은 low-k와 에어갭으로 줄인다.</p>
 
 <ul>
 <li><strong>저항(R)을 줄이는 방법</strong>: 알루미늄 대신 구리를 쓴다. 배리어를 가능한 한 얇게 만들고 비아 바닥의 배리어도 줄인다. 아주 좁은 배선에서는 코발트나 루테늄 같은 대체 금속을 쓴다.</li>
@@ -2992,7 +3004,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=63"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

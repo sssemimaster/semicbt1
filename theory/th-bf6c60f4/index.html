@@ -2893,12 +2893,16 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 4. 식각 공정 (Etching) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">건식 식각</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#건식식각</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>건식 식각</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 4. 식각 공정 (Etching) <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">건식 식각</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#건식식각</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>건식 식각</div>
+
+<p class="th-gist">약액 대신 플라즈마로 막을 깎는 방식이다. 수직으로 깎을 수 있어 미세 패턴의 식각을 거의 도맡는다.</p>
 
 <p><strong>건식 식각</strong>은 액체 약품 대신 진공 챔버 안의 가스를 플라즈마로 만들어 막을 깎는 방식이다. 챔버에 반응 가스를 넣고 고주파(RF) 전력을 걸면 가스가 전자, 이온, 중성 입자가 섞인 플라즈마가 된다. 이 플라즈마 속에는 반응성이 큰 <strong>라디칼</strong>(전기적으로 중성인 활성 입자)과, 전기장에 가속되어 웨이퍼로 날아가는 <strong>이온</strong>이 함께 들어 있다. 건식 식각은 이 두 가지가 협력해서 마스크가 열어 둔 곳만 아래로 깎아 내려가는 공정이다. 패턴이 미세해질수록 약품이 옆으로 퍼져 깎는 습식 식각으로는 폭을 지킬 수 없어서, 현재 미세 패턴의 식각은 거의 건식이 맡는다.</p>
 <figure class="dg" data-dg="etch-profile" data-cap="식각 방식에 따라 달라지는 단면 모양"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 구성</span>화학과 물리의 비율</div>
+
+<p class="th-gist">라디칼의 화학 반응은 선택비를, 이온의 충돌은 수직성을 만든다. RIE는 두 가지를 함께 쓴다.</p>
 
 <p>건식 식각은 화학적 작용과 물리적 작용의 비율에 따라 성격이 달라진다.</p>
 <ul>
@@ -2912,6 +2916,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>이온과 라디칼의 협력</div>
 
+<p class="th-gist">이온이 때린 바닥에서만 라디칼의 반응이 빨라진다. 옆벽은 보호막이 남아 깎이지 않는다.</p>
+
 <p>RIE가 가능한 이유는 두 작용을 합쳤을 때 효과가 단순한 합보다 커지기 때문이다. 라디칼만 있을 때는 반응이 느리고 사방으로 일어나며, 이온만 있을 때는 선택비가 낮다. 그런데 이온이 표면을 때리면 표면의 결합이 끊어져 라디칼이 붙을 반응 자리가 생기고, 반응 생성물이 떨어져 나가는 것도 쉬워진다. 그래서 이온이 때리는 바닥에서만 화학 반응이 빨라지고, 이온이 거의 닿지 않는 옆벽에서는 반응이 느리다. 이것이 수직 단면이 만들어지는 가장 기본적인 이유이다.</p>
 <figure class="dg" data-dg="etch-synergy" data-cap="이온이 화학 반응을 도와 깎는 원리"></figure>
 
@@ -2919,6 +2925,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="dry-wall" data-cap="옆벽 보호막이 옆으로 깎이는 것을 막는다"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 가스</span>휘발성 생성물이 있어야 깎인다</div>
+
+<p class="th-gist">반응 생성물이 기체로 날아가야 막이 깎인다. 그래서 막의 종류마다 쓰는 가스가 정해져 있다.</p>
 
 <p>화학적 식각이 성립하려면 반응 생성물이 기체가 되어 빠져나가야 한다. 생성물이 휘발하지 않으면 표면에 남아 식각을 막는다. 그래서 막의 종류마다 쓰는 가스가 다르다.</p>
 <ul>
@@ -2928,6 +2936,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </ul>
 <p>가스를 섞는 비율도 단면과 선택비를 조절하는 수단이다. 예를 들어 불소 공급이 많은 가스와 폴리머를 만드는 가스의 비율을 바꾸면 옆벽 보호막이 두꺼워지거나 얇아져 단면 기울기가 달라진다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 장비</span>소스와 바이어스를 따로 조절하기</div>
+
+<p class="th-gist">소스 전력은 플라즈마의 양을, 바이어스 전력은 이온의 에너지를, 압력은 이온의 직진성을 정한다.</p>
 
 <p>식각 챔버는 플라즈마를 만드는 전력과 이온을 가속하는 전력을 따로 조절하도록 만들어져 있다.</p>
 <ul>
@@ -2946,6 +2956,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>식각에서 생기는 이상 단면과 불균일</div>
 
+<p class="th-gist">보호막과 이온의 균형이 깨지면 단면이 휘거나 좁아지고, 패턴의 밀도와 깊이에 따라 속도가 달라진다.</p>
+
 <ul>
 <li><strong>언더컷과 테이퍼</strong>: 화학적 작용이 너무 크거나 보호막이 모자라면 마스크 밑이 파인다. 보호막이 너무 두꺼우면 홈이 좁아진다.</li>
 <li><strong>보잉</strong>: 깊은 홈에서 옆벽 가운데가 불룩해지는 현상이다. 이온이 옆벽에 비스듬히 부딪히거나 보호막이 위쪽에서 부족하면 생긴다.</li>
@@ -2959,6 +2971,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-highlight-box">[면접 팁] 건식 식각의 장점을 이온의 방향성 덕분에 수직하고 미세한 패턴이 가능하다는 한 문장으로 말하고, 곧바로 그 대가로 선택비와 수직성이 맞바뀌는 것, 로딩 효과와 ARDE 같은 문제를 이어서 말하면 이해도가 드러난다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 제어</span>종점 검출과 개선</div>
+
+<p class="th-gist">플라즈마의 빛으로 식각이 끝나는 시점을 읽고, 마지막 단계에서 선택비가 높은 조건으로 바꾼다.</p>
 
 <ul>
 <li><strong>종점 검출</strong>: 식각이 끝나는 시점을 플라즈마의 발광에서 읽는다. 식각 중인 막이 있는 동안에는 그 생성물의 발광이 나타나고, 막이 다 깎이면 그 발광이 줄어든다. 알루미늄 식각에서는 염화알루미늄에서 나오는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 특허가 알루미늄 식각의 종점을 염화알루미늄(AlCl₃)의 370 nm 발광으로 검출한다고 서술한다. 막과 가스에 따라 보는 파장이 다르다.">370 nm 부근</button>의 빛을 본다. 종점 신호를 쓰면 과식각 시간을 줄일 수 있다.</li>
@@ -3017,7 +3031,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=63"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

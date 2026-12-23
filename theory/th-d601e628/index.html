@@ -2895,8 +2895,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
       <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">해상도와 초점 심도</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#해상도와초점심도</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>해상도와 초점 심도</div>
 
+<p class="th-gist">해상도는 얼마나 작은 패턴을 찍는지, 초점 심도는 높이가 어긋나도 찍히는 범위이다. 한쪽이 좋아지면 다른 쪽이 나빠진다.</p>
+
 <p>노광 장비의 성능은 크게 두 가지로 나뉜다. 얼마나 작은 패턴까지 선명하게 그릴 수 있는가가 <strong>해상도</strong>이고, 웨이퍼의 높이가 조금 어긋나도 패턴이 제대로 찍히는 범위가 얼마나 넓은가가 <strong>초점 심도</strong>(DOF)이다. 이 두 성능은 같은 원인에서 나오지만 서로 반대로 움직이기 때문에, 리소그래피의 역사는 둘 사이의 균형을 어떻게 맞출지의 역사라고 할 수 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>빛은 왜 한계가 있는가</div>
+
+<p class="th-gist">렌즈가 회절된 빛을 충분히 모아야 상이 맺힌다. 해상도는 파장이 짧을수록, NA가 클수록, k₁이 작을수록 좋아진다.</p>
 
 <p>마스크의 패턴이 미세하면 빛이 마스크를 지날 때 직진하지 않고 퍼지는 회절이 일어난다. 선과 간격이 반복되는 패턴은 빛을 몇 개의 방향(차수)으로 나누어 보내고, 렌즈가 그중 일부만 모아야 웨이퍼에 줄무늬 상이 맺힌다. 패턴이 미세할수록 회절각이 커져서 렌즈 바깥으로 벗어나는 빛이 늘어나고, 렌즈가 충분히 모으지 못하면 상이 흐려지거나 아예 맺히지 않는다. 결국 해상도는 렌즈가 얼마나 넓은 각도의 빛을 모을 수 있는가에 달려 있고, 이 능력을 나타내는 값이 <strong>개구수</strong>(NA)이다. 렌즈에 들어오는 빛의 최대 각도의 사인(sin)에 렌즈와 웨이퍼 사이 매질의 굴절률을 곱한 값으로, 렌즈가 클수록 커진다.</p>
 <p>이를 정리한 것이 <strong>레일리 기준</strong>이다. 해상할 수 있는 가장 작은 반피치(선과 간격 한 쌍 길이의 절반)는 파장에 비례하고 NA에 반비례한다. 따라서 해상도를 높이는 길은 크게 세 가지, 파장을 줄이거나 NA를 키우거나 공정 계수를 낮추는 것이다.</p>
@@ -2906,10 +2910,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 계수</span>k₁이 말해 주는 것</div>
 
+<p class="th-gist">k₁은 같은 장비로 얼마나 작게 찍어 내는지를 나타내는 공정 계수이다. 이론적 하한은 0.25이다.</p>
+
 <p>식에서 파장과 NA는 장비가 정하지만 k₁은 공정이 정한다. k₁은 "같은 장비로 얼마나 잘 뽑아내는가"를 나타내는 계수로 작을수록 좋다. 한 번의 노광으로 만들 수 있는 이론적 하한은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 번 노광으로 선과 간격을 해상하는 k₁의 이론적 한계가 0.25라고 ASML 설명과 여러 특허 문서가 서술한다.">약 0.25</button>이고, 실제 양산에서는 이보다 위에서 여유를 두고 쓴다. 한 ArF 액침 스캐너의 실험에서는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="PMC9696816 연구가 ArF 액침 스캐너에서 측정한 k₁ ≈ 0.288, k₂ ≈ 0.745이다. 조건에 따라 달라지는 값이다.">k₁ 약 0.29</button> 정도가 얻어진 보고가 있다. 조명을 바꾸고 마스크를 고치는 해상도 향상 기술은 모두 이 k₁을 낮추는 일이다. 예를 들어 파장 193 nm, NA 1.35에 k₁ 0.3을 넣으면 반피치가 약 43 nm로 나온다.</p>
 <div class="custom-highlight-box">[면접 팁] 레일리 식을 쓰되 각 항이 무엇을 바꾸는 것인지로 설명하면 좋다. 파장 감소는 광원, NA 증가는 액침과 High-NA, k₁ 감소는 조명·마스크 기술이고, 각각이 초점 심도에 미치는 대가를 함께 말한다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ NA</span>렌즈를 키우는 것과 액침</div>
+
+<p class="th-gist">공기 중에서는 NA가 1을 넘지 못한다. 렌즈와 웨이퍼 사이를 물로 채우면 1.35까지 커진다.</p>
 
 <p>NA를 키우려면 빛이 들어오는 각도를 넓혀야 한다. 그런데 렌즈와 웨이퍼 사이가 공기(굴절률 1)이면 각도의 사인이 1을 넘을 수 없으므로 NA도 1을 넘지 못한다. 이 벽을 넘은 아이디어가 <strong>액침</strong>(immersion) 노광이다. 렌즈와 웨이퍼 사이의 틈을 193 nm에서 굴절률이 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="193 nm에서 초순수의 굴절률은 약 1.44로 알려져 있다(Smith 등, SPIE 논문). 온도에 따라 약간 변한다.">약 1.44</button>인 초순수로 채우는 것이다. 물속에서는 빛의 파장이 짧아지는 것과 같은 효과가 생겨, 같은 렌즈로 더 큰 NA를 쓸 수 있다.</p>
 <figure class="dg" data-dg="na-water" data-cap="공기와 물일 때 개구수의 상한"></figure>
@@ -2917,11 +2925,15 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>실제 상용 ArF 액침 장비의 NA는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="상용 ArF 액침 스캐너 NA는 1.35이다(Nikon 사양서). 렌즈 재료와 레지스트의 굴절률도 NA를 제한하는 요소로 논의된다.">1.35</button>이다. 이론상 물의 굴절률 1.44까지 가능하지만 렌즈 마지막 소자와 레지스트의 굴절률, 렌즈 설계의 한계가 겹쳐 더 올리기 어렵다. 굴절률이 더 높은 액체를 쓰려는 시도도 있었지만 양산에 도입되지는 못했다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 초점 심도</span>해상도가 오르면 여유가 줄어든다</div>
 
+<p class="th-gist">초점 심도는 NA의 제곱에 반비례해 줄어든다. 그래서 표면을 평탄하게 만드는 CMP와 얇은 감광막이 필요하다.</p>
+
 <p>초점 심도는 NA의 제곱에 반비례한다. 렌즈가 빛을 넓은 각도로 모을수록, 초점에서 위아래로 조금만 벗어나도 빛이 만나는 모양이 급격히 흐려지기 때문이다. 그래서 NA를 키워 해상도를 높이면 초점 심도는 더 큰 비율로 줄어든다. 파장을 줄이는 경우도 비슷해서, 같은 NA에서 초점 심도는 파장에 비례하므로 파장이 짧아지면 초점 심도도 줄어든다. 해상도와 초점 심도가 동시에 좋아지는 방법은 없고, 한쪽을 얻으면 다른 쪽이 희생된다는 것이 이 이론의 핵심이다.</p>
 <p>초점 심도가 줄어드는 것은 공정 전체에 부담이 된다. 웨이퍼 표면이 앞선 공정의 단차로 울퉁불퉁하면 그 높낮이가 초점 심도 안에 들어와야 하므로, CMP로 표면을 평탄하게 만드는 일이 필수가 되고, 감광막도 얇게 도포한다. 정렬 장비의 레벨링이 정밀해야 하는 것도 같은 이유이다.</p>
 <div class="custom-highlight-box">[흔한 오해] NA가 클수록 무조건 좋다고 생각하기 쉽다. NA를 키우면 해상도는 오르지만 초점 심도는 제곱으로 줄어서 웨이퍼 평탄도와 장비 정밀도에 대한 요구가 훨씬 까다로워진다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 여유</span>프로세스 윈도우</div>
+
+<p class="th-gist">선폭이 허용 범위에 드는 초점과 노광량의 영역이 프로세스 윈도우이다. 이 영역이 넓을수록 수율이 안정된다.</p>
 
 <p>현장에서는 초점 심도를 이론식으로만 말하지 않고 실험으로 구한다. 초점과 노광량을 격자처럼 바꿔 가며 같은 패턴을 찍고 선폭(CD)을 재면, 초점에 따라 선폭이 변하는 곡선(보쉬엉 곡선)이 노광량별로 얻어진다. 이 중 선폭이 허용 범위에 드는 초점과 노광량의 조합이 <strong>프로세스 윈도우</strong>이다. 이 영역 안에서 만들 수 있는 가장 큰 직사각형의 폭이 초점 심도이고 높이가 노광량 여유(노광량 관용도)이다. 둘은 한쪽을 키우면 다른 쪽이 줄어드는 맞바꿈이 있다.</p>
 <figure class="dg" data-dg="litho-window" data-cap="초점과 노광량이 함께 만드는 프로세스 윈도우"></figure>
@@ -2981,7 +2993,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=63"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

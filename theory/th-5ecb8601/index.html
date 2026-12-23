@@ -2893,7 +2893,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">Low-k 절연막</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#Low-k절연막</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">🌱 필요성</span>Low-k 절연막이 필요한 이유</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">Low-k 절연막</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#Low-k절연막</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">🌱 필요성</span>Low-k 절연막이 필요한 이유</div>
+
+<p class="th-gist">배선 사이 절연막의 유전율이 낮으면 정전용량이 줄어, 신호 지연과 전력 소모, 간섭이 함께 줄어든다.</p>
 
 <p>배선 사이의 절연막은 이웃한 두 배선이 마주 보는 커패시터의 유전체이다. 이 커패시터의 정전용량은 절연막의 비유전율 k에 비례한다. 그러므로 k가 낮은 절연막을 쓰면 배선 사이의 정전용량이 줄고, 이는 세 가지 이득으로 이어진다. 신호 지연(RC 지연)이 줄고, 배선을 충전하는 데 드는 전력이 줄며, 이웃 배선에 신호가 번져 들어가는 간섭(크로스토크)도 줄어든다.</p>
 <p>SiO₂의 비유전율은 약 3.9이고, 이보다 낮은 절연막을 <strong>low-k</strong>라고 부른다. 보통 2.5 아래는 <strong>초저유전율</strong>(ULK)로 구분한다.</p>
@@ -2902,6 +2904,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>유전율을 낮추는 방법</div>
 
+<p class="th-gist">분극이 작은 결합을 넣거나, 막 속에 구멍을 만들거나, 배선 사이를 아예 비워서 낮춘다.</p>
+
 <p>유전율은 전기장에서 물질이 얼마나 쉽게 분극되는지로 정해진다. 그래서 낮추는 방법도 분극이 덜 되게 하는 것이다. 크게 세 가지이다.</p>
 <ol>
 <li><strong>분극이 작은 결합을 넣는다.</strong> Si-O 결합 대신 분극이 작은 Si-F나 Si-C, Si-H 결합을 섞는다. 산화막에 불소를 넣은 FSG(1997년에 쓰이기 시작했다)와 탄소를 넣은 SiOCH가 이 방법이다.</li>
@@ -2909,6 +2913,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>배선 사이를 아예 비운다.</strong> 에어갭은 가장 낮은 k를 얻는 방법이다.</li>
 </ol>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 재료</span>증착 방식에 따른 분류</div>
+
+<p class="th-gist">가장 널리 쓰이는 재료는 탄소가 들어간 산화막 SiOCH이다. 구멍을 만들면 유전율이 더 내려간다.</p>
 
 <p>대표 재료는 만드는 방식에 따라 나뉜다.</p>
 <ul>
@@ -2920,6 +2926,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>PECVD로 만드는 다공성 SiOCH는 k가 약 2.2 이상인 막에서 주로 쓰이는 방식이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 상충</span>기공률과 기계적 강도의 맞바꿈</div>
 
+<p class="th-gist">구멍이 많을수록 유전율은 낮아지지만 막이 약해진다. 이 둘의 균형이 개발의 핵심이다.</p>
+
 <p>기공을 늘리면 k는 내려가지만 막이 약해진다. 유전율을 낮추면 탄성률, 경도, 파괴 인성 같은 기계적 성질이 함께 떨어지는 경향이 있고, 이 둘을 동시에 만족하는 재료를 찾는 것이 low-k 개발의 핵심 과제이다.</p>
 <p>막은 이후 공정을 견뎌야 한다. 식각, CMP, 배리어·구리 증착, 그리고 패키징 중 가해지는 응력까지 버텨야 한다. 특히 CMP를 견디는 정도가 탄성률과 관련이 깊다고 알려져 있다. 기공률이 약 50 %를 넘는 막은 강도가 너무 낮아 수축하는 문제가 보고된다.</p>
 <figure class="dg" data-dg="lowk-tradeoff" data-cap="기공률에 따른 유전율과 기계적 강도, 쓸 수 있는 한계"></figure>
@@ -2928,6 +2936,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <div class="custom-highlight-box">[흔한 오해] k가 낮을수록 무조건 좋은 것은 아니다. 기공이 많을수록 막이 약해지고 수분과 구리 이온이 스며들기 쉬워서, 실제 공정은 k와 강도·신뢰성 사이의 균형점을 고른다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 집적 공정</span>Low-k를 쓸 때 생기는 문제</div>
+
+<p class="th-gist">구멍 난 막은 플라즈마에 손상되고 수분을 빨아들여 유전율이 다시 오른다. 약한 강도, 구리 확산, 열 방출도 문제이다.</p>
 
 <p><strong>플라즈마 손상</strong>: 다공성 SiOCH는 식각과 감광막 제거(애싱) 플라즈마에 약하다. 기공 벽을 덮고 있던 메틸기가 플라즈마의 라디칼과 이온, 자외선에 의해 떨어져 나가 탄소가 고갈되고, 그 자리가 공기 중의 수분을 흡수하는 곳이 된다. 물은 유전율이 매우 커서 손상된 층의 k가 올라간다.</p>
 <figure class="dg" data-dg="lowk-damage" data-cap="식각 때 low-k 막이 손상되는 과정"></figure>
@@ -2939,10 +2949,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><strong>열 방출</strong>: 성긴 막은 열이 잘 빠지지 않아 배선의 온도가 오르기 쉽다. 온도는 전자 이동 수명을 크게 줄이므로 같이 고려한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 에어갭</span>배선 사이를 비우는 방법</div>
 
+<p class="th-gist">가장 촘촘한 층에서 배선 사이를 비워 공기로 남기는 구조이다. 얻을 수 있는 유전율이 가장 낮다.</p>
+
 <p>에어갭은 같은 층의 인접한 배선 사이 절연막 일부를 비워 공기로 남기는 구조이다. 가장 촘촘하고 종횡비가 높아 옆 배선 사이의 용량이 큰 층에 선택적으로 만든다. 문제는 위층의 비아를 식각할 때 에어갭의 윗부분을 뚫어 버릴 수 있다는 점이다. 비아 식각에 잘 견디는 절연막을 에어갭 위에 덮어서 식각이 멈추게 하는 방식으로 풀어낸다. 인텔은 2014년에 14 nm 공정에 에어갭을 쓴다고 밝혔다.</p>
 <div class="custom-highlight-box">[면접 팁] low-k는 '유전율이 낮은 절연막'으로 끝내지 말고, 낮추는 방법(결합 바꾸기, 기공, 에어갭)과 대가(기계적 강도, 플라즈마 손상, 구리 확산 문제)를 함께 말하면 이해도가 드러난다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>유전율의 측정</div>
+
+<p class="th-gist">금속–절연막–금속 구조의 정전용량을 재서 구한다. 수분을 머금으면 값이 달라지므로 먼저 말린다.</p>
 
 <p>유전율은 금속-절연체-금속(MIM) 구조에서 정전용량을 재서 구한다. 막 두께와 전극 면적을 알면 측정한 정전용량으로 k를 계산할 수 있다. 다공성 막은 수분을 흡수하면 값이 달라지므로 측정 전 건조 같은 시료 처리와 측정 환경을 같게 맞춰야 한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
@@ -2997,7 +3011,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=63"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

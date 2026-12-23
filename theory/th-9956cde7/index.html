@@ -2219,7 +2219,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FinFET 구조", "description": "채널이 짧아지면 소자가 꺼져야 할 때도 드레인 전압이 소스 쪽 장벽을 낮춰 전류가 새고, 문턱 전압이 길이에 따라 흔들린다(단채널 효과).", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9956cde7/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "FinFET 구조"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FinFET 구조", "description": "채널이 짧아지면 소자가 꺼져야 할 때도 드레인 전압이 소스 쪽 장벽을 낮춰 전류가 새고, 문턱 전압이 길이에 따라 흔들린다(단채널 효과).", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9956cde7/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "FinFET 구조"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-tok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="url(#tkg)"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#92400e" stroke-opacity=".4" stroke-width=".8"/><circle cx="12" cy="12" r="7.7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><path d="M12 6.9l5.1 5.1-5.1 5.1L6.9 12z" fill="#92400e" fill-opacity=".88"/><path d="M12 9.3l2.7 2.7-2.7 2.7L9.3 12z" fill="#fde68a"/></symbol>
@@ -2895,11 +2895,17 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
       <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 차세대 소자 기술 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">FinFET 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#FinFET구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>FinFET 구조</div>
 
+<p class="th-gist">채널을 얇은 벽처럼 세우고 게이트가 세 면을 감싸게 한 트랜지스터이다. 닿는 면이 늘어난 만큼 제어력이 강해진다.</p>
+
 <p><strong>FinFET</strong>은 채널을 기판 위로 세운 얇은 지느러미(fin) 모양으로 만들고, 게이트가 그 위와 양옆 세 면을 감싸도록 한 입체 구조의 트랜지스터이다. 평면 트랜지스터는 게이트가 채널의 윗면 한 쪽에서만 제어하는데, 채널이 짧아지면서 이것만으로는 드레인 쪽 전계가 채널로 번지는 것을 막기 어려워졌다. 게이트가 접하는 면을 늘려 제어력을 되찾으려는 것이 FinFET의 출발점이다. 인텔은 이 구조를 트라이게이트라는 이름으로 22 nm 공정에 처음 양산했다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🌱 배경</span>평면 구조의 한계</div>
 
+<p class="th-gist">평면 구조는 채널이 짧아지면 전류가 샌다. 도핑을 높여 막으면 이동도가 떨어져서, 구조 자체를 바꾸게 되었다.</p>
+
 <p>채널이 짧아지면 소자가 꺼져야 할 때도 드레인 전압이 소스 쪽 장벽을 낮춰 전류가 새고, 문턱 전압이 길이에 따라 흔들린다(단채널 효과). 평면 소자는 이를 채널 도핑을 높여 눌렀는데, 도핑이 높아지면 불순물 산란으로 이동도가 떨어지고 도핑 원자의 개수가 소자마다 달라서 문턱 전압의 산포가 커졌다. 도핑 대신 구조로 해결하는 길이 필요했고, 얇은 몸체를 여러 면의 게이트로 감싸면 채널 아래 깊은 곳까지 드레인 전계가 닿지 못한다. 일본 히사모토(Hisamoto) 등이 1990년대 후반에 이 아이디어로 FinFET을 제안했고, 2000년에 17 nm 게이트 길이의 소자를 보고했다. DOI: 10.1109/16.887014.</p>
 <div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>핀과 게이트</div>
+
+<p class="th-gist">전류는 핀의 윗면과 양옆을 따라 흐른다. 핀이 얇을수록 게이트가 채널을 단단히 제어한다.</p>
 
 <p>기판 위에 실리콘을 얇은 벽 모양으로 깎아 세운 것이 핀이다. 핀의 아래쪽 일부는 절연막으로 묻혀 있고, 노출된 윗부분을 게이트가 마치 말안장처럼 걸터앉아 덮는다. 소스와 드레인은 핀의 양쪽 끝에 있고, 전류는 핀의 윗면과 양옆 면에서 핀의 길이 방향으로 흐른다. 게이트 길이는 핀을 가로지르는 게이트 선의 폭이다.</p>
 <figure class="dg" data-dg="finfet-gaa" data-cap="게이트가 채널을 감싸는 면의 수 비교"></figure>
@@ -2907,17 +2913,25 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>핀이 얇으면 채널이 거의 완전히 공핍되어 게이트가 전위를 꽉 잡는다. 그 결과 스윙이 이론적 한계에 가까워지고 DIBL이 줄며, 채널 도핑을 낮출 수 있어서 이동도와 문턱 전압 산포도 좋아진다. 인텔 22 nm 소자는 스윙이 약 70 mV/dec, DIBL이 약 50 mV/V로 보고되었다. 핀 폭은 게이트 길이의 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="이중 게이트 소자에서 몸체 두께를 게이트 길이의 약 1/4 이하로 잡아야 단채널 효과가 억제된다는 것이 널리 쓰이는 경험칙이다. 구조와 정의에 따라 다르다.">약 1/4 이하</button>로 잡는 것이 경험칙으로 알려져 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 폭</span>유효 폭과 핀 개수</div>
 
+<p class="th-gist">핀 하나의 유효 폭은 높이의 두 배에 폭을 더한 값이다. 전류를 늘리려면 핀의 개수를 늘린다.</p>
+
 <p>핀 하나가 전류를 낼 수 있는 폭, 곧 <strong>유효 폭</strong>은 핀 높이의 두 배에 핀 폭을 더한 값이다. 윗면과 양옆 두 면이 모두 채널이기 때문이다. 핀이 높고 좁을수록 같은 바닥 면적에서 유효 폭이 커서 전류를 더 많이 낼 수 있다. 같은 면적에서 평면 소자의 두 배에 가까운 유효 폭을 얻을 수 있다고 한 발표가 있다.</p>
 <figure class="dg" data-dg="fin-width" data-cap="핀의 유효 폭과 폭 양자화, 핀 폭의 균형"></figure>
 
 <p>그런데 핀의 높이는 공정에서 일정하게 정해져서 설계자가 자유롭게 바꿀 수 없다. 전류를 더 내려면 핀을 여러 개 나란히 두고 하나의 게이트로 묶는다. 따라서 구동 전류는 핀 개수의 정수배로만 고를 수 있고, 이를 <strong>폭의 양자화</strong>라고 한다. 평면 소자에서는 폭을 연속적으로 정할 수 있었던 것과 큰 차이이다. 면적과 속도, 전력을 세밀하게 조절해야 하는 SRAM이나 아날로그 회로에서 이 제약이 불편하다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 설계</span>핀 폭을 얼마로 할 것인가</div>
 
+<p class="th-gist">얇으면 누설이 줄지만 이동도가 떨어지고 저항이 커진다. 높고 좁은 핀은 만들기도 어렵다.</p>
+
 <p>핀이 얇을수록 단채널 효과는 줄지만, 너무 얇아지면 전자가 계면에서 더 자주 산란되고 양자 가둠 효과가 커져 이동도가 떨어진다. 또 소스·드레인으로 이어지는 접촉 저항도 커진다. 인텔 22 nm에서는 핀 폭을 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="인텔의 VLSI 2012 발표에서 핀 폭 8 nm, 핀 높이 34 nm, 핀 피치 60 nm가 보고되었다. 14 nm 세대에서는 핀 폭 8 nm, 피치 42 nm, 높이 42 nm로 알려져 있다.">약 8 nm</button>로 정했다. 완전 공핍이 되도록 충분히 얇게 하되 외부 저항과의 균형을 맞춘 값이다. 세대가 바뀌며 핀 피치는 좁아지고 핀은 높아져 왔다. 높고 좁은 핀은 쓰러지거나 식각이 어려워 제조 난이도가 올라간다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 공정</span>만드는 데 필요한 것</div>
 
+<p class="th-gist">아주 좁은 선을 찍어 핀을 식각하고, 게이트로 감싼 뒤, 소스와 드레인을 결정으로 키운다.</p>
+
 <p>핀은 포토 공정으로 아주 좁은 선을 만든 뒤 식각해 세운다. 선폭이 한계에 이르면 스페이서를 이용한 다중 패터닝으로 피치를 줄인다. 핀 사이를 절연막으로 채우고 윗부분만 드러나도록 되파내는 과정에서 핀의 노출 높이가 곧 유효 폭이 되므로 균일하게 제어해야 한다. 핀 위에는 게이트 산화막과 금속 게이트를 입체로 균일하게 입혀야 하는데, 입체 표면에 얇고 고른 막을 입히는 데는 ALD가 쓰인다. PMOS에는 소스·드레인에 SiGe를 에피택시로 키워 채널에 압축 응력을 주어 이동도를 높인다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">⚖️ 한계</span>다음 구조로 가는 이유</div>
+
+<p class="th-gist">핀을 더 얇거나 높게 만들기 어려워지면서, 네 면을 감싸는 GAA로 넘어가고 있다.</p>
 
 <p>핀 폭을 더 줄이기도, 핀 높이를 더 키우기도 한계가 온다. 핀 폭이 몇 nm가 되면 이동도 저하와 변동성이 커진다. 핀 개수로만 전류를 정하는 양자화도 불편하다. 이 때문에 채널을 아예 여러 장의 얇은 시트로 만들어 게이트가 사방을 감싸게 하는 <strong>GAA</strong>로 넘어가고 있다. 삼성전자는 2022년 6월 3 nm 급에서 GAA를 먼저 양산했고, TSMC의 N3는 FinFET을 유지했다.</p>
 <div class="custom-highlight-box">[면접 팁] FinFET을 "평면 구조에서 약해진 게이트 제어력을 세 면 감싸기로 회복한 구조"로 정의한 뒤, 핀이 얇을수록 완전 공핍이 되어 SCE가 줄고 도핑을 낮출 수 있다는 점, 유효 폭이 2H+W이며 핀 개수로만 폭을 조절하는 양자화, 한계로 GAA를 말하는 흐름이 좋다.</div>
@@ -2974,7 +2988,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=63"></script>
+  <script src="../../site.js?v=64"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
