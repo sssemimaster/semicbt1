@@ -47,7 +47,9 @@
   document.documentElement.lang = 'en';
   document.documentElement.classList.add('lang-en');
   // 사전은 영어일 때만 받는다(한국어 사용자는 추가 다운로드 없음). 그려지기 전에 있어야 깜빡임이 없어 동기로 불러온다.
-  document.write('<script src="i18n/en.js?v=44"><\/script>');
+  // 이론 정적 페이지(theory/<id>/)에서도 찾도록 이 파일이 있는 곳을 기준으로 주소를 만든다.
+  var BASE = ''; try { BASE = document.currentScript.src.replace(/i18n\.js.*$/, ''); } catch (e) {}
+  document.write('<script src="' + BASE + 'i18n/en.js?v=45"><\/script>');
 
   var HAN = /[가-힣ㄱ-ㆎ]/;
   var NUM = /[-−]?\d+(?:[.,]\d+)*(?:×10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/g;
@@ -79,7 +81,7 @@
     for (var j = 0; j < P.length; j++) {
       var mm = k.match(P[j][0]); if (!mm) continue;
       // '{0}장'·'{0}분'처럼 한글이 단위 한두 글자뿐인 틀은 숫자용이다. '표면 반응·막 성장' 같은 글에 걸리지 않게 한다
-      if (P[j][4] <= 2 && mm.slice(1).some(function (g) { return HAN.test(g); })) continue;
+      if (P[j][4] <= 2 && !/[:→!]| 중심$|\} 외 /.test(P[j][1]) && mm.slice(1).some(function (g) { return HAN.test(g); })) continue;
       var idx = P[j][2];
       return d[P[j][1]].replace(/\{(\d+)\}/g, function (_, i) { var g = mm[idx.indexOf(+i) + 1]; return g == null ? '' : tr(g); });
     }
@@ -97,7 +99,7 @@
     var mq = k.match(/^(.+?)\s*\(([^()]+)\)$/);
     if (mq) { var a1 = look(mq[1]), a2 = HAN.test(mq[2]) ? look(mq[2]) : mq[2]; if (a1 != null && a2 != null) return a1 + ' (' + a2 + ')'; }
     // 앞에 붙은 이모지·기호(📂 #, ★ 등)는 그대로 두고 뒤만 번역
-    var mp = k.match(/^([^\uac00-\ud7a3A-Za-z0-9(]+?)(\s*)([\uac00-\ud7a3].*)$/);
+    var mp = k.match(/^([^\uac00-\ud7a3A-Za-z0-9(]+?)(\s*)([\uac00-\ud7a3A-Za-z].*)$/);
     if (mp) { var x2 = look(mp[3]); if (x2 != null) return mp[1] + mp[2] + x2; }
     return null;
   }
