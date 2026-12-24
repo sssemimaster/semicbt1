@@ -20457,5 +20457,9 @@ Object.assign(window.I18N_EN, {
   "투영 비정": "Projected range, Rp",
   "평균 자유 경로": "Mean free path",
   "플랫밴드 전압": "Flat-band voltage",
-  "이론 · 품질 용어와 지표 (Cpk · DPPM · Excursion)": "Theory · Quality Terms and Metrics (Cpk · DPPM · Excursion)"
+  "이론 · 품질 용어와 지표 (Cpk · DPPM · Excursion)": "Theory · Quality Terms and Metrics (Cpk · DPPM · Excursion)",
+  "라운지": "Lounge",
+  "응원·건의 남기기 ›": "Cheers and ideas ›",
+  "라운지를 여는 중…": "Opening the lounge…",
+  "라운지를 열지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.": "The lounge could not be opened. Check your connection and try again."
 });

@@ -479,7 +479,7 @@
     // 푸터: 약관 링크와 사업자 정보 (전자상거래법상 사이트에 표시해야 하는 항목). 값은 biz-info.js 한 곳에서 고친다
     function bizFooterInit() {
       [['termsFooterLink', 'terms.html'], ['refundFooterLink', 'refund.html']].forEach(([id, f]) => { const a = document.getElementById(id); if (a) a.href = ROOT + f; });
-      const sc = document.createElement('script'); sc.src = ROOT + 'biz-info.js?v=3';
+      const sc = document.createElement('script'); sc.src = ROOT + 'biz-info.js?v=4';
       sc.onload = () => {
         const B = window.LANG === 'en' && window.BIZ ? Object.assign({}, window.BIZ, window.BIZ.en) : window.BIZ, box = document.getElementById('bizInfo'); if (!B || !box) return;
         const it = (k, v) => v ? `<span class="inline-block mr-3"><span>${k}</span> <span data-noi18n>${escH(v)}</span></span>` : '';
@@ -871,7 +871,7 @@
       ly = y;
     }, { passive: true }); })();
     function applyState(viewId, state) {
-      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula', 'view-board'].forEach(id => document.getElementById(id).classList.add('hidden'));
       const vEl = document.getElementById(viewId); vEl.classList.remove('hidden'); currentViewId = viewId; vEl.classList.remove('view-enter'); void vEl.offsetWidth; vEl.classList.add('view-enter');
       if (viewId !== 'view-exam') stopExamTimer();
       if (viewId !== 'view-learning') returnCtx = null;
@@ -892,6 +892,7 @@
       if (viewId === 'view-guide') enterGuide();
       if (viewId === 'view-subjects') renderHomeSubjects();
       if (viewId === 'view-menu') renderMenu();
+      if (viewId === 'view-board') enterBoard();
       if (viewId === 'view-roadmap') enterRoadmap(); else delete learnState.rm;
       if (viewId === 'view-formula') enterFormula(); else { delete learnState.fm; document.body.classList.remove('fm-lock'); }
       rmSync();
@@ -24964,7 +24965,7 @@
         const app = A.initializeApp(cfg), auth = U.getAuth(app);
         fb = { app, auth, U };
         U.getRedirectResult(auth).catch((e) => { acct.err = acctErr(e); renderAcct(); });
-        U.onAuthStateChanged(auth, (u) => { acct.user = u; if (u) hintSet(true); renderAcct(); if (u) syncNow(); walletLoad().then(() => { if (u) payResume(); }); });
+        U.onAuthStateChanged(auth, (u) => { acct.user = u; if (u) hintSet(true); renderAcct(); if (currentViewId === 'view-board' && window.BD) window.BD.auth(); if (u) syncNow(); walletLoad().then(() => { if (u) payResume(); }); });
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && acct.user && Date.now() - acct.last > 60000) syncNow(); });
       })().catch((e) => { sdkP = null; acct.err = '로그인 모듈을 불러오지 못했어요. 네트워크를 확인해 주세요.'; renderAcct(); throw e; });
       return sdkP;
@@ -25354,8 +25355,8 @@
     }
     idle(acctInit, 3000);
     function updateNav() {
-      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
-      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'note', 'subjects'].includes(map[v])))));
+      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-board': 'board', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
+      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'note', 'subjects', 'board'].includes(map[v])))));
       document.body.dataset.view = v; document.body.dataset.lvl = learnState.level;   // 모바일 화면 조정용 (하단 탭 숨김, 이론 머리글 숨김)
     }
     // 모바일 '더보기' 탭
@@ -25473,7 +25474,7 @@
       if (root.nodeType === 3) nodes.push(root);
       else if (root.nodeType === 1 && !SKIP_TAGS.has(root.tagName)) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) nodes.push(n); }
       nodes.forEach(n => {
-        const par = n.parentNode; if (!par || SKIP_TAGS.has(par.tagName) || par.namespaceURI === 'http://www.w3.org/2000/svg' || !n.nodeValue) return;
+        const par = n.parentNode; if (!par || SKIP_TAGS.has(par.tagName) || par.namespaceURI === 'http://www.w3.org/2000/svg' || !n.nodeValue || (par.closest && par.closest('[data-noicon]'))) return;
         EMO_RE.lastIndex = 0; if (!EMO_RE.test(n.nodeValue)) return;
         const html = n.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(EMO_RE, (m, ch) => { const k = EMOJI_ICON[ch]; return k === 'none' ? '' : iconHTML(k); });
         const tpl = document.createElement('template'); tpl.innerHTML = html; par.replaceChild(tpl.content, n);
@@ -25956,6 +25957,29 @@
       if (!window.FM) root.innerHTML = '<div class="jx-load">' + escH('수식 암기창을 불러오는 중…') + '</div>';
       fmLoad().then(() => { if (currentViewId === 'view-formula') window.FM.show(root, fmCtx()); })
         .catch(() => { root.innerHTML = '<div class="jx-load">' + escH('수식 암기창을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.') + '</div>'; });
+    }
+    // ===== 라운지(의견 게시판): 화면을 처음 열 때만 board.js 를 불러온다 =====
+    let bdLoading = null;
+    function bdLoad() {
+      if (window.BD) return Promise.resolve();
+      if (bdLoading) return bdLoading;
+      bdLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'board.js?v=1'; sc.onload = ok; sc.onerror = () => no(new Error('board.js')); document.head.appendChild(sc); }).catch((e) => { bdLoading = null; throw e; });
+      return bdLoading;
+    }
+    // 목록은 로그인 없이도 읽는다. 로그인돼 있으면 '내 글·내 공감'까지 받아 온다
+    async function bdList(cat, before) {
+      const path = '/board?cat=' + encodeURIComponent(cat || '') + '&before=' + (before || 0);
+      if (acct.user) { const r = await apiJson(path); if (r.status !== 401) return r; }
+      const r = await fetch(API_BASE + path);
+      let j = {}; try { j = await r.json(); } catch (e) {}
+      return { status: r.status, body: j };
+    }
+    function enterBoard() {
+      const root = document.getElementById('bdRoot');
+      if (!window.BD) root.innerHTML = '<div class="jx-load">' + escH(T('라운지를 여는 중…')) + '</div>';
+      if (!acct.user && acct.ready && hintGet()) acctSdk().catch(() => {});
+      bdLoad().then(() => { if (currentViewId === 'view-board') window.BD.show(root, { en: window.LANG === 'en', esc: escH, user: () => acct.user, login: openAcct, list: bdList, post: (path, body) => apiJson(path, 'POST', body), toast: pmToast }); })
+        .catch(() => { root.innerHTML = '<div class="jx-load">' + escH(T('라운지를 열지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.')) + '</div>'; });
     }
     function enterRoadmap() {
       const root = document.getElementById('rmRoot');
