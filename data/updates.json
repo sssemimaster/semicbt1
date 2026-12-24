@@ -2,6 +2,7 @@
   {
     "date": "2026-12-24",
     "ko": [
+      "이론 백과사전의 세부 목록 화면을 목차 형태로 정리",
       "라운지의 업데이트 내역을 따로 탭으로 분리",
       "PC 상단 메뉴를 배우기·실전·내 학습 묶음으로 정리",
       "미니 게임 ‘반도체 공장 부수기’와 점수 랭킹",
@@ -14,6 +15,7 @@
       "수식 암기 화면의 깜빡임 수정, 버튼 색 조정"
     ],
     "en": [
+      "Inner lists of the theory encyclopedia redesigned as a table of contents",
       "Update history moved to its own tab in the Lounge",
       "Desktop top menu grouped into Learn, Practice and My study",
       "“Fab Smash” mini game with a score ranking",
