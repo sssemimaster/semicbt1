@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../i18n.js?v=33"></script>
+  <script src="../i18n.js?v=34"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -355,19 +355,31 @@
     .app-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: 4rem; max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
     .app-l { display: flex; align-items: center; gap: .75rem; } .app-r { display: flex; align-items: center; gap: .5rem; }
     @media (max-width: 430px) { .app-bar { gap: .3rem; padding: 0 .6rem; } .app-l { gap: .4rem; min-width: 0; } .app-r { gap: .2rem; flex-shrink: 0; } #navTokens, #navAttend { padding-left: .5rem; padding-right: .5rem; gap: .3rem; } #themeToggleBtn { width: 1.75rem; } #acctBtn, #langBtn { width: 2rem; height: 2rem; } .app-l span[style] { font-size: 19px !important; } .app-l svg.w-8 { width: 1.7rem; height: 1.7rem; } #langBtn { width: 1.9rem; } html.lang-en #acctBtn.acct-off { padding: 0 .6rem; } html.lang-en .app-l span[style] { font-size: 18px; } }
-    @media (min-width: 1200px) { html.lang-en .nav-btn { padding: .55rem .62rem; font-size: .875rem; } html.lang-en .app-nav { gap: .2rem; } }
     .app-nav { display: none; } #navAttend { display: none; white-space: nowrap; }
     @media (min-width: 640px) { .app-bar { padding: 0 1.5rem; } #navAttend { display: flex; } }
-    @media (min-width: 1200px) { .app-nav { display: flex; align-items: center; gap: .375rem; } .app-burger { display: none; } }
-    @media (min-width: 1024px) and (max-width: 1199px) { .app-nav { display: none !important; } .app-burger { display: inline-block !important; } }
-    @media (min-width: 1200px) and (max-width: 1439px) { html .nav-btn, html.lang-en .nav-btn { padding: .5rem .5rem; font-size: .84rem; } html .app-nav, html.lang-en .app-nav { gap: .1rem; } #navAttend { display: none; } }
-    @media (min-width: 1200px) and (max-width: 1319px) { html.lang-en .app-nav { display: none; } html.lang-en .app-burger { display: inline-block !important; } }
+    @media (min-width: 1024px) { .app-nav { display: flex; align-items: center; gap: .25rem; } .app-burger { display: none; } }
+    @media (min-width: 1024px) and (max-width: 1199px) { #navAttend { display: none; } html .nav-btn { padding: .5rem .65rem; font-size: .875rem; } }
     .nav-btn { padding: .55rem .9rem; border-radius: .8rem; font-size: .9375rem; font-weight: 600; color: #475569; white-space: nowrap; transition: background .15s, color .15s, box-shadow .15s; }
     .nav-btn:hover { background: rgba(255,255,255,.7); color: #0f172a; }
     .nav-btn.active { background: #fff; color: #4338ca; font-weight: 700; box-shadow: 0 1px 2px rgba(15,23,42,.08), 0 0 0 1px rgba(15,23,42,.05); }
     html.dark .nav-btn { color: #cbd5e1; } html.dark .nav-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
     html.dark .nav-btn.active { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; }
-    @media (min-width: 1440px) { html .app-bar { max-width: 80rem; } .nav-btn, html.lang-en .nav-btn { padding: .55rem .55rem; font-size: .875rem; } .app-nav, html.lang-en .app-nav { gap: .1rem; } }
+    @media (min-width: 1440px) { html .app-bar { max-width: 80rem; } }
+    /* 상단 메뉴 묶음 */
+    .nav-grp { position: relative; } .nav-grp > .nav-btn { display: flex; align-items: center; gap: .3rem; }
+    .nav-cv { width: .7rem; height: .7rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .6; transition: transform .15s; }
+    .nav-grp.open .nav-cv { transform: rotate(180deg); }
+    .nav-pop { position: absolute; top: calc(100% + .7rem); left: 50%; width: 15.5rem; padding: .4rem; border-radius: 1rem; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 16px 36px rgba(15,23,42,.14); opacity: 0; visibility: hidden; transform: translate(-50%, -4px); transition: opacity .14s, transform .14s, visibility 0s .14s; }
+    .nav-pop::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: .75rem; }
+    .nav-grp.open .nav-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .14s, transform .14s; }
+    .nav-it { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .55rem .65rem; border-radius: .7rem; text-align: left; color: #1e293b; }
+    .nav-it svg { width: 1.25rem; height: 1.25rem; flex: none; color: #6366f1; }
+    .nav-it b { display: block; font-size: .875rem; font-weight: 700; } .nav-it small { display: block; font-size: .75rem; color: #64748b; }
+    .nav-it:hover, .nav-it:focus-visible { background: #f1f5f9; } .nav-it.active { background: #eef2ff; } .nav-it.active b { color: #4338ca; }
+    html.dark .nav-pop { background: #111a2e; border-color: rgba(255,255,255,.1); box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+    html.dark .nav-it { color: #e2e8f0; } html.dark .nav-it svg { color: #a5b4fc; } html.dark .nav-it small { color: #94a3b8; }
+    html.dark .nav-it:hover, html.dark .nav-it:focus-visible { background: rgba(255,255,255,.07); } html.dark .nav-it.active { background: rgba(129,140,248,.18); } html.dark .nav-it.active b { color: #c7d2fe; }
+    @media (prefers-reduced-motion: reduce) { .nav-pop, .nav-cv { transition: none; } }
     .logo-disc { fill: #eef2ff; } html.dark .logo-disc { fill: #101a33; }
     .logo-dies { fill: #6366f1; fill-opacity: .14; } html.dark .logo-dies { fill: #fff; fill-opacity: .1; }
     .logo-notch { fill: #fff; } html.dark .logo-notch { fill: #0a1020; }
@@ -2280,16 +2292,31 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       </div>
       <nav class="app-nav hidden lg:flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-white/[.06]" aria-label="주 메뉴">
         <button data-nav="home" onclick="navTo('view-lobby')" class="nav-btn">홈</button>
-        <button data-nav="theory" onclick="navTo('view-learning', {level:'home'})" class="nav-btn">이론</button>
-        <button data-nav="glossary" onclick="glOpenView()" class="nav-btn">단어장</button>
-        <button data-nav="formula" onclick="fmOpenView()" class="nav-btn">수식 암기</button>
-        <button data-nav="careers" onclick="navTo('view-careers')" class="nav-btn">직무 지도</button>
-        <button data-nav="roadmap" onclick="navTo('view-roadmap')" class="nav-btn">로드맵</button>
-        <button data-nav="experience" onclick="navTo('view-experience')" class="nav-btn">직무 체험</button>
-        <button data-nav="quiz" onclick="openSetup('quiz')" class="nav-btn">문제</button>
-        <button data-nav="interview" onclick="openSetup('interview')" class="nav-btn">면접</button>
-        <button data-nav="note" onclick="navTo('view-note')" class="nav-btn">오답노트</button>
-        <button data-nav="subjects" onclick="navTo('view-subjects')" class="nav-btn">학습통계</button>
+        <div class="nav-grp">
+          <button type="button" class="nav-btn" aria-expanded="false" aria-controls="navPop-learn">배우기<svg class="nav-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+          <div class="nav-pop" id="navPop-learn">
+            <button type="button" data-nav="theory" onclick="navTo('view-learning', {level:'home'})" class="nav-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5z"/><path d="M12 6v13.5"/></svg><span><b>이론</b><small>공정·소자 개념</small></span></button>
+            <button type="button" data-nav="glossary" onclick="glOpenView()" class="nav-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 10h9M7.5 14h5"/></svg><span><b>단어장</b><small>핵심 용어</small></span></button>
+            <button type="button" data-nav="formula" onclick="fmOpenView()" class="nav-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5H7l6 7-6 7h11"/></svg><span><b>수식 암기</b><small>수식의 의미와 적용</small></span></button>
+            <button type="button" data-nav="roadmap" onclick="navTo('view-roadmap')" class="nav-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h5l6 6h5M4 18h5l2-2M14 8l1-2h5M4 6h.01M20 12h.01M4 18h.01M20 6h.01"/></svg><span><b>로드맵</b><small>전공 과목과 반도체의 연결</small></span></button>
+          </div>
+        </div>
+        <div class="nav-grp">
+          <button type="button" class="nav-btn" aria-expanded="false" aria-controls="navPop-work">실전<svg class="nav-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+          <div class="nav-pop" id="navPop-work">
+            <button type="button" data-nav="experience" onclick="navTo('view-experience')" class="nav-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a3 3 0 0 1-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 0 1-3-3z"/><path d="M8 11.5h.01M16 11.5h.01"/></svg><span><b>직무 체험</b><small>직무 체험과 장비 조작</small></span></button>
+            <button type="button" data-nav="quiz" onclick="openSetup('quiz')" class="nav-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span><b>문제</b><small>과목별 문제 풀이</small></span></button>
+            <button type="button" data-nav="interview" onclick="openSetup('interview')" class="nav-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg><span><b>면접</b><small>면접 질문 연습</small></span></button>
+            <button type="button" data-nav="careers" onclick="navTo('view-careers')" class="nav-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><span><b>직무 지도</b><small>건물별 직무 안내</small></span></button>
+          </div>
+        </div>
+        <div class="nav-grp">
+          <button type="button" class="nav-btn" aria-expanded="false" aria-controls="navPop-mine">내 학습<svg class="nav-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+          <div class="nav-pop" id="navPop-mine">
+            <button type="button" data-nav="note" onclick="navTo('view-note')" class="nav-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 3v18M12 8h4M12 12h4"/></svg><span><b>오답노트</b><small>틀린 문제와 즐겨찾기</small></span></button>
+            <button type="button" data-nav="subjects" onclick="navTo('view-subjects')" class="nav-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>학습통계</b><small>정답률과 약점</small></span></button>
+          </div>
+        </div>
         <button data-nav="board" onclick="navTo('view-board')" class="nav-btn">라운지</button>
       </nav>
       <div class="app-r flex items-center gap-2">
@@ -2955,7 +2982,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../site.js?v=70"></script>
+  <script src="../site.js?v=71"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -25365,8 +25365,26 @@
     function updateNav() {
       const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-board': 'board', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
       document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'note', 'subjects', 'board'].includes(map[v])))));
+      document.querySelectorAll('.nav-grp').forEach(g => g.firstElementChild.classList.toggle('active', !!g.querySelector('.nav-it.active')));
       document.body.dataset.view = v; document.body.dataset.lvl = learnState.level;   // 모바일 화면 조정용 (하단 탭 숨김, 이론 머리글 숨김)
     }
+    // PC 상단 메뉴 묶음: 마우스를 올리거나 누르면 열리고, 바깥을 누르거나 Esc 로 닫혀요
+    (function () {
+      const nav = document.querySelector('.app-nav'); if (!nav) return;
+      const grps = [...nav.querySelectorAll('.nav-grp')], mouse = matchMedia('(hover: hover) and (pointer: fine)');
+      const set = (g, on) => { g.classList.toggle('open', on); g.firstElementChild.setAttribute('aria-expanded', on); };
+      const closeAll = (keep) => grps.forEach(g => { if (g !== keep) set(g, false); });
+      grps.forEach(g => {
+        let t = 0;
+        g.firstElementChild.addEventListener('click', (e) => { const on = (mouse.matches && e.detail > 0) || !g.classList.contains('open'); closeAll(g); set(g, on); });
+        g.addEventListener('mouseenter', () => { if (!mouse.matches) return; clearTimeout(t); closeAll(g); set(g, true); });
+        g.addEventListener('mouseleave', () => { if (mouse.matches) t = setTimeout(() => set(g, false), 160); });
+        g.addEventListener('focusout', (e) => { if (e.relatedTarget && !g.contains(e.relatedTarget)) set(g, false); });
+        g.lastElementChild.addEventListener('click', () => set(g, false));
+      });
+      document.addEventListener('click', (e) => { if (!nav.contains(e.target)) closeAll(); });
+      document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const g = grps.find(x => x.classList.contains('open')); if (g) { set(g, false); g.firstElementChild.focus(); } });
+    })();
     // 모바일 '더보기' 탭
     function renderMenu() {
       const el = (id) => document.getElementById(id); if (!el('view-menu')) return;
