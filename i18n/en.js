@@ -20489,5 +20489,8 @@ Object.assign(window.I18N_EN, {
   "얼룩 씻어 내기와 칩 도감 12종": "Wash off the grime and collect 12 chips",
   "공장 부수기 · 웨이퍼 세정": "Fab Smash · Wafer Wash",
   "공장 부수기 · 웨이퍼 세정 ›": "Fab Smash · Wafer Wash ›",
-  "웨이퍼 세정": "Wafer Wash"
+  "웨이퍼 세정": "Wafer Wash",
+  "게임 3종 ›": "3 games ›",
+  "DRAM 속으로": "Inside DRAM",
+  "노트북에서 실리콘 원자까지 확대": "Zoom from a laptop down to silicon atoms"
 });
