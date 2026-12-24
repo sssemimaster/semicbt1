@@ -2,6 +2,7 @@
   {
     "date": "2026-12-24",
     "ko": [
+      "미니게임 ‘DRAM 속으로’ 추가, 노트북에서 실리콘 원자까지 확대",
       "이론 목록 정리: 글자 크기 통일, 기본 이론은 장별 색·아이콘",
       "이론 백과사전의 세부 목록 화면을 목차 형태로 정리",
       "라운지의 업데이트 내역을 따로 탭으로 분리",
@@ -17,6 +18,7 @@
       "수식 암기 화면의 깜빡임 수정, 버튼 색 조정"
     ],
     "en": [
+      "New mini game “Inside DRAM”: zoom from a laptop down to silicon atoms",
       "Theory lists: one text size, with a color and icon per chapter in basic theory",
       "Inner lists of the theory encyclopedia redesigned as a table of contents",
       "Update history moved to its own tab in the Lounge",
