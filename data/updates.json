@@ -2,7 +2,8 @@
   {
     "date": "2026-12-24",
     "ko": [
-      "이론 목록을 이전 디자인으로 되돌리고 기본·심화 글자 크기 통일",
+      "이론 목록 정리: 글자 크기 통일, 기본 이론은 장별 색·아이콘",
+      "이론 백과사전의 세부 목록 화면을 목차 형태로 정리",
       "라운지의 업데이트 내역을 따로 탭으로 분리",
       "미니게임 화면 신설, ‘웨이퍼 세정’ 추가",
       "PC 상단 메뉴를 배우기·실전·내 학습 묶음으로 정리",
@@ -16,7 +17,8 @@
       "수식 암기 화면의 깜빡임 수정, 버튼 색 조정"
     ],
     "en": [
-      "Theory lists back to the earlier design, with one text size for basic and advanced",
+      "Theory lists: one text size, with a color and icon per chapter in basic theory",
+      "Inner lists of the theory encyclopedia redesigned as a table of contents",
       "Update history moved to its own tab in the Lounge",
       "New Mini games screen and the “Wafer Wash” game",
       "Desktop top menu grouped into Learn, Practice and My study",
