@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const NICK_KEY = 'semiCbtNick', MAX = 500;
-  let ctx = null, root = null, S = { cat: '', posts: [], more: false, admin: false, state: 'idle', write: 'talk', seq: 0 };
+  let ctx = null, root = null, S = { tab: 'posts', cat: '', posts: [], more: false, admin: false, state: 'idle', write: 'talk', seq: 0 };
   const L = (ko, en) => (ctx && ctx.en ? en : ko);
   const esc = (s) => ctx.esc(String(s == null ? '' : s));
   const CATS = () => [
@@ -17,16 +17,15 @@
   const catOf = (k) => CATS().find((c) => c[0] === k) || CATS()[0];
   // 업데이트 내역: data/updates.json 에서 읽는다(사이트에 반영하는 변경마다 거기에 한 줄 추가). 게시판 서버와 상관없이 보인다.
   const BASE = (document.currentScript && document.currentScript.src.replace(/board\.js.*$/, '')) || '';
-  let UP = null, upOpen = false;
+  let UP = null;
   function loadUpdates() {
     if (UP) { drawUpdates(); return; }
     fetch(BASE + 'data/updates.json').then((r) => (r.ok ? r.json() : null)).then((d) => { if (Array.isArray(d)) { UP = d; drawUpdates(); } }).catch(() => { /* 못 읽으면 칸을 숨긴 채 둔다 */ });
   }
   function drawUpdates() {
     const el = root && root.querySelector('#bdUp'); if (!el || !UP || !UP.length) return;
-    el.hidden = false; el.classList.toggle('open', upOpen);
-    el.innerHTML = `<b>${L('업데이트 내역', 'Updates')}</b><div class="bd-days">${UP.map((d) => `<div class="bd-day"><time datetime="${esc(d.date)}">${esc(d.date.slice(5).replace('-', '.'))}</time><ul>${(L(d.ko, d.en) || d.ko).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>
-      <button type="button" class="bd-act bd-upbtn" data-act="updates" aria-expanded="${upOpen}">${upOpen ? L('접기', 'Show less') : L('전체 내역 보기', 'Show all updates')}</button>`;
+    el.hidden = false;
+    el.innerHTML = `<b>${L('업데이트 내역', 'Updates')}</b><div class="bd-days">${UP.map((d) => `<div class="bd-day"><time datetime="${esc(d.date)}">${esc(d.date.slice(5).replace('-', '.'))}</time><ul>${(L(d.ko, d.en) || d.ko).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`;
   }
   const ERR = () => ({
     bad_nick: L('닉네임은 1~12자로 적어 주세요', 'Nickname must be 1–12 characters'),
@@ -70,9 +69,11 @@ html.dark #bdRoot{--bd-ink:#e8eaee;--bd-sub:#aab3c2;--bd-mute:#8390a2;--bd-line:
 .bd-btn.wide{width:100%;margin-top:.7rem}.bd-hint{font-size:.74rem;color:var(--bd-mute);margin:.6rem 0 0}.bd-hint a{text-decoration:underline}
 .bd-news b,.bd-up b{font-size:.9rem}.bd-news p{margin:.35rem 0 0;font-size:.85rem;color:var(--bd-sub)}
 .bd-day{display:flex;gap:.7rem;margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--bd-line)}.bd-day time{flex:none;font-size:.76rem;font-weight:800;color:var(--bd-acc);font-variant-numeric:tabular-nums;line-height:1.7}
-.bd-day ul{margin:0;padding:0 0 0 .9rem;list-style:disc;font-size:.8rem;line-height:1.65;color:var(--bd-sub);min-width:0}.bd-act.bd-upbtn{margin-top:.5rem;padding-left:0}
-@media (max-width:999px){.bd-up:not(.open) .bd-day~.bd-day,.bd-up:not(.open) li:nth-child(n+4){display:none}}
-@media (min-width:1000px){#bdRoot{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:repeat(4,auto) 1fr;column-gap:1.25rem;align-content:start}#bdRoot>*{grid-column:1}#bdRoot>.bd-up{grid-column:2;grid-row:2/span 4;align-self:start}.bd-days{max-height:65vh;overflow-y:auto}.bd-upbtn{display:none}}
+.bd-day ul{margin:0;padding:0 0 0 .9rem;list-style:disc;font-size:.8rem;line-height:1.65;color:var(--bd-sub);min-width:0}
+.bd-tabs{display:flex;gap:.25rem;background:var(--bd-soft);border-radius:1rem;padding:.25rem;margin-bottom:.75rem}
+.bd-tab{flex:1;border:0;background:transparent;color:var(--bd-sub);border-radius:.8rem;padding:.55rem;font-size:.9rem;font-weight:700;cursor:pointer}
+.bd-tab[aria-selected=true]{background:var(--bd-card);color:var(--bd-acc);font-weight:800;box-shadow:0 1px 2px rgba(15,23,42,.1)}
+@media (min-width:1000px){#bdRoot{max-width:640px}}
 .bd-filter{margin:1.1rem 0 .7rem}
 .bd-top{display:flex;align-items:center;gap:.6rem}.bd-av{width:2.1rem;height:2.1rem;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none;background:hsl(var(--h) 70% 90%);color:hsl(var(--h) 45% 32%)}
 html.dark .bd-av{background:hsl(var(--h) 30% 24%);color:hsl(var(--h) 70% 82%)}
@@ -160,7 +161,7 @@ html.dark .bd-tag.done{background:#14301f;color:#7ed3a2}html.dark .bd-tag.seen{b
     if (act === 'write') { S.write = b.dataset.cat; drawComposer(); return; }
     if (act === 'filter') { S.cat = b.dataset.cat; drawFilter(); load(false); return; }
     if (act === 'retry') { load(false); return; }
-    if (act === 'updates') { upOpen = !upOpen; drawUpdates(); return; }
+    if (act === 'tab') { S.tab = b.dataset.tab; drawTab(); return; }
     if (act === 'more') { load(true); return; }
     if (act === 'login') { ctx.login(); return; }
     if (act === 'send') {
@@ -205,19 +206,32 @@ html.dark .bd-tag.done{background:#14301f;color:#7ed3a2}html.dark .bd-tag.seen{b
 
   function shell() {
     root.innerHTML = `<div class="bd-h"><h2>${L('라운지', 'Lounge')}</h2><p>${L('잠깐 쉬어 가면서 편하게 한마디 남겨 주세요 ☕', 'Take a break and say hello ☕')}</p></div>
-      <div class="bd-card" id="bdWrite"></div>
-      <div class="bd-card bd-news"><b>${L('반가워요 👋', 'Welcome 👋')}</b><p>${L('응원도, 아쉬운 점도 좋아요. 남겨 주신 건의는 하나씩 읽고 사이트에 반영해 볼게요.', 'Cheers and complaints are both welcome. We read every idea and try to build it in.')}</p>
+      <div class="bd-tabs" role="tablist">${[['posts', L('이야기', 'Posts')], ['updates', L('업데이트 내역', 'Updates')]].map(([k, name]) => `<button type="button" class="bd-tab" role="tab" id="bdTab-${k}" aria-controls="bdPane-${k}" data-act="tab" data-tab="${k}">${name}</button>`).join('')}</div>
+      <div id="bdPane-posts" role="tabpanel" aria-labelledby="bdTab-posts">
+        <div class="bd-card" id="bdWrite"></div>
+        <div class="bd-chips bd-filter" id="bdFilter"></div><div id="bdList" aria-live="polite"></div>
+      </div>
+      <div id="bdPane-updates" role="tabpanel" aria-labelledby="bdTab-updates">
+        <div class="bd-card bd-news"><b>${L('반가워요 👋', 'Welcome 👋')}</b><p>${L('응원도, 아쉬운 점도 좋아요. 남겨 주신 건의는 하나씩 읽고 사이트에 반영해 볼게요.', 'Cheers and complaints are both welcome. We read every idea and try to build it in.')}</p>
         </div>
-      <aside class="bd-card bd-up" id="bdUp" hidden></aside>
-      <div class="bd-chips bd-filter" id="bdFilter"></div><div id="bdList" aria-live="polite"></div>`;
-    drawComposer(); drawFilter(); drawList(); loadUpdates();
+        <div class="bd-card bd-up" id="bdUp" hidden></div>
+      </div>`;
+    drawComposer(); drawFilter(); drawList(); drawTab();
+  }
+  function drawTab() {
+    ['posts', 'updates'].forEach((k) => {
+      const on = S.tab === k, tab = root.querySelector('#bdTab-' + k), pane = root.querySelector('#bdPane-' + k);
+      if (tab) tab.setAttribute('aria-selected', on);
+      if (pane) pane.hidden = !on;
+    });
+    if (S.tab === 'updates') loadUpdates();
   }
 
   window.BD = {
     show(el, c) {
       ctx = c; css();
       if (root !== el) { root = el; el.addEventListener('click', onClick); }
-      shell(); load(false);
+      S.tab = 'posts'; shell(); load(false);
     },
     // 로그인 상태가 바뀌면 글쓰기 칸과 '내 글·내 공감' 표시를 새로 고친다
     auth() { if (!root) return; drawComposer(); load(false); },

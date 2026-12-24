@@ -2,6 +2,7 @@
   {
     "date": "2026-12-24",
     "ko": [
+      "라운지의 업데이트 내역을 따로 탭으로 분리",
       "PC 상단 메뉴를 배우기·실전·내 학습 묶음으로 정리",
       "미니 게임 ‘반도체 공장 부수기’와 점수 랭킹",
       "처음 화면의 사이트 가이드에 ‘일주일간 보지 않기’",
@@ -13,6 +14,7 @@
       "수식 암기 화면의 깜빡임 수정, 버튼 색 조정"
     ],
     "en": [
+      "Update history moved to its own tab in the Lounge",
       "Desktop top menu grouped into Learn, Practice and My study",
       "“Fab Smash” mini game with a score ranking",
       "“Don’t show for a week” option on the opening site guide",

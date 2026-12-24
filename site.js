@@ -25989,7 +25989,7 @@
     function bdLoad() {
       if (window.BD) return Promise.resolve();
       if (bdLoading) return bdLoading;
-      bdLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'board.js?v=2'; sc.onload = ok; sc.onerror = () => no(new Error('board.js')); document.head.appendChild(sc); }).catch((e) => { bdLoading = null; throw e; });
+      bdLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'board.js?v=3'; sc.onload = ok; sc.onerror = () => no(new Error('board.js')); document.head.appendChild(sc); }).catch((e) => { bdLoading = null; throw e; });
       return bdLoading;
     }
     // 목록은 로그인 없이도 읽는다. 로그인돼 있으면 '내 글·내 공감'까지 받아 온다
