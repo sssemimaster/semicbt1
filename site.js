@@ -1047,7 +1047,7 @@
         const items = st.items.map((t, i) => `<li><button type="button" class="gr-it${rd[t.id] ? ' done' : ''}" onclick="navTo('view-learning',{level:'detail',theoryId:'${t.id}'})"><span class="gr-ix" aria-hidden="true">${rd[t.id] ? '✓' : i + 1}</span><span class="gr-tt"><b>${escH(t.title)}${t.premium ? pmLk(t.id) : ''}</b></span><em class="gr-mn">${genMins(t)}분</em><span class="gr-ch" aria-hidden="true">›</span></button></li>`).join('');
         return `<li class="gr-st${full ? ' full' : ''}"><div class="gr-cd"><button type="button" class="gr-h" onclick="navTo('view-learning',{level:'subject',category:'${jsq(category)}',subject:'${jsq(st.sub)}'})"><span class="gr-nd" aria-hidden="true">${st.u && st.u.icon ? st.u.icon : '📂'}</span><span class="gr-hx"><b>${escH(st.sub)}</b>${st.u && st.u.desc ? `<em>${escH(st.u.desc)}</em>` : ''}</span><span class="gr-hm"><span>문서 ${n}개</span><span>약 ${mins}분 읽기</span><span class="gr-rd">읽음 ${r}/${n}</span></span><span class="gr-go" aria-hidden="true">›</span></button><div class="gr-bar" aria-hidden="true"><i style="width:${Math.round(r / n * 100)}%"></i></div><ol class="gr-il">${items}</ol></div></li>`;
       }).join('');
-      container.insertAdjacentHTML('beforeend', `<div class="gr-rm"><div class="gr-top"><p>위에서 아래로 차례대로 읽거나, 궁금한 글을 바로 눌러 보세요</p><span>읽음 ${done}/${total}편</span></div><ol class="gr-sl">${html}</ol></div>`);
+      container.insertAdjacentHTML('beforeend', `<div class="gr-rm"><div class="gr-top"><span>읽음 ${done}/${total}편</span></div><ol class="gr-sl">${html}</ol></div>`);
     }
 
     // 심화 이론 > 현장 직무: 생산·설비 현장에서 하루를 보내는 순서로 묶은 로드맵. 글이 아직 없는 칸은 "준비 중"으로 자리만 보여 주고,
@@ -1184,7 +1184,12 @@
       if (category === ADV_CAT && list.some(t => t.lab)) renderAdvRoadmap(list, container);   // 장비 사용 가이드는 장비 체험처럼 공정 순서 로드맵으로 보여준다
       else {   // 분류 로드맵과 같은 읽는 순서로 번호를 매긴다
         if (!courseData && !courseFailed) loadCourse().then(j => { if (j && currentViewId === 'view-learning' && learnState.level === 'subject' && learnState.category === category && learnState.subject === subject) renderTitlesDOM(category, subject); });
-        genOrdered(category, subject).items.forEach((t, i) => renderTitleCard(t, container, i + 1));
+        const items = genOrdered(category, subject).items;
+        if (items.length) {   // 한 장의 목차
+          const sheet = document.createElement('div'); sheet.className = 'tc-sheet';
+          sheet.innerHTML = `<div class="tc-h"><b>${escH(subject)}</b><span>문서 ${items.length}개</span></div>`;
+          items.forEach((t, i) => renderTitleCard(t, sheet, i + 1)); container.appendChild(sheet);
+        }
       }
       container.insertAdjacentHTML('beforeend', folderBar(category, subject));
     }
@@ -1254,7 +1259,7 @@
       }
       const rd = !!((pathState && pathState.read) || {})[t.id], lead = theoryLead(t);
       btn.type = 'button'; btn.className = 'tc' + (rd ? ' done' : ''); btn.onclick = () => navTo('view-learning', { level: 'detail', theoryId: t.id });
-      btn.innerHTML = `<span class="gr-ix" aria-hidden="true">${rd ? '✓' : no || ico('book')}</span><span class="tc-b"><b>${escH(t.title)}</b>${lead ? `<em data-noi18n>${escH(lead)}</em>` : ''}<small>${no ? '' : `<span>${escH(t.subject || '')}</span> · `}<span>약 ${genMins(t)}분 읽기</span></small></span><span class="gr-ch" aria-hidden="true">›</span>`;
+      btn.innerHTML = `<span class="gr-ix" aria-hidden="true">${rd ? '✓' : no || ico('book')}</span><span class="tc-b"><b>${escH(t.title)}</b>${lead ? `<em data-noi18n>${escH(lead)}</em>` : ''}${no ? '' : `<small>${escH(t.subject || '')}</small>`}</span><em class="gr-mn">${genMins(t)}분</em>`;
       container.appendChild(btn);
     }
 
@@ -25993,7 +25998,7 @@
     function bdLoad() {
       if (window.BD) return Promise.resolve();
       if (bdLoading) return bdLoading;
-      bdLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'board.js?v=2'; sc.onload = ok; sc.onerror = () => no(new Error('board.js')); document.head.appendChild(sc); }).catch((e) => { bdLoading = null; throw e; });
+      bdLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'board.js?v=3'; sc.onload = ok; sc.onerror = () => no(new Error('board.js')); document.head.appendChild(sc); }).catch((e) => { bdLoading = null; throw e; });
       return bdLoading;
     }
     // 목록은 로그인 없이도 읽는다. 로그인돼 있으면 '내 글·내 공감'까지 받아 온다
