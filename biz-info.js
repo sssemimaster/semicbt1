@@ -10,8 +10,9 @@ window.BIZ = {
   host: 'GitHub, Inc.(웹 호스팅) · Cloudflare, Inc.(결제·토큰 서버)',   // 호스팅서비스 제공자 (전자상거래법상 표시 항목)
   email: 'semicarve313@naver.com',     // 고객센터·개인정보 문의 이메일
   privacyOfficer: '채제욱',            // 개인정보 보호책임자
-  termsEffective: '2026년 11월 25일',                  // 이용약관·환불정책 시행일 (예: 2026년 12월 1일)
-  privacyEffective: '2026년 11월 25일',                // 개인정보 처리방침 시행일
+  termsEffective: '2026년 12월 31일',                  // 이용약관 시행일 (예: 2026년 12월 1일)
+  refundEffective: '2026년 11월 25일',                 // 환불정책 시행일
+  privacyEffective: '2026년 12월 24일',                // 개인정보 처리방침 시행일
   // 영어 화면에 쓰는 표기 (등록된 정식 표기는 위의 한국어)
   en: {
     name: 'SemiSaegim (반도체새김)',
@@ -20,7 +21,8 @@ window.BIZ = {
     address: 'No. 301, Bldg. 2710, 25 Sangdong-ro, Wonmi-gu, Bucheon-si, Gyeonggi-do, Republic of Korea',
     host: 'GitHub, Inc. (web hosting) · Cloudflare, Inc. (payment and token server)',
     privacyOfficer: 'Chae Jae Wook (채제욱)',
-    termsEffective: 'November 25, 2026',
-    privacyEffective: 'November 25, 2026',
+    termsEffective: 'December 31, 2026',
+    refundEffective: 'November 25, 2026',
+    privacyEffective: 'December 24, 2026',
   },
 };

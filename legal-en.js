@@ -53,6 +53,11 @@
     </ol>
     <h2>Article 6 (Unlocking)</h2>
     <p>Once unlocked with tokens on an account, content stays available for as long as the Service is provided. A bundle unlock leaves out items you have already opened and charges only for the rest. Unlocked content is for personal study only; copying, redistributing, or selling it is prohibited. Some content chosen by the operator (free previews) can be viewed without tokens just by logging in, and the operator may change which content this covers.</p>
+    <h2>Article 6-2 (Lounge posts)</h2>
+    <p>The Lounge is a board for cheers, chat, ideas, and bug reports. Anyone can read it; writing, liking, and reporting require login. Only the nickname you choose is shown.</p>
+    <p>Posts that infringe the rights of others (defamation, invasion of privacy, etc.), personal information, abuse, advertising, flooding, illegal content, and posts impersonating the operator are not allowed. The operator may hide or delete them without notice.</p>
+    <p>If a post infringes your rights, press Report on the post or contact customer support with an explanation to request deletion or publication of a rebuttal. The operator will take the necessary measures, such as deletion or a temporary block, without delay and notify the requester and the author. If it is hard to decide whether rights were infringed or a dispute is expected, the post may be hidden temporarily for up to 30 days. A post reported by several accounts is hidden automatically until the operator reviews it.</p>
+    <p>The author of a hidden or deleted post may object through customer support. Authors are responsible for their posts, and ideas may be freely used to improve the service.</p>
     <h2>Article 7 (Restrictions on use)</h2>
     <p>Users must not earn missions or tokens with automated programs, collect free tokens through multiple accounts, or call the Service abnormally to get around locks. If a violation is confirmed, the operator may take back tokens obtained unfairly and restrict use.</p>
     <h2>Article 8 (Copyright)</h2>
@@ -68,7 +73,7 @@
     <p class="mut">Addendum: these terms take effect on <span data-biz="termsEffective"></span>.</p>
   </div>`],
     refund: ['Refund Policy', `
-  <p class="mut">Effective: <span data-biz="termsEffective"></span> · This policy is part of the <a href="terms.html">Terms of Service</a>.</p>${NOTE}
+  <p class="mut">Effective: <span data-biz="refundEffective"></span> · This policy is part of the <a href="terms.html">Terms of Service</a>.</p>${NOTE}
   <div class="card">
     <p>You can request a refund within 7 days of payment. Tokens you have used are counted at the regular price (₩200 each) and deducted from the amount paid, and the rest is returned. Tokens already spent on unlocking cannot be refunded. Up to 2 refunds per account per 30 days are processed instantly, and a reason must be given with the request.</p>
     <table>
@@ -98,19 +103,21 @@
     <table id="bizTable"></table>
   </div>`],
     privacy: ['Privacy Policy', `
-  <p class="mut">Effective: <span data-biz="privacyEffective"></span> (previous version effective: November 15, 2026) · This site collects personal information only when you use the optional Google login. Without logging in, your study records are stored only on your device (browser) and are not sent to a server. Statistics on visitor numbers are collected whether or not you log in (see section 6).</p>${NOTE}
+  <p class="mut">Effective: <span data-biz="privacyEffective"></span> (previous version effective: November 25, 2026) · This site collects personal information only when you use the optional Google login. Without logging in, your study records are stored only on your device (browser) and are not sent to a server. Statistics on visitor numbers are collected whether or not you log in (see section 6).</p>${NOTE}
   <div class="card">
     <h2>1. What we collect and why</h2>
     <table>
       <tr><th>Google account information</th><td>Name, email address, profile photo URL, unique account ID — to confirm login and show the account screen</td></tr>
       <tr><th>Study records</th><td>Check-in dates, daily study records (titles of theory read, question topics, counts), wrong-answer notes, solving statistics, favorites — synced so you can continue on several devices</td></tr>
       <tr><th>Payment and token information</th><td>Order number, payment amount, time and status, refund records (including reason and note), token grants, use and unlocks — to process payments and refunds, manage tokens and unlocks, and prevent abuse. Card numbers and other payment-method details are handled by the payment provider and are not stored by the operator.</td></tr>
+      <tr><th>Lounge posts</th><td>Nickname, message, time written, like and report records, unique account ID — to run the board and prevent flooding and abuse. Other users see only the nickname and message. Posts are public, so do not include your name, contact details, or other personal information.</td></tr>
       <tr><th>Study events recorded on the server</th><td>While logged in, identifiers and times of theory read and questions solved (to judge the daily mission), and dates check-in rewards were received (to prevent duplicates)</td></tr>
     </table>
     <p class="mut">These items are not used for advertising or marketing and are not sold or provided to third parties, except for the outsourcing of payment processing (section 3). Passwords are managed by Google and this site cannot see them.</p>
 
     <h2>2. How long we keep it</h2>
     <p>Until you delete your account records or ask for them to be deleted. After logging in, pressing <b>"Delete my records saved to the account"</b> on the My account screen deletes the stored records immediately.</p>
+    <p>Lounge posts are kept until the author deletes them or deletes the account records. Deleting account records also deletes that account's posts, likes, and reports.</p>
     <p>Payment and refund records are kept as required by the Act on the Consumer Protection in Electronic Commerce and then destroyed: 5 years for contract and withdrawal records, 5 years for payment and supply records, and 3 years for consumer complaint and dispute records. When an account is deleted, study events and remaining tokens on the server are erased, and orders, the token ledger, and unlock records are kept for those periods. Check-in reward records are kept for 1 year after deletion to prevent repeatedly rejoining with the same account to collect free tokens.</p>
 
     <h2>3. Outsourcing and overseas transfer</h2>
@@ -128,7 +135,7 @@
     <table>
       <tr><th>Recipient</th><td>Cloudflare, Inc. (server and database operation)</td></tr>
       <tr><th>Country, time, method</th><td>United States and other countries where Cloudflare servers are located · when token, payment, and unlock features are used after login · over the network</td></tr>
-      <tr><th>Items transferred</th><td>Unique account ID, payment, token and unlock records, study events</td></tr>
+      <tr><th>Items transferred</th><td>Unique account ID, payment, token and unlock records, study events, Lounge posts</td></tr>
       <tr><th>Purpose, retention</th><td>Token and payment processing · same as section 2</td></tr>
     </table>
     <p class="mut">If you do not want overseas transfer, you can use the site as it is without logging in.</p>

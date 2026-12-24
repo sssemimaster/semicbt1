@@ -479,7 +479,7 @@
     // 푸터: 약관 링크와 사업자 정보 (전자상거래법상 사이트에 표시해야 하는 항목). 값은 biz-info.js 한 곳에서 고친다
     function bizFooterInit() {
       [['termsFooterLink', 'terms.html'], ['refundFooterLink', 'refund.html']].forEach(([id, f]) => { const a = document.getElementById(id); if (a) a.href = ROOT + f; });
-      const sc = document.createElement('script'); sc.src = ROOT + 'biz-info.js?v=3';
+      const sc = document.createElement('script'); sc.src = ROOT + 'biz-info.js?v=4';
       sc.onload = () => {
         const B = window.LANG === 'en' && window.BIZ ? Object.assign({}, window.BIZ, window.BIZ.en) : window.BIZ, box = document.getElementById('bizInfo'); if (!B || !box) return;
         const it = (k, v) => v ? `<span class="inline-block mr-3"><span>${k}</span> <span data-noi18n>${escH(v)}</span></span>` : '';
@@ -871,7 +871,7 @@
       ly = y;
     }, { passive: true }); })();
     function applyState(viewId, state) {
-      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula', 'view-board'].forEach(id => document.getElementById(id).classList.add('hidden'));
       const vEl = document.getElementById(viewId); vEl.classList.remove('hidden'); currentViewId = viewId; vEl.classList.remove('view-enter'); void vEl.offsetWidth; vEl.classList.add('view-enter');
       if (viewId !== 'view-exam') stopExamTimer();
       if (viewId !== 'view-learning') returnCtx = null;
@@ -892,6 +892,7 @@
       if (viewId === 'view-guide') enterGuide();
       if (viewId === 'view-subjects') renderHomeSubjects();
       if (viewId === 'view-menu') renderMenu();
+      if (viewId === 'view-board') enterBoard();
       if (viewId === 'view-roadmap') enterRoadmap(); else delete learnState.rm;
       if (viewId === 'view-formula') enterFormula(); else { delete learnState.fm; document.body.classList.remove('fm-lock'); }
       rmSync();
@@ -24123,15 +24124,19 @@
       const ex = document.getElementById('examRow'); document.getElementById('examToggle').checked = !!preExam && mode === 'quiz';
       ex.classList.toggle('hidden', mode !== 'quiz'); ex.classList.toggle('flex', mode === 'quiz');
       const gr = document.getElementById('rvGear'); if (gr) { gr.classList.remove('hidden'); gr.setAttribute('aria-label', mode === 'quiz' ? '복습 문제 비율 설정' : '면접 설정'); }
-      document.getElementById('select-subject').value = 'ALL'; setupSubs.clear();
+      document.getElementById('select-subject').value = 'ALL'; setupSubs.clear(); setupType = 'all';
       updateSetupHint();
       navTo('view-setup');
     }
     // 과목은 여러 개 고를 수 있다. 하나도 고르지 않으면 '전체 과목'.
     const setupSubs = new Set();
+    // 문제 유형: 전체 / 계산 문제만 (문제 풀이에서만 고른다)
+    let setupType = 'all';
+    const TYPE_CHIPS = [['all', '전체 문제', '개념과 계산을 섞어서'], ['calc', '계산 문제', '수식으로 값 구하기 · 계산기 필요']];
+    const setupData = () => currentMode !== 'quiz' ? allInterviewData : setupType === 'calc' ? allQuizData.filter(q => q.type === 'calc') : allQuizData;
     function setupPool() {
       const subs = [...setupSubs];
-      const data = currentMode === 'quiz' ? allQuizData : allInterviewData;
+      const data = setupData();
       return data.filter(q => !subs.length || (q.category && subs.some(s => q.category.includes(s))));
     }
     const SUBJECT_CHIPS = [['ALL', '전체 과목', '모든 분야를 섞어서'], ['반도체 기초 이론', '기초 이론', '밴드 · 캐리어 · 접합'], ['반도체 소자', '소자', '트랜지스터 · 메모리'], ['반도체 8대 공정', '8대 공정', '웨이퍼부터 패키징까지'], ['차세대 첨단 기술', '첨단 기술', '차세대 소자 · 패키징']];
@@ -24143,12 +24148,16 @@
       const min = exam ? Math.ceil(real * 1.5) : Math.max(1, Math.round(real * (currentMode === 'quiz' ? 1 : 2)));
       document.getElementById('setupTime').textContent = real ? `${exam ? '제한' : '약'} ${min}분` : '–';
       document.getElementById('setupMeter').style.width = (want ? Math.min(100, real / want * 100) : 0) + '%';
-      const data = currentMode === 'quiz' ? allQuizData : allInterviewData, cnt = document.getElementById('select-count').value;
+      const data = setupData(), cnt = document.getElementById('select-count').value, quiz = currentMode === 'quiz';
+      document.getElementById('typeRow').classList.toggle('hidden', !quiz);
+      document.getElementById('countLabel').textContent = quiz ? '03 · 문항 수' : '02 · 문항 수';
+      document.getElementById('typeChips').innerHTML = TYPE_CHIPS.map(([v, name, sub]) => `<button data-type="${v}" aria-pressed="${setupType === v}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${setupType === v ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold text-indigo-600 dark:text-cyan-300">${v === 'calc' ? allQuizData.filter(q => q.type === 'calc').length : allQuizData.length}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1" style="word-break:keep-all">${sub}</span></button>`).join('');
       document.getElementById('subjectChips').innerHTML = SUBJECT_CHIPS.map(([v, name, sub]) => { const c = v === 'ALL' ? data.length : data.filter(q => q.category && q.category.includes(v)).length;
         return `<button data-sub="${v}" aria-pressed="${v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v)}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${(v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v)) ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold ${c ? 'text-indigo-600 dark:text-cyan-300' : 'text-slate-400'}">${c}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1">${sub}</span></button>`; }).join('');
       document.getElementById('countChips').innerHTML = COUNT_OPTIONS[currentMode].map(c => `<button data-cnt="${c}" class="chip py-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] text-center ${String(c) === cnt ? 'chip-on' : ''}"><span class="font-display text-2xl font-bold text-slate-900 dark:text-white">${c}</span><span class="block text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">${unit}\u200b</span></button>`).join('');
     }
     document.getElementById('subjectChips').addEventListener('click', (e) => { const b = e.target.closest('[data-sub]'); if (!b) return; const v = b.dataset.sub; if (v === 'ALL') setupSubs.clear(); else if (setupSubs.has(v)) setupSubs.delete(v); else setupSubs.add(v); updateSetupHint(); });
+    document.getElementById('typeChips').addEventListener('click', (e) => { const b = e.target.closest('[data-type]'); if (b) { setupType = b.dataset.type; updateSetupHint(); } });
     document.getElementById('countChips').addEventListener('click', (e) => { const b = e.target.closest('[data-cnt]'); if (b) { document.getElementById('select-count').value = b.dataset.cnt; updateSetupHint(); } });
     function startSession() {
       const cnt = parseInt(document.getElementById('select-count').value) || COUNT_DEFAULT[currentMode];
@@ -24964,7 +24973,7 @@
         const app = A.initializeApp(cfg), auth = U.getAuth(app);
         fb = { app, auth, U };
         U.getRedirectResult(auth).catch((e) => { acct.err = acctErr(e); renderAcct(); });
-        U.onAuthStateChanged(auth, (u) => { acct.user = u; if (u) hintSet(true); renderAcct(); if (u) syncNow(); walletLoad().then(() => { if (u) payResume(); }); });
+        U.onAuthStateChanged(auth, (u) => { acct.user = u; if (u) hintSet(true); renderAcct(); if (currentViewId === 'view-board' && window.BD) window.BD.auth(); if (u) syncNow(); walletLoad().then(() => { if (u) payResume(); }); });
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && acct.user && Date.now() - acct.last > 60000) syncNow(); });
       })().catch((e) => { sdkP = null; acct.err = '로그인 모듈을 불러오지 못했어요. 네트워크를 확인해 주세요.'; renderAcct(); throw e; });
       return sdkP;
@@ -25354,8 +25363,8 @@
     }
     idle(acctInit, 3000);
     function updateNav() {
-      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
-      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'note', 'subjects'].includes(map[v])))));
+      const v = currentViewId, map = { 'view-lobby': 'home', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-board': 'board', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
+      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'note', 'subjects', 'board'].includes(map[v])))));
       document.body.dataset.view = v; document.body.dataset.lvl = learnState.level;   // 모바일 화면 조정용 (하단 탭 숨김, 이론 머리글 숨김)
     }
     // 모바일 '더보기' 탭
@@ -25473,7 +25482,7 @@
       if (root.nodeType === 3) nodes.push(root);
       else if (root.nodeType === 1 && !SKIP_TAGS.has(root.tagName)) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) nodes.push(n); }
       nodes.forEach(n => {
-        const par = n.parentNode; if (!par || SKIP_TAGS.has(par.tagName) || par.namespaceURI === 'http://www.w3.org/2000/svg' || !n.nodeValue) return;
+        const par = n.parentNode; if (!par || SKIP_TAGS.has(par.tagName) || par.namespaceURI === 'http://www.w3.org/2000/svg' || !n.nodeValue || (par.closest && par.closest('[data-noicon]'))) return;
         EMO_RE.lastIndex = 0; if (!EMO_RE.test(n.nodeValue)) return;
         const html = n.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(EMO_RE, (m, ch) => { const k = EMOJI_ICON[ch]; return k === 'none' ? '' : iconHTML(k); });
         const tpl = document.createElement('template'); tpl.innerHTML = html; par.replaceChild(tpl.content, n);
@@ -25956,6 +25965,29 @@
       if (!window.FM) root.innerHTML = '<div class="jx-load">' + escH('수식 암기창을 불러오는 중…') + '</div>';
       fmLoad().then(() => { if (currentViewId === 'view-formula') window.FM.show(root, fmCtx()); })
         .catch(() => { root.innerHTML = '<div class="jx-load">' + escH('수식 암기창을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.') + '</div>'; });
+    }
+    // ===== 라운지(의견 게시판): 화면을 처음 열 때만 board.js 를 불러온다 =====
+    let bdLoading = null;
+    function bdLoad() {
+      if (window.BD) return Promise.resolve();
+      if (bdLoading) return bdLoading;
+      bdLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'board.js?v=2'; sc.onload = ok; sc.onerror = () => no(new Error('board.js')); document.head.appendChild(sc); }).catch((e) => { bdLoading = null; throw e; });
+      return bdLoading;
+    }
+    // 목록은 로그인 없이도 읽는다. 로그인돼 있으면 '내 글·내 공감'까지 받아 온다
+    async function bdList(cat, before) {
+      const path = '/board?cat=' + encodeURIComponent(cat || '') + '&before=' + (before || 0);
+      if (acct.user) { const r = await apiJson(path); if (r.status !== 401) return r; }
+      const r = await fetch(API_BASE + path);
+      let j = {}; try { j = await r.json(); } catch (e) {}
+      return { status: r.status, body: j };
+    }
+    function enterBoard() {
+      const root = document.getElementById('bdRoot');
+      if (!window.BD) root.innerHTML = '<div class="jx-load">' + escH(T('라운지를 여는 중…')) + '</div>';
+      if (!acct.user && acct.ready && hintGet()) acctSdk().catch(() => {});
+      bdLoad().then(() => { if (currentViewId === 'view-board') window.BD.show(root, { en: window.LANG === 'en', esc: escH, user: () => acct.user, login: openAcct, list: bdList, post: (path, body) => apiJson(path, 'POST', body), toast: pmToast }); })
+        .catch(() => { root.innerHTML = '<div class="jx-load">' + escH(T('라운지를 열지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.')) + '</div>'; });
     }
     function enterRoadmap() {
       const root = document.getElementById('rmRoot');

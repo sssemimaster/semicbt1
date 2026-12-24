@@ -216,6 +216,12 @@ window.I18N_EN = {
 "01 · 과목": "01 · Subjects",
 "· 여러 개 고를 수 있어요": "· pick as many as you like",
 "02 · 문항 수": "02 · Questions",
+"03 · 문항 수": "03 · Questions",
+"02 · 유형": "02 · Type",
+"전체 문제": "All questions",
+"개념과 계산을 섞어서": "Concepts and calculations mixed",
+"계산 문제": "Calculations",
+"수식으로 값 구하기 · 계산기 필요": "Work out values · calculator needed",
 "모의고사 모드": "Mock exam mode",
 "문항당 90초 타이머 · 풀이 중 정답 비공개 · 마지막에 채점": "90-second timer per question · answers hidden while solving · graded at the end",
 "← 종료": "← Quit",
@@ -20457,5 +20463,9 @@ Object.assign(window.I18N_EN, {
   "투영 비정": "Projected range, Rp",
   "평균 자유 경로": "Mean free path",
   "플랫밴드 전압": "Flat-band voltage",
-  "이론 · 품질 용어와 지표 (Cpk · DPPM · Excursion)": "Theory · Quality Terms and Metrics (Cpk · DPPM · Excursion)"
+  "이론 · 품질 용어와 지표 (Cpk · DPPM · Excursion)": "Theory · Quality Terms and Metrics (Cpk · DPPM · Excursion)",
+  "라운지": "Lounge",
+  "응원·건의 남기기 ›": "Cheers and ideas ›",
+  "라운지를 여는 중…": "Opening the lounge…",
+  "라운지를 열지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.": "The lounge could not be opened. Check your connection and try again."
 });

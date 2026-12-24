@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=29"></script>
+  <script src="../../i18n.js?v=32"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -2255,6 +2255,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <button type="button" data-nav="interview" onclick="openSetup('interview'); toggleSidebar()" class="sb-it sb-c5"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg></span><span class="sb-tx">면접 대비</span></button>
       <button type="button" data-nav="note" onclick="navTo('view-note'); toggleSidebar()" class="sb-it sb-c6"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></span><span class="sb-tx">오답 노트</span></button>
       <button type="button" data-nav="subjects" onclick="navTo('view-subjects'); toggleSidebar()" class="sb-it sb-c7"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="sb-tx">학습 통계</span></button>
+      <button type="button" data-nav="board" onclick="navTo('view-board'); toggleSidebar()" class="sb-it sb-c5"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg></span><span class="sb-tx">라운지</span></button>
       <button type="button" data-nav="guide" onclick="guideOpen(); toggleSidebar()" class="sb-it sb-c0"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="sb-tx">사이트 가이드</span></button>
     </nav>
     <div class="sb-foot">
@@ -2289,6 +2290,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         <button data-nav="interview" onclick="openSetup('interview')" class="nav-btn">면접</button>
         <button data-nav="note" onclick="navTo('view-note')" class="nav-btn">오답노트</button>
         <button data-nav="subjects" onclick="navTo('view-subjects')" class="nav-btn">학습통계</button>
+        <button data-nav="board" onclick="navTo('view-board')" class="nav-btn">라운지</button>
       </nav>
       <div class="app-r flex items-center gap-2">
         <button id="navAttend" onclick="navTo('view-lobby'); setTimeout(()=>document.getElementById('waferPanel').scrollIntoView({behavior:'smooth',block:'center'}),60)" class="hidden sm:flex items-center gap-1.5 text-xs font-bold bg-slate-900/5 hover:bg-slate-900/10 border border-slate-200 dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/10 px-3 h-9 rounded-full transition"><span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-cyan-300"></span><span id="navAttendText">출석 0일</span></button>
@@ -2406,7 +2408,11 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         <select id="select-count" class="hidden" onchange="updateSetupHint()"></select>
         <p class="eyebrow mb-3" style="color:#94a3b8">01 · 과목 <span id="subjPick" style="letter-spacing:0;text-transform:none;font-weight:500">· 여러 개 고를 수 있어요</span></p>
         <div id="subjectChips" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-7"></div>
-        <p class="eyebrow mb-3" style="color:#94a3b8">02 · 문항 수</p>
+        <div id="typeRow" class="mb-7">
+          <p class="eyebrow mb-3" style="color:#94a3b8">02 · 유형</p>
+          <div id="typeChips" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+        <p id="countLabel" class="eyebrow mb-3" style="color:#94a3b8">02 · 문항 수</p>
         <div id="countChips" class="grid grid-cols-3 gap-2.5 mb-6"></div>
         <div class="rounded-xl bg-slate-50 dark:bg-[#0a1020] border border-slate-100 dark:border-white/10 p-4 mb-5">
           <div class="flex justify-between gap-3 text-xs mb-2.5"><span id="setupHint" class="text-slate-500 dark:text-slate-400"></span><span id="setupTime" class="font-mono font-bold text-slate-600 dark:text-slate-300 shrink-0"></span></div>
@@ -2854,6 +2860,10 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         <button type="button" class="mn-cell" onclick="navTo('view-experience')"><svg viewBox="0 0 24 24" class="du" aria-hidden="true"><path class="f" d="M3 9a2 2 0 012-2h14a2 2 0 012 2v5a3 3 0 01-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 01-3-3z"/><path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v5a3 3 0 01-3 3h-2.5l-1.5-2h-4l-1.5 2H6a3 3 0 01-3-3z"/><path class="a" d="M7.5 11.5h1.5M15 11.5h1.5"/></svg><span>직무 체험</span></button>
         <button type="button" class="mn-cell" onclick="navTo('view-roadmap')"><svg viewBox="0 0 24 24" class="du" aria-hidden="true"><path d="M6.5 6h11M6.5 18H10l4-4h3.5"/><circle class="f a" cx="5" cy="6" r="1.9"/><circle class="f a" cx="19" cy="6" r="1.9"/><circle class="f a" cx="19" cy="14" r="1.9"/><circle class="f a" cx="5" cy="18" r="1.9"/></svg><span>전공 로드맵</span></button>
       </div>
+      <h3 class="mn-lb">소통</h3>
+      <div class="mn-card mn-list">
+        <button type="button" class="mn-row" onclick="navTo('view-board')"><span>라운지</span><em>응원·건의 남기기 ›</em></button>
+      </div>
       <h3 class="mn-lb">설정</h3>
       <div class="mn-card mn-list">
         <button type="button" class="mn-row" onclick="toggleTheme(); renderMenu()" role="switch" id="mnDark"><span>다크 모드</span><i class="mn-sw"></i></button>
@@ -2861,6 +2871,11 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         <button type="button" class="mn-row" onclick="guideOpen()"><span>사이트 가이드</span><em>›</em></button>
         <button type="button" class="mn-row hidden" id="mnPwa" onclick="installApp()"><span>앱으로 설치하기</span><em>›</em></button>
       </div>
+    </div>
+    <!-- 라운지(의견 게시판): 내용은 board.js 가 그린다 -->
+    <div id="view-board" class="hidden w-full flex flex-col">
+      <button onclick="backOrLobby()" class="back-link mb-5">← 돌아가기</button>
+      <div id="bdRoot" data-noi18n data-noicon></div>
     </div>
     <!-- 📖 반도체 용어 단어장 -->
     <div id="view-subjects" class="hidden w-full flex flex-col">
@@ -3017,7 +3032,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
   <footer class="border-t border-slate-200 dark:border-white/10 mt-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm">
-      <div><div class="font-bold text-slate-800 dark:text-white">반도체 <span class="text-indigo-600 dark:text-cyan-300">새김</span></div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">오늘의 배움을 새기다 · LEARN · RECORD · EVOLVE</p><button type="button" onclick="guideOpen()" class="mt-2 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">사이트 가이드</button></div>
+      <div><div class="font-bold text-slate-800 dark:text-white">반도체 <span class="text-indigo-600 dark:text-cyan-300">새김</span></div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">오늘의 배움을 새기다 · LEARN · RECORD · EVOLVE</p><button type="button" onclick="guideOpen()" class="mt-2 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">사이트 가이드</button><button type="button" onclick="navTo('view-board')" class="mt-2 ml-4 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">라운지</button></div>
       <p class="text-xs text-slate-400 dark:text-slate-500 sm:max-w-sm sm:text-right leading-relaxed">AI가 생성한 문제와 이론은 검수 후 게시돼요. 오류를 발견하면 문제 풀이 중 🚨 제보를 눌러 알려 주세요.<br><a id="theoryHubLink" href="../../theory/" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">이론 전체 목록 보기</a> · <a id="privacyFooterLink" href="../../privacy.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">개인정보 처리방침</a> · <a id="termsFooterLink" href="terms.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">이용약관</a> · <a id="refundFooterLink" href="refund.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">환불정책</a></p>
     </div>
     <details id="bizBox" class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 -mt-3 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500"><summary class="biz-sum cursor-pointer select-none font-bold">사업자 정보</summary><div id="bizInfo" class="mt-1.5"></div></details>
@@ -3041,7 +3056,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=66"></script>
+  <script src="../../site.js?v=69"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

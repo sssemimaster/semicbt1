@@ -1,0 +1,65 @@
+[
+  {
+    "date": "2026-12-24",
+    "ko": [
+      "계산 문제 44개, 문제 풀이 설정에 유형 선택",
+      "라운지(의견 게시판)와 업데이트 내역",
+      "기초 이론 78편에 ‘핵심만 / 전체’ 보기",
+      "기초 이론 5편의 틀린 설명 수정",
+      "휴대폰 홈의 학습 버튼 네 개에 그림",
+      "수식 암기 화면의 깜빡임 수정, 버튼 색 조정"
+    ],
+    "en": [
+      "44 calculation questions and a type filter in Quiz settings",
+      "Lounge board and update history",
+      "“Key points / Full” view for 78 basic theory articles",
+      "Corrected wrong explanations in 5 basic theory articles",
+      "Drawings on the four study buttons on the phone home screen",
+      "Fixed flicker and softened button color in Formulas"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "ko": [
+      "수식 암기 메뉴 (수식 44개)",
+      "기초 이론 보강: 증착·식각·산화·배선·메모리",
+      "홈 화면 개편, 아래 창을 쓸어내려 닫기",
+      "이론 목록과 PC 화면 배치 개선",
+      "영어 화면의 남은 한글 번역"
+    ],
+    "en": [
+      "Formula memorization menu (44 formulas)",
+      "Expanded theory: deposition, etch, oxidation, interconnect, memory",
+      "Redesigned home screen; swipe down to close sheets",
+      "Better theory list and desktop layouts",
+      "Translated the remaining Korean on English screens"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "ko": [
+      "기초 이론 보강: 반도체 물리·소자·노광·이온 주입·CVD"
+    ],
+    "en": [
+      "Expanded theory: physics, devices, lithography, implantation, CVD"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "ko": [
+      "기초 이론 보강과 그림 추가: PN 접합·MOS·MOSFET·문턱 전압"
+    ],
+    "en": [
+      "Expanded theory with new figures: PN junction, MOS, MOSFET, threshold voltage"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "ko": [
+      "문제 결과 화면에 영역별 결과·약점·다시 볼 이론"
+    ],
+    "en": [
+      "Results screen shows scores by area, weak spots and theory to review"
+    ]
+  }
+]

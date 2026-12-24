@@ -9,3 +9,9 @@ Rules:
 - After modifying code, run `python scripts/graphify_sync.py` (not bare `graphify update .`) to keep the graph current (AST-only, no API cost). It first mirrors the inline `<script>` of root *.html into `.graphify-src/*.inline.js`; graph nodes with `src=.graphify-src/index.inline.js loc=L123` are `index.html:123` (line numbers are identical), so Read/Edit index.html at that line.
 - The app's main script lives in `site.js` (it was split out of index.html so each page stays well under 1 MB for crawlers/AI readers such as Glean). Graph nodes in `site.js` are read/edited there directly. Keep index.html small: do not put large scripts or data back inline; Tailwind scans `site.js` too (see `tailwind_config.js` and `build_pages.yml`).
 - graphify-out/ and .graphify-src/ are git-ignored on purpose: the graph is local to this PC and is not committed. Rebuild it locally with the sync script above; do not add these folders to git.
+
+## 업데이트 내역
+
+- 이용자가 느낄 수 있는 변경(새 기능, 콘텐츠 추가·수정, 버그 수정)을 올릴 때는 같은 PR에서 `data/updates.json` 맨 앞 날짜 묶음에 한 줄을 추가한다. 라운지의 '업데이트 내역' 칸에 그대로 보인다.
+- 날짜는 반영하는 날, `ko`·`en` 두 언어를 같은 순서로 적는다.
+- 문구는 짧은 명사형. 파일 이름, PR 번호, 서버 내부 사정, 아직 반영되지 않은 일은 적지 않는다.
