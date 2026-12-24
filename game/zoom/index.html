@@ -151,6 +151,134 @@ function softShadow(w,d,op=.5){
 /* 반투명으로 사라지게 할 재질 묶음 */
 function fadeGroup(g){const list=[];g.traverse(o=>{if(o.material){o.material=o.material.clone();list.push({o,m:o.material,base:o.material.opacity,t:o.material.transparent});}});
   return a=>{for(const e of list){e.m.opacity=e.base*a;const tr=e.t||a<.999;if(e.m.transparent!==tr){e.m.transparent=tr;e.m.needsUpdate=true;}e.m.depthWrite=a>.6&&!e.t;e.o.visible=a>.01;}};}
+/* ───────── 언어 ─────────
+   사이트(i18n.js)와 같은 기준: ?lang= → 사이트에서 고른 언어 → 기기 언어(한국어가 아니면 영어) */
+const LANG=(()=>{
+  let q=null,s=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}
+  try{s=localStorage.getItem('lang');}catch(e){}
+  if(q==='en'||q==='ko'){s=q;try{localStorage.setItem('lang',q);}catch(e){}}
+  if(s)return s==='en'?'en':'ko';
+  const ua=navigator.userAgent||'',first=String((navigator.languages||[])[0]||navigator.language||'').toLowerCase();
+  return !/bot|crawl|spider|slurp|yeti|daum|naver|lighthouse|pagespeed|preview/i.test(ua)&&first&&first.indexOf('ko')!==0?'en':'ko';
+})();
+const EN={
+  'DRAM 속으로 | 반도체새김':'Inside DRAM | SemiSaegim',
+  '노트북에서 실리콘 원자까지 확대하며 보는 DRAM의 구조와 제작 과정':'DRAM structure and fabrication, zooming from a laptop down to silicon atoms',
+  '반도체새김':'SemiSaegim','제작 과정':'Process','출처':'Sources','축소':'Zoom out','확대 보기로':'Back to zoom','확대 보기':'Zoom view','더 확대':'Zoom in',
+  'DRAM 속으로':'Inside DRAM','노트북에서 실리콘 원자까지':'From a laptop to silicon atoms','한 번에 확대해 보는 메모리의 구조':'Memory structure in one continuous zoom',
+  '두 손가락으로 확대·축소, 한 손가락으로 돌려 보기':'Pinch to zoom, drag to rotate',
+  '크기는 공개 자료 기준, 회사별 내부 설계는 대표 모식도':'Sizes from public sources; internal designs are representative diagrams',
+  '시작':'Start','출처와 표시 기준':'Sources and labels','닫기':'Close','이 기기에서는 3D 화면을 열 수 없음':'3D graphics are not available on this device',
+  '처음으로':'Start over','처음 단계로':'First step','다음 단계':'Next step','대표 모식도':'Representative diagram','공개 규격 기준':'Public specifications',
+
+  /* 단계 */
+  '노트북':'Laptop','RAM 모듈':'RAM module','칩':'Chip','칩 속':'Inside chip','다이':'Die','뱅크':'Bank','셀 덩어리':'Cell mats','셀 배열':'Cell array','셀':'Cell','셀 2개':'Two cells','원자':'Atoms','실리콘':'Silicon','DRAM 칩':'DRAM chip',
+  '약 36cm':'about 36 cm','두께 약 1mm':'about 1 mm thick','약 66mm²':'about 66 mm²','폭 약 0.2mm':'about 0.2 mm wide','폭 약 0.5µm':'about 0.5 µm wide','실제 높이 약 1µm':'actual height about 1 µm','폭 약 2nm':'about 2 nm wide',
+  '노트북 속':'Inside a laptop',
+  '바닥판을 연 16형급 노트북. 초록색 긴 조각이 RAM. (얇은 기종은 메모리를 보드에 직접 납땜하기도 함)':'A 16-inch class laptop with the bottom cover off. The long green boards are RAM. (Thin models may solder memory onto the mainboard.)',
+  'RAM 모듈 (DDR5 SO-DIMM)':'RAM module (DDR5 SO-DIMM)',
+  '초록색 기판에 DRAM 칩을 붙인 부품. 16GB 1랭크 모듈은 보통 16Gb 칩 8개로 구성.':'DRAM chips mounted on a green board. A 16 GB single-rank module usually carries eight 16 Gb chips.',
+  'DRAM 패키지':'DRAM package','흔히 "메모리 칩"이라 부르는 검은 조각. 진짜 반도체는 이 안에 든 다이.':'The black piece usually called a memory chip. The actual semiconductor is the die inside.',
+  '패키지를 분해하면':'Package, taken apart',
+  '위아래로 벌려 놓은 모습(실제 두께는 1mm 남짓). 와이어 본딩 방식. 더 확대하면 다이를 뒤집어 회로면을 봄.':'Layers spread apart (the real package is about 1 mm thick), wire-bonded type. Zoom further to flip the die and see its circuit side.',
+  'DRAM 다이':'DRAM die','16Gb(2GB)가 담긴 실리콘 조각. 면적 약 66~75mm², 손톱보다 작음. 배치는 대표 모식도.':'A piece of silicon holding 16 Gb (2 GB), about 66–75 mm², smaller than a fingernail. The layout is a representative diagram.',
+  '뱅크 안: MAT와 주변 회로':'Inside a bank: mats and periphery',
+  '뱅크는 작은 셀 덩어리(MAT) 수백 개로 나뉘고, 사이사이에 읽고 쓰는 회로가 있음.':'A bank is split into hundreds of small cell blocks (mats), with read and write circuits between them.',
+  '아래부터 트랜지스터(실리콘 속) → 비트라인 → 커패시터. 앞쪽은 층을 걷어 낸 모습. 셀 하나의 면적 약 0.002µm².':'From the bottom: transistors (in the silicon), bit lines, capacitors. Layers are peeled back at the front. One cell covers about 0.002 µm².',
+  '셀: 트랜지스터 1 + 커패시터 1':'Cell: 1 transistor + 1 capacitor',
+  '1비트를 저장하는 최소 단위(그림은 2개). 전하가 새므로 DDR5는 32ms 안에 모든 셀을 다시 채움(리프레시).':'The smallest unit storing one bit (two shown). Charge leaks, so DDR5 refreshes every cell within 32 ms.',
+  '실리콘 원자':'Silicon atoms',
+  '셀이 만들어지는 바탕인 실리콘 결정. 셀 하나의 폭 40~50nm에 단위 격자 80개 안팎이 늘어섬.':'The silicon crystal that cells are built in. About 80 unit cells line up across one 40–50 nm memory cell.',
+
+  /* 이름표 */
+  'Li-ion 배터리':'Li-ion battery',
+  '작업 중인 데이터를 잠시 올려 두는 주기억장치. 전원이 꺼지면 내용이 사라짐.':'Main memory holding data in use. Contents are lost when power is off.',
+  '연산을 맡는 프로세서. RAM에서 데이터를 가져와 계산.':'The processor. It fetches data from RAM and computes.',
+  '전원이 꺼져도 남는 저장장치. NAND 플래시 사용.':'Storage that keeps data without power. Uses NAND flash.',
+  '배터리':'Battery','리튬 이온 전지.':'Lithium-ion cells.','냉각팬':'Cooling fan','히트파이프로 옮겨 온 CPU 열을 밖으로 내보냄.':'Blows out CPU heat carried over by the heat pipe.',
+  '검은 칩 하나가 DRAM 다이 1개를 담은 패키지. 앞 4개 + 뒤 4개 = 16Gb × 8 = 16GB.':'Each black chip is a package holding one DRAM die. 4 front + 4 back = 16 Gb × 8 = 16 GB.',
+  '모듈에 필요한 전압을 만드는 전원 관리 칩. DDR5부터 메인보드 대신 모듈에 탑재.':'Power management chip making the module voltages. From DDR5 it sits on the module, not the mainboard.',
+  'SPD 허브':'SPD hub','용량·속도 정보를 저장해 두고 부팅할 때 메인보드에 알려 주는 칩.':'Stores capacity and speed data and reports it to the mainboard at boot.',
+  '접점 262개':'262 contacts','메인보드 슬롯과 닿는 금도금 단자. 홈 위치가 달라 다른 세대 슬롯에는 꽂히지 않음.':'Gold-plated pads that meet the slot. The notch position keeps it out of other generations’ slots.',
+  '전압을 안정시키는 작은 적층 세라믹 축전기.':'Small multilayer ceramic capacitors that steady the voltage.',
+  '몰드(EMC)':'Mold (EMC)','다이를 습기와 충격에서 지키는 검은 수지.':'Black resin protecting the die from moisture and shock.',
+  '솔더볼 78개':'78 solder balls','회로 기판에 납땜되는 작은 공 모양 단자. 간격 0.8mm.':'Small ball terminals soldered to the board, 0.8 mm pitch.',
+  '패키지 기판':'Package substrate','다이의 가는 단자를 솔더볼 간격까지 넓혀 주는 얇은 회로 기판.':'A thin board that spreads the die’s fine pads out to the solder ball pitch.',
+  '몰드':'Mold','윗면을 덮는 보호 수지.':'Protective resin over the top.',
+  '웨이퍼에서 잘라 낸 실리콘 조각. 회로면이 아래(기판 쪽)를 향함.':'Silicon cut from a wafer. The circuit side faces down, toward the substrate.',
+  '접착 필름':'Die attach film','다이를 기판에 붙임. 가운데는 배선을 위해 비워 둠.':'Bonds the die to the substrate, leaving the middle open for wires.',
+  '기판':'Substrate','가운데에 긴 창이 뚫린 회로 기판. 이 방식을 BOC(Board On Chip)라 함.':'A board with a long slot in the middle. This style is called BOC (board on chip).',
+  '본딩 와이어':'Bonding wires','다이 가운데 패드와 기판을 잇는 머리카락보다 가는 금속선.':'Wires thinner than a hair joining the die’s center pads to the substrate.',
+  '창 봉지재':'Slot encapsulant','와이어를 덮어 보호하는 수지.':'Resin covering the wires.',
+  '솔더볼':'Solder balls','패키지의 바깥 단자.':'The package’s outer terminals.',
+  '뱅크 1개':'One bank','독립적으로 동작하는 셀 묶음. 16Gb DDR5 x8은 32개(뱅크 그룹 8 × 뱅크 4). 뱅크 하나가 512Mb.':'A group of cells that works independently. 16 Gb DDR5 x8 has 32 (8 bank groups × 4), 512 Mb each.',
+  '패드와 주변 회로':'Pads and periphery','가운데 띠에 입출력 패드와 제어 회로가 모임. 신호 거리를 고르게 하려는 배치.':'I/O pads and control logic sit in the center strip to even out signal distances.',
+  '다이 면적의 대부분. 비트 160억 개 이상이 들어 있음.':'Most of the die area, holding over 16 billion bits.',
+  'MAT(셀 덩어리)':'Mat (cell block)','가로 워드라인과 세로 비트라인이 바둑판처럼 지나는 셀 배열. 한 변에 셀 500~1,000개, 크기 수십 µm.':'A grid of cells crossed by word lines and bit lines: 500–1,000 cells per side, tens of µm across.',
+  '감지 증폭기':'Sense amplifiers','셀에서 나온 아주 작은 전압 차이를 키워 0과 1을 판별하고, 셀에 다시 써 줌.':'Amplify the tiny voltage from a cell, decide 0 or 1, and write it back.',
+  '서브 워드라인 드라이버':'Sub-word-line drivers','고른 행의 워드라인에 전압을 거는 회로.':'Circuits that drive the selected word line.',
+  '커패시터':'Capacitors','전하를 담아 두는 기둥. 전하가 있으면 1, 없으면 0. 지름 수십 nm, 높이는 지름의 수십 배.':'Pillars that hold charge: charged is 1, empty is 0. Tens of nm wide and tens of times as tall.',
+  '지지막':'Support layers','가늘고 긴 기둥이 쓰러지지 않게 서로 붙잡는 얇은 막.':'Thin films tying the slender pillars together so they do not fall.',
+  '비트라인':'Bit lines','셀의 전하를 감지 증폭기까지 나르는 세로 배선.':'Lines carrying cell charge to the sense amplifiers.',
+  '워드라인':'Word lines','실리콘 안에 파묻은 가로 배선. 셀 트랜지스터의 게이트 역할.':'Lines buried in the silicon, acting as the cell transistor gates.',
+  '활성 영역':'Active area','트랜지스터가 만들어지는 비스듬한 실리콘 섬. 하나를 셀 2개가 나눠 씀.':'Slanted silicon islands where transistors are made, one shared by two cells.',
+  '쓰기 — 워드라인 ON, 전하가 커패시터로 들어가 1 저장':'Write: word line on, charge flows into the capacitor to store 1',
+  '보관 — 워드라인 OFF, 전하가 조금씩 새어 나감':'Hold: word line off, charge slowly leaks',
+  '읽기 — 전하가 비트라인으로 나가고, 감지 증폭기가 1로 판별':'Read: charge moves to the bit line and is sensed as 1',
+  '다시 쓰기 — 읽으면 지워지므로 곧바로 채워 넣음':'Rewrite: reading drains the cell, so it is refilled at once',
+  '커패시터(단면)':'Capacitor (cross-section)','가운데 전극 – 고유전막 – 바깥 전극의 3층. 막에는 ZrO₂ 계열(ZrO₂/Al₂O₃/ZrO₂) 재료를 사용.':'Inner electrode, high-k film and outer electrode. The film is ZrO₂-based (ZrO₂/Al₂O₃/ZrO₂).',
+  '고유전막':'High-k film','두께 수 nm. 좁은 면적에 더 많은 전하를 담게 함.':'A few nm thick. It stores more charge in a small area.',
+  '가운데 생략':'Middle omitted','실제 커패시터는 지름의 수십 배 높이. 트랜지스터가 보이도록 중간을 접어 그림.':'Real capacitors are tens of times taller than wide. The middle is cut out so the transistor is visible.',
+  '매립 게이트':'Buried gate','워드라인. 홈을 파고 묻어 통로 길이를 늘려 누설을 줄임.':'The word line, sunk in a trench to lengthen the channel and cut leakage.',
+  '채널':'Channel','게이트가 켜지면 홈 아래를 돌아 전자가 지나는 길.':'The path electrons take under the trench when the gate is on.',
+  '데이터가 드나드는 배선.':'The line data goes in and out on.',
+  '스토리지 노드 콘택':'Storage node contact','트랜지스터와 커패시터를 잇는 기둥.':'The plug joining transistor and capacitor.',
+  '단위 격자':'Unit cell','한 변 0.543nm. 이 모양이 사방으로 반복됨.':'0.543 nm per side, repeating in every direction.',
+  '원자 하나가 이웃 4개와 결합(다이아몬드 구조). 웨이퍼 전체가 하나의 결정.':'Each atom bonds to four neighbors (diamond structure). The whole wafer is one crystal.',
+
+  /* 제작 과정 */
+  '웨이퍼 준비':'Wafer preparation','초고순도 실리콘을 녹여 하나의 결정(잉곳)으로 뽑아 올리고, 얇게 썰어 거울처럼 연마. 지름 300mm, 두께 0.775mm.':'Ultra-pure silicon is melted, pulled into a single-crystal ingot, sliced and mirror-polished: 300 mm across, 0.775 mm thick.',
+  '산화':'Oxidation','뜨거운 산소·수증기 속에서 표면에 얇은 산화막(SiO₂)을 만듦. 전기가 새지 않게 막고 표면을 보호. 색은 막 두께에 따라 빛이 간섭한 것.':'Hot oxygen or steam grows a thin SiO₂ film that insulates and protects the surface. Its color comes from light interference and depends on thickness.',
+  '포토 (노광)':'Photolithography','감광액을 바르고 회로 원판(마스크)을 지난 빛을 한 구역씩 비춰 무늬를 옮김. 최신 DRAM 일부 층은 EUV를 사용.':'Photoresist is coated and light through a mask prints the pattern field by field. Some layers of recent DRAM use EUV.',
+  '식각':'Etching','감광액이 덮이지 않은 부분을 플라스마 가스로 깎아 냄. 커패시터 자리처럼 좁고 깊은 구멍을 곧게 파는 것이 어려운 점.':'Plasma removes material not covered by resist. Etching narrow, deep, straight holes, as for capacitors, is the hard part.',
+  '증착 · 이온주입':'Deposition and implant','원하는 재료를 원자층 단위로 얇게 쌓고(증착), 불순물 이온을 쏘아 넣어 전기가 흐르는 영역을 만듦.':'Materials are deposited as thin as atomic layers, and dopant ions are implanted to form conducting regions.',
+  '금속 배선':'Metal wiring','만들어진 소자를 금속선으로 연결. 포토–식각–증착을 수백 단계에 걸쳐 반복해 셀과 주변 회로가 완성됨.':'Metal lines connect the devices. Lithography, etching and deposition repeat over hundreds of steps to finish cells and periphery.',
+  '전기 검사 (EDS)':'Electrical test (EDS)',
+  '뒷면 연삭':'Back grinding','얇은 패키지에 넣을 수 있게 웨이퍼 뒷면을 갈아 냄. 0.775mm → 0.1mm 안팎. 회로면에는 보호 테이프를 붙이고 뒤집어서 작업.':'The wafer’s back is ground so it fits a thin package: 0.775 mm to about 0.1 mm. The circuit side is taped and faces down.',
+  '절단':'Dicing','다이 사이의 빈 길(스크라이브 라인)을 따라 잘라 낱개로 분리. 검사에서 합격한 다이만 집어 다음 공정으로 보냄.':'The wafer is cut along the scribe lines between dies. Only dies that passed testing move on.',
+  '접착 · 와이어 본딩':'Die attach and wire bonding','회로면이 기판을 향하게 다이를 붙이고, 뒤집은 상태에서 기판의 창 사이로 패드와 기판을 금속선으로 연결.':'The die is attached circuit side toward the substrate, then wired to it through the substrate slot.',
+  '몰딩 · 솔더볼':'Molding and solder balls','수지로 감싸 굳히고, 기판에 솔더볼을 붙여 패키지 완성. 이후 고온·고속 조건에서 최종 검사.':'Resin encapsulation and solder balls complete the package, followed by final test at high temperature and speed.',
+  '모듈 조립':'Module assembly','기판에 납 반죽을 인쇄하고 부품을 올린 뒤 가열해 납땜(SMT). 검사를 거친 모듈이 노트북에 장착됨.':'Solder paste is printed, parts are placed and reflowed (SMT). The tested module goes into a laptop.',
+
+  /* 출처 */
+  '표시 기준':'Labels','모듈 · 패키지':'Module and package','다이 · 셀':'Die and cell',
+  '"공개 규격 기준": 외형 치수를 공개 자료에서 가져온 화면':'"Public specifications": outer dimensions taken from public documents',
+  '"대표 모식도": 회사별 내부 설계는 공개되지 않아, 공개된 원리와 대략의 치수로 다시 그린 화면. 특정 제품의 실제 도면이 아님':'"Representative diagram": internal designs are not public, so the view is redrawn from published principles and approximate sizes. It is not the drawing of any product.',
+  'DDR5 SO-DIMM 262핀, 69.6 × 30mm, 온모듈 PMIC · SPD 허브':'DDR5 SO-DIMM 262-pin, 69.6 × 30 mm, on-module PMIC and SPD hub',
+  'SO-DIMM 기판 치수 69.6 × 30 × 1.2mm':'SO-DIMM board size 69.6 × 30 × 1.2 mm',
+  '16GB 1Rx8 = 16Gb(2G×8) 칩 8개':'16 GB 1Rx8 = eight 16 Gb (2G×8) chips',
+  '16Gb DDR5 x8 패키지 7.5 × 11mm, 78볼, 32뱅크':'16 Gb DDR5 x8 package 7.5 × 11 mm, 78 balls, 32 banks',
+  'DDR5 PMIC가 모듈로 옮겨 온 배경':'Why DDR5 moved the PMIC onto the module',
+  'BOC 패키지와 와이어 본딩 (16Gb DDR5 분석 사례)':'BOC package and wire bonding (16 Gb DDR5 teardown)',
+  '16Gb DDR5 다이 면적 66~75mm², 셀 면적 0.0020~0.0023µm²':'16 Gb DDR5 die area 66–75 mm², cell area 0.0020–0.0023 µm²',
+  'CXMT 16Gb 다이·셀 배선 간격 분석':'CXMT 16 Gb die and cell pitch analysis',
+  '뱅크당 65,536행':'65,536 rows per bank','MAT 한 변 셀 512~1,024개, 계층 구조':'512–1,024 cells per mat side, hierarchy',
+  '감지 증폭기 · 서브 워드라인 드라이버 배치':'Sense amplifier and sub-word-line driver placement',
+  '6F² 셀, 매립 워드라인, 새들핀 트랜지스터':'6F² cell, buried word line, saddle-fin transistor',
+  'DRAM 셀 구조와 계층':'DRAM cell structure and hierarchy','셀 2개가 비트라인 콘택 공유':'Two cells share a bit line contact',
+  '커패시터 종횡비 20:1~100:1':'Capacitor aspect ratio 20:1 to 100:1','고유전막 ZrO₂/Al₂O₃/ZrO₂, TiN 전극':'ZrO₂/Al₂O₃/ZrO₂ high-k film, TiN electrodes',
+  '뒷면 연삭 두께, 조립 공정':'Back grinding thickness, assembly','BGA의 와이어 본딩·플립칩과 솔더볼':'Wire bonding, flip chip and solder balls in BGA'
+};
+const T=s=>LANG==='en'&&EN[s]!==undefined?EN[s]:s;
+if(LANG==='en'){
+  document.documentElement.lang='en';document.title=T(document.title);
+  const md=document.querySelector('meta[name="description"]');if(md)md.content=T(md.content);
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let n;(n=w.nextNode());){const k=n.nodeValue.trim();if(EN[k]!==undefined)n.nodeValue=n.nodeValue.replace(k,EN[k]);}
+  for(const e of document.querySelectorAll('[aria-label]'))e.setAttribute('aria-label',T(e.getAttribute('aria-label')));
+  /* 영어는 낱말 단위로 줄을 바꾸고, 긴 문장에 맞춰 설명창을 조금 작게 */
+  const st=document.createElement('style');st.textContent='#pText{font-size:12.5px}#pTitle h2{font-size:17px}';document.head.appendChild(st);
+}
 /* ───────── DRAM 모듈과 패키지 (mm) ───────── */
 const PKG={w:7.5,d:11,die:[6.7,9.9]};
 function pkgTopTex(){return canvasTex(375,550,(c,w,h)=>{
@@ -289,7 +417,7 @@ function buildLaptop(){
   /* SSD */
   add(g,at(box(22,1,80,mat(0x123a2b)),4,1,58),at(slab(16,18,1.4,1,black),4,2,34),at(slab(16,18,1.4,1,black),4,2,62),at(slab(12,12,1.4,1,black),4,2,86));
   /* 배터리 */
-  const bat=canvasTex(512,720,(c,w,h)=>{c.fillStyle='#1a1d25';c.fillRect(0,0,w,h);c.fillStyle='rgba(220,226,240,.6)';c.textAlign='center';c.font='600 40px sans-serif';c.fillText('Li-ion 배터리',w/2,h/2);c.font='400 26px sans-serif';c.fillText('BATTERY PACK',w/2,h/2+44);for(let i=1;i<3;i++){c.fillStyle='#0e1016';c.fillRect(0,i*h/3-3,w,6);}});
+  const bat=canvasTex(512,720,(c,w,h)=>{c.fillStyle='#1a1d25';c.fillRect(0,0,w,h);c.fillStyle='rgba(220,226,240,.6)';c.textAlign='center';c.font='600 40px sans-serif';c.fillText(T('Li-ion 배터리'),w/2,h/2);c.font='400 26px sans-serif';c.fillText('BATTERY PACK',w/2,h/2+44);for(let i=1;i<3;i++){c.fillStyle='#0e1016';c.fillRect(0,i*h/3-3,w,6);}});
   add(g,at(slab(92,250,6,5,black),67,1,32),at(decal(86,240,bat,{roughness:.5}),67,4.15,32));
   /* 스피커, 안테나선, 나사 */
   for(const z of[-150,156])add(g,at(slab(56,26,5,5,black),86,.8,z));
@@ -592,7 +720,7 @@ function buildProcess(){
     on:[W.g],run:t=>{W.dies.visible=true;W.place();sweep((t%5)/3.5,0x8f86c8,0x7fb0a8);}},
    {name:'금속 배선',text:'만들어진 소자를 금속선으로 연결. 포토–식각–증착을 수백 단계에 걸쳐 반복해 셀과 주변 회로가 완성됨.',size:[320,330],ang:[0,.95],focus:V(0,0,0),
     on:[W.g],run:t=>{W.dies.visible=true;W.place();W.discM.color.set(0x8e96a8);sweep((t%5)/3.5,0x7fb0a8,0xffffff);}},
-   {name:'전기 검사 (EDS)',text:`가는 탐침을 칩 패드에 대고 동작을 확인. 고칠 수 있는 불량 셀은 예비 셀로 대체. 그림의 배치로는 다이 ${DIES.length}개(빨강은 예시 불량).`,size:[320,350],ang:[-.2,.8],focus:V(0,0,0),
+   {name:'전기 검사 (EDS)',text:LANG==='en'?`Fine probes touch the chip pads to check operation. Repairable bad cells are swapped for spares. This layout has ${DIES.length} dies (red marks example failures).`:`가는 탐침을 칩 패드에 대고 동작을 확인. 고칠 수 있는 불량 셀은 예비 셀로 대체. 그림의 배치로는 다이 ${DIES.length}개(빨강은 예시 불량).`,size:[320,350],ang:[-.2,.8],focus:V(0,0,0),
     on:[W.g,probe],run:t=>{W.dies.visible=true;W.place();W.discM.color.set(0x8e96a8);const n=Math.min(DIES.length-1,Math.floor((t%8)/6.5*DIES.length));const [x,z]=DIES[n];probe.position.set(x,Math.abs(Math.sin(t*16))*3,z);
       W.paint((d,i)=>i<=n?(good(i)?0x8fe6b0:0xff5a5a):0xffffff);}},
    {name:'뒷면 연삭',text:'얇은 패키지에 넣을 수 있게 웨이퍼 뒷면을 갈아 냄. 0.775mm → 0.1mm 안팎. 회로면에는 보호 테이프를 붙이고 뒤집어서 작업.',size:[320,360],ang:[-.3,.42],focus:V(0,10,0),
@@ -635,8 +763,8 @@ const SOURCES=[
   ['뒷면 연삭 두께, 조립 공정','https://www.semiconductors.org/wp-content/uploads/2018/08/2007Assembly-Packaging.pdf'],
   ['BGA의 와이어 본딩·플립칩과 솔더볼','https://irds.ieee.org/images/files/pdf/2024/2024IRDS_EPT-Part1.pdf']]]
 ];
-(()=>{const b=$('srcBody');for(const[h,list]of SOURCES){const t=document.createElement('h4');t.textContent=h;b.appendChild(t);
-  for(const[name,url]of list){const e=document.createElement(url?'a':'p');e.textContent=name;if(url){e.href=url;e.target='_blank';e.rel='noopener';e.style.marginTop='6px';}b.appendChild(e);}}})();
+(()=>{const b=$('srcBody');for(const[h,list]of SOURCES){const t=document.createElement('h4');t.textContent=T(h);b.appendChild(t);
+  for(const[name,url]of list){const e=document.createElement(url?'a':'p');e.textContent=T(name);if(url){e.href=url;e.target='_blank';e.rel='noopener';e.style.marginTop='6px';}b.appendChild(e);}}})();
 /* ───────── 카메라 · 조작 · 화면 ─────────
    모든 단계를 하나의 좌표(m)에 겹쳐 놓고 카메라 하나가 계속 파고든다.
    z = 0…8 은 확대 정도. 정수에서 각 단계가 가장 잘 보이고, 그 사이에서 두 단계를 겹쳐 그려 이어 붙인다. */
@@ -798,7 +926,7 @@ function mark(v){
   const a=u<0?smooth(-.16,-.02,u):1-smooth(...(SPOT[i].out||[.1,.55]),u);if(a<=.01){mk.style.opacity=0;return;}
   animate(i,v);const o=outline(project(i,SPOT[i].p),24);
   mk.style.opacity=a;mkP.setAttribute('points',o.q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '));
-  const text=SPOT[i].name+' 확대',w=text.length*10+10,cx=clamp((o.box[0]+o.box[2])/2,w/2+4,W-w/2-4),cy=clamp(o.box[3]+6,TOP,H-panelH-44);
+  const text=LANG==='en'?'Zoom: '+T(SPOT[i].name):SPOT[i].name+' 확대',w=LANG==='en'?text.length*6.6+16:text.length*10+10,cx=clamp((o.box[0]+o.box[2])/2,w/2+4,W-w/2-4),cy=clamp(o.box[3]+6,TOP,H-panelH-44);
   if(mkT.textContent!==text){mkT.textContent=text;mkR.setAttribute('width',w);mkR.setAttribute('x',-w/2);mkT.setAttribute('y',13.5);}
   mkG.setAttribute('transform',`translate(${Math.round(cx)},${Math.round(cy)})`);
   if(u<.1)markBox={i,box:[Math.min(o.box[0],cx-w/2),o.box[1],Math.max(o.box[2],cx+w/2),cy+19]};
@@ -818,7 +946,7 @@ function makeMini(i){
 function showMini(i){
   if(i<1||i===miniShown)return;miniShown=i;
   const m=minis[i]||(minis[i]=makeMini(i)),dst=$('mini').firstElementChild;dst.width=188;dst.height=224;dst.getContext('2d').drawImage(m,0,0);
-  $('mini').lastElementChild.textContent=LEVELS[i-1].key+' → '+LEVELS[i].key;
+  $('mini').lastElementChild.textContent=T(LEVELS[i-1].key)+' → '+T(LEVELS[i].key);
 }
 
 /* 배율 막대 */
@@ -833,7 +961,7 @@ function ruler(m){ /* m = 화면 1px이 나타내는 m */
 let labelEls=[],labelSorted=false;
 function setLabels(list){
   const box_=$('labels');box_.innerHTML='';labelSorted=false;
-  labelEls=(list||[]).map(l=>{const e=document.createElement('div');e.className='lb'+(l.flip?' flip':'');e.innerHTML='<i></i><b></b>';e.querySelector('b').textContent=l.name;e.style.opacity=0;box_.appendChild(e);return {l,e,flip:!!l.flip,w:0};});
+  labelEls=(list||[]).map(l=>{const e=document.createElement('div');e.className='lb'+(l.flip?' flip':'');e.innerHTML='<i></i><b></b>';e.querySelector('b').textContent=T(l.name);e.style.opacity=0;box_.appendChild(e);return {l,e,flip:!!l.flip,w:0};});
 }
 const pv=new THREE.Vector3();
 function placeLabels(alpha){
@@ -856,8 +984,8 @@ function placeLabels(alpha){
 
 /* 설명창 */
 function setPanel(title,sub,text,badge){
-  $('pTitle').children[0].textContent=title;$('pTitle').children[1].textContent=sub;
-  const p=$('pText');p.textContent='';if(badge){const b=document.createElement('em');b.className='badge'+(badge[1]?' model':'');b.style.fontStyle='normal';b.textContent=badge[0];p.appendChild(b);}p.append(text);
+  $('pTitle').children[0].textContent=T(title);$('pTitle').children[1].textContent=T(sub);
+  const p=$('pText');p.textContent='';if(badge){const b=document.createElement('em');b.className='badge'+(badge[1]?' model':'');b.style.fontStyle='normal';b.textContent=T(badge[0]);p.appendChild(b);}p.append(T(text));
 }
 function info(){
   if(mode==='zoom'){
@@ -867,13 +995,13 @@ function info(){
   }else{const s=proc.steps[ps];setPanel(s.name,'제작 과정',s.text);$('proc').textContent=`${ps+1} / ${proc.steps.length}`;}
 }
 function buttons(){
-  if(mode==='zoom'){$('in').textContent=shown>=N-1?'처음으로':'더 확대';$('out').textContent='−';$('out').disabled=shown===0;}
-  else{$('in').textContent=ps>=proc.steps.length-1?'처음 단계로':'다음 단계';$('out').textContent='‹';$('out').disabled=ps===0;}
+  if(mode==='zoom'){$('in').textContent=T(shown>=N-1?'처음으로':'더 확대');$('out').textContent='−';$('out').disabled=shown===0;}
+  else{$('in').textContent=T(ps>=proc.steps.length-1?'처음 단계로':'다음 단계');$('out').textContent='‹';$('out').disabled=ps===0;}
   $('out').style.opacity=$('out').disabled?.35:1;
 }
 
 /* 오른쪽 단계 점 */
-LEVELS.forEach((L,i)=>{const b=document.createElement('button');b.innerHTML='<span></span><i></i>';b.firstChild.textContent=L.key;b.setAttribute('aria-label',L.key);b.onclick=()=>go(i);
+LEVELS.forEach((L,i)=>{const b=document.createElement('button');b.innerHTML='<span></span><i></i>';b.firstChild.textContent=T(L.key);b.setAttribute('aria-label',T(L.key));b.onclick=()=>go(i);
   $('rail').appendChild(b);});
 const rail=[...$('rail').children];
 function railText(i){rail.forEach((b,k)=>{b.className=k===i?'on':'';b.firstChild.style.visibility=k===i?'visible':'hidden';});}
@@ -925,7 +1053,7 @@ function goStep(i){snapshot(i>ps?1:-1);ps=i;stepT=0;yaw=pitch=0;proc.enter(i);in
 function setProc(on){
   snapshot(on?-1:1);
   mode=on?'proc':'zoom';document.body.classList.toggle('proc',on);
-  $('procBtn').textContent=on?'확대 보기':'제작 과정';yaw=pitch=0;sel=null;$('proc').style.display='';
+  $('procBtn').textContent=T(on?'확대 보기':'제작 과정');yaw=pitch=0;sel=null;$('proc').style.display='';
   if(on){if(!proc)proc=buildProcess();setLabels([]);ps=0;stepT=0;proc.enter(0);info();buttons();}
   else{shown=-1;}
 }
@@ -962,7 +1090,7 @@ function frame(dt){
     const near=1-smooth(.03,.2,off);
     global_(zs);
     animate(i,zs);poseLevel(i);placeLabels(started?near*smooth(.35,1,fxT):0);
-    const st=i===7&&off<.2&&!sel;$('proc').style.display=st?'block':'none';if(st&&$('proc').textContent!==cellText)$('proc').textContent=cellText;
+    const st=i===7&&off<.2&&!sel;$('proc').style.display=st?'block':'none';if(st&&$('proc').textContent!==T(cellText))$('proc').textContent=T(cellText);
   }else{
     stepT+=dt;const d=renderProc();ruler(2*d*tv/H*1e-3);
   }

@@ -99,6 +99,51 @@ body.zoomed #view{background:linear-gradient(180deg,rgba(11,17,36,0),rgba(11,17,
 <div id="view"><p id="vHint"></p><h3 id="vName"></h3><p class="d" id="vDesc"></p><dl id="vFacts"></dl><button class="btn" id="vBack">도감으로</button></div>
 <div id="nogl">이 브라우저에서는 그래픽을 표시할 수 없음</div>
 <script>
+/* 언어: 사이트(i18n.js)와 같은 기준. ?lang= → 사이트에서 고른 언어 → 기기 언어(한국어가 아니면 영어) */
+const LANG=(()=>{
+  let q=null,s=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}
+  try{s=localStorage.getItem('lang');}catch(e){}
+  if(q==='en'||q==='ko'){s=q;try{localStorage.setItem('lang',q);}catch(e){}}
+  if(s)return s==='en'?'en':'ko';
+  const ua=navigator.userAgent||'',first=String((navigator.languages||[])[0]||navigator.language||'').toLowerCase();
+  return !/bot|crawl|spider|slurp|yeti|daum|naver|lighthouse|pagespeed|preview/i.test(ua)&&first&&first.indexOf('ko')!==0?'en':'ko';
+})();
+const EN={
+  '웨이퍼 세정 | 반도체새김':'Wafer Wash | SemiSaegim',
+  '웨이퍼를 물줄기로 천천히 씻어 내는 휴식용 미니 게임':'A relaxing mini game: slowly wash a wafer clean with a stream of water',
+  '반도체새김':'SemiSaegim','도감':'Chips','소리 켜고 끄기':'Sound on or off','물':'Water','거품':'Foam','바람':'Air',
+  '웨이퍼 세정':'Wafer Wash','천천히 문질러 씻어 내기':'Rub slowly to wash it clean','시작':'Start','다음 웨이퍼':'Next wafer','반도체새김 둘러보기':'Visit SemiSaegim',
+  '칩 도감':'Chip collection','닫기':'Close','도감으로':'Back to collection','이 브라우저에서는 그래픽을 표시할 수 없음':'This browser cannot display the graphics',
+
+  '트랜지스터 1개와 커패시터 1개로 1비트를 담는 메모리. 전원이 끊기면 내용이 사라지고 주기적인 재충전이 필요함.':'Memory storing one bit in one transistor and one capacitor. It loses data without power and needs periodic refresh.',
+  '컴퓨터·스마트폰의 주기억장치':'Main memory in computers and phones','실리콘':'Silicon',
+  'NAND 플래시':'NAND flash','전원이 꺼져도 내용이 남는 저장용 메모리. 셀을 위로 쌓아 용량을 늘리며, 지우기는 블록 단위.':'Storage memory that keeps data without power. Cells are stacked upward for capacity, and erasing is done by block.',
+  'SSD, USB, 메모리 카드':'SSDs, USB drives, memory cards',
+  '명령어를 해석하고 실행하는 범용 연산 칩. 연산 장치, 캐시, 제어 회로가 한 칩에 모임.':'A general-purpose processor that decodes and runs instructions, with compute units, cache and control on one chip.',
+  '컴퓨터, 서버, 스마트폰':'Computers, servers, phones',
+  '같은 구조의 연산 장치를 많이 늘어놓아 병렬 계산에 강한 칩.':'Many identical compute units side by side, strong at parallel work.','그래픽, AI 학습과 추론':'Graphics, AI training and inference',
+  '이미지 센서':'Image sensor','화소마다 있는 포토다이오드가 빛을 전기 신호로 바꾸는 칩. 색 필터를 얹어 색을 구분함.':'A photodiode in every pixel turns light into an electrical signal. Color filters on top separate colors.','스마트폰·차량 카메라':'Phone and car cameras',
+  'MEMS 센서':'MEMS sensor','실리콘에 아주 작은 기계 구조를 만든 소자. 추가 움직이는 정도를 전기 신호로 읽음.':'Tiny mechanical structures built in silicon. The motion of a small mass is read as an electrical signal.','가속도·자이로 센서, 마이크':'Accelerometers, gyroscopes, microphones',
+  '화면의 화소에 신호를 보내는 구동 칩. 패널 가장자리에 붙이기 좋게 가늘고 긴 모양.':'Sends signals to screen pixels. Long and thin so it fits along the panel edge.','OLED·LCD 화면':'OLED and LCD screens',
+  '전압을 바꾸고 각 부품에 전력을 나눠 주는 칩.':'Converts voltages and shares power among components.','스마트폰, 노트북, 자동차':'Phones, laptops, cars',
+  'SiC 전력반도체':'SiC power device','실리콘보다 밴드갭이 넓어(약 3.3 eV) 높은 전압과 온도에 강한 전력 소자.':'A power device with a wider band gap than silicon (about 3.3 eV), withstanding high voltage and temperature.','전기차 인버터, 충전기':'EV inverters, chargers','탄화규소':'Silicon carbide',
+  'GaN 전력반도체':'GaN power device','밴드갭이 약 3.4 eV인 질화갈륨 소자. 빠른 스위칭에 유리함.':'A gallium nitride device with a band gap of about 3.4 eV, well suited to fast switching.','고속 충전기, 통신용 고주파 회로':'Fast chargers, radio-frequency circuits','실리콘 등의 기판 위에 GaN 층':'GaN layers on silicon or another substrate',
+  '기판 위에 GaN 계열 층을 쌓아 만든 발광 칩. 청색 LED의 대표적인 기판은 사파이어.':'A light-emitting chip made of GaN-based layers on a substrate. Sapphire is the typical substrate for blue LEDs.','조명, 화면 백라이트':'Lighting, screen backlights','사파이어':'Sapphire',
+  '베어 웨이퍼':'Bare wafer','회로를 새기기 전, 거울처럼 연마한 실리콘 원판. 지름 300 mm 제품의 두께는 775 µm.':'A mirror-polished silicon disc before any circuits. A 300 mm wafer is 775 µm thick.','모든 실리콘 칩의 출발점':'Starting point of every silicon chip','단결정 실리콘':'Single-crystal silicon',
+
+  '흔한 얼룩':'Everyday grime','먼지투성이':'Dusty','바람이 잘 듣는 상태':'Air works well','물자국 가득':'Water spots','묵은 때':'Old grime','거품을 쓰면 수월한 상태':'Foam makes it easier','레지스트 잔여물':'Resist residue','붉은 자국에는 거품':'Use foam on the red marks',
+  '다시 누르면 전체 보기':'Tap again for the whole wafer','웨이퍼를 누르면 칩 확대':'Tap the wafer to zoom into a chip','문지르면 빛이 움직임':'Rub to move the light',
+  '한 장은 말끔해짐':'One wafer, spotless','천천히 해도 되는 날':'A day to take it slow','오늘 몫은 이만하면 충분':'That is enough for today','조급함도 함께 씻겨 나가기를':'May the rush wash away too','쉬는 것도 준비의 일부':'Rest is part of preparing','지금 속도로도 괜찮음':'Your pace is fine',
+  '미발견':'Not found','웨이퍼를 씻으면 하나씩 채워짐':'Wash wafers to fill these in','쓰이는 곳':'Used in','기판':'Substrate'
+};
+const TR=s=>LANG==='en'&&EN[s]!==undefined?EN[s]:s;
+if(LANG==='en'){
+  document.documentElement.lang='en';document.title=TR(document.title);
+  const md=document.querySelector('meta[name="description"]');if(md)md.content=TR(md.content);
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let n;(n=w.nextNode());){const k=n.nodeValue.trim();if(EN[k]!==undefined)n.nodeValue=n.nodeValue.replace(k,EN[k]);}
+  for(const e of document.querySelectorAll('[aria-label],[placeholder]'))for(const a of['aria-label','placeholder'])if(e.hasAttribute(a))e.setAttribute(a,TR(e.getAttribute(a)));
+}
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
@@ -419,7 +464,7 @@ function newWafer(){
   for(let i=0,n=state==='dust'?220:80;i<n;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*.94;addSpeck(Math.cos(a)*d,Math.sin(a)*d,.006+rnd()*.012);}
   speckStart=specks.length;
   hA.fill(0);hB.fill(0);wet.fill(0);foam.fill(0);drops=[];
-  $('state').innerHTML=`<b>${STATES[state][0]}</b>${STATES[state][1]}`;
+  $('state').innerHTML=`<b>${TR(STATES[state][0])}</b>${TR(STATES[state][1])}`;
 }
 function addSpeck(x,y,s){specks.push({x,y,vx:0,vy:0,s,hp:.04+s*3+rnd()*.1,loose:false,fall:0,seed:rnd()});}
 
@@ -483,7 +528,7 @@ function look(e){vlx=(e.clientX-CX)/R*.9;vly=(e.clientY-CY)/R*.9;}
 cv.addEventListener('pointerdown',e=>{if(mode==='view'){pid=e.pointerId;tap=[e.clientX,e.clientY];look(e);return;}if(mode!=='wash'||pid!==null)return;pid=e.pointerId;try{cv.setPointerCapture(pid);}catch(_){}aim(e);jx=px;jy=py;down=true;audio();});
 cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;mode==='view'?look(e):aim(e);});
 const up=e=>{if(e.pointerId===pid){pid=null;down=false;
-  if(mode==='view'&&e.type==='pointerup'&&tap&&view.id!=='bare'&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<10){zt=zt?0:1;$('vHint').textContent=zt?'다시 누르면 전체 보기':'웨이퍼를 누르면 칩 확대';}
+  if(mode==='view'&&e.type==='pointerup'&&tap&&view.id!=='bare'&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<10){zt=zt?0:1;$('vHint').textContent=TR(zt?'다시 누르면 전체 보기':'웨이퍼를 누르면 칩 확대');}
   tap=null;}};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -521,8 +566,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){down=false
 /* ───────── 진행 ───────── */
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.toggle('high',mode!=='wash');e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600);};
 const NEED={water:0,foam:1,air:2},TNAME={water:'물',foam:'거품',air:'바람'};
-function setTool(t){if(washed<NEED[t]){toast(`웨이퍼 ${NEED[t]}장을 씻으면 열림`);return;}tool=t;save('wash_tool',t);drawTools();}
-function drawTools(){document.querySelectorAll('.tool').forEach(b=>{const t=b.dataset.t,lock=washed<NEED[t];b.classList.toggle('sel',t===tool);b.classList.toggle('lock',lock);const sp=b.querySelector('span');if(sp)sp.textContent=lock?`${NEED[t]}장 뒤`:TNAME[t];});}
+function setTool(t){if(washed<NEED[t]){toast(LANG==='en'?`Opens after ${NEED[t]} wafer${NEED[t]>1?'s':''}`:`웨이퍼 ${NEED[t]}장을 씻으면 열림`);return;}tool=t;save('wash_tool',t);drawTools();}
+function drawTools(){document.querySelectorAll('.tool').forEach(b=>{const t=b.dataset.t,lock=washed<NEED[t];b.classList.toggle('sel',t===tool);b.classList.toggle('lock',lock);const sp=b.querySelector('span');if(sp)sp.textContent=lock?(LANG==='en'?`After ${NEED[t]}`:`${NEED[t]}장 뒤`):TR(TNAME[t]);});}
 document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{audio();setTool(b.dataset.t);if(ac&&on)tone(700,ac.currentTime,.09,.04);});
 const LINES=['한 장은 말끔해짐','천천히 해도 되는 날','오늘 몫은 이만하면 충분','조급함도 함께 씻겨 나가기를','쉬는 것도 준비의 일부','지금 속도로도 괜찮음'];
 let mode='intro',modeT=0,ang=0,spin=0,sweep=-9,hint=0,prog_=0,nozA=0,time=0;
@@ -546,16 +591,16 @@ function openDex(){
   if(mode!=='view')dexFrom=mode;
   const g=$('grid');g.textContent='';
   for(const c of CHIPS){const has=dex.includes(c.id),b=document.createElement('button'),i=document.createElement('i'),n=document.createElement('span');
-    b.className='card'+(has?'':' no');if(has)i.style.backgroundImage=`url(${thumb(c)})`;else i.textContent='?';n.textContent=has?c.name:'미발견';
-    b.append(i,n);b.onclick=()=>has?openView(c):toast('웨이퍼를 씻으면 하나씩 채워짐');g.appendChild(b);}
-  $('dexSub').textContent=`${dex.length}/${CHIPS.length} · 씻은 웨이퍼 ${washed}장`;
+    b.className='card'+(has?'':' no');if(has)i.style.backgroundImage=`url(${thumb(c)})`;else i.textContent='?';n.textContent=TR(has?c.name:'미발견');
+    b.append(i,n);b.onclick=()=>has?openView(c):toast(TR('웨이퍼를 씻으면 하나씩 채워짐'));g.appendChild(b);}
+  $('dexSub').textContent=`${dex.length}/${CHIPS.length} · `+(LANG==='en'?`${washed} washed`:`씻은 웨이퍼 ${washed}장`);
   $('dex').classList.add('show');down=false;pid=null;render();
 }
 function openView(c){
   view=c;$('dex').classList.remove('show');$('done').classList.remove('show');setMode('view');
-  $('vName').textContent=c.name;$('vDesc').textContent=c.desc;
-  const f=$('vFacts');f.textContent='';for(const[a,b]of[['쓰이는 곳',c.use],['기판',c.sub]]){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;f.append(t,d);}
-  $('view').classList.add('show');vlx=-.3;vly=-.35;zoom=zt=0;$('vHint').textContent=c.id==='bare'?'문지르면 빛이 움직임':'웨이퍼를 누르면 칩 확대';
+  $('vName').textContent=TR(c.name);$('vDesc').textContent=TR(c.desc);
+  const f=$('vFacts');f.textContent='';for(const[a,b]of[['쓰이는 곳',c.use],['기판',c.sub]]){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=TR(a);d.textContent=TR(b);f.append(t,d);}
+  $('view').classList.add('show');vlx=-.3;vly=-.35;zoom=zt=0;$('vHint').textContent=TR(c.id==='bare'?'문지르면 빛이 움직임':'웨이퍼를 누르면 칩 확대');
 }
 function closeView(){$('view').classList.remove('show');pid=null;openDex();}
 function closeDex(){$('dex').classList.remove('show');if(mode==='view'){setMode(dexFrom);if(dexFrom==='done')$('done').classList.add('show');}}
@@ -640,10 +685,10 @@ function update(dt){
       ang=0;spin=0;wet.fill(0);hA.fill(0);hB.fill(0);
       const before=washed;washed++;save('wash_n',String(washed));chime();
       const isNew=!dex.includes(chip.id);if(isNew){dex.push(chip.id);save('wash_dex',dex.join(','));}
-      $('isNew').textContent=isNew?`도감에 새로 담김 ${dex.length}/${CHIPS.length}`:'';
-      $('line').textContent=chip.name;$('desc').textContent=chip.desc;$('sub').textContent=LINES[(washed-1)%LINES.length];
+      $('isNew').textContent=isNew?(LANG==='en'?'New in collection ':'도감에 새로 담김 ')+`${dex.length}/${CHIPS.length}`:'';
+      $('line').textContent=TR(chip.name);$('desc').textContent=TR(chip.desc);$('sub').textContent=TR(LINES[(washed-1)%LINES.length]);
       $('done').classList.add('show');setMode('done');
-      showCount();for(const t in NEED)if(NEED[t]===washed&&before<NEED[t])toast(`${TNAME[t]} 도구가 열림`);
+      showCount();for(const t in NEED)if(NEED[t]===washed&&before<NEED[t])toast(LANG==='en'?`${TR(TNAME[t])} tool unlocked`:`${TNAME[t]} 도구가 열림`);
     }
   }else if(mode==='done'){
     sweep=modeT<2?-1.6+modeT*1.6:(modeT%5<2?-1.6+(modeT%5)*1.6:-9);
