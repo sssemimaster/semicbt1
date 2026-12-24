@@ -2,6 +2,7 @@
   {
     "date": "2026-12-24",
     "ko": [
+      "처음 화면의 사이트 가이드에 ‘일주일간 보지 않기’",
       "계산 문제 44개, 문제 풀이 설정에 유형 선택",
       "라운지(의견 게시판)와 업데이트 내역",
       "기초 이론 78편에 ‘핵심만 / 전체’ 보기",
@@ -10,6 +11,7 @@
       "수식 암기 화면의 깜빡임 수정, 버튼 색 조정"
     ],
     "en": [
+      "“Don’t show for a week” option on the opening site guide",
       "44 calculation questions and a type filter in Quiz settings",
       "Lounge board and update history",
       "“Key points / Full” view for 78 basic theory articles",
