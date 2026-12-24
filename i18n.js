@@ -49,7 +49,7 @@
   // 사전은 영어일 때만 받는다(한국어 사용자는 추가 다운로드 없음). 그려지기 전에 있어야 깜빡임이 없어 동기로 불러온다.
   // 이론 정적 페이지(theory/<id>/)에서도 찾도록 이 파일이 있는 곳을 기준으로 주소를 만든다.
   var BASE = ''; try { BASE = document.currentScript.src.replace(/i18n\.js.*$/, ''); } catch (e) {}
-  document.write('<script src="' + BASE + 'i18n/en.js?v=56"><\/script>');
+  document.write('<script src="' + BASE + 'i18n/en.js?v=57"><\/script>');
 
   var HAN = /[가-힣ㄱ-ㆎ]/;
   var NUM = /[-−]?\d+(?:[.,]\d+)*(?:×10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/g;
