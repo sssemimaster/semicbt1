@@ -15,12 +15,19 @@
     ['bug', '🐞', L('오류', 'Bug'), L('어느 화면에서 무엇이 이상했는지 적어 주세요', 'Which screen, and what looked wrong?')],
   ];
   const catOf = (k) => CATS().find((c) => c[0] === k) || CATS()[0];
-  // 최근에 바뀐 것: 게시판이 비어 있어도 사이트가 움직이고 있다는 걸 보여 준다. 새로 반영한 게 있으면 위에 추가하고 4개까지만 둔다.
-  const NEWS = () => [
-    L('휴대폰 홈 버튼 네 개에 그림 추가', 'Drawings on the four home buttons'),
-    L('수식 암기 화면의 눈부신 버튼 색과 깜빡임 수정', 'Softer button color and no flicker in Formulas'),
-    L('이론 글에 “핵심만 보기” 추가', 'A “key points” view for theory articles'),
-  ];
+  // 업데이트 내역: data/updates.json 에서 읽는다(사이트에 반영하는 변경마다 거기에 한 줄 추가). 게시판 서버와 상관없이 보인다.
+  const BASE = (document.currentScript && document.currentScript.src.replace(/board\.js.*$/, '')) || '';
+  let UP = null, upOpen = false;
+  function loadUpdates() {
+    if (UP) { drawUpdates(); return; }
+    fetch(BASE + 'data/updates.json').then((r) => (r.ok ? r.json() : null)).then((d) => { if (Array.isArray(d)) { UP = d; drawUpdates(); } }).catch(() => { /* 못 읽으면 칸을 숨긴 채 둔다 */ });
+  }
+  function drawUpdates() {
+    const el = root && root.querySelector('#bdUp'); if (!el || !UP || !UP.length) return;
+    el.hidden = false; el.classList.toggle('open', upOpen);
+    el.innerHTML = `<b>${L('업데이트 내역', 'Updates')}</b><div class="bd-days">${UP.map((d) => `<div class="bd-day"><time datetime="${esc(d.date)}">${esc(d.date.slice(5).replace('-', '.'))}</time><ul>${(L(d.ko, d.en) || d.ko).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>
+      <button type="button" class="bd-act bd-upbtn" data-act="updates" aria-expanded="${upOpen}">${upOpen ? L('접기', 'Show less') : L('전체 내역 보기', 'Show all updates')}</button>`;
+  }
   const ERR = () => ({
     bad_nick: L('닉네임은 1~12자로 적어 주세요', 'Nickname must be 1–12 characters'),
     bad_text: L('두 글자 이상, 500자까지 적어 주세요', 'Write 2 to 500 characters'),
@@ -61,7 +68,11 @@ html.dark #bdRoot{--bd-ink:#e8eaee;--bd-sub:#aab3c2;--bd-mute:#8390a2;--bd-line:
 .bd-row{display:flex;gap:.5rem;align-items:center}.bd-row .bd-in{flex:1;min-width:0;padding:.55rem .8rem}
 .bd-btn{border:0;border-radius:.9rem;background:var(--bd-acc);color:var(--bd-onacc);font-weight:800;font-size:.9rem;padding:.65rem 1.1rem;cursor:pointer;white-space:nowrap}.bd-btn:disabled{opacity:.5;cursor:default}
 .bd-btn.wide{width:100%;margin-top:.7rem}.bd-hint{font-size:.74rem;color:var(--bd-mute);margin:.6rem 0 0}.bd-hint a{text-decoration:underline}
-.bd-news b{font-size:.9rem}.bd-news p{margin:.35rem 0 0;font-size:.85rem;color:var(--bd-sub)}.bd-news ul{margin:.6rem 0 0;padding:.6rem 0 0 1.1rem;border-top:1px dashed var(--bd-line);list-style:disc;font-size:.8rem;color:var(--bd-sub)}
+.bd-news b,.bd-up b{font-size:.9rem}.bd-news p{margin:.35rem 0 0;font-size:.85rem;color:var(--bd-sub)}
+.bd-day{display:flex;gap:.7rem;margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--bd-line)}.bd-day time{flex:none;font-size:.76rem;font-weight:800;color:var(--bd-acc);font-variant-numeric:tabular-nums;line-height:1.7}
+.bd-day ul{margin:0;padding:0 0 0 .9rem;list-style:disc;font-size:.8rem;line-height:1.65;color:var(--bd-sub);min-width:0}.bd-act.bd-upbtn{margin-top:.5rem;padding-left:0}
+@media (max-width:999px){.bd-up:not(.open) .bd-day~.bd-day,.bd-up:not(.open) li:nth-child(n+4){display:none}}
+@media (min-width:1000px){#bdRoot{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:repeat(4,auto) 1fr;column-gap:1.25rem;align-content:start}#bdRoot>*{grid-column:1}#bdRoot>.bd-up{grid-column:2;grid-row:2/span 4;align-self:start}.bd-days{max-height:65vh;overflow-y:auto}.bd-upbtn{display:none}}
 .bd-filter{margin:1.1rem 0 .7rem}
 .bd-top{display:flex;align-items:center;gap:.6rem}.bd-av{width:2.1rem;height:2.1rem;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none;background:hsl(var(--h) 70% 90%);color:hsl(var(--h) 45% 32%)}
 html.dark .bd-av{background:hsl(var(--h) 30% 24%);color:hsl(var(--h) 70% 82%)}
@@ -149,6 +160,7 @@ html.dark .bd-tag.done{background:#14301f;color:#7ed3a2}html.dark .bd-tag.seen{b
     if (act === 'write') { S.write = b.dataset.cat; drawComposer(); return; }
     if (act === 'filter') { S.cat = b.dataset.cat; drawFilter(); load(false); return; }
     if (act === 'retry') { load(false); return; }
+    if (act === 'updates') { upOpen = !upOpen; drawUpdates(); return; }
     if (act === 'more') { load(true); return; }
     if (act === 'login') { ctx.login(); return; }
     if (act === 'send') {
@@ -195,9 +207,10 @@ html.dark .bd-tag.done{background:#14301f;color:#7ed3a2}html.dark .bd-tag.seen{b
     root.innerHTML = `<div class="bd-h"><h2>${L('라운지', 'Lounge')}</h2><p>${L('잠깐 쉬어 가면서 편하게 한마디 남겨 주세요 ☕', 'Take a break and say hello ☕')}</p></div>
       <div class="bd-card" id="bdWrite"></div>
       <div class="bd-card bd-news"><b>${L('반가워요 👋', 'Welcome 👋')}</b><p>${L('응원도, 아쉬운 점도 좋아요. 남겨 주신 건의는 하나씩 읽고 사이트에 반영해 볼게요.', 'Cheers and complaints are both welcome. We read every idea and try to build it in.')}</p>
-        <ul>${NEWS().map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>
+        </div>
+      <aside class="bd-card bd-up" id="bdUp" hidden></aside>
       <div class="bd-chips bd-filter" id="bdFilter"></div><div id="bdList" aria-live="polite"></div>`;
-    drawComposer(); drawFilter(); drawList();
+    drawComposer(); drawFilter(); drawList(); loadUpdates();
   }
 
   window.BD = {

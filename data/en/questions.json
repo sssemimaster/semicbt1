@@ -3094,5 +3094,521 @@
 "Chips get larger, increasing the number of good parts per wafer"
 ],
 "explanation": "Answer explanation\nThe smaller a chip, the less area is thrown away when a defect lands on it, so yield loss drops. Also, only the chips that need it, like compute chips, can be made on expensive cutting-edge processes, while the rest use mature processes.\n\nWhy the others are wrong\n· Option 1: Chiplets actually add chip-to-chip connections, so connection design becomes more important.\n· Option 3: An advantage of chiplets is that each function can use a different process.\n· Option 4: Larger chips raise the risk of defects and lower yield, so splitting them up is the better approach.\n\n💡 Key point: Chiplets split designs into small pieces to raise yield and let each chip use its own process."
+},
+{
+"id": "Q-e9e77aec",
+"_h": "1d6fb1c4",
+"question": "What is the equilibrium hole concentration in n-type silicon with a donor concentration of 10¹⁷ cm⁻³? (nᵢ = 10¹⁰ cm⁻³)",
+"options": [
+"1×10⁷ cm⁻³",
+"1×10³ cm⁻³",
+"1×10¹⁰ cm⁻³",
+"1×10¹⁷ cm⁻³"
+],
+"explanation": "Answer explanation\nIn equilibrium np = nᵢ² and n is about the donor concentration, so p = (10¹⁰)² ÷ 10¹⁷ = 10³ cm⁻³.\n\nWhy the others are wrong\n· Option 1: This takes the ratio of the donor concentration to nᵢ as a concentration.\n· Option 3: This is the value for intrinsic silicon. Adding donors lowers the hole concentration.\n· Option 4: This is the electron (majority carrier) concentration.\n\n💡 Key point: Minority concentration = nᵢ² divided by the majority concentration."
+},
+{
+"id": "Q-3363b11d",
+"_h": "306ab814",
+"question": "At 300 K, how far above the intrinsic level is the Fermi level of silicon with 10¹⁶ cm⁻³ donors? (kT = 0.0259 eV, nᵢ = 10¹⁰ cm⁻³)",
+"options": [
+"about 0.36 eV",
+"about 0.16 eV",
+"about 0.56 eV",
+"about 0.42 eV"
+],
+"explanation": "Answer explanation\n$E_{F}$ − $E_{i}$ = kT ln($N_{D}$ / nᵢ) = 0.0259 × ln(10⁶) ≈ 0.36 eV.\n\nWhy the others are wrong\n· Option 2: This uses log base 10 instead of the natural log.\n· Option 3: This is half the band gap, as if the level had reached the conduction band.\n· Option 4: This corresponds to a donor concentration of 10¹⁷ cm⁻³.\n\n💡 Key point: Each tenfold increase in doping moves the Fermi level by about 0.06 eV."
+},
+{
+"id": "Q-d1affad2",
+"_h": "707a184f",
+"question": "An n-type silicon sample (n = 10¹⁶ cm⁻³, mobility 1200 cm²/V·s) is under a 100 V/cm field. What is the drift current density?",
+"options": [
+"about 1.92 A/cm²",
+"about 0.16 A/cm²",
+"about 19,200 A/cm²",
+"about 192 A/cm²"
+],
+"explanation": "Answer explanation\nJ = qnμE = 1.6×10⁻¹⁹ × 10¹⁶ × 1200 × 100 ≈ 192 A/cm².\n\nWhy the others are wrong\n· Option 1: This is the conductivity; the field was not multiplied in.\n· Option 2: This leaves out the mobility.\n· Option 3: This uses a field of 10⁴ V/cm by mistake.\n\n💡 Key point: Drift current is charge × concentration × mobility × field."
+},
+{
+"id": "Q-bc60de85",
+"_h": "b3905bfa",
+"question": "With a conductivity effective mass of 0.26 m₀ and a mean scattering time of 2×10⁻¹³ s, what is the electron mobility? (m₀ = 9.11×10⁻³¹ kg, q = 1.6×10⁻¹⁹ C)",
+"options": [
+"about 350 cm²/V·s",
+"about 90 cm²/V·s",
+"about 1,350 cm²/V·s",
+"about 140 cm²/V·s"
+],
+"explanation": "Answer explanation\nμ = qτ / m* = (1.6×10⁻¹⁹ × 2×10⁻¹³) ÷ (0.26 × 9.11×10⁻³¹) ≈ 0.135 m²/V·s = 1,350 cm²/V·s.\n\nWhy the others are wrong\n· Option 1: This uses the free electron mass m₀ instead of the effective mass.\n· Option 2: This multiplies by 0.26 instead of dividing.\n· Option 4: This converts m² to cm² with 10³ instead of 10⁴.\n\n💡 Key point: Lighter effective mass and rarer scattering give higher mobility."
+},
+{
+"id": "Q-d11b80b7",
+"_h": "8e6e30c3",
+"question": "What is the resistivity of n-type silicon with n = 10¹⁶ cm⁻³ and mobility 1250 cm²/V·s? (Neglect holes.)",
+"options": [
+"about 2 Ω·cm",
+"about 0.5 Ω·cm",
+"about 0.05 Ω·cm",
+"about 5 Ω·cm"
+],
+"explanation": "Answer explanation\nρ = 1 / (qnμ) = 1 ÷ (1.6×10⁻¹⁹ × 10¹⁶ × 1250) ≈ 0.5 Ω·cm.\n\nWhy the others are wrong\n· Option 1: This is the conductivity; the reciprocal was not taken.\n· Option 3: This uses n = 10¹⁷ cm⁻³.\n· Option 4: This uses n = 10¹⁵ cm⁻³.\n\n💡 Key point: Resistivity is the reciprocal of conductivity."
+},
+{
+"id": "Q-5d79158b",
+"_h": "c48e6111",
+"question": "The electron concentration changes linearly by 10¹⁶ cm⁻³ over 1 μm. With Dₙ = 35 cm²/s, what is the magnitude of the diffusion current density?",
+"options": [
+"about 560 A/cm²",
+"about 0.056 A/cm²",
+"about 16 A/cm²",
+"about 5.6×10⁴ A/cm²"
+],
+"explanation": "Answer explanation\nThe gradient is 10¹⁶ ÷ 10⁻⁴ cm = 10²⁰ cm⁻⁴, so J = qDₙ(dn/dx) = 1.6×10⁻¹⁹ × 35 × 10²⁰ ≈ 560 A/cm².\n\nWhy the others are wrong\n· Option 2: This uses the concentration difference as the gradient without dividing by distance.\n· Option 3: This leaves out the diffusion coefficient.\n· Option 4: This converts 1 μm to 10⁻⁶ cm by mistake.\n\n💡 Key point: Diffusion current follows the gradient. 1 μm = 10⁻⁴ cm."
+},
+{
+"id": "Q-4d3de77e",
+"_h": "c3eb23b7",
+"question": "If the hole mobility at 300 K is 400 cm²/V·s, what is the hole diffusion coefficient? (kT/q = 25.9 mV)",
+"options": [
+"about 1×10⁴ cm²/s",
+"about 1.5×10⁴ cm²/s",
+"about 1.04 cm²/s",
+"about 10.4 cm²/s"
+],
+"explanation": "Answer explanation\nD = μ(kT/q) = 400 × 0.0259 ≈ 10.4 cm²/s.\n\nWhy the others are wrong\n· Option 1: This does not convert mV to V.\n· Option 2: This divides by the thermal voltage instead of multiplying.\n· Option 3: This uses 2.59 mV for the thermal voltage.\n\n💡 Key point: Diffusion coefficient = mobility × thermal voltage."
+},
+{
+"id": "Q-f1375be1",
+"_h": "ac94a23e",
+"question": "What is the built-in potential at 300 K of a silicon PN junction with $N_{A}$ = 10¹⁷ and $N_{D}$ = 10¹⁶ cm⁻³? (kT/q = 25.9 mV, nᵢ = 10¹⁰ cm⁻³)",
+"options": [
+"about 0.34 V",
+"about 1.37 V",
+"about 0.78 V",
+"about 0.36 V"
+],
+"explanation": "Answer explanation\n$V_{bi}$ = (kT/q) ln($N_{A}$ $N_{D}$ / nᵢ²) = 0.0259 × ln(10¹³) ≈ 0.78 V.\n\nWhy the others are wrong\n· Option 1: This uses log base 10 instead of the natural log.\n· Option 2: This does not square nᵢ.\n· Option 4: This is only the n-side shift, kT ln($N_{D}$/nᵢ).\n\n💡 Key point: $V_{bi}$ follows ln of the doping product over nᵢ²."
+},
+{
+"id": "Q-7a1e4bbf",
+"_h": "dd6b1e67",
+"question": "A PN junction with $V_{bi}$ = 0.8 V has a 0.2 μm depletion width at 0 V. What is the width at 2.4 V reverse bias?",
+"options": [
+"about 0.8 μm",
+"about 0.4 μm",
+"about 0.35 μm",
+"about 0.1 μm"
+],
+"explanation": "Answer explanation\nW scales with √($V_{bi}$ − V). The term goes from 0.8 V to 3.2 V (4×), so the width doubles to 0.4 μm.\n\nWhy the others are wrong\n· Option 1: This assumes the width is proportional to the voltage.\n· Option 3: This ignores $V_{bi}$ and uses only the reverse voltage.\n· Option 4: This assumes reverse bias narrows the region.\n\n💡 Key point: Depletion width ∝ √($V_{bi}$ − V)."
+},
+{
+"id": "Q-f8ce7902",
+"_h": "b2e90cd2",
+"question": "An ideal diode carries 1 mA at 0.60 V forward bias at 300 K. What is the current at 0.72 V? (kT/q = 25.9 mV)",
+"options": [
+"about 100 mA",
+"about 1.2 mA",
+"about 4 mA",
+"about 10 mA"
+],
+"explanation": "Answer explanation\nCurrent follows exp(qV/kT), about 10× per 60 mV. A 120 mV rise gives about 100×, or 100 mA.\n\nWhy the others are wrong\n· Option 2: This assumes current is proportional to voltage.\n· Option 3: This doubles the current every 60 mV; it actually grows about tenfold.\n· Option 4: This counts only a 60 mV increase.\n\n💡 Key point: Forward current grows about 10× per 60 mV at room temperature."
+},
+{
+"id": "Q-a26a5e8f",
+"_h": "1e997dd4",
+"question": "What is the capacitance per unit area of a 5 nm SiO₂ gate oxide? (k = 3.9, ε₀ = 8.85×10⁻¹⁴ F/cm)",
+"options": [
+"about 0.18 μF/cm²",
+"about 6.9 μF/cm²",
+"about 2.1 μF/cm²",
+"about 0.69 μF/cm²"
+],
+"explanation": "Answer explanation\n$C_{ox}$ = kε₀ / $t_{ox}$ = 3.9 × 8.85×10⁻¹⁴ ÷ 5×10⁻⁷ cm ≈ 6.9×10⁻⁷ F/cm² = 0.69 μF/cm².\n\nWhy the others are wrong\n· Option 1: This leaves out the dielectric constant.\n· Option 2: This converts 5 nm to 5×10⁻⁸ cm by mistake.\n· Option 3: This uses silicon's 11.7 instead of SiO₂'s 3.9.\n\n💡 Key point: Capacitance ∝ k / thickness. 1 nm = 10⁻⁷ cm."
+},
+{
+"id": "Q-548133ca",
+"_h": "bdcfe957",
+"question": "For an nMOSFET with $V_{FB}$ = −0.9 V, 2$\\phi_{F}$ = 0.8 V, depletion charge 8×10⁻⁸ C/cm² and $C_{ox}$ = 4×10⁻⁷ F/cm², what is $V_{th}$?",
+"options": [
+"1.9 V",
+"−0.3 V",
+"0.1 V",
+"−0.1 V"
+],
+"explanation": "Answer explanation\n$V_{th}$ = $V_{FB}$ + 2$\\phi_{F}$ + $Q_{dep}$/$C_{ox}$ = −0.9 + 0.8 + 0.2 = 0.1 V.\n\nWhy the others are wrong\n· Option 1: This drops the minus sign of $V_{FB}$.\n· Option 2: This uses $\\phi_{F}$ (0.4 V) instead of 2$\\phi_{F}$.\n· Option 4: This leaves out the depletion charge term.\n\n💡 Key point: $V_{th}$ = flat-band voltage + 2$\\phi_{F}$ + depletion charge term."
+},
+{
+"id": "Q-064ceb46",
+"_h": "5330d56e",
+"question": "An nMOSFET has $V_{th}$ = 0.40 V at $V_{SB}$ = 0, γ = 0.4 V^½ and 2$\\phi_{F}$ = 0.8 V. What is $V_{th}$ at $V_{SB}$ = 1.0 V?",
+"options": [
+"about 0.80 V",
+"about 0.58 V",
+"about 0.94 V",
+"about 0.22 V"
+],
+"explanation": "Answer explanation\n$V_{th}$ = $V_{th0}$ + γ(√(2$\\phi_{F}$ + $V_{SB}$) − √(2$\\phi_{F}$)) = 0.40 + 0.4 × (1.342 − 0.894) ≈ 0.58 V.\n\nWhy the others are wrong\n· Option 1: This adds only γ√$V_{SB}$.\n· Option 3: This does not subtract √(2$\\phi_{F}$).\n· Option 4: This assumes reverse body bias lowers $V_{th}$.\n\n💡 Key point: Reverse source-body bias raises $V_{th}$."
+},
+{
+"id": "Q-d872cd66",
+"_h": "8955008e",
+"question": "An nMOSFET has $\\mu_nC_{ox}$ = 200 μA/V² and W/L = 20. With $V_{GS}$ − $V_{th}$ = 0.6 V and $V_{DS}$ = 0.2 V, what is $I_{D}$?",
+"options": [
+"400 μA",
+"480 μA",
+"720 μA",
+"20 μA"
+],
+"explanation": "Answer explanation\n$V_{DS}$ < $V_{GS}$ − $V_{th}$, so it is in the linear region: $I_{D}$ = 200 × 20 × (0.6×0.2 − 0.2²/2) = 400 μA.\n\nWhy the others are wrong\n· Option 2: This leaves out the $V_{DS}$²/2 term.\n· Option 3: This uses the saturation formula, but $V_{DS}$ < 0.6 V means the linear region.\n· Option 4: This leaves out W/L.\n\n💡 Key point: First compare $V_{DS}$ with the overdrive to find the region."
+},
+{
+"id": "Q-8bc65d11",
+"_h": "8e600389",
+"question": "An nMOSFET with $\\mu_nC_{ox}$ = 200 μA/V² and W/L = 10 is in saturation with $V_{GS}$ − $V_{th}$ = 0.4 V. What is $I_{D}$?",
+"options": [
+"320 μA",
+"400 μA",
+"16 μA",
+"160 μA"
+],
+"explanation": "Answer explanation\n$I_{D}$ = ½ $\\mu_nC_{ox}$ (W/L)($V_{GS}$ − $V_{th}$)² = 0.5 × 200 × 10 × 0.4² = 160 μA.\n\nWhy the others are wrong\n· Option 1: This drops the factor of 1/2.\n· Option 2: This does not square the overdrive.\n· Option 3: This leaves out W/L.\n\n💡 Key point: Saturation current grows with the square of the overdrive."
+},
+{
+"id": "Q-18f7c408",
+"_h": "9fa144eb",
+"question": "A MOSFET has a saturation current of 0.20 mA before channel-length modulation. With λ = 0.1 V⁻¹ and $V_{DS}$ = 1.5 V, what is $I_{D}$?",
+"options": [
+"0.20 mA",
+"0.50 mA",
+"0.23 mA",
+"0.03 mA"
+],
+"explanation": "Answer explanation\n$I_{D}$ = $I_{D,sat}$(1 + λ$V_{DS}$) = 0.20 × (1 + 0.15) = 0.23 mA.\n\nWhy the others are wrong\n· Option 1: This ignores channel-length modulation.\n· Option 2: This multiplies by (1 + $V_{DS}$) without λ.\n· Option 4: This is only the increase, without the original current.\n\n💡 Key point: Channel-length modulation multiplies the current by (1 + λ$V_{DS}$)."
+},
+{
+"id": "Q-5407508a",
+"_h": "68c3eb6d",
+"question": "A MOSFET in saturation has $I_{D}$ = 0.4 mA and $V_{GS}$ − $V_{th}$ = 0.2 V. What is $g_{m}$?",
+"options": [
+"2 mS",
+"4 mS",
+"0.16 mS",
+"1 mS"
+],
+"explanation": "Answer explanation\n$g_{m}$ = 2$I_{D}$ / ($V_{GS}$ − $V_{th}$) = 2 × 0.4 ÷ 0.2 = 4 mS.\n\nWhy the others are wrong\n· Option 1: This drops the factor of 2.\n· Option 3: This multiplies by the overdrive instead of dividing.\n· Option 4: This puts the 2 in the denominator.\n\n💡 Key point: At equal current, a smaller overdrive gives a larger $g_{m}$."
+},
+{
+"id": "Q-04f4c7c9",
+"_h": "bc67dbcc",
+"question": "What is the 300 K subthreshold swing of a MOSFET with $C_{d}$ / $C_{ox}$ = 0.3? (kT/q = 25.9 mV, ln10 = 2.30)",
+"options": [
+"about 77 mV/dec",
+"about 60 mV/dec",
+"about 34 mV/dec",
+"about 18 mV/dec"
+],
+"explanation": "Answer explanation\nSS = (1 + $C_{d}$/$C_{ox}$)(kT/q) ln10 = 1.3 × 25.9 × 2.30 ≈ 77 mV/dec.\n\nWhy the others are wrong\n· Option 2: This is the ideal value without the (1 + $C_{d}$/$C_{ox}$) factor.\n· Option 3: This leaves out ln10.\n· Option 4: This multiplies by $C_{d}$/$C_{ox}$ without adding 1.\n\n💡 Key point: In a conventional MOSFET the swing cannot go below about 60 mV/dec at room temperature."
+},
+{
+"id": "Q-a6c7967d",
+"_h": "438e3a30",
+"question": "$V_{th}$ is 0.40 V at $V_{DS}$ = 0.05 V and 0.31 V at $V_{DS}$ = 1.0 V. What is the DIBL?",
+"options": [
+"about 90 mV/V",
+"about 1,800 mV/V",
+"about 11 mV/V",
+"about 95 mV/V"
+],
+"explanation": "Answer explanation\nDIBL = ($V_{th,lin}$ − $V_{th,sat}$) / ($V_{DS,sat}$ − $V_{DS,lin}$) = 90 mV ÷ 0.95 V ≈ 95 mV/V.\n\nWhy the others are wrong\n· Option 1: This divides by 1.0 V instead of the 0.95 V difference.\n· Option 2: This divides by the low drain voltage, 0.05 V.\n· Option 3: This swaps numerator and denominator.\n\n💡 Key point: DIBL is the $V_{th}$ drop per volt of drain voltage."
+},
+{
+"id": "Q-05e1c11d",
+"_h": "7c9d4746",
+"question": "A DRAM has $V_{DD}$ = 1.2 V, a 10 fF cell and a 90 fF bit line precharged to $V_{DD}$/2. What is the bit line voltage change when reading a stored 1?",
+"options": [
+"about 67 mV",
+"about 120 mV",
+"about 60 mV",
+"about 540 mV"
+],
+"explanation": "Answer explanation\nΔV = ($V_{DD}$/2) × $C_{S}$ / ($C_{S}$ + $C_{BL}$) = 0.6 V × 10/100 = 60 mV.\n\nWhy the others are wrong\n· Option 1: This omits the cell capacitance from the denominator.\n· Option 2: This ignores the $V_{DD}$/2 precharge.\n· Option 4: This puts the bit line capacitance in the numerator.\n\n💡 Key point: The read signal is set by the capacitance ratio."
+},
+{
+"id": "Q-d5ee1906",
+"_h": "fd6f9167",
+"question": "With the same circuit and clock, lowering only the supply from 1.0 V to 0.8 V cuts dynamic power by what percentage?",
+"options": [
+"about 20%",
+"about 36%",
+"about 64%",
+"about 49%"
+],
+"explanation": "Answer explanation\nP = αCV²f, so power scales with V². 0.8² = 0.64, a 36% reduction.\n\nWhy the others are wrong\n· Option 1: This assumes power is proportional to voltage.\n· Option 3: This is the remaining fraction, not the reduction.\n· Option 4: This uses the cube of voltage, but the frequency is unchanged.\n\n💡 Key point: Dynamic power scales with the supply voltage squared."
+},
+{
+"id": "Q-7c5dd664",
+"_h": "d23823ce",
+"question": "In the Deal-Grove model x² + Ax = B(t + τ) with A = 0.1 μm, B = 0.02 μm²/h and τ = 0, what is the oxide thickness after 1 hour?",
+"options": [
+"about 100 nm",
+"about 200 nm",
+"about 141 nm",
+"about 20 nm"
+],
+"explanation": "Answer explanation\nSolving x² + 0.1x − 0.02 = 0 gives x = (−0.1 + √(0.01 + 0.08)) / 2 = 0.1 μm = 100 nm.\n\nWhy the others are wrong\n· Option 2: This uses only the linear approximation (B/A)t.\n· Option 3: This uses only the parabolic approximation √(Bt).\n· Option 4: This sets x = Bt, ignoring the other terms.\n\n💡 Key point: Between the two regimes, solve the quadratic."
+},
+{
+"id": "Q-6f696515",
+"_h": "3c21dcd7",
+"question": "A 200 nm thermal oxide is grown on silicon. How far above the original silicon surface is the oxide surface?",
+"options": [
+"about 88 nm",
+"about 200 nm",
+"about 455 nm",
+"about 112 nm"
+],
+"explanation": "Answer explanation\nAbout 44% (88 nm) forms below the original surface by consuming silicon, so the surface rises 200 − 88 = 112 nm.\n\nWhy the others are wrong\n· Option 1: This is the silicon consumed (the depth below the original surface).\n· Option 2: This assumes no silicon is consumed.\n· Option 3: This divides by 0.44 instead of multiplying.\n\n💡 Key point: Thermal oxide extends 44% of its thickness into the silicon."
+},
+{
+"id": "Q-dd3bf790",
+"_h": "891c5ee8",
+"question": "What is the resolution of immersion lithography with λ = 193 nm, NA = 1.35 and k₁ = 0.30?",
+"options": [
+"about 143 nm",
+"about 32 nm",
+"about 43 nm",
+"about 78 nm"
+],
+"explanation": "Answer explanation\nR = k₁λ / NA = 0.30 × 193 ÷ 1.35 ≈ 43 nm.\n\nWhy the others are wrong\n· Option 1: This leaves out k₁.\n· Option 2: This squares NA, which belongs to the depth of focus.\n· Option 4: This multiplies by NA instead of dividing.\n\n💡 Key point: Resolution ∝ λ / NA."
+},
+{
+"id": "Q-53e9b10b",
+"_h": "aa38c8f7",
+"question": "With the same wavelength and k₂, raising NA from 0.33 to 0.55 changes the depth of focus by what factor?",
+"options": [
+"about 0.60×",
+"about 0.36×",
+"about 1.67×",
+"about 2.78×"
+],
+"explanation": "Answer explanation\nDOF = k₂λ / NA², so it becomes (0.33/0.55)² = 0.36×.\n\nWhy the others are wrong\n· Option 1: This assumes 1/NA instead of 1/NA².\n· Option 3: This assumes it grows with NA.\n· Option 4: This assumes it grows with NA².\n\n💡 Key point: Higher NA improves resolution but shrinks depth of focus quadratically."
+},
+{
+"id": "Q-9db3174a",
+"_h": "5ad86e33",
+"question": "A 300 nm film etches at 300 nm/min with a 20% over-etch. If the layer below etches at 10 nm/min, how much of it is removed? (Uniform film and rate.)",
+"options": [
+"2 nm",
+"60 nm",
+"12 nm",
+"10 nm"
+],
+"explanation": "Answer explanation\nThe main etch takes 1 min and the over-etch 0.2 min. The lower layer is exposed only during the over-etch: 10 × 0.2 = 2 nm.\n\nWhy the others are wrong\n· Option 2: This assumes the lower layer etches as fast as the film.\n· Option 3: This assumes the lower layer is exposed for the whole etch.\n· Option 4: This counts the 1-minute main etch.\n\n💡 Key point: Under-layer loss = over-etch time × its etch rate."
+},
+{
+"id": "Q-200f7291",
+"_h": "efa89321",
+"question": "For an implant with dose 5×10¹⁵ cm⁻² and straggle 40 nm, what is the peak concentration? (Gaussian profile, √(2π) ≈ 2.5)",
+"options": [
+"about 1.2×10²¹ cm⁻³",
+"about 5×10¹⁹ cm⁻³",
+"about 2×10¹⁰ cm⁻³",
+"about 5×10²⁰ cm⁻³"
+],
+"explanation": "Answer explanation\n$N_{p}$ = Q / (√(2π) $\\Delta R_{p}$) = 5×10¹⁵ ÷ (2.5 × 4×10⁻⁶ cm) = 5×10²⁰ cm⁻³.\n\nWhy the others are wrong\n· Option 1: This does not divide by √(2π).\n· Option 2: This converts 40 nm to 4×10⁻⁵ cm by mistake.\n· Option 3: This multiplies the dose by the straggle.\n\n💡 Key point: Peak concentration ∝ dose / straggle."
+},
+{
+"id": "Q-5bfcc6b4",
+"_h": "ba3c49cd",
+"question": "A dopant with D = 1×10⁻¹⁴ cm²/s is annealed for 2500 s. Using L ≈ 2√(Dt), what is the diffusion length?",
+"options": [
+"about 50 nm",
+"about 0.5 nm",
+"about 100 nm",
+"about 200 nm"
+],
+"explanation": "Answer explanation\nDt = 2.5×10⁻¹¹ cm², √(Dt) = 5×10⁻⁶ cm, so L ≈ 10⁻⁵ cm = 100 nm.\n\nWhy the others are wrong\n· Option 1: This leaves out the factor of 2.\n· Option 2: This skips the square root and converts units wrongly.\n· Option 4: This uses 4 instead of 2.\n\n💡 Key point: Diffusion length grows with the square root of time."
+},
+{
+"id": "Q-122b6915",
+"_h": "6f7dee7f",
+"question": "In reaction-limited CVD with $E_{a}$ = 1.7 eV, by about what percentage does the rate rise from 620 °C to 630 °C? ($k_{B}$ = 8.62×10⁻⁵ eV/K)",
+"options": [
+"about 1.1%",
+"about 28%",
+"about 10%",
+"about 100%"
+],
+"explanation": "Answer explanation\nThe rate ratio is exp[($E_{a}$/$k_{B}$)(1/893 − 1/903)] = exp(0.245) ≈ 1.28, about 28% higher.\n\nWhy the others are wrong\n· Option 1: This assumes the rate is proportional to absolute temperature.\n· Option 3: This assumes 10 °C gives 10%.\n· Option 4: This uses the \"doubles per 10 °C\" rule of thumb, which depends on $E_{a}$ and T.\n\n💡 Key point: Reaction-limited rates are very temperature sensitive. Use kelvin."
+},
+{
+"id": "Q-aa2e50b6",
+"_h": "3a0450d2",
+"question": "In trench deposition the film is 80 nm on top and 24 nm at the bottom. What is the bottom step coverage?",
+"options": [
+"30%",
+"70%",
+"333%",
+"56%"
+],
+"explanation": "Answer explanation\nStep coverage = bottom ÷ top = 24 ÷ 80 = 30%.\n\nWhy the others are wrong\n· Option 2: This is the shortfall (1 − coverage).\n· Option 3: This divides top by bottom.\n· Option 4: This takes the thickness difference as a percentage.\n\n💡 Key point: Step coverage is measured relative to the top thickness."
+},
+{
+"id": "Q-55740ae3",
+"_h": "bb304bf6",
+"question": "At 5 mTorr and room temperature the mean free path is about 1 cm. What is it at 0.5 Torr?",
+"options": [
+"about 100 cm",
+"about 1 cm",
+"about 0.1 cm",
+"about 0.01 cm"
+],
+"explanation": "Answer explanation\nThe mean free path is inversely proportional to pressure. At 100× the pressure it is 1 cm ÷ 100 = 0.01 cm.\n\nWhy the others are wrong\n· Option 1: This assumes it is proportional to pressure.\n· Option 2: This assumes it does not depend on pressure.\n· Option 3: This assumes an inverse square root of pressure.\n\n💡 Key point: Lower pressure means longer flight between collisions."
+},
+{
+"id": "Q-0aabe451",
+"_h": "e6b00ca2",
+"question": "A CMP removal rate is 200 nm/min. With pressure ×1.5 and relative velocity ×0.8, what is the new rate? (Preston equation.)",
+"options": [
+"300 nm/min",
+"160 nm/min",
+"240 nm/min",
+"260 nm/min"
+],
+"explanation": "Answer explanation\nRR = $K_{p}$ P V, so 200 × 1.5 × 0.8 = 240 nm/min.\n\nWhy the others are wrong\n· Option 1: This applies only the pressure change.\n· Option 2: This applies only the velocity change.\n· Option 4: This adds the changes instead of multiplying.\n\n💡 Key point: Removal rate ∝ pressure × velocity."
+},
+{
+"id": "Q-51d149ef",
+"_h": "08190440",
+"question": "A wire 100 μm long and 0.5 μm wide is made from a 50 nm film with resistivity 2 μΩ·cm. What is its resistance?",
+"options": [
+"0.4 Ω",
+"80 Ω",
+"0.002 Ω",
+"40 Ω"
+],
+"explanation": "Answer explanation\nSheet resistance ρ/t = 0.4 Ω/□. There are 100 ÷ 0.5 = 200 squares, so R = 80 Ω.\n\nWhy the others are wrong\n· Option 1: This is only the sheet resistance; multiply by the number of squares.\n· Option 3: This swaps length and width.\n· Option 4: This uses a width of 1 μm.\n\n💡 Key point: Wire resistance = sheet resistance × (length ÷ width)."
+},
+{
+"id": "Q-223e6055",
+"_h": "890e3fb2",
+"question": "Keeping wire dimensions, resistivity drops from 2.7 to 1.7 μΩ·cm and the dielectric constant from 3.9 to 2.7. The RC delay becomes what factor?",
+"options": [
+"about 0.44×",
+"about 0.63×",
+"about 0.69×",
+"about 1.32×"
+],
+"explanation": "Answer explanation\nτ ∝ ρε, so (1.7/2.7) × (2.7/3.9) ≈ 0.44×.\n\nWhy the others are wrong\n· Option 2: This applies only the resistance change.\n· Option 3: This applies only the capacitance change.\n· Option 4: This adds the two ratios instead of multiplying.\n\n💡 Key point: Resistance and capacitance improvements multiply."
+},
+{
+"id": "Q-26878678",
+"_h": "182029af",
+"question": "A wire with current exponent n = 2 has a mean life of 1000 h. At the same temperature, what is it if the current density doubles?",
+"options": [
+"500 h",
+"4,000 h",
+"1,000 h",
+"250 h"
+],
+"explanation": "Answer explanation\nMTTF ∝ j⁻ⁿ, so it becomes 2⁻² = 1/4: 250 h.\n\nWhy the others are wrong\n· Option 1: This uses n = 1.\n· Option 2: This assumes higher current lengthens life.\n· Option 3: This assumes life depends only on temperature.\n\n💡 Key point: Life falls as a power of current density."
+},
+{
+"id": "Q-6900b105",
+"_h": "94be527f",
+"question": "A chip dissipating 2.5 W at 55 °C ambient has a junction-to-ambient thermal resistance of 18 °C/W. What is the junction temperature?",
+"options": [
+"about 45 °C",
+"about 62 °C",
+"about 100 °C",
+"about 76 °C"
+],
+"explanation": "Answer explanation\n$T_{J}$ = $T_{A}$ + P$\\theta_{JA}$ = 55 + 2.5 × 18 = 100 °C.\n\nWhy the others are wrong\n· Option 1: This is only the temperature rise, without the ambient.\n· Option 2: This divides the thermal resistance by power.\n· Option 4: This adds everything.\n\n💡 Key point: Junction temperature = ambient + power × thermal resistance."
+},
+{
+"id": "Q-6facc048",
+"_h": "1e38e632",
+"question": "A 1000 h test is run with a temperature acceleration factor of 78. About how long is that under use conditions?",
+"options": [
+"about 13 hours",
+"about 9 years",
+"about 42 days",
+"about 3,250 years"
+],
+"explanation": "Answer explanation\nUse time = test time × AF = 78,000 h; dividing by 8,760 h gives about 8.9 years.\n\nWhy the others are wrong\n· Option 1: This divides by the acceleration factor.\n· Option 3: This is just the test time.\n· Option 4: This mistakes the number of days (78,000 ÷ 24) for years.\n\n💡 Key point: Use time = test time × acceleration factor."
+},
+{
+"id": "Q-c38e5b4d",
+"_h": "bba137b5",
+"question": "With a defect density of 0.2 /cm² and a die area of 2 cm², what is the Poisson yield?",
+"options": [
+"about 67%",
+"about 60%",
+"about 82%",
+"about 40%"
+],
+"explanation": "Answer explanation\nY = e^(−AD) = e^(−0.4) ≈ 0.67.\n\nWhy the others are wrong\n· Option 2: This uses the 1 − AD approximation, which drifts as AD grows.\n· Option 3: This uses an area of 1 cm².\n· Option 4: This takes AD = 0.4 as the yield.\n\n💡 Key point: Larger dies lose yield exponentially."
+},
+{
+"id": "Q-cb3e672e",
+"_h": "22b31fa8",
+"question": "About how many 100 mm² dies fit on a 300 mm wafer? (DPW ≈ πd²/4S − πd/√(2S))",
+"options": [
+"about 710",
+"about 900",
+"about 570",
+"about 640"
+],
+"explanation": "Answer explanation\nThe area term is about 707 and the edge term about 67, giving about 640.\n\nWhy the others are wrong\n· Option 1: This skips the edge-loss term.\n· Option 2: This treats the wafer as a 300 mm square.\n· Option 3: This subtracts the edge loss twice.\n\n💡 Key point: Subtract the partial dies at the edge."
+},
+{
+"id": "Q-95fab53d",
+"_h": "b94823b5",
+"question": "A parameter has USL 52, LSL 40, process mean 49 and standard deviation 0.8. What is Cpk?",
+"options": [
+"2.50",
+"3.75",
+"1.25",
+"0.62"
+],
+"explanation": "Answer explanation\nCpk = min(USL − μ, μ − LSL) / 3σ = min(3, 9) ÷ 2.4 = 1.25.\n\nWhy the others are wrong\n· Option 1: This is Cp, which ignores off-centering.\n· Option 2: This divides by σ instead of 3σ.\n· Option 4: This divides by 6σ.\n\n💡 Key point: Cpk uses the nearer spec limit divided by 3σ."
+},
+{
+"id": "Q-cefe1907",
+"_h": "eb26aa7f",
+"question": "What is the EOT of a 4 nm high-k film with k = 22? (k of SiO₂ = 3.9)",
+"options": [
+"about 22.6 nm",
+"about 0.71 nm",
+"about 4 nm",
+"about 0.18 nm"
+],
+"explanation": "Answer explanation\nEOT = t × 3.9 / k = 4 × 3.9 ÷ 22 ≈ 0.71 nm.\n\nWhy the others are wrong\n· Option 1: This inverts the ratio.\n· Option 3: This is the physical thickness.\n· Option 4: This leaves out 3.9.\n\n💡 Key point: A higher k gives a smaller EOT."
+},
+{
+"id": "Q-972bf22e",
+"_h": "48c694ed",
+"question": "For a tri-gate FinFET with fin height 45 nm and fin width 8 nm, what is the effective width of 2 fins?",
+"options": [
+"196 nm",
+"106 nm",
+"98 nm",
+"180 nm"
+],
+"explanation": "Answer explanation\n$W_{eff}$ = N(2H + W) = 2 × (90 + 8) = 196 nm.\n\nWhy the others are wrong\n· Option 2: This counts only one sidewall.\n· Option 3: This is for a single fin.\n· Option 4: This leaves out the top surface.\n\n💡 Key point: A fin's width is two sidewalls plus the top."
+},
+{
+"id": "Q-c39fbc57",
+"_h": "b83f8c68",
+"question": "What is the bandwidth of one HBM stack with a 1024-bit interface at 6.4 Gb/s per pin?",
+"options": [
+"about 6,554 GB/s",
+"about 128 GB/s",
+"about 1,638 GB/s",
+"about 819 GB/s"
+],
+"explanation": "Answer explanation\nBW = 1024 × 6.4 Gb/s ÷ 8 ≈ 819 GB/s.\n\nWhy the others are wrong\n· Option 1: This is in Gb/s; bits were not converted to bytes.\n· Option 2: This leaves out the per-pin speed.\n· Option 3: This uses a 2048-bit interface.\n\n💡 Key point: Bandwidth = width × speed ÷ 8."
 }
 ]
