@@ -20482,5 +20482,12 @@ Object.assign(window.I18N_EN, {
   "공장 부수기 게임": "Fab Smash game",
   "응원·건의 남기기 ›": "Cheers and ideas ›",
   "라운지를 여는 중…": "Opening the lounge…",
-  "라운지를 열지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.": "The lounge could not be opened. Check your connection and try again."
+  "라운지를 열지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.": "The lounge could not be opened. Check your connection and try again.",
+  "미니게임": "Mini games",
+  "공부 사이 잠깐 쉬어 가는 게임": "Short games for a study break",
+  "90초 파괴 점수 랭킹": "90-second smash score ranking",
+  "얼룩 씻어 내기와 칩 도감 12종": "Wash off the grime and collect 12 chips",
+  "공장 부수기 · 웨이퍼 세정": "Fab Smash · Wafer Wash",
+  "공장 부수기 · 웨이퍼 세정 ›": "Fab Smash · Wafer Wash ›",
+  "웨이퍼 세정": "Wafer Wash"
 });
