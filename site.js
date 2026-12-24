@@ -26611,14 +26611,14 @@ ${skyHTML}
 
     // =====================================================
     // 🚪 첫 화면 온보딩: 가이드와 같은 내용을 풀스크린 팝업으로 보여 준다.
-    //  - 홈에서만, 한 번 닫으면 그 탭(세션)에서는 다시 안 뜬다. '다시 보지 않기'를 체크하고 닫으면 이 기기에서 더 안 뜬다.
+    //  - 홈에서만, 한 번 닫으면 그 탭(세션)에서는 다시 안 뜬다. '일주일간 보지 않기'를 체크하고 닫으면 이 기기에서 7일 동안 안 뜬다.
     //  - 닫은 뒤에는 메뉴·푸터·홈의 '사이트 가이드'에서 언제든 다시 열 수 있다 (guideOpen).
     // =====================================================
-    const ONB_KEY = 'semiCbtOnboard', ONB_SES = 'semiCbtOnboardS';
+    const ONB_KEY = 'semiCbtOnboardUntil', ONB_SES = 'semiCbtOnboardS', ONB_HIDE_MS = 7 * 864e5;
     function onbPreOff() { document.documentElement.classList.remove('onb-pre'); }   // 첫 방문 때 가려 둔 첫 화면을 다시 보이게
     function onbMaybe() {
       try {
-        if (localStorage.getItem(ONB_KEY) === '1' || sessionStorage.getItem(ONB_SES) === '1') return onbPreOff();
+        if (+localStorage.getItem(ONB_KEY) > Date.now() || sessionStorage.getItem(ONB_SES) === '1') return onbPreOff();
         if (/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return onbPreOff();
       } catch (e) { }
       if (currentViewId !== 'view-lobby' || document.getElementById('onbM') || document.getElementById('payM') || document.getElementById('earnM')) return onbPreOff();
@@ -26627,7 +26627,7 @@ ${skyHTML}
     function onbOpen() {
       if (document.getElementById('onbM')) return;
       const m = document.createElement('div'); m.id = 'onbM'; m.className = 'onb'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '사이트 가이드');
-      m.innerHTML = `<div class="onb-top"><span class="onb-brand"><span>반도체</span> <b>새김</b></span><button type="button" class="onb-x" aria-label="닫기" onclick="onbClose()">✕</button></div><div class="onb-sc" id="onbSc"><div class="onb-in" id="onbRoot"></div></div><div class="onb-ft"><label class="onb-ck"><input type="checkbox" id="onbNo"><i aria-hidden="true"></i><span>다시 보지 않기</span></label><button type="button" class="gd-btn" onclick="onbClose()">시작하기</button></div>`;
+      m.innerHTML = `<div class="onb-top"><span class="onb-brand"><span>반도체</span> <b>새김</b></span><button type="button" class="onb-x" aria-label="닫기" onclick="onbClose()">✕</button></div><div class="onb-sc" id="onbSc"><div class="onb-in" id="onbRoot"></div></div><div class="onb-ft"><label class="onb-ck"><input type="checkbox" id="onbNo"><i aria-hidden="true"></i><span>일주일간 보지 않기</span></label><button type="button" class="gd-btn" onclick="onbClose()">시작하기</button></div>`;
       document.body.appendChild(m); document.body.style.overflow = 'hidden'; m._focus = document.activeElement; onbPreOff();
       guideMount(document.getElementById('onbRoot'), { scroller: document.getElementById('onbSc'), host: m, onLeave: onbClose, onStop: onbRemove });
       const x = m.querySelector('.onb-x'); if (x) x.focus({ preventScroll: true });
@@ -26641,7 +26641,7 @@ ${skyHTML}
     function onbClose() {
       const m = document.getElementById('onbM'); if (!m) return;
       const no = document.getElementById('onbNo');
-      try { if (no && no.checked) localStorage.setItem(ONB_KEY, '1'); sessionStorage.setItem(ONB_SES, '1'); localStorage.setItem('semiCbtIntroSeen', '1'); } catch (e) { }
+      try { if (no && no.checked) localStorage.setItem(ONB_KEY, String(Date.now() + ONB_HIDE_MS)); sessionStorage.setItem(ONB_SES, '1'); localStorage.setItem('semiCbtIntroSeen', '1'); } catch (e) { }
       m.classList.add('out'); setTimeout(() => { if (gdCtx && gdCtx.root && gdCtx.root.id === 'onbRoot') guideStop(); else onbRemove(); }, gdReduce() ? 0 : 220);
     }
     function ptOpen() { navTo('view-path'); }
