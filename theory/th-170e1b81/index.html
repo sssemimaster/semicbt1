@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=34"></script>
+  <script src="../../i18n.js?v=35"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -1468,6 +1468,12 @@ html.dark #view-flow { --fj-ink:#f1f5f9; --fj-sub:#cbd5e1; --fj-mute:#94a3b8; --
 #view-roadmap .page-title + p { max-width:40rem; }
 html.dark .jf-entry { background:#111a33; border-color:rgba(255,255,255,.1); color:#a5b4fc; } html.dark .jf-entry b { color:#fff; } html.dark .jf-entry small { color:#94a3b8; }
 a.mn-row { text-decoration:none; }
+.mg-grid { display:grid; gap:1rem; } @media (min-width:640px) { .mg-grid { grid-template-columns:1fr 1fr; } }
+.mg-card { display:block; overflow:hidden; border-radius:1.1rem; border:1px solid rgba(100,116,139,.2); background:#fff; text-decoration:none; transition:transform .15s, box-shadow .15s; }
+.mg-card:hover, .mg-card:focus-visible { transform:translateY(-2px); box-shadow:0 10px 24px rgba(15,23,42,.14); }
+.mg-card img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#10183a; }
+.mg-card span { display:block; padding:.8rem 1rem .95rem; } .mg-card b { display:block; font-size:1rem; font-weight:800; color:#0f172a; } .mg-card small { display:block; margin-top:.15rem; font-size:.8rem; color:#64748b; word-break:keep-all; }
+html.dark .mg-card { background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.1); } html.dark .mg-card b { color:#f1f5f9; } html.dark .mg-card small { color:#94a3b8; }
 .fj-entry { display:flex; align-items:center; gap:1rem; width:100%; text-align:left; padding:1rem 1.25rem; border-radius:1rem; border:1px solid #c7d2fe; background:linear-gradient(120deg,#eef2ff 0%,#ecfeff 100%); transition:transform .15s, box-shadow .15s, border-color .15s; }
 .fj-entry:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(79,70,229,.12); border-color:#818cf8; }
 html.dark .fj-entry { background:linear-gradient(120deg,#111b33 0%,#0d2230 100%); border-color:rgba(255,255,255,.1); }
@@ -2253,6 +2259,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <button type="button" data-nav="note" onclick="navTo('view-note'); toggleSidebar()" class="sb-it sb-c6"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></span><span class="sb-tx">오답 노트</span></button>
       <button type="button" data-nav="subjects" onclick="navTo('view-subjects'); toggleSidebar()" class="sb-it sb-c7"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="sb-tx">학습 통계</span></button>
       <button type="button" data-nav="board" onclick="navTo('view-board'); toggleSidebar()" class="sb-it sb-c5"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg></span><span class="sb-tx">라운지</span></button>
+      <button type="button" data-nav="game" onclick="navTo('view-game'); toggleSidebar()" class="sb-it sb-c2"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M18 13.8h.01"/></svg></span><span class="sb-tx">미니게임</span></button>
       <button type="button" data-nav="guide" onclick="guideOpen(); toggleSidebar()" class="sb-it sb-c0"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="sb-tx">사이트 가이드</span></button>
     </nav>
     <div class="sb-foot">
@@ -2303,6 +2310,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           </div>
         </div>
         <button data-nav="board" onclick="navTo('view-board')" class="nav-btn">라운지</button>
+        <button data-nav="game" onclick="navTo('view-game')" class="nav-btn">미니게임</button>
       </nav>
       <div class="app-r flex items-center gap-2">
         <button id="navAttend" onclick="navTo('view-lobby'); setTimeout(()=>document.getElementById('waferPanel').scrollIntoView({behavior:'smooth',block:'center'}),60)" class="hidden sm:flex items-center gap-1.5 text-xs font-bold bg-slate-900/5 hover:bg-slate-900/10 border border-slate-200 dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/10 px-3 h-9 rounded-full transition"><span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-cyan-300"></span><span id="navAttendText">출석 0일</span></button>
@@ -2875,7 +2883,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <h3 class="mn-lb">소통</h3>
       <div class="mn-card mn-list">
         <button type="button" class="mn-row" onclick="navTo('view-board')"><span>라운지</span><em>응원·건의 남기기 ›</em></button>
-        <a class="mn-row" href="/game/"><span>반도체 공장 부수기</span><em>미니 게임 ›</em></a>
+        <button type="button" class="mn-row" onclick="navTo('view-game')"><span>미니게임</span><em>공장 부수기 · 웨이퍼 세정 ›</em></button>
       </div>
       <h3 class="mn-lb">설정</h3>
       <div class="mn-card mn-list">
@@ -2889,6 +2897,19 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
     <div id="view-board" class="hidden w-full flex flex-col">
       <button onclick="backOrLobby()" class="back-link mb-5">← 돌아가기</button>
       <div id="bdRoot" data-noi18n data-noicon></div>
+    </div>
+    <!-- 🎮 미니게임: 게임은 각각 독립 페이지(game/) -->
+    <div id="view-game" class="hidden w-full flex flex-col max-w-3xl mx-auto">
+      <button onclick="backOrLobby()" class="back-link mb-5">← 돌아가기</button>
+      <div class="mb-5">
+        <p class="eyebrow mb-1.5">MINI GAME</p>
+        <h2 class="page-title text-slate-900 dark:text-white">미니게임</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" style="word-break:keep-all">공부 사이 잠깐 쉬어 가는 게임</p>
+      </div>
+      <div class="mg-grid">
+        <a class="mg-card" href="/game/" onclick="mgLeave()"><img src="game/thumbs/fab.webp" width="640" height="360" loading="lazy" alt=""><span><b>반도체 공장 부수기</b><small>90초 파괴 점수 랭킹</small></span></a>
+        <a class="mg-card" href="/game/wash/" onclick="mgLeave()"><img src="game/thumbs/wash.webp" width="640" height="360" loading="lazy" alt=""><span><b>웨이퍼 세정</b><small>얼룩 씻어 내기와 칩 도감 12종</small></span></a>
+      </div>
     </div>
     <!-- 📖 반도체 용어 단어장 -->
     <div id="view-subjects" class="hidden w-full flex flex-col">
@@ -3003,7 +3024,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
   <footer class="border-t border-slate-200 dark:border-white/10 mt-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm">
-      <div><div class="font-bold text-slate-800 dark:text-white">반도체 <span class="text-indigo-600 dark:text-cyan-300">새김</span></div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">오늘의 배움을 새기다 · LEARN · RECORD · EVOLVE</p><button type="button" onclick="guideOpen()" class="mt-2 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">사이트 가이드</button><button type="button" onclick="navTo('view-board')" class="mt-2 ml-4 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">라운지</button><a href="/game/" class="inline-block mt-2 ml-4 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">공장 부수기 게임</a></div>
+      <div><div class="font-bold text-slate-800 dark:text-white">반도체 <span class="text-indigo-600 dark:text-cyan-300">새김</span></div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">오늘의 배움을 새기다 · LEARN · RECORD · EVOLVE</p><button type="button" onclick="guideOpen()" class="mt-2 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">사이트 가이드</button><button type="button" onclick="navTo('view-board')" class="mt-2 ml-4 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">라운지</button><button type="button" onclick="navTo('view-game')" class="mt-2 ml-4 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">미니게임</button></div>
       <p class="text-xs text-slate-400 dark:text-slate-500 sm:max-w-sm sm:text-right leading-relaxed">AI가 생성한 문제와 이론은 검수 후 게시돼요. 오류를 발견하면 문제 풀이 중 🚨 제보를 눌러 알려 주세요.<br><a id="theoryHubLink" href="../../theory/" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">이론 전체 목록 보기</a> · <a id="privacyFooterLink" href="../../privacy.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">개인정보 처리방침</a> · <a id="termsFooterLink" href="terms.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">이용약관</a> · <a id="refundFooterLink" href="refund.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">환불정책</a></p>
     </div>
     <details id="bizBox" class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 -mt-3 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500"><summary class="biz-sum cursor-pointer select-none font-bold">사업자 정보</summary><div id="bizInfo" class="mt-1.5"></div></details>
@@ -3027,7 +3048,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=72"></script>
+  <script src="../../site.js?v=73"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
