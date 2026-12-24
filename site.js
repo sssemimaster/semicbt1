@@ -24123,15 +24123,19 @@
       const ex = document.getElementById('examRow'); document.getElementById('examToggle').checked = !!preExam && mode === 'quiz';
       ex.classList.toggle('hidden', mode !== 'quiz'); ex.classList.toggle('flex', mode === 'quiz');
       const gr = document.getElementById('rvGear'); if (gr) { gr.classList.remove('hidden'); gr.setAttribute('aria-label', mode === 'quiz' ? '복습 문제 비율 설정' : '면접 설정'); }
-      document.getElementById('select-subject').value = 'ALL'; setupSubs.clear();
+      document.getElementById('select-subject').value = 'ALL'; setupSubs.clear(); setupType = 'all';
       updateSetupHint();
       navTo('view-setup');
     }
     // 과목은 여러 개 고를 수 있다. 하나도 고르지 않으면 '전체 과목'.
     const setupSubs = new Set();
+    // 문제 유형: 전체 / 계산 문제만 (문제 풀이에서만 고른다)
+    let setupType = 'all';
+    const TYPE_CHIPS = [['all', '전체 문제', '개념과 계산을 섞어서'], ['calc', '계산 문제', '수식으로 값 구하기 · 계산기 필요']];
+    const setupData = () => currentMode !== 'quiz' ? allInterviewData : setupType === 'calc' ? allQuizData.filter(q => q.type === 'calc') : allQuizData;
     function setupPool() {
       const subs = [...setupSubs];
-      const data = currentMode === 'quiz' ? allQuizData : allInterviewData;
+      const data = setupData();
       return data.filter(q => !subs.length || (q.category && subs.some(s => q.category.includes(s))));
     }
     const SUBJECT_CHIPS = [['ALL', '전체 과목', '모든 분야를 섞어서'], ['반도체 기초 이론', '기초 이론', '밴드 · 캐리어 · 접합'], ['반도체 소자', '소자', '트랜지스터 · 메모리'], ['반도체 8대 공정', '8대 공정', '웨이퍼부터 패키징까지'], ['차세대 첨단 기술', '첨단 기술', '차세대 소자 · 패키징']];
@@ -24143,12 +24147,16 @@
       const min = exam ? Math.ceil(real * 1.5) : Math.max(1, Math.round(real * (currentMode === 'quiz' ? 1 : 2)));
       document.getElementById('setupTime').textContent = real ? `${exam ? '제한' : '약'} ${min}분` : '–';
       document.getElementById('setupMeter').style.width = (want ? Math.min(100, real / want * 100) : 0) + '%';
-      const data = currentMode === 'quiz' ? allQuizData : allInterviewData, cnt = document.getElementById('select-count').value;
+      const data = setupData(), cnt = document.getElementById('select-count').value, quiz = currentMode === 'quiz';
+      document.getElementById('typeRow').classList.toggle('hidden', !quiz);
+      document.getElementById('countLabel').textContent = quiz ? '03 · 문항 수' : '02 · 문항 수';
+      document.getElementById('typeChips').innerHTML = TYPE_CHIPS.map(([v, name, sub]) => `<button data-type="${v}" aria-pressed="${setupType === v}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${setupType === v ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold text-indigo-600 dark:text-cyan-300">${v === 'calc' ? allQuizData.filter(q => q.type === 'calc').length : allQuizData.length}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1" style="word-break:keep-all">${sub}</span></button>`).join('');
       document.getElementById('subjectChips').innerHTML = SUBJECT_CHIPS.map(([v, name, sub]) => { const c = v === 'ALL' ? data.length : data.filter(q => q.category && q.category.includes(v)).length;
         return `<button data-sub="${v}" aria-pressed="${v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v)}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${(v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v)) ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold ${c ? 'text-indigo-600 dark:text-cyan-300' : 'text-slate-400'}">${c}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1">${sub}</span></button>`; }).join('');
       document.getElementById('countChips').innerHTML = COUNT_OPTIONS[currentMode].map(c => `<button data-cnt="${c}" class="chip py-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] text-center ${String(c) === cnt ? 'chip-on' : ''}"><span class="font-display text-2xl font-bold text-slate-900 dark:text-white">${c}</span><span class="block text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">${unit}\u200b</span></button>`).join('');
     }
     document.getElementById('subjectChips').addEventListener('click', (e) => { const b = e.target.closest('[data-sub]'); if (!b) return; const v = b.dataset.sub; if (v === 'ALL') setupSubs.clear(); else if (setupSubs.has(v)) setupSubs.delete(v); else setupSubs.add(v); updateSetupHint(); });
+    document.getElementById('typeChips').addEventListener('click', (e) => { const b = e.target.closest('[data-type]'); if (b) { setupType = b.dataset.type; updateSetupHint(); } });
     document.getElementById('countChips').addEventListener('click', (e) => { const b = e.target.closest('[data-cnt]'); if (b) { document.getElementById('select-count').value = b.dataset.cnt; updateSetupHint(); } });
     function startSession() {
       const cnt = parseInt(document.getElementById('select-count').value) || COUNT_DEFAULT[currentMode];
