@@ -46,7 +46,7 @@
     <p>An account is for its owner only and may not be transferred, shared, or sold. Users are responsible for managing their account information and must tell the operator at once if they learn of misuse.</p>
     <h2>Article 5 (Tokens)</h2>
     <ol>
-      <li>Free tokens: 1 a day for completing the daily study mission and checking in, and 15 welcome tokens 24 hours after signing up. You can hold up to 30; anything above that limit is not granted. The conditions may change with the Service's circumstances, and changes are announced in advance.</li>
+      <li>Free tokens: 1 a day for completing the daily study mission and checking in, and 10 welcome tokens 24 hours after signing up. You can hold up to 30; anything above that limit is not granted. The conditions may change with the Service's circumstances, and changes are announced in advance.</li>
       <li>Paid tokens can be bought at the price shown on the purchase screen (VAT included) and do not expire.</li>
       <li>Tokens cannot be exchanged for cash, moved to another account, or sold. Unlocking uses free tokens first, then paid tokens for the rest.</li>
       <li>Refunds follow the <a href="refund.html">Refund Policy</a>.</li>
@@ -103,23 +103,23 @@
     </table>
     <p>A refunded pass closes right away, and any pass bought after it starts that much earlier.</p>
     <h2>Paid tokens</h2>
-    <p>You can request a refund within 7 days of payment. Tokens you have used are counted at the regular price (₩200 each) and deducted from the amount paid, and the rest is returned. Tokens already spent on unlocking cannot be refunded.</p>
+    <p>You can request a refund within 7 days of payment. Tokens you have used are counted at the regular price (₩100 each) and deducted from the amount paid, and the rest is returned. Tokens already spent on unlocking cannot be refunded.</p>
     <table>
       <tr><th>Case</th><th>Refund</th></tr>
       <tr><td>Within 7 days of payment, no paid tokens from that order used</td><td>Full refund</td></tr>
-      <tr><td>Within 7 days, some tokens used for unlocking</td><td>Remaining paid tokens are refunded; used tokens are counted at ₩200 each (regular price) and deducted from the amount paid (once per order). If nothing is left after the deduction, no refund is possible</td></tr>
+      <tr><td>Within 7 days, some tokens used for unlocking</td><td>Remaining paid tokens are refunded; used tokens are counted at ₩100 each (regular price) and deducted from the amount paid (once per order). If nothing is left after the deduction, no refund is possible</td></tr>
       <tr><td>Tokens spent on unlocking</td><td>Not refundable (provision of the content is considered to have begun)</td></tr>
       <tr><td>Free tokens (check-in, mission, welcome)</td><td>Not eligible</td></tr>
       <tr><td>More than 7 days after payment</td><td>Not refundable (refunds when the Service ends follow Article 9 of the <a href="terms.html">Terms of Service</a>)</td></tr>
     </table>
     <h3>Token examples</h3>
-    <p>Unlocking uses free tokens first, then paid tokens. Refund = order amount − used tokens × ₩200. Used tokens are counted at the regular price of the most expensive pack (₩200 each) to prevent refunds that only take advantage of the discount on large packs.</p>
+    <p>Unlocking uses free tokens first, then paid tokens. Refund = order amount − used tokens × ₩100. Every pack is priced at ₩100 per token.</p>
     <table class="ex">
       <tr><th>Order</th><th>Used</th><th>Left</th><th>Refund</th></tr>
-      <tr><td>15 for ₩3,000</td><td>0</td><td>15</td><td>₩3,000</td></tr>
-      <tr><td>15 for ₩3,000</td><td>10</td><td>5</td><td>₩1,000</td></tr>
-      <tr><td>40 for ₩7,500</td><td>10</td><td>30</td><td>₩5,500</td></tr>
-      <tr><td>100 for ₩17,000</td><td>15</td><td>85</td><td>₩14,000</td></tr>
+      <tr><td>10 for ₩1,000</td><td>0</td><td>10</td><td>₩1,000</td></tr>
+      <tr><td>30 for ₩3,000</td><td>10</td><td>20</td><td>₩2,000</td></tr>
+      <tr><td>30 for ₩3,000</td><td>20</td><td>10</td><td>₩1,000</td></tr>
+      <tr><td>100 for ₩10,000</td><td>10</td><td>90</td><td>₩9,000</td></tr>
     </table>
     <h2>Rules for both passes and tokens</h2>
     <table>

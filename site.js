@@ -531,7 +531,7 @@
     const MIN_CH = window.LANG === 'en' ? 1400 : 650;   // 1분에 읽는 글자 수. 같은 글도 영어는 글자 수가 두 배쯤 많다
     const ico = (n, c) => `<svg class="ic ln${c ? ' ' + c : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
     const TK = (c) => `<svg class="ic tk${c ? ' ' + c : ''}" aria-hidden="true"><use href="#i-tok"/></svg>`;
-    const PAY = { view: 'store', policy: null, rf: null, packs: [{ id: 'p15', tokens: 15, amount: 3000 }, { id: 'p40', tokens: 40, amount: 7500 }, { id: 'p100', tokens: 100, amount: 17000 }], passes: [{ id: 'pass30', days: 30, amount: 4900 }, { id: 'pass90', days: 90, amount: 11900 }], orders: null, busy: false, busyPack: '', faqOpen: false, err: '', note: '', sdkP: null, cfgP: null, key: undefined, resuming: false };   // 금액은 화면 안내용일 뿐, 실제 금액은 서버가 정한다
+    const PAY = { view: 'store', policy: null, rf: null, packs: [{ id: 'p10', tokens: 10, amount: 1000 }, { id: 'p30', tokens: 30, amount: 3000 }, { id: 'p100', tokens: 100, amount: 10000 }], passes: [{ id: 'pass30', days: 30, amount: 4900 }, { id: 'pass90', days: 90, amount: 11900 }], orders: null, busy: false, busyPack: '', faqOpen: false, err: '', note: '', sdkP: null, cfgP: null, key: undefined, resuming: false };   // 금액은 화면 안내용일 뿐, 실제 금액은 서버가 정한다
     const PAY_PENDING = 'semiPayPending', PAY_BACK = 'semiPayBack';
     // 영어 화면에서는 달러 환산액을 같이 보여 준다(실제 결제는 원화, 카드사가 환산). 환율은 표시용 고정값
     const USD_KRW = 1500;
@@ -582,8 +582,8 @@
           <p>학습 점수 <b>${DAILY_GOAL}점</b>을 채우고 출석하면 무료 토큰 <b>1개</b>를 받아요. 하루 한 번, 한국 시간 0시에 새로 시작해요.</p>
           <ul class="earn-pts"><li>문제 풀기 <b>1점</b></li><li>면접 연습 <b>1점</b></li><li>이론 읽기 <b>2점</b></li></ul>
           ${prog}<p class="earn-small">로그인한 상태로 쌓은 점수만 인정돼요.</p></div>
-        <div class="earn-way"><div class="earn-h"><span class="earn-n">2</span><b>가입 환영 선물</b><em class="earn-plus">+15</em></div>
-          <p>로그인하고 <b>24시간이 지난 뒤</b>, 학습 기록이 하나 이상 있으면 무료 토큰 15개를 한 번 받아요. 심화 이론 1편을 열 수 있는 양이에요.</p></div>
+        <div class="earn-way"><div class="earn-h"><span class="earn-n">2</span><b>가입 환영 선물</b><em class="earn-plus">+10</em></div>
+          <p>로그인하고 <b>24시간이 지난 뒤</b>, 학습 기록이 하나 이상 있으면 무료 토큰 10개를 한 번 받아요. 심화 이론 1편을 열 수 있는 양이에요.</p></div>
         <div class="earn-way"><div class="earn-h"><span class="earn-n">3</span><b>토큰 충전</b><em class="earn-plus pay">구매</em></div>
           <ul class="earn-packs">${PAY.packs.map((k) => `<li><span>${k.tokens}토큰</span><b>${won(k.amount)}</b></li>`).join('')}</ul>
           <p>결제 후 7일 이내에 환불받을 수 있어요. 쓴 토큰은 정가로 계산해 뺀 금액을 돌려드려요.</p>${window.LANG === 'en' ? '<p class="earn-small">결제는 원화(KRW)로 청구돼요. 달러 금액은 참고용 환산이고, 실제 청구액은 카드사 환율에 따라 조금 달라질 수 있어요.</p>' : ''}
@@ -606,11 +606,10 @@
     function payRender() {
       const o = document.getElementById('payM'); if (!o) return;
       const have = PRM.free + PRM.paid, ready = !!PAY.key;
-      const best = PAY.packs.reduce((m, p) => (p.amount / p.tokens < m.amount / m.tokens ? p : m));
       const packs = PAY.packs.map((p) => {
         const busy = PAY.busy && PAY.busyPack === p.id, th = Math.floor(p.tokens / PRICE_HINT.theory);
-        return `<button type="button" class="pay-pack${busy ? ' busy' : ''}" ${ready && !PAY.busy ? '' : 'disabled'} onclick="payStart('${p.id}')">${p.id === best.id ? '<span class="pay-tag">개당 최저가</span>' : ''}`
-          + `<span class="pp-l">${TK('pp-tk')}<span><b>${p.tokens}<em>토큰</em></b><small>개당 약 ${Math.round(p.amount / p.tokens)}원 · 이론 ${th}편 분량</small></span></span>`
+        return `<button type="button" class="pay-pack${busy ? ' busy' : ''}" ${ready && !PAY.busy ? '' : 'disabled'} onclick="payStart('${p.id}')">`
+          + `<span class="pp-l">${TK('pp-tk')}<span><b>${p.tokens}<em>토큰</em></b><small>심화 글 ${th}편 분량</small></span></span>`
           + `<span class="pp-r"><b>${won(p.amount)}</b><small>${busy ? '결제창 여는 중…' : '결제하기'}</small></span></button>`;
       }).join('');
       const passes = PAY.passes.map((p) => {
@@ -635,7 +634,7 @@
       const pendMsg = pend ? '<p class="pay-msg ok"><b>결제를 마무리하는 중이에요.</b> 오래 걸리면 <button type="button" class="underline" onclick="payResume()">다시 확인</button>을 눌러 주세요.</p>' : '';
       const msgs = `${PAY.err ? `<p class="pay-msg err">${escH(PAY.err)}</p>` : ''}${PAY.note ? `<p class="pay-msg ok">${escH(PAY.note)}</p>` : ''}`;
       const FAQ = `<details class="pay-faq"${PAY.faqOpen ? ' open' : ''} ontoggle="PAY.faqOpen = this.open"><summary>환불 문의</summary><div class="pay-faq-b">
-          <ul class="pmg-pts pay-pts"><li><b>이용권</b>은 결제 후 7일 이내에 한 번도 열어 보지 않았으면 전액, 그 밖에는 <b>남은 날만큼</b> 환불받을 수 있어요</li><li><b>토큰</b>은 <b>결제 후 7일 이내</b>, 쓰지 않은 유료 토큰을 환불받을 수 있어요</li><li><b>해금에 쓴 토큰은 환불되지 않아요.</b> 해금할 때는 무료 토큰이 먼저 쓰여요</li><li>무료 토큰(출석·미션 보상)은 환불·현금 전환 대상이 아니에요</li><li>일부를 썼다면 쓴 토큰을 정가(개당 200원)로 계산해 뺀 금액을 돌려드려요</li><li>환불은 30일에 2번까지 바로 처리돼요. 신청할 때 환불 이유를 적어 주세요</li><li>카드 취소가 반영되기까지는 카드사에 따라 며칠 걸릴 수 있어요</li><li>한도를 넘었거나 화면에서 안 될 때는 semicarve313@naver.com 으로 문의해 주세요</li></ul>
+          <ul class="pmg-pts pay-pts"><li><b>이용권</b>은 결제 후 7일 이내에 한 번도 열어 보지 않았으면 전액, 그 밖에는 <b>남은 날만큼</b> 환불받을 수 있어요</li><li><b>토큰</b>은 <b>결제 후 7일 이내</b>, 쓰지 않은 유료 토큰을 환불받을 수 있어요</li><li><b>해금에 쓴 토큰은 환불되지 않아요.</b> 해금할 때는 무료 토큰이 먼저 쓰여요</li><li>무료 토큰(출석·미션 보상)은 환불·현금 전환 대상이 아니에요</li><li>일부를 썼다면 쓴 토큰을 정가(개당 100원)로 계산해 뺀 금액을 돌려드려요</li><li>환불은 30일에 2번까지 바로 처리돼요. 신청할 때 환불 이유를 적어 주세요</li><li>카드 취소가 반영되기까지는 카드사에 따라 며칠 걸릴 수 있어요</li><li>한도를 넘었거나 화면에서 안 될 때는 semicarve313@naver.com 으로 문의해 주세요</li></ul>
           ${rfList}</div></details>`;
       if (PAY.view === 'refund') {
         const rf = PAY.rf || {}, x = (PAY.orders || []).find((o) => o.orderId === rf.orderId);
@@ -681,7 +680,7 @@
         <p class="pay-desc">기간 동안 잠긴 심화 이론·장비 체험·직무 체험이 모두 열려요. 자동 결제는 없고, 이용 중에 사면 남은 기간 뒤에 이어져요.</p>
         <div class="pay-packs">${passes}</div>${PRM.loaded && !PRM.passOk ? '\n        <p class="pay-test">이용권 판매를 준비 중이에요. 곧 열려요!</p>' : ''}
         <div class="pay-sec"><span class="pmg-tick"><i></i>TOKEN</span></div>
-        <p class="pay-desc">필요한 것만 골라 열어요. 토큰으로 해금한 것은 계속 볼 수 있어요.</p>
+        <p class="pay-desc">토큰 1개는 100원, 글·체험 하나는 10토큰이에요. 토큰으로 해금한 것은 계속 볼 수 있어요.</p>
         <div class="pay-packs">${packs}</div>
         <p class="pay-secure">${ico('shield')}<span>카드 결제 · 나이스페이먼츠 결제창에서 안전하게 진행돼요</span></p>
         <p class="pay-legal"><span>결제하면 아래 내용에 동의한 것으로 봐요</span> <a href="${ROOT}terms.html" target="_blank" rel="noopener">이용약관</a> · <a href="${ROOT}refund.html" target="_blank" rel="noopener">환불정책</a></p>
@@ -1079,14 +1078,14 @@
 
     // 심화 이론 > 현장 직무: 생산·설비 현장에서 하루를 보내는 순서로 묶은 로드맵. 글이 아직 없는 칸은 "준비 중"으로 자리만 보여 주고,
     // 같은 제목의 글이 올라오면 그 칸이 자동으로 열린다 (제목이 곧 열쇠이므로 글 제목을 바꾸면 여기도 같이 바꿀 것)
-    // 깊이 막대 + 토큰 가격 칩 (현장 직무 · 장비 사용 가이드 · 장비 체험 목록 공통). 1=무료 / 2=10토큰 / 3=15토큰
+    // 깊이 막대 + 토큰 가격 칩 (현장 직무 · 장비 사용 가이드 · 장비 체험 목록 공통). 1=무료 / 2=중간 / 3=깊은 글, 값은 10토큰
     const tkBars = (k) => `<span class="tk-dp k${k}" aria-hidden="true"><i></i><i></i><i></i></span>`;
-    const tkLevel = (price) => (price >= 15 ? 3 : price > 0 ? 2 : 1);
+    const tkLevel = (price) => (price > 0 ? 2 : 1);   // 칩 색: 무료 / 유료. 글의 깊이(막대)는 등급의 lv 로 따로 넘긴다
     const tkChip = (price) => `<span class="tk-pr k${tkLevel(price)}">${price ? price + '토큰' : '무료'}</span>`;
-    const tkMeta = (price, bars = true) => `<span class="tk-meta">${bars ? tkBars(tkLevel(price)) : ''}${tkChip(price)}</span>`;
+    const tkMeta = (price, bars = true, lv = tkLevel(price)) => `<span class="tk-meta">${bars ? tkBars(lv) : ''}${tkChip(price)}</span>`;
     const tkKey = (bars = true) => bars ? `<p class="tk-key">${tkBars(1)}${tkBars(2)}${tkBars(3)}<span>막대가 길수록 깊은 내용이에요 · 칩은 해금에 필요한 토큰이에요</span></p>` : `<p class="tk-key"><span>칩은 해금에 필요한 토큰이에요</span></p>`;
     const FLD_SUB = '현장 직무';
-    const FLD_TIER = { l: { n: '가볍게 읽기', c: 'BASIC', d: '개념과 규칙을 한 번에 익히는 짧은 글', p: 0, m: 5 }, m: { n: '실무 이해', c: 'CORE', d: '원리를 그림으로 이해하는 중간 분량의 글', p: 10, m: 12 }, d: { n: '집중 연습', c: 'DEEP', d: '장비 글 수준의 깊이에, 직접 해 보는 체험까지', p: 15, m: 20 } };
+    const FLD_TIER = { l: { n: '가볍게 읽기', c: 'BASIC', d: '개념과 규칙을 한 번에 익히는 짧은 글', p: 0, m: 5 }, m: { n: '실무 이해', c: 'CORE', d: '원리를 그림으로 이해하는 중간 분량의 글', p: 10, m: 12 }, d: { n: '집중 연습', c: 'DEEP', d: '장비 글 수준의 깊이에, 직접 해 보는 체험까지', p: 10, m: 20, lv: 3 } };
     const FLD_MAP = [
       { t: '현장 들어서기', d: '출근 첫날부터 몸에 익혀야 하는 기본 규칙', items: [
         ['l', '반도체 현장 직무 한눈에 보기', '오퍼레이터 · 설비 · 공정 직무가 각각 하는 일'],
@@ -1191,7 +1190,7 @@
         const steps = stages.map((g) => {
           no++;
           const rows = g.items.map(([k, title, desc]) => {
-            const t = byT.get(title), T = FLD_TIER[k], meta = tkMeta(T.p);
+            const t = byT.get(title), T = FLD_TIER[k], meta = tkMeta(T.p, true, T.lv);
             if (!t) return `<div class="adv-it soon" aria-disabled="true"><span class="adv-mo" aria-hidden="true">${T.c}</span><span class="adv-tx"><b>${escH(title)}</b><em>${escH(desc)}</em></span>${meta}<span class="fd-sn">준비 중</span></div>`;
             return `<button type="button" class="adv-it" onclick="navTo('view-learning',{level:'detail',theoryId:'${t.id}'})"><span class="adv-mo" aria-hidden="true">${T.c}</span><span class="adv-tx"><b>${escH(title)}${t.premium ? pmLk(t.id) : ''}</b><em>${escH(desc)}</em></span><span class="fd-rt">약 ${genMins(t)}분 읽기</span>${meta}<span class="adv-go" aria-hidden="true">→</span></button>`;
           }).join('');
@@ -1255,7 +1254,7 @@
             const g = byLab[k];
             if (!g) return `<div class="adv-it soon" aria-disabled="true"><span class="adv-mo" aria-hidden="true">${mo}</span><span class="adv-tx"><b>${nm}</b><em>가이드 준비 중</em></span></div>`;
             const mins = g.mins || Math.max(1, Math.round(String(g.content).length / MIN_CH));
-            return `<button type="button" class="adv-it" onclick="navTo('view-learning',{level:'detail',theoryId:'${g.id}'})"><span class="adv-mo" aria-hidden="true">${mo}</span><span class="adv-tx"><b>${escH(g.title)}${g.premium ? pmLk(g.id) : ''}</b><em>약 ${mins}분 읽기</em></span>${g.premium ? tkMeta(PRICE_HINT.theory) : ''}<span class="adv-go" aria-hidden="true">→</span></button>`;
+            return `<button type="button" class="adv-it" onclick="navTo('view-learning',{level:'detail',theoryId:'${g.id}'})"><span class="adv-mo" aria-hidden="true">${mo}</span><span class="adv-tx"><b>${escH(g.title)}${g.premium ? pmLk(g.id) : ''}</b><em>약 ${mins}분 읽기</em></span>${g.premium ? tkMeta(PRICE_HINT.theory, true, 3) : ''}<span class="adv-go" aria-hidden="true">→</span></button>`;
           }).join('');
           return `<li class="adv-st${ready ? '' : ' soon'}"><div class="adv-sc"><div class="adv-sc-h"><span class="adv-nd">${pad(no)}</span><div><b>${st.t}</b><em>${st.d}</em></div></div><div class="adv-sc-l">${items}</div></div></li>`;
         }).join('');
@@ -25035,7 +25034,7 @@
     // 🪙 토큰 · 유료 콘텐츠 (잔액·가격·해금은 전부 서버가 정한다. 화면은 요청만 보내고 결과를 보여 준다)
     // =====================================================
     const PRM = { free: 0, paid: 0, unlocked: new Set(), owned: new Set(), pass: { active: false, until: null }, passOk: false, bundles: [], cache: {}, loaded: false, queue: [], pumpP: null, lastSent: 0, welcomed: false, busy: false };
-    const PRICE_HINT = { theory: 15, lab: 10, jx: 10, bundle: 22 };
+    const PRICE_HINT = { theory: 10, lab: 10, jx: 10, bundle: 17 };
     // 직무 체험 허브 위의 토큰 안내 띠: 무엇이 무료이고 얼마인지, 토큰은 어떻게 받는지를 첫 화면에서 보여 준다 (가격은 아래 PRICE_HINT 하나만 쓴다)
     function renderTkStrip() {
       const el = document.getElementById('tkStrip'); if (!el) return;
@@ -25148,7 +25147,7 @@
     async function tokenWelcome() {
       try {
         const r = await apiJson('/welcome', 'POST');
-        if (r.status === 200 && r.body.granted) { const before = PRM.free + PRM.paid; PRM.free = r.body.free; PRM.paid = r.body.paid; tokenRender(); const got = PRM.free + PRM.paid - before || 15; tokenBurst(got, before); pmToast('🎁 환영 토큰 ' + got + '개를 받았어요'); }
+        if (r.status === 200 && r.body.granted) { const before = PRM.free + PRM.paid; PRM.free = r.body.free; PRM.paid = r.body.paid; tokenRender(); const got = PRM.free + PRM.paid - before || 10; tokenBurst(got, before); pmToast('🎁 환영 토큰 ' + got + '개를 받았어요'); }
       } catch (e) {}
     }
     async function premiumFetch(id) {
@@ -25285,7 +25284,7 @@
       const price = pmPrice(id, kind), have = PRM.free + PRM.paid;
       let body;
       if (!acct.user && FREE_PREVIEW.has(id)) body = `<button type="button" class="pmg-cta" onclick="pmGateLogin()">구글 로그인하고 무료로 보기</button><p class="pmg-wallet">무료 맛보기예요 · 로그인만 하면 토큰 없이 바로 볼 수 있어요</p>`;
-      else if (!acct.user) body = `<button type="button" class="pmg-cta" onclick="pmGateLogin()">구글 로그인하고 시작하기</button><p class="pmg-wallet">토큰으로 하나씩 해금하거나 이용권으로 모두 열 수 있어요 · 가입 환영 토큰 15개</p>`;
+      else if (!acct.user) body = `<button type="button" class="pmg-cta" onclick="pmGateLogin()">구글 로그인하고 시작하기</button><p class="pmg-wallet">토큰으로 하나씩 해금하거나 이용권으로 모두 열 수 있어요 · 가입 환영 토큰 10개</p>`;
       else {
         const bd = bundleOf(id);
         const mk = (cid, label, note, pr, rec) => `<button type="button" class="pmg-of${rec ? ' rec' : ''}"${have >= pr ? '' : ' disabled'} onclick="pmGateUnlock('${cid}')"><span><b>${label}</b><small>${note}</small></span><span class="pr">${TK()}${pr}</span></button>`;
@@ -26489,7 +26488,7 @@
 
 <section class="gd-ch" id="gd-c2"><div class="gd-hd"><p class="gd-k gd-rv">02</p><h2 class="gd-h gd-rv" style="--i:1">매일 학습한 내용을 웨이퍼에 새겨보세요</h2><p class="gd-p gd-rv" style="--i:2">하루 학습 점수를 채우고 출석하면 오늘의 회로가 웨이퍼에 새겨지고, 무료 토큰도 받아요.</p></div>
 <div class="gd-split"><div class="gd-wf gd-rv" aria-hidden="true"><svg viewBox="0 0 240 240" class="gd-wsvg"><defs><clipPath id="gdWc"><circle cx="120" cy="120" r="104"/></clipPath></defs><circle cx="120" cy="120" r="114" class="gd-wrim"/><circle cx="120" cy="120" r="106" class="gd-wbody"/><g clip-path="url(#gdWc)">${dies}<rect class="gd-scan" x="-40" y="0" width="40" height="240"/></g></svg></div>
-<ul class="gd-tks"><li class="gd-rv" style="--i:1"><span class="gd-tkb">${TK()}<b class="gd-num" data-to="1">0</b></span><span><b>하루 학습 점수를 채우고 출석하면</b><span>매일 무료 토큰 1개를 받아요</span></span></li><li class="gd-rv" style="--i:2"><span class="gd-tkb">${TK()}<b class="gd-num" data-to="15">0</b></span><span><b>가입하고 24시간이 지난 뒤</b><span>환영 토큰 15개를 한 번 받아요</span></span></li><li class="gd-rv" style="--i:3"><span class="gd-tkb">${TK()}<b class="gd-num" data-to="30">0</b></span><span><b>무료 토큰은 최대 30개까지</b><span>모아 뒀다가 필요할 때 써요</span></span></li></ul></div>
+<ul class="gd-tks"><li class="gd-rv" style="--i:1"><span class="gd-tkb">${TK()}<b class="gd-num" data-to="1">0</b></span><span><b>하루 학습 점수를 채우고 출석하면</b><span>매일 무료 토큰 1개를 받아요</span></span></li><li class="gd-rv" style="--i:2"><span class="gd-tkb">${TK()}<b class="gd-num" data-to="10">0</b></span><span><b>가입하고 24시간이 지난 뒤</b><span>환영 토큰 10개를 한 번 받아요</span></span></li><li class="gd-rv" style="--i:3"><span class="gd-tkb">${TK()}<b class="gd-num" data-to="30">0</b></span><span><b>무료 토큰은 최대 30개까지</b><span>모아 뒀다가 필요할 때 써요</span></span></li></ul></div>
 <div class="gd-bar2 gd-unl gd-rv" style="--i:2"><div><b>모은 토큰으로 심화 이론과 장비 체험을 열어요</b><span>토큰 해금은 계정에 영구로 남고, 이용권은 기간 동안 모두 열어요</span></div><button type="button" class="gd-btn ghost" onclick="gdDo('earn')">토큰 획득법</button></div>
 <p class="gd-link gd-rv" style="--i:3"><button type="button" onclick="gdDo('flow')">웨이퍼 한 장의 여정 보기 →</button></p></section>
 
