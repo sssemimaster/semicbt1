@@ -36,8 +36,9 @@
     <h2>Article 2 (Definitions)</h2>
     <ul>
       <li>An "account" is the unit that identifies a user, created by Google login.</li>
-      <li>A "token" is a pass used only inside the Service to open paid content. "Free tokens" are received for check-ins, study missions, and signing up; "paid tokens" are bought with money.</li>
+      <li>A "token" is a prepaid unit used only inside the Service to open paid content. "Free tokens" are received for check-ins, study missions, and signing up; "paid tokens" are bought with money.</li>
       <li>To "unlock" is to spend tokens to open paid content, such as advanced theory or equipment labs, on that account.</li>
+      <li>A "pass" is a paid product that lets you view, for a set period, all the paid content that can otherwise be unlocked with tokens.</li>
     </ul>
     <h2>Article 3 (Effect and changes)</h2>
     <p>These terms take effect when posted in the Service. Changes are announced 7 days before they apply; changes that are important or unfavorable to users are announced 30 days before.</p>
@@ -45,7 +46,7 @@
     <p>An account is for its owner only and may not be transferred, shared, or sold. Users are responsible for managing their account information and must tell the operator at once if they learn of misuse.</p>
     <h2>Article 5 (Tokens)</h2>
     <ol>
-      <li>Free tokens: 5 a day for completing the daily study mission and checking in, and 10 welcome tokens 24 hours after signing up. You can hold up to 30; anything above that limit is not granted. The conditions may change with the Service's circumstances, and changes are announced in advance.</li>
+      <li>Free tokens: 1 a day for completing the daily study mission and checking in, and 15 welcome tokens 24 hours after signing up. You can hold up to 30; anything above that limit is not granted. The conditions may change with the Service's circumstances, and changes are announced in advance.</li>
       <li>Paid tokens can be bought at the price shown on the purchase screen (VAT included) and do not expire.</li>
       <li>Tokens cannot be exchanged for cash, moved to another account, or sold. Unlocking uses free tokens first, then paid tokens for the rest.</li>
       <li>Refunds follow the <a href="refund.html">Refund Policy</a>.</li>
@@ -58,12 +59,21 @@
     <p>Posts that infringe the rights of others (defamation, invasion of privacy, etc.), personal information, abuse, advertising, flooding, illegal content, and posts impersonating the operator are not allowed. The operator may hide or delete them without notice.</p>
     <p>If a post infringes your rights, press Report on the post or contact customer support with an explanation to request deletion or publication of a rebuttal. The operator will take the necessary measures, such as deletion or a temporary block, without delay and notify the requester and the author. If it is hard to decide whether rights were infringed or a dispute is expected, the post may be hidden temporarily for up to 30 days. A post reported by several accounts is hidden automatically until the operator reviews it.</p>
     <p>The author of a hidden or deleted post may object through customer support. Authors are responsible for their posts, and ideas may be freely used to improve the service.</p>
+    <h2>Article 6-3 (Passes)</h2>
+    <ol>
+      <li>There is a 30-day pass (₩4,900) and a 90-day pass (₩11,900), VAT included. A pass runs for 30 or 90 days from the time payment is completed.</li>
+      <li>While a pass is running you can view all advanced theory, equipment labs and job experiences that can be unlocked with tokens, including paid content added during the period. If any content is ever left out of the pass, this is shown on the purchase screen beforehand.</li>
+      <li>A pass is a one-time payment. It is not renewed or charged again automatically. If you buy another pass while one is running, it starts when the current one ends.</li>
+      <li>When the period ends, content opened by the pass is locked again. Content you unlocked with tokens and your remaining tokens are not affected.</li>
+      <li>You may end a pass at any time during its period and request a refund for the time left. The <a href="refund.html">Refund Policy</a> sets out how it is calculated.</li>
+      <li>If you delete your account, the time left on a pass is lost. Request any refund before deleting.</li>
+    </ol>
     <h2>Article 7 (Restrictions on use)</h2>
     <p>Users must not earn missions or tokens with automated programs, collect free tokens through multiple accounts, or call the Service abnormally to get around locks. If a violation is confirmed, the operator may take back tokens obtained unfairly and restrict use.</p>
     <h2>Article 8 (Copyright)</h2>
     <p>Copyright in the Service's text, figures, code, and labs belongs to the operator.</p>
     <h2>Article 9 (Changes to and suspension of the Service)</h2>
-    <p>The operator may change or temporarily suspend the Service when needed for its operation. If the Service is to end, this is announced 30 days in advance, and paid tokens unused at that point are refunded, less the amount already used.</p>
+    <p>The operator may change or temporarily suspend the Service when needed for its operation. If the Service is to end, this is announced 30 days in advance, and paid tokens unused at that point are refunded, less the amount already used, and passes are refunded for the time left.</p>
     <h2>Article 10 (Disclaimer)</h2>
     <p>Learning content is reference material and does not guarantee employment or exam results. The operator is not liable for damage from causes it cannot control, such as natural disasters or failures of external services (Google, payment providers, and so on). Damage caused by the operator's intent or gross negligence is an exception.</p>
     <h2>Article 11 (Inquiries and disputes)</h2>
@@ -75,7 +85,25 @@
     refund: ['Refund Policy', `
   <p class="mut">Effective: <span data-biz="refundEffective"></span> · This policy is part of the <a href="terms.html">Terms of Service</a>.</p>${NOTE}
   <div class="card">
-    <p>You can request a refund within 7 days of payment. Tokens you have used are counted at the regular price (₩200 each) and deducted from the amount paid, and the rest is returned. Tokens already spent on unlocking cannot be refunded. Up to 2 refunds per account per 30 days are processed instantly, and a reason must be given with the request.</p>
+    <p>Passes and paid tokens have different refund rules. Refunds are requested on screen, and up to 2 per account per 30 days (passes and tokens combined) are processed instantly. A reason must be given with the request. There is no cancellation fee.</p>
+    <h2>Passes</h2>
+    <p>As long as time is left on a pass, you may end it and request a refund at any time.</p>
+    <table>
+      <tr><th>Case</th><th>Refund</th></tr>
+      <tr><td>Within 7 days of payment, and no paid content has been opened with the pass</td><td>Full refund</td></tr>
+      <tr><td>Any other case with time left</td><td>Amount paid × days left ÷ total days (fractions of a won are dropped). The day use starts counts as one day</td></tr>
+      <tr><td>A pass bought in advance that has not started yet</td><td>Full refund</td></tr>
+      <tr><td>The period has ended</td><td>No refund (no days left)</td></tr>
+    </table>
+    <table class="ex">
+      <tr><th>Pass</th><th>Day of refund</th><th>Refund</th></tr>
+      <tr><td>30 days, ₩4,900</td><td>Day 1, after opening content</td><td>₩4,736</td></tr>
+      <tr><td>30 days, ₩4,900</td><td>Day 10, after opening content</td><td>₩3,266</td></tr>
+      <tr><td>90 days, ₩11,900</td><td>Day 30</td><td>₩7,933</td></tr>
+    </table>
+    <p>A refunded pass closes right away, and any pass bought after it starts that much earlier.</p>
+    <h2>Paid tokens</h2>
+    <p>You can request a refund within 7 days of payment. Tokens you have used are counted at the regular price (₩200 each) and deducted from the amount paid, and the rest is returned. Tokens already spent on unlocking cannot be refunded.</p>
     <table>
       <tr><th>Case</th><th>Refund</th></tr>
       <tr><td>Within 7 days of payment, no paid tokens from that order used</td><td>Full refund</td></tr>
@@ -83,33 +111,37 @@
       <tr><td>Tokens spent on unlocking</td><td>Not refundable (provision of the content is considered to have begun)</td></tr>
       <tr><td>Free tokens (check-in, mission, welcome)</td><td>Not eligible</td></tr>
       <tr><td>More than 7 days after payment</td><td>Not refundable (refunds when the Service ends follow Article 9 of the <a href="terms.html">Terms of Service</a>)</td></tr>
-      <tr><td>What was bought differs from what was displayed or advertised, or from the contract</td><td>The order can be withdrawn within 3 months of delivery and within 30 days of learning of the difference (Article 17, Act on the Consumer Protection in Electronic Commerce)</td></tr>
-      <tr><td>A minor paid without the consent of a legal representative</td><td>The minor or the legal representative can cancel the payment (Article 5, Civil Act). Please contact support</td></tr>
-      <tr><td>Our error caused a duplicate payment or tokens were not granted</td><td>Full refund regardless of time or use</td></tr>
-      <tr><td>Already refunded twice within 30 days</td><td>Cannot be requested on screen. Contact support and it is processed after checking (the limit lifts 30 days after the first refund)</td></tr>
     </table>
-    <h2>Examples</h2>
+    <h3>Token examples</h3>
     <p>Unlocking uses free tokens first, then paid tokens. Refund = order amount − used tokens × ₩200. Used tokens are counted at the regular price of the most expensive pack (₩200 each) to prevent refunds that only take advantage of the discount on large packs.</p>
-    <table>
+    <table class="ex">
       <tr><th>Order</th><th>Used</th><th>Left</th><th>Refund</th></tr>
       <tr><td>15 for ₩3,000</td><td>0</td><td>15</td><td>₩3,000</td></tr>
       <tr><td>15 for ₩3,000</td><td>10</td><td>5</td><td>₩1,000</td></tr>
       <tr><td>40 for ₩7,500</td><td>10</td><td>30</td><td>₩5,500</td></tr>
       <tr><td>100 for ₩17,000</td><td>15</td><td>85</td><td>₩14,000</td></tr>
     </table>
+    <h2>Rules for both passes and tokens</h2>
+    <table>
+      <tr><th>Case</th><th>Refund</th></tr>
+      <tr><td>What was bought differs from what was displayed or advertised, or from the contract</td><td>The order can be withdrawn within 3 months of delivery and within 30 days of learning of the difference (Article 17, Act on the Consumer Protection in Electronic Commerce)</td></tr>
+      <tr><td>A minor paid without the consent of a legal representative</td><td>The minor or the legal representative can cancel the payment (Article 5, Civil Act). Please contact support</td></tr>
+      <tr><td>Our error caused a duplicate payment, or tokens or a pass were not provided</td><td>Full refund regardless of time or use</td></tr>
+      <tr><td>Already refunded twice within 30 days</td><td>Cannot be requested on screen. Contact support and it is processed after checking (the limit lifts 30 days after the first refund)</td></tr>
+    </table>
     <h2>How to request a refund</h2>
-    <p>In the Service, open the account menu → Payment history and press the refund button. The request screen shows in advance the tokens to be refunded, tokens used, the deduction, and the expected refund. Choose a reason (or write one under Other), check the notice, and submit. Once confirmed, those tokens are deducted immediately and the payment is canceled to the original payment method. Depending on the card company or payment method, it may take a few days for the money to arrive. If you are over the limit of 2 per 30 days or it does not work on screen, contact support.</p>
+    <p>In the Service, open the account menu → Payment history · Refunds → Request refund. The request screen shows the expected refund and how it was worked out (tokens used and the deduction, or the pass period and days left). Choose a reason (or write one under Other), check the notice, and submit. Once confirmed, those tokens are deducted immediately (or the pass closes immediately) and the payment is canceled to the original payment method. Depending on the card company or payment method, it may take a few days for the money to arrive. If you are over the limit of 2 per 30 days or it does not work on screen, contact support.</p>
     <h2>Business information</h2>
     <table id="bizTable"></table>
   </div>`],
     privacy: ['Privacy Policy', `
-  <p class="mut">Effective: <span data-biz="privacyEffective"></span> (previous version effective: November 25, 2026) · This site collects personal information only when you use the optional Google login. Without logging in, your study records are stored only on your device (browser) and are not sent to a server. Statistics on visitor numbers are collected whether or not you log in (see section 6).</p>${NOTE}
+  <p class="mut">Effective: <span data-biz="privacyEffective"></span> (previous version effective: December 24, 2026) · This site collects personal information only when you use the optional Google login. Without logging in, your study records are stored only on your device (browser) and are not sent to a server. Statistics on visitor numbers are collected whether or not you log in (see section 6).</p>${NOTE}
   <div class="card">
     <h2>1. What we collect and why</h2>
     <table>
       <tr><th>Google account information</th><td>Name, email address, profile photo URL, unique account ID — to confirm login and show the account screen</td></tr>
       <tr><th>Study records</th><td>Check-in dates, daily study records (titles of theory read, question topics, counts), wrong-answer notes, solving statistics, favorites — synced so you can continue on several devices</td></tr>
-      <tr><th>Payment and token information</th><td>Order number, payment amount, time and status, refund records (including reason and note), token grants, use and unlocks — to process payments and refunds, manage tokens and unlocks, and prevent abuse. Card numbers and other payment-method details are handled by the payment provider and are not stored by the operator.</td></tr>
+      <tr><th>Payment, pass and token information</th><td>Order number, payment amount, time and status, refund records (including reason and note), token grants, use and unlocks, pass periods and the time a pass was first used — to process payments and refunds, manage passes, tokens and unlocks, and prevent abuse. Card numbers and other payment-method details are handled by the payment provider and are not stored by the operator.</td></tr>
       <tr><th>Lounge posts</th><td>Nickname, message, time written, like and report records, unique account ID — to run the board and prevent flooding and abuse. Other users see only the nickname and message. Posts are public, so do not include your name, contact details, or other personal information.</td></tr>
       <tr><th>Mini game ranking</th><td>Nickname, score, time recorded, a random identifier created on your device (only a hashed value is stored) — to show the ranking and prevent flooding and abuse. No login is needed, and nicknames and scores are public. Records below the top 500 are deleted; contact customer support to have yours removed.</td></tr>
       <tr><th>Study events recorded on the server</th><td>While logged in, identifiers and times of theory read and questions solved (to judge the daily mission), and dates check-in rewards were received (to prevent duplicates)</td></tr>
@@ -119,7 +151,7 @@
     <h2>2. How long we keep it</h2>
     <p>Until you delete your account records or ask for them to be deleted. After logging in, pressing <b>"Delete my records saved to the account"</b> on the My account screen deletes the stored records immediately.</p>
     <p>Lounge posts are kept until the author deletes them or deletes the account records. Deleting account records also deletes that account's posts, likes, and reports.</p>
-    <p>Payment and refund records are kept as required by the Act on the Consumer Protection in Electronic Commerce and then destroyed: 5 years for contract and withdrawal records, 5 years for payment and supply records, and 3 years for consumer complaint and dispute records. When an account is deleted, study events and remaining tokens on the server are erased, and orders, the token ledger, and unlock records are kept for those periods. Check-in reward records are kept for 1 year after deletion to prevent repeatedly rejoining with the same account to collect free tokens.</p>
+    <p>Payment and refund records are kept as required by the Act on the Consumer Protection in Electronic Commerce and then destroyed: 5 years for contract and withdrawal records, 5 years for payment and supply records, and 3 years for consumer complaint and dispute records. When an account is deleted, study events and remaining tokens on the server are erased, and orders, the token ledger, unlock and pass records are kept for those periods. Check-in reward records are kept for 1 year after deletion to prevent repeatedly rejoining with the same account to collect free tokens.</p>
 
     <h2>3. Outsourcing and overseas transfer</h2>
     <table>
@@ -136,7 +168,7 @@
     <table>
       <tr><th>Recipient</th><td>Cloudflare, Inc. (server and database operation)</td></tr>
       <tr><th>Country, time, method</th><td>United States and other countries where Cloudflare servers are located · when token, payment, and unlock features are used after login · over the network</td></tr>
-      <tr><th>Items transferred</th><td>Unique account ID, payment, token and unlock records, study events, Lounge posts</td></tr>
+      <tr><th>Items transferred</th><td>Unique account ID, payment, pass, token and unlock records, study events, Lounge posts</td></tr>
       <tr><th>Purpose, retention</th><td>Token and payment processing · same as section 2</td></tr>
     </table>
     <p class="mut">If you do not want overseas transfer, you can use the site as it is without logging in.</p>

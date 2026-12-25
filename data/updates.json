@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-25",
+    "ko": [
+      "30일·90일 이용권 추가, 기간 동안 잠긴 글·체험 전부 열람",
+      "무료 토큰 조정: 출석 하루 1개, 가입 환영 15개",
+      "이용약관·환불정책에 이용권 기준 추가"
+    ],
+    "en": [
+      "30-day and 90-day passes: every locked article and lab open for the period",
+      "Free tokens adjusted: 1 a day for check-in, 15 as a welcome gift",
+      "Pass rules added to the Terms of Service and Refund Policy"
+    ]
+  },
+  {
     "date": "2026-12-24",
     "ko": [
       "미니게임 3종 영어 지원",
