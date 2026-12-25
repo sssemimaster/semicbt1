@@ -1,11 +1,5 @@
 /* 영어 사전 (한국어 원문 → 영어). 직접 고쳐도 돼요: 키는 화면에 보이는 한국어 그대로, 숫자는 {0} {1} 자리로. */
 window.I18N_EN = {
-  "기간 중 추가되는 유료 콘텐츠 포함 · 기초 이론·문제·면접·단어장은 무료": "Paid content added during your pass is included · Basic theory, questions, interviews and the glossary are free",
-  "자동 결제 없음 · 이용 중 구매 시 남은 기간 뒤에 연장": "No auto-renewal · A pass bought while one is running starts after it ends",
-  "카드 결제 · 나이스페이먼츠 결제창": "Card payment · NICEPAY window",
-  "결제 시 동의:": "By paying, you agree to:",
-  "부가가치세 포함 가격": "Prices include VAT",
-  "7일 이내 미열람 시 전액, 그 밖에는 남은 기간만큼 환불": "Full refund within 7 days if nothing has been opened, otherwise a refund for the time left",
 "{0}.{1}.{2}까지 · 무제한": "Until {0}.{1}.{2} · unlimited",
 "이용권 보기 · ₩{0} (≈ ${1})부터": "View passes · from ₩{0} (≈ ${1})",
 "결제·이용 기록은 법령에 따라 5년간 보관돼요.": "Payment and usage records are kept for 5 years as required by law.",
