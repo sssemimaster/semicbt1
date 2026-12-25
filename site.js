@@ -552,7 +552,7 @@
         + row('심화 이론', adv.length, '편', '장비 사용 · 현장 직무 · 분석·품질 · 설계', groups.map(([g, list]) => `<h5>${g}</h5>${names(list)}`).join(''))
         + row('장비 체험', labs.length, '개', '공정 장비를 직접 조작', names(labs))
         + row('직무 체험', jxs.length, '개', '현장에서 하는 판단 연습', names(jxs))
-        + `</ul>${full ? '<p class="ps-f">기간 중 새로 올라오는 유료 콘텐츠도 포함돼요. 기초 이론·문제·면접·단어장은 이용권 없이 무료예요.</p>' : ''}</div>`;
+        + `</ul>${full ? '<p class="ps-f">기간 중 추가되는 유료 콘텐츠 포함 · 기초 이론·문제·면접·단어장은 무료</p>' : ''}</div>`;
     }
     function payClientKey() {
       if (!PAY.cfgP) PAY.cfgP = new Promise((res) => { if (typeof window.NICEPAY_CLIENT_ID === 'string') return res(); const s = document.createElement('script'); s.src = ROOT + 'nicepay-config.js?v=' + Date.now(); s.onload = s.onerror = res; document.head.appendChild(s); });
@@ -585,7 +585,7 @@
       const passes = PAY.passes.map((p) => {
         const busy = PAY.busy && PAY.busyPack === p.id;
         return `<button type="button" class="pay-pack${busy ? ' busy' : ''}" ${ready && PRM.passOk && !PAY.busy ? '' : 'disabled'} onclick="payStart('${p.id}')">`
-          + `<span class="pp-l">${ico('unlock', 'pp-tk')}<span><b>${p.days}일 이용권</b><small>무제한 열람 · 하루 약 ${Math.round(p.amount / p.days)}원</small></span></span>`
+          + `<span class="pp-l"><span><b>${p.days}일 이용권</b><small>하루 약 ${Math.round(p.amount / p.days)}원</small></span></span>`
           + `<span class="pp-r"><b>${won(p.amount)}</b><small>${busy ? '결제창 여는 중…' : PRM.pass.active ? '이어서 결제' : '결제하기'}</small></span></button>`;
       }).join('');
       const pill = { paid: ['결제 완료', 'ok'], refunding: ['환불 처리 중', 'wait'], refunded: ['환불 완료', 'off'] };
@@ -643,12 +643,12 @@
         ${ready ? '' : '<p class="pay-test">결제 기능을 준비 중이에요. 곧 열려요!</p>'}
         ${passLine('pay-pass-on')}
         ${passScope(true)}
-        <p class="pay-desc">자동 결제는 없고, 이용 중에 사면 남은 기간 뒤에 이어져요.</p>
+        <p class="pay-desc">자동 결제 없음 · 이용 중 구매 시 남은 기간 뒤에 연장</p>
         <div class="pay-packs">${passes}</div>
-        <p class="pay-secure">${ico('shield')}<span>카드 결제 · 나이스페이먼츠 결제창에서 안전하게 진행돼요</span></p>
-        <p class="pay-legal"><span>결제하면 아래 내용에 동의한 것으로 봐요</span> <a href="${ROOT}terms.html" target="_blank" rel="noopener">이용약관</a> · <a href="${ROOT}refund.html" target="_blank" rel="noopener">환불정책</a></p>
-        <p class="pay-legal"><span>표시된 금액은 부가가치세가 포함된 가격이에요</span></p>
-        <p class="pay-legal"><span>이용권은 7일 이내에 열어 보지 않았으면 전액, 그 밖에는 남은 날만큼 환불해요</span></p>
+        <p class="pay-secure">${ico('shield')}<span>카드 결제 · 나이스페이먼츠 결제창</span></p>
+        <p class="pay-legal"><span>결제 시 동의:</span> <a href="${ROOT}terms.html" target="_blank" rel="noopener">이용약관</a> · <a href="${ROOT}refund.html" target="_blank" rel="noopener">환불정책</a></p>
+        <p class="pay-legal"><span>부가가치세 포함 가격</span></p>
+        <p class="pay-legal"><span>7일 이내 미열람 시 전액, 그 밖에는 남은 기간만큼 환불</span></p>
         ${msgs}
         <button type="button" class="earn-link" onclick="payView('history')">${ico('info')} 결제 내역 · 환불 문의</button></div>`;
     }
