@@ -1,0 +1,566 @@
+{
+ "TH-0525b7c9": {
+  "en": [
+   "Why does an amplifier need a bias point?",
+   "Why does a differential pair reject noise?",
+   "Why do gain and bandwidth trade off?"
+  ],
+  "ko": [
+   "바이어스와 동작점이 필요한 이유는?",
+   "차동 쌍이 잡음에 강한 이유는?",
+   "이득과 대역폭은 왜 맞바꿈 관계인가?"
+  ]
+ },
+ "TH-09e5f6b8": {
+  "en": [
+   "How do you filter coincidence in commonality analysis?",
+   "How do you separate two tools that wafers always visit together?",
+   "What test confirms the suspect tool?"
+  ],
+  "ko": [
+   "공통점 분석에서 우연한 겹침을 어떻게 걸러 내는가?",
+   "항상 함께 거치는 두 장비를 어떻게 분리하는가?",
+   "의심 장비를 확정하는 실험은?"
+  ]
+ },
+ "TH-0b90ca09": {
+  "en": [
+   "What are the three regions of the bathtub curve?",
+   "What weakens in BTI, HCI and TDDB?",
+   "How are accelerated test results converted to use conditions?"
+  ],
+  "ko": [
+   "욕조 곡선의 세 구간은?",
+   "BTI, HCI, TDDB는 각각 무엇이 약해지는 현상인가?",
+   "가속 시험 결과를 사용 조건 수명으로 바꾸는 방법은?"
+  ]
+ },
+ "TH-0d974c8b": {
+  "en": [
+   "What are setup time and hold time?",
+   "How does clock skew affect timing?",
+   "In what order do you fix a violating path?"
+  ],
+  "ko": [
+   "셋업 시간과 홀드 시간이란?",
+   "클록 스큐가 타이밍에 미치는 영향은?",
+   "위반 경로를 고치는 순서는?"
+  ]
+ },
+ "TH-10b2d1a1": {
+  "en": [
+   "How are overdrive and contact resistance related?",
+   "When one site fails more, how do you tell the chip from the tester?",
+   "What causes false fails that pass on retest?"
+  ],
+  "ko": [
+   "오버드라이브와 접촉 저항의 관계는?",
+   "특정 사이트만 불량이 많으면 칩과 장비 중 무엇을 먼저 가르는가?",
+   "재검사에서 합격이 많이 나오는 거짓 불량의 원인은?"
+  ]
+ },
+ "TH-181dccb7": {
+  "en": [
+   "What are the eight steps of an 8D report?",
+   "What do you check before analyzing a returned chip?",
+   "How do you locate the chips already shipped?"
+  ],
+  "ko": [
+   "8D 보고서의 여덟 단계는?",
+   "돌려받은 칩을 분석하기 전에 확인할 것은?",
+   "이미 출하된 칩의 범위는 어떻게 찾는가?"
+  ]
+ },
+ "TH-1886d83d": {
+  "en": [
+   "How do repeatability and reproducibility differ?",
+   "How do precision and accuracy differ?",
+   "How does measurement variation affect Cpk?"
+  ],
+  "ko": [
+   "반복성과 재현성의 차이는?",
+   "정밀도와 정확도는 어떻게 다른가?",
+   "측정 흔들림이 Cpk에 미치는 영향은?"
+  ]
+ },
+ "TH-270a97fe": {
+  "en": [
+   "How do WNS and TNS differ?",
+   "How do setup and hold fixes differ?",
+   "Why does crosstalk change delay?"
+  ],
+  "ko": [
+   "WNS와 TNS의 차이는?",
+   "셋업 위반과 홀드 위반의 해결 방법은 어떻게 다른가?",
+   "크로스토크가 지연을 바꾸는 이유는?"
+  ]
+ },
+ "TH-2a6e0341": {
+  "en": [
+   "How do additives fill a trench from the bottom up?",
+   "Why is plating thick at the edge and thin at the center (terminal effect)?",
+   "How do the causes of bottom voids and center seams differ?"
+  ],
+  "ko": [
+   "첨가제가 홈을 바닥부터 채우는 원리는?",
+   "가장자리는 두껍고 중심은 얇은 이유(단자 효과)는?",
+   "홈 바닥의 보이드와 가운데 심은 원인이 어떻게 다른가?"
+  ]
+ },
+ "TH-2ba865bf": {
+  "en": [
+   "How do blocking and non-blocking assignments differ?",
+   "Why do unintended latches appear?",
+   "What changes when a long path is pipelined?"
+  ],
+  "ko": [
+   "블로킹과 논블로킹 대입의 차이는?",
+   "의도하지 않은 래치가 생기는 이유는?",
+   "긴 경로를 레지스터로 나누면 무엇이 달라지는가?"
+  ]
+ },
+ "TH-2e93cdde": {
+  "en": [
+   "How do dry and wet oxidation differ?",
+   "What do you adjust when thickness varies from wafer to wafer?",
+   "What causes slip, and how is it prevented?"
+  ],
+  "ko": [
+   "건식 산화와 습식 산화의 차이는?",
+   "웨이퍼 사이 두께 차가 클 때 조정하는 것은?",
+   "슬립이 생기는 원인과 막는 방법은?"
+  ]
+ },
+ "TH-32c85e9a": {
+  "en": [
+   "What is checked last before tape-out?",
+   "What is the order for first power-up?",
+   "What does a voltage–speed map (shmoo) show?"
+  ],
+  "ko": [
+   "테이프아웃 전 마지막으로 확인하는 것은?",
+   "칩에 처음 전원을 넣는 순서는?",
+   "Shmoo 플롯 같은 전압·속도 지도로 무엇을 아는가?"
+  ]
+ },
+ "TH-37c9d0c1": {
+  "en": [
+   "How do you separate symptom from cause in a failure log?",
+   "How do you find the first point of divergence in a waveform?",
+   "How do you tell a design bug from a testbench bug?"
+  ],
+  "ko": [
+   "실패 로그에서 증상과 원인을 어떻게 구분하는가?",
+   "파형에서 처음 틀어진 지점을 찾는 방법은?",
+   "설계 버그인지 검증 환경 버그인지 판별하는 방법은?"
+  ]
+ },
+ "TH-394c37e8": {
+  "en": [
+   "What do energy and dose each decide about a junction?",
+   "What do you check when sheet resistance stays high?",
+   "How do you limit implant damage and gate-oxide charging?"
+  ],
+  "ko": [
+   "에너지와 도즈는 접합의 무엇을 각각 정하는가?",
+   "면저항이 계속 높게 나오면 무엇을 확인하는가?",
+   "주입 손상과 게이트 산화막 충전 손상을 어떻게 막는가?"
+  ]
+ },
+ "TH-3c816f7a": {
+  "en": [
+   "How do reads and writes work in a 6T SRAM cell?",
+   "Why does DRAM need refresh?",
+   "Why would a cache fail only at low voltage?"
+  ],
+  "ko": [
+   "6T SRAM의 읽기와 쓰기 동작은?",
+   "DRAM에 리프레시가 필요한 이유는?",
+   "낮은 전압에서만 캐시가 틀리는 이유는?"
+  ]
+ },
+ "TH-48959d30": {
+  "en": [
+   "How do wavelength and NA determine resolution?",
+   "What do you suspect when line width jumps only in certain shots?",
+   "How do dose and focus each affect line width?"
+  ],
+  "ko": [
+   "해상도를 높이는 방법을 파장과 NA로 설명하면?",
+   "특정 샷의 선폭만 갑자기 달라지면 무엇을 의심하는가?",
+   "도즈와 포커스는 선폭에 각각 어떤 영향을 주는가?"
+  ]
+ },
+ "TH-490a07dd": {
+  "en": [
+   "What is the PM sequence, and who does what?",
+   "How does a rate-of-rise test reveal a leak?",
+   "Why is pump-down slow right after PM?"
+  ],
+  "ko": [
+   "PM의 진행 순서와 직무별 역할은?",
+   "압력 상승 속도로 누설을 판단하는 방법은?",
+   "PM 직후 펌프다운이 오래 걸리는 원인은?"
+  ]
+ },
+ "TH-4b96e006": {
+  "en": [
+   "How do directed and constrained-random tests differ?",
+   "How do code coverage and functional coverage differ?",
+   "When is verification done?"
+  ],
+  "ko": [
+   "직접 테스트와 제약 랜덤 테스트의 차이는?",
+   "코드 커버리지와 기능 커버리지는 어떻게 다른가?",
+   "검증을 끝내는 기준은?"
+  ]
+ },
+ "TH-4c675e71": {
+  "en": [
+   "What sits in the sub-fab, and why is it separate?",
+   "How far do you trace an exhaust alarm?",
+   "What does a UPS protect during a power dip?"
+  ],
+  "ko": [
+   "서브팹에는 어떤 설비가 있고 왜 따로 두는가?",
+   "배기 알람이 울리면 어디까지 확인하는가?",
+   "순간 정전 때 UPS가 지키는 것은?"
+  ]
+ },
+ "TH-51c10225": {
+  "en": [
+   "Why are scan chains needed?",
+   "What is the stuck-at fault model?",
+   "How are test time and area traded off?"
+  ],
+  "ko": [
+   "스캔 체인이 필요한 이유는?",
+   "stuck-at 고장 모델이란?",
+   "시험 시간과 면적을 어떻게 맞바꾸는가?"
+  ]
+ },
+ "TH-543f9c26": {
+  "en": [
+   "How do CCP and ICP etchers differ?",
+   "What do you check when the etch rate keeps dropping?",
+   "What do ions and radicals each do, and how are sidewalls protected?"
+  ],
+  "ko": [
+   "CCP와 ICP 식각 장비의 차이는?",
+   "식각 속도가 계속 떨어질 때 확인 순서는?",
+   "이온과 라디칼이 각각 하는 일과 측벽 보호의 원리는?"
+  ]
+ },
+ "TH-56e74739": {
+  "en": [
+   "What do you do in the first 30 seconds of an alarm?",
+   "Why is clearing an alarm different from restarting?",
+   "Who do you call, when, and what do you report?"
+  ],
+  "ko": [
+   "알람이 울린 첫 30초에 하는 일은?",
+   "알람 해제와 재가동은 왜 구분하는가?",
+   "언제 누구를 호출하고 어떻게 보고하는가?"
+  ]
+ },
+ "TH-5a3e7f53": {
+  "en": [
+   "Why do non-destructive steps come first?",
+   "When do you use OM, SEM, TEM and FIB?",
+   "What leads from a wafer map to a cross-section?"
+  ],
+  "ko": [
+   "불량 분석에서 비파괴 분석을 먼저 하는 이유는?",
+   "OM, SEM, TEM, FIB는 언제 각각 쓰는가?",
+   "웨이퍼 맵에서 단면 분석까지의 순서는?"
+  ]
+ },
+ "TH-5dd99a9c": {
+  "en": [
+   "What sets dynamic power and leakage power?",
+   "How is IR drop reduced?",
+   "How do clock gating and power gating differ?"
+  ],
+  "ko": [
+   "동적 전력과 누설 전력을 정하는 변수는?",
+   "IR drop을 줄이는 방법은?",
+   "클록 게이팅과 전력 게이팅의 차이는?"
+  ]
+ },
+ "TH-5e68799b": {
+  "en": [
+   "How does TC bonding differ from mass reflow?",
+   "Why would only one corner of a die fail to bond?",
+   "What do the temperature, force and height curves tell you?"
+  ],
+  "ko": [
+   "TC 본딩과 리플로 접합의 차이는?",
+   "칩 한쪽 모서리만 안 붙는 원인은?",
+   "온도·힘·높이 곡선에서 무엇을 읽는가?"
+  ]
+ },
+ "TH-60b7bf7f": {
+  "en": [
+   "Why is finishing maintenance not the same as returning to production?",
+   "How do a dry run, seasoning and test wafers differ?",
+   "What comes next when a return check fails?"
+  ],
+  "ko": [
+   "정비 완료와 생산 복귀는 왜 다른가?",
+   "시운전, 시즈닝, 시험 웨이퍼의 차이는?",
+   "복귀 점검에서 불합격하면 다음 순서는?"
+  ]
+ },
+ "TH-72d11656": {
+  "en": [
+   "How do defect density and die area set yield?",
+   "How does the wafer map pattern point to a cause?",
+   "How do you break down a 5-point yield drop in a week?"
+  ],
+  "ko": [
+   "결함 밀도와 칩 면적이 수율을 정하는 관계는?",
+   "웨이퍼 맵 모양으로 원인을 추정하는 방법은?",
+   "수율이 일주일 새 5%p 떨어지면 어떻게 분해하는가?"
+  ]
+ },
+ "TH-7c3e91d5": {
+  "en": [
+   "Which defects suit bright-field and dark-field inspection?",
+   "Why is a sudden drop in defect count not good news?",
+   "What causes a defect repeating at the same spot in every shot?"
+  ],
+  "ko": [
+   "명시야와 암시야 검사는 어떤 결함에 각각 유리한가?",
+   "결함 수가 갑자기 줄었을 때 왜 좋아할 수 없는가?",
+   "모든 샷의 같은 자리에 반복되는 결함의 원인은?"
+  ]
+ },
+ "TH-7d4000b6": {
+  "en": [
+   "What is the first move in an excursion?",
+   "How does bisection find the edges of the affected range?",
+   "What decides the disposition of held lots?"
+  ],
+  "ko": [
+   "Excursion이 터지면 가장 먼저 하는 일은?",
+   "이분법으로 영향 범위의 경계를 찾는 방법은?",
+   "Hold한 로트의 처분은 무엇으로 결정하는가?"
+  ]
+ },
+ "TH-843202a1": {
+  "en": [
+   "What is decided in floorplanning?",
+   "How do you relieve congestion?",
+   "What is clock-tree synthesis trying to minimize?"
+  ],
+  "ko": [
+   "플로어플랜에서 정하는 것은?",
+   "혼잡이 생기면 어떻게 푸는가?",
+   "CTS에서 줄이려는 것은 무엇인가?"
+  ]
+ },
+ "TH-846bfcd1": {
+  "en": [
+   "Is an error code a cause or a symptom?",
+   "What do you read first in the log before an alarm?",
+   "How do you narrow causes when a code keeps recurring?"
+  ],
+  "ko": [
+   "에러 코드는 원인인가 증상인가?",
+   "알람 직전 로그에서 무엇부터 읽는가?",
+   "같은 코드가 반복될 때 후보를 어떻게 좁히는가?"
+  ]
+ },
+ "TH-84f39c0a": {
+  "en": [
+   "What two conditions must hold to detect a fault?",
+   "What do you check when coverage suddenly drops?",
+   "How are slow wires (delay faults) caught?"
+  ],
+  "ko": [
+   "고장이 검출되려면 필요한 두 조건은?",
+   "커버리지가 갑자기 떨어지면 무엇을 확인하는가?",
+   "느린 배선(지연 고장)은 어떻게 잡는가?"
+  ]
+ },
+ "TH-851e3d9a": {
+  "en": [
+   "What do SC-1, SC-2 and DHF each remove?",
+   "What causes watermarks, and which drying prevents them?",
+   "What are the trade-offs between batch and single-wafer cleaning?"
+  ],
+  "ko": [
+   "SC-1, SC-2, DHF는 각각 무엇을 제거하는가?",
+   "워터마크가 생기는 원인과 막는 건조 방법은?",
+   "배치식과 매엽식 세정의 장단점은?"
+  ]
+ },
+ "TH-86dd9980": {
+  "en": [
+   "Why is the inside of a tool pumped to vacuum?",
+   "How do you tell a leak from outgassing?",
+   "How do the roles of dry pumps and high-vacuum pumps differ?"
+  ],
+  "ko": [
+   "장비 안을 진공으로 만드는 이유는?",
+   "누설과 아웃개싱을 어떻게 구분하는가?",
+   "드라이 펌프와 고진공 펌프의 역할 차이는?"
+  ]
+ },
+ "TH-9041ae29": {
+  "en": [
+   "What do DRC and LVS each check?",
+   "Why does the antenna effect occur, and how is it fixed?",
+   "Why is dummy fill needed?"
+  ],
+  "ko": [
+   "DRC와 LVS는 각각 무엇을 확인하는가?",
+   "안테나 효과가 생기는 이유와 해결법은?",
+   "더미 채우기가 필요한 이유는?"
+  ]
+ },
+ "TH-9283a295": {
+  "en": [
+   "What is the self-limiting reaction in ALD?",
+   "Why would thickness stop scaling with cycle count?",
+   "What do you lengthen when the bottom of a deep feature is too thin?"
+  ],
+  "ko": [
+   "ALD의 자기 제한 반응이란?",
+   "사이클 수에 두께가 비례하지 않는 원인은?",
+   "깊은 구조 바닥의 두께가 부족할 때 늘릴 것은?"
+  ]
+ },
+ "TH-a9bbdb24": {
+  "en": [
+   "Why can PECVD deposit films at a lower temperature?",
+   "How do you correct film stress that bows the wafer?",
+   "Why do gaps form between wires, and what do you do?"
+  ],
+  "ko": [
+   "PECVD가 LPCVD보다 낮은 온도에서 막을 쌓을 수 있는 이유는?",
+   "막 응력이 벗어나 웨이퍼가 휘면 어떻게 잡는가?",
+   "배선 사이에 틈(void)이 생기는 원인과 조치는?"
+  ]
+ },
+ "TH-b2358c1b": {
+  "en": [
+   "How does a magnetron raise the sputtering rate?",
+   "Which settings help when film does not reach the hole bottom?",
+   "Why do arcs occur often?"
+  ],
+  "ko": [
+   "마그네트론이 스퍼터링 속도를 높이는 원리는?",
+   "홀 바닥까지 막이 닿지 않을 때 바꿀 수 있는 조건은?",
+   "아크가 자주 생기는 원인은?"
+  ]
+ },
+ "TH-b2865de3": {
+  "en": [
+   "How does the electron signal become a line width?",
+   "Why does line width shrink with repeated measurement?",
+   "How do you match tools that report different values?"
+  ],
+  "ko": [
+   "전자 신호가 선폭 값이 되는 과정은?",
+   "반복 측정할수록 선폭이 줄어드는 이유는?",
+   "장비마다 값이 다를 때 어떻게 맞추는가?"
+  ]
+ },
+ "TH-bb1a3ed9": {
+  "en": [
+   "What is gas depletion, and how is it compensated?",
+   "Why does LPCVD run at low pressure?",
+   "How do reaction-limited and transport-limited regimes differ?"
+  ],
+  "ko": [
+   "뒤쪽 웨이퍼가 얇아지는 가스 고갈과 보정 방법은?",
+   "LPCVD에서 낮은 압력을 쓰는 이유는?",
+   "표면 반응 지배와 물질 전달 지배 구간의 차이는?"
+  ]
+ },
+ "TH-c7188c38": {
+  "en": [
+   "How does FDC differ from SPC?",
+   "What goes wrong when limits are too tight or too wide?",
+   "How does an OCAP define the suspect lots after an alarm?"
+  ],
+  "ko": [
+   "FDC와 SPC의 차이는?",
+   "한계선을 너무 좁거나 넓게 잡으면 생기는 문제는?",
+   "알람 뒤 OCAP에 따라 의심 로트를 정하는 방법은?"
+  ]
+ },
+ "TH-cf1ed26d": {
+  "en": [
+   "What are the three inputs to synthesis?",
+   "When are false-path and multicycle exceptions used?",
+   "How can a clean timing report still be wrong?"
+  ],
+  "ko": [
+   "합성 도구에 들어가는 세 가지 입력은?",
+   "false path와 multicycle path는 언제 쓰는가?",
+   "타이밍 리포트가 깨끗한데 틀릴 수 있는 이유는?"
+  ]
+ },
+ "TH-d9bed0e1": {
+  "en": [
+   "How do control limits differ from spec limits?",
+   "Which patterns signal trouble even inside the limits?",
+   "Why read the range chart before the mean chart?"
+  ],
+  "ko": [
+   "관리 한계와 규격 한계의 차이는?",
+   "한계 안에 있어도 이상으로 보는 패턴은?",
+   "범위 차트를 먼저 보는 이유는?"
+  ]
+ },
+ "TH-e9cf52fa": {
+  "en": [
+   "How do pressure, speed and chemistry set the CMP removal rate?",
+   "What is the difference between dishing and erosion, and how are they reduced?",
+   "What do you check when scratches increase?"
+  ],
+  "ko": [
+   "CMP 제거 속도를 정하는 압력·속도·화학의 관계는?",
+   "디싱과 침식의 차이와 줄이는 방법은?",
+   "스크래치가 늘었을 때 확인 순서는?"
+  ]
+ },
+ "TH-ef716684": {
+  "en": [
+   "Where should a 5-Why stop?",
+   "How do containment and permanent action differ?",
+   "What must a defect report contain?"
+  ],
+  "ko": [
+   "5-Why를 어디에서 멈춰야 하는가?",
+   "임시 조치와 영구 대책의 차이는?",
+   "불량 보고서에 꼭 들어가야 하는 항목은?"
+  ]
+ },
+ "TH-f50ee0c1": {
+  "en": [
+   "Which mismatch does common-centroid layout reduce?",
+   "Why add dummy devices?",
+   "How do parasitic R and C affect performance?"
+  ],
+  "ko": [
+   "공통 중심 배치가 줄이는 어긋남은?",
+   "더미 소자를 두는 이유는?",
+   "기생 저항과 기생 용량이 성능에 미치는 영향은?"
+  ]
+ },
+ "TH-f680dfa8": {
+  "en": [
+   "How does an MFC hold a flow rate constant?",
+   "Which balance sets the chamber pressure?",
+   "What do you check when reflected-power alarms repeat?"
+  ],
+  "ko": [
+   "MFC는 유량을 어떻게 일정하게 유지하는가?",
+   "챔버 압력은 무엇과 무엇의 균형으로 정해지는가?",
+   "반사 전력 알람이 반복되면 무엇을 보는가?"
+  ]
+ }
+}
