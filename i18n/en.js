@@ -20546,7 +20546,9 @@ Object.assign(window.I18N_EN, {
   "공장 부수기 · 웨이퍼 세정": "Fab Smash · Wafer Wash",
   "공장 부수기 · 웨이퍼 세정 ›": "Fab Smash · Wafer Wash ›",
   "웨이퍼 세정": "Wafer Wash",
-  "게임 3종 ›": "3 games ›",
+  "게임 4종 ›": "4 games ›",
+  "FOUP 배송": "FOUP Delivery",
+  "천장 레일 로봇으로 웨이퍼 배송": "Move wafers with overhead hoist robots",
   "DRAM 속으로": "Inside DRAM",
   "노트북에서 실리콘 원자까지 확대": "Zoom from a laptop down to silicon atoms"
 });
