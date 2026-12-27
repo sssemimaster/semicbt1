@@ -25057,7 +25057,7 @@
     // 잠금 배지: 이론 카드·장비 체험 카드에 🔒 / 🔓 열림. 상태가 바뀔 때마다 pmBadges 가 다시 맞춘다.
     function pmLkState(id) {   // 배지의 모양을 한 곳에서 정한다: 무료 맛보기 / 이용 중 / 해금됨(예전에 해금) / 잠금
       let on = false; try { on = !!(acct.user && PRM.loaded && PRM.unlocked.has(id)); } catch (e) {}
-      if (FREE_PREVIEW.has(id)) return { cls: ' free', html: ico('unlock') + ' 무료 맛보기', title: '로그인 없이 볼 수 있어요' };
+      if (FREE_PREVIEW.has(id)) return { cls: ' free', html: ico('unlock') + ' 무료 맛보기', title: '로그인 없이 열람 가능' };
       if (on && !PRM.owned.has(id)) return { cls: ' on', html: ico('unlock') + ' 이용 중', title: '이용권으로 열려 있어요' };
       return { cls: on ? ' on' : '', html: on ? ico('unlock') + ' 해금됨' : ico('lock'), title: on ? '해금됨' : '이용권으로 열기' };
     }
@@ -25145,7 +25145,7 @@
       const out = IN_APP === 'kakao' ? 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url)
         : IN_APP === 'line' ? url.split('#')[0] + (location.search ? '&' : '?') + 'openExternalBrowser=1'
         : /Android/i.test(navigator.userAgent) ? `intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;end` : '';
-      return `<div class="ac-inapp"><b>이 앱 안에서는 구글 로그인 불가</b><p>${out ? '바깥 브라우저에서 열면 로그인할 수 있어요.' : '오른쪽 위 ⋯ 메뉴의 ‘외부 브라우저에서 열기’를 누르거나, 주소를 복사해 Safari에서 열어 주세요.'}</p>`
+      return `<div class="ac-inapp"><b>이 앱 안에서는 구글 로그인 불가</b><p>${out ? '바깥 브라우저에서 열면 로그인 가능' : '오른쪽 위 ⋯ 메뉴의 ‘외부 브라우저에서 열기’, 또는 주소 복사 후 Safari에서 열기'}</p>`
         + (out ? `<a class="pbtn" href="${escH(out)}">브라우저로 열기</a>` : '')
         + `<button type="button" class="ac-copy" onclick="inAppCopy(this)">주소 복사</button><p class="ac-url">${escH(url)}</p></div>`;
     }
