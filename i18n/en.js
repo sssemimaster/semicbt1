@@ -1,5 +1,17 @@
 /* 영어 사전 (한국어 원문 → 영어). 직접 고쳐도 돼요: 키는 화면에 보이는 한국어 그대로, 숫자는 {0} {1} 자리로. */
 window.I18N_EN = {
+  "로그인 후 결제": "Log in to pay",
+  "미리보기 끝": "End of preview",
+  "자동 결제 없음": "No auto-renewal",
+  "이용권이 있으면 로그인": "Already have a pass? Log in",
+  "로그인 없이 열람 가능": "No login needed",
+  "이 앱 안에서는 구글 로그인 불가": "Google login is blocked inside this app",
+  "바깥 브라우저에서 열면 로그인 가능": "Open this page in your browser to log in.",
+  "오른쪽 위 ⋯ 메뉴의 ‘외부 브라우저에서 열기’, 또는 주소 복사 후 Safari에서 열기": "Tap the ⋯ menu at the top right and choose “Open in external browser”, or copy the address and open it in Safari.",
+  "브라우저로 열기": "Open in browser",
+  "주소 복사": "Copy address",
+  "복사됨": "Copied",
+  "기본 이론·문제·단어장·면접·오답 노트는 로그인 없이 쓸 수 있어요. 무료 맛보기도 로그인 없이 볼 수 있고, 이용권은 로그인이 필요해요. 구글 이름·이메일·프로필 사진과 학습 기록만 저장해요.": "Basic theory, questions, the glossary, interviews and wrong-answer notes work without logging in. So does the free preview; passes require a login. We only store your Google name, email, profile photo and study records.",
 "{0}.{1}.{2}까지 · 무제한": "Until {0}.{1}.{2} · unlimited",
 "이용권 보기 · ₩{0} (≈ ${1})부터": "View passes · from ₩{0} (≈ ${1})",
 "결제·이용 기록은 법령에 따라 5년간 보관돼요.": "Payment and usage records are kept for 5 years as required by law.",

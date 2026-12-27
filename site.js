@@ -539,6 +539,7 @@
     const payDate = (ms) => { const d = new Date(ms); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; };
     // 내 이용권 상태 한 줄 (사용 중이 아니면 빈 문자열)
     const passLine = (cls) => PRM.pass.active && PRM.pass.until ? `<p class="${cls}">${ico('unlock')} <b>이용권 사용 중</b> <span>${payDate(PRM.pass.until)}까지</span></p>` : '';
+    const priceLine = () => `<p class="pm-price">${PAY.passes.map((p) => `<span><i>${p.days}일 이용권</i> <b>${won(p.amount)}</b></span>`).join('')}<small>자동 결제 없음</small></p>`;
     // 이용권으로 열리는 항목. 개수와 이름은 화면이 가진 목록에서 센다(심화 이론은 premium 글, 체험은 LABS·JX_PAID). full 이면 이름까지 펼쳐 볼 수 있다
     function passScope(full) {
       let adv = [], labs = [], jxs = [];
@@ -563,13 +564,13 @@
       if (!PAY.sdkP) PAY.sdkP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://pay.nicepay.co.kr/v1/js/'; s.onload = () => (window.AUTHNICE ? res() : rej(new Error('sdk'))); s.onerror = () => rej(new Error('sdk')); document.head.appendChild(s); }).catch((e) => { PAY.sdkP = null; throw e; });
       return PAY.sdkP;
     }
+    function payLogin() { PAY.after = Date.now(); payClose(); openAcct(); }   // 로그인한 뒤 이용권 화면으로 돌아온다
     function payOpen(view) {
-      if (!acct.user) { openAcct(); return; }
       closeAcct();
       let o = document.getElementById('payM');
       if (!o) { o = document.createElement('div'); o.id = 'payM'; o.className = 'pmg'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', '이용권'); o.addEventListener('click', (e) => { if (e.target === o) payClose(); }); document.body.appendChild(o); }
       PAY.view = view === 'history' ? 'history' : 'store'; PAY.err = ''; PAY.note = ''; payRender(); requestAnimationFrame(() => o.classList.add('on'));
-      payClientKey().then(() => payRender()); payLoadOrders();
+      payClientKey().then(() => payRender()); if (acct.user) payLoadOrders();
     }
     // 결제 내역은 이용권 화면에 늘어놓지 않고 따로 연다 (이용권 화면 ⇄ 결제 내역 화면)
     function payView(v) { PAY.view = v === 'history' || v === 'refund' ? v : 'store'; PAY.err = ''; PAY.note = ''; payRender(); const c = document.querySelector('#payM .pay-card'); if (c) c.scrollTop = 0; }
@@ -584,9 +585,9 @@
       const ready = !!PAY.key;
       const passes = PAY.passes.map((p) => {
         const busy = PAY.busy && PAY.busyPack === p.id;
-        return `<button type="button" class="pay-pack${busy ? ' busy' : ''}" ${ready && PRM.passOk && !PAY.busy ? '' : 'disabled'} onclick="payStart('${p.id}')">`
+        return `<button type="button" class="pay-pack${busy ? ' busy' : ''}" ${!acct.user || (ready && PRM.passOk && !PAY.busy) ? '' : 'disabled'} onclick="${acct.user ? `payStart('${p.id}')` : 'payLogin()'}">`
           + `<span class="pp-l">${ico('unlock', 'pp-tk')}<span><b>${p.days}일 이용권</b><small>무제한 열람 · 하루 약 ${Math.round(p.amount / p.days)}원</small></span></span>`
-          + `<span class="pp-r"><b>${won(p.amount)}</b><small>${busy ? '결제창 여는 중…' : PRM.pass.active ? '이어서 결제' : '결제하기'}</small></span></button>`;
+          + `<span class="pp-r"><b>${won(p.amount)}</b><small>${busy ? '결제창 여는 중…' : !acct.user ? '로그인 후 결제' : PRM.pass.active ? '이어서 결제' : '결제하기'}</small></span></button>`;
       }).join('');
       const pill = { paid: ['결제 완료', 'ok'], refunding: ['환불 처리 중', 'wait'], refunded: ['환불 완료', 'off'] };
       const rows = PAY.orders === null ? '<li class="pay-empty">불러오는 중…</li>' : !PAY.orders.length ? '<li class="pay-empty">아직 결제 내역이 없어요</li>' : PAY.orders.map((x) => {
@@ -650,7 +651,7 @@
         <p class="pay-legal"><span>표시된 금액은 부가가치세가 포함된 가격이에요</span></p>
         <p class="pay-legal"><span>이용권은 7일 이내에 열어 보지 않았으면 전액, 그 밖에는 남은 날만큼 환불해요</span></p>
         ${msgs}
-        <button type="button" class="earn-link" onclick="payView('history')">${ico('info')} 결제 내역 · 환불 문의</button></div>`;
+        ${acct.user ? `<button type="button" class="earn-link" onclick="payView('history')">${ico('info')} 결제 내역 · 환불 문의</button>` : ''}</div>`;
     }
     async function payStart(packId) {
       if (PAY.busy) return; const P = PAY.passes.find((x) => x.id === packId); if (!P) return;
@@ -23873,8 +23874,7 @@
       if (t0.premium) {   // 유료 글: 공개 데이터에는 개요만 있다. 열람 권한이 있는 계정만 서버에서 본문을 받는다
         if (PRM.cache[t0.id]) t = Object.assign({}, t0, { content: PRM.cache[t0.id] }); else { locked = true; if (PRM.unlocked.has(t0.id)) premiumFetch(t0.id); }
       }
-      if (locked && !PRM.unlocked.has(t0.id)) { try { pmGateMaybe(t0.id, 'theory'); } catch (e) {} }   // 들어올 때 잠금 팝업
-      if (locked) t = Object.assign({}, t0, { content: '' });   // 열기 전에는 본문을 한 줄도 그리지 않는다(제목·분량·잠금 카드만)
+      if (locked) { t = Object.assign({}, t0, { content: PRM.teaser[t0.id] || '' }); if (!PRM.unlocked.has(t0.id)) teaserFetch(t0.id); }   // 열기 전에는 서버가 주는 첫 절만 그린다
       if (!locked) { addPoints(t.category === ADV_CAT ? 0 : 2, theoryId, { k: 'th', cat: t.category, label: t.title, id: theoryId }); pathMarkRead(theoryId); }   // 심화 이론은 '더 나아가기'라 오늘의 회로 점수에 넣지 않는다
       renderBreadcrumb();
       const container = document.getElementById('learningContainer'); container.className = "flex flex-col space-y-4"; container.innerHTML = '';
@@ -23919,9 +23919,9 @@
               ${fldK ? `<div><dt>눌러 보는 그림</dt><dd>${t0.premium && t0.figs ? t0.figs : (String(t.content).match(/\{\{diagram:/g) || []).length}개</dd></div>` : `<div><dt>연계 체험</dt><dd>${labK ? escH(LABS[labK].title) : '준비 중'}</dd></div>`}
             </dl>
           </header>
-          ${locked ? '' : `<div class="adv-bodywrap"><div class="custom-table-container theory-body adv-body prose prose-slate dark:prose-invert max-w-none">${math.restore(safeHtml(marked.parse(rawMarkdown)))}</div></div>`}
-          ${fldK ? `<div class="adv-cta"><div><b>다음 글로 이어 가기</b><p>${t.subject} 로드맵에서 다음 글을 골라 이어서 읽어 보세요.</p></div><button type="button" onclick="navTo('view-learning',{level:'subject',category:'${ADV_CAT}',subject:'${t.subject}'})">${t.subject} 로드맵 보기 →</button></div>` : ''}
-          ${labK ? `<div class="adv-cta"><div><b>직접 다뤄 보고 싶다면</b><p>${escH(LABS[labK].title)}에서 이 글의 내용을 직접 조작해 볼 수 있어요.</p></div><button type="button" onclick="labOpen('${labK}')">${escH(LABS[labK].title)} 열기 →</button></div>` : ''}`;
+          ${locked && !t.content ? '' : `<div class="adv-bodywrap"><div class="custom-table-container theory-body adv-body prose prose-slate dark:prose-invert max-w-none">${math.restore(safeHtml(marked.parse(rawMarkdown)))}</div>${locked ? '<p class="adv-tz-end">미리보기 끝</p>' : ''}</div>`}
+          ${fldK && !locked ? `<div class="adv-cta"><div><b>다음 글로 이어 가기</b><p>${t.subject} 로드맵에서 다음 글을 골라 이어서 읽어 보세요.</p></div><button type="button" onclick="navTo('view-learning',{level:'subject',category:'${ADV_CAT}',subject:'${t.subject}'})">${t.subject} 로드맵 보기 →</button></div>` : ''}
+          ${labK && !locked ? `<div class="adv-cta"><div><b>직접 다뤄 보고 싶다면</b><p>${escH(LABS[labK].title)}에서 이 글의 내용을 직접 조작해 볼 수 있어요.</p></div><button type="button" onclick="labOpen('${labK}')">${escH(LABS[labK].title)} 열기 →</button></div>` : ''}`;
         container.appendChild(card); appendTheoryExp(t, card); hydrateDiagrams(card); advIndex(card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
       }
       
@@ -24995,9 +24995,21 @@
     // =====================================================
     // 🔒 유료 콘텐츠 (이용권·가격·열람 권한은 전부 서버가 정한다. 화면은 요청만 보내고 결과를 보여 준다)
     // =====================================================
-    const PRM = { unlocked: new Set(), owned: new Set(), pass: { active: false, until: null }, passOk: false, cache: {}, loaded: false };
-    // 무료 맛보기: 이용권 없이 로그인만 하면 열리는 심화 이론 1편·장비 체험 1개(같은 장비). 서버 FREE_PREVIEW 와 같은 목록으로 맞춘다
+    const PRM = { unlocked: new Set(), owned: new Set(), pass: { active: false, until: null }, passOk: false, cache: {}, teaser: {}, loaded: false };
+    // 무료 맛보기: 로그인·이용권 없이 열리는 심화 이론 1편·장비 체험 1개(같은 장비). 서버 FREE_PREVIEW 와 같은 목록으로 맞춘다
     const FREE_PREVIEW = new Set(['TH-543f9c26', 'lab-etch']);
+    PRM.unlocked = new Set(FREE_PREVIEW); PRM.owned = new Set(FREE_PREVIEW);
+    // 로그인 없이 읽는 것: 맛보기는 전체, 잠긴 이론 글은 첫 절. 체험 코드는 언어 구분이 없다
+    async function pubGet(id) {
+      const r = await fetch(API_BASE + '/preview/' + encodeURIComponent(id) + (window.LANG === 'en' && id.startsWith('TH-') ? '?lang=en' : ''));
+      let j = {}; try { j = await r.json(); } catch (e) {}
+      return { status: r.status, body: j };
+    }
+    async function teaserFetch(id) {   // 잠긴 글의 앞부분. 실패하면 다음에 열 때 다시 받는다
+      if (PRM.teaser[id] !== undefined || PRM.teaserBusy === id) return; PRM.teaserBusy = id;
+      try { const r = await pubGet(id); if (r.status === 200 && r.body.body) { PRM.teaser[id] = r.body.body; premiumRefresh(); } } catch (e) {}
+      PRM.teaserBusy = null;
+    }
     async function apiJson(path, method, body) {
       const r = await apiFetch(path, { method: method || 'GET', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
       let j = {}; try { j = await r.json(); } catch (e) {}
@@ -25010,17 +25022,18 @@
     }
     function passRender() {
       const chip = document.getElementById('navPass'), tx = document.getElementById('navPassText');
-      if (chip) chip.classList.toggle('hidden', !(acct.user && PRM.loaded)); if (tx) tx.textContent = PRM.pass.active ? '이용 중' : '이용권';
+      if (chip) chip.classList.toggle('hidden', !!acct.user && !PRM.loaded); if (tx) tx.textContent = PRM.pass.active ? '이용 중' : '이용권';
       if (typeof renderAcct === 'function') renderAcct();
       pmBadges();
     }
     async function meLoad() {
-      if (!acct.user) { PRM.loaded = false; PRM.unlocked = new Set(); PRM.owned = new Set(); PRM.pass = { active: false, until: null }; PRM.cache = {}; passRender(); return; }
+      if (!acct.user) { PRM.loaded = false; PRM.unlocked = new Set(FREE_PREVIEW); PRM.owned = new Set(FREE_PREVIEW); PRM.pass = { active: false, until: null }; PRM.cache = {}; passRender(); return; }
       try {
         const r = await apiJson('/me');
         if (r.status === 200) { PRM.unlocked = new Set(r.body.unlocked || []); PRM.owned = new Set(r.body.owned || r.body.unlocked || []); PRM.passOk = !!r.body.pass; PRM.pass = r.body.pass || { active: false, until: null }; PRM.loaded = true; }
       } catch (e) {}
       passRender(); premiumRefresh();
+      if (PRM.loaded && PAY.after && Date.now() - PAY.after < 180000) { PAY.after = 0; payOpen(); }
     }
     function premiumRefresh() {   // 이용 권한이 바뀌었을 때 지금 보고 있는 유료 화면을 다시 그린다
       try {
@@ -25034,7 +25047,7 @@
       if (PRM.cache[id] || PRM.fetching === id) return; PRM.fetching = id;
       try {
         // 영어 모드는 번역본을 요청한다 (번역본이 아직 없으면 서버가 한국어 본문으로 돌려준다). 언어는 페이지 로드 때 정해지므로 캐시를 따로 나눌 필요는 없다
-        const r = await apiJson('/content/' + encodeURIComponent(id) + (window.LANG === 'en' ? '?lang=en' : ''));
+        const r = FREE_PREVIEW.has(id) ? await pubGet(id) : await apiJson('/content/' + encodeURIComponent(id) + (window.LANG === 'en' ? '?lang=en' : ''));
         if (r.status === 200 && r.body.body) { PRM.cache[id] = r.body.body; premiumRefresh(); }
       } catch (e) {}
       PRM.fetching = null;
@@ -25044,7 +25057,7 @@
     // 잠금 배지: 이론 카드·장비 체험 카드에 🔒 / 🔓 열림. 상태가 바뀔 때마다 pmBadges 가 다시 맞춘다.
     function pmLkState(id) {   // 배지의 모양을 한 곳에서 정한다: 무료 맛보기 / 이용 중 / 해금됨(예전에 해금) / 잠금
       let on = false; try { on = !!(acct.user && PRM.loaded && PRM.unlocked.has(id)); } catch (e) {}
-      if (FREE_PREVIEW.has(id)) return { cls: ' free', html: ico('unlock') + ' 무료 맛보기', title: '이용권 없이 볼 수 있어요 (로그인 필요)' };
+      if (FREE_PREVIEW.has(id)) return { cls: ' free', html: ico('unlock') + ' 무료 맛보기', title: '로그인 없이 열람 가능' };
       if (on && !PRM.owned.has(id)) return { cls: ' on', html: ico('unlock') + ' 이용 중', title: '이용권으로 열려 있어요' };
       return { cls: on ? ' on' : '', html: on ? ico('unlock') + ' 해금됨' : ico('lock'), title: on ? '해금됨' : '이용권으로 열기' };
     }
@@ -25089,22 +25102,14 @@
         const m = JX_META[id] || { t: '직무 체험', d: '' };
         title = m.t; sub = m.d; tick = 'JOB EXPERIENCE'; ic = ico('flask');
         pts = ['<b>직접 해 보기</b> — 실제 업무처럼 판단하고 결과를 바로 확인해요', '<b>점수와 복기</b> — 끝나면 내가 한 행동을 순서대로 되짚어 봐요'];
-      } else if (kind === 'lab') {
+      } else {
         const k = id.slice(4), L = LABS[k], gt = allTheories.find((x) => x.category === ADV_CAT && x.lab === k);
         title = L.title; sub = L.desc; tick = 'EQUIPMENT LAB'; ic = ico('flask');
         pts = ['<b>직접 조작</b> — 공정 조건을 바꿔 가며 결과가 어떻게 달라지는지 바로 확인해요', '<b>단면과 수치로 확인</b> — 읽기만으로는 잡히지 않는 장비 감각을 손으로 익혀요']
           .concat(gt ? [`<b>짝이 되는 가이드</b> — “${escH(gt.title)}”와 같은 조건으로 따라 해 볼 수 있어요`] : []);
-      } else {
-        const t = allTheories.find((x) => x.id === id) || { title: '', lab: '' };
-        title = t.title; tick = 'ADVANCED · FIELD GUIDE'; ic = ico('book');
-        sub = '장비를 실제로 다루는 사람의 눈으로 정리한 글이에요. 교과서 개념을 넘어 현장에서 쓰는 판단 순서까지 담았어요.';
-        pts = ['<b>한 편에 끝까지</b> — 개요 · 구조 · 레시피 · 결과 읽기 · 트러블슈팅' + (t.mins ? ` (약 ${t.mins}분 분량)` : ''), '<b>상황별 대처</b> — 현장에서 마주치는 상황마다 어떻게 대응하는지 정리했어요']
-          .concat(t.lab && LABS[t.lab] ? [`<b>바로 실습</b> — 읽은 뒤 “${escH(LABS[t.lab].title)}”에서 같은 조건으로 따라 해 볼 수 있어요`] : []);
       }
-      let body;
-      if (!acct.user && FREE_PREVIEW.has(id)) body = `<button type="button" class="pmg-cta" onclick="pmGateLogin()">구글 로그인하고 무료로 보기</button><p class="pmg-wallet">무료 맛보기예요 · 로그인만 하면 바로 볼 수 있어요</p>`;
-      else if (!acct.user) body = passScope(false) + `<button type="button" class="pmg-cta" onclick="pmGateLogin()">구글 로그인하고 시작하기</button><p class="pmg-wallet">로그인한 뒤 이용권으로 모두 열 수 있어요</p>`;
-      else body = passScope(false) + `<button type="button" class="pmg-cta" onclick="payFromGate()">이용권 보기 · ${won(PAY.passes[0].amount)}부터</button><p class="pmg-wallet">${PAY.passes.map((p) => p.days + '일').join(' · ')} 중에서 골라요 · 자동 결제 없음</p>`;
+      const body = passScope(false) + priceLine() + `<button type="button" class="pmg-cta" onclick="payFromGate()">이용권 보기</button>`
+        + (acct.user ? '' : '<button type="button" class="pm-have" onclick="pmGateLogin()">이용권이 있으면 로그인</button>');
       o.innerHTML = `<div class="pmg-card"><button type="button" class="pmg-x" aria-label="닫기" onclick="pmGateClose()">✕</button>`
         + `<div class="pmg-ic" aria-hidden="true">${ic}</div><span class="pmg-tick"><i></i>${tick}</span><h3 id="pmgT">${escH(title)}</h3><p class="pmg-sub">${escH(sub)}</p>`
         + `<ul class="pmg-pts">${pts.map((x) => `<li>${x}</li>`).join('')}</ul>${body}`
@@ -25116,14 +25121,13 @@
 
     function premiumLock(id, kind) {
       const el = document.createElement('div'); el.className = 'pm-lock';
-      const whatTopic = kind === 'jx' ? '이 직무 체험은' : kind === 'lab' ? '이 장비 체험은' : '이 글의 나머지는', whatFree = kind === 'jx' ? '이 직무 체험은' : kind === 'lab' ? '이 장비 체험은' : '이 글은';
+      const whatTopic = kind === 'jx' ? '이 직무 체험은' : kind === 'lab' ? '이 장비 체험은' : '이 글의 나머지는';
       const head = (ic, t, p) => `<div class="pml-ic" aria-hidden="true">${ico(ic)}</div><h4>${t}</h4>${p ? `<p>${p}</p>` : ''}`;
       let h;
-      if (!acct.user && FREE_PREVIEW.has(id)) h = head('unlock', `${whatFree} 무료 맛보기예요`, '구글 로그인만 하면 바로 볼 수 있어요.') + `<div class="pml-btns"><button type="button" class="tkb" onclick="openAcct()">로그인하고 무료로 보기</button></div>`;
-      else if (!acct.user) h = head('lock', `${whatTopic} 이용권으로 열려요`, '구글 로그인 후 이용권을 사면 기간 중 무제한으로 볼 수 있어요.') + passScope(false) + `<div class="pml-btns"><button type="button" class="tkb" onclick="openAcct()">로그인하고 시작하기</button></div>`;
-      else if (!PRM.loaded) h = head('lock', '확인하는 중…');
+      if (acct.user && !PRM.loaded) h = head('lock', '확인하는 중…');
       else if (PRM.unlocked.has(id)) h = head('unlock', '불러오는 중…');
-      else h = head('lock', `${whatTopic} 이용권으로 열려요`, '이용권이 있으면 기간 중 무제한으로 볼 수 있어요.') + passScope(false) + `<div class="pml-btns"><button type="button" class="tkb" onclick="payOpen()">이용권 보기</button></div>`;
+      else h = head('lock', `${whatTopic} 이용권으로 열려요`, '이용권이 있으면 기간 중 무제한으로 볼 수 있어요.') + passScope(false) + priceLine() + `<div class="pml-btns"><button type="button" class="tkb" onclick="payOpen()">이용권 보기</button></div>`
+        + (acct.user ? '' : '<button type="button" class="pm-have" onclick="openAcct()">이용권이 있으면 로그인</button>');
       el.innerHTML = h; return el;
     }
     async function acctInit() {
@@ -25134,7 +25138,24 @@
       if (hintGet()) idle(() => acctSdk().catch(() => {}), 4000);
       else try { indexedDB.databases().then((l) => { if (l.some((d) => d.name === 'firebaseLocalStorageDb')) idle(() => acctSdk().catch(() => {}), 4000); }).catch(() => {}); } catch (e) {}   // 힌트가 없어도 로그인 흔적이 있으면 이어 붙인다
     }
+    // 인스타그램·카카오톡 같은 앱 안의 브라우저는 구글이 로그인을 막는다(disallowed_useragent)
+    const IN_APP = (() => { const u = navigator.userAgent || ''; return /KAKAOTALK/i.test(u) ? 'kakao' : /\bLine\//i.test(u) ? 'line' : /Instagram|FBAN|FBAV|FB_IAB|NAVER\(inapp|DaumApps|everytimeApp|; wv\)/i.test(u) ? 'etc' : ''; })();
+    function inAppHtml() {
+      const url = location.href;
+      const out = IN_APP === 'kakao' ? 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url)
+        : IN_APP === 'line' ? url.split('#')[0] + (location.search ? '&' : '?') + 'openExternalBrowser=1'
+        : /Android/i.test(navigator.userAgent) ? `intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;end` : '';
+      return `<div class="ac-inapp"><b>이 앱 안에서는 구글 로그인 불가</b><p>${out ? '바깥 브라우저에서 열면 로그인 가능' : '오른쪽 위 ⋯ 메뉴의 ‘외부 브라우저에서 열기’, 또는 주소 복사 후 Safari에서 열기'}</p>`
+        + (out ? `<a class="pbtn" href="${escH(out)}">브라우저로 열기</a>` : '')
+        + `<button type="button" class="ac-copy" onclick="inAppCopy(this)">주소 복사</button><p class="ac-url">${escH(url)}</p></div>`;
+    }
+    function inAppCopy(btn) {
+      const done = () => { btn.textContent = '복사됨'; };
+      const old = () => { const a = document.createElement('textarea'); a.value = location.href; document.body.appendChild(a); a.select(); try { if (document.execCommand('copy')) done(); } catch (e) {} a.remove(); };
+      try { navigator.clipboard.writeText(location.href).then(done, old); } catch (e) { old(); }
+    }
     async function acctSignIn() {
+      if (IN_APP) { openAcct(); return; }
       if (!fb) { acct.err = '로그인 모듈을 아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'; renderAcct(); return; }
       acct.err = ''; hintSet(true); const prov = new fb.U.GoogleAuthProvider();
       try { await fb.U.signInWithPopup(fb.auth, prov); }
@@ -25190,8 +25211,8 @@
           <button type="button" class="ac-del" onclick="acctDelete()">계정에 저장된 내 기록 삭제</button><p class="ac-priv">${priv}</p></div>`
         : `<div class="wl-card ac-card"><div class="wl-top"><div><p class="eyebrow">MY ACCOUNT</p><h3>내 기록을 계정에 저장하기</h3></div><button type="button" class="wl-x" onclick="closeAcct()" aria-label="닫기">✕</button></div>
           <ul class="ac-list"><li>폰과 PC에서 같은 출석·웨이퍼·오답 노트를 이어 쓸 수 있어요</li><li>브라우저 데이터를 지워도 기록이 남아요</li><li>지금까지 이 기기에 쌓은 기록은 그대로 계정으로 합쳐져요</li></ul>
-          <button type="button" class="ac-google" onclick="acctSignIn()">${gLogo}<span>구글로 로그인</span></button>${err}
-          <p class="ac-note">기본 이론·문제·단어장·면접·오답 노트는 로그인 없이 쓸 수 있어요. 무료 맛보기와 이용권은 로그인이 필요해요. 구글 이름·이메일·프로필 사진과 학습 기록만 저장해요.</p><p class="ac-priv">${priv}</p></div>`;
+          ${IN_APP ? inAppHtml() : `<button type="button" class="ac-google" onclick="acctSignIn()">${gLogo}<span>구글로 로그인</span></button>`}${IN_APP ? '' : err}
+          <p class="ac-note">기본 이론·문제·단어장·면접·오답 노트는 로그인 없이 쓸 수 있어요. 무료 맛보기도 로그인 없이 볼 수 있고, 이용권은 로그인이 필요해요. 구글 이름·이메일·프로필 사진과 학습 기록만 저장해요.</p><p class="ac-priv">${priv}</p></div>`;
     }
     idle(acctInit, 3000);
     function updateNav() {
@@ -26014,7 +26035,7 @@
       const L = LABS[kind]; if (window[L.g]) return Promise.resolve();
       if (labLoads[kind]) return labLoads[kind];
       // 체험 코드는 공개 파일이 아니라 서버(권한 확인 후)에서 받아 실행한다
-      labLoads[kind] = apiJson('/content/lab-' + kind).then((r) => {
+      labLoads[kind] = (FREE_PREVIEW.has('lab-' + kind) ? pubGet('lab-' + kind) : apiJson('/content/lab-' + kind)).then((r) => {
         if (r.status !== 200 || !r.body || !r.body.body) throw new Error('lab-' + r.status);
         return new Promise((ok, no) => {
           const url = URL.createObjectURL(new Blob([r.body.body], { type: 'text/javascript' })), sc = document.createElement('script');
