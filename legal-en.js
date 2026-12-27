@@ -44,7 +44,7 @@
     <h2>Article 4 (Accounts)</h2>
     <p>An account is for its owner only and may not be transferred, shared, or sold. Users are responsible for managing their account information and must tell the operator at once if they learn of misuse.</p>
     <h2>Article 5 (Paid content)</h2>
-    <p>Paid content can be viewed while you hold a pass, for personal study only; copying, redistributing, or selling it is prohibited. Some content chosen by the operator (free previews) can be viewed without a pass just by logging in, and the operator may change which content this covers.</p>
+    <p>Paid content can be viewed while you hold a pass, for personal study only; copying, redistributing, or selling it is prohibited. Some content chosen by the operator (free previews) can be viewed without logging in or holding a pass, and the operator may change which content this covers.</p>
     <h2>Article 6 (End of token sales)</h2>
     <p>The operator has ended the granting, sale and use of tokens. Content opened with tokens before then stays available for as long as the Service is provided, and remaining free tokens are removed. If you still have tokens you paid for, contact customer support and we will refund the amount paid, less ₩100 for each token used.</p>
     <h2>Article 6-2 (Lounge posts)</h2>
