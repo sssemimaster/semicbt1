@@ -495,6 +495,81 @@ def depo(tier=1):
     if tier>=2: flowers(s,x0+1,138,10,18); flowers(s,x1-12,138,10,19)
     if tier>=3: ivy(s,x0+3,104,4,18,17); lampglow(s,x0-6,106)
     base_tufts(s,(4 if tier>1 else x0-6),cx,B-1,15); base_tufts(s,cx,128,B-1,16); return s
+CU=[(96,40,34),(140,62,40),(186,90,48),(224,126,64),(246,168,94),(255,208,144),(255,234,190)]
+def target_disc(s,cx,cy,rx,ry):
+    """지붕 위 원판: 구리 타깃"""
+    side=s.ell(cx,cy+4,rx,ry); s.put(side,CU,1.6-(s.X-cx+rx)/rx*.5); s.edge(side)
+    top=s.ell(cx,cy,rx,ry); s.put(top,CU,5.2-(s.X-cx+rx)/rx*1.5); s.edge(top)
+    s.put(s.ell(cx,cy,rx*.66,ry*.66)&~s.ell(cx,cy,rx*.56,ry*.56),CU,2.2); s.put(s.ell(cx,cy,rx*.3,ry*.3),CU,6.0)
+def seedb(tier=1):
+    """배리어·시드실: 지붕에 구리 타깃을 얹은 진공 챔버"""
+    s=S(128,142); B=130; cx=62
+    if tier>=2: cyl(s,5,84,13,44,'violet',4,bands=(92,118))
+    x0,x1=20,104; m=wall(s,x0,74,x1-x0,54,'plaster',31); s.edge(m)
+    for bx in (x0,x1-5): beam(s,bx,74,5,50,'wood',2.6,seed=bx+3)
+    q=wall(s,x0-3,119,x1-x0+6,11,'stone',32); s.edge(q)
+    r_=roof(s,[(x0-9,78),(x0+10,54),(x1-10,54),(x1+9,78)],'brick',seed=33); s.edge(r_)
+    ev=s.rect(x0-10,77,x1-x0+20,3); s.put(ev,'gold' if tier>=3 else 'wood',np.where(s.Y==77,5,2.6)); s.edge(ev); s.shade(s.rect(x0,81,x1-x0,3),(.62,.58,.72))
+    for px_ in (cx-18,cx+14): q=s.rect(px_,44,5,12); s.put(q,'steel',4.6-(s.X-px_)*.5); s.edge(q)
+    target_disc(s,cx-.5,38,26,9)
+    pipe(s,[(x1-2,96),(x1+12,96),(x1+12,104)],3)
+    q=s.rect(x1+6,102,15,28); s.put(q,'slate',4.6-(s.X-x1-6)*.2); s.edge(q); s.flat(s.rect(x1+9,106,9,5),(150,230,160)); s.flat(s.rect(x1+9,115,4,3),R['gold'][4])
+    q=s.rect(cx-30,83,60,34); s.put(q,'steel',np.where((s.Y==83)|(s.X==cx-30),5.6,3.6)-(s.X-cx)/50); s.edge(q)
+    q=s.rect(cx-26,87,52,26); s.put(q,'violet',.6); s.edge(q); s.win=(cx-26,87,52,26)
+    if tier>=2: flowers(s,x0+1,124,10,31); flowers(s,x1-12,124,10,32)
+    if tier>=3: ivy(s,x0+3,92,4,18,33); lampglow(s,x0-6,94)
+    base_tufts(s,(3 if tier>1 else x0-6),cx,B-1,31); base_tufts(s,cx,x1+20,B-1,32); return s
+def plateb(tier=1):
+    """도금소: 구리 도금액 통과 전극 막대, 민트색 지붕의 목욕탕 같은 집"""
+    s=S(140,142); B=130; cx=64
+    if tier>=2: cyl(s,3,82,14,46,'copper',4,bands=(90,116))
+    x0,x1=20,108; m=wall(s,x0,72,x1-x0,56,'brick',41); s.edge(m)
+    for bx in (x0,x1-5): beam(s,bx,72,5,52,'wood',2.6,seed=bx+4)
+    q=wall(s,x0-3,119,x1-x0+6,11,'grey',42); s.edge(q)
+    r_=roof(s,[(x0-10,76),(x0+4,48),(cx-12,38),(cx+12,38),(x1-4,48),(x1+10,76)],'copper',seed=43); s.edge(r_)
+    ev=s.rect(x0-11,75,x1-x0+22,3); s.put(ev,'gold',np.where(s.Y==75,5.4,3.0)-(s.X-x0)/90); s.edge(ev); s.shade(s.rect(x0,79,x1-x0,3),(.62,.58,.72))
+    # 지붕 간판: 도금액 방울
+    q=s.ell(cx-.5,57,10,10); s.put(q,'cream',5.2-(s.X-cx+10)*.1); s.edge(q)
+    d=s.ell(cx-.5,59.5,5,5)|s.poly([(cx-.5,49),(cx+4,57),(cx-5,57)]); s.put(d,CU,5.0-(s.X-cx+5)*.3); s.edge(d); s.px(cx-3,58,(255,255,255)); s.px(cx-3,59,(255,255,255))
+    chimney(s,x0+8,30,9,22)
+    # 바깥 도금액 통과 전극 막대
+    tx=x1+5
+    for px_ in (tx+4,tx+16): q=s.rect(px_,84,3,26); s.put(q,CU,4.4-(s.X-px_)*.8); s.edge(q)
+    q=s.rect(tx+2,82,19,4); s.put(q,'steel',np.where(s.Y==82,5.6,3.4)); s.edge(q)
+    q=s.rect(tx,104,23,24); s.put(q,'wood',4.2-(s.X-tx)*.12); s.edge(q)
+    for by in (110,121): s.put(s.rect(tx,by,23,2),'slate',4.2-(s.X-tx)*.1)
+    top=s.ell(tx+11,104,11.5,4); s.put(top,'wood',4.6); s.edge(top); liq=s.ell(tx+11,104.5,9,2.6); s.put(liq,'teal',4.6-(s.X-tx)*.08); s.px(tx+6,104,(230,255,250)); s.px(tx+7,104,(230,255,250))
+    q=s.rect(cx-31,81,62,36); s.put(q,'steel',np.where((s.Y==81)|(s.X==cx-31),5.6,3.6)-(s.X-cx)/50); s.edge(q)
+    q=s.rect(cx-27,85,54,28); s.put(q,'violet',.6); s.edge(q); s.win=(cx-27,85,54,28)
+    if tier>=2: flowers(s,x0+1,124,10,41); flowers(s,x1-12,124,10,42)
+    if tier>=3: ivy(s,x0+3,90,4,18,43); lampglow(s,x0-6,92); q=s.rect(x0+12,62,8,3)|s.rect(x1-20,62,8,3); s.put(q,'gold',4.6)
+    base_tufts(s,(1 if tier>1 else x0-6),cx,B-1,41); base_tufts(s,cx,x1+30,B-1,42); return s
+def cmpb(tier=1):
+    """연마소: 지붕의 큰 회전 연마대와 슬러리 통"""
+    s=S(136,144); B=132; cx=64
+    if tier>=2: cyl(s,4,88,14,42,'blue',4,bands=(96,120))
+    x0,x1=20,108; m=wall(s,x0,78,x1-x0,52,'grey',51); s.edge(m)
+    for bx in (x0,x1-5): beam(s,bx,78,5,48,'slate',2.8,seed=bx+5)
+    q=wall(s,x0-3,121,x1-x0+6,11,'stone',52); s.edge(q)
+    slab(s,[(x0-9,82),(x0+2,62),(x1-2,62),(x1+9,82)],seed=53)
+    ev=s.rect(x0-10,81,x1-x0+20,3); s.put(ev,'gold' if tier>=3 else 'wood',np.where(s.Y==81,5,2.6)); s.edge(ev); s.shade(s.rect(x0,85,x1-x0,3),(.62,.58,.72))
+    rd=s.rect(x0+1,58,x1-x0-2,5); s.put(rd,'slate',np.where(s.Y<60,5.6,3.4)); s.edge(rd)
+    # 연마대(패드)
+    side=s.ell(cx-.5,52,34,11); s.put(side,'slate',3.0-(s.X-cx+34)/34*.8); s.edge(side)
+    top=s.ell(cx-.5,47,34,11); s.put(top,'steel',5.2-(s.X-cx+34)/34*1.3); s.edge(top)
+    pad=s.ell(cx-.5,47,30,9); s.put(pad,'cream',4.4-(s.X-cx+30)/30*.9); s.put(pad&~s.ell(cx-.5,47,22,6.6)&s.ell(cx-.5,47,23.5,7.1),'cream',2.4); s.put(s.ell(cx-.5,47,13,3.9)&~s.ell(cx-.5,47,11.5,3.4),'cream',2.4)
+    # 웨이퍼를 누르는 헤드와 팔
+    q=s.rect(cx+30,22,6,28); s.put(q,'steel',4.8-(s.X-cx-30)*.5); s.edge(q)
+    q=s.rect(cx+6,21,30,6); s.put(q,'steel',np.where(s.Y==21,5.6,3.6)); s.edge(q)
+    q=s.rect(cx+9,27,5,12); s.put(q,'slate',4.6-(s.X-cx-9)*.6); s.edge(q)
+    h=s.ell(cx+11,42,10,4); s.put(h,'gold',4.6-(s.X-cx-1)*.12); s.edge(h); h=s.ell(cx+11,39,8,3); s.put(h,'gold',5.4-(s.X-cx-3)*.12); s.edge(h)
+    pipe(s,[(cx-42,38),(cx-32,30),(cx-20,30),(cx-20,40)],2,'teal')
+    q=s.rect(x1+6,100,17,32); s.put(q,'teal',4.4-(s.X-x1-6)*.18); s.edge(q); top=s.ell(x1+14,100,8.5,3); s.put(top,'teal',5.0); s.edge(top); s.flat(s.rect(x1+9,111,11,7),R['cream'][4]); s.flat(s.rect(x1+11,114,7,1),OUT)
+    q=s.rect(cx-31,86,62,34); s.put(q,'steel',np.where((s.Y==86)|(s.X==cx-31),5.6,3.6)-(s.X-cx)/50); s.edge(q)
+    q=s.rect(cx-27,90,54,26); s.put(q,'violet',.6); s.edge(q); s.win=(cx-27,90,54,26)
+    if tier>=2: flowers(s,x0+1,126,10,51); flowers(s,x1-12,126,10,52)
+    if tier>=3: ivy(s,x0+3,96,4,18,53); lampglow(s,x0-6,98)
+    base_tufts(s,(2 if tier>1 else x0-6),cx,B-1,51); base_tufts(s,cx,x1+24,B-1,52); return s
 def link():
     """건물 사이 노란 복도"""
     s=S(40,48); m=wall(s,2,16,34,26,'plaster',3); s.edge(m); q=wall(s,2,36,34,6,'grey',4); s.edge(q); rf=roof(s,[(0,18),(0,8),(38,8),(38,18)],'slate',seed=2,lit=4); s.edge(rf); yellow(s,8,23,22,8); return s
@@ -580,7 +655,7 @@ if __name__=='__main__':
         if getattr(s,'front',None) is not None: 
             q=S(s.w,s.h); q.blit(s,0,0); q.blit(s.front,0,0); return q
         return s
-    L=[implant(1),implant(3),anneal(1),anneal(3),depo(1),depo(3),etch(1),etch(2),etch(3),ash(1),ash(3),coat(1),coat(3),scan(1),scan(2),scan(3),develop(1),develop(3),link(),pond(),hwheel(0),hhub(0)]
+    L=[seedb(1),seedb(3),plateb(1),plateb(3),cmpb(1),cmpb(3),implant(1),implant(3),anneal(1),anneal(3),depo(1),depo(3),etch(1),etch(2),etch(3),ash(1),ash(3),coat(1),coat(3),scan(1),scan(2),scan(3),develop(1),develop(3),link(),pond(),hwheel(0),hhub(0)]
     for s in L:
         s=F(s).crop()
         if x+s.w>466: x=4;y+=rowh+4;rowh=0
