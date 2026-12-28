@@ -9973,6 +9973,8 @@ Object.assign(window.I18N_EN, {
   "본문 설명": "In this article",
   "전체 수식은 이용권": "All formulas with a pass",
   "이용권으로 열리는 수식": "This formula opens with a pass",
+  "이용권으로 열리는 풀이": "This explanation opens with a pass",
+  "본문 식의 뜻과 기호 설명": "What the equation in the article means, symbol by symbol",
   "색으로 나눈 식, 변수, 적용 범위, 설명 순서, 면접 질문": "Color-coded equation, variables, scope, explanation order and interview questions",
   "전체 수식 카드·연습과 이론 글 속 수식 창": "Every formula card and drill, plus the formula sheet in theory articles",
   "관련 수식": "Related formulas",
