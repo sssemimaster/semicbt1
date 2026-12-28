@@ -1,0 +1,131 @@
+from kit import *
+SUIT=[(120,132,170),(168,182,208),(212,222,236),(240,245,250),(255,255,255)]
+K=dict(
+ rabbit=dict(f=(246,228,216),d=(214,178,170),m=(255,246,240),ear='long',tail='puff',ac=(96,150,214)),
+ bear=dict(f=(158,104,72),d=(112,70,56),m=(222,182,142),ear='round',tail=None,ac=(222,150,60)),
+ fox=dict(f=(236,136,62),d=(176,84,50),m=(255,238,220),ear='point',tail='fox',ac=(206,84,70)),
+ squirrel=dict(f=(192,112,66),d=(134,70,50),m=(250,220,184),ear='tuft',tail='bushy',ac=(72,156,140)),
+ otter=dict(f=(140,100,80),d=(98,68,62),m=(230,206,180),ear='small',tail='otter',ac=(62,88,160)),
+)
+def animal(kind,dr,fr,carry=False):
+    k=K[kind]; s=S(26,34); cx=13; f,d,m=k['f'],k['d'],k['m']; bob=[0,-1,0,-1][fr] if fr>=0 else 0
+    y=12+bob; step=[(0,0),(-1,1),(0,0),(1,-1)][fr]
+    def r(x,yy,w,h,c): s.flat(s.rect(x,yy,w,h),c)
+    side=dr=='s'; up=dr=='u'
+    # 꼬리
+    def tail():
+        if k['tail']=='fox':
+            t=[(18,22,4,4),(20,19,4,5),(21,17,3,3)] if not side else [(4,22,5,4),(2,19,5,5),(2,17,3,3)]
+            for i,(a,b,w,h) in enumerate(t): r(a,b+bob,w,h,f if i<2 else m)
+            r(t[0][0],t[0][1]+3+bob,3,1,d)
+        elif k['tail']=='bushy':
+            t=[(17,21,5,5),(19,15,5,8),(18,11,5,6)] if not side else [(4,21,5,5),(1,14,6,9),(3,10,5,6)]
+            for a,b,w,h in t: s.flat(s.ell(a+w/2-.5,b+h/2-.5+bob,w/2,h/2),f)
+            a,b,w,h=t[1]; r(a+2,b+1+bob,1,h-3,m); r(a+w-1,b+3+bob,1,h-4,d)
+        elif k['tail']=='puff':
+            a=19 if not side else 5
+            if up: a=11
+            r(a,24+bob,3,3,(255,255,255))
+        elif k['tail']=='otter': r(*( (18,25+bob,5,2) if not side else (3,25+bob,6,2)),d)
+    if not up: tail()
+    # 발
+    for i,ox in enumerate((-4,1)):
+        lift=max(0,-step[i]) if not side else 0; fx=cx+ox+(step[i]*2 if side else 0)
+        r(fx,28-lift,3,3,k['ac']); r(fx,30-lift,3,1,tuple(int(v*.7) for v in k['ac']))
+    # 몸
+    b=s.rect(cx-5,y+10,10,8)&~(s.rect(cx-5,y+10,1,1)|s.rect(cx+4,y+10,1,1)); s.put(b,SUIT,np.where(s.X<cx-1,3.4,np.where(s.X>cx+2,1.4,2.8))-(s.Y>y+16)*.9)
+    if not up and not side: r(cx-1,y+11,1,6,k['ac']); r(cx-4,y+15,9,1,SUIT[1])
+    if up: r(cx-4,y+15,9,1,SUIT[1])
+    # 팔
+    if carry and not up:
+        r(cx-6,y+12,2,3,SUIT[2]); r(cx+5,y+12,2,3,SUIT[1])
+    else:
+        sw=step[0]
+        if side: r(cx-1+sw*2,y+12,3,4,SUIT[1]); r(cx-1+sw*2,y+16,3,1,k['ac'])
+        else: r(cx-6,y+11+max(0,sw),2,5,SUIT[3]); r(cx-6,y+15+max(0,sw),2,1,k['ac']); r(cx+4,y+11+max(0,-sw),2,5,SUIT[1]); r(cx+4,y+15+max(0,-sw),2,1,k['ac'])
+    # 귀
+    e=k['ear']
+    if e=='long':
+        for ex,t in ((cx-5,0),(cx+2,1)):
+            r(ex,y-9+t,3,9,f); r(ex+1,y-8+t,1,7,(250,170,176) if not up else f); r(ex+2,y-8+t,1,8,d)
+    elif e=='round':
+        for ex in (cx-7,cx+3): s.flat(s.ell(ex+1.5,y+.5,2.4,2.4),f); r(ex+1,y,2,2,m if not up else d)
+    elif e in('point','tuft'):
+        for ex,sg in ((cx-6,0),(cx+2,1)):
+            for j in range(5): r(ex+(j//2 if 0 else (4-j)//2),y-4+j,1+j,1,f if j>1 or e=='tuft' else d)
+            if not up: r(ex+2,y-1,1,2,(250,190,170))
+        if e=='tuft': r(cx-4,y-6,1,2,d); r(cx+4,y-6,1,2,d)
+    elif e=='small':
+        for ex in (cx-7,cx+4): r(ex,y+1,3,3,f); r(ex+1,y+2,1,1,d)
+    # 후드
+    h=(s.ell(cx-.5,y+5,7,6.2)); 
+    if kind=='otter':   # 뱃사공: 모자와 목도리
+        s.put(h,[d,f,f,tuple(min(255,int(v*1.12)) for v in f)],1.6-(s.X-cx)*.12-(s.Y-y-5)*.08)
+        q=s.rect(cx-6,y-1,12,3); s.put(q,'blue',np.where(s.Y==y-1,3,2)); q=s.rect(cx-5,y-4,10,3); s.put(q,'cream',4.6-(s.X-cx+5)*.14); r(cx-1,y-1,2,2,R['gold'][4])
+        r(cx-5,y+10,10,2,R['red'][3]); r(cx-5,y+11,10,1,R['red'][2])
+    else: s.put(h,SUIT,3.3-(s.X-cx)*.16-(s.Y-y-5)*.16)
+    if up:
+        r(cx-4,y+3,8,1,SUIT[1]) if kind!='otter' else None; tail() 
+    elif side:
+        fc=(s.rect(cx+0,y+3,7,6))&h if kind!='otter' else s.rect(cx+0,y+3,7,6)&h; s.flat(fc,f); r(cx+4,y+6,4,3,m); r(cx+7,y+6,1,1,(60,36,46)); r(cx+3,y+4,2,2,(48,32,44)); s.px(cx+3,y+4,(255,255,255)); r(cx+1,y+7,2,1,(250,160,150))
+    else:
+        fc=s.rect(cx-5,y+3,10,6)&~(s.rect(cx-5,y+3,1,1)|s.rect(cx+4,y+3,1,1)|s.rect(cx-5,y+8,1,1)|s.rect(cx+4,y+8,1,1)); s.flat(fc,f); s.flat(fc&(s.Y==y+3),d)
+        r(cx-2,y+6,4,3,m); r(cx-1,y+6,2,1,(70,40,50))
+        for ex in (cx-4,cx+2): r(ex,y+4,2,2,(48,32,44)); s.px(ex,y+4,(255,255,255))
+        s.px(cx-5,y+7,(250,160,150)); s.px(cx+4,y+7,(250,160,150)); s.px(cx-4,y+7,(250,170,158)); s.px(cx+3,y+7,(250,170,158))
+    if carry and not up:
+        ox=cx-5 if not side else cx+2
+        q=s.rect(ox,y+11,10,7); s.put(q,'gold',np.where(s.Y==y+11,5,3)-(s.X-ox)*.1); s.edge(q); r(ox+2,y+14,6,2,(110,70,60)); r(ox+3,y+14,4,1,(224,232,244))
+    s.outline((52,36,56)); return s
+# ---------- 아이템·아이콘 (24x24) ----------
+def icon(n):
+    s=S(24,24); 
+    if n=='quartz':
+        for (p,t) in (([(5,20),(3,12),(8,4),(12,9),(12,20)],0),([(11,20),(11,8),(16,3),(20,10),(20,20)],-.3),([(4,21),(9,14),(15,13),(21,21)],.4)):
+            q=s.poly(p); x0=min(a for a,_ in p); w=max(a for a,_ in p)-x0; s.put(q,'quartz',4.9-(s.X-x0)/w*3.6+t+np.where(np.sin(s.X*.9+s.Y*1.3)>.8,.8,0)); s.edge(q,(70,48,90))
+    elif n=='poly':
+        M=[(46,52,80),(74,84,116),(108,122,154),(148,164,192),(196,210,228),(236,243,248),(255,255,255)]
+        F=[([(3,13),(8,6),(12,12),(6,19)],4.4),([(8,6),(15,3),(18,8),(12,12)],5.4),([(18,8),(21,13),(17,20),(12,12)],2.0),([(12,12),(17,20),(11,21),(6,19)],3.0)]
+        for p,t in F: q=s.poly(p); s.put(q,M,t+(h2(s.X//2,s.Y//2,3)-.5)*1.1)
+        s.edge(s.a[...,3]>0); 
+        for p,_ in F: s.flat(s.line([p[2],p[0]],1)&(h2(s.X,s.Y,1)>.3),M[6]) if _>4 else None
+        s.px(9,8,M[6]); s.px(10,8,M[6]); s.px(6,12,M[6])
+    elif n=='ingot':
+        q=s.rect(6,8,12,11)|s.poly([(6,8),(11,1),(12,1),(17,8)])|s.poly([(6,18),(9,22),(14,22),(17,18)]); t=np.interp((s.X-6)/12,[0,.15,.35,.65,1],[2.2,4.2,5.9,2.8,1.4]); s.put(q,[(46,52,82),(72,84,118),(104,120,154),(146,164,192),(194,208,224),(232,240,246),(255,255,255)],t-((s.Y%4)==0)*.6); s.edge(q); s.flat(s.rect(11,0,2,2),OUT)
+    elif n=='wafer':
+        d=np.hypot(s.X-11.5,s.Y-11.5); q=d<=9.4; v=(s.X-11.5)*.7+(s.Y-11.5); M=[(92,108,150),(126,148,186),(164,186,212),(204,220,234),(238,246,250),(255,255,255)]
+        s.put(q,M,np.where(np.abs(v+3)<2.2,4.6,np.where(np.abs(v-5)<1.2,4,2.4-(v)*.06))); s.put(q&(d>8.2),M,np.where(s.X+s.Y<22,5,1)); 
+        q2=q&(np.abs(v-1.5)<.8); s.a[q2,:3]=(176,206,236); q3=q&(np.abs(v+7)<.8); s.a[q3,:3]=(214,200,236); s.edge(q); s.flat(s.rect(11,20,2,2),OUT)
+    elif n=='coin':
+        q=s.ell(11.5,11.5,9,9); s.put(q,'gold',4.8-(s.X-11)*.13-(s.Y-11)*.13); i=s.ell(11.5,11.5,6.6,6.6); s.put(i,'gold',3.6-(s.X-11)*.12-(s.Y-11)*.12); s.edge(q)
+        l=s.poly([(8,15),(8,10),(12,7),(16,7),(16,11),(13,15)]); s.put(l,'gold',5.6); s.flat(s.line([(8,16),(15,8)],1),R['gold'][1])
+    elif n=='leaf':
+        l=s.poly([(4,19),(4,11),(10,4),(20,3),(19,13),(12,19)]); s.put(l,'leaf',4.6-(s.X+s.Y-22)*.1); s.edge(l,R['leaf'][0]); s.flat(s.line([(3,21),(16,7)],1),R['leaf'][1]); s.flat(s.line([(9,14),(9,9)],1)|s.line([(10,14),(15,14)],1),R['leaf'][2])
+    elif n=='boat':
+        h=s.poly([(2,13),(21,13),(18,20),(5,20)]); s.put(h,'wood',4.2-(s.X)*.1-(s.Y-13)*.2); s.edge(h); sl=s.poly([(12,2),(12,11),(20,11)]); s.put(sl,'cream',5-(s.X-12)*.15); s.edge(sl); sl=s.poly([(10,4),(10,11),(4,11)]); s.put(sl,'red',4); s.edge(sl); s.flat(s.rect(11,1,1,12),OUT)
+    elif n=='box':
+        from bld import crate; crate(s,3,5,18,16)
+    elif n=='hammer':
+        h=s.line([(5,20),(14,9)],3); s.put(h,'wood',4-(s.X-s.Y+4)*.2); s.edge(h); b=s.poly([(9,6),(13,2),(21,9),(17,13)]); s.put(b,'steel',4.4-(s.Y-6)*.25); s.edge(b)
+    elif n=='gear':
+        th=np.arctan2(s.Y-11.5,s.X-11.5); d=np.hypot(s.X-11.5,s.Y-11.5); q=(d<=7+2.2*(np.cos(th*8)>0)); q&=d>2.6; s.put(q,'steel',4.4-(s.X+s.Y-23)*.12); s.edge(q)
+    elif n=='book':
+        q=s.rect(4,3,16,18); s.put(q,'teal',3.6-(s.X-4)*.05); s.edge(q); s.put(s.rect(6,19,14,2),'cream',4.6); s.put(s.rect(4,3,2,18),'teal',1.6)
+        from bld import wafer; wafer(s,13,10,4)
+    elif n=='heart':
+        q=s.ell(7.5,8.5,4.6,4.6)|s.ell(15.5,8.5,4.6,4.6)|s.poly([(3,10),(20,10),(11.5,20)]); s.put(q,'red',4.3-(s.X-7)*.08-(s.Y-6)*.13); s.edge(q); s.px(6,6,(255,255,255)); s.px(7,6,(255,255,255)); s.px(6,7,(255,255,255))
+    elif n=='lock':
+        a=s.ell(11.5,9,5.5,6)&~s.ell(11.5,9,3,3.6)&(s.Y<12); s.put(a,'steel',4); s.edge(a); q=s.rect(4,11,16,10); s.put(q,'gold',4.4-(s.X-4)*.1-(s.Y-11)*.1); s.edge(q); s.flat(s.rect(11,14,2,4),OUT)
+    elif n=='check':
+        q=s.line([(5,12),(10,17),(19,6)],4); s.put(q,'gold',5); s.edge(q)
+    return s
+ICONS=['quartz','poly','ingot','wafer','coin','leaf','boat','box','hammer','gear','book','heart','lock','check']
+if __name__=='__main__':
+    sh=Image.new('RGBA',(320,260),(112,178,74,255))
+    for j,k in enumerate(K):
+        x=2
+        for dr in 'dsu':
+            for fr in range(3): sh.alpha_composite(animal(k,dr,fr).img(),(x,j*36)); x+=26
+        sh.alpha_composite(animal(k,'d',0,True).img(),(x,j*36)); sh.alpha_composite(animal(k,'s',1,True).img(),(x+28,j*36))
+    for i,n in enumerate(ICONS): sh.alpha_composite(icon(n).img(),(4+(i%10)*28,186+(i//10)*28))
+    sh.convert('RGB').resize((320*4,260*4),0).save('t3.png')
