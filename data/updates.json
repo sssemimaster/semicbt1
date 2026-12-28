@@ -2,6 +2,7 @@
   {
     "date": "2026-12-28",
     "ko": [
+        "네 번째 미니게임 '웨이퍼 썰기' 추가",
       "유료 글마다 면접 대비 질문 3개 추가",
       "장비 사용 가이드 목록이 열리지 않던 문제 수정",
       "이론 글 본문이 간혹 비어 보이던 문제 수정",
@@ -16,6 +17,7 @@
       "폰에서 표의 단어가 중간에 끊기던 문제 수정"
     ],
     "en": [
+        "Fourth mini game added: Wafer Slice",
       "Three interview prep questions for every paid article",
       "Fixed the equipment guide list that failed to open",
       "Fixed theory articles that could show an empty body",
