@@ -1,6 +1,6 @@
 from kit import *
-import bld, chars, json, sys
-W,H=480,2120   # 864까지 웨이퍼 제조·산화, 1100까지 포토, 1340까지 식각, 1580까지 증착·이온주입, 1830까지 금속 배선, 아래는 EDS 공정
+import bld, chars, json, sys, land
+W,H=480,land.H   # 862까지 웨이퍼 제조·산화. 그 아래는 land.py
 s=S(W,H); X,Y=s.X,s.Y
 rng=random.Random(21)
 def cr(pts,n=26):
@@ -38,7 +38,7 @@ for _ in range(450): tuft(rng.randrange(W),rng.randrange(H),rng.choice([1,2,2]))
 PATHS=[([(232,-10),(232,60),(234,150),(236,240),(236,330),(240,420),(252,500),(256,540)],9),
  ([(92,214),(120,232),(180,246),(236,250)],8),([(300,262),(270,262),(236,258)],8),([(236,372),(170,392),(104,388)],8),
  ([(250,410),(290,440),(326,464)],8),([(245,470),(190,508),(120,522)],8),([(170,512),(182,540),(184,560)],8),
- ([(256,630),(256,700),(250,744),(246,800),(264,848),(332,884),(394,932),(406,1000),(384,1048),(300,1060),(112,1060)],9),([(254,722),(312,730),(376,730)],8),([(250,752),(196,784),(124,792)],8),([(390,1050),(420,1120),(426,1210),(398,1290),(320,1308),(158,1308)],9),([(158,1308),(96,1312),(56,1334)],7),([(56,1334),(32,1372),(27,1450),(30,1522),(62,1548),(160,1550),(300,1550),(400,1551),(432,1568)],8),([(400,1551),(444,1592),(452,1680),(442,1766),(402,1790),(280,1793),(140,1791),(70,1789),(30,1800)],8),([(30,1800),(20,1850),(22,1940),(36,2012),(80,2030),(200,2032),(320,2029),(404,2033),(446,2020)],8)]
+ ([(256,630),(256,700),(250,744),(246,800),(238,880)],9),([(254,722),(312,730),(376,730)],8),([(250,752),(196,784),(124,792)],8)]
 pd=np.full((H,W),1e9)
 for p,w in PATHS: pd=np.minimum(pd,distfield(cr(p),np.full(400,w)))
 pd=pd+(n8-.5)*7+(n5-.5)*3
@@ -94,8 +94,11 @@ beach=(~WAT)&(shift(WAT,3)|shift(WAT,6))&(Y>200)&(n8>.2)
 s.put(beach,'sand',np.clip(3.6+(h2(X,Y,9)-.5)*1.3-shift(WAT,2)*1.6,0,5)); s.put(dil(beach)&~beach&~WAT,'grass',np.where(h2(X,Y,4)>.5,1,2))
 side=(~WAT)&dil(WAT)&~beach&~lipm; s.put(side,'rock',1.4+h2(X,Y,1)*2)
 bk2=dil(WATER)&~WATER; s.shade(bk2&bank,(.55,.55,.72))
+# ---------- 포토부터 EDS까지 ----------
+LD=land.paint(s,random.Random(77),lambda P,w:distfield(P,np.full(len(P),w)),cr,PM)
+WAT|=LD['WAT']; WATER|=LD['WATER']; NEW=LD['new']
 # ---------- 꽃·버섯·통나무 ----------
-free=~WAT&~PM&~m&~rim&~cl&~beach
+free=~WAT&~PM&~m&~rim&~cl&~beach&~NEW&(Y<land.Y0)
 def flower(x,y,c):
     s.px(x,y-1,R[c][5]); s.px(x-1,y,R[c][5]); s.px(x+1,y,R[c][4]); s.px(x,y+1,R[c][3]); s.px(x,y,R['gold'][4]); s.px(x,y+2,R['leaf'][2]); s.px(x+1,y+3,R['leaf'][3])
 for _ in range(75):
@@ -108,7 +111,7 @@ def mush(x,y):
 for x,y in [(26,250),(33,256),(450,210),(440,330),(18,470),(300,520),(170,180),(60,650),(420,650)]:
     if free[y,x]: mush(x,y)
 # ---------- 나무 배치 ----------
-SIGNS=[(456,1200),(62,1310),(414,1592),(30,1792),(452,2022)]
+SIGNS=land.SIGNS
 foot=[(4,120,178,262),(214,60,254,262),(216,150,384,296),(34,226,162,436),(262,356,404,536),(48,440,172,562),(162,270,310,444),(138,520,230,640),(222,470,322,668),(300,600,472,790),(24,628,206,864),(150,690,322,792),(14,870,404,1100),(56,1096,452,1340),(24,1340,462,1592),(16,1580,466,1830),(16,1820,466,2068),(150,740,232,930),(92,850,232,930),(368,0,416,330)]+[(x-38,y-34,x+38,y+44) for x,y in SIGNS]
 def ok(x,y,r=8):
     if not(-14<x<W+14 and -4<y<H+30): return False
@@ -123,26 +126,17 @@ def dens(x,y):
     if y>2070: return .93
     e=min(x,W-x); return .95 if e<22 else .6 if e<44 else .5 if y<872 else .14
 # 이미 있던 마을의 나무 자리는 그대로 두고 새 땅에만 심음
-OLD=json.load(open('layout.json')); TR=[(x,y,k) for x,y,k in OLD['trees'] if y<800 or ok(x,y)]
-for _ in range(6000):
-    x,y=rng.uniform(-10,W+10),rng.uniform(1090,H+26)
-    if rng.random()>dens(x,y) or not ok(x,y): continue
-    sp=25 if dens(x,y)>.9 else 34
-    if all(((x-a)/1.0)**2+((y-b)*1.5)**2>sp*sp for a,b,_ in TR): TR.append((x,y,rng.choice(KIND)))
-TR=[p for p in TR if (p[0]-446)**2+((p[1]-960)*1.4)**2>26**2]+[(446,960,'pink1')]
-BU=[(x,y,k) for x,y,k in OLD['bush'] if y<800 or ok(x,y,6)]; n0=len(BU)
-for _ in range(1500):
-    x,y=rng.uniform(6,W-6),rng.uniform(1090,H)
-    if len(BU)>n0+22: break
-    if not ok(x,y,6): continue
-    if all((x-a)**2+((y-b)*1.4)**2>17**2 for a,b,_ in TR+BU): BU.append((x,y,rng.choice(['bush0','bush1','bush2','bush3','bush4','rock0','rock1','stump','fern','fern'])))
-WR=[(150,600,'wrock0'),(166,607,'wrock1'),(318,590,'wrock0'),(402,280,'wrock1'),(60,612,'wrock1'),(424,214,'wrock1'),(372,186,'wrock0'),(424,176,'wrock2'),(376,168,'wrock1')]
+OLD=json.load(open('layout.json')); TR=[(x,y,k) for x,y,k in OLD['trees'] if y<land.Y0-4]; BU=[(x,y,k) for x,y,k in OLD['bush'] if y<land.Y0-4]
+RAILBOX=[(92,866,350,930),(280,1000,304,1064),(204,1070,230,1134),(270,1494,300,1560),(194,1866,222,1934)]
+T2,B2,LY,WR2,DECO=land.plant(random.Random(303),LD,RAILBOX); TR+=T2; BU+=B2
+WR=[(150,600,'wrock0'),(166,607,'wrock1'),(318,590,'wrock0'),(402,280,'wrock1'),(60,612,'wrock1'),(424,214,'wrock1'),(372,186,'wrock0'),(424,176,'wrock2'),(376,168,'wrock1')]+WR2
 # 그림자 굽기
 def shadow(x,y,rx,ry,f=(.70,.74,.84)):
     q=s.ell(x,y,rx,ry)&~WATER; s.shade(q,f)
 occ=np.zeros((H,W),bool)
 SZ={'tree0':17,'tree1':21,'tree2':15,'tree3':18,'tree4':13,'olive0':15,'pink0':17,'pink1':19,'pine0':14,'pine1':11,'pine2':17,'pine3':13}
 sm=np.zeros((H,W),bool)
+DR=random.Random(1); SZ.update({k:v for k,v in dict(gk0=17,gk1=13,gk2=20,gk3=16,gk4=12,sp0=15,sp1=12,sp2=18,sp3=10,ck0=18,ck1=21,ck2=14,bare0=9,bare1=9,hd0=14,hd1=11,hd2=17,hd3=11).items()})
 for x,y,k in TR: sm|=s.ell(x+4,y,SZ[k],SZ[k]*.42)
 for x,y,k in BU: sm|=s.ell(x+2,y,8,3.4)
 s.shade(sm&~WATER,(.70,.74,.84))
@@ -174,12 +168,10 @@ for t_ in (1,2,3):
     addb(f'workshop{t_}',bld.workshop(t_),64,115); addb(f'warehouse{t_}',bld.warehouse(t_),54,90)
 fo=bld.tower(1).front; addb('towerfront',fo,60,154)
 for t_ in (1,2,3): addb(f'wash{t_}',bld.wash(t_),66,115); addb(f'furnace{t_}',bld.furnace(t_),74,159)
-for t_ in (1,2,3): addb(f'coat{t_}',bld.coat(t_),82,111); addb(f'scan{t_}',bld.scan(t_),62,171); addb(f'dev{t_}',bld.develop(t_),54,111)
-addb('link',bld.link(),19,41)
-for t_ in (1,2,3): addb(f'etch{t_}',bld.etch(t_),68,138); addb(f'ash{t_}',bld.ash(t_),56,116)
-for t_ in (1,2,3): addb(f'imp{t_}',bld.implant(t_),62,126); addb(f'anneal{t_}',bld.anneal(t_),55,110); addb(f'depo{t_}',bld.depo(t_),62,142)
-for t_ in (1,2,3): addb(f'seed{t_}',bld.seedb(t_),62,128); addb(f'plate{t_}',bld.plateb(t_),64,128); addb(f'cmp{t_}',bld.cmpb(t_),64,130)
-for t_ in (1,2,3): addb(f'burn{t_}',bld.burnb(t_),62,128); addb(f'probe{t_}',bld.probeb(t_),64,128); addb(f'repair{t_}',bld.repairb(t_),64,128)
+import bld2
+for t_ in (1,2,3):
+    addb(f'scan{t_}',bld.scan(t_),62,171)
+    for n_,f_ in bld2.ALL.items(): o=f_(t_); addb(f'{n_}{t_}',o,o.ax,o.ay)
 addb('pond',bld.pond(),27,20)
 for k_ in range(6): SP[f'hw{k_}']=(bld.hwheel(k_),21,22); SP[f'hh{k_}']=(bld.hhub(k_),21,22)
 addb('pole',bld.pole(),10,46); addb('oht1',bld.oht(True),13,6); addb('oht0',bld.oht(False),13,6)
@@ -274,6 +266,7 @@ def bed(seed=3):
             b.px(x-1,yy-1,R['leaf'][4]); b.px(x+1,yy-2,R['leaf'][2])
             for a,d,t in ((0,-5,5),(-1,-4,4),(1,-4,3),(0,-4,5),(0,-3,2)): b.px(x+a,yy+d,R[c][t])
     return b.crop()
+land.sprites(add,SP)
 add('logs',logs()); add('bench',bench()); add('bed',bed())
 # ---------- 아틀라스 ----------
 def pack(items,Wt=1024):
@@ -292,5 +285,5 @@ for n,v in []:
 im,pos=pack(items); im.save('atlas.png'); s.img().save('base.png')
 sizes={n:o for n,o in items}
 J={n:[*pos[n],sizes[n].w,sizes[n].h,*( (SP[n][1],SP[n][2]) if n in SP else (SP[n[:-2]][1],SP[n[:-2]][2]))] for n,_ in items}
-json.dump(dict(W=W,H=H,sp=J,trees=[[round(x),round(y),k] for x,y,k in TR],bush=[[round(x),round(y),k] for x,y,k in BU],wrock=WR,signs=SIGNS,riv=[[round(float(a[0]),1),round(float(a[1]),1),round(float(b),1)] for a,b in zip(C[::3],Wd[::3])]),open('world.json','w'),separators=(',',':'),default=int)
+json.dump(dict(W=W,H=H,sp=J,trees=[[round(x),round(y),k] for x,y,k in TR],bush=[[round(x),round(y),k] for x,y,k in BU],wrock=WR,signs=SIGNS,lily=LY,deco=DECO,riv=[[round(float(a[0]),1),round(float(a[1]),1),round(float(b),1)] for a,b in zip(C[::3],Wd[::3])]),open('world.json','w'),separators=(',',':'),default=int)
 print(len(TR),len(BU),im.size)
