@@ -1,6 +1,6 @@
 from kit import *
 import bld, chars, json, sys
-W,H=480,1184   # 864까지는 웨이퍼 제조·산화, 아래는 포토 공정
+W,H=480,1424   # 864까지는 웨이퍼 제조·산화, 1100까지 포토, 아래는 식각 공정
 s=S(W,H); X,Y=s.X,s.Y
 rng=random.Random(21)
 def cr(pts,n=26):
@@ -38,7 +38,7 @@ for _ in range(450): tuft(rng.randrange(W),rng.randrange(H),rng.choice([1,2,2]))
 PATHS=[([(232,-10),(232,60),(234,150),(236,240),(236,330),(240,420),(252,500),(256,540)],9),
  ([(92,214),(120,232),(180,246),(236,250)],8),([(300,262),(270,262),(236,258)],8),([(236,372),(170,392),(104,388)],8),
  ([(250,410),(290,440),(326,464)],8),([(245,470),(190,508),(120,522)],8),([(170,512),(182,540),(184,560)],8),
- ([(256,630),(256,700),(250,744),(246,800),(264,848),(332,884),(394,932),(406,1000),(384,1048),(300,1060),(112,1060)],9),([(254,722),(312,730),(376,730)],8),([(250,752),(196,784),(124,792)],8),([(390,1050),(428,1092)],7)]
+ ([(256,630),(256,700),(250,744),(246,800),(264,848),(332,884),(394,932),(406,1000),(384,1048),(300,1060),(112,1060)],9),([(254,722),(312,730),(376,730)],8),([(250,752),(196,784),(124,792)],8),([(390,1050),(420,1120),(426,1210),(398,1290),(320,1308),(158,1308)],9),([(158,1308),(96,1312),(56,1334)],7)]
 pd=np.full((H,W),1e9)
 for p,w in PATHS: pd=np.minimum(pd,distfield(cr(p),np.full(400,w)))
 pd=pd+(n8-.5)*7+(n5-.5)*3
@@ -108,8 +108,8 @@ def mush(x,y):
 for x,y in [(26,250),(33,256),(450,210),(440,330),(18,470),(300,520),(170,180),(60,650),(420,650)]:
     if free[y,x]: mush(x,y)
 # ---------- 나무 배치 ----------
-SIGNS=[(430,1096)]
-foot=[(4,120,178,262),(214,60,254,262),(216,150,384,296),(34,226,162,436),(262,356,404,536),(48,440,172,562),(162,270,310,444),(138,520,230,640),(222,470,322,668),(300,600,472,790),(24,628,206,864),(150,690,322,792),(14,870,404,1100),(150,740,232,930),(92,850,232,930),(368,0,416,330)]+[(x-38,y-34,x+38,y+44) for x,y in SIGNS]
+SIGNS=[(456,1200),(62,1310)]
+foot=[(4,120,178,262),(214,60,254,262),(216,150,384,296),(34,226,162,436),(262,356,404,536),(48,440,172,562),(162,270,310,444),(138,520,230,640),(222,470,322,668),(300,600,472,790),(24,628,206,864),(150,690,322,792),(14,870,404,1100),(56,1096,452,1340),(150,740,232,930),(92,850,232,930),(368,0,416,330)]+[(x-38,y-34,x+38,y+44) for x,y in SIGNS]
 def ok(x,y,r=8):
     if not(-14<x<W+14 and -4<y<H+30): return False
     xi,yi=min(W-1,max(0,int(x))),min(H-1,max(0,int(y)))
@@ -120,19 +120,19 @@ def ok(x,y,r=8):
 KIND=['tree0','tree1','tree2','tree3','tree4','olive0','pine0','pine1','pine2','pine3']
 TR=[]
 def dens(x,y):
-    if y>1096: return .93
+    if y>1362: return .93
     e=min(x,W-x); return .95 if e<22 else .6 if e<44 else .5 if y<872 else .14
 # 이미 있던 마을의 나무 자리는 그대로 두고 새 땅에만 심음
 OLD=json.load(open('layout.json')); TR=[(x,y,k) for x,y,k in OLD['trees'] if y<800 or ok(x,y)]
 for _ in range(6000):
-    x,y=rng.uniform(-10,W+10),rng.uniform(850,H+26)
+    x,y=rng.uniform(-10,W+10),rng.uniform(1090,H+26)
     if rng.random()>dens(x,y) or not ok(x,y): continue
     sp=25 if dens(x,y)>.9 else 34
     if all(((x-a)/1.0)**2+((y-b)*1.5)**2>sp*sp for a,b,_ in TR): TR.append((x,y,rng.choice(KIND)))
 TR=[p for p in TR if (p[0]-446)**2+((p[1]-960)*1.4)**2>26**2]+[(446,960,'pink1')]
 BU=[(x,y,k) for x,y,k in OLD['bush'] if y<800 or ok(x,y,6)]; n0=len(BU)
 for _ in range(1500):
-    x,y=rng.uniform(6,W-6),rng.uniform(850,H)
+    x,y=rng.uniform(6,W-6),rng.uniform(1090,H)
     if len(BU)>n0+22: break
     if not ok(x,y,6): continue
     if all((x-a)**2+((y-b)*1.4)**2>17**2 for a,b,_ in TR+BU): BU.append((x,y,rng.choice(['bush0','bush1','bush2','bush3','bush4','rock0','rock1','stump','fern','fern'])))
@@ -175,7 +175,9 @@ for t_ in (1,2,3):
 fo=bld.tower(1).front; addb('towerfront',fo,60,154)
 for t_ in (1,2,3): addb(f'wash{t_}',bld.wash(t_),66,115); addb(f'furnace{t_}',bld.furnace(t_),74,159)
 for t_ in (1,2,3): addb(f'coat{t_}',bld.coat(t_),82,111); addb(f'scan{t_}',bld.scan(t_),62,171); addb(f'dev{t_}',bld.develop(t_),54,111)
-addb('link',bld.link(),19,41); addb('pond',bld.pond(),27,20)
+addb('link',bld.link(),19,41)
+for t_ in (1,2,3): addb(f'etch{t_}',bld.etch(t_),68,138); addb(f'ash{t_}',bld.ash(t_),56,116)
+addb('pond',bld.pond(),27,20)
 for k_ in range(6): SP[f'hw{k_}']=(bld.hwheel(k_),21,22); SP[f'hh{k_}']=(bld.hhub(k_),21,22)
 addb('pole',bld.pole(),10,46); addb('oht1',bld.oht(True),13,6); addb('oht0',bld.oht(False),13,6)
 f=bld.fountain(); addb('fountain',f,48,92)
