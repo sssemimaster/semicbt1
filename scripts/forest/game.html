@@ -77,7 +77,8 @@ b,em,small,i,h2{font-weight:400;font-style:normal}
 .memo a{color:#0f6c7c;text-decoration:underline;text-decoration-thickness:1u;text-underline-offset:2u}
 .btns{display:flex;gap:5u;margin-top:6u}.btns .b{flex:1}
 .tog{width:36u;height:20u;border:4u solid;border-image:var(--chip) 4 fill/4u;position:relative;flex:none}.tog::after{content:'';position:absolute;left:-1u;top:-1u;width:14u;height:14u;background:#b89a8c;box-shadow:inset 0 -2u #8a6a60}.tog.on{border-image-source:var(--green)}.tog.on::after{left:15u;background:#fffdf2;box-shadow:inset 0 -2u #d8d0bc}
-.seg{display:flex;gap:3u}.seg button{border:4u solid;border-image:var(--card) 4 fill/4u;padding:1u 4u 2u}.seg button.on{border-image-source:var(--chip);color:#fff8e6}
+.seg{display:flex;gap:3u}.seg button{border:4u solid;border-image:var(--card) 4 fill/4u;padding:1u 4u 2u}.seg button.on{border-image-source:var(--chip);color:#fff8e6}.seg.tabs{margin-bottom:4u}.seg.tabs button{flex:1}
+.perks{display:flex;flex-wrap:wrap;gap:2u 6u;margin-top:4u;font-size:.85em;color:#b09684}.perks span.on{color:#3f7d34}
 .two{gap:4u}.two button{flex:1;display:flex;align-items:center;gap:3u;padding:0 2u 2u;text-align:left;min-height:38u;line-height:14u;border:5u solid;border-image:var(--card) 4 fill/4u}.two small{display:block;color:#8a4e34}
 .two.three button{flex-direction:column;justify-content:center;gap:0;text-align:center;padding:2u 0}
 .two button.on{border-image:var(--gold) 5 fill/5u;color:#fffdf2;--ol:#6a3420}.two button.on.wet{border-image-source:var(--blue);--ol:#26265c}.two .on small{color:#ffeec0}
@@ -224,7 +225,7 @@ const BR={x:256,y:536,cost:300,build:20};
 const WH={n:'창고',x:110,y:512,up:50},DOCK={x:184,y:566},MAXLV=10;
 const UPT=[0,15,60,240,720,1800,3600,2*HOUR,4*HOUR,8*HOUR];
 const DIA=[150,200,300],DMUL=[1,1.5,2.2];
-const tier=l=>l>=7?2:l>=4?1:0;
+const tier=l=>l>=7?2:l>=4?1:0,stage=l=>l>=10?4:l>=7?3:l>=4?2:1;
 const CH=[['웨이퍼 제조','실리콘 웨이퍼 만들기'],['산화 공정','표면에 산화막 기르기'],['포토 공정','빛으로 회로 무늬 옮기기'],['식각 공정','필요 없는 부분 깎아 내기'],['증착·이온주입 공정','얇은 막을 쌓고 불순물 넣기'],['금속 배선 공정','소자를 금속선으로 잇기'],['EDS 공정','칩의 전기적 특성 검사'],['패키징 공정','칩을 잘라 보호하고 연결하기']];
 const SHOPS=['달팽이 시계방','박쥐 천문대','귀뚜라미 라디오','두루미 전파사','두더지 광산','사슴 우체국','오리 등대','고양이 오락실'];
 const SAY={mouse:['치즈도 칩도 반듯하게','얇을수록 살살 다루기','절단선 밖은 안 건드림'],kitty:['실은 엉키면 안 됨','공 만들고, 누르고, 당기고','초음파 소리가 기분 좋음'],pig:['초콜릿처럼 매끈하게','묽을 때가 기회','빈틈 하나 없이 채움'],puppy:['빠른 칩은 냄새부터 다름','하나씩 꼼꼼히 확인','배 뜨기 전에 포장 완료'],mole:['파는 건 자신 있음','옆으로는 안 파는 게 실력','플라즈마 빛은 눈 부셔도 끝까지 봄'],sheep:['털 한 올 안 떨어지게','얇아도 빈틈은 없게','막이 끊기면 처음부터'],turtle:['서두르면 빈틈이 생김','바닥부터 천천히','도금액 농도 확인 완료'],capybara:['따뜻하면 만사 느긋','뜨겁게 걸러야 나중에 탈이 없음','머리 위 귤은 장비에 안 올림'],meerkat:['바늘 끝을 늘 확인','두리번거리다 불량 발견','맵에 빨간 점 하나'],monkey:['여분 줄은 아껴 쓰기','퓨즈 끊는 손끝은 정확하게','고치고 나면 다시 검사'],koala:['반짝일 때까지 살살','너무 갈면 오목해짐','졸려도 신호는 안 놓침'],woodpecker:['나무 대신 실리콘을 콕콕','깊이는 힘 조절, 양은 세기','빗나가면 다시 겨눔'],panda:['따끈따끈, 하지만 짧게','오래 달구면 도펀트가 산책 감','제자리 찾는 걸 보면 뿌듯'],beaver:['한 겹씩 쌓는 건 자신 있음','입구부터 막히면 곤란','둑 쌓던 솜씨로 고르게'],penguin:['불 앞도 괜찮음','남은 감광막 없음 확인','태우고 나면 꼭 씻기'],bear:['돌이 유난히 반짝이는 날','곡괭이는 천천히, 정확하게','점심은 꿀빵'],fox:['불순물은 콧바람도 안 됨','온도 정상, 기분도 정상','꼬리는 방진복 안에 못 넣음'],rabbit:['서두르면 결정이 틀어짐','천천히 돌리고, 천천히 올리고','귀에 맞는 후드 구함'],squirrel:['거울인 줄 알고 머리 빗음','도토리보다 얇게 썰었음','오늘은 물레방아가 잘 돎'],raccoon:['씻는 건 자신 있음','먼지 한 톨까지 찾아냄','초순수는 마시는 물이 아님'],hedgehog:['가시는 후드 밖으로','색만 봐도 두께를 앎','불은 천천히 올리는 법'],hamster:['오늘 달린 거리 12 km','멈추면 두께가 달라짐','가장자리까지 고르게'],owl:['밤눈은 노란 불에도 밝음','숨 쉴 때도 흔들리지 않기','한 칸 옮기고, 찍고, 또 한 칸'],frog:['물 온도는 언제나 일정하게','헹굼까지 해야 끝','무늬가 떠오르는 순간이 좋음'],otter:['물살 좋음, 출항 준비 끝','젖으면 안 되는 짐은 처음','강 끝에 바다가 있음'],cat:['고르릉','…','야옹']};
@@ -232,7 +233,7 @@ const SAY={mouse:['치즈도 칩도 반듯하게','얇을수록 살살 다루기
 /* ---------- 저장 ---------- */
 const KEY='semicarve-forest-v1';
 const zero=()=>Object.fromEntries(Object.keys(ITEM).map(k=>[k,0]));
-const fresh=()=>({v:1,coin:30,xp:0,lv:1,inv:zero(),tot:zero(),b:{},wh:{lv:1,up:0},br:{lv:0,up:0},ord:[],oid:1,del:0,delw:0,delo:0,delm:0,delk:0,epd:0,delf:0,imh:0,adj:0,cpe:0,delmt:0,cln:0,rep:0,delg:0,cut:0,mld:0,srt:0,delx:0,aln:0,pet:0,qd:[],last:Date.now(),set:{mus:1,sfx:1,sky:0},seen:0});
+const fresh=()=>({v:1,coin:30,xp:0,lv:1,inv:zero(),tot:zero(),b:{},wh:{lv:1,up:0},br:{lv:0,up:0},ord:[],oid:1,del:0,delw:0,delo:0,delm:0,delk:0,epd:0,delf:0,imh:0,adj:0,cpe:0,delmt:0,cln:0,rep:0,delg:0,cut:0,mld:0,srt:0,delx:0,aln:0,pet:0,stamp:0,sp:null,qd:[],last:Date.now(),set:{mus:1,sfx:1,sky:0},seen:0});
 let G=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){const f=fresh();G=Object.assign(fresh(),s);for(const k of['inv','tot','set','br'])G[k]=Object.assign(f[k],s[k]);
   // 1장만 있던 때의 저장은 할 일을 번호로 세었음
@@ -252,7 +253,7 @@ const inf=()=>OWNER&&!!G.set.inf,spd=()=>OWNER&&G.set.spd||1,rich=n=>inf()||G.co
 const meta=()=>{try{return JSON.parse(localStorage.getItem(SKEY))||{};}catch(e){return{};}};
 const put=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 /* 어느 저장이 더 앞선지는 늘기만 하는 값으로 비교: 처음부터 한 시각, 끝낸 할 일, 건물 단계, 생산·납품 */
-const prog=v=>[v.born||0,(v.qd||[]).length,Object.values(v.b||{}).reduce((a,b)=>a+(b.lv||0)+(b.up?1:0),0)+((v.wh||{}).lv||1)+((v.wh||{}).up?1:0)+(v.br&&(v.br.lv||v.br.up)?1:0),Object.values(v.tot||{}).reduce((a,n)=>a+n,0)+(v.del||0)];
+const prog=v=>[v.born||0,(v.qd||[]).length,Object.values(v.b||{}).reduce((a,b)=>a+(b.lv||0)+(b.up?1:0),0)+((v.wh||{}).lv||1)+((v.wh||{}).up?1:0)+(v.br&&(v.br.lv||v.br.up)?1:0),Object.values(v.tot||{}).reduce((a,n)=>a+n,0)+(v.del||0)+(v.stamp||0)];
 const ahead=(a,b)=>{const x=prog(a),y=prog(b);for(let i=0;i<4;i++)if(x[i]!==y[i])return x[i]>y[i]?1:-1;return 0;};
 function acctRef(){const{F,db}=acct.sdk;return F.doc(db,'users',acct.user.uid);}
 const upload=(v,rev)=>acct.sdk.F.setDoc(acctRef(),{v:1,updatedAt:rev,data:{[KEY]:JSON.stringify(v)}},{merge:true}).then(()=>put(SKEY,JSON.stringify({uid:acct.user.uid,rev})));
@@ -318,7 +319,7 @@ function ownerCard(){
 }
 const save=()=>{if(dead)return;G.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}};
 const cap=()=>20+G.wh.lv*10+(G.wh.lv>5?(G.wh.lv-5)*20:0);
-const bdur=k=>MODES[k]?MODES[k][G.b[k].mode].dur:B[k].dur,dur=k=>bdur(k)*Math.pow(.92,Math.max(0,G.b[k].lv-1));
+const bdur=k=>MODES[k]?MODES[k][G.b[k].mode].dur:B[k].dur,durAt=(k,l)=>bdur(k)*Math.pow(.92,Math.max(0,l-1))*(l>=8?.85:1),dur=k=>durAt(k,G.b[k].lv);   // Lv8부터 조수
 const slots=k=>B[k].cap+Math.max(0,G.b[k].lv-1)*(k==='quarry'?3:1);
 const per=k=>B[k].per[tier(G.b[k].lv)];
 const upCost=(k,l)=>Math.round((k==='warehouse'?WH.up:B[k].up)*Math.pow(2.05,l-1)/5)*5;
@@ -338,8 +339,8 @@ function step(k,dt,now,log){
   else if(b.out<slots(k))b.t+=dt*sp;
   const d=dur(k);
   while(b.t>=d){
-    b.t-=d;if(k==='probe'){b.ok=b.al?0:dirtyAt(b);b.jn++;}if(k==='repair'&&b.done){b.done=0;b.pz++;b.pick=[];}if(k==='saw')b.cn=0;if(k==='mold')b.ok=b.al;if(k==='final'){b.sq=0;b.sd++;}if(b.al)b.al=0;if(k==='cmp'){b.ok=b.nok||0;b.nok=0;}b.out+=per(k);if(D.in)b.q--;else b.out=Math.min(b.out,slots(k));
-    if(log)log.made[outOf(k)]+=per(k);else onMade(k);
+    b.t-=d;if(k==='probe'){b.ok=b.al?0:dirtyAt(b);b.jn++;}if(k==='repair'&&b.done){b.done=0;b.pz++;b.pick=[];}if(k==='saw')b.cn=0;if(k==='mold')b.ok=b.al;if(k==='final'){b.sq=0;b.sd++;}if(b.al)b.al=0;if(k==='cmp'){b.ok=b.nok||0;b.nok=0;}const made=per(k)*(b.lv>=10&&Math.random()<.1?2:1);b.out+=made;if(b.lv>=6&&Math.random()<.2)b.tip=(b.tip||0)+Math.max(1,Math.round(per(k)*val(outOf(k))*.5));if(D.in)b.q--;else b.out=Math.min(b.out,slots(k));
+    if(log)log.made[outOf(k)]+=made;else onMade(k,made>per(k));
     if((D.in&&b.q<=0)||(!D.in&&b.out>=slots(k))){b.t=0;break;}
   }
   if(b.nx)swap(k,log);
@@ -347,24 +348,27 @@ function step(k,dt,now,log){
 }
 /* 한 번에 넣는 장수가 바뀌면 이미 넣은 웨이퍼를 새 묶음으로 다시 셈 */
 function raise(k){const b=G.b[k],D=B[k],o=D.batch?inN(k):0;b.lv++;if(D.batch&&b.q&&inN(k)!==o){const all=b.q*o,n=inN(k);b.q=Math.floor(all/n);G.inv[inI(k)]+=all-b.q*n;if(!b.q)b.t=0;}}
-function take(k,quiet){const b=G.b[k],o=outOf(k),n=Math.min(b.out,cap()-G.inv[o]);if(n<=0)return 0;b.out-=n;G.inv[o]+=n;G.tot[o]+=n;return n;}
+function take(k,quiet){const b=G.b[k],o=outOf(k),n=Math.min(b.out,cap()-G.inv[o]);if(n<=0)return 0;b.out-=n;G.inv[o]+=n;G.tot[o]+=n;if(b.tip){G.coin+=b.tip;b.got=b.tip;b.tip=0;}return n;}
 function swap(k,log){const b=G.b[k];if(!b.nx||b.q)return;if(b.out)take(k);if(b.out)return;b.mode=b.nx;b.nx='';b.t=0;if(!log)redraw();}
 function feed(k,quiet){const b=G.b[k],D=B[k];if(!D.in||!b.lv||b.nx)return 0;const n=inN(k);let c=0,i;while(b.q<slots(k)&&G.inv[i=inI(k)]>=n){G.inv[i]-=n;b.q++;c++;}return c;}
 function away(){
   const now=Date.now(),sec=clamp((now-G.last)/1000,0,12*HOUR),log={up:[],made:zero()};
   if(sec<5)return null;G.last=now;
-  const n=Math.min(8000,Math.ceil(sec)),dt=sec/n,t0=now-sec*1000;
+  const n=Math.min(8000,Math.ceil(sec)),dt=sec/n,t0=now-sec*1000,c0=G.coin;
   for(let i=1;i<=n;i++)for(const k of ORDER)step(k,dt,t0+i*dt*1000,log);
   if(G.wh.up&&now>=G.wh.up){G.wh.up=0;G.wh.lv++;G.xp+=6;}
   if(G.br.up&&now>=G.br.up){G.br.up=0;G.br.lv=1;}
   for(const k of log.up)G.xp+=6*G.b[k].lv;
+  log.tip=G.coin-c0;for(const k of ORDER)delete G.b[k].got;
   return sec>120&&(log.up.length||Object.values(log.made).some(v=>v))?{sec,log}:null;
 }
 let REPORT=away();
 
 /* ---------- 납품 ---------- */
+/* 지금 만들 수 있는 납품 품목(뒤로 갈수록 뒤 공정) */
+function outs(){const av=ORDER.filter(k=>G.b[k].lv&&!['wash','coat','scan'].includes(k)).flatMap(k=>MODES[k]?Object.keys(MODES[k]):[B[k].out]);if(!av.length)av.push('q');return av;}
 function newOrder(must){
-  const av=ORDER.filter(k=>G.b[k].lv&&!['wash','coat','scan'].includes(k)).flatMap(k=>MODES[k]?Object.keys(MODES[k]):[B[k].out]);if(!av.length)av.push('q');
+  const av=outs();
   const top=av.length-1,pick=()=>av[Math.max(0,top-Math.floor(Math.pow(Math.random(),1.5)*av.length))];
   const target=(12+G.lv*9)*(1+top*.85)*(.7+Math.random()*.7)*(1+tier(G.b.tower.lv)*.5)*(G.del<3?.5:1),it={},n=av.length>1&&Math.random()<.5?2:1;
   for(let j=0;j<(must?1:n);j++){const i=must||pick();it[i]=clamp((it[i]||0)+Math.round(target/n/val(i)),1,Math.floor(must?clamp(G.inv[i],4,cap()*.6):cap()*.6));}
@@ -379,7 +383,7 @@ function guide(){
 }
 /* 맞는 주문이 하나도 없으면 2분마다 하나를 바꿈 */
 let dry=0;
-function orders(){while(G.ord.length<3)G.ord.push(newOrder());guide();const now=Date.now();
+function orders(){while(G.ord.length<3)G.ord.push(newOrder());guide();specials();const now=Date.now();
   if(G.ord.some(can))dry=now;else if(!dry||dry>now)dry=now;else if(now-dry>120e3){dry=now;const i=G.ord.reduce((a,o,j)=>!o.at&&(a<0||o.id<G.ord[a].id)?j:a,-1);if(i>=0){const have=['fin','md','fb','wb','ch','gd','pt','bn','mt','cu','sd','da','dc','dp','an','ip','k','ed','ew','m','ow','od','w','g','p','q'].filter(k=>G.inv[k]>=4);G.ord[i]=newOrder(have[Math.random()*Math.min(3,have.length)|0]);}}
   G.ord.forEach((o,i)=>{if(o.at&&now>=o.at)G.ord[i]=newOrder();});}
 const can=o=>!o.at&&Object.keys(o.it).every(i=>G.inv[i]>=o.it[i]);
@@ -558,12 +562,17 @@ function initScene(){
   for(const k of ORDER)if(G.b[k].lv)hire(k,B[k].who,HOME[k]);hire('dock','otter','D');
 }
 const vis=(x,y,w,h)=>x+w>cam.x&&x-w<cam.x+vw&&y>cam.y-4&&y-h<cam.y+vh;
+/* 굴뚝 연기: 건물마다 단계별 [x, 높이, 일할 때만, 짙게] */
+const SMK={refinery:[[[14,90],[64,90,1]],[[-33,100],[51,100,1]],[[59,162],[76,134,1]],[[86,182],[-93,158,1]]],
+  workshop:[[[18,84]],[[23,100]],[[33,146]],[]],furnace:[[[14,148,1,1]],[[1,154,1,1]],[[-17,166,1,1],[19,166,1,1]],[]],
+  etch:[[[23,82,1]],[[28,128,1]],[[19,158,1]],[]],ash:[[[21,88,1]],[[38,130,1]],[[-39,150,1],[39,136,1]],[]],
+  burn:[[[62,82,1]],[[80,97,1],[83,99,1]],[[83,98,1]],[[85,99,1]]],anneal:[[],[],[[18,134,1]],[]],mold:[[],[[37,118,1]],[],[]]};
 const SHW={saw:[-56,124],bond:[-44,98],mold:[-48,106],final:[-48,106],etch:[0,0],plate:[0,0],anneal:[0,0],dev:[-52,136],ash:[-48,104],imp:[-100,208],depo:[-46,100],seed:[-46,98],cmp:[-70,156],burn:[-56,122],probe:[-70,146],repair:[-34,72]};
-function bspr(k){const b=G.b[k];return b.lv?k+(tier(b.lv)+1):b.up?'site':'lot';}
+function bspr(k){const b=G.b[k];return b.lv?k+stage(b.lv):b.up?'site':'lot';}
 function drawB(k,t){
   const D=B[k],b=G.b[k],n=bspr(k),x=D.x,y=D.y;
   if(n==='lot'){spr('lot',x,y-6);return;}
-  c.fillStyle='rgba(22,42,50,.26)';const s=SP[n],l=x-s[4],w=s[2];const sh=SHW[k];if(sh&&b.lv){if(sh[1]){c.fillRect(x+sh[0]+4,y-3,sh[1]+4,7);c.fillRect(x+sh[0]+8,y+4,sh[1]-6,2);}}else if(k!=='quarry'){c.fillRect(l+6,y-3,w+4,7);c.fillRect(l+10,y+4,w-6,2);c.fillRect(l+w,y-9,7,8);}
+  c.fillStyle='rgba(22,42,50,.26)';const s=SP[n],l=x-s[4],w=s[2];const sh=SHW[k],ft=WD.foot[n];if(ft){c.fillRect(x+ft[0]+4,y-3,ft[1]+4,7);c.fillRect(x+ft[0]+8,y+4,ft[1]-6,2);}else if(sh&&b.lv){if(sh[1]){c.fillRect(x+sh[0]+4,y-3,sh[1]+4,7);c.fillRect(x+sh[0]+8,y+4,sh[1]-6,2);}}else if(k!=='quarry'){c.fillRect(l+6,y-3,w+4,7);c.fillRect(l+10,y+4,w-6,2);c.fillRect(l+w,y-9,7,8);}
   if(n==='site'){spr('site',x,y);return;}
   spr(n,x,y);
   const on=k==='quarry'?b.out<slots(k):b.q>0;
@@ -895,12 +904,12 @@ function draw(t,dt){
   const by=boat.y+Math.round(Math.sin(t*1.6)*.9);if(vis(boat.x,boat.y,50,80)){c.fillStyle='rgba(16,44,96,.35)';c.fillRect(Math.round(boat.x)-32,boat.y+1,64,4);}
   const dyn=[];
   for(const k of ORDER)dyn.push([B[k].y,()=>drawB(k,t)]);
-  dyn.push([WH.y,()=>{c.fillStyle='rgba(22,42,50,.26)';c.fillRect(WH.x-40,WH.y-3,94,7);spr('warehouse'+(tier(G.wh.lv)+1),WH.x,WH.y);}]);
+  dyn.push([WH.y,()=>{c.fillStyle='rgba(22,42,50,.26)';const ft=WD.foot['warehouse'+stage(G.wh.lv)];c.fillRect(WH.x+(ft?ft[0]+4:-40),WH.y-3,ft?ft[1]+4:94,7);spr('warehouse'+stage(G.wh.lv),WH.x,WH.y);}]);
   dyn.push([372,()=>{c.drawImage(pc,236-SP.fountain[4],372-SP.fountain[5]);spr('fountain',236,372);}]);
   dyn.push([boat.y,()=>{if(boat.st==='back')flip('boat',Math.round(boat.x),by);else spr('boat',Math.round(boat.x),by);if(boat.st==='load'||boat.st==='out'){spr('i_box',Math.round(boat.x)+16,by-18);}}]);
   if(!G.br.lv)dyn.push([528,()=>spr('barrier',256,528)]);for(const R of RAILS)if(R.on()){for(const[x,y]of R.pole||[])dyn.push([y,()=>spr('pole',x,y)]);for(const[x,y]of R.st||[])dyn.push([y,()=>spr('pylon',x,y)]);if(R.k&&R.k!=='rope')dyn.push([railAt(R,R.s)[1],()=>rider(R,t)]);}
   WD.signs.forEach(([x,y],i)=>dyn.push([y,()=>{spr('sign',x,y);num(i+4,x,y-27,'#fff3d8');}]));
-  for(const a of A)if(!a.in)dyn.push([a.x>228&&a.x<254&&a.y>2178&&a.y<2230?2230:a.y,()=>drawA(a)]);dyn.push([2209.5,()=>spr('archb',241,2228)]);dyn.push([3366,()=>{c.fillStyle='rgba(12,60,96,.3)';c.fillRect(SHIP[0]-54,SHIP[1]-4,118,7);spr('ship',SHIP[0],SHIP[1]+Math.round(Math.sin(t*1.1)*1.2));}]);if(G.delx)dyn.push([2998,()=>spr('trophy',232,2998)]);for(const[x,y,n,o]of BATH)dyn.push([y,()=>spr(n,x,y+Math.round(Math.sin(t*1.3+o)*.8))]);
+  for(const a of A)if(!a.in)dyn.push([a.x>228&&a.x<254&&a.y>2178&&a.y<2230?2230:a.y,()=>drawA(a)]);dyn.push([2209.5,()=>spr('archb',241,2228)]);ORDER.forEach((k,i)=>{if(G.b[k].lv<8)return;const D=B[k],p=t*.5+i*1.7,x=Math.round(D.x-34+Math.sin(p)*11),y=D.y+9;if(!vis(x,y,20,30))return;dyn.push([y,()=>{c.fillStyle='rgba(24,40,52,.28)';c.fillRect(x-4,y-1,9,3);(Math.cos(p)<0?flip:spr)('chick'+(Math.floor(t*4+i)%2),x,y);}]);});if(monLv())dyn.push([MON.y,()=>spr('mon'+monLv(),MON.x,MON.y)]);dyn.push([3366,()=>{c.fillStyle='rgba(12,60,96,.3)';c.fillRect(SHIP[0]-54,SHIP[1]-4,118,7);spr('ship',SHIP[0],SHIP[1]+Math.round(Math.sin(t*1.1)*1.2));}]);if(G.delx)dyn.push([2998,()=>spr('trophy',232,2998)]);for(const[x,y,n,o]of BATH)dyn.push([y,()=>spr(n,x,y+Math.round(Math.sin(t*1.3+o)*.8))]);
   dyn.push([cat.y,()=>{const y=Math.round(cat.y-(cat.hop>0?Math.abs(Math.sin(cat.hop*9))*4:0));c.fillStyle='rgba(24,40,52,.25)';c.fillRect(Math.round(cat.x)-6,Math.round(cat.y)-1,13,2);(cat.l?flip:spr)('cat'+cat.f,Math.round(cat.x),y);}]);
   dyn.sort((a,b)=>a[0]-b[0]);let j=0;const gust=CALM?0:.55+.45*Math.sin(t*.31);
   for(const s of STA){
@@ -920,8 +929,8 @@ function draw(t,dt){
   if(dark>.012){
     lx.setTransform(1,0,0,1,-ix,-iy);lx.globalCompositeOperation='source-over';lx.globalAlpha=1;lx.fillStyle=`rgb(${col.map(v=>v|0)})`;lx.fillRect(ix,iy,vw,vh);
     if(nt>0){lx.globalCompositeOperation='lighter';const L=(x,y,r,a=1)=>{if(!vis(x,y+r,r,r*2))return;lx.globalAlpha=clamp(nt*a*(.92+.08*Math.sin(t*3+x)),0,1);lx.drawImage(rad,Math.round(x-r),Math.round(y-r),r*2,r*2);};
-      for(const k of[...ORDER,'warehouse']){const D=k==='warehouse'?WH:B[k],n=k==='warehouse'?'warehouse1':bspr(k);if(n==='lot'||n==='site')continue;const ax={wash:[66,115],furnace:[74,159],quarry:[75,108],refinery:[68,126],tower:[60,154],workshop:[64,115],warehouse:[54,90]}[k]||[0,0];for(const[a,b,r]of LIT[k])L(D.x-ax[0]+a,D.y-ax[1]+b,r*1.8,1);}
-      for(const s of STA)if(s[3]===3)L(s[0]+(s[2]==='lampR'?6:0),s[1]-28,72,1);L(boat.x+33,by-38,34,.9);L(236,344,52,.45);L(66,3240,90,1);L(SHIP[0]-40,SHIP[1]-44,56,.9);if(G.delx)L(232,2960,60,.8);for(const a of A)L(a.x,a.y-12,20,.35);}
+      for(const k of[...ORDER,'warehouse']){const D=k==='warehouse'?WH:B[k],n=k==='warehouse'?'warehouse'+stage(G.wh.lv):bspr(k);if(n==='lot'||n==='site')continue;if(WD.lit[n]){for(const[a,b,r]of WD.lit[n])L(D.x+a,D.y+b,r*1.8,1);continue;}const ax={wash:[66,115],furnace:[74,159],quarry:[75,108],refinery:[68,126],tower:[60,154],workshop:[64,115],warehouse:[54,90]}[k]||[0,0];for(const[a,b,r]of LIT[k])L(D.x-ax[0]+a,D.y-ax[1]+b,r*1.8,1);}
+      for(const s of STA)if(s[3]===3)L(s[0]+(s[2]==='lampR'?6:0),s[1]-28,72,1);L(boat.x+33,by-38,34,.9);L(236,344,52,.45);L(66,3240,90,1);L(SHIP[0]-40,SHIP[1]-44,56,.9);if(G.delx)L(232,2960,60,.8);if(monLv())L(MON.x,MON.y-30,44,.6);for(const a of A)L(a.x,a.y-12,20,.35);}
     lx.globalAlpha=1;c.globalCompositeOperation='multiply';c.drawImage(lc,ix,iy);
     if(nt>.1){c.globalCompositeOperation='lighter';for(const s of STA)if(s[3]===3&&vis(s[0],s[1],30,50)){c.globalAlpha=nt*.5;c.drawImage(rad,s[0]-15+(s[2]==='lampR'?5:0),s[1]-43,30,30);}c.globalAlpha=1;}c.globalCompositeOperation='source-over';
   }
@@ -952,7 +961,7 @@ function marks(t){
   const mmss=s=>{s=Math.max(0,Math.ceil(s));return s>=HOUR?(s/HOUR|0)+':'+String((s%HOUR)/60|0).padStart(2,'0'):(s/60|0)+':'+String(s%60).padStart(2,'0');};
   const bubble=(x,y,ic,n,dim)=>{const b=Math.round(Math.sin(t*2.6+x)*1.4);x=Math.round(x);y=Math.round(y+b);c.drawImage(bub,x-16,y-36);c.globalAlpha=dim?.55:1;spr('i_'+ic,x,y-21);c.globalAlpha=1;if(dim){c.fillStyle='#2c1e2e';c.fillRect(x+4,y-14,9,9);c.fillStyle='#7cb84a';c.fillRect(x+5,y-13,7,7);c.fillStyle='#fff';c.fillRect(x+8,y-12,1,5);c.fillRect(x+6,y-10,5,1);}else if(n>1)num(n,x+10,y-14);};
   const TOP={quarry:96,refinery:88,tower:150,workshop:98,wash:116,furnace:158,scan:178,};
-  ORDER.forEach((k,i)=>{const D=B[k],b=G.b[k];if(!vis(D.x,D.y+20,60,220))return;const top=D.y-(b.lv?TOP[k]||(k==='repair'?176:SP[bspr(k)][5]+3):b.up?60:34);
+  ORDER.forEach((k,i)=>{const D=B[k],b=G.b[k];if(!vis(D.x,D.y+20,60,220))return;const top=D.y-(b.lv?(stage(b.lv)===2&&(TOP[k]||(k==='repair'&&176)))||SP[bspr(k)][5]+3:b.up?60:34);
     if(b.up){const tot=(b.lv?UPT[b.lv]:D.build);bar(D.x,top-6,clamp(1-(b.up-now)/1000/tot,0,1),mmss((b.up-now)/1000));if(Math.random()<.03){spark(D.x+(Math.random()-.5)*50,D.y-14-Math.random()*30,4,['#ffe8b0','#c8b090']);if(vis(D.x,D.y,10,10))sfx('hammer');}if(!b.lv)return;}
     if(!b.lv){if(avail(k)){bubble(D.x,top+8,'hammer');place(D.x,top+8,()=>openB(k));}else spr('i_lock',D.x,D.y-14);return;}
     const y=top-(b.up?20:0);
@@ -963,7 +972,7 @@ function marks(t){
   if(G.br.up)bar(BR.x,BR.y-52,clamp(1-(G.br.up-now)/1000/BR.build,0,1),mmss((G.br.up-now)/1000));
   else if(!G.br.lv&&G.b.workshop.lv){bubble(BR.x,BR.y-30,'bridge');place(BR.x,BR.y-30,openBr);}
   if(G.wh.up)bar(WH.x,WH.y-84,clamp(1-(G.wh.up-now)/1000/UPT[G.wh.lv],0,1),mmss((G.wh.up-now)/1000));
-  if(boat.st==='in'&&G.ord.some(can)){bubble(boat.x+8,boat.y-50,'coin');place(boat.x+8,boat.y-50,openShip);}
+  if(boat.st==='in'&&readyN()){bubble(boat.x+8,boat.y-50,'coin');place(boat.x+8,boat.y-50,()=>{shipTab=G.ord.some(can)?0:1;openShip();});}
   for(const a of[...A,cat])if(a.say&&now<a.say){const y=Math.round(a.y)-40-Math.round((1-(a.say-now)/2200)*6);spr('i_heart',Math.round(a.x),y+4);}
   P.forEach(p=>{if(p.k!=='item')return;const f=p.t/p.life;c.globalAlpha=f>.75?(1-f)*4:1;spr('i_'+p.i,Math.round(p.x)-(p.n?8:0),Math.round(p.y));if(p.n)num('+'+p.n,p.x+12,p.y-4,'#fff6c8');c.globalAlpha=1;});
 }
@@ -972,14 +981,19 @@ function marks(t){
 let hudT=0;
 function gain(n){if(n<0&&inf())return;G.coin+=n;hud();}
 function xp(n){G.xp+=n;let up=0;while(G.xp>=need(G.lv)){G.xp-=need(G.lv);G.lv++;up=1;}if(up){toast(T('마을 Lv {0} · 납품 값 +{1}%',G.lv,G.lv*2),'leaf');sfx('up');spark(236,330,26);}hud();}
-function onMade(k){const D=B[k];if(vis(D.x,D.y,60,150))spark(D.x,D.y-60,5);}
+function onMade(k,dbl){const D=B[k];if(vis(D.x,D.y,60,150))spark(D.x,D.y-60,dbl?18:5,dbl?['#ffe070','#fff6c8','#ffffff']:undefined);}
+/* 증축 단계마다 새로 생기는 것 */
+const PERK={3:['자동 투입 가능'],4:['새 모습'],5:['자동 운반 가능'],6:['가끔 덤 골드'],7:['새 모습'],8:['조수 합류(시간 -15%)'],10:['새 모습','장인(가끔 2배 생산)']};
+const LADDER=[[3,'자동 투입'],[4,'새 모습'],[5,'자동 운반'],[6,'덤 골드'],[7,'새 모습'],[8,'조수'],[10,'장인']];
+const perks=(k,l)=>(PERK[l]||[]).filter(p=>!(l===3&&!B[k].in)).map(p=>T(p));
 function onBuilt(k){const b=G.b[k],D=B[k];sfx('up');spark(D.x,D.y-40,30);leaves(D.x,D.y-60,10,['#a4cb4c','#428a3a']);xp(6*b.lv);
-  if(b.lv===1){hire(k,D.who,HOME[k]);toast(T('{0} 완공',T(D.n)),ICON[k]);if(D.in)feed(k)}
-  else toast(T('{0} Lv {1}',T(D.n),b.lv)+(k==='tower'&&(b.lv===4||b.lv===7)?' · '+T('지름 {0} mm',DIA[tier(b.lv)]):b.lv===3&&D.in?' · '+T('자동 투입 가능'):b.lv===5?' · '+T('자동 운반 가능'):''),ICON[k]);
+  if(b.lv===1){hire(k,D.who,HOME[k]);toast(T('{0} 완공',T(D.n)),ICON[k]);if(D.in)feed(k);if(k==='workshop')setTimeout(()=>toast(T('고객사 특별 주문 열림'),'stamp'),2500);}
+  else{const x=k==='tower'&&(b.lv===4||b.lv===7)?[T('지름 {0} mm',DIA[tier(b.lv)])]:perks(k,b.lv);toast([T('{0} Lv {1}',T(D.n),b.lv),...x.slice(0,1)].join(' · '),ICON[k]);}
   redraw();save();}
 function collect(k,auto){
-  const D=B[k],o=outOf(k),n=take(k);if(!n){if(!auto){toast(T('창고가 가득 참'),'box');sfx('no');}return;}
+  const D=B[k],o=outOf(k),n=take(k),tip=G.b[k].got||0;delete G.b[k].got;if(!n){if(!auto){toast(T('창고가 가득 참'),'box');sfx('no');}return;}
   if(!auto||vis(D.x,D.y,60,150))fly(ITEM[o].i,D.x,D.y-(k==='tower'||k==='furnace'?130:k==='scan'?150:80),n);if(!auto){sfx('pop');spark(D.x,D.y-80,8);buzz(8);}
+  if(tip&&(!auto||vis(D.x,D.y,60,150))){fly('coin',D.x+18,D.y-70,tip);if(!auto){toast(T('덤 골드 +{0}',fmt(tip)),'coin');sfx('coin');}}
   const a=A.find(a=>a.b===k);if(a&&!a.carry&&k!=='coat'){a.carry=1;a.path=[];a.wait=0;goTo(a,'WH');a.wait=.7;}
   hud();redraw();
 }
@@ -999,9 +1013,42 @@ function setMode(m){
 }
 function deliver(id){
   const i=G.ord.findIndex(o=>o.id===id),o=G.ord[i];if(!o||!can(o))return sfx('no');
-  for(const k in o.it)G.inv[k]-=o.it[k];G.del++;if(o.it.w)G.delw++;if(o.it.od||o.it.ow)G.delo++;if(o.it.m)G.delm++;if(o.it.k)G.delk++;if(o.it.dc||o.it.dp||o.it.da)G.delf++;if(o.it.mt)G.delmt++;if(o.it.gd)G.delg++;if(o.it.fin&&++G.delx===1)setTimeout(finale,900);gain(o.coin);xp(o.xp);o.at=Date.now()+(G.del<6?20:45+Math.random()*90)*1000;
-  sfx('coin');fly('coin',boat.x>0?boat.x+20:DOCK.x,DOCK.y-24,o.coin);if(boat.st==='in'){boat.st='load';boat.t=0;}buzz(14);redraw();save();
+  for(const k in o.it)G.inv[k]-=o.it[k];shipped(o);o.at=Date.now()+(G.del<6?20:45+Math.random()*90)*1000;hud();redraw();save();
 }
+/* 납품 한 번의 기록과 보상 */
+function shipped(o){const it=o.it;G.del++;if(it.w)G.delw++;if(it.od||it.ow)G.delo++;if(it.m)G.delm++;if(it.k)G.delk++;if(it.dc||it.dp||it.da)G.delf++;if(it.mt)G.delmt++;if(it.gd)G.delg++;if(it.fin&&++G.delx===1)setTimeout(finale,900);
+  gain(o.coin);xp(o.xp);sfx('coin');fly('coin',boat.x>0?boat.x+20:DOCK.x,DOCK.y-24,o.coin);if(boat.st==='in'){boat.st='load';boat.t=0;}buzz(14);}
+
+/* ---------- 고객사 특별 주문: 날마다 세 곳, 주마다 큰 주문 하나. 도장이 쌓이면 기념탑 ---------- */
+const CLIENTS=[{n:'치타 자동차',ic:'car',m:'덥거나 추워도 오래 견디는 칩',pref:['bn','gd','pt']},{n:'까치 휴대폰',ic:'phone',m:'작고 얇은 칩',pref:['fb','wb','ch']},{n:'고래 AI 서버',ic:'server',m:'많은 계산을 빠르게 하는 칩',pref:['fin','md','fb']}];
+const GOAL=[3,10,25],MON={x:342,y:517};
+const monLv=()=>GOAL.filter(n=>G.stamp>=n).length;
+const dayNum=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);},weekNum=t=>Math.floor((dayNum(t)+3)/7);   // 월요일에 바뀜
+function special(c,big){
+  const av=outs(),best=CLIENTS[c].pref.find(i=>av.includes(i))||av[Math.max(0,av.length-1-c)],rest=av.filter(i=>i!==best),list=rest.length?[best,rest[rest.length-1-(Math.random()*Math.min(4,rest.length)|0)]]:[best];
+  const target=(12+G.lv*9)*(1+(av.length-1)*.85)*(1+tier(G.b.tower.lv)*.5)*(big?7:1.5),it={};let v=0;
+  for(const i of list){it[i]=clamp(Math.round(target/list.length/val(i)),1,Math.floor(cap()*(big?2.5:.7)));v+=it[i]*val(i);}
+  return{c,it,got:{},coin:Math.round(v*(big?4:3)*(1+G.lv*.02)),xp:Math.max(6,Math.round(Math.pow(v,.8))),done:0};
+}
+function specials(){
+  if(!G.b.workshop.lv)return null;
+  const now=Date.now(),d=dayNum(now),w=weekNum(now),s=G.sp||(G.sp={day:0,d:[],week:0,w:null});
+  if(s.day!==d){s.day=d;s.d=[0,1,2].map(c=>special(c));}
+  if(s.week!==w){s.week=w;s.w=special(w%3,true);}
+  return s;
+}
+const canS=o=>!o.done&&Object.keys(o.it).every(i=>G.inv[i]>=o.it[i]);
+const spReady=()=>{const s=specials();return s?s.d.filter(canS).length:0;},readyN=()=>G.ord.filter(can).length+spReady();
+function stamp(o,n){const a=monLv();G.stamp+=n;shipped(o);const b=monLv();
+  setTimeout(()=>{toast(b>a?T(a?'도장 {0}개 · 기념탑이 더 커짐':'도장 {0}개 · 선착장 옆에 기념탑',G.stamp):T('도장 +{0}',n),'stamp');if(b>a){sfx('up');spark(MON.x,MON.y-40,30);}},600);
+  hud();redraw();save();}
+function sendDay(c){const s=specials(),o=s&&s.d[c];if(!o||!canS(o))return sfx('no');for(const i in o.it)G.inv[i]-=o.it[i];o.done=1;stamp(o,1);}
+/* 큰 주문은 가진 만큼 나눠 보낼 수 있음 */
+function sendWeek(){const s=specials(),o=s&&s.w;if(!o||o.done)return sfx('no');let m=0;
+  for(const i in o.it){const n=Math.max(0,Math.min(G.inv[i],o.it[i]-(o.got[i]||0)));G.inv[i]-=n;o.got[i]=(o.got[i]||0)+n;m+=n;}
+  if(!m)return sfx('no');
+  if(Object.keys(o.it).every(i=>o.got[i]>=o.it[i])){o.done=1;return stamp(o,5);}
+  sfx('drop');if(boat.st==='in'){boat.st='load';boat.t=0;}toast(T('나눠 보냄'),'boat');hud();redraw();save();}
 function pet(a){
   const now=Date.now();a.hop=.7;a.say=now+2200;a.dir='d';sfx('heart');buzz(8);G.pet++;const l=SAY[a.who||'cat'];
   if(a.b&&G.b[a.b]&&G.b[a.b].lv&&now>(a.cd||0)){a.cd=now+45e3;G.b[a.b].boost=now+20e3;toast(T('{0} 속도 2배 · 20초',T(B[a.b].n)),'heart');}
@@ -1020,7 +1067,7 @@ function shut(){cur=null;sheet.classList.remove('on');$('veil').classList.remove
 function redraw(force){if(!cur)return;const[h,after]=cur();if(force||h!==sig){sig=h;const s=inn.scrollTop,m=/^<h2>([\s\S]*?)<\/h2>/.exec(h);$('plate').innerHTML=m[1];inn.innerHTML=h.slice(m[0].length);inn.scrollTop=s;}if(after)after();}
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,v]=b.dataset.a.split(':');ACT[a](v,b);});
 let sure=0;
-const ACT={shut,collect:k=>collect(k),load:k=>load(k),build:k=>build(k),mode:m=>setMode(m),align:()=>align(),endpoint:()=>endpoint(),shoot:()=>shoot(),dose:()=>dose(),stopcmp:()=>stopCmp(),clean:()=>cleanTip(),fuse:v=>fuse(v),cutline:()=>cutLine(),press:()=>press(),grade:v=>grade(+v),end:()=>openEnd(),deliver:v=>deliver(+v),skip:v=>{const i=G.ord.findIndex(o=>o.id===+v);if(i>=0){G.ord[i].at=Date.now()+30e3;sfx('tap');redraw();}},
+const ACT={shut,collect:k=>collect(k),load:k=>load(k),build:k=>build(k),mode:m=>setMode(m),align:()=>align(),endpoint:()=>endpoint(),shoot:()=>shoot(),dose:()=>dose(),stopcmp:()=>stopCmp(),clean:()=>cleanTip(),fuse:v=>fuse(v),cutline:()=>cutLine(),press:()=>press(),grade:v=>grade(+v),end:()=>openEnd(),deliver:v=>deliver(+v),tab:v=>{shipTab=+v;sfx('tap');redraw();},sp:v=>sendDay(+v),spw:()=>sendWeek(),skip:v=>{const i=G.ord.findIndex(o=>o.id===+v);if(i>=0){G.ord[i].at=Date.now()+30e3;sfx('tap');redraw();}},
   auto:k=>{G.b[k].auto^=1;sfx('tap');redraw();},haul:k=>{G.b[k].haul^=1;sfx('tap');redraw();},sell:v=>{const[i,m]=v.split('*'),n=m==='a'?G.inv[i]:Math.min(+m,G.inv[i]);if(n){G.inv[i]-=n;gain(n*val(i));sfx('coin');redraw();}},
   set:k=>{G.set[k]^=1;audioSet();sfx('tap');redraw();},sky:v=>{G.set.sky=+v;sfx('tap');redraw();},claim:claim,go:k=>{shut();goTarget(k);},
   login:()=>login(),logout:()=>logout(),finish:()=>finish(),spd:v=>{G.set.spd=+v;sfx('tap');redraw();save();},
@@ -1272,13 +1319,12 @@ function cutDraw(){
   for(const[a,w]of[[0,14],[24,16],[50,14]]){R(a,8,w,8,'#e67e4a');R(a,8,w,2,'#f8a86a');R(a,15,w,1,'#a8482e');}
   if(b.q&&f<1){const t=performance.now()/1000;for(const[a,z]of OP)for(let j=0;j<3;j++){const x=a+2+j*3;if(wet){R(x,8+((t*9+j*4)%7|0),2,2,'#5ab0e8');}else{const y=(t*26+j*5)%12|0;R(x,y,1,3,'#9a5cf0');}}}
 }
-const PERK={3:'자동 투입 가능',5:'자동 운반 가능'};
 const memoOf=k=>{const D=MODES[k]?MODES[k][G.b[k].mode]:B[k];return`<div class="card"><p class="memo">${T(D.memo)} <a href="${ON_SITE?'/theory/':TH}${D.th}/" target="_blank" rel="noopener">${T('이론 글: {0}',T(D.tt))}</a></p></div>`;};
 function openBr(){open(()=>[`<h2>${ic('bridge')}${T('다리 정비')}</h2><div class="card"><div class="rec flow"><span>${ic('wafer')}${T('웨이퍼 공방')}</span><b>→</b><span>${ic('clean')}${T('세정소')}</span><b>→</b><span>${ic('oxw')}${T('산화로')}</span></div></div><div class="card"><p class="memo">${T('웨이퍼 공방에서 만든 웨이퍼가 강 건너 산화 공정으로 이어진다. 웨이퍼를 나르는 레일도 함께 놓인다.')}</p></div><div class="btns">${G.br.up?`<button class="b" disabled>${T('공사 중')}</button>`:!G.b.workshop.lv?`<button class="b" disabled>${T('{0} 완공 후 정비 가능',T(B.workshop.n))}</button>`:`<button class="b" data-a="build:bridge" ${rich(BR.cost)?'':'disabled'}>${T('정비')} ${ic('coin','s')}${fmt(BR.cost)}</button>`}</div>`],'bear');}
 function openB(k){
   open(()=>{
     const D=B[k],b=G.b[k],i=ORDER.indexOf(k),l=b.lv,out=outOf(k);
-    const rec=lv=>{const p=D.per[tier(Math.max(1,lv))];return`<div class="rec">${D.in?`${ic(ITEM[inI(k)].i)}${T(D.inName||ITEM[D.in[0]].n)} ${inN(k)}<b>→</b>`:''}${ic(ITEM[out].i)}${T(ITEM[out].n)} ${p} <span class="sub">${T('{0}초',(bdur(k)*Math.pow(.92,Math.max(0,lv-1))).toFixed(1).replace('.0',''))}</span></div>`;};
+    const rec=lv=>{const p=D.per[tier(Math.max(1,lv))];return`<div class="rec">${D.in?`${ic(ITEM[inI(k)].i)}${T(D.inName||ITEM[D.in[0]].n)} ${inN(k)}<b>→</b>`:''}${ic(ITEM[out].i)}${T(ITEM[out].n)} ${p} <span class="sub">${T('{0}초',durAt(k,lv).toFixed(1).replace('.0',''))}</span></div>`;};
     const memo=memoOf(k);
     const M=MODES[k],mode=M?`<div class="seg two${Object.keys(M).length>2?' three':''}" style="margin-top:4px">${Object.keys(M).map(m=>`<button class="${b.mode===m?'on':''} ${m[1]==='w'?'wet':''}" data-a="mode:${m}">${ic(M[m].ic)}<span>${T(M[m].n)}<small>${T(b.nx===m?'다음 작업부터':M[m].s)}</small></span></button>`).join('')}</div>`:'';
     if(!l){
@@ -1286,7 +1332,7 @@ function openB(k){
     }
     const n=slots(k),pc=per(k),done=D.in?Math.ceil(b.out/pc):b.out;let sl='';if(D.in)for(let j=0;j<n;j++)sl+=`<i class="${j<b.q?'q':''}"></i>`;else for(let j=0;j<n;j++)sl+=`<i class="${j<done?'o':''}"></i>`;
     const nl=l+1,price=upCost(k,l),t0=tier(l),t1=tier(nl),dia=k==='tower'?` · ${T('지름 {0} mm',DIA[t0])}`:k==='scan'?` · <span style="white-space:nowrap">${WL[t0][0]} ${WL[t0][1]} nm</span>`:'';
-    const gainT=[T('시간 -8%'),k==='quarry'?T('보관 +3'):T('작업 칸 +1'),t1>t0&&D.per[t1]>D.per[t0]?(D.batch?T('한 번에 {0} → {1}장',D.per[t0],D.per[t1]):T('생산량 {0} → {1}',D.per[t0],D.per[t1])):'',t1>t0&&k==='tower'?T('지름 {0} mm',DIA[t1])+' · '+T('잉곳·웨이퍼 값 상승'):'',t1>t0&&k==='scan'?T('광원 {0} {1} nm',WL[t1][0],WL[t1][1])+' · '+T('패턴 웨이퍼 값 상승'):'',nl===3&&D.in?T(PERK[3]):'',nl===5?T(PERK[5]):''].filter(Boolean).join(' · ');
+    const gainT=[T('시간 -8%'),k==='quarry'?T('보관 +3'):T('작업 칸 +1'),t1>t0&&D.per[t1]>D.per[t0]?(D.batch?T('한 번에 {0} → {1}장',D.per[t0],D.per[t1]):T('생산량 {0} → {1}',D.per[t0],D.per[t1])):'',t1>t0&&k==='tower'?T('지름 {0} mm',DIA[t1])+' · '+T('잉곳·웨이퍼 값 상승'):'',t1>t0&&k==='scan'?T('광원 {0} {1} nm',WL[t1][0],WL[t1][1])+' · '+T('패턴 웨이퍼 값 상승'):'',...perks(k,nl)].filter(Boolean).join(' · ');
     const film=k==='furnace'?`<div class="row" style="margin-top:6px"><canvas id="ox" width="30" height="30"></canvas><div class="g">${T('산화막')} <span id="nm"></span> nm<div id="strip" style="background:linear-gradient(90deg,${Array.from({length:60},(_,i)=>`rgb(${oxc(i*300/59)}) ${i/.6}% ${(i+1)/.6}%`)})"><i id="mk"></i></div></div></div><p class="sub" style="margin-top:4px">${T('산화막은 투명하지만 두께마다 빛의 간섭이 달라 색이 바뀐다')}</p>`:'';
     const cut=k==='etch'?`<div class="row" style="margin-top:6px"><canvas id="xs" width="64" height="40"></canvas><div class="g">${T('단면')}<br><span class="sub">${T(b.mode==='ed'?'열린 곳만 수직으로 깎임':'감광막 아래도 깎임(언더컷)')}</span></div></div>`:'';
     const epd=k==='etch'?(b.mode==='ed'?`<div class="card row"><canvas id="ep" width="72" height="36"></canvas><div class="g">${T('종점 검출')}<br><span class="sub">${T('플라즈마 신호가 떨어지면 정지')}</span><button class="b gold" style="margin-top:3px;width:100%" data-a="endpoint" ${b.q?'':'disabled'}>${T('식각 정지')}</button></div></div>`:`<div class="card"><p class="sub">${T('종점 검출은 플라즈마 빛을 보는 방법이라 건식에서만 가능')}</p></div>`):'';
@@ -1309,17 +1355,27 @@ function openB(k){
 <div class="btns">${D.in?`<button class="b teal" data-a="load:${k}" ${b.q>=n||b.nx||G.inv[inI(k)]<inN(k)?'disabled':''}>${T('재료 넣기')}</button>`:''}<button class="b" data-a="collect:${k}" ${b.out?'':'disabled'}>${T('받기')} ${b.out||''}</button></div>${align}${epd}${ie}${plc}${cms}${wmc}${swc}${mvc}${fzc}
 ${l>=3&&D.in?`<div class="card row"><div class="g">${T('자동 투입')}<br><span class="sub">${T('창고에 재료가 있으면 바로 넣음')}</span></div><button class="tog ${b.auto?'on':''}" data-a="auto:${k}" aria-label="${T('자동 투입')}"></button></div>`:''}
 ${l>=5?`<div class="card row"><div class="g">${T('자동 운반')}<br><span class="sub">${T('완성품을 창고로 옮김')}</span></div><button class="tog ${b.haul?'on':''}" data-a="haul:${k}" aria-label="${T('자동 운반')}"></button></div>`:''}
-<div class="card on"><div class="row"><div class="g">${l>=MAXLV?T('증축 완료'):T('증축')+' Lv '+nl}<br><span class="sub">${l>=MAXLV?'':gainT}</span></div></div>${l>=MAXLV?'':`<div class="btns" style="margin-top:6px"><button class="b gold" data-a="build:${k}" ${b.up||!rich(price)?'disabled':''}>${b.up?T('공사 중'):`${ic('coin','s')}${fmt(price)} · ${tm(UPT[l])}`}</button></div>`}</div>${memo}`;
+<div class="card on"><div class="row"><div class="g">${l>=MAXLV?T('증축 완료'):T('증축')+' Lv '+nl}<br><span class="sub">${l>=MAXLV?'':gainT}</span></div></div><div class="perks">${LADDER.filter(p=>p[0]!==3||D.in).map(p=>`<span class="${l>=p[0]?'on':''}">Lv${p[0]} ${T(p[1])}</span>`).join('')}</div>${l>=MAXLV?'':`<div class="btns" style="margin-top:6px"><button class="b gold" data-a="build:${k}" ${b.up||!rich(price)?'disabled':''}>${b.up?T('공사 중'):`${ic('coin','s')}${fmt(price)} · ${tm(UPT[l])}`}</button></div>`}</div>${memo}`;
     return[h,()=>{if(k==='scan')alignDraw();if(k==='etch'){cutDraw();epDraw();}if(k==='imp')impDraw();if(k==='anneal')latDraw();if(k==='depo')trDraw();if(k==='seed')seedDraw();if(k==='plate')plateDraw();if(k==='cmp')cmpDraw();if(k==='burn')burnDraw();if(k==='probe')mapDraw();if(k==='saw')sawDraw();if(k==='bond')bondDraw();if(k==='mold')moldDraw();const p=$('pb'),f=clamp(b.t/dur(k),0,1);if(p)p.style.width=f*100+'%';const o=$('ox');if(o){const v=b.q?oxT(b.mode,f):b.out?OX[b.mode].nm:0;oxDisc(o,oxc(v));$('nm').textContent=Math.round(v);$('mk').style.left=v/3+'%';}}];
   },B[k].who);
 }
 function openBox(){open(()=>{
   const m=cap(),l=G.wh.lv,price=upCost('warehouse',l),made={od:'furnace',ow:'furnace',ed:'etch',ew:'etch',dc:'depo',dp:'depo',da:'depo',wb:'bond',fb:'bond'};for(const k of ORDER)made[B[k].out]=k;
   const rows=`<div class="half">${Object.keys(ITEM).filter(i=>i==='q'||G.b[made[i]].lv||G.inv[i]).map(i=>{const I=ITEM[i],n=G.inv[i],k=Math.min(5,n)||5;return`<div class="card"><div class="row">${ic(I.i)}<div class="g">${T(I.n)}<br><span class="sub"><b>${n}</b>/${m}</span></div></div><button class="b teal" data-a="sell:${i}*5" ${n?'':'disabled'}>${T('{0}개',k)} ${ic('coin')}${fmt(k*val(i))}</button></div>`;}).join('')}</div>`;
-  return[`<h2>${ic('box')}${T('창고')}<em>Lv ${l}</em></h2>${rows}<p class="sub" style="margin-top:8px">${T('납품하면 여기서 파는 값의 약 1.7배')}</p><div class="card on"><div class="row"><div class="g">${l>=MAXLV?T('증축 완료'):T('증축')+' Lv '+(l+1)}<br><span class="sub">${l>=MAXLV?'':T('품목별 보관 +{0}',l>=5?30:10)}</span></div>${l>=MAXLV?'':`<button class="b gold" data-a="build:warehouse" ${G.wh.up||!rich(price)?'disabled':''}>${G.wh.up?T('공사 중'):`${ic('coin','s')}${fmt(price)} · ${tm(UPT[l])}`}</button>`}</div></div>`];});}
-function openShip(){open(()=>{
-  const now=Date.now();return[`<h2>${ic('boat')}${T('납품')}</h2>`+G.ord.map(o=>o.at?`<div class="card row"><div class="g sub" style="text-align:center;padding:14px 0">${T('다음 주문 오는 중')} <span data-t="${o.at}"></span></div></div>`:`<div class="card ${can(o)?'on':''}"><div class="row"><div class="g">${T(SHOPS[o.who])}</div><button class="sub" style="padding:6px" data-a="skip:${o.id}">${T('다른 주문')}</button></div><div class="row" style="flex-wrap:wrap"><div class="g row">${Object.keys(o.it).map(i=>`${ic(ITEM[i].i)}<span class="nums" style="color:${G.inv[i]>=o.it[i]?'#3f7d34':'#b8432f'}">${G.inv[i]}/${o.it[i]}</span>`).join('')}</div><button class="b ${can(o)?'':'grey'}" data-a="deliver:${o.id}" ${can(o)?'':'disabled'}>${ic('coin','s')}${fmt(o.coin)}</button></div></div>`).join('')+`<p class="sub" style="margin-top:8px">${T('납품 {0}회 · 숫자는 가진 수량/필요한 수량',G.del)}</p>`,
-    ()=>sheet.querySelectorAll('[data-t]').forEach(e=>e.textContent=tm((+e.dataset.t-Date.now())/1000))];});}
+  return[`<h2>${ic('box')}${T('창고')}<em>Lv ${l}</em></h2>${rows}<p class="sub" style="margin-top:8px">${T('납품하면 여기서 파는 값의 약 1.7배')}</p><div class="card on"><div class="row"><div class="g">${l>=MAXLV?T('증축 완료'):T('증축')+' Lv '+(l+1)}<br><span class="sub">${l>=MAXLV?'':T('품목별 보관 +{0}',l>=5?30:10)+([4,7,10].includes(l+1)?' · '+T('새 모습'):'')}</span></div>${l>=MAXLV?'':`<button class="b gold" data-a="build:warehouse" ${G.wh.up||!rich(price)?'disabled':''}>${G.wh.up?T('공사 중'):`${ic('coin','s')}${fmt(price)} · ${tm(UPT[l])}`}</button>`}</div></div>`];});}
+let shipTab=0;
+function villageHtml(){return G.ord.map(o=>o.at?`<div class="card row"><div class="g sub" style="text-align:center;padding:14px 0">${T('다음 주문 오는 중')} <span data-t="${o.at}"></span></div></div>`:`<div class="card ${can(o)?'on':''}"><div class="row"><div class="g">${T(SHOPS[o.who])}</div><button class="sub" style="padding:6px" data-a="skip:${o.id}">${T('다른 주문')}</button></div><div class="row" style="flex-wrap:wrap"><div class="g row">${Object.keys(o.it).map(i=>`${ic(ITEM[i].i)}<span class="nums" style="color:${G.inv[i]>=o.it[i]?'#3f7d34':'#b8432f'}">${G.inv[i]}/${o.it[i]}</span>`).join('')}</div><button class="b ${can(o)?'':'grey'}" data-a="deliver:${o.id}" ${can(o)?'':'disabled'}>${ic('coin','s')}${fmt(o.coin)}</button></div></div>`).join('')+`<p class="sub" style="margin-top:8px">${T('납품 {0}회 · 숫자는 가진 수량/필요한 수량',G.del)}</p>`;}
+function clientHtml(){
+  const s=specials();if(!s)return`<div class="card row">${ic('lock')}<div class="g">${T('{0} 완공 후 열림',T(B.workshop.n))}</div></div>`;
+  const next=GOAL.find(n=>G.stamp<n),row=(o,have)=>Object.keys(o.it).map(i=>{const n=have(i);return`${ic(ITEM[i].i)}<span class="nums" style="color:${n>=o.it[i]?'#3f7d34':'#b8432f'}">${n}/${o.it[i]}</span>`;}).join('');
+  const head=(o,n)=>{const C=CLIENTS[o.c];return`<div class="row">${ic(C.ic)}<div class="g">${T(C.n)}<br><span class="sub">${T(C.m)}</span></div><span class="sub">${ic('stamp','s')}+${n}</span></div>`;};
+  const w=s.w,some=Object.keys(w.it).some(i=>G.inv[i]>0&&(w.got[i]||0)<w.it[i]),left=7-((dayNum(Date.now())+3)%7);
+  return`<div class="card"><div class="row">${ic('stamp')}<div class="g">${T('도장 {0}개',G.stamp)}<br><span class="sub">${next?T(monLv()?'{0}개가 되면 기념탑이 커짐':'{0}개가 되면 기념탑이 생김',next):T('기념탑 완성')}</span><div class="meter"><i style="width:${next?Math.min(100,G.stamp/next*100):100}%"></i></div></div></div></div>`
+    +s.d.map(o=>`<div class="card ${canS(o)?'on':''}">${head(o,1)}${o.done?`<p class="sub" style="text-align:center;padding:6px 0">${T('오늘 납품 완료 · 내일 새 주문')}</p>`:`<div class="row" style="flex-wrap:wrap"><div class="g row">${row(o,i=>G.inv[i])}</div><button class="b ${canS(o)?'':'grey'}" data-a="sp:${o.c}" ${canS(o)?'':'disabled'}>${ic('coin','s')}${fmt(o.coin)}</button></div>`}</div>`).join('')
+    +`<p class="sub" style="margin:8px 0 3px">${T('이번 주 큰 주문 · 남은 {0}일',left)}</p><div class="card ${!w.done&&some?'on':''}">${head(w,5)}${w.done?`<p class="sub" style="text-align:center;padding:6px 0">${T('이번 주 완료 · 월요일에 새 주문')}</p>`:`<div class="row" style="flex-wrap:wrap"><div class="g row">${row(w,i=>w.got[i]||0)}</div><button class="b ${some?'teal':'grey'}" data-a="spw" ${some?'':'disabled'}>${T('보내기')}</button></div><p class="sub" style="margin-top:4px">${T('나눠 보낼 수 있음 · 다 채우면 {0}골드',fmt(w.coin))}</p>`}</div>`;
+}
+function openShip(){open(()=>[`<h2>${ic('boat')}${T('납품')}</h2><div class="seg tabs">${['마을 주문','고객사 주문'].map((n,i)=>`<button class="${shipTab===i?'on':''}" data-a="tab:${i}">${T(n)}${i&&spReady()?' ●':''}</button>`).join('')}</div>`+(shipTab?clientHtml():villageHtml()),
+  ()=>sheet.querySelectorAll('[data-t]').forEach(e=>e.textContent=tm((+e.dataset.t-Date.now())/1000))]);}
 function openBook(){open(()=>{const ON=[1,G.br.lv,G.b.furnace.lv,G.b.dev.lv,G.b.imp.lv,G.b.seed.lv,G.b.burn.lv,G.b.saw.lv],WAIT=['','다리 정비 후','산화로 완공 후','현상소 완공 후','애싱소 완공 후','증착소 완공 후','연마소 완공 후','리페어 공방 완공 후'];
   return[`<h2>${ic('book')}${T('8대 공정')}</h2>`+CH.map((h,i)=>`<div class="card row ${ON[i]?'on':''}">${ic(ON[i]?['wafer','oxw','pat','circ','ip','mtl','gdw','fin'][i]:'lock')}<div class="g">${i+1}. ${T(h[0])}<br><span class="sub">${T(h[1])}</span></div><span class="sub">${ON[i]?T((i<7?ON[i+1]:G.delx)?'완료':'진행 중'):T(WAIT[i])}</span></div>`).join('')+(G.delx?`<div class="btns"><button class="b gold" data-a="end">${T('완주 기록')}</button></div>`:`<p class="sub" style="margin-top:8px">${T('앞 공정의 웨이퍼가 다음 공정의 재료가 됨. 마지막은 패키징과 출하')}</p>`)];});}
 function openSet(){if(ON_SITE)acctSdk().catch(()=>{});open(()=>[`<h2>${ic('gear')}${T('설정')}</h2>
@@ -1329,14 +1385,14 @@ function openSet(){if(ON_SITE)acctSdk().catch(()=>{});open(()=>[`<h2>${ic('gear'
 ${acctCard()}${ownerCard()}
 <div class="card row"><div class="g">${T('처음부터')}<br><span class="sub">${acct.user?T('계정에 저장된 마을도 지워짐'):T('이 기기에 저장된 마을이 지워짐')}</span></div><button class="b grey" data-a="reset">${Date.now()-sure<4000?T('한 번 더 누르기'):T('초기화')}</button></div>
 <p class="sub" style="margin-top:8px"><a href="${ON_SITE?'/':'https://semicarve.com'}" ${ON_SITE?'':'target="_blank" rel="noopener"'} style="color:#1f7d80">${T('반도체새김')}</a> · ${T('글꼴 갈무리')}</p>`]);}
-function openAway(){const{sec,log}=REPORT;open(()=>[`<h2>${ic('leaf')}${T('자리를 비운 동안')}</h2><p class="sub">${tm(sec-sec%60)}</p><div class="card">${Object.keys(log.made).filter(i=>log.made[i]).map(i=>`<div class="row">${ic(ITEM[i].i)}<div class="g">${T(ITEM[i].n)}</div><span class="nums">+${log.made[i]}</span></div>`).join('')}${log.up.map(k=>`<div class="row">${ic('hammer')}<div class="g">${T('{0} Lv {1}',T(B[k].n),G.b[k].lv)}</div></div>`).join('')}</div><div class="btns"><button class="b" data-a="shut">${T('확인')}</button></div>`]);}
+function openAway(){const{sec,log}=REPORT;open(()=>[`<h2>${ic('leaf')}${T('자리를 비운 동안')}</h2><p class="sub">${tm(sec-sec%60)}</p><div class="card">${Object.keys(log.made).filter(i=>log.made[i]).map(i=>`<div class="row">${ic(ITEM[i].i)}<div class="g">${T(ITEM[i].n)}</div><span class="nums">+${log.made[i]}</span></div>`).join('')}${log.tip?`<div class="row">${ic('coin')}<div class="g">${T('덤 골드')}</div><span class="nums">+${fmt(log.tip)}</span></div>`:''}${log.up.map(k=>`<div class="row">${ic('hammer')}<div class="g">${T('{0} Lv {1}',T(B[k].n),G.b[k].lv)}</div></div>`).join('')}</div><div class="btns"><button class="b" data-a="shut">${T('확인')}</button></div>`]);}
 
 /* ---------- 상단 표시 ---------- */
 let cshow=G.coin,qk='';
 function hud(){
   $('lv').textContent='Lv '+G.lv;$('lvbar').firstChild.style.width=clamp(G.xp/need(G.lv),0,1)*100+'%';
   const q=quest(),e=$('quest');if(!q){e.style.display='none';}else{const v=Math.min(q.n,q.v()),d=v>=q.n,k=q.id+'/'+v+d;if(k!==qk){qk=k;$('qi').outerHTML=ic(d?'check':ICON[q.go]||'leaf').replace('<i ','<i id="qi" ');$('qt').textContent=q.t+(q.n>1&&!d?` ${v}/${q.n}`:'');$('qs').textContent=d?T('완료 · 눌러서 {0} 받기',fmt(q.r)):T('할 일');e.classList.toggle('done',d);}}
-  $('dShip').textContent=G.ord.filter(can).length||'';$('dBox').textContent=Object.values(G.inv).some(n=>n>=cap())?'!':'';
+  $('dShip').textContent=readyN()||'';$('dBox').textContent=Object.values(G.inv).some(n=>n>=cap())?'!':'';
 }
 function claim(){const q=quest();if(!q)return;if(q.v()>=q.n){G.qd.push(q.id);qk='';gain(q.r);xp(5+G.qd.length*2);sfx('coin');toast(`+${fmt(q.r)}`,'coin');save();}else goTarget(q.go);}
 function goTarget(k){const p=k==='dock'?[boat.st==='in'?120:DOCK.x,DOCK.y]:k==='warehouse'?[WH.x,WH.y-30]:k==='bridge'?[BR.x,BR.y]:k==='bear'?(A.find(a=>a.who==='bear')||{x:96,y:224}):[B[k].x,B[k].y-40];const x=p.x||p[0],y=p.y||p[1];look(x,y);sfx('tap');if(k!=='bear')setTimeout(()=>spark(x,y,10),420);}
@@ -1402,13 +1458,18 @@ cv.addEventListener('wheel',e=>{e.preventDefault();const w=toW(e.clientX,e.clien
 addEventListener('keydown',e=>{if(e.key==='Escape')shut();const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k&&!cur)look(cam.x+DW/S/2+k[0]*60,cam.y+DH/S/2+k[1]*60);});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 addEventListener('pointerdown',()=>audio());addEventListener('pointerup',()=>audio());
+const masks={};
+function solidAt(n,dx,dy){const s=SP[n];let m=masks[n];if(!m){const t=mk(s[2],s[3]),q=t.getContext('2d');q.drawImage(atlas,s[0],s[1],s[2],s[3],0,0,s[2],s[3]);m=masks[n]=q.getImageData(0,0,s[2],s[3]).data;}
+  for(const[a,b]of[[0,0],[-4,0],[4,0],[0,-4],[0,4]]){const px=Math.round(dx+s[4]+a),py=Math.round(dy+s[5]+b);if(px>=0&&py>=0&&px<s[2]&&py<s[3]&&m[(py*s[2]+px)*4+3]>40)return true;}return false;}
 function tap(x,y){
   for(const b of bubbles)if(Math.abs(x-b.x)<19&&y>b.y-40&&y<b.y+5)return b.f();
   let best=null,bd=17;for(const a of[...A,cat]){const d=Math.hypot(x-a.x,y-(a.y-12));if(d<bd){bd=d;best=a;}}if(best)return pet(best);
   const hit=(n,bx,by)=>{const s=SP[n];return x>bx-s[4]&&x<bx-s[4]+s[2]&&y>by-s[5]&&y<by-s[5]+s[3];};
+  if(monLv()&&hit('mon'+monLv(),MON.x,MON.y)&&solidAt('mon'+monLv(),x-MON.x,y-MON.y)){shipTab=1;return openShip();}
   if(hit('boat',boat.x,boat.y)||hit('dock',DOCK.x,DOCK.y))return openShip();
-  for(const k of[...ORDER].reverse())if(hit(bspr(k),B[k].x,B[k].y-(G.b[k].lv||G.b[k].up?0:6)))return openB(k);
-  if(hit('warehouse1',WH.x,WH.y))return openBox();
+  const at=(k)=>k==='warehouse'?['warehouse'+stage(G.wh.lv),WH.x,WH.y]:[bspr(k),B[k].x,B[k].y-(G.b[k].lv||G.b[k].up?0:6)],list=[...ORDER,'warehouse'].map(k=>[k,...at(k)]).sort((p,q)=>q[3]-p[3]),open=k=>k==='warehouse'?openBox():openB(k);
+  for(const[k,n,bx,by]of list)if(hit(n,bx,by)&&solidAt(n,x-bx,y-by))return open(k);
+  for(const[k,n,bx,by]of list)if(hit(n,bx,by)&&y>by-110)return open(k);
   for(const s of WD.signs)if(Math.abs(x-s[0])<24&&y>s[1]-38&&y<s[1]+8)return openBook();
   if(hit('barrier',256,528)||hit('bridge',256,536))return G.br.lv?openBook():openBr();
   if(hit('fountain',236,372)){spark(236,330,22,['#d8f4ff','#ffffff','#a8e0f8']);return sfx('plop');}
@@ -1437,7 +1498,7 @@ function frame(ms){
   if(cam.tx!==null){const k=1-Math.exp(-dt*6);cam.x+=(cam.tx-cam.x)*k;cam.y+=(cam.ty-cam.y)*k;if(Math.abs(cam.tx-cam.x)+Math.abs(cam.ty-cam.y)<.3)cam.tx=null;bound();}
   else if(!ptr.size&&(Math.abs(cam.vx)>2||Math.abs(cam.vy)>2)){cam.x+=cam.vx*dt;cam.y+=cam.vy*dt;const k=Math.exp(-dt*5);cam.vx*=k;cam.vy*=k;bound();}
   if(!started&&!CALM){cam.y=clamp(170+Math.sin(t*.12)*70,0,H-DH/S);bound();}
-  emit+=dt;if(emit>.42){emit=0;const r=G.b.refinery,w=G.b.workshop;if(r.lv){smoke(B.refinery.x-33,B.refinery.y-100);if(r.q)smoke(B.refinery.x+51,B.refinery.y-(tier(r.lv)===2?122:100));}if(w.lv)smoke(B.workshop.x+23,B.workshop.y-100);const f=G.b.furnace;if(f.lv&&f.q){smoke(B.furnace.x+1,B.furnace.y-(tier(f.lv)===2?160:154),1);if(f.mode==='ow')smoke(B.furnace.x+53,B.furnace.y-54);}for(const[k,m,x,y]of[['ash',0,38,130],['etch',0,28,128],['burn',0,80,97],['burn',0,83,99],['anneal',1,24,95],['coat',1,31,97],['dev',1,17,114],['cmp',1,-43,122],['mold',0,37,118],['imp',1,90,102]])if(tier(G.b[k].lv)>=m&&G.b[k].lv&&G.b[k].q)smoke(B[k].x+x,B[k].y-y);if(vis(SHIP[0],SHIP[1],80,110)&&Math.random()<.5)smoke(SHIP[0]-41,SHIP[1]-86);for(const[x,y,w]of[[306,2470,36],[388,2444,22]])if(vis(x,y,50,60)&&Math.random()<.8)smoke(x+(Math.random()-.5)*2*w,y-4+Math.random()*8);if(G.b.wash.q&&Math.random()<.6)smoke(B.wash.x+20+Math.random()*42,B.wash.y-32);if(boat.st==='out'||boat.st==='back')smoke(boat.x+(boat.st==='back'?5:-5),boat.y-52);
+  emit+=dt;if(emit>.42){emit=0;for(const k in SMK){const b=G.b[k];if(!b.lv)continue;const st=stage(b.lv);for(const[x,y,busy,dk]of SMK[k][st-1])if(!busy||b.q)smoke(B[k].x+x,B[k].y-y,dk);}const f=G.b.furnace;if(f.lv&&f.q&&f.mode==='ow'&&stage(f.lv)<3)smoke(B.furnace.x+(stage(f.lv)<2?43:53),B.furnace.y-(stage(f.lv)<2?36:54));if(vis(SHIP[0],SHIP[1],80,110)&&Math.random()<.5)smoke(SHIP[0]-41,SHIP[1]-86);for(const[x,y,w]of[[306,2470,36],[388,2444,22]])if(vis(x,y,50,60)&&Math.random()<.8)smoke(x+(Math.random()-.5)*2*w,y-4+Math.random()*8);if(G.b.wash.q&&Math.random()<.6)smoke(B.wash.x+20+Math.random()*42,B.wash.y-32);if(boat.st==='out'||boat.st==='back')smoke(boat.x+(boat.st==='back'?5:-5),boat.y-52);
     for(const s of STA)if(s[2].startsWith('pink')&&vis(s[0],s[1],20,50)&&Math.random()<.2)leaves(s[0],s[1]-26,1,['#fcd4ce','#e28694']);
     for(let i=0;i<3;i++)add({k:'px',x:236+(i-1)*4,y:324,vx:(i-1)*13+(Math.random()-.5)*4,vy:-16,g:86,life:.95,col:['#d8f4ff','#a8e0f8','#fff'][i],s:1});}
   draw(t,dt);if($('al'))alignDraw();

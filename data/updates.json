@@ -30,7 +30,9 @@
       "폰에서 그림 크게 보기",
       "첫 화면을 여는 속도 개선",
       "폰에서 표의 단어가 중간에 끊기던 문제 수정",
-      "‘숲속의 반도체공장’ 패키징 공정 추가 (다이싱, 본딩, 몰딩, 출하 검사), 8대 공정 완성"
+      "‘숲속의 반도체공장’ 패키징 공정 추가 (다이싱, 본딩, 몰딩, 출하 검사), 8대 공정 완성",
+      "‘숲속의 반도체공장’ 증축 단계별(Lv 1·4·7·10) 새 건물 모습",
+      "‘숲속의 반도체공장’ 레벨 보너스(덤 골드·조수·장인)와 고객사 특별 주문, 도장 기념탑 추가"
     ],
     "en": [
       "Fixed the results screen sliding sideways on phones",
@@ -61,7 +63,9 @@
       "Enlarge diagrams on phones",
       "Faster first load",
       "Fixed words breaking mid-word in tables on phones",
-      "Forest Chip Works: packaging added (dicing, bonding, molding, final test), all eight processes complete"
+      "Forest Chip Works: packaging added (dicing, bonding, molding, final test), all eight processes complete",
+      "Forest Chip Works: new building looks at Lv 1, 4, 7 and 10",
+      "Forest Chip Works: level bonuses (bonus gold, helper, master), special client orders and a stamp monument"
     ]
   },
   {
