@@ -1,6 +1,6 @@
 from kit import *
 import bld, chars, json, sys
-W,H=480,864
+W,H=480,1184   # 864까지는 웨이퍼 제조·산화, 아래는 포토 공정
 s=S(W,H); X,Y=s.X,s.Y
 rng=random.Random(21)
 def cr(pts,n=26):
@@ -30,15 +30,15 @@ def tuft(x,y,k,b=2):
         hh=k+1-abs(i)+rng.choice([0,1])
         for j in range(hh): 
             if 0<=x+i<W and 0<=y-j<H: s.px(x+i,y-j,R['grass'][min(5,b-1+(j*2)//max(1,hh-1)+(1 if i<0 else 0))] if hh>1 else R['grass'][b-1])
-for _ in range(1500):
+for _ in range(2050):
     x,y=rng.randrange(W),rng.randrange(H); c=rng.choice([1,1,4])
     for a,b in rng.choice([((0,0),(0,-1),(2,0),(2,-1),(1,1)),((0,0),(-1,-1),(1,-1)),((0,0),(0,-1),(0,-2),(2,0),(2,-1),(-2,0))]): s.px(x+a,y+b,R['grass'][c])
-for _ in range(330): tuft(rng.randrange(W),rng.randrange(H),rng.choice([1,2,2]))
+for _ in range(450): tuft(rng.randrange(W),rng.randrange(H),rng.choice([1,2,2]))
 # ---------- 길 ----------
 PATHS=[([(232,-10),(232,60),(234,150),(236,240),(236,330),(240,420),(252,500),(256,540)],9),
  ([(92,214),(120,232),(180,246),(236,250)],8),([(300,262),(270,262),(236,258)],8),([(236,372),(170,392),(104,388)],8),
  ([(250,410),(290,440),(326,464)],8),([(245,470),(190,508),(120,522)],8),([(170,512),(182,540),(184,560)],8),
- ([(256,630),(256,700),(250,744),(242,800),(236,870)],9),([(254,722),(312,730),(376,730)],8),([(250,752),(196,784),(124,792)],8),([(244,792),(320,806),(398,800)],7)]
+ ([(256,630),(256,700),(250,744),(246,800),(264,848),(332,884),(394,932),(406,1000),(384,1048),(300,1060),(112,1060)],9),([(254,722),(312,730),(376,730)],8),([(250,752),(196,784),(124,792)],8),([(390,1050),(428,1092)],7)]
 pd=np.full((H,W),1e9)
 for p,w in PATHS: pd=np.minimum(pd,distfield(cr(p),np.full(400,w)))
 pd=pd+(n8-.5)*7+(n5-.5)*3
@@ -108,8 +108,8 @@ def mush(x,y):
 for x,y in [(26,250),(33,256),(450,210),(440,330),(18,470),(300,520),(170,180),(60,650),(420,650)]:
     if free[y,x]: mush(x,y)
 # ---------- 나무 배치 ----------
-SIGNS=[(400,806)]
-foot=[(4,120,178,262),(214,60,254,262),(216,150,384,296),(34,226,162,436),(262,356,404,536),(48,440,172,562),(162,270,310,444),(138,520,230,640),(222,470,322,668),(300,600,472,790),(24,628,206,864),(150,690,322,792),(368,0,416,330)]+[(x-38,y-34,x+38,y+44) for x,y in SIGNS]
+SIGNS=[(430,1096)]
+foot=[(4,120,178,262),(214,60,254,262),(216,150,384,296),(34,226,162,436),(262,356,404,536),(48,440,172,562),(162,270,310,444),(138,520,230,640),(222,470,322,668),(300,600,472,790),(24,628,206,864),(150,690,322,792),(14,870,404,1100),(150,740,232,930),(92,850,232,930),(368,0,416,330)]+[(x-38,y-34,x+38,y+44) for x,y in SIGNS]
 def ok(x,y,r=8):
     if not(-14<x<W+14 and -4<y<H+30): return False
     xi,yi=min(W-1,max(0,int(x))),min(H-1,max(0,int(y)))
@@ -120,26 +120,22 @@ def ok(x,y,r=8):
 KIND=['tree0','tree1','tree2','tree3','tree4','olive0','pine0','pine1','pine2','pine3']
 TR=[]
 def dens(x,y):
-    if y<104: return .95
-    if y>650: return .93
-    e=min(x,W-x); return .95 if e<20 else .55 if e<40 else .12
-for _ in range(9000):
-    x,y=rng.uniform(-10,W+10),rng.uniform(4,H+26)
+    if y>1096: return .93
+    e=min(x,W-x); return .95 if e<22 else .6 if e<44 else .5 if y<872 else .14
+# 이미 있던 마을의 나무 자리는 그대로 두고 새 땅에만 심음
+OLD=json.load(open('layout.json')); TR=[(x,y,k) for x,y,k in OLD['trees'] if y<800 or ok(x,y)]
+for _ in range(6000):
+    x,y=rng.uniform(-10,W+10),rng.uniform(850,H+26)
     if rng.random()>dens(x,y) or not ok(x,y): continue
     sp=25 if dens(x,y)>.9 else 34
     if all(((x-a)/1.0)**2+((y-b)*1.5)**2>sp*sp for a,b,_ in TR): TR.append((x,y,rng.choice(KIND)))
-for x,y,k in [(184,290,'pink0'),(330,318,'pink1'),(200,474,'pink0'),(26,330,'olive0'),(362,340,'tree3'),(198,218,'tree2'),(30,446,'tree1'),(446,392,'pink1')]:
-    TR=[p for p in TR if (p[0]-x)**2+((p[1]-y)*1.4)**2>26**2]; TR.append((x,y,k))
-BU=[]
+TR=[p for p in TR if (p[0]-446)**2+((p[1]-960)*1.4)**2>26**2]+[(446,960,'pink1')]
+BU=[(x,y,k) for x,y,k in OLD['bush'] if y<800 or ok(x,y,6)]; n0=len(BU)
 for _ in range(1500):
-    x,y=rng.uniform(6,W-6),rng.uniform(20,H)
-    if len(BU)>74: break
+    x,y=rng.uniform(6,W-6),rng.uniform(850,H)
+    if len(BU)>n0+22: break
     if not ok(x,y,6): continue
     if all((x-a)**2+((y-b)*1.4)**2>17**2 for a,b,_ in TR+BU): BU.append((x,y,rng.choice(['bush0','bush1','bush2','bush3','bush4','rock0','rock1','stump','fern','fern'])))
-for i in range(12):
-    a=i/12*6.283+.26
-    if abs(math.cos(a))<.42 : continue
-    BU.append((236+math.cos(a)*64,349+math.sin(a)*45,['bush1','bush3','bush4'][i%3]))
 WR=[(150,600,'wrock0'),(166,607,'wrock1'),(318,590,'wrock0'),(402,280,'wrock1'),(60,612,'wrock1'),(424,214,'wrock1'),(372,186,'wrock0'),(424,176,'wrock2'),(376,168,'wrock1')]
 # 그림자 굽기
 def shadow(x,y,rx,ry,f=(.70,.74,.84)):
@@ -178,6 +174,9 @@ for t_ in (1,2,3):
     addb(f'workshop{t_}',bld.workshop(t_),64,115); addb(f'warehouse{t_}',bld.warehouse(t_),54,90)
 fo=bld.tower(1).front; addb('towerfront',fo,60,154)
 for t_ in (1,2,3): addb(f'wash{t_}',bld.wash(t_),66,115); addb(f'furnace{t_}',bld.furnace(t_),74,159)
+for t_ in (1,2,3): addb(f'coat{t_}',bld.coat(t_),82,111); addb(f'scan{t_}',bld.scan(t_),62,171); addb(f'dev{t_}',bld.develop(t_),54,111)
+addb('link',bld.link(),19,41); addb('pond',bld.pond(),27,20)
+for k_ in range(6): SP[f'hw{k_}']=(bld.hwheel(k_),21,22); SP[f'hh{k_}']=(bld.hhub(k_),21,22)
 addb('pole',bld.pole(),10,46); addb('oht1',bld.oht(True),13,6); addb('oht0',bld.oht(False),13,6)
 f=bld.fountain(); addb('fountain',f,48,92)
 addb('dock',bld.dock(),42,46); addb('boat',bld.boat(),42,58); addb('site',bld.site(84,58),46,64); addb('lot',bld.lot(),41,46); add('sign',bld.sign().crop()); add('lamp',bld.lamp().crop())

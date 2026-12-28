@@ -7,6 +7,9 @@ K=dict(
  squirrel=dict(f=(192,112,66),d=(134,70,50),m=(250,220,184),ear='tuft',tail='bushy',ac=(72,156,140)),
  raccoon=dict(f=(170,172,186),d=(92,92,112),m=(246,246,248),ear='round',tail='ring',ac=(70,140,214)),
  hedgehog=dict(f=(240,206,168),d=(176,124,92),m=(255,240,218),ear='quill',tail=None,ac=(232,140,56)),
+ hamster=dict(f=(244,196,128),d=(196,136,80),m=(255,246,230),ear='round',tail=None,ac=(236,168,48)),
+ owl=dict(f=(176,132,96),d=(116,80,66),m=(250,232,200),ear='horn',tail='bird',ac=(120,96,190)),
+ frog=dict(f=(134,196,88),d=(74,138,66),m=(226,240,176),ear='eye',tail=None,ac=(76,168,96)),
  otter=dict(f=(140,100,80),d=(98,68,62),m=(230,206,180),ear='small',tail='otter',ac=(62,88,160)),
 )
 def animal(kind,dr,fr,carry=False):
@@ -29,6 +32,9 @@ def animal(kind,dr,fr,carry=False):
             for i,(a,b,w,h) in enumerate(t):
                 s.flat(s.ell(a+w/2-.5,b+h/2-.5+bob,w/2+.3,h/2+.3),f)
                 r(a,b+bob+(1 if i else 0),w,2,d)
+        elif k['tail']=='bird':
+            t=[(17,24,4,3)] if not side else [(4,24,5,3)]
+            for a,b,w,h in t: r(a,b+bob,w,h,d); r(a,b+bob,w,1,f)
         elif k['tail']=='puff':
             a=19 if not side else 5
             if up: a=11
@@ -62,6 +68,13 @@ def animal(kind,dr,fr,carry=False):
             for j in range(5): r(ex+(j//2 if 0 else (4-j)//2),y-4+j,1+j,1,f if j>1 or e=='tuft' else d)
             if not up: r(ex+2,y-1,1,2,(250,190,170))
         if e=='tuft': r(cx-4,y-6,1,2,d); r(cx+4,y-6,1,2,d)
+    elif e=='horn':   # 올빼미 귀깃
+        for ex,sg in ((cx-6,-1),(cx+3,1)):
+            for j in range(5): r(ex+(j//2 if sg<0 else 1-j//2+0),y-4+j,1+j//1 if j<3 else 3,1,d if j<2 else f)
+    elif e=='eye':    # 개구리: 후드 위로 솟은 눈
+        for ex in (cx-6,cx+2):
+            s.flat(s.ell(ex+1.5,y-1.5,2.9,2.9),f)
+            if not up: s.flat(s.ell(ex+1.5,y-1.5,1.9,1.9),(255,252,240)); r(ex+(1 if not side else 2),y-2,2,2,(48,32,44))
     elif e=='quill':   # 고슴도치: 후드 위로 솟은 가시
         Q=[(-7,3,-9,-1),(-6,0,-7,-4),(-3,-1,-4,-6),(0,-2,0,-7),(3,-1,4,-6),(6,0,7,-4),(7,3,9,-1)]
         for i,(a,b,c1,d1) in enumerate(Q):
@@ -83,8 +96,12 @@ def animal(kind,dr,fr,carry=False):
     else:
         fc=s.rect(cx-5,y+3,10,6)&~(s.rect(cx-5,y+3,1,1)|s.rect(cx+4,y+3,1,1)|s.rect(cx-5,y+8,1,1)|s.rect(cx+4,y+8,1,1)); s.flat(fc,f); s.flat(fc&(s.Y==y+3),d)
         if kind=='raccoon': r(cx-5,y+4,4,3,d); r(cx+1,y+4,4,3,d); r(cx-5,y+7,10,1,m)
-        r(cx-2,y+6,4,3,m); r(cx-1,y+6,2,1,(70,40,50))
-        for ex in (cx-4,cx+2): r(ex,y+4,2,2,(48,32,44)); s.px(ex,y+4,(255,255,255))
+        if kind=='owl':
+            for ex in (cx-5,cx+1): r(ex,y+3,4,4,m)
+            r(cx-1,y+6,2,2,(240,168,56))
+        elif kind=='frog': r(cx-5,y+6,10,3,m); r(cx-3,y+6,6,1,d)
+        else: r(cx-2,y+6,4,3,m); r(cx-1,y+6,2,1,(70,40,50))
+        for ex in (() if kind=='frog' else (cx-4,cx+2)): r(ex,y+4,2,2,(48,32,44)); s.px(ex,y+4,(255,255,255))
         s.px(cx-5,y+7,(250,160,150)); s.px(cx+4,y+7,(250,160,150)); s.px(cx-4,y+7,(250,170,158)); s.px(cx+3,y+7,(250,170,158))
     if carry and not up:
         ox=cx-5 if not side else cx+2
@@ -117,6 +134,23 @@ def icon(n):
         s.put(q,C,np.where(np.abs(v+3)<2.2,3.4,np.where(np.abs(v-5)<1.2,2.7,1.7-v*.05))); s.put(q&(d>8.2),C,np.where(s.X+s.Y<22,4,.6)); s.edge(q); s.flat(s.rect(11,20,2,2),OUT)
         if n=='clean':
             p=s.poly([(17,9),(21,15),(20,19),(17,20),(14,19),(13,15)]); s.put(p,'blue',4.4-(s.X-14)*.3); s.edge(p); s.px(15,15,(255,255,255)); s.px(15,16,(255,255,255))
+    elif n in('resist','latent','pat'):
+        C={'resist':[(150,58,46),(196,88,56),(230,126,74),(248,168,106),(255,222,176)],'latent':[(120,56,84),(166,82,106),(204,118,126),(230,158,150),(255,214,206)],'pat':[(44,44,112),(66,64,158),(94,92,200),(136,138,232),(210,214,255)]}[n]
+        d=np.hypot(s.X-11.5,s.Y-11.5); q=d<=9.4; v=(s.X-11.5)*.7+(s.Y-11.5)
+        s.put(q,C,np.where(np.abs(v+3)<2.2,3.2,np.where(np.abs(v-5)<1.2,2.6,1.7-v*.05)))
+        if n!='resist':
+            X,Y=s.X-3,s.Y-3; g=((X%6==0)|(Y%6==0)); 
+            if n=='latent': s.put(q&g,C,3.6)
+            else:
+                s.a[q&g,:3]=(236,140,84); inn=q&~g&(((X%6)%2==0)&(Y%6>1)&(Y%6<5)); s.a[inn,:3]=(240,156,96)
+        s.put(q&(d>8.2),C,np.where(s.X+s.Y<22,4,.6)); s.edge(q); s.flat(s.rect(11,20,2,2),OUT)
+    elif n=='prdrop':
+        q=s.rect(6,9,12,12); t=np.interp((s.X-6)/12,[0,.2,.6,1],[2.2,3.6,2,.8]); s.put(q,'amber',t-1.0); s.edge(q); q=s.rect(9,4,6,5); s.put(q,'amber',2-(s.X-9)*.3); s.edge(q); q=s.rect(8,1,8,4); s.put(q,'slate',4-(s.X-8)*.3); s.edge(q)
+        s.flat(s.rect(8,12,8,6),(255,250,232)); p=s.poly([(12,12),(14,15),(13,17),(11,17),(10,15)]); s.flat(p,(222,116,60)); s.px(7,10,(255,240,190)); s.px(7,11,(255,240,190))
+    elif n=='mask':
+        q=s.rect(3,3,18,18); s.put(q,'steel',np.where((s.X==3)|(s.Y==3),6,np.where((s.X==20)|(s.Y==20),2.4,4.4))); s.edge(q); i=s.rect(6,6,12,12); s.flat(i,(206,232,240)); K=(46,40,72)
+        for a,b,w,h in ((7,7,10,2),(7,11,4,1),(13,11,4,1),(7,14,2,3),(11,13,2,4),(15,14,2,3)): s.flat(s.rect(a,b,w,h),K)
+        s.px(4,4,(255,255,255)); s.px(4,19,(200,60,70)); s.px(19,4,(200,60,70))
     elif n=='bridge':
         d=s.rect(1,11,22,5); s.put(d,'wood',np.where(s.X%4==0,2,4.2)); s.edge(d)
         for x in (2,10,18): q=s.rect(x,6,4,14); s.put(q,'wood',np.where(s.X==x,5,3)); s.edge(q)
@@ -149,13 +183,13 @@ def icon(n):
     elif n=='check':
         q=s.line([(5,12),(10,17),(19,6)],4); s.put(q,'gold',5); s.edge(q)
     return s
-ICONS=['clean','oxd','oxw','bridge','o2','steam','quartz','poly','ingot','wafer','coin','leaf','boat','box','hammer','gear','book','heart','lock','check']
+ICONS=['resist','latent','pat','prdrop','mask','clean','oxd','oxw','bridge','o2','steam','quartz','poly','ingot','wafer','coin','leaf','boat','box','hammer','gear','book','heart','lock','check']
 if __name__=='__main__':
-    sh=Image.new("RGBA",(320,330),(112,178,74,255))
+    sh=Image.new("RGBA",(320,440),(112,178,74,255))
     for j,k in enumerate(K):
         x=2
         for dr in 'dsu':
             for fr in range(3): sh.alpha_composite(animal(k,dr,fr).img(),(x,j*36)); x+=26
         sh.alpha_composite(animal(k,'d',0,True).img(),(x,j*36)); sh.alpha_composite(animal(k,'s',1,True).img(),(x+28,j*36))
-    for i,n in enumerate(ICONS): sh.alpha_composite(icon(n).img(),(4+(i%10)*28,256+(i//10)*28))
-    sh.convert('RGB').resize((320*4,330*4),0).save('t3.png')
+    for i,n in enumerate(ICONS): sh.alpha_composite(icon(n).img(),(4+(i%10)*28,366+(i//10)*28))
+    sh.convert('RGB').resize((320*4,440*4),0).save('t3.png')

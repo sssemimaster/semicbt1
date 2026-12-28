@@ -287,6 +287,110 @@ def oht(full=True):
         for yy in (21,23,25): s.flat(s.rect(9,yy,8,1),(214,226,240))
         h=s.rect(10,14,6,2); s.put(h,'steel',3)
     return s
+def yellow(s,x,y,w,h,bars=0):
+    """포토 구역의 노란 창"""
+    f=s.rect(x-3,y-3,w+6,h+6)&~(s.rect(x-3,y-3,1,1)|s.rect(x+w+2,y-3,1,1)); s.put(f,'slate',np.where((s.X<x)|(s.Y<y),4.6,2.4)); s.edge(f)
+    q=s.rect(x,y,w,h); s.put(q,'amber',4.2-(s.Y-y)/h*1.7-(s.X-x)/w*.5,glow=True); s.put(q&(((s.X-x)+(s.Y-y))%26<4)&(s.Y<y+h*.6),'amber',5)
+    for k in range(1,bars+1): bx=x+w*k//(bars+1); s.put(s.rect(bx,y,1,h),'slate',2.6)
+    sl=s.rect(x-4,y+h+3,w+8,2); s.put(sl,'cream',np.where(s.Y==y+h+3,5,2.6)); s.edge(sl)
+def slab(s,pts,seed=1,lit=3.9): r=roof(s,pts,'slate',seed=seed,lit=lit,fall=1.6); s.edge(r); return r
+def coat(tier=1):
+    """도포소: 쳇바퀴가 돌리는 스핀 코터"""
+    s=S(136,124); B=112
+    if tier>=2:
+        chimney(s,104,22,9,26)
+    m=wall(s,44,66,76,44,'plaster',5); s.edge(m); q=wall(s,44,100,76,10,'grey',6); s.edge(q)
+    for bx in (44,60,116): beam(s,bx,66,4,34,'slate',2.6,seed=bx)
+    slab(s,[(34,70),(47,34),(117,34),(130,70)],seed=4)
+    rd=s.rect(46,31,72,4); s.put(rd,'slate',np.where(s.Y<33,5.4,3.4)); s.edge(rd)
+    ev=s.rect(33,69,98,3); s.put(ev,'wood',np.where(s.Y==69,4.8,2.4)); s.edge(ev); s.shade(s.rect(44,73,76,3),(.62,.58,.72))
+    # 반입구 지붕창 (레일에서 내려오는 곳)
+    h=s.rect(72,38,20,14); s.put(h,'wood',np.where(s.X<74,5,3.2)); s.edge(h); h=s.rect(75,41,14,11); s.put(h,'amber',4.6-(s.Y-41)*.2,glow=True); hp=s.poly([(69,39),(82,28),(95,39)]); s.put(hp,'slate',np.where(s.X<82,4.8,2.6)); s.edge(hp)
+    door(s,48,83,12,20,'wood')
+    yellow(s,70,78,44,20,0); s.win=(70,78,44,20)
+    # 쳇바퀴 받침
+    for x in (8,32): q=s.poly([(x,111),(20,92),(x+4,111)]); s.put(q,'wood',np.where(s.X<20,4,2.4)); s.edge(q)
+    pipe(s,[(36,96),(46,96)],2)
+    if tier>=2:
+        for i,x in enumerate((121,128)): 
+            q=s.rect(x,98-(i*0),7,12); s.put(q,'amber',np.interp((s.X-x)/7,[0,.3,1],[1.4,2.6,.4])); s.edge(q); q=s.rect(x+2,94,3,4); s.put(q,'slate',4); s.edge(q); s.flat(s.rect(x+1,102,5,4),(255,248,228))
+        flowers(s,72,103,18,4); flowers(s,94,103,18,5)
+    if tier>=3:
+        ivy(s,46,86,4,13,3); ivy(s,118,90,4,10,5)
+        for fx in (50,112): s.put(s.rect(fx,22,1,10),'wood',2); f=s.poly([(fx+1,22),(fx+9,25),(fx+1,28)]); s.put(f,'amber',3.4); s.edge(f)
+        q=s.rect(46,60,72,2); s.put(q,'gold',4.6)
+    base_tufts(s,4,42,B-1,2); base_tufts(s,62,134,B-1,3); return s
+def hwheel(k):
+    s=S(44,46); cx,cy=21,22; d=np.hypot(s.X-cx,s.Y-cy); a0=k/6*math.pi/5
+    q=(d<=20)&(d>=16); s.put(q,'wood',3.6-(s.X-cx)*.04-(s.Y-cy)*.05); s.edge(q)
+    for i in range(10):
+        a=a0+i*math.pi/5; x,y=cx+math.cos(a)*18,cy+math.sin(a)*18; s.put(s.ell(x,y,1.8,1.8),'wood',1.4)
+    return s
+def hhub(k):
+    s=S(44,46); cx,cy=21,22; a0=k/6*math.pi/5
+    for i in range(5):
+        a=a0*1+i*2*math.pi/5; s.put(s.line([(cx,cy),(cx+math.cos(a)*16,cy+math.sin(a)*16)],1),'wood',4.4)
+    h=s.ell(cx,cy,3,3); s.put(h,'steel',4); s.edge(h); return s
+def scan(tier=1):
+    """노광탑: 위에서 아래로 광원, 마스크, 렌즈, 웨이퍼 스테이지"""
+    s=S(130,186); B=172; cx=62
+    if tier>=3:   # 레이저실
+        m=wall(s,92,128,32,42,'grey',8); s.edge(m); slab(s,[(88,132),(94,112),(124,112),(129,132)],seed=7); q=s.rect(98,138,20,14); s.put(q,'violet',3.6-(s.Y-138)*.12,glow=True); s.edge(q)
+        for k in range(100,117,4): s.put(s.rect(k,138,1,14),'slate',2)
+    if tier>=2:
+        for sg,x in ((-1,18),(1,92)):
+            q=s.poly([(x,170),(x+(14 if sg<0 else 0),108),(x+14 if sg<0 else x+4,108),(x+14,170)]) if sg<0 else s.poly([(x,170),(x,108),(x+5,108),(x+14,170)])
+            if tier>=3 and sg>0: continue
+            s.put(q,'stone',4.4-(s.X-x)/14*1.6-((s.Y-108)%7==6)*1.4); s.edge(q)
+    # 아래 석탑
+    x0,x1=cx-31,cx+31; m=wall(s,x0,100,62,70,'stone',4); s.edge(m); u=(s.X-x0)/62; f=np.interp(u,[0,.2,.5,1],[.9,1.05,1,.72]); s.a[m,:3]=np.clip(s.a[m,:3]*f[m][:,None],0,255).astype(np.uint8)
+    q=wall(s,x0-3,160,68,10,'grey',5); s.edge(q)
+    # 위 원통
+    y0=58; m=wall(s,cx-26,y0,52,44,'plank',6); s.edge(m); s.a[m,:3]=np.clip(s.a[m,:3]*np.interp((s.X-cx+26)/52,[0,.2,.5,1],[.9,1.08,1,.7])[m][:,None],0,255).astype(np.uint8)
+    for yy,w in ((98,68),(56,58)): q=s.rect(cx-w//2,yy,w,5); s.put(q,'cream' if yy>60 else 'gold',np.where(s.Y==yy,5.4,3.4)-(s.X-cx)/w*1.4); s.edge(q)
+    # 관측 돔
+    R0=28; d=s.ell(cx-.5,56,R0,30)&(s.Y<=56); t=np.interp((s.X-cx+R0)/(2*R0),[0,.14,.34,.65,1],[2.4,4.4,5.2,2.8,1.2])-(s.Y-26)/30*.4
+    for k in (-.72,-.36,.62,.9): 
+        rx=np.abs((s.X-cx+.5)-k*R0*np.sqrt(np.clip(1-((s.Y-56)/30.0)**2,0,1)))<.8; t=np.where(rx,t-1.4,t)
+    s.put(d,'slate',np.clip(t,0,6)); s.edge(d)
+    sl=s.poly([(cx-5,55),(cx-6,34),(cx+2,25),(cx+9,34),(cx+8,55)])&d; s.put(sl,'amber',4.6-(s.Y-25)/30*1.4,glow=True); s.edge(sl&d)
+    # 광원 통
+    q=s.poly([(cx-3,46),(cx+5,46),(cx+26,18),(cx+17,12)]); s.put(q,'steel',4.8-((s.X-cx)*.6+(s.Y-30)*.8)*.09); s.edge(q); q=s.poly([(cx+14,16),(cx+19,8),(cx+31,16),(cx+26,23)]); s.put(q,'gold',4.4-((s.X-cx-14)*.1)); s.edge(q)
+    # 세로 창
+    yellow(s,cx-16,70,32,80); s.win=(cx-16,70,32,80)
+    if tier>=2: flowers(s,x0+2,164,12,3); flowers(s,x1-14,164,12,4)
+    if tier>=3: ivy(s,x0+3,134,5,24,4); ivy(s,x1-3,146,4,14,8)
+    base_tufts(s,(14 if tier>1 else x0-6),cx+(0),B-1,3); base_tufts(s,cx,126 if tier>=3 else x1+12,B-1,6); return s
+def develop(tier=1):
+    """현상소: 현상액 분사, 열판, 현상액 탱크"""
+    s=S(136,124); B=112
+    if tier>=2: chimney(s,30,22,9,26)
+    m=wall(s,16,66,76,44,'plaster',9); s.edge(m); q=wall(s,16,100,76,10,'grey',10); s.edge(q)
+    for bx in (16,72,88): beam(s,bx,66,4,34,'slate',2.6,seed=bx)
+    slab(s,[(6,70),(19,34),(89,34),(102,70)],seed=8)
+    rd=s.rect(18,31,72,4); s.put(rd,'slate',np.where(s.Y<33,5.4,3.4)); s.edge(rd)
+    ev=s.rect(5,69,98,3); s.put(ev,'wood',np.where(s.Y==69,4.8,2.4)); s.edge(ev); s.shade(s.rect(16,73,76,3),(.62,.58,.72))
+    # 무늬 웨이퍼 간판
+    g1=s.poly([(40,60),(40,50),(54,34),(68,50),(68,60)]); s.put(g1,'cream',4.6-(s.X-40)/28*1.2); s.edge(g1); rl=s.line([(37,52),(54,32),(71,52)],3); s.put(rl,'slate',np.where(s.X<54,5,2.6)); s.edge(rl)
+    q=s.ell(54,51,7,7); s.put(q,'blue',3.2-(s.X-54)*.12); s.a[q&(((s.X-54)%4==0)|((s.Y-51)%4==0)),:3]=(240,150,90); s.edge(q)
+    door(s,76,83,12,20,'wood')
+    yellow(s,22,78,44,20,0); s.win=(22,78,44,20)
+    cyl(s,104,72,20,36,'copper',4,bands=(80,100)); q=s.rect(110,64,8,5); s.put(q,'steel',4); s.edge(q); pipe(s,[(114,64),(114,58),(100,58),(100,76),(93,76)],2)
+    p=s.poly([(114,84),(118,90),(117,93),(114,95),(111,93),(110,90)]); s.put(p,'leaf',4.8-(s.X-110)*.2); s.edge(p)
+    if tier>=2: flowers(s,24,103,18,6); flowers(s,46,103,18,7)
+    if tier>=3:
+        ivy(s,18,86,4,13,6); ivy(s,90,90,4,10,2)
+        for fx in (24,86): s.put(s.rect(fx,22,1,10),'wood',2); f=s.poly([(fx+1,22),(fx+9,25),(fx+1,28)]); s.put(f,'leaf',4.6); s.edge(f)
+        q=s.rect(18,60,20,2)|s.rect(70,60,20,2); s.put(q,'gold',4.6)
+    base_tufts(s,10,74,B-1,4); base_tufts(s,90,130,B-1,5); return s
+def link():
+    """건물 사이 노란 복도"""
+    s=S(40,48); m=wall(s,2,16,34,26,'plaster',3); s.edge(m); q=wall(s,2,36,34,6,'grey',4); s.edge(q); rf=roof(s,[(0,18),(0,8),(38,8),(38,18)],'slate',seed=2,lit=4); s.edge(rf); yellow(s,8,23,22,8); return s
+def pond():
+    s=S(56,30); q=s.ell(27.5,15,26,13); s.put(q,'stone',4.4-((s.Y-15)/13)*1.2-((np.arctan2((s.Y-15)/13,(s.X-27)/26)*5)%1<.16)*2.2); s.edge(q)
+    w=s.ell(27.5,15.5,21.5,9.4); v=noise(56,30,7,3); s.put(w,[(34,88,164),(54,140,210),(78,170,226),(172,226,248)],np.where(v>.66,2,1)); s.put(w&(s.Y<9),[(34,88,164)],0)
+    for x,y in ((20,16),(33,12),(37,18)): l=s.ell(x,y,4.5,2.6); s.put(l,'leaf',3.6-(s.X-x)*.2); s.edge(l,R['leaf'][0])
+    s.flat(s.rect(32,8,3,3),R['pink'][5]); s.px(33,9,R['gold'][4]); return s
 def warehouse(tier=1):
     s=S(110,100); B=90
     m=wall(s,14,50,80,38,'plank',4); s.edge(m); q=wall(s,14,82,80,6,'grey',3); s.edge(q)
@@ -364,7 +468,7 @@ if __name__=='__main__':
         if getattr(s,'front',None) is not None: 
             q=S(s.w,s.h); q.blit(s,0,0); q.blit(s.front,0,0); return q
         return s
-    L=[wash(1),wash(2),wash(3),furnace(1),furnace(2),furnace(3),pole(),oht(),oht(False)]
+    L=[coat(1),coat(3),scan(1),scan(2),scan(3),develop(1),develop(3),link(),pond(),hwheel(0),hhub(0)]
     for s in L:
         s=F(s).crop()
         if x+s.w>466: x=4;y+=rowh+4;rowh=0
