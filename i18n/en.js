@@ -9857,7 +9857,7 @@ Object.assign(window.I18N_EN, {
   "미니게임": "Mini games",
   "공부 사이 잠깐 쉬어 가는 게임": "Short games for a study break",
   "90초 파괴 점수 랭킹": "90-second smash score ranking",
-  "얼룩 씻어 내기와 칩 도감 12종": "Wash off the grime and collect 12 chips",
+  "얼룩 씻어 내기와 칩·팹 부품 도감 20종": "Wash off the grime and collect 20 chips and fab parts",
   "공장 부수기 · 웨이퍼 세정": "Fab Smash · Wafer Wash",
   "공장 부수기 · 웨이퍼 세정 ›": "Fab Smash · Wafer Wash ›",
   "웨이퍼 세정": "Wafer Wash",
