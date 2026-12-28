@@ -20551,7 +20551,7 @@ Object.assign(window.I18N_EN, {
   "웨이퍼 세정": "Wafer Wash",
   "게임 4종 ›": "4 games ›",
   "웨이퍼 썰기": "Wafer Slice",
-  "손가락으로 긋는 스트레스 해소": "Swipe away stress",
+  "톡톡 눌러 써는 스트레스 해소": "Tap to slice away stress",
   "DRAM 속으로": "Inside DRAM",
   "노트북에서 실리콘 원자까지 확대": "Zoom from a laptop down to silicon atoms"
 });

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>웨이퍼 썰기 | 반도체새김</title>
-<meta name="description" content="손가락으로 그어 웨이퍼를 시원하게 써는 스트레스 해소 미니 게임">
+<meta name="description" content="날아오는 웨이퍼를 톡톡 눌러 써는 스트레스 해소 미니 게임">
 <link rel="canonical" href="https://semicarve.com/game/slice/">
 <link rel="icon" href="/favicon.ico">
-<meta name="claude:search" content="반도체새김의 스트레스 해소용 모바일 미니 게임. 손가락으로 그어 실리콘 웨이퍼를 조각낸다. 실패 없음, 60초 또는 무한.">
+<meta name="claude:search" content="반도체새김의 스트레스 해소용 모바일 미니 게임. 멀리서 날아오는 실리콘 웨이퍼를 눌러서 조각낸다. 실패 없음, 60초 또는 무한.">
 <meta name="theme-color" content="#0b1124">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -64,10 +64,10 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 <div class="sheet" id="start">
   <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="url(#bg)" stroke-width="2"/><path d="M7 20h5v-8h8v8h5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <h1>웨이퍼 썰기</h1>
-  <p>손가락으로 그어 웨이퍼를 마음껏 조각내기. 실패 없음</p>
+  <p>날아오는 웨이퍼를 톡톡 눌러 마음껏 조각내기. 실패 없음</p>
   <button class="btn" id="go">60초 썰기</button>
   <button class="btn ghost" id="free">그냥 계속 썰기</button>
-  <p class="hint">시작 전에도 뒤의 웨이퍼 썰기 가능</p>
+  <p class="hint">시작 전에도 뒤의 웨이퍼 누르기 가능</p>
   <a href="https://semicarve.com" target="_blank" rel="noopener">반도체새김 둘러보기</a>
 </div>
 <div class="sheet hide" id="result">
@@ -96,9 +96,9 @@ const L=(ko,en)=>LANG==='en'?en:ko;
 const $=id=>document.getElementById(id);
 if(LANG==='en'){
   const D={'반도체새김':'SemiSaegim','끝내기':'Finish','소리 켜고 끄기':'Sound on or off','썬 횟수':'Cuts','남은 시간':'Time left','웨이퍼 썰기':'Wafer Slice',
-  '손가락으로 그어 웨이퍼를 마음껏 조각내기. 실패 없음':'Swipe to cut wafers to pieces. No way to fail','60초 썰기':'Slice for 60 seconds','그냥 계속 썰기':'Just keep slicing','시작 전에도 뒤의 웨이퍼 썰기 가능':'You can slice the wafers behind even now','반도체새김 둘러보기':'Visit SemiSaegim','한 번 더':'Again','처음으로':'Back'};
+  '날아오는 웨이퍼를 톡톡 눌러 마음껏 조각내기. 실패 없음':'Tap the incoming wafers to slice them up. No way to fail','60초 썰기':'Slice for 60 seconds','그냥 계속 썰기':'Just keep slicing','시작 전에도 뒤의 웨이퍼 누르기 가능':'You can tap the wafers behind even now','반도체새김 둘러보기':'Visit SemiSaegim','한 번 더':'Again','처음으로':'Back'};
   document.documentElement.lang='en';document.title='Wafer Slice | SemiSaegim';
-  document.querySelector('meta[name="description"]').content='A stress relief mini game: swipe to slice silicon wafers to pieces';
+  document.querySelector('meta[name="description"]').content='A stress relief mini game: tap incoming silicon wafers to slice them';
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   for(let n;(n=w.nextNode());){const k=n.nodeValue.trim();if(D[k])n.nodeValue=n.nodeValue.replace(k,D[k]);}
   for(const e of document.querySelectorAll('[aria-label]'))e.setAttribute('aria-label',D[e.getAttribute('aria-label')]||'');
@@ -113,15 +113,19 @@ const FACTS=[
 /* ───── 화면 ───── */
 const cv=$('c'),g=cv.getContext('2d');
 let W=0,H=0,DPR=1,U=1,bg=null,low=false;
+const VPY=.4;   /* 웨이퍼가 날아오는 먼 점의 높이 */
+const dust=Array.from({length:26},()=>({a:Math.random()*6.283,r:.25+Math.random()*.9,d:Math.random()*9}));
 function resize(){
   W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,low?1.35:2);
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);U=Math.min(W,H*.62)/390;
   bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;
   const b=bg.getContext('2d');b.scale(DPR,DPR);
   const gr=b.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#111a38');gr.addColorStop(1,'#080d1d');b.fillStyle=gr;b.fillRect(0,0,W,H);
-  b.strokeStyle='rgba(148,163,230,.07)';b.lineWidth=1;
-  for(let x=(W/2)%40;x<W;x+=40){b.beginPath();b.moveTo(x,0);b.lineTo(x,H);b.stroke();}
-  for(let y=0;y<H;y+=40){b.beginPath();b.moveTo(0,y);b.lineTo(W,y);b.stroke();}
+  const vx=W/2,vy=H*VPY;
+  b.strokeStyle='rgba(148,163,230,.085)';b.lineWidth=1;
+  for(let i=0;i<20;i++){const a=i/20*Math.PI*2+.08,R=Math.hypot(W,H);b.beginPath();b.moveTo(vx+Math.cos(a)*14,vy+Math.sin(a)*14);b.lineTo(vx+Math.cos(a)*R,vy+Math.sin(a)*R);b.stroke();}
+  for(const d of[0,.55,1.4,3,6.5,14]){const q=1/(1+d),w=W*1.5*q,h=H*1.15*q;b.strokeRect(vx-w/2,vy-h/2,w,h);}
+  const far=b.createRadialGradient(vx,vy,0,vx,vy,Math.min(W,H)*.42);far.addColorStop(0,'rgba(6,9,20,.92)');far.addColorStop(1,'rgba(6,9,20,0)');b.fillStyle=far;b.fillRect(0,0,W,H);
 }
 addEventListener('resize',resize);resize();
 
@@ -189,9 +193,9 @@ function makePiece(kind,poly,s,x,y,ang){
   path(0,0);q.save();q.clip();
   q.drawImage(sprites[kind],(-SP/2-c[0]-x0)*k+pad,(-SP/2-c[1]-y0)*k+pad,SP*k,SP*k);q.restore();
   path(0,0);q.strokeStyle='rgba(255,255,255,.75)';q.lineWidth=1.3*DPR;q.stroke();
-  return {kind,poly,loc,c,s,img,w:img.width/DPR,h:img.height/DPR,ox:(x0*k-pad)/DPR,oy:(y0*k-pad)/DPR,x,y,a:ang,vx:0,vy:0,va:0,rad:rad*s,ar:area(poly)*s*s,lock:0,age:0,whole:false,grav:1,big:0,hover:false,edge:null,et:0};
+  return {kind,poly,loc,c,s,img,w:img.width/DPR,h:img.height/DPR,ox:(x0*k-pad)/DPR,oy:(y0*k-pad)/DPR,x,y,a:ang,vx:0,vy:0,va:0,rad:rad*s,ar:area(poly)*s*s,lock:0,age:0,whole:false,grav:1,big:0,hover:false,edge:null,et:0,k:1,fly:null,stay:0};
 }
-const world=p=>{const co=Math.cos(p.a),si=Math.sin(p.a);return p.loc.map(q=>[p.x+(q[0]*co-q[1]*si)*p.s,p.y+(q[0]*si+q[1]*co)*p.s]);};
+const world=p=>{const co=Math.cos(p.a),si=Math.sin(p.a);const s=p.s*p.k;return p.loc.map(q=>[p.x+(q[0]*co-q[1]*si)*s,p.y+(q[0]*si+q[1]*co)*s]);};
 function inside(pts,x,y){let sign=0;for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],c=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(c){const s=c>0?1:-1;if(sign&&s!==sign)return false;sign=s;}}return true;}
 function segHit(pts,x0,y0,x1,y1){
   if(inside(pts,x1,y1))return [x1,y1];
@@ -209,32 +213,34 @@ let pieces=[],bits=[],flashes=[],texts=[];
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const waferKind=()=>(Math.random()*FOUP)|0;
 const say=(s,y,size,dur)=>{texts=texts.filter(t=>t.s!==s);texts.push({s,y:Math.max(H*(y||.3),($('top').offsetHeight||100)+104),size:size||20,t:0,dur:dur||1.1});};
-/* 화면 아래에서 던져 올림. apex: 가장 높이 올라갈 위치(화면 비율) */
-function toss(r,apex,kind,grav){
-  const x=rnd(W*.22,W*.78),y=H+r*.8,G=H*.95*grav;
-  const p=makePiece(kind,kind===FOUP?BOXP:DISC,r/R0,x,y,rnd(-.35,.35));
-  p.vy=-Math.sqrt(2*G*(y-H*apex));p.vx=(W/2-x)*rnd(.05,.4)+rnd(-25,25);p.va=rnd(-1.1,1.1);p.grav=grav;p.whole=true;
+/* 먼 점에서 화면 앞으로 날아와 잠시 떠 있다가 떨어짐 */
+const FAR=7;
+function place(p){const f=p.fly,u=Math.min(1,f.t/f.dur),q=1/(1+FAR*Math.pow(1-u,1.6));p.k=q;p.x=W/2+(f.tx-W/2)*q;p.y=H*VPY+(f.ty-H*VPY)*q;return u;}
+function toss(r,kind,dur,stay,tx,ty){
+  if(tx===undefined){const m=Math.min(r*.75,W*.3);
+    for(let i=0;i<6;i++){tx=rnd(m,W-m);ty=rnd(H*.3,H*.74);if(!pieces.some(o=>o.whole&&Math.hypot((o.fly?o.fly.tx:o.x)-tx,(o.fly?o.fly.ty:o.y)-ty)<r*1.5))break;}}
+  const p=makePiece(kind,kind===FOUP?BOXP:DISC,r/R0,tx,ty,rnd(-.6,.6));
+  p.va=rnd(-.9,.9);p.grav=.42;p.whole=true;p.fly={t:0,dur,tx,ty};p.stay=stay;place(p);
   pieces.push(p);return p;
 }
 function tossBig(){
-  const p=toss(150*U,.42,1+((Math.random()*(FOUP-1))|0),.34);p.big=++groupSeq;groups[p.big]={n:0,need:6};p.va*=.4;snd('big',p.x);
+  const p=toss(150*U,1+((Math.random()*(FOUP-1))|0),1.6,2.6,W/2+rnd(-25,25)*U,H*.52);p.big=++groupSeq;groups[p.big]={n:0,need:6};p.va*=.4;snd('big',p.x);
   if(!tipped){tipped=true;say(L('큰 웨이퍼는 계속 썰면 완전 분쇄','Keep cutting the big one to shatter it'),.26,15,2);}
 }
 function spawn(){
   wave++;
-  if(wave%5===0){tossBig();return 3.8;}
-  if(wave%7===3){const p=toss(92*U,.36,FOUP,.5);p.va*=.3;snd('toss',p.x);say(L('FOUP을 베면 웨이퍼가 쏟아짐','Cut the FOUP to spill its wafers'),.17,15,1.6);return 2.6;}
+  if(wave%5===0){tossBig();return 4.4;}
+  if(wave%7===3){const p=toss(92*U,FOUP,1.3,1.8);p.va*=.3;snd('toss',p.x);say(L('FOUP을 베면 웨이퍼가 쏟아짐','Cut the FOUP to spill its wafers'),.17,15,1.6);return 2.8;}
   const n=wave<2?1:wave<4?2:(Math.random()*3|0)+1;
-  for(let i=0;i<n;i++)toss(rnd(68,92)*U,rnd(.24,.52),waferKind(),.62);
+  for(let i=0;i<n;i++)toss(rnd(68,92)*U,waferKind(),rnd(1,1.45),rnd(.9,1.3));
   snd('toss',W/2);
-  return mode==='free'?1.8:left<20?1.3:1.7;
+  return mode==='free'?1.9:left<20?1.4:1.75;
 }
 /* 마지막 한 장: 화면 가운데에 떠서 마음껏 썰기 */
 function lastWafer(){
   phase='last';lastT=0;lastCuts=0;
-  const p=makePiece(3+((Math.random()*2)|0),DISC,Math.min(172*U,W*.45)/R0,W/2,H+180*U,0);
-  p.whole=true;p.hover=true;p.grav=0;p.vy=-(H+180*U-H*.5)*2.6;p.big=++groupSeq;groups[p.big]={n:0,need:999};
-  pieces.push(p);snd('big',W/2);say(L('마지막 한 장, 마음껏','Last one. Go wild'),.2,22,1.8);
+  const p=toss(Math.min(172*U,W*.45),3+((Math.random()*2)|0),1.5,0,W/2,H*.52);
+  p.hover=true;p.grav=0;p.va=.15;p.big=++groupSeq;groups[p.big]={n:0,need:999};snd('big',W/2);say(L('마지막 한 장, 마음껏','Last one. Go wild'),.2,22,1.8);
 }
 /* 조각을 가루로 */
 function crumble(p,power){
@@ -253,7 +259,13 @@ function shatter(list){
 }
 
 /* ───── 베기 ───── */
-function cut(p,hx,hy,dx,dy,stroke){
+function settle(p){
+  const at=pieces.indexOf(p);if(at<0||p.k===1&&!p.fly)return p;
+  const q=makePiece(p.kind,p.poly,p.s*p.k,p.x,p.y,p.a);q.whole=p.whole;q.big=p.big;q.hover=p.hover;q.grav=p.grav;q.va=p.va;q.stay=Math.max(.25,p.stay*.5);q.lock=p.lock;
+  pieces[at]=q;return q;
+}
+function cut(p,hx,hy,dx,dy,stroke,tapped){
+  p=settle(p);
   const len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;
   /* 가장자리를 스쳐도 시원하게 갈라지도록 중심 쪽으로 살짝 당김 */
   const off=((p.x-hx)*-dy+(p.y-hy)*dx),pull=off*.3,px=hx-dy*pull,py=hy+dx*pull;
@@ -273,16 +285,16 @@ function cut(p,hx,hy,dx,dy,stroke){
     /* 새로 생긴 절단면 */
     const on=v=>Math.abs((v[0]-lx)*nx+(v[1]-ly)*ny)<.01;
     for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];if(on(a)&&on(b)&&Math.hypot(a[0]-b[0],a[1]-b[1])>4){q.edge=[(a[0]-c[0])*p.s,(a[1]-c[1])*p.s,(b[0]-c[0])*p.s,(b[1]-c[1])*p.s];q.et=.3;break;}}
-    q.lock=stroke;q.big=p.big;q.hover=p.hover;
+    q.lock=stroke;q.big=p.big;q.hover=p.hover;q.stay=p.stay*.45;
     if(p.hover){q.vx=p.vx+wn[0]*side*push*1.1+dx*25;q.vy=p.vy+wn[1]*side*push*1.1+dy*25;q.va=p.va+side*rnd(.3,1.2);q.grav=0;}
     else{q.vx=p.vx*.5+wn[0]*side*push+dx*55;q.vy=p.vy*.35+wn[1]*side*push+dy*55-90*U;q.va=p.va+side*rnd(.8,2.8);q.grav=p.big?.32:Math.max(p.grav,.55)+.12;}
     pieces.push(q);
   });
   const play=mode==='time'||mode==='free';
-  if(play){cuts++;if(p.whole&&!isBox)wafers++;combo=comboT>0?combo+1:1;comboT=.6;comboPop=1;bestCombo=Math.max(bestCombo,combo);}
+  if(play){cuts++;if(p.whole&&!isBox)wafers++;combo=comboT>0?combo+1:1;comboT=.95;comboPop=1;bestCombo=Math.max(bestCombo,combo);}
   /* 절단선, 파편, 반동 */
   const ext=big*1.2,pr=(p.x-px)*dx+(p.y-py)*dy,cx=px+dx*pr,cy=py+dy*pr;
-  flashes.push({x0:cx-dx*ext,y0:cy-dy*ext,x1:cx+dx*ext,y1:cy+dy*ext,w:p.whole?Math.min(13,4+big*.05):5,t:0});
+  if(!tapped)flashes.push({x0:cx-dx*ext,y0:cy-dy*ext,x1:cx+dx*ext,y1:cy+dy*ext,w:p.whole?Math.min(13,4+big*.05):5,t:0});
   burst(hx,hy,p.kind,p.whole?10:5,dx*190,dy*190,6);
   dies(cx,cy,p.kind,p.whole?Math.round(4+big/(26*U)):2,160*U,big*.5);
   sparks(hx,hy,dx,dy,p.whole?7:4);
@@ -325,9 +337,26 @@ function sparks(x,y,dx,dy,n){
 }
 
 /* ───── 입력 ───── */
-const ptr=new Map();let strokeSeq=0;
+const ptr=new Map();let strokeSeq=0,slashSide=1;
+const ready=p=>p.k>.4;   /* 아직 너무 멀리 있는 것은 베이지 않음 */
+function slash(x,y,stroke){
+  /* 손가락 아래 것, 없으면 가까이 있는 것 */
+  let t=null,near=30*U;
+  for(let i=pieces.length-1;i>=0;i--){const p=pieces[i];if(ready(p)&&inside(world(p),x,y)){t=p;break;}}
+  if(!t)for(const p of pieces){const d=Math.hypot(p.x-x,p.y-y)-p.rad*p.k*.9;if(ready(p)&&d<near){near=d;t=p;}}
+  slashSide=-slashSide;
+  const a=slashSide*rnd(.45,.95)+(Math.random()<.5?Math.PI:0),dx=Math.cos(a),dy=Math.sin(a);
+  const len=t?Math.max(125*U,t.rad*t.k*1.3):95*U;
+  const x0=x-dx*len,y0=y-dy*len,x1=x+dx*len,y1=y+dy*len;
+  flashes.push({x0,y0,x1,y1,w:t?16:9,t:0});
+  if(!t){snd('swish',x);return;}
+  const hitList=[t,...pieces.filter(p=>p!==t&&ready(p)&&segHit(world(p),x0,y0,x1,y1)).slice(-3)];
+  const on=inside(world(t),x,y),tx=on?x:t.x,ty=on?y:t.y;
+  hitList.forEach((p,i)=>cut(p,i?x:tx,i?y:ty,dx,dy,stroke,true));
+}
 cv.addEventListener('pointerdown',e=>{ensureAudio();if(mode==='done')return;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);
-  ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,t:e.timeStamp,id:++strokeSeq,trail:[{x:e.clientX,y:e.clientY,t:performance.now()}],swish:0});e.preventDefault();});
+  const s={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,drag:false,t:e.timeStamp,id:++strokeSeq,trail:[{x:e.clientX,y:e.clientY,t:performance.now()}],swish:0};
+  ptr.set(e.pointerId,s);slash(e.clientX,e.clientY,s.id);e.preventDefault();});
 cv.addEventListener('pointermove',e=>{const s=ptr.get(e.pointerId);if(!s)return;
   const list=e.getCoalescedEvents?e.getCoalescedEvents():null;
   for(const ev of (list&&list.length?list:[e]))move(s,ev.clientX,ev.clientY,ev.timeStamp||e.timeStamp);
@@ -336,6 +365,8 @@ const up=e=>{const s=ptr.get(e.pointerId);if(s){s.up=true;ptr.delete(e.pointerId
 let dead=[];
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function move(s,x,y,t){
+  /* 톡 누를 때의 손떨림은 긋기로 치지 않음 */
+  if(!s.drag){if(Math.hypot(x-s.x0,y-s.y0)<26)return;s.drag=true;}
   const d=Math.hypot(x-s.x,y-s.y);if(d<2)return;
   const now=performance.now(),dt=Math.max(1,t-s.t),speed=d/dt;
   s.trail.push({x,y,t:now});
@@ -345,7 +376,7 @@ function move(s,x,y,t){
   if(speed>.22){
     if(speed>1.1&&now-s.swish>170){snd('swish',x);s.swish=now;}
     for(let i=pieces.length-1;i>=0;i--){
-      const p=pieces[i];if(!p)continue;
+      const p=pieces[i];if(!p||!ready(p))continue;
       if(Math.abs(p.x-x)>p.rad+d&&Math.abs(p.x-s.x)>p.rad+d)continue;
       const pts=world(p),hit=segHit(pts,s.x,s.y,x,y);
       if(p.lock===s.id){if(!inside(pts,x,y))p.lock=0;continue;}
@@ -430,19 +461,26 @@ function step(dt,raw){
       if(left<=8&&!finale){finale=true;say(L('웨이퍼 한 통 쏟아짐','A full FOUP pours out'),.2,19,1.4);spawnT=0;}
       if(left<=0){left=0;phase='gap';endT=0;}
     }else if(phase==='gap'){endT+=raw;if(endT>1.1)lastWafer();}
-    else if(phase==='last'){lastT+=raw;if(lastT>5.5||lastCuts>=16){phase='end';endT=0;shatter(pieces.filter(p=>p.hover));}}
+    else if(phase==='last'){lastT+=raw;if(lastT>7||lastCuts>=18){phase='end';endT=0;shatter(pieces.filter(p=>p.hover));}}
     else if(phase==='end'){endT+=raw;if(endT>1.5){finish();return;}}
   }
   if(mode==='time'&&phase===''||mode==='free'){
     spawnT-=dt;
-    if(finale&&spawnT<=0){const p=toss(rnd(62,88)*U,rnd(.22,.55),waferKind(),.62);snd('toss',p.x);spawnT=.32;}
+    if(finale&&spawnT<=0){const p=toss(rnd(62,88)*U,waferKind(),rnd(.8,1),.6);snd('toss',p.x);spawnT=.34;}
     else if(!finale&&(spawnT<=0||(!pieces.some(p=>p.whole)&&spawnT>.5&&pieces.length<4&&wave)))spawnT=spawnT<=0?spawn():.45;
   }
   if(comboT>0&&(comboT-=dt)<=0)combo=0;
   if(mode==='menu'){menuT+=raw;if(menuT>1.6&&pieces.filter(p=>p.whole).length<3){menuT=0;addMenuWafer(false);}}
   const G=H*.95;
   for(let i=pieces.length-1;i>=0;i--){
-    const p=pieces[i];p.age+=dt;p.vy+=G*p.grav*dt;
+    const p=pieces[i];p.age+=dt;
+    if(p.fly){
+      p.fly.t+=dt;p.a+=p.va*dt;
+      if(place(p)>=1){p.vx=(p.fly.tx-W/2)*.14;p.vy=(p.fly.ty-H*VPY)*.06-14;p.fly=null;if(p.hover){p.vx=0;p.vy=0;}}
+      continue;
+    }
+    if(p.stay>0&&!p.hover){p.stay-=dt;const d=Math.exp(-dt*(p.whole?1.6:2.6));p.vx*=d;p.vy*=d;p.va*=Math.exp(-dt*.8);p.vy+=G*.04*dt;}
+    else p.vy+=G*p.grav*dt;
     if(p.hover){const d=Math.exp(-dt*3.2);p.vx*=d;p.vy*=d;p.va*=d;
       /* 화면 가운데에 머물게 */
       const r=Math.min(p.rad,W*.3);if(p.x<r)p.vx+=(r-p.x)*9*dt;if(p.x>W-r)p.vx-=(p.x-W+r)*9*dt;
@@ -454,6 +492,7 @@ function step(dt,raw){
   /* 조각이 너무 쌓이면 작은 것부터 가루로 */
   const max=low?30:46;
   while(pieces.length>max){let m=0;for(let i=1;i<pieces.length;i++)if(pieces[i].ar<pieces[m].ar)m=i;const p=pieces[m];burst(p.x,p.y,p.kind,4,p.vx,p.vy,6);pieces.splice(m,1);}
+  for(const m of dust){m.d-=dt*2.2;if(m.d<0){m.d+=9;m.a=Math.random()*6.283;}}
   for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.t+=dt;b.vy+=G*b.g*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;b.f+=b.vf*dt;if(b.t>b.life)bits.splice(i,1);}
   for(let i=flashes.length-1;i>=0;i--)if((flashes[i].t+=raw)>.2)flashes.splice(i,1);
   for(let i=texts.length-1;i>=0;i--)if((texts[i].t+=raw)>texts[i].dur)texts.splice(i,1);
@@ -463,7 +502,11 @@ function draw(){
   g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);
   /* 반동(벤 방향으로 밀림)과 살짝 다가오는 확대 */
   const z=DPR*(1+zoom),tx=(kx-W/2*zoom)*DPR,ty=(ky-H/2*zoom)*DPR;
-  for(const p of pieces){const co=Math.cos(p.a)*z,si=Math.sin(p.a)*z;g.setTransform(co,si,-si,co,p.x*z+tx,p.y*z+ty);g.drawImage(p.img,p.ox,p.oy,p.w,p.h);
+  /* 안에서 밖으로 흘러나오는 먼지: 앞으로 나아가는 느낌 */
+  g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#aab6ee';
+  for(const m of dust){const q=1/(1+m.d),R=Math.max(W,H)*m.r,x=W/2+Math.cos(m.a)*R*q,y=H*VPY+Math.sin(m.a)*R*q;g.globalAlpha=Math.min(.55,q*.9);g.fillRect(x,y,1+q*2.4,1+q*2.4);}
+  g.globalAlpha=1;
+  for(const p of [...pieces].sort((a,b)=>a.k-b.k)){const m=z*p.k,co=Math.cos(p.a)*m,si=Math.sin(p.a)*m;g.setTransform(co,si,-si,co,p.x*z+tx,p.y*z+ty);g.globalAlpha=Math.min(1,.18+p.k*1.25);g.drawImage(p.img,p.ox,p.oy,p.w,p.h);g.globalAlpha=1;
     if(p.edge&&p.et>0){g.globalAlpha=Math.min(1,p.et/.22);g.strokeStyle='#fff';g.lineWidth=3.2;g.beginPath();g.moveTo(p.edge[0],p.edge[1]);g.lineTo(p.edge[2],p.edge[3]);g.stroke();g.globalAlpha=1;}}
   for(const b of bits){
     const flip=b.k===2?1:Math.cos(b.f),co=Math.cos(b.a)*z,si=Math.sin(b.a)*z;
@@ -476,8 +519,12 @@ function draw(){
   }
   g.globalAlpha=1;g.setTransform(z,0,0,z,tx,ty);
   /* 베인 자리: 끝이 뾰족한 선 */
-  for(const f of flashes){const q=f.t/.2,a=1-q,dx=f.x1-f.x0,dy=f.y1-f.y0,l=Math.hypot(dx,dy)||1,w=f.w*a*a,mx=(f.x0+f.x1)/2,my=(f.y0+f.y1)/2,nx=-dy/l*w/2,ny=dx/l*w/2,e=Math.min(1,.45+q*3);
-    g.fillStyle='rgba(255,255,255,'+a+')';g.beginPath();g.moveTo(mx-dx/2*e,my-dy/2*e);g.lineTo(mx+nx,my+ny);g.lineTo(mx+dx/2*e,my+dy/2*e);g.lineTo(mx-nx,my-ny);g.fill();}
+  for(const f of flashes){
+    const head=Math.min(1,f.t/.045),tail=Math.max(0,(f.t-.065)/.135),a=1-tail;if(head<=tail)continue;
+    const dx=f.x1-f.x0,dy=f.y1-f.y0,l=Math.hypot(dx,dy)||1,ax=f.x0+dx*tail,ay=f.y0+dy*tail,bx=f.x0+dx*head,by=f.y0+dy*head,mx=ax+(bx-ax)*.62,my=ay+(by-ay)*.62;
+    for(const[w,color]of[[f.w*1.9*a,'rgba(167,139,250,'+(.5*a)+')'],[f.w*.62*a,'rgba(255,255,255,'+Math.min(1,a*1.4)+')']]){
+      const nx=-dy/l*w/2,ny=dx/l*w/2;g.fillStyle=color;g.beginPath();g.moveTo(ax,ay);g.lineTo(mx+nx,my+ny);g.lineTo(bx,by);g.lineTo(mx-nx,my-ny);g.fill();}
+  }
   g.setTransform(DPR,0,0,DPR,0,0);
   /* 칼날 궤적: 꼬리로 갈수록 가늘어지는 띠 */
   const now=performance.now();
@@ -511,7 +558,7 @@ function begin(m){
   $('start').classList.add('hide');$('result').classList.add('hide');$('hud').classList.add('on');
   $('tLabel').textContent=m==='free'?L('썬 웨이퍼','Wafers'):L('남은 시간','Time left');
   $('stopBtn').style.display=m==='free'?'grid':'none';
-  say(L('웨이퍼를 슥 긋기','Swipe across a wafer'),.36,19,1.8);snd('tick',0,1);
+  say(L('날아오는 웨이퍼를 톡 누르기','Tap the incoming wafers'),.24,19,2);snd('tick',0,1);
 }
 let lastMode='time';
 function finish(){
@@ -563,7 +610,7 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 /* 점검용 */
-window.__sl={get s(){return {mode,phase,left,cuts,wafers,shatters,bestCombo,n:pieces.length,bits:bits.length,low}},tossBig,toss,FOUP,get snd(){return SND},ensureAudio,get pieces(){return pieces},step,draw,begin,finish,set hold(v){hold=v}};
+window.__sl={get s(){return {taps:strokeSeq,mode,phase,left,cuts,wafers,shatters,bestCombo,n:pieces.length,bits:bits.length,low}},tossBig,toss,FOUP,get snd(){return SND},ensureAudio,get pieces(){return pieces},step,draw,begin,finish,set hold(v){hold=v}};
 })();
 </script>
 </body>
