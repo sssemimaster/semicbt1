@@ -118,13 +118,13 @@
     // 회사 유형 + 국내 대표 회사 예시(ex). 예시는 일부일 뿐이고 순서는 순위와 무관하다.
     const CAREER_TYPES = [
       { id: 'all', label: '전체', blurb: '칩 하나가 태어나는 단지 전체예요. 회사 유형을 고르면 그 유형에 있는 건물에 파란 테두리가 생겨요. 어느 유형이든 직무 이름은 같아요.', has: null },
-      { id: 'fabless', label: '팹리스', blurb: '설계만 하고 제조와 후공정은 맡겨요. 그래서 설계 중심의 건물에만 파란 테두리가 생겨요.', has: ['design', 'lab', 'it', 'hq'],
+      { id: 'fabless', label: '팹리스', blurb: '설계만 하고 제조와 후공정은 맡겨요. 그래서 설계 중심의 건물에만 파란 테두리가 생겨요.', say: '설계만 하고 제조와 후공정은 맡겨요.', has: ['design', 'lab', 'it', 'hq'],
         ex: ['LX세미콘', '텔레칩스', '넥스트칩', '파두', '리벨리온', '퓨리오사AI'],
         ex_en: ['NVIDIA', 'Qualcomm', 'Broadcom', 'AMD', 'MediaTek', 'Marvell'] },
       { id: 'foundry', label: '파운드리', blurb: '남이 설계한 칩을 위탁 생산해요. 설계센터는 빠지고 공정 개발과 FAB가 중심이에요.', has: ['rnd', 'fab', 'sub', 'lab', 'it', 'hq'],
         ex: ['삼성전자 파운드리사업부', 'DB하이텍', 'SK키파운드리'], note: '삼성전자는 메모리와 파운드리를 함께 운영해요.',
         ex_en: ['TSMC', 'Samsung Foundry', 'GlobalFoundries', 'UMC', 'Intel Foundry', 'SMIC'], note_en: 'Samsung runs memory and foundry businesses side by side, and Intel designs its own chips while also offering foundry services.' },
-      { id: 'idm', label: '메모리·IDM', blurb: '설계부터 제조, 후공정까지 한 회사가 해요. 이 유형에서만 ①→②→③ 줄무늬가 움직여요. 장비·소재 구역만 외부 회사의 영역이에요.', has: ['design', 'rnd', 'fab', 'sub', 'pkg', 'lab', 'it', 'hq'],
+      { id: 'idm', label: '메모리·IDM', blurb: '설계부터 제조, 후공정까지 한 회사가 해요. 이 유형에서만 ①→②→③ 줄무늬가 움직여요. 장비·소재 구역만 외부 회사의 영역이에요.', say: '설계부터 제조, 후공정까지 한 회사가 해요. 장비·소재 구역만 외부 회사의 영역이에요.', has: ['design', 'rnd', 'fab', 'sub', 'pkg', 'lab', 'it', 'hq'],
         ex: ['삼성전자 DS부문', 'SK하이닉스'],
         ex_en: ['Samsung Electronics', 'SK hynix', 'Micron', 'Intel', 'Texas Instruments', 'Infineon'] },
       { id: 'equip', label: '장비사', blurb: '제조 장비를 만들어 팔고, 고객의 FAB에 들어가 설치와 정비를 해요.', has: ['supply', 'fab'],
@@ -139,7 +139,7 @@
     ];
     const careerType = () => CAREER_TYPES.find(t => t.id === careerState.type) || CAREER_TYPES[0];
     const careerInType = (id) => { const ty = careerType(); return !!ty.has && ty.has.indexOf(id) >= 0; };
-    let careerState = { sel: 'fab', hover: null, type: 'all', job: null };
+    let careerState = { sel: 'fab', type: 'all', job: null, view: 'map' };
     let careersData = null, careersLoad = null, careersFailed = false, careerBuilt = false;
 
     // 직무 데이터는 이 화면(또는 이론 아래 '쓰이는 직무')을 처음 열 때 한 번만 받는다.
@@ -181,17 +181,18 @@
     function openCareerJob(id) {
       loadCareers().then(() => {
         const j = (careersData || []).find(x => x.id === id); if (!j) return;
-        careerState = { ...careerState, sel: j.building, job: j.id, type: 'all', hover: null };
-        navTo('view-careers');
-        if (csPhone()) csOpenSheet(j.id);
+        careerState = { ...careerState, sel: j.building, job: j.id, type: 'all' };
+        navTo('view-careers'); csOpenSheet(j.id);
       });
     }
-    // 폰: 직무 상세는 아래에서 올라오는 창. 방문 기록에 한 칸 쌓아서 뒤로가기로 닫히고, 이론을 보고 돌아오면 다시 열린다.
+    // 직무 상세는 창으로 연다(폰은 아래에서, PC는 오른쪽에서). 방문 기록에 한 칸 쌓아서 뒤로가기로 닫히고, 이론을 보고 돌아오면 다시 열린다.
     function csOpenSheet(id) {
       if (learnState.cj === id) return csSheetSync();
       if (navLog[navIdx]) navLog[navIdx].y = window.scrollY;
       learnState = { ...learnState, cj: id }; pushNav('view-careers'); csSheetSync();
     }
+    // 창을 닫지 않고 다른 직무로 바꾼다 (방문 기록은 늘리지 않는다)
+    function csSwap(id) { careerState.job = id; learnState = { ...learnState, cj: id }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; csSheetSync(); }
     function csCloseSheet() {
       const p = prevNav(); if (p && p.v === 'view-careers' && !p.l.cj) return history.back();
       delete learnState.cj; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; csSheetSync();
@@ -209,155 +210,143 @@
 
     function enterCareers() {
       if (!careerBuilt) buildCareerStage();
-      fitCareerStage(); careerCenter(); paintCareerStage(); renderCareerTypes(); renderCareerPanels(); cmEnter();
+      paintCareerStage(); renderCareerTypes(); renderCareerPanels(); cmEnter();
       loadCareers().then(() => { if (currentViewId === 'view-careers') { renderCareerPanels(); renderCareerChips(); csSheetSync(); } });
     }
-    let careerEls = null, careerLastW = 0;
+    // ----- 입체 지도: 건물마다 상자(x, y, 폭, 깊이, 높이)를 쌓아 비스듬히 내려다본 모습을 SVG 로 그린다. 그림 파일은 없다 -----
+    const CI = { K: 10, S: .56, W: 680, H: 548, OX: 285, OY: 172 };
+    const ciP = (x, y, z = 0) => [CI.OX + (x - y) * CI.K, CI.OY + (x + y) * CI.K * CI.S - z * CI.K];
+    const ciPoly = (pts, c) => `<path class="${c}" d="M${pts.map(p => p.map(n => +n.toFixed(1)).join(' ')).join('L')}Z"/>`;
+    // 상자 하나. win: [줄, 칸, 종류] 이면 앞쪽 두 면에 창을 낸다
+    function ciBox(x, y, w, d, h, z = 0, win, cls = '') {
+      const Z = z + h, a = [];
+      a.push(ciPoly([ciP(x, y + d, z), ciP(x + w, y + d, z), ciP(x + w, y + d, Z), ciP(x, y + d, Z)], 'fl ' + cls));
+      a.push(ciPoly([ciP(x + w, y, z), ciP(x + w, y + d, z), ciP(x + w, y + d, Z), ciP(x + w, y, Z)], 'fr ' + cls));
+      a.push(ciPoly([ciP(x, y, Z), ciP(x + w, y, Z), ciP(x + w, y + d, Z), ciP(x, y + d, Z)], 'ft ' + cls));
+      if (win) {
+        const [rows, cols, kind] = win, L = [], R = [], gu = kind === 'band' ? 0 : .22, gv = kind === 'glass' ? .12 : .3, n = (d / w) * cols, cr = Math.max(1, Math.round(n));
+        for (let r = 0; r < rows; r++) {
+          const z0 = z + h * (.08 + .86 * (r + gv) / rows), z1 = z + h * (.08 + .86 * (r + 1 - gv * .4) / rows);
+          const face = (cnt, len, f, out) => { for (let c = 0; c < cnt; c++) { const u0 = len * (.06 + .88 * (c + gu) / cnt), u1 = len * (.06 + .88 * (c + 1 - gu) / cnt); out.push('M' + [f(u0, z0), f(u1, z0), f(u1, z1), f(u0, z1)].map(p => p.map(v => +v.toFixed(1)).join(' ')).join('L') + 'Z'); } };
+          face(kind === 'band' ? 1 : cols, w, (u, v) => ciP(x + u, y + d, v), L); face(kind === 'band' ? 1 : cr, d, (u, v) => ciP(x + w, y + u, v), R);
+        }
+        const lit = (arr) => arr.map((p, i) => `<path class="wn${(i * 7 + arr.length) % 5 < 2 ? ' on' : ''}${kind === 'y' ? ' y' : ''}" d="${p}"/>`).join('');
+        a.push(kind === 'grid' || kind === 'y' ? lit(L) + lit(R) : `<path class="wn" d="${L.join('')}"/><path class="wn r" d="${R.join('')}"/>`);
+      }
+      return a.join('');
+    }
+    // 원통(저장 탱크·냉각탑)
+    function ciCyl(x, y, r, h, z = 0) {
+      const [cx, cy] = ciP(x, y, z), rx = r * CI.K * 1.3, ry = rx * CI.S, t = cy - h * CI.K, n = (v) => +v.toFixed(1);
+      return `<path class="fl" d="M${n(cx - rx)} ${n(t)}V${n(cy)}A${n(rx)} ${n(ry)} 0 0 0 ${n(cx + rx)} ${n(cy)}V${n(t)}Z"/><path class="fr" d="M${n(cx + rx * .25)} ${n(t)}V${n(cy + ry * .97)}A${n(rx)} ${n(ry)} 0 0 0 ${n(cx + rx)} ${n(cy)}V${n(t)}Z"/><ellipse class="ft" cx="${n(cx)}" cy="${n(t)}" rx="${n(rx)}" ry="${n(ry)}"/>`;
+    }
+    // 건물별 자리(plot)와 모양. top = 이름표를 띄울 높이
+    const CI_BLD = {
+      hq: { plot: [0, 0, 7, 7], top: 15, at: [3.5, 3.5], draw: () => ciBox(.8, .8, 5.4, 5.4, 13, 0, [9, 4, 'grid']) + ciBox(2, 2, 2.4, 2.4, .8, 13) },
+      it: { plot: [9, 0, 9, 7], top: 8.6, at: [13.5, 3.5], draw: () => ciBox(9.8, 1, 7.4, 5, 6.6, 0, [6, 1, 'band']) + ciBox(10.6, 1.8, 1.6, 3.2, .9, 6.6) + ciBox(13, 1.8, 1.6, 3.2, .9, 6.6) + ciBox(15.200, 1.8, 1.4, 3.2, .9, 6.6) },
+      lab: { plot: [20, 0, 7, 7], top: 12, at: [23.5, 3.5], draw: () => ciBox(20.8, .9, 5.4, 5.2, 9, 0, [6, 4, 'grid']) + ciCyl(23.4, 3.4, 1.35, 1.300, 9) },
+      design: { plot: [0, 9, 7, 7], top: 15.6, at: [3, 12.3], draw: () => ciBox(3.6, 9.9, 2.8, 5.2, 8.6, 0, [7, 3, 'glass']) + ciBox(.7, 9.9, 2.9, 5.2, 12.6, 0, [10, 3, 'glass']) + ciBox(1.300, 11.4, 1.6, 1.8, .9, 12.6) },
+      rnd: { plot: [0, 18, 7, 7], top: 9.6, at: [3.5, 21.5], draw: () => ciBox(.7, 18.7, 5.6, 5.600, 6.400, 0, [4, 5, 'grid']) + ciBox(1.300, 19.300, 1.2, 4.2, 1.400, 6.4) + ciBox(3.6, 19.4, 1, 1, 2.4, 6.4) + ciBox(3.6, 21.6, 1, 1, 2.4, 6.4) },
+      fab: { plot: [9, 9, 9, 16], top: 6.8, at: [13.5, 16], draw: () => ciBox(9.7, 9.8, 7.6, 14.200, 4.200, 0, [1, 5, 'y'])
+        + [10.6, 13.4, 16.2, 19, 21.8].map(y => ciBox(10.3, y, 6.4, 1.5, .8, 4.2)).join('') + ciBox(10.5, 23, 1, .8, 2.200, 4.2) + ciBox(12.6, 23, 1, .8, 2.2, 4.2) + ciBox(14.7, 23, 1, .8, 2.2, 4.2) },
+      pkg: { plot: [20, 9, 7, 7], top: 6.6, at: [23.5, 12.5], draw: () => ciBox(20.6, 9.7, 5.8, 5.6, 4.8, 0, [3, 1, 'band']) + ciBox(21.4, 10.5, 2, 2, .9, 4.8) },
+      sub: { plot: [20, 18, 7, 7], top: 5.8, at: [23.5, 21.5], draw: () => ciCyl(22, 19.700, .95, 4.2) + ciCyl(24.8, 19.7, .95, 4.2) + ciBox(20.8, 21.6, 5.4, 2.7, 2.8, 0, [1, 4, 'grid']) },
+      supply: { plot: [29, 0, 7, 16], top: 6.4, at: [32.5, 7], draw: () => ciBox(29.8, .9, 5.2, 6, 4.4, 0, [2, 4, 'grid']) + ciBox(29.8, 8.8, 5.2, 4, 3.2, 0, [1, 4, 'grid']) + ciBox(30.4, 13.9, 1.300, 1.4, 1.2) + ciBox(32.2, 13.9, 1.3, 1.4, 1.2) + ciBox(30.4, 13.9, 1.3, 1.4, 1.1, 1.2) }
+    };
+    const ciBase = (p, z, c) => ciPoly([ciP(p[0], p[1], z), ciP(p[0] + p[2], p[1], z), ciP(p[0] + p[2], p[1] + p[3], z), ciP(p[0], p[1] + p[3], z)], c);
+    // 건물 하나만 작게 (패널·직무 창 머리에 쓴다)
+    function careerMini(id) {
+      const b = CI_BLD[id]; if (!b) return '';
+      const [x, y, w, d] = b.plot, xs = [ciP(x, y + d)[0], ciP(x + w, y)[0]], y0 = Math.min(ciP(x, y, b.top)[1], ciP(...b.at, b.top)[1]) - 4, y1 = ciP(x + w, y + d)[1] + 6;
+      return `<svg class="ci ci-mini" viewBox="${xs[0] - 4} ${y0} ${xs[1] - xs[0] + 8} ${y1 - y0}" aria-hidden="true">${ciBase(b.plot, 0, 'pl')}<g class="bd lit">${b.draw()}</g></svg>`;
+    }
+    let careerEls = null;
     function buildCareerStage() {
-      const G = CAREER_G, st = document.getElementById('cStage'); if (!st) return;
-      let h = '';
-      CAREER_BLD.forEach(b => {
-        // 같은 건물을 두 번 그린다: 꺼진 모습(base) + 그 위에 겹친 켜진 모습(on). 켜고 끌 때는 on 의 투명도만 바뀐다.
-        const lay = (cls) => `<div class="cs-lay ${cls}"><div class="cs-p cs-body cs-w-${b.win}" style="top:${G - b.h}px;left:0;width:${b.w}px;height:${b.h}px"></div>`
-          + (b.parts || []).map(p => `<div class="cs-p cs-part ${p.k ? 'cs-' + p.k : ''}" style="left:${p.dx}px;top:${G - b.h + p.dy}px;width:${p.w}px;height:${p.h}px"></div>`).join('') + '</div>';
-        h += `<div class="cs-b" data-b="${b.id}" style="left:${b.x}px;width:${b.w}px;z-index:${b.z + 1}">${lay('base')}${lay('on')}<div class="cs-lay mem"><div class="cs-ring" style="top:${G - b.h}px;left:0;width:${b.w}px;height:${b.h}px"></div></div></div>`;
-      });
-      const cx = (id) => { const b = CAREER_BLD.find(x => x.id === id); return b.x + b.w / 2; };
-      h += '<div class="cs-ground"></div>';
-      h += `<div class="cs-seg" data-from="design" data-to="fab" style="left:${cx('design')}px;width:${cx('fab') - cx('design')}px"><i></i></div>`;
-      h += `<div class="cs-seg" data-from="fab" data-to="pkg" style="left:${cx('fab')}px;width:${cx('pkg') - cx('fab')}px"><i></i></div>`;
-      CAREER_BLD.filter(b => b.no).forEach(b => { h += `<div class="cs-node" data-b="${b.id}" style="left:${b.x + b.w / 2}px" title="${b.no}단계">${b.no}</div>`; });
-      CAREER_BLD.forEach(b => {
-        const up = b.tag === 'top', partH = (b.parts || []).reduce((m, p) => Math.max(m, -p.dy), 0);
-        const top = up ? (CAREER_G - b.h - partH - 30) : 462, w = up ? Math.max(b.w, 100) : b.w + 20, left = up ? b.x + (b.w - w) / 2 : b.x - 10;
-        h += `<button type="button" class="cs-lb ${up ? 'top' : ''}" data-b="${b.id}" style="left:${left}px;top:${top}px;width:${w}px">${escH(b.short || b.name)}</button>`;
-      });
-      st.innerHTML = h;
-      // 자주 쓰는 요소는 한 번만 찾아 둔다 (마우스를 올릴 때마다 문서를 뒤지지 않음)
-      careerEls = { all: Array.from(st.querySelectorAll('.cs-b,.cs-lb')), bs: Array.from(st.querySelectorAll('.cs-b')), segs: Array.from(st.querySelectorAll('.cs-seg')) };
-      const setHover = (id) => { if (careerState.hover !== id) { careerState.hover = id; paintCareerStage(); } };
-      const bid = (e) => { const n = e.target.closest && e.target.closest('[data-b]'); return n ? n.dataset.b : null; };
-      st.addEventListener('mouseover', e => setHover(bid(e)));
-      st.addEventListener('mouseleave', () => setHover(null));
-      st.addEventListener('focusin', e => setHover(bid(e)));
-      st.addEventListener('focusout', () => setHover(null));
-      st.addEventListener('click', e => { const id = bid(e); if (id) selectCareerBuilding(id); });
-      if (window.ResizeObserver) new ResizeObserver(() => fitCareerStage()).observe(document.getElementById('cFrame'));
-      else window.addEventListener('resize', fitCareerStage);
+      const st = document.getElementById('cStage'); if (!st) return;
+      const line = (a, b, c) => { const p = ciP(...a), q = ciP(...b); return `<path class="${c}" d="M${p.map(n => n.toFixed(1)).join(' ')}L${q.map(n => n.toFixed(1)).join(' ')}"/>`; };
+      const tree = (x, y, r = 5.5) => { const [a, b] = ciP(x, y); return `<ellipse class="tsh" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" rx="${r}" ry="${(r * .5).toFixed(1)}"/><circle class="tr" cx="${a.toFixed(1)}" cy="${(b - r * 1.2).toFixed(1)}" r="${r}"/>`; };
+      let h = ciBox(-1.6, -1.6, 39.2, 28.2, 1.1, -1.1, null, 'gd');
+      Object.values(CI_BLD).forEach(b => { h += ciBase(b.plot, 0, 'pl'); });
+      h += ciBase([29, 18, 7, 7], 0, 'pk') + line([8, -1], [8, 26], 'rd') + line([19, -1], [19, 26], 'rd') + line([28, -1], [28, 26], 'rd') + line([-1, 8], [37, 8], 'rd') + line([19, 17], [37, 17], 'rd') + line([-1, 17], [8, 17], 'rd');
+      const order = Object.keys(CI_BLD).sort((a, b) => { const p = CI_BLD[a].plot, q = CI_BLD[b].plot; return (p[0] + p[1] + (p[2] + p[3]) / 2) - (q[0] + q[1] + (q[2] + q[3]) / 2); });
+      h += order.map((id, i) => `<g class="bd" data-b="${id}" style="--i:${i}">${ciBase(CI_BLD[id].plot, 0, 'hit')}${CI_BLD[id].draw()}</g>`).join('');
+      h += [[30.500, 19.500], [33, 19], [35, 21], [31.500, 22.500], [34, 24], [30, 24.2]].map(p => tree(...p)).join('') + [[-.8, 7.400], [7.500, 25.700], [18.500, 25.800], [36.800, 17.400]].map(p => tree(p[0], p[1], 4)).join('');
+      // 칩의 여정: 설계 → FAB → 후공정 지붕을 잇는 길
+      const roof = (id, dz = 0) => ciP(...CI_BLD[id].at, CI_BLD[id].top - 1.6 + dz), arc = (a, b, up) => { const m = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - up]; return `Q${m.map(n => n.toFixed(1)).join(' ')} ${b.map(n => n.toFixed(1)).join(' ')}`; };
+      const A = roof('design'), B = roof('fab'), C = roof('pkg'), J = `M${A.map(n => n.toFixed(1)).join(' ')}${arc(A, B, 34)}${arc(B, C, 46)}`;
+      const slow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      h += `<g class="jn"><path class="jl" d="${J}"/>${[A, B, C].map(p => `<circle class="jo" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4"/>`).join('')}${slow ? '' : `<g class="jc"><rect x="-6" y="-6" width="12" height="12" rx="2.500"/><path d="M-9 -2.500h3M-9 2.500h3M6 -2.500h3M6 2.500h3M-2.500 -9v3M2.500 -9v3M-2.500 6v3M2.500 6v3"/><animateMotion dur="7s" repeatCount="indefinite" path="${J}" keyPoints="0;.5;.5;1;1" keyTimes="0;.4;.52;.92;1" calcMode="spline" keySplines=".4 0 .3 1;0 0 1 1;.4 0 .3 1;0 0 1 1"/></g>`}</g>`;
+      const lb = CAREER_BLD.map(b => { const c = CI_BLD[b.id], p = ciP(...c.at, c.top); return `<button type="button" class="ci-lb" data-b="${b.id}" style="left:${(p[0] / CI.W * 100).toFixed(2)}%;top:${(p[1] / CI.H * 100).toFixed(2)}%">${b.no ? `<i>${b.no}</i>` : ''}<span>${escH(CI_SHORT[b.id] || b.name)}</span></button>`; }).join('');
+      st.innerHTML = `<svg class="ci" viewBox="0 0 ${CI.W} ${CI.H}" aria-hidden="true">${h}</svg>${lb}`;
+      careerEls = Array.from(st.querySelectorAll('.bd,.ci-lb'));
+      st.addEventListener('click', e => { const n = e.target.closest('[data-b]'); if (n) selectCareerBuilding(n.dataset.b); });
       careerBuilt = true;
     }
-    function fitCareerStage() {
-      const f = document.getElementById('cFrame'), s = document.getElementById('cStage'); if (!f || !s || !f.clientWidth) return;
-      if (f.clientWidth === careerLastW) return; careerLastW = f.clientWidth;   // 폭이 그대로면 다시 계산하지 않음
-      // 폰에서는 화면에 맞춰 줄이지 않고 건물 이름이 읽히는 크기로 두고 좌우로 민다 (위쪽 빈 하늘은 잘라 낸다)
-      const phone = csPhone(), sc = phone ? .56 : Math.min(1, f.clientWidth / 1280);
-      s.style.transform = phone ? `translateY(${-40 * sc}px) scale(${sc})` : `scale(${sc})`; f.style.height = Math.round((phone ? 490 : 500) * sc) + 'px';
-      f.style.setProperty('--sc', sc.toFixed(3)); f.classList.toggle('cs-nolabel', !phone && sc < 0.62);
-      careerCenter();
-    }
-    const csPhone = () => window.matchMedia('(max-width: 767px)').matches;
-    function careerCenter(smooth) {
-      const f = document.getElementById('cFrame'); if (!f || !csPhone()) return;
-      const b = careerBld(careerState.sel);
-      f.scrollTo({ left: (b.x + b.w / 2) * .56 - f.clientWidth / 2, behavior: smooth ? 'smooth' : 'auto' });
-    }
-    // 표시 규칙 (두 가지를 서로 다른 모양으로 보여 줘서 헷갈리지 않게 한다)
-    //  · 노란 불(lit)  = '지금 보고 있는 건물'. 마우스를 올리면 그 건물, 아니면 고른 건물. 직무는 이 건물 것이 아래에 나온다.
-    //  · 파란 테두리(mem) = '고른 회사 유형에 있는 건물'. 유형을 고르지 않으면 없음. 그 유형에 없는 건물은 흐려진다(dim).
-    function careerLit(id) {
-      const typed = careerType().has !== null, mem = typed && careerInType(id);
-      const lit = careerState.hover ? id === careerState.hover : id === careerState.sel;
-      return { lit, mem, dim: typed && !mem && !lit };
-    }
+    const CI_SHORT = window.LANG === 'en' ? { design: 'Design', rnd: 'R&D', fab: 'FAB', hq: 'HQ', sub: 'Subfab', pkg: 'Back-end', supply: 'Suppliers', it: 'IT', lab: 'Lab' } : { fab: 'FAB', pkg: '후공정동', sub: '서브팹', supply: '장비·소재', it: 'IT센터', lab: '분석 랩', hq: '본사' };
+    // 고른 건물(lit)은 색을 채우고, 회사 유형을 고르면 그 유형에 없는 건물은 흐려진다(dim). 유형이 설계·FAB·후공정을 다 가지면 칩의 여정이 진해진다
     function paintCareerStage() {
       if (!careerEls) return;
-      const L = {}; CAREER_BLD.forEach(b => { L[b.id] = careerLit(b.id); });
-      careerEls.all.forEach(n => { const s = L[n.dataset.b]; n.classList.toggle('lit', s.lit); n.classList.toggle('mem', s.mem); n.classList.toggle('dim', s.dim); });
-      careerEls.bs.forEach(n => n.classList.toggle('sel', n.dataset.b === careerState.sel));
-      // ①→②→③ 줄무늬: 고른 회사 유형이 설계·FAB·후공정을 모두 갖고 있을 때만 움직인다 (건물을 누르는 것과는 무관)
-      const journey = ['design', 'fab', 'pkg'].every(careerInType);
-      careerEls.segs.forEach(g => g.classList.toggle('on', journey));
+      const typed = careerType().has !== null;
+      careerEls.forEach(n => {
+        const id = n.dataset.b, on = id === careerState.sel, mem = typed && careerInType(id);
+        n.classList.toggle('lit', on); n.classList.toggle('mem', mem); n.classList.toggle('dim', typed && !mem);
+        if (n.tagName === 'BUTTON') n.setAttribute('aria-pressed', on);
+      });
+      document.getElementById('cStage').classList.toggle('jy', !typed || ['design', 'fab', 'pkg'].every(careerInType));
     }
     function renderCareerTypes() {
       const box = document.getElementById('cTypes'); if (!box) return;
-      box.innerHTML = CAREER_TYPES.map(t => {
-        const on = careerState.type === t.id;
-        return `<button type="button" onclick="pickCareerType('${t.id}')" aria-pressed="${on}" class="px-4 py-2 rounded-full text-sm font-bold border-2 transition ${on ? 'bg-indigo-600 border-indigo-600 text-white shadow-md dark:bg-cyan-300 dark:border-cyan-300 dark:text-slate-900' : 'bg-slate-100 dark:bg-white/[0.07] border-slate-300 dark:border-white/25 text-slate-800 dark:text-slate-100 hover:border-indigo-500 dark:hover:border-cyan-300 hover:bg-white dark:hover:bg-white/10'}">${t.label}</button>`;
-      }).join('');
-      const ty = careerType();
-      document.getElementById('cBlurb').textContent = ty.blurb;
-      document.getElementById('cBlurb').classList.toggle('is-all', ty.id === 'all');   // 폰에서는 '전체' 설명을 접는다
-      const ex = document.getElementById('cEx');
-      if (ex) {
-        const enX = window.LANG === 'en' && ty.ex_en, exList = enX ? ty.ex_en : ty.ex, exNote = enX ? ty.note_en : ty.note;
-        ex.innerHTML = exList ? `<div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">${enX ? 'Examples' : '국내 예시'}</span>${exList.map(x => `<span class="text-xs font-semibold px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200">${escH(x)}</span>`).join('')}</div>
-          <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500 mt-2">${enX ? `These are just well-known examples, not a full list, and the order isn't a ranking. Each company's business scope differs.${exNote ? ' ' + escH(exNote) : ''}` : `대표적인 예시일 뿐 전체 목록이 아니고, 순서는 순위와 무관해요. 회사마다 사업 범위가 달라요.${exNote ? ' ' + escH(exNote) : ''}`}</p>` : '';
-        ex.classList.toggle('hidden', !ty.ex);
+      box.innerHTML = CAREER_TYPES.map(t => `<button type="button" onclick="pickCareerType('${t.id}')" aria-pressed="${careerState.type === t.id}">${t.label}</button>`).join('');
+      const ty = careerType(), info = document.getElementById('cTypeInfo'), enX = window.LANG === 'en' && ty.ex_en;
+      info.classList.toggle('hidden', !ty.has);
+      if (ty.has) {
+        const list = enX ? ty.ex_en : ty.ex, note = enX ? ty.note_en : ty.note;
+        info.innerHTML = `<p>${escH(ty.say || ty.blurb)}</p>${list ? `<div class="ct-ex"><b>${enX ? 'Examples' : '국내 예시'}</b>${list.map(x => `<span>${escH(x)}</span>`).join('')}</div><small>${enX ? `Well-known examples only, in no particular order. Business scope differs by company.${note ? ' ' + escH(note) : ''}` : `대표 예시이며 순서는 순위와 무관. 회사마다 사업 범위가 다름.${note ? ' ' + escH(note) : ''}`}</small>` : ''}`;
       }
       renderCareerChips();
     }
-    // 폰의 건물 타일 아이콘 (선 아이콘)
-    const CAREER_ICON = {
-      design: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
-      rnd: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',
-      fab: '<path d="M3 21V11l6 4v-4l6 4V5h6v16zM7 18h2M13 18h2"/>',
-      hq: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
-      sub: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/><path d="M9.500 15a2.500 2.500 0 0 0 2.500 2.500"/>',
-      pkg: '<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
-      supply: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
-      it: '<rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/>',
-      lab: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>'
-    };
+    // 이름표에 '내 전공에 맞는 직무가 있는 건물' 별표를 단다
     function renderCareerChips() {
-      const box = document.getElementById('cBldChips'); if (!box) return;
-      const typed = careerType().has !== null;
-      box.innerHTML = CAREER_BLD.map(b => {
-        const on = careerState.sel === b.id, n = careersData ? careerJobs(b.id).length : null, mem = typed && careerInType(b.id);
-        return `<button type="button" onclick="selectCareerBuilding('${b.id}', true)" aria-pressed="${on}" data-b="${b.id}" class="${typed ? (mem ? 'cb-mem ' : 'cb-dim ') : ''}px-3 py-1.5 rounded-lg text-xs font-semibold border-2 transition ${on ? 'bg-amber-400 border-amber-400 text-slate-900' : 'bg-slate-100 dark:bg-white/[0.07] border-slate-300 dark:border-white/25 text-slate-800 dark:text-slate-100 hover:border-amber-500'}"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${CAREER_ICON[b.id]}</svg></span>${escH(b.name)}${n ? ` <span class="cb-n opacity-70">${n}</span>` : ''}${mem ? ' <span class="cb-dot inline-block w-2 h-2 rounded-full bg-indigo-600 dark:bg-cyan-300 align-middle" title="고른 회사 유형에 있는 건물"></span>' : ''}${cmBld(b.id) ? ' <span class="cb-star text-amber-500" title="내 전공에 잘 맞는 직무가 있는 건물">★</span>' : ''}</button>`;
-      }).join('');
+      document.querySelectorAll('#cStage .ci-lb').forEach(n => n.classList.toggle('star', cmBld(n.dataset.b)));
+      if (careerState.view === 'list') renderCareerList();
     }
-    function pickCareerType(id) { careerState.type = id; careerState.hover = null; paintCareerStage(); renderCareerTypes(); renderCareerBuilding(); }
-    function selectCareerBuilding(id, fromChip) {
-      careerState.sel = id; careerState.job = null; careerState.hover = null;
-      paintCareerStage(); renderCareerChips(); renderCareerPanels();
-      const n = document.getElementById('cBuilding'); if (!n) return;
-      if (csPhone()) {   // 지도·타일은 그대로 보이게 두고, 직무가 화면 밖일 때만 조금 올린다
-        careerCenter(true);
-        const over = n.getBoundingClientRect().top - window.innerHeight * .5; if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });
-      } else if (window.innerWidth < 1024) n.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function pickCareerType(id) { careerState.type = id; const has = careerType().has; if (has && !has.includes(careerState.sel)) careerState.sel = has[0]; paintCareerStage(); renderCareerTypes(); renderCareerPanels(); }
+    function selectCareerBuilding(id) {
+      careerState.sel = id; careerState.job = null;
+      paintCareerStage(); renderCareerPanels(true);
+      const n = document.getElementById('cPanel'); if (!n || window.innerWidth >= 1024) return;
+      const over = n.getBoundingClientRect().top - window.innerHeight * .62; if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });   // 지도는 그대로 보이게 두고, 직무가 화면 밖일 때만 조금 올린다
     }
-    function selectCareerJob(id) {
-      careerState.job = id; renderCareerPanels();
-      if (csPhone()) csOpenSheet(id); else if (window.innerWidth < 1024) { const n = document.getElementById('cDetail'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    }
-
-    function renderCareerBuilding() {
-      const b = careerBld(careerState.sel), ty = careerType(), typed = ty.has !== null;
-      const owners = CAREER_TYPES.filter(t => t.has && t.has.indexOf(b.id) >= 0).map(t => `<span class="text-[11px] px-2.5 py-1 rounded-full border ${typed && t.id === ty.id ? 'bg-indigo-600 border-indigo-600 text-white font-bold dark:bg-cyan-300 dark:border-cyan-300 dark:text-slate-900' : 'border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300'}">${t.label}</span>`).join('');
-      const here = typed ? `<p class="text-xs font-semibold ${careerInType(b.id) ? 'text-indigo-700 dark:text-cyan-300' : 'text-slate-500 dark:text-slate-400'}">${careerInType(b.id) ? `✔ ${ty.label}에는 이 건물이 있어요` : `✕ ${ty.label}에는 이 건물이 없어요 (다른 회사의 일이에요)`}</p>` : '';
-      document.getElementById('cBuilding').innerHTML = `
-        <p class="eyebrow">${b.no ? `칩의 여정 ${b.no}단계` : '지원 조직'}</p>
-        <h3 class="text-xl font-bold text-slate-900 dark:text-white">${escH(b.name)}</h3>
-        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">${escH(b.one)}</p>
-        <p class="c-own text-xs text-slate-500 dark:text-slate-400 mt-1">이 건물이 있는 회사 유형</p>
-        <div class="c-own flex flex-wrap gap-1.5">${owners}</div>${here}
-        ${b.bays ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">클린룸 안의 공정 구역</p><div class="flex flex-wrap gap-1.5">${b.bays.map(x => `<span class="text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">${escH(x)}</span>`).join('')}</div>` : ''}`;
-    }
-
-    function renderCareerPanels() {
-      const b = careerBld(careerState.sel), jobs = careerJobs(b.id), ready = careersData !== null;
-      renderCareerBuilding();
-      // 2) 직무 목록
-      const jid = careerState.job && jobs.some(j => j.id === careerState.job) ? careerState.job : (jobs[0] && jobs[0].id);
+    function selectCareerJob(id) { careerState.job = id; csOpenSheet(id); }
+    const careerRow = (j, sub) => `<button type="button" class="cp-job" onclick="selectCareerJob('${jsq(j.id)}')"><span><b>${escH(j.name)}${cmTag(j.id)}</b><small>${escH(sub || j.one)}</small></span><i aria-hidden="true"></i></button>`;
+    function renderCareerPanels(swap) {
+      const box = document.getElementById('cPanel'); if (!box) return;
+      const b = careerBld(careerState.sel), jobs = careerJobs(b.id), ready = careersData !== null, ty = careerType();
       let jl;
-      if (!ready) jl = '<p class="text-sm text-slate-400">불러오는 중…</p>';
-      else if (careersFailed) jl = '<p class="text-sm text-rose-500">직무 정보를 불러오지 못했어요.</p><button type="button" onclick="retryCareers()" class="self-start text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-white/20 text-slate-600 dark:text-slate-300">다시 시도</button>';
-      else if (!jobs.length) jl = `<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">${(careersData || []).length ? '이 건물의 직무는 아직 검수 중이에요.' : '직무 백과는 지금 준비 중이에요. 검수를 마친 직무부터 차례로 열려요.'}</p>`;
-      else jl = jobs.map(j => `<button type="button" onclick="selectCareerJob('${jsq(j.id)}')" class="text-left flex flex-col gap-1 px-3.5 py-3 rounded-xl border transition ${j.id === jid ? 'border-indigo-500 bg-indigo-50 dark:bg-[#0f2233] dark:border-cyan-300/60' : 'border-slate-200 dark:border-white/10 hover:border-indigo-400'}"><span class="text-sm font-bold text-slate-900 dark:text-white">${escH(j.name)}${cmTag(j.id)}</span><span class="text-xs leading-snug text-slate-500 dark:text-slate-400">${escH(j.one)}</span></button>`).join('');
-      document.getElementById('cJobs').innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400">여기서 일하는 직무${ready && jobs.length ? ` ${jobs.length}개` : ''}</p>${jl}`;
-      // 3) 직무 상세
-      const job = jobs.find(j => j.id === jid);
-      document.getElementById('cDetail').innerHTML = job ? careerDetailHtml(job) : `<p class="p-6 text-sm text-slate-400 dark:text-slate-500">${ready && jobs.length ? '직무를 고르면 자세한 내용이 나와요.' : ''}</p>`;
+      if (!ready) jl = '<p class="cp-msg">불러오는 중…</p>';
+      else if (careersFailed) jl = '<p class="cp-msg">직무 정보를 불러오지 못했어요.</p><button type="button" onclick="retryCareers()" class="cp-retry">다시 시도</button>';
+      else if (!jobs.length) jl = `<p class="cp-msg">${(careersData || []).length ? '이 건물의 직무는 아직 검수 중이에요.' : '직무 백과는 지금 준비 중이에요. 검수를 마친 직무부터 차례로 열려요.'}</p>`;
+      else jl = jobs.map(j => careerRow(j)).join('');
+      box.innerHTML = `<div class="cp-h">${careerMini(b.id)}<div><p>${b.no ? `칩의 여정 ${b.no}단계` : '지원 조직'}</p><h3>${escH(b.name)}</h3></div></div>
+        <p class="cp-one">${escH(b.one)}</p>
+        ${ty.has && !careerInType(b.id) ? `<p class="cp-no">${escH(ty.label)}에는 이 건물이 없어요 (다른 회사의 일이에요)</p>` : ''}
+        ${b.bays ? `<div class="cp-bay">${b.bays.map(x => `<span>${escH(x)}</span>`).join('')}</div>` : ''}
+        <div class="cp-jobs">${jl}</div>`;
+      if (swap) { box.classList.remove('cp-in'); void box.offsetWidth; box.classList.add('cp-in'); }
+    }
+    // 목록으로 보기: 직무 이름을 이미 아는 사람은 지도 대신 여기서 찾는다
+    function careerView(v) {
+      careerState.view = v;
+      document.querySelectorAll('#cViews button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+      document.getElementById('cMapView').classList.toggle('hidden', v !== 'map'); document.getElementById('cListView').classList.toggle('hidden', v !== 'list');
+      if (v === 'list') renderCareerList();
+    }
+    function renderCareerList() {
+      const box = document.getElementById('cList'); if (!box) return;
+      const q = document.getElementById('cFind').value.trim().toLowerCase(), hit = (j) => !q || [j.name, j.one, ...(j.todo || []), ...(j.know || []).map(k => k.label || k)].some(x => String(x).toLowerCase().includes(q));
+      if (!careersData) { box.innerHTML = '<p class="cp-msg">불러오는 중…</p>'; return; }
+      const h = CAREER_BLD.map(b => { const js = careerJobs(b.id).filter(hit); return js.length ? `<section><h3>${careerMini(b.id)}<span>${escH(b.name)}</span><em>${js.length}</em></h3><div class="cp-jobs">${js.map(j => careerRow(j)).join('')}</div></section>` : ''; }).join('');
+      box.innerHTML = h || '<p class="cp-msg">맞는 직무가 없어요. 다른 낱말로 찾아보세요.</p>';
     }
     // ===== 🎓 내 전공으로 직무 찾기 =====
     // 전공 → 직무 연결은 data/majors.json (core = 잘 맞는 직무, also = 넓게 보면 가능한 직무). 이 화면을 열 때 한 번만 받는다.
@@ -396,10 +385,8 @@
     }
     function cmGo(jid) {
       const j = (careersData || []).find(x => x.id === jid); if (!j) return;
-      careerState.sel = j.building; careerState.job = j.id; careerState.hover = null;
-      paintCareerStage(); renderCareerChips(); renderCareerPanels();
-      if (csPhone()) { careerCenter(); csOpenSheet(j.id); return; }
-      const n = document.getElementById('cDetail'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      careerState.sel = j.building; careerState.job = j.id;
+      paintCareerStage(); renderCareerChips(); renderCareerPanels(); csOpenSheet(j.id);
     }
     function cmMore() { cmWide = !cmWide; cmRender(); }
     function cmRender() {
@@ -426,42 +413,32 @@
     function retryCareers() { careersFailed = false; careersData = null; renderCareerPanels(); loadCareers().then(() => { if (currentViewId === 'view-careers') { renderCareerPanels(); renderCareerChips(); } }); }
 
     function careerDetailHtml(j) {
-      const B = (emoji, badge, title) => `<div class="cj-h"><span class="custom-badge">${emoji} ${badge}</span>${title}</div>`;
-      const body = 'text-[15px] leading-[1.8] text-slate-700 dark:text-slate-300';
-      const bname = careerBld(j.building).name;
-      const owners = CAREER_TYPES.filter(t => t.has && t.has.indexOf(j.building) >= 0).map(t => `<span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#${t.label}</span>`).join('');
+      const b = careerBld(j.building), sec = (t, body) => body ? `<section class="jd-s"><h4>${t}</h4>${body}</section>` : '';
+      const owners = CAREER_TYPES.filter(t => t.has && t.has.indexOf(j.building) >= 0).map(t => `<span>${t.label}</span>`).join('');
       const know = (j.know || []).map(k => {
         const lab = escH(k.label || k), ref = careerTheoryRef(k.theory_hint);
-        if (!ref) return `<span class="text-[13px] px-3 py-1.5 rounded-full border border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200">${lab}</span>`;
+        if (!ref) return `<span class="jd-k">${lab}</span>`;
         const call = ref.kind === 'theory' ? `openCareerRef('theory','${jsq(ref.id)}')` : ref.kind === 'subject' ? `openCareerRef('subject','${jsq(ref.category)}','${jsq(ref.subject)}')` : `openCareerRef('category','${jsq(ref.category)}')`;
-        return `<button type="button" onclick="${call}" class="text-[13px] px-3 py-1.5 rounded-full border border-indigo-300 dark:border-cyan-300/50 bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 hover:border-indigo-500 dark:hover:border-cyan-300 font-semibold transition">📖 ${lab}</button>`;
+        return `<button type="button" onclick="${call}" class="jd-k go"><span>${lab}</span><em>이론 보기</em></button>`;
       }).join('');
       let iv = '';
       for (const k of (j.know || [])) {
         const ref = careerTheoryRef(k.theory_hint); if (!ref || ref.kind !== 'theory') continue;
         const t = allTheories.find(x => x.id === ref.id), n = t ? Math.min(2, matchItems(allInterviewData, t.title).length) : 0;
-        if (n) { iv = `<button type="button" onclick="startMiniInterview('${jsq(t.title)}')" class="w-full bg-white dark:bg-[#0a1020] border-2 border-indigo-600 dark:border-[#67e8f9] text-indigo-700 dark:text-[#67e8f9] hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-sm py-4 rounded-xl transition flex items-center justify-center gap-2"><span class="text-lg">🗣️</span> 관련 면접 문항 풀어 보기 <span class="text-xs font-bold opacity-80">${escH(t.title)} · ${n}문항</span></button>`; break; }
+        if (n) { iv = `<button type="button" onclick="startMiniInterview('${jsq(t.title)}')" class="jd-iv"><span><b>관련 면접 문항 연습</b><small>${escH(t.title)} · ${n}문항</small></span><i aria-hidden="true"></i></button>`; break; }
       }
-      const src = (j.sources || []).filter(s => s && /^https?:\/\//.test(s.url || '')).map(s => `<li><a href="${escH(s.url)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-600 dark:hover:text-cyan-300">${escH(s.title || s.url)}</a></li>`).join('');
-      return `
-        <div class="p-5 md:p-8">
-          <p class="eyebrow mb-2">${escH(bname)} <span class="opacity-50">/</span> 직무</p>
-          <h3 class="page-title text-slate-900 dark:text-white mb-3">${escH(j.name)}</h3>
-          <div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10">${owners}</div>
-          <div class="custom-highlight-box">${escH(j.one)}</div>
-          ${B('🛠️', '업무', '하는 일')}
-          <ol class="space-y-3 m-0 p-0 list-none">${(j.todo || []).map((x, i) => `<li class="flex gap-3 items-start"><span class="cj-n">${i + 1}</span><span class="${body}">${escH(x)}</span></li>`).join('')}</ol>
-          ${B('🤝', '협업', '앞뒤 직무와 이어지는 방식')}
-          <div class="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] px-4 py-3.5 ${body}">${escH(j.flow)}</div>
-          ${B('📖', '지식', '알아야 할 지식')}
-          <div class="flex flex-wrap gap-2">${know}</div>
-          ${B('🗣️', '면접', '면접에서 묻는 것')}
-          <div class="space-y-2.5">${(j.ask || []).map(x => `<div class="flex gap-3 rounded-r-xl border-l-4 border-indigo-400 dark:border-cyan-300 bg-indigo-50/70 dark:bg-white/[0.05] px-4 py-3"><span class="font-extrabold text-indigo-600 dark:text-cyan-300 text-sm leading-[1.8]">Q</span><span class="${body}">${escH(x)}</span></div>`).join('')}</div>
-        </div>
-        <div class="bg-slate-50 dark:bg-[#0f2233] p-5 md:p-6 border-t border-slate-200 dark:border-[#1e3a5f]">
-          ${iv ? `<p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">📌 이어서 연습하기</p><div class="mb-4">${iv}</div>` : ''}
-          ${src ? `<p class="text-[11px] font-bold text-slate-400 dark:text-slate-500 mb-1">참고한 자료</p><ul class="text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5 mb-3">${src}</ul>` : ''}
-          <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">회사마다 직무 이름과 업무 범위는 다를 수 있어요. 여기 적힌 내용은 여러 곳에서 공통으로 쓰이는 일반적인 설명이에요. AI로 정리하고 사이트에서 검수한 내용이에요.</p>
+      const src = (j.sources || []).filter(s => s && /^https?:\/\//.test(s.url || '')).map(s => `<li><a href="${escH(s.url)}" target="_blank" rel="noopener noreferrer">${escH(s.title || s.url)}</a></li>`).join('');
+      const sib = careerJobs(j.building).filter(x => x.id !== j.id);
+      return `<div class="jd">
+          <header class="jd-h">${careerMini(b.id)}<h3>${escH(j.name)}</h3></header>
+          <p class="jd-one">${escH(j.one)}</p>
+          <div class="jd-ty"><b>이 직무가 있는 회사</b>${owners}</div>
+          ${sec('하는 일', `<ol class="jd-do">${(j.todo || []).map(x => `<li>${escH(x)}</li>`).join('')}</ol>`)}
+          ${sec('앞뒤 직무와의 협업', `<p class="jd-p">${escH(j.flow)}</p>`)}
+          ${sec('알아야 할 지식', know && `<div class="jd-ks">${know}</div>`)}
+          ${sec('면접에서 묻는 것', (j.ask || []).map(x => `<p class="jd-q">${escH(x)}</p>`).join('') + iv)}
+          ${sib.length ? sec('같은 건물의 다른 직무', `<div class="jd-sib">${sib.map(x => `<button type="button" onclick="csSwap('${jsq(x.id)}')">${escH(x.name)}</button>`).join('')}</div>`) : ''}
+          <footer class="jd-f">${src ? `<b>참고한 자료</b><ul>${src}</ul>` : ''}<p>회사마다 직무 이름과 업무 범위는 다를 수 있어요. 여기 적힌 내용은 여러 곳에서 공통으로 쓰이는 일반적인 설명이에요. AI로 정리하고 사이트에서 검수한 내용이에요.</p></footer>
         </div>`;
     }
     // 이론 화면 아래: 이 이론의 지식이 쓰이는 직무
@@ -1569,57 +1546,59 @@
       if (currentKeyword) return mode === 'quiz' ? startMiniQuiz(currentKeyword) : startMiniInterview(currentKeyword);
       openSetup(mode);
     }
+    // ===== 결과 화면 =====
+    // 웨이퍼 맵: 문항 하나가 칩(다이) 하나. 맞으면 초록, 틀리면 빨강, 답하지 않았으면 빗금. 문항으로 쓰지 않은 칸은 회색으로 둔다
+    function wmHtml(rows) {
+      const N = rows.length, R = 100, cells = [];
+      let g = 3, full, s;
+      for (; g < 14; g++) {   // 문항이 다 들어가는 가장 큰 칸
+        s = 2 * R / g; full = [];
+        for (let y = 0; y < g; y++) for (let x = 0; x < g; x++) { const cx = -R + (x + .5) * s, cy = -R + (y + .5) * s, far = Math.hypot(Math.abs(cx) + s / 2, Math.abs(cy) + s / 2); if (far <= R * 1.03) full.push({ x: cx, y: cy, d: Math.hypot(cx, cy * 1.01) }); else if (Math.hypot(Math.max(0, Math.abs(cx) - s / 2), Math.max(0, Math.abs(cy) - s / 2)) < R) cells.push({ g, x: cx, y: cy }); }
+        if (full.length >= N) break;
+      }
+      const use = new Set(full.slice().sort((a, b) => a.d - b.d).slice(0, N)), gap = Math.max(1.6, s * .05), w = s - gap; let k = 0;
+      const box = (c, cls, more = '') => `<rect class="${cls}" x="${(c.x - w / 2).toFixed(1)}" y="${(c.y - w / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${w.toFixed(1)}" rx="${Math.min(5, s * .09).toFixed(1)}"${more}/>`;
+      const dies = full.map(c => { if (!use.has(c)) return box(c, 'wm-e'); const i = k++, r = rows[i], cls = r.ok ? 'ok' : r.picked < 0 ? 'na' : 'no';
+        return `<g class="wm-d ${cls}" data-die="${i}" role="button" tabindex="0" aria-label="${i + 1}번 ${r.ok ? '정답' : r.picked < 0 ? '미응답' : '오답'}" style="--i:${i}">${box(c, 'b')}<text x="${c.x.toFixed(1)}" y="${(c.y + s * .125).toFixed(1)}" font-size="${(s * .36).toFixed(1)}">${i + 1}</text></g>`; }).join('');
+      return `<svg class="wm" viewBox="-110 -110 220 220" style="--n:${N}"><defs><clipPath id="wmC"><path d="M-7 104.800A105 105 0 1 1 7 104.800L0 97Z"/></clipPath></defs><path class="wm-w" d="M-7 104.800A105 105 0 1 1 7 104.800L0 97Z"/><g clip-path="url(#wmC)">${cells.filter(c => c.g === g).map(c => box(c, 'wm-e')).join('')}<rect class="wm-sc" x="-110" y="-3" width="220" height="6"/></g>${dies}</svg>`;
+    }
+    // 면접: 문항마다 답변 시간을 막대로, 기준(1분)을 점선으로
+    function ivChart(rows) {
+      const max = Math.max(90, ...rows.map(r => Math.min(r.sec, 180))), W = 300, H = 130, bw = Math.min(34, W / rows.length * .5), y = (v) => H - v / max * H;
+      return `<svg class="ivg" viewBox="0 -14 ${W + 26} ${H + 36}" aria-hidden="true"><rect class="bd" x="0" y="${y(90).toFixed(1)}" width="${W}" height="${(y(40) - y(90)).toFixed(1)}" rx="4"/><path class="ln" d="M0 ${y(60).toFixed(1)}H${W}"/><text class="tx" x="${W + 4}" y="${(y(60) + 3.5).toFixed(1)}">1분</text>`
+        + rows.map((r, i) => { const x = W / rows.length * (i + .5), v = Math.min(r.sec, 180), hh = Math.max(3, v / max * H); return `<g style="--i:${i}"><rect class="br${r.sec ? '' : ' na'}" x="${(x - bw / 2).toFixed(1)}" y="${(H - hh).toFixed(1)}" width="${bw.toFixed(1)}" height="${hh.toFixed(1)}" rx="5"/><text x="${x.toFixed(1)}" y="${(H - hh - 5).toFixed(1)}" text-anchor="middle" class="vl">${r.sec ? r.sec : ''}</text><text x="${x.toFixed(1)}" y="${H + 16}" text-anchor="middle" class="tx">Q${i + 1}</text></g>`; }).join('') + '</svg>';
+    }
     function showResult(mode) {
       clearResume(); navTo('view-result');
       const fromReview = mode === 'quiz' && reviewCtx && reviewCtx.ref === filteredSession; reviewCtx = null;
       const fromPath = mode === 'quiz' && pathQuizCtx && pathQuizCtx.ref === filteredSession; if (fromPath) pathMarkQuiz(pathQuizCtx.ids); pathQuizCtx = null;
-      const total = filteredSession.length;
-      const gauge = document.getElementById('resultGauge'), actions = document.getElementById('resultActions');
-      const other = mode === 'quiz' ? 'interview' : 'quiz';
-      const otherData = other === 'interview' ? allInterviewData : allQuizData;
-      const otherReady = !currentKeyword || matchItems(otherData, currentKeyword).length > 0;
-      const topicLine = currentKeyword ? `주제: ${currentKeyword}` : '';
-      const set = (id, text) => { document.getElementById(id).textContent = text; };
-
+      const hero = document.getElementById('resultHero'), other = mode === 'quiz' ? 'interview' : 'quiz', otherReady = !currentKeyword || matchItems(other === 'interview' ? allInterviewData : allQuizData, currentKeyword).length > 0;
+      const topic = currentKeyword ? `<p class="rs-topic">주제: ${escH(currentKeyword)}</p>` : '', cell = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
+      const next = other === 'interview' ? '면접 연습으로 이어가기' : '문제 풀이로 이어가기';
+      const acts = (main) => `<div class="rs-act">${main}<div><button type="button" onclick="continueTo('${other}')" ${otherReady ? '' : 'disabled'}>${next}</button><button type="button" onclick="navTo('view-lobby')">홈으로</button></div></div>`;
       if (mode === 'quiz') {
-        const pct = total ? Math.round(correctCount / total * 100) : 0;
-        const color = pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#f43f5e';
-        const R = 54, C = 2 * Math.PI * R;
+        const rows = sessionLog.filter(Boolean), total = filteredSession.length, pct = total ? Math.round(correctCount / total * 100) : 0, wrongN = rows.filter(r => !r.ok).length;
         const em = examMeta; examMeta = null;
-        set('resultTitle', em ? '모의고사 결과' : fromReview ? '오늘의 복습 완료!' : '문제 풀이 완료!');
-        set('resultSub', (topicLine ? topicLine + ' · ' : '') + (pct >= 80 ? '훌륭해요! 🎉' : pct >= 50 ? '좋아요, 조금만 더! 💪' : '복습하고 다시 도전해 봐요 📖'));
-        gauge.innerHTML = `<div class="relative w-44 h-44">
-          <svg viewBox="0 0 128 128" class="w-full h-full -rotate-90">
-            <circle cx="64" cy="64" r="${R}" fill="none" stroke="currentColor" stroke-width="10" class="text-slate-200 dark:text-slate-700"></circle>
-            <circle id="gaugeArc" cx="64" cy="64" r="${R}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition: stroke-dashoffset 0.9s ease-out"></circle>
-          </svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <span class="text-xs font-bold text-slate-400 dark:text-slate-500">정답률</span>
-            <span class="font-bold text-slate-900 dark:text-white leading-none mt-1"><span class="font-display text-4xl">${pct}</span><span class="text-base text-slate-400 dark:text-slate-500">/100%</span></span>
-          </div>
-        </div>`;
-        if (pct >= 80) setTimeout(confetti, 500);
-        requestAnimationFrame(() => requestAnimationFrame(() => { const a = document.getElementById('gaugeArc'); if (a && pct > 0) a.style.strokeDashoffset = C * (1 - pct / 100); }));
-        set('scoreDetail', `${total}문제 중 ${correctCount}문제를 맞혔어요.` + (em ? ` (소요 ${fmtTime(em.used)} / 제한 ${fmtTime(em.limit)}${em.blank ? ' · 미응답 ' + em.blank + '개' : ''}${em.auto ? ' · 시간 종료' : ''})` : ''));
+        const t0 = stats.total.t - rows.length, avg = t0 >= 10 ? Math.round((stats.total.r - rows.filter(r => r.ok).length) / t0 * 100) : null, d = avg == null ? 0 : pct - avg;   // 이번 것을 뺀 지금까지의 정답률
+        const say = fromReview ? '맞힌 문제는 간격을 늘려 다시, 틀린 문제는 내일 다시 나와요' : pct === 100 ? '모든 문제 정답' : pct >= 80 ? '안정권, 틀린 문제만 정리' : pct >= 50 ? '절반 이상 정답, 약한 영역 보충 필요' : '이론을 다시 읽고 재도전 권장';
+        hero.innerHTML = `<div class="rs-h"><h2>${em ? '모의고사 결과' : fromReview ? '오늘의 복습 완료' : '문제 풀이 결과'}</h2>${topic}</div>
+          <div class="rs-main"><div class="rs-wm">${wmHtml(rows)}</div>
+          <div class="rs-sc"><p class="rs-pct"><b data-to="${pct}">${pct}</b><i>%</i></p><p class="rs-say">${say}</p>
+          <div class="rs-kv">${cell('정답', `${correctCount}/${total}`)}${em ? cell('소요 시간', `${fmtTime(em.used)}<small> / ${fmtTime(em.limit)}</small>`) : ''}${em && em.blank ? cell('미응답', `${em.blank}개`) : ''}${avg != null ? cell('이전 평균', `${avg}%<small class="${d > 0 ? 'up' : d < 0 ? 'dn' : ''}"> ${d > 0 ? '+' : ''}${d}%p</small>`) : ''}</div>${em && em.auto ? '<p class="rs-topic">시간 종료로 자동 제출</p>' : ''}</div></div>`
+          + acts(fromPath ? `<button type="button" class="p" onclick="ptOpen()">학습 코스로 돌아가기</button>${wrongN ? `<button type="button" class="s" onclick="retryWrong()">틀린 ${wrongN}문제 다시 풀기</button>` : ''}` : wrongN ? `<button type="button" class="p" onclick="retryWrong()">틀린 ${wrongN}문제 다시 풀기</button>` : `<button type="button" class="p" onclick="openSetup('quiz')">새 문제 풀기</button>`);
+        const b = hero.querySelector('[data-to]'), slow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!slow && pct) { const t1 = performance.now() + 250, dur = Math.min(1500, 500 + rows.length * 70), f = (t) => { if (!b.isConnected) return; const p = Math.max(0, Math.min(1, (t - t1) / dur)); b.textContent = Math.round(pct * p); if (p < 1) requestAnimationFrame(f); }; b.textContent = 0; requestAnimationFrame(f); }
+        renderReview();
       } else {
-        set('resultTitle', '면접 연습 완료!');
-        set('resultSub', topicLine);
-        gauge.innerHTML = `<div class="w-36 h-36 rounded-full bg-rose-50 dark:bg-rose-900/20 border-8 border-rose-200 dark:border-rose-800/40 flex items-center justify-center text-5xl">🗣️</div>`;
-        const o = ivGet(), a1 = filteredSession.filter(q => o[q.id]?.[0] === 1).length;
-        set('scoreDetail', a1 ? `${total}문항 중 ${a1}문항을 다시 연습할 질문으로 표시했어요.` : `${total}문항을 연습했어요. 소리 내어 답해 보면 더 좋아요.`);
+        const rows = ivLogFor === filteredSession ? ivLog.filter(Boolean) : [], o = ivGet(), again = filteredSession.filter(q => o[q.id]?.[0] === 1).length, ivN = ivAgainN();
+        const tm = rows.filter(r => r.sec), av = tm.length ? Math.round(tm.reduce((a, r) => a + r.sec, 0) / tm.length) : 0, ck = rows.filter(r => r.chk), hit = ck.reduce((a, r) => a + r.hit.length, 0), all = ck.reduce((a, r) => a + (r.q.key_points || []).length, 0);
+        hero.innerHTML = `<div class="rs-h"><h2>면접 연습 결과</h2>${topic}</div>
+          ${tm.length ? `<div class="rs-iv"><p>질문별 답변 시간 <span>(초)</span></p>${ivChart(rows)}</div>` : ''}
+          <div class="rs-kv wide">${cell('연습한 질문', `${filteredSession.length}개`)}${av ? cell('평균 답변 시간', ivSec(av)) : ''}${cell('핵심어', all ? `${hit}/${all}` : '점검 안 함')}${cell('다시 연습할 질문', `${again}개`)}</div>`
+          + acts(ivN ? `<button type="button" class="p" onclick="ivAgain()">다시 연습할 질문 ${ivN}개 이어서 하기</button>` : `<button type="button" class="p" onclick="openSetup('interview')">새 질문 연습하기</button>`);
+        document.getElementById('resultReview').classList.add('hidden');
       }
-
-      if (fromReview) set('resultSub', '맞힌 문제는 간격을 늘려 다시, 틀린 문제는 내일 다시 나와요.');
-      if (mode === 'quiz') renderReview(); else document.getElementById('resultReview').classList.add('hidden');
       renderInsight(mode);
-      const wrongN = mode === 'quiz' ? sessionLog.filter(r => r && !r.ok).length : 0;
-      const retryBtn = wrongN ? `<button onclick="retryWrong()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-md transition">🔁 틀린 ${wrongN}문제만 다시 풀기</button>` : '';
-      const nextLabel = other === 'interview' ? '🗣️ 실무 면접 대비로 이어가기' : '📝 실전 문제로 이어가기';
-      const pathBtn = fromPath ? `<button onclick="ptOpen()" class="w-full pbtn font-bold py-3.5 rounded-xl shadow-md transition">📚 학습 코스로 돌아가기</button>` : '';
-      const ivN = mode === 'interview' ? ivAgainN() : 0;
-      actions.innerHTML = pathBtn + retryBtn + (ivN ? `<button onclick="ivAgain()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-md transition">다시 연습할 질문 ${ivN}개 이어서 하기</button>` : '') + `
-        <button onclick="continueTo('${other}')" ${otherReady ? '' : 'disabled'} class="w-full pbtn font-bold py-3.5 rounded-xl shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed">${nextLabel}${otherReady ? '' : ' (준비 중)'}</button>
-        <button onclick="navTo('view-lobby')" class="w-full bg-white dark:bg-[#0a1020] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold py-3.5 rounded-xl transition">🏠 홈으로</button>`;
     }
 
     let mdTildeOff = false;
@@ -1739,42 +1718,96 @@
       if (currentIndex === filteredSession.length - 1) { nxt.innerText = "종료"; nxt.onclick = () => showResult('quiz'); } else { nxt.innerText = "다음"; nxt.onclick = () => { currentIndex++; renderQuiz(); }; }
       applyMathRendering();
     }
-    // ----- 면접 연출 (입장 애니메이션 + 면접관 말풍선). 설정/저사양/모션 감소 환경에서는 자동으로 꺼짐 -----
-    let ivT0 = 0, ivIntroFor = null, ivTimers = [], ivTyping = null, ivSkip = null;
+    // ----- 면접 연출: 면접관 세 명이 앉은 면접실(SVG). 묻는 사람이 앞으로 나오고, 답하는 동안 받아 적고, 답이 끝나면 고개를 끄덕인다.
+    //       '면접 연출 끄기'나 모션 감소 환경에서는 움직임 없이 바로 질문이 뜬다 -----
+    let ivT0 = 0, ivIntroFor = null, ivTimers = [], ivTyping = null, ivSkip = null, ivTick = null;
+    let ivLog = [], ivLogFor = null;   // 문항별 기록 { q, sec: 답변 시간(초), hit: 말한 핵심어 번호들, chk: 점검했는지 }
+    const IV_SEC = 60;   // 답변 시간 기준(초)
     const ivPref = () => { try { return localStorage.getItem('ivAnim') !== 'off'; } catch (e) { return true; } };
     const ivAnimOn = () => ivPref() && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    function updateIvToggle() { const b = document.getElementById('ivAnimToggle'); if (b) b.textContent = ivPref() ? '🎬 면접 연출 끄기' : '🎬 면접 연출 켜기'; }
+    function updateIvToggle() { const b = document.getElementById('ivAnimToggle'); if (b) b.textContent = ivPref() ? '면접 연출 끄기' : '면접 연출 켜기'; document.getElementById('iScene').classList.toggle('still', !ivAnimOn()); }
     function toggleIvAnim() { try { localStorage.setItem('ivAnim', ivPref() ? 'off' : 'on'); } catch (e) {} updateIvToggle(); }
-    const ivClear = () => { ivTimers.forEach(clearTimeout); ivTimers = []; ivTyping = null; };
+    const ivClear = () => { ivTimers.forEach(clearTimeout); ivTimers = []; ivTyping = null; clearInterval(ivTick); ivTick = null; };
     const ivLater = (fn, ms) => ivTimers.push(setTimeout(fn, ms));
+    const ivPhase = (p) => { document.getElementById('iCard').dataset.ph = p; document.getElementById('iScene').dataset.ph = p; };
+    // 면접관 한 명. (0,0) = 얼굴 가운데
+    function ivPerson(o) {
+      const eye = (x) => `<ellipse class="ey" cx="${x}" cy="1" rx="1.700" ry="2.100" fill="#2b2f3a"/>`;
+      return `<g class="ps" data-n="${o.n}" transform="translate(${o.x} ${o.y}) scale(${o.s || 1})"><g class="ps-in">
+        <path d="M-49 104C-50 66-40 52-13 43L13 43C40 52 50 66 49 104Z" fill="${o.suit}"/><path d="M-49 104C-50 66-40 52-22 46C-30 62-32 84-30 104Z" fill="#000" opacity=".12"/>
+        ${o.top}
+        <g class="hd">${o.back || ''}<path d="M-8 14H8V38C8 45-8 45-8 38Z" fill="${o.skin}"/><path d="M-8 24C-3 30 3 30 8 24V31C3 36-3 36-8 31Z" fill="#000" opacity=".13"/>
+        <ellipse cx="-19" cy="3" rx="3.200" ry="5" fill="${o.skin}"/><ellipse cx="19" cy="3" rx="3.200" ry="5" fill="${o.skin}"/><path d="M-19-6C-19-24 19-24 19-6V6C19 19 9 27 0 27C-9 27-19 19-19 6Z" fill="${o.skin}"/>
+        ${eye(-7.500)}${eye(7.500)}<path d="M-11.500-5.500Q-7.500-7.800-4-5.800M4-5.800Q7.500-7.800 11.500-5.500" fill="none" stroke="${o.brow || '#2b2f3a'}" stroke-width="1.700" stroke-linecap="round"/><path d="M0 3V9.500H-2" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="mo" d="M-4.500 16Q0 18.600 4.500 16" fill="none" stroke="#8d4a45" stroke-width="1.900" stroke-linecap="round"/><ellipse class="mt" cx="0" cy="16.600" rx="3.600" ry="2.600" fill="#7c3b3a"/>
+        ${o.hair}${o.gl ? '<g fill="none" stroke="#39414f" stroke-width="1.500"><rect x="-13.500" y="-3.800" width="11" height="9.400" rx="3.600"/><rect x="2.500" y="-3.800" width="11" height="9.400" rx="3.600"/><path d="M-2.500 0H2.500M-13.500-.500L-19-1.500M13.500-.500L19-1.500"/></g>' : ''}</g></g></g>`;
+    }
+    function ivBuild() {
+      const box = document.getElementById('iScene'); if (box.firstElementChild) return;
+      const tie = (c) => `<path d="M-13 43L0 62L13 43L8 38H-8Z" fill="#fff"/><path d="M-3.500 50H3.500L2.600 55L5.500 84L0 91L-5.500 84L-2.600 55Z" fill="${c}"/><path d="M-13 43L-22 47L-17 66L-6 98L-3 104H-12L-26 62ZM13 43L22 47L17 66L6 98L3 104H12L26 62Z" fill="#000" opacity=".16"/>`;
+      const open = `<path d="M-12 43L0 74L12 43L8 38H-8Z" fill="#f7f3ee"/><path d="M-13 43L-23 47L-18 64L-1 98L1 98L18 64L23 47L13 43L0 78Z" fill="#000" opacity=".16"/>`;
+      const men = `<path d="M-20.500 2C-24-22-10-31 3-29C17-29 23-18 20.500 2C19-5 18-10 14-13C6-10-6-10-13-14C-18-10-19-5-20.500 2Z" fill="#23262f"/>`;
+      const gray = `<path d="M-20.500 3C-23-18-12-28 0-28C13-28 23-18 20.500 3C19-3 18-8 16-12C10-19-8-20-15-13C-18-8-19-3-20.500 3Z" fill="#8b919e"/>`;
+      const bobB = `<path d="M-24 24C-29-6-24-31 0-31C24-31 29-6 24 24C22 32 13 34 9 30V8H-9V30C-13 34-22 32-24 24Z" fill="#3a2b2b"/>`, bobF = `<path d="M-20 4C-22-20-8-27 2-26C14-26 22-18 20 4C18-6 14-12 7-15C1-8-10-5-17-6C-19-3-19.500 0-20 4Z" fill="#3a2b2b"/>`;
+      const P = [ivPerson({ n: 0, x: 92, y: 98, s: .95, skin: '#eebf9d', suit: '#3f4a63', top: tie('#a8504e'), hair: men, gl: 1 }), ivPerson({ n: 2, x: 308, y: 98, s: .95, skin: '#e8b694', suit: '#4b4f5c', top: tie('#4c6f8f'), hair: gray, brow: '#7b818e' }), ivPerson({ n: 1, x: 200, y: 92, s: 1.04, skin: '#f3cbab', suit: '#2f3a55', top: open, back: bobB, hair: bobF })];
+      const plate = (x, t, n) => `<g data-n="${n}" transform="translate(${x} 214)"><path d="M-24 0H24L21-14H-21Z" class="np"/><text y="-3.600" text-anchor="middle">${t}</text></g>`;
+      const note = (x, n) => `<g class="wr" data-n="${n}" transform="translate(${x} 188)"><path d="M-20 6L-15-5H17L21 6Z" fill="#fff"/><path d="M-11 1H8M-10-2H5" stroke="#b8c1d1" stroke-width="1.200"/><g class="pen"><path d="M6 0L16-13" stroke="#39414f" stroke-width="2.600" stroke-linecap="round"/><path d="M13-6C19-14 29-9 28 0C24 5 16 4 13-6Z" fill="${n === 1 ? '#f3cbab' : '#ebba98'}"/></g></g>`;
+      box.innerHTML = `<div class="sc-cam"><svg viewBox="0 0 400 236" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="ivSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="k1"/><stop offset="1" class="k2"/></linearGradient><linearGradient id="ivDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="d1"/><stop offset="1" class="d2"/></linearGradient><radialGradient id="ivGl" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+        <rect class="wl" x="-200" y="-120" width="800" height="360"/>
+        <g><rect x="34" y="6" width="332" height="122" rx="3" fill="url(#ivSky)"/><g class="ct"><path d="M34 128V84H58V70H82V96H100V58H122V128ZM136 128V90H176V78H188V90H226V128ZM240 128V64H262V88H284V74H312V98H336V82H366V128Z"/><path class="ct2" d="M136 90L149 80V90L162 80V90L175 80V90Z"/></g><g class="cl"><path d="M64 78h4M72 78h4M64 88h4M106 68h4M113 68h4M106 80h4M113 92h4M246 74h4M254 84h4M246 96h4M290 84h4M299 84h4M290 98h4M318 106h4M344 92h4M352 104h4M146 102h6M160 102h6M200 102h6"/></g>
+        <path class="fm" d="M34 6H366V128H34ZM117 6V128M200 6V128M283 6V128" fill="none"/></g>
+        <rect x="34" y="6" width="332" height="122" fill="url(#ivGl)"/>
+        ${P.join('')}
+        <path class="dk" d="M-200 196H600V240H-200Z" fill="url(#ivDesk)"/><path d="M-200 196H600V200H-200Z" class="de"/>
+        ${note(92, 0)}${note(200, 1)}${note(308, 2)}${plate(92, '실무', 0)}${plate(200, '기술', 1)}${plate(308, '인사', 2)}
+      </svg></div>`;
+    }
+    // 묻는 사람: 인성·경험은 인사, 나머지는 실무와 기술이 번갈아 묻는다
+    const ivWho = (q) => q.category === '인성·경험' ? 2 : (currentIndex + 1) % 2;
+    const IV_WHO = ['실무 면접관', '기술 면접관', '인사 면접관'];
+    // 말하는 순서 안내: 기준 시간(1분)을 세 토막으로 나눠 지금 어디쯤인지 짚어 준다
+    const ivSteps = (q) => q.category === '인성·경험' ? [['상황', '언제, 어떤 일이었는지'], ['행동', '내가 한 일과 이유'], ['결과', '달라진 점과 배운 점']] : [['결론', '핵심을 한 문장으로'], ['이유', '원리와 근거'], ['예시', '공정·수치·사례']];
     function ivFinishTyping() { if (!ivTyping) return false; const t = ivTyping; ivClear(); t.done(); return true; }
     function ivAsk(i) {
-      const title = document.getElementById('iTitle'), dots = document.getElementById('iDots'), reveal = document.getElementById('iRevealBtn'), full = String(i.question || '');
-      const done = () => { ivTyping = null; ivT0 = Date.now(); title.classList.remove('iv-typing'); title.textContent = full; dots.classList.add('hidden'); reveal.classList.remove('hidden'); reveal.classList.add('iv-pop'); applyMathRendering(); };
-      if (!ivAnimOn() || /\$/.test(full)) return done();   // 수식이 있는 질문은 타이핑 없이 바로 표시
-      title.textContent = ''; dots.classList.remove('hidden');
-      ivTyping = { done };
-      ivLater(() => {
-        dots.classList.add('hidden'); title.classList.add('iv-typing');
-        const delay = Math.max(14, Math.min(34, 1500 / Math.max(1, full.length))); let n = 0;
-        const step = () => { n++; title.textContent = full.slice(0, n); if (n >= full.length) done(); else ivLater(step, delay); };
-        step();
-      }, 650);
+      const title = document.getElementById('iTitle'), full = String(i.question || '');
+      const done = () => { ivTyping = null; title.textContent = full; applyMathRendering(); ivListen(i); };
+      ivPhase('ask');
+      if (!ivAnimOn() || /\$/.test(full)) return done();   // 수식이 있는 질문은 한 번에 표시
+      const words = full.split(/(\s+)/), gap = Math.max(55, Math.min(130, 1900 / words.length));
+      title.innerHTML = words.map((w, k) => w.trim() ? `<span class="iw" style="animation-delay:${Math.round(k * gap / 2)}ms">${escH(w)}</span>` : ' ').join('');
+      ivTyping = { done }; ivLater(done, words.length * gap / 2 + 420);
+    }
+    // 질문이 끝나면 바로 답변 시간을 잰다
+    function ivListen(i) {
+      ivPhase('answer'); ivT0 = Date.now(); const bt = document.getElementById('iRevealBtn'); bt.disabled = false;
+      const ring = document.getElementById('iRing'), clock = document.getElementById('iClock'), st = document.querySelectorAll('#iSteps li');
+      const draw = () => {
+        const s = Math.floor((Date.now() - ivT0) / 1000), k = Math.min(1, s / IV_SEC);
+        clock.textContent = `${Math.floor(s / 60)}:${pad2(s % 60)}`; ring.style.strokeDashoffset = 100 * (1 - k); ring.classList.toggle('ov', s > IV_SEC * 1.5);
+        const at = k < .25 ? 0 : k < .75 ? 1 : 2; st.forEach((n, x) => { n.classList.toggle('on', x === at); n.classList.toggle('ok', x < at); });
+      };
+      draw(); ivTick = setInterval(() => { if (currentViewId !== 'view-interview') { clearInterval(ivTick); ivTick = null; return; } draw(); }, 500);
     }
     function ivIntro(cb) {
-      const o = document.getElementById('iIntro'); if (!o) return cb();
-      o.classList.remove('hidden', 'out', 'play'); void o.offsetWidth; o.classList.add('play');
-      const end = () => { if (o.classList.contains('out')) return; ivClear(); ivSkip = null; o.classList.add('out'); ivLater(() => { o.classList.add('hidden'); o.classList.remove('out', 'play'); cb(); }, 320); };
-      o.onclick = end; ivSkip = end; ivLater(end, 3700);
+      const o = document.getElementById('iIntro'), sc = document.getElementById('iScene'); if (!o) return cb();
+      ivPhase('enter'); o.classList.remove('hidden', 'play'); sc.classList.remove('in'); void o.offsetWidth; o.classList.add('play'); sc.classList.add('in');
+      let over = false; const end = () => { if (over) return; over = true; ivClear(); ivSkip = null; o.onclick = null; o.classList.add('hidden'); o.classList.remove('play'); cb(); };
+      o.onclick = end; ivSkip = () => { sc.classList.remove('in'); end(); }; ivLater(end, 2100);
     }
     function renderInterview() {
-      const i = filteredSession[currentIndex];
-      document.getElementById('iBadge').innerText = i.category; document.getElementById('iProgress').innerText = `${currentIndex+1}/${filteredSession.length}`; document.getElementById('iBar').style.width = (currentIndex / filteredSession.length * 100) + '%'; document.getElementById('iEyebrow').textContent = `INTERVIEW ${pad2(currentIndex + 1)}`;
-      document.getElementById('iGhost').textContent = i.question; document.getElementById('iTitle').textContent = i.question;
-      document.getElementById('iRevealBtn').classList.add('hidden'); document.getElementById('iRevealBtn').classList.remove('iv-pop'); document.getElementById('iExpBox').classList.add('hidden');
-      ivClear(); ivSkip = null; updateIvToggle();
+      const i = filteredSession[currentIndex], n = filteredSession.length;
+      if (ivLogFor !== filteredSession) { ivLogFor = filteredSession; ivLog = []; }
+      ivBuild(); ivClear(); ivSkip = null; updateIvToggle();
+      const who = ivWho(i), sc = document.getElementById('iScene'); sc.querySelectorAll('[data-n]').forEach(p => p.classList.toggle('spk', +p.dataset.n === who));
+      document.getElementById('iBadge').textContent = i.category; document.getElementById('iWho').textContent = IV_WHO[who];
+      document.getElementById('iProgress').textContent = `${currentIndex + 1}/${n}`; document.getElementById('iBar').style.width = (currentIndex / n * 100) + '%';
+      document.getElementById('iSteps').innerHTML = ivSteps(i).map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
+      document.getElementById('iTitle').textContent = i.question; document.getElementById('iClock').textContent = '0:00'; document.getElementById('iRing').style.strokeDashoffset = 100;
+      const bt = document.getElementById('iRevealBtn'); bt.classList.remove('hidden'); bt.disabled = true; document.getElementById('iExpBox').classList.add('hidden');
       const first = ivIntroFor !== filteredSession && currentIndex === 0; ivIntroFor = filteredSession;
       const iv = document.getElementById('iIntro'); if (iv) iv.classList.add('hidden');
+      window.scrollTo(0, 0);
       if (first && ivAnimOn()) { document.getElementById('iTitle').textContent = ''; ivIntro(() => ivAsk(i)); } else ivAsk(i);
       applyMathRendering();
     }
@@ -1785,19 +1818,31 @@
     function ivRate(v) { const id = filteredSession[currentIndex].id, o = ivGet(); if (o[id]?.[0] === v) delete o[id]; else o[id] = [v, Date.now()]; try { localStorage.setItem(IV_KEY, JSON.stringify(o)); } catch (e) {} ivRateDraw(id); }
     function ivRateDraw(id) { const r = ivGet()[id]?.[0]; document.querySelectorAll('#iRate [data-v]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === r))); }
     function ivAgain() { currentMode = 'interview'; const o = ivGet(); filteredSession = allInterviewData.filter(q => o[q.id]?.[0] === 1).sort((a, b) => o[a.id][1] - o[b.id][1]).slice(0, 10); if (!filteredSession.length) return; currentKeyword = null; currentIndex = 0; sessionLog = []; navTo('view-interview'); renderInterview(); }
+    // 핵심어 점검: 답변에 넣은 핵심어를 직접 누른다. 결과 화면에서 빠뜨린 핵심어로 모아 보여 준다
+    function ivHit(k) {
+      const r = ivLog[currentIndex]; if (!r) return; r.chk = true; r.hit = r.hit.includes(k) ? r.hit.filter(x => x !== k) : r.hit.concat(k); ivHitDraw(); saveResume();
+    }
+    function ivHitDraw() {
+      const r = ivLog[currentIndex], ks = r.q.key_points || [];
+      document.querySelectorAll('#iKeywords button').forEach((b, k) => b.setAttribute('aria-pressed', r.hit.includes(k)));
+      document.getElementById('iHitN').textContent = `${r.hit.length}/${ks.length}`;
+    }
+    const ivSec = (s) => s >= 60 ? `${Math.floor(s / 60)}분 ${s % 60}초` : `${s}초`;
     function revealInterview() {
-      const i = filteredSession[currentIndex];
-      document.getElementById('iRevealBtn').classList.add('hidden'); document.getElementById('iExpBox').classList.remove('hidden'); saveResume(); addPoints(1, null, { k: 'iv', cat: i.category, id: i.id }); document.getElementById('iBar').style.width = ((currentIndex + 1) / filteredSession.length * 100) + '%';
-      document.getElementById('iKeywords').innerHTML = (i.key_points||[]).map(k=>`<span class="bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 px-2 py-1 rounded text-xs font-bold">#${k}</span>`).join('');
+      const i = filteredSession[currentIndex], n = filteredSession.length, sec = ivT0 ? Math.round((Date.now() - ivT0) / 1000) : 0; ivT0 = 0; ivClear();
+      ivLog[currentIndex] = { q: i, sec: sec >= 5 && sec < 1800 ? sec : 0, hit: [], chk: false };
+      document.getElementById('iRevealBtn').classList.add('hidden'); document.getElementById('iExpBox').classList.remove('hidden'); ivPhase('review');
+      saveResume(); addPoints(1, null, { k: 'iv', cat: i.category, id: i.id }); document.getElementById('iBar').style.width = ((currentIndex + 1) / n * 100) + '%';
+      document.getElementById('iKeywords').innerHTML = (i.key_points || []).map((k, x) => `<button type="button" aria-pressed="false" onclick="ivHit(${x})">${escH(k)}</button>`).join(''); ivHitDraw();
       document.getElementById('iAnsText').innerText = i.interview_answer;
       const it = document.getElementById('iIntent'); it.classList.toggle('hidden', !i.intent); it.lastElementChild.textContent = i.intent || '';
-      const sec = ivT0 ? Math.round((Date.now() - ivT0) / 1000) : 0; ivT0 = 0; document.getElementById('iTime').textContent = sec >= 5 && sec < 1800 ? `답변에 걸린 시간 ${sec >= 60 ? Math.floor(sec / 60) + '분 ' : ''}${sec % 60}초` : '';
+      document.getElementById('iTime').textContent = ivLog[currentIndex].sec ? `답변 시간 ${ivSec(ivLog[currentIndex].sec)}` : '';
       ivRateDraw(i.id);
-      const fu = i.follow_up && stGet().ivFollow !== 0, fw = document.getElementById('iFollow'); fw.classList.toggle('hidden', !fu); fw.classList.remove('iv-pop'); void fw.offsetWidth; if (fu) fw.classList.add('iv-pop');
+      const fu = i.follow_up && stGet().ivFollow !== 0, fw = document.getElementById('iFollow'); fw.classList.toggle('hidden', !fu); fw.classList.remove('open');
       if (fu) { document.getElementById('iFollowQ').innerText = i.follow_up; document.getElementById('iFollowA').innerText = i.follow_up_answer || ''; }
       const nxt = document.getElementById('iNextBtn');
-      if(currentIndex === filteredSession.length-1) { nxt.innerText = "종료"; nxt.onclick = () => showResult('interview'); } else { nxt.innerText = "다음"; nxt.onclick = ()=>{currentIndex++; renderInterview();} }
-      applyMathRendering();
+      if (currentIndex === n - 1) { nxt.innerText = '결과 보기'; nxt.onclick = () => showResult('interview'); } else { nxt.innerText = '다음 질문'; nxt.onclick = () => { currentIndex++; renderInterview(); }; }
+      applyMathRendering(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     // 약점 = 과목별(4가지) 최근 풀이 정답률이 70% 미만인 과목. 최근 풀이는 주제별로 남긴 최근 6번 기록을 과목 단위로 합친 것이고, 기록이 짧으면 전체 기록으로 본다.
     function subjectAcc(cat) {
@@ -2078,53 +2123,48 @@
       filteredSession = wrong.sort(() => Math.random() - 0.5);
       currentIndex = 0; correctCount = 0; sessionLog = []; currentMode = 'quiz'; navTo('view-quiz'); renderQuiz();
     }
-    // 결과 화면 '영역별 결과': 영역(카테고리)별 정답률, 가장 약한 영역, 틀린 문제와 이어진 이론
+    // 결과 화면 아래쪽. 문제: 영역별 정답률·약한 영역·이어 볼 이론 / 면접: 질문마다 빠뜨린 핵심어·이어 볼 이론
+    const rsTheories = (qs) => { const seen = new Set(), ths = []; qs.forEach(q => { const t = theoryFor(q); if (t && !seen.has(t.id)) { seen.add(t.id); ths.push(t); } });
+      return ths.length ? `<h3 class="rs-t2">다시 볼 이론</h3><div class="rs-ths">${ths.slice(0, 3).map(t => `<button type="button" onclick="openTheory('${t.id}')"><span>${escH(t.title)}</span><i aria-hidden="true"></i></button>`).join('')}</div>` : ''; };
     function renderInsight(mode) {
       const box = document.getElementById('resultInsight'); if (!box) return;
-      const rows = mode === 'quiz' ? sessionLog.filter(Boolean) : [];
+      if (mode === 'interview') {
+        const rows = ivLogFor === filteredSession ? ivLog.filter(Boolean) : [], o = ivGet();
+        box.classList.toggle('hidden', !rows.length); if (!rows.length) { box.innerHTML = ''; return; }
+        box.innerHTML = `<h3>질문별 돌아보기</h3><ol class="rs-qs">${rows.map(r => { const ks = r.q.key_points || [], rt = o[r.q.id]?.[0], miss = ks.filter((k, x) => !r.hit.includes(x));
+          return `<li><p>${escH(r.q.question)}</p><div>${rt ? `<em class="${rt === 1 ? 'no' : 'ok'}">${rt === 1 ? '다시 연습' : '말할 수 있음'}</em>` : ''}${r.sec ? `<span>${ivSec(r.sec)}</span>` : ''}${r.chk ? `<span>핵심어 ${r.hit.length}/${ks.length}</span>` : ''}</div>${r.chk && miss.length ? `<div class="ms"><b>빠뜨린 핵심어</b>${miss.map(k => `<i>${escH(k)}</i>`).join('')}</div>` : ''}</li>`; }).join('')}</ol>`
+          + rsTheories(rows.filter(r => o[r.q.id]?.[0] === 1 || (r.chk && r.hit.length < (r.q.key_points || []).length)).map(r => r.q));
+        applyMathRendering(); return;
+      }
+      const rows = sessionLog.filter(Boolean);
       if (!rows.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
       const by = {};
       rows.forEach(r => { const c = r.q.category || '기타', o = by[c] || (by[c] = { n: 0, ok: 0 }); o.n++; if (r.ok) o.ok++; });
-      const cats = Object.keys(by).sort((x, y) => by[y].n - by[x].n);
-      const bars = cats.map(c => { const o = by[c], pct = Math.round(o.ok / o.n * 100), col = pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#f43f5e';
-        return `<div><div class="flex items-center justify-between text-xs mb-1"><span class="font-bold text-slate-700 dark:text-slate-200">${escH(c)}</span><span class="font-bold text-slate-500 dark:text-slate-400">${o.ok}/${o.n}</span></div><div class="h-2 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:${col}"></div></div></div>`; }).join('');
-      const cand = cats.filter(c => by[c].n >= 2).sort((x, y) => (by[x].ok / by[x].n) - (by[y].ok / by[y].n) || (by[y].n - by[y].ok) - (by[x].n - by[x].ok));
-      const weak = cand[0] && by[cand[0]].ok < by[cand[0]].n ? cand[0] : null;
-      const wrong = rows.filter(r => !r.ok), seen = new Set(), ths = [];
-      wrong.forEach(r => { const t = theoryFor(r.q); if (t && !seen.has(t.id)) { seen.add(t.id); ths.push(t); } });
-      const head = weak
-        ? `<p class="text-sm text-slate-600 dark:text-slate-300 mb-4"><span class="font-bold">가장 약한 영역</span> · <span class="font-bold text-rose-500 dark:text-rose-400">${escH(weak)}</span> <span class="text-xs text-slate-400">${by[weak].ok}/${by[weak].n}</span></p>`
-        : (wrong.length ? '' : `<p class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mb-4">틀린 문제가 없어요. 모든 영역이 탄탄해요!</p>`);
-      const thBtns = ths.slice(0, 3).map(t => `<button type="button" onclick="openTheory('${t.id}')" class="w-full text-left text-sm font-semibold text-indigo-700 dark:text-cyan-300 bg-indigo-50 dark:bg-white/5 hover:bg-indigo-100 dark:hover:bg-white/10 rounded-xl px-3 py-2.5 transition truncate">📖 ${escH(t.title)}</button>`).join('');
-      const small = rows.length < 10 ? `<p class="text-[11px] text-slate-400 dark:text-slate-500 mt-4">문제 수가 적어서 참고용이에요. 문항을 늘리면 더 정확해져요.</p>` : '';
-      box.innerHTML = `<h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">영역별 결과</h3>${head}<div class="space-y-3">${bars}</div>`
-        + (thBtns ? `<h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-5 mb-2">다시 보면 좋은 이론</h4><div class="space-y-2">${thBtns}</div>` : '') + small;
+      const cats = Object.keys(by).sort((x, y) => by[x].ok / by[x].n - by[y].ok / by[y].n || by[y].n - by[x].n);
+      const weak = cats.find(c => by[c].n >= 2 && by[c].ok < by[c].n);
+      box.innerHTML = `<h3>영역별 결과</h3><div class="rs-bars">${cats.map(c => { const o = by[c], pct = Math.round(o.ok / o.n * 100); return `<div><p><b>${escH(c)}</b>${c === weak && cats.length > 1 ? '<em>보충 필요</em>' : ''}<span>${o.ok}/${o.n}</span></p><div class="bar ${pct >= 80 ? 'ok' : pct >= 50 ? 'md' : 'no'}"><i style="width:${pct}%"></i></div></div>`; }).join('')}</div>`
+        + rsTheories(rows.filter(r => !r.ok).map(r => r.q)) + (rows.length < 10 ? '<p class="rs-note">문제 수가 적어 참고용</p>' : '');
       box.classList.remove('hidden');
     }
     function renderReview() {
-      const box = document.getElementById('resultReview'), list = document.getElementById('reviewList');
-      const rows = sessionLog.filter(Boolean);
+      const box = document.getElementById('resultReview'), list = document.getElementById('reviewList'), rows = sessionLog.filter(Boolean), bad = rows.filter(r => !r.ok).length;
       if (!rows.length) { box.classList.add('hidden'); return; }
-      box.classList.remove('hidden'); list.innerHTML = '';
-      rows.forEach((r, i) => {
-        const q = r.q, d = document.createElement('div');
-        d.className = 'rounded-xl border ' + (r.ok ? 'border-indigo-200 dark:border-emerald-900/60' : 'border-rose-200 dark:border-rose-900/50');
-        d.innerHTML = `<button data-rv="${i}" class="w-full flex items-center gap-3 p-3 text-left">
-            <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-sm font-bold ${r.ok ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-indigo-400' : 'bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400'}">${r.ok ? 'O' : 'X'}</span>
-            <span class="flex-1 min-w-0 text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">${i + 1}. ${escH(q.question)}</span>
-            <span class="text-slate-300 dark:text-slate-600">⌄</span></button>
-          <div id="rv-${i}" class="hidden px-4 pb-4 text-sm">
-            <p class="font-bold text-slate-900 dark:text-white mb-3">${q.question}</p>
-            <p class="mb-1 ${r.ok ? 'text-emerald-600 dark:text-indigo-400' : 'text-rose-500 dark:text-rose-400'}">내 답: ${r.picked < 0 ? '미응답' : (r.picked + 1) + '번 · ' + q.options[r.picked]}</p>
-            ${r.ok ? '' : `<p class="mb-2 text-emerald-600 dark:text-indigo-400 font-bold">정답: ${q.answer + 1}번 · ${escH(q.options[q.answer])}</p>`}
-            ${explainHtml(q, r.picked)}${theoryLinkHtml(q)}</div>`;
-        list.appendChild(d);
-      });
+      box.classList.remove('hidden');
+      const tab = document.getElementById('reviewTabs'); tab.classList.toggle('hidden', !bad || bad === rows.length);
+      tab.innerHTML = `<button type="button" data-rf="all" aria-pressed="true">전체 ${rows.length}</button><button type="button" data-rf="no" aria-pressed="false">틀린 문제 ${bad}</button>`; list.classList.remove('only');
+      list.innerHTML = rows.map((r, i) => {
+        const q = r.q;
+        return `<div class="rv ${r.ok ? 'ok' : r.picked < 0 ? 'na' : 'no'}" id="rvw-${i}"><button type="button" data-rv="${i}" aria-expanded="false"><b>${i + 1}</b><span>${escH(q.question)}</span><i aria-hidden="true"></i></button>
+          <div id="rv-${i}" class="rv-b hidden"><p class="q">${escH(q.question)}</p><p class="${r.ok ? 'g' : 'r'}">내 답: ${r.picked < 0 ? '미응답' : (r.picked + 1) + '번 · ' + escH(q.options[r.picked])}</p>${r.ok ? '' : `<p class="g">정답: ${q.answer + 1}번 · ${escH(q.options[q.answer])}</p>`}${explainHtml(q, r.picked)}${theoryLinkHtml(q)}</div></div>`;
+      }).join('');
       applyMathRendering();
     }
-    document.getElementById('reviewList').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-rv]'); if (b) document.getElementById('rv-' + b.dataset.rv).classList.toggle('hidden');
-    });
+    function rvOpen(i, on) { const b = document.getElementById('rv-' + i); if (!b) return; const show = on == null ? b.classList.contains('hidden') : on; b.classList.toggle('hidden', !show); b.parentNode.querySelector('[data-rv]').setAttribute('aria-expanded', show); }
+    document.getElementById('reviewList').addEventListener('click', (e) => { const b = e.target.closest('[data-rv]'); if (b) rvOpen(b.dataset.rv); });
+    document.getElementById('reviewTabs').addEventListener('click', (e) => { const b = e.target.closest('[data-rf]'); if (!b) return; document.getElementById('reviewList').classList.toggle('only', b.dataset.rf === 'no'); document.querySelectorAll('#reviewTabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    // 웨이퍼 맵의 칸을 누르면 그 문제의 해설을 연다
+    const wmGo = (e) => { const d = e.target.closest('[data-die]'); if (!d || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); document.getElementById('reviewList').classList.remove('only'); document.querySelectorAll('#reviewTabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.rf === 'all')); rvOpen(d.dataset.die, true); document.getElementById('rvw-' + d.dataset.die).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    document.getElementById('resultHero').addEventListener('click', wmGo); document.getElementById('resultHero').addEventListener('keydown', wmGo);
     function toggleStar() {
       const id = filteredSession[currentIndex].id; const s = document.getElementById('starBtn');
       if(starredIds.includes(id)) { starredIds = starredIds.filter(x=>x!==id); s.innerText="☆"; s.className="text-3xl text-slate-300 dark:text-slate-600"; } else { starredIds.push(id); s.innerText="★"; s.className="text-3xl text-amber-400"; }
@@ -3028,7 +3068,7 @@
     function saveResume() {
       if (currentMode !== 'quiz' && currentMode !== 'interview') return;
       if (currentIndex + 1 >= filteredSession.length) return clearResume();
-      try { localStorage.setItem(RESUME_KEY, JSON.stringify({ mode: currentMode, ids: filteredSession.map(x => x.id), next: currentIndex + 1, correct: correctCount, kw: currentKeyword, log: sessionLog.map(r => r ? { id: r.q.id, picked: r.picked } : null), t: Date.now() })); } catch (e) {}
+      try { localStorage.setItem(RESUME_KEY, JSON.stringify({ mode: currentMode, ids: filteredSession.map(x => x.id), next: currentIndex + 1, correct: correctCount, kw: currentKeyword, log: sessionLog.map(r => r ? { id: r.q.id, picked: r.picked } : null), iv: currentMode === 'interview' ? ivLog.map(r => r ? [r.sec, r.hit, r.chk ? 1 : 0] : null) : undefined, t: Date.now() })); } catch (e) {}
     }
     function clearResume() { try { localStorage.removeItem(RESUME_KEY); } catch (e) {} renderResumeBanner(); }
     function renderResumeBanner() {
@@ -3045,6 +3085,7 @@
       if (list.length !== r.ids.length) { clearResume(); return alert('일부 문항이 바뀌어서 이어 풀 수 없어요.'); }
       filteredSession = list; currentIndex = r.next; correctCount = r.correct || 0; currentKeyword = r.kw || null; currentMode = r.mode;
       sessionLog = (r.log || []).map(e => { const q = e && list.find(x => x.id === e.id); return q ? { q, picked: e.picked, ok: e.picked === q.answer } : null; });
+      if (r.mode === 'interview') { ivLogFor = filteredSession; ivLog = (r.iv || []).map((e, k) => e && list[k] ? { q: list[k], sec: e[0], hit: e[1] || [], chk: !!e[2] } : null); }
       navTo(r.mode === 'quiz' ? 'view-quiz' : 'view-interview'); if (r.mode === 'quiz') renderQuiz(); else renderInterview();
     }
 
@@ -3088,7 +3129,7 @@
         else if (next && !document.getElementById('qExpBox').classList.contains('hidden')) click(document.getElementById('qNextBtn'));
         else if (k === 's' || k === 'S') toggleStar();
       } else if (currentViewId === 'view-interview') {
-        if (next) { if (ivSkip) return ivSkip(); if (ivFinishTyping()) return; if (!document.getElementById('iRevealBtn').classList.contains('hidden')) click(document.getElementById('iRevealBtn')); else click(document.getElementById('iNextBtn')); }
+        if (next) { if (ivSkip) return ivSkip(); if (ivFinishTyping()) return; if (!document.getElementById('iRevealBtn').classList.contains('hidden')) click(document.getElementById('iRevealBtn')); else if (k !== ' ' || e.target === document.body) { if (k !== 'ArrowRight' && e.target.closest && e.target.closest('#iExpBox button')) return; click(document.getElementById('iNextBtn')); } }
       } else if (currentViewId === 'view-exam' && exam) {
         if (num >= 0) click(document.getElementById('exOptions').children[num]);
         else if (k === 'ArrowRight') examGo(1); else if (k === 'ArrowLeft') examGo(-1);
@@ -3653,7 +3694,7 @@
       const b = e.target.closest && e.target.closest('[data-go]'); if (!b) return;
       const i = b.dataset.go.indexOf(':'), k = b.dataset.go.slice(0, i), id = b.dataset.go.slice(i + 1); e.preventDefault();
       if (k === 'lab' && LABS[id]) labOpen(id); else if (k === 'jx' && EXP_JX[id]) jxOpen(id); else if (k === 'th') openTheory(id);
-      else if (k === 'map') { careerState.type = id; careerState.hover = null; navTo('view-careers'); }
+      else if (k === 'map') { careerState.type = id; careerState.view = 'map'; navTo('view-careers'); }
     });
     // 목록 카드: 무료 맛보기 / 이용권 / 이용 중 표시와 마지막 점수 (기록은 이 기기에만 저장돼요)
     function jxMarkProgress() {
