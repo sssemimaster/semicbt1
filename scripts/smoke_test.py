@@ -51,6 +51,9 @@ async def check(browser, base, lang, width, dark):
     else:
         return [f"[{tag}] 자료를 불러오지 못함"]
 
+    if lang == "en":   # 기기마다 글꼴 너비가 다르므로 영어는 넓은 글꼴로도 넘치지 않는지 본다
+        await pg.add_style_tag(content="body *:not(.katex *) { font-family: 'DejaVu Sans', Verdana, sans-serif !important; }")
+
     async def look(name, js, need=40):
         errs.clear()
         try:
