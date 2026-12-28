@@ -1694,6 +1694,7 @@ window.I18N_EN = {
 "° · 어닐": "° · anneal",
 ">접합 <b": ">Junction <b",
 "없음": "None",
+"무기한": "No expiry",
 ">면저항": ">Sheet resistance",
 ">결함": ">Defects",
 ">생산량": ">Throughput",

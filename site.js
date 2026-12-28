@@ -540,7 +540,8 @@
     const won = (n) => window.LANG === 'en' ? '₩' + Number(n).toLocaleString('en-US') + ' (≈ ' + usd(n) + ')' : Number(n).toLocaleString('ko-KR') + '원';
     const payDate = (ms) => { const d = new Date(ms); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; };
     // 내 이용권 상태 한 줄 (사용 중이 아니면 빈 문자열)
-    const passLine = (cls) => PRM.pass.active && PRM.pass.until ? `<p class="${cls}">${ico('unlock')} <b>이용권 사용 중</b> <span>${payDate(PRM.pass.until)}까지</span></p>` : '';
+    // unlimited: 운영자 계정(서버가 정한다). 만료일 대신 '무기한'
+    const passLine = (cls) => PRM.pass.active && (PRM.pass.until || PRM.pass.unlimited) ? `<p class="${cls}">${ico('unlock')} <b>이용권 사용 중</b> <span>${PRM.pass.unlimited ? '무기한' : payDate(PRM.pass.until) + '까지'}</span></p>` : '';
     const priceLine = () => `<p class="pm-price">${PAY.passes.map((p) => `<span><i>${p.days}일 이용권</i> <b>${won(p.amount)}</b></span>`).join('')}<small>자동 결제 없음</small></p>`;
     // 이용권으로 열리는 항목. 개수와 이름은 화면이 가진 목록에서 센다(심화 이론은 premium 글, 체험은 LABS·JX_PAID). full 이면 이름까지 펼쳐 볼 수 있다
     function passScope(full) {
@@ -2729,7 +2730,7 @@
       if (!fb || !acct.user) return;
       // 서버 기록부터 지운다. 서버가 거부하면(환불 처리 중) 아무것도 지우지 않고 멈춘다.
       try { await meLoad(); } catch (e) {}
-      const passMsg = PRM.pass.active ? '\n\n⚠ 사용 중인 이용권의 남은 기간도 사라져요. 환불은 삭제 전에 「결제 내역 · 환불 문의」에서 신청해 주세요.' : '';
+      const passMsg = PRM.pass.active && !PRM.pass.unlimited ? '\n\n⚠ 사용 중인 이용권의 남은 기간도 사라져요. 환불은 삭제 전에 「결제 내역 · 환불 문의」에서 신청해 주세요.' : '';
       if (!confirm('계정에 저장된 학습 기록을 모두 삭제할까요?\n이 기기에 있는 기록은 그대로 남지만, 다른 기기와의 동기화는 끊겨요.\n삭제한 기록은 되돌릴 수 없어요.' + passMsg + '\n\n결제·이용 기록은 법령에 따라 5년간 보관돼요.')) return;
       try {
         const r = await apiJson('/account/delete', 'POST', { confirm: true });
@@ -2755,7 +2756,7 @@
       o.innerHTML = u ? `<div class="wl-card ac-card"><div class="wl-top"><div><p class="eyebrow">MY ACCOUNT</p><h3>내 계정</h3></div><button type="button" class="wl-x" onclick="closeAcct()" aria-label="닫기">✕</button></div>
           <div class="ac-me">${u.photoURL ? `<img src="${escH(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : '<span>👤</span>'}<div><b>${escH(u.displayName || '구글 계정')}</b><p>${escH(u.email || '')}</p></div></div>
           <div class="ac-stat"><span>${acct.busy ? '동기화 중…' : '마지막 동기화'}</span><b>${acct.busy ? '' : ago(acct.last)}</b></div>
-          <div class="ac-stat"><span>이용권</span><b>${PRM.pass.active && PRM.pass.until ? `${payDate(PRM.pass.until)}까지 · 무제한` : '없음'}</b></div>
+          <div class="ac-stat"><span>이용권</span><b>${PRM.pass.unlimited ? '무기한' : PRM.pass.active && PRM.pass.until ? `${payDate(PRM.pass.until)}까지 · 무제한` : '없음'}</b></div>
           <button type="button" class="pay-open" onclick="payOpen()">${ico('unlock')} 이용권 보기</button>
           <button type="button" class="earn-link" onclick="payOpen('history')">${ico('info')} 결제 내역 · 환불 문의</button>
           <p class="ac-note">출석 ${attendDays.length}일 · 오답 노트 ${Object.keys(wrongNotes).length}개 · 즐겨찾기 ${starredIds.length}개가 이 계정과 연결돼 있어요. 기록은 이 기기와 계정에 함께 저장돼요.</p>${err}
@@ -2799,7 +2800,7 @@
       el('mnName').textContent = u ? (u.displayName || u.email || '') : (window.LANG === 'en' ? 'Log in' : '로그인');
       el('mnSub').textContent = u ? '내 계정' : '폰과 PC에서 기록을 이어서 써요';
       el('mnAv').innerHTML = u && u.photoURL ? `<img src="${escH(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : '👤';
-      el('mnPass').textContent = PRM.pass.active && PRM.pass.until ? Math.max(1, Math.ceil((PRM.pass.until - Date.now()) / 86400000)) + '일' : '없음';
+      el('mnPass').textContent = PRM.pass.unlimited ? '무기한' : PRM.pass.active && PRM.pass.until ? Math.max(1, Math.ceil((PRM.pass.until - Date.now()) / 86400000)) + '일' : '없음';
       el('mnDays').textContent = attendDays.length;
       el('mnWrong').textContent = allQuizData.filter(q => wrongNotes[q.id]).length;
       el('mnDark').setAttribute('aria-checked', dark);
