@@ -478,6 +478,8 @@
     /* ===== 이론 속 인터랙티브 그림 ({{diagram:id}}) ===== */
     figure.dg { margin: 1.8rem 0; padding: 1rem 1rem .9rem; border-radius: 16px; border: 1px solid var(--tbl-border); background: var(--tbl-bg); color: var(--tbl-text); }
     figure.dg.dg-wait { min-height: 300px; background: linear-gradient(100deg, transparent 30%, rgba(128,140,165,.12) 50%, transparent 70%) 0 0 / 220% 100% var(--tbl-bg); animation: dgWait 1.4s linear infinite; } @keyframes dgWait { from { background-position: 160% 0; } to { background-position: -60% 0; } } @media (prefers-reduced-motion: reduce) { figure.dg.dg-wait { animation: none; } }
+    .dg-big { display: none; } @media (max-width: 640px) { .dg-big { display: block; margin: 0 0 .5rem auto; min-height: 32px; padding: 0 .75rem; border: 1px solid var(--tbl-border); border-radius: 999px; font-size: .74rem; font-weight: 600; } figure.dg.dg .dg-svg.big { display: block; overflow-x: auto; touch-action: auto; -webkit-overflow-scrolling: touch; } figure.dg.dg.dg .dg-svg.big svg { width: 185%; max-width: none; } }
+    #qTitle, #exTitle, #qOptions, #exOptions, #iTitle, #iGhost, #iFollowQ { word-break: keep-all; overflow-wrap: break-word; }
     .dg-retry { width: 100%; min-height: 88px; font-size: .85rem; font-weight: 700; color: var(--badge-fg); }
     figure.dg .dg-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; font-size: .95rem; color: var(--heading); }
     figure.dg .dg-tag { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-fg); white-space: nowrap; }
@@ -2336,7 +2338,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <h2 class="text-[26px] sm:text-[30px] font-bold tracking-[-.03em] text-slate-900 dark:text-white leading-tight" style="text-wrap:balance;word-break:keep-all"><span class="text-indigo-600 dark:text-cyan-300">오늘의 학습을</span> 웨이퍼에 새겨보세요</h2>
           <p id="homeSummary" class="mt-2 text-sm text-slate-500 dark:text-slate-400">우리만의 반도체 학습공간</p>
         </div>
-        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span>이론 · 문제 · 면접 검색</span></button>
+        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span class="truncate">이론 · 문제 · 면접 검색</span></button>
       </section>
 
       <!-- 처음 온 사람을 위한 입구: 학습 코스 + 웨이퍼 한 장의 여정 (모바일 순서 CSS가 섹션 번호에 의존하므로 새 섹션을 만들지 않는다) -->

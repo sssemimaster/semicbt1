@@ -479,7 +479,7 @@
     // 푸터: 약관 링크와 사업자 정보 (전자상거래법상 사이트에 표시해야 하는 항목). 값은 biz-info.js 한 곳에서 고친다
     function bizFooterInit() {
       [['termsFooterLink', 'terms.html'], ['refundFooterLink', 'refund.html']].forEach(([id, f]) => { const a = document.getElementById(id); if (a) a.href = ROOT + f; });
-      const sc = document.createElement('script'); sc.src = ROOT + 'biz-info.js?v=6';
+      const sc = document.createElement('script'); sc.src = ROOT + 'biz-info.js?v=7';
       sc.onload = () => {
         const B = window.LANG === 'en' && window.BIZ ? Object.assign({}, window.BIZ, window.BIZ.en) : window.BIZ, box = document.getElementById('bizInfo'); if (!B || !box) return;
         const it = (k, v) => v ? `<span class="inline-block mr-3"><span>${k}</span> <span data-noi18n>${escH(v)}</span></span>` : '';
@@ -1326,10 +1326,12 @@
         const cap = fig.dataset.cap || '';
         fig.innerHTML = `<div class="dg-head"><span class="dg-tag">${escH(typeof T === 'function' ? T('눌러 보는 그림') : '눌러 보는 그림')}</span><span class="dg-title">${escH(typeof T === 'function' ? T(D.title) : D.title)}</span></div>
           <div class="dg-tabs" role="group" aria-label="${escH(typeof T === 'function' ? T('상태 선택') : '상태 선택')}">${D.states.map(s => `<button type="button" class="dg-btn" data-dg-state="${s.id}">${escH(typeof T === 'function' ? T(s.label) : s.label)}</button>`).join('')}</div>
-          <div class="dg-svg"></div>${D.states.length > 1 ? `<div class="dg-dots" aria-hidden="true">${D.states.map(() => '<i></i>').join('')}</div><p class="dg-hint">← 밀어서 넘겨 보세요 →</p>` : ''}<p class="dg-desc" aria-live="polite"></p>${cap ? `<figcaption>${escH(cap)}</figcaption>` : ''}`;
+          <button type="button" class="dg-big" aria-pressed="false" onclick="dgBig(this)">크게 보기</button><div class="dg-svg"></div>${D.states.length > 1 ? `<div class="dg-dots" aria-hidden="true">${D.states.map(() => '<i></i>').join('')}</div><p class="dg-hint">← 밀어서 넘겨 보세요 →</p>` : ''}<p class="dg-desc" aria-live="polite"></p>${cap ? `<figcaption>${escH(cap)}</figcaption>` : ''}`;
         dgRender(fig, D.states[0].id);
       });
     }
+    // 폰: 그림을 넓혀 옆으로 밀어 가며 본다 (작은 글자가 읽히게)
+    function dgBig(b) { const v = b.nextElementSibling, on = v.classList.toggle('big'); b.setAttribute('aria-pressed', on); b.textContent = on ? '원래 크기' : '크게 보기'; if (on) v.scrollLeft = (v.scrollWidth - v.clientWidth) / 2; }
     function dgRender(fig, sid) {
       const D = DIAGRAMS[fig.dataset.dg]; if (!D) return;
       const s = D.states.find(x => x.id === sid) || D.states[0];
@@ -1350,7 +1352,7 @@
     (function () {
       let sx = 0, sy = 0, tgt = null;
       document.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) { tgt = null; return; }
+        if (e.touches.length !== 1 || (e.target.closest && e.target.closest('.dg-svg.big'))) { tgt = null; return; }
         tgt = (e.target.closest && e.target.closest('figure.dg .dg-svg, figure.dg .dg-desc, .fj-canvas')) || null; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
       }, { passive: true });
       document.addEventListener('touchend', (e) => {

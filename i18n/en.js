@@ -9965,5 +9965,6 @@ Object.assign(window.I18N_EN, {
   "자주 찾는 말": "Popular searches",
   "용어 {0}": "Terms {0}",
   "이론 · 용어 · 문제 · 면접 검색": "Search theory, terms, questions, interviews",
-  "그림을 불러오지 못했어요. 다시 불러오기": "The figure couldn't be loaded. Try again"
+  "그림을 불러오지 못했어요. 다시 불러오기": "The figure couldn't be loaded. Try again",
+  "원래 크기": "Original size"
 });
