@@ -420,6 +420,8 @@
     .iv-chat { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: 1.5rem; }
     .iv-avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #ffe4e6; overflow: hidden; border: 2px solid #fecdd3; }
     html.dark .iv-avatar { background: #3b1d2a; border-color: rgba(244,63,94,.35); }
+    .iv-intent { margin: 0 0 1rem; padding: .7rem .85rem; border-left: 3px solid #f43f5e; background: rgba(244,63,94,.07); border-radius: 0 .6rem .6rem 0; font-size: .8rem; line-height: 1.6; } .iv-intent b { display: block; font-size: .7rem; color: #be123c; } html.dark .iv-intent b { color: #fda4af; }
+    .iv-rate { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0 .75rem; } .iv-rate button { min-height: 44px; border: 1px solid rgba(128,140,165,.4); border-radius: .7rem; font-size: .82rem; font-weight: 700; } .iv-rate [data-v="1"][aria-pressed=true] { background: #e11d48; border-color: #e11d48; color: #fff; } .iv-rate [data-v="2"][aria-pressed=true] { background: #047857; border-color: #047857; color: #fff; }
     .iv-bubble { position: relative; flex: 1; min-width: 0; background: #f1f5f9; border-radius: 4px 16px 16px 16px; padding: .85rem 1rem; cursor: default; }
     html.dark .iv-bubble { background: #19233d; }
     .iv-bubble::before { content: ''; position: absolute; left: -7px; top: 14px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
@@ -1760,7 +1762,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
 .m-toc { display: none; }
 /* (공통) 문제·면접 설정의 과목 고르기: 항상 한 줄에 2개, '전체 과목'은 맨 위 한 줄을 다 쓴다 */
 #subjectChips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#subjectChips > :first-child { grid-column: 1 / -1; }
+#subjectChips > :first-child, #subjectChips > :nth-child(6) { grid-column: 1 / -1; }
 /* 사업자 정보: 모바일에서는 접어 두고, 펼치면 한 줄씩 보여 준다. 데스크톱에서는 항상 펼쳐 둔다 */
 .biz-sum { list-style: none; display: inline-flex; align-items: center; gap: .3rem; } .biz-sum::-webkit-details-marker { display: none; }
 .biz-sum::after { content: '▾'; font-size: 10px; transition: transform .2s; } #bizBox[open] .biz-sum::after { transform: rotate(180deg); }
@@ -2481,10 +2483,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         </div>
         <button id="iRevealBtn" onclick="revealInterview()" class="w-full bg-slate-50 dark:bg-[#0a1020] hover:border-rose-400 text-slate-500 dark:text-slate-400 font-bold py-12 rounded-xl border-2 border-dashed border-slate-200 dark:border-white/15 transition"><span class="block text-2xl mb-1">🗣️</span>소리 내어 답해 본 뒤 눌러 확인하세요</button>
         <div id="iExpBox" class="mt-6 p-5 bg-rose-50/60 dark:bg-[#0a1020] border border-rose-100 dark:border-white/10 rounded-xl hidden">
-          <p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p>
+          <div id="iIntent" class="iv-intent hidden"><b>질문의 의도</b><p></p></div>
+          <div class="flex items-baseline justify-between gap-3"><p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p><span id="iTime" class="text-[11px] text-slate-400 dark:text-slate-500"></span></div>
           <div id="iKeywords" class="flex flex-wrap gap-2 mb-4"></div>
           <p id="iAnsText" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5 whitespace-pre-line"></p>
           <div id="iFollow" class="hidden mb-5 rounded-xl border border-dashed border-rose-200 dark:border-white/15 p-4"><p class="eyebrow mb-1.5" style="color:#f43f5e">FOLLOW-UP · 꼬리 질문</p><p id="iFollowQ" class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-2"></p><p id="iFollowA" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p></div>
+          <div id="iRate" class="iv-rate" role="group" aria-label="내 답변 표시"><button type="button" data-v="1" aria-pressed="false" onclick="ivRate(1)">다시 연습</button><button type="button" data-v="2" aria-pressed="false" onclick="ivRate(2)">말할 수 있음</button></div>
           <div class="flex gap-2 m-dock"><button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button><button id="iNextBtn" onclick="nextInterview()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button></div>
         </div>
         <div id="iIntro" class="iv-intro hidden" aria-hidden="true">

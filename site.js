@@ -24079,7 +24079,8 @@
         set('resultTitle', '면접 연습 완료!');
         set('resultSub', topicLine);
         gauge.innerHTML = `<div class="w-36 h-36 rounded-full bg-rose-50 dark:bg-rose-900/20 border-8 border-rose-200 dark:border-rose-800/40 flex items-center justify-center text-5xl">🗣️</div>`;
-        set('scoreDetail', `${total}문항을 연습했어요. 소리 내어 답해 보면 더 좋아요.`);
+        const o = ivGet(), a1 = filteredSession.filter(q => o[q.id]?.[0] === 1).length;
+        set('scoreDetail', a1 ? `${total}문항 중 ${a1}문항을 다시 연습할 질문으로 표시했어요.` : `${total}문항을 연습했어요. 소리 내어 답해 보면 더 좋아요.`);
       }
 
       if (fromReview) set('resultSub', '맞힌 문제는 간격을 늘려 다시, 틀린 문제는 내일 다시 나와요.');
@@ -24089,7 +24090,8 @@
       const retryBtn = wrongN ? `<button onclick="retryWrong()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-md transition">🔁 틀린 ${wrongN}문제만 다시 풀기</button>` : '';
       const nextLabel = other === 'interview' ? '🗣️ 실무 면접 대비로 이어가기' : '📝 실전 문제로 이어가기';
       const pathBtn = fromPath ? `<button onclick="ptOpen()" class="w-full pbtn font-bold py-3.5 rounded-xl shadow-md transition">📚 학습 코스로 돌아가기</button>` : '';
-      actions.innerHTML = pathBtn + retryBtn + `
+      const ivN = mode === 'interview' ? ivAgainN() : 0;
+      actions.innerHTML = pathBtn + retryBtn + (ivN ? `<button onclick="ivAgain()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl shadow-md transition">다시 연습할 질문 ${ivN}개 이어서 하기</button>` : '') + `
         <button onclick="continueTo('${other}')" ${otherReady ? '' : 'disabled'} class="w-full pbtn font-bold py-3.5 rounded-xl shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed">${nextLabel}${otherReady ? '' : ' (준비 중)'}</button>
         <button onclick="navTo('view-lobby')" class="w-full bg-white dark:bg-[#0a1020] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold py-3.5 rounded-xl transition">🏠 홈으로</button>`;
     }
@@ -24136,7 +24138,8 @@
     // 문제 유형: 전체 / 계산 문제만 (문제 풀이에서만 고른다)
     let setupType = 'all';
     const TYPE_CHIPS = [['all', '전체 문제', '개념과 계산을 섞어서'], ['calc', '계산 문제', '수식으로 값 구하기 · 계산기 필요']];
-    const setupData = () => currentMode !== 'quiz' ? allInterviewData : setupType === 'calc' ? allQuizData.filter(q => q.type === 'calc') : allQuizData;
+    const IV_CHIP = ['인성·경험', '인성·경험', '지원 동기 · 협업 · 문제 해결'];
+    const setupData = () => currentMode !== 'quiz' ? (setupType === 'again' ? allInterviewData.filter(q => ivGet()[q.id]?.[0] === 1) : allInterviewData) : setupType === 'calc' ? allQuizData.filter(q => q.type === 'calc') : allQuizData;
     function setupPool() {
       const subs = [...setupSubs];
       const data = setupData();
@@ -24152,10 +24155,11 @@
       document.getElementById('setupTime').textContent = real ? `${exam ? '제한' : '약'} ${min}분` : '–';
       document.getElementById('setupMeter').style.width = (want ? Math.min(100, real / want * 100) : 0) + '%';
       const data = setupData(), cnt = document.getElementById('select-count').value, quiz = currentMode === 'quiz';
-      document.getElementById('typeRow').classList.toggle('hidden', !quiz);
-      document.getElementById('countLabel').textContent = quiz ? '03 · 문항 수' : '02 · 문항 수';
-      document.getElementById('typeChips').innerHTML = TYPE_CHIPS.map(([v, name, sub]) => `<button data-type="${v}" aria-pressed="${setupType === v}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${setupType === v ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold text-indigo-600 dark:text-cyan-300">${v === 'calc' ? allQuizData.filter(q => q.type === 'calc').length : allQuizData.length}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1" style="word-break:keep-all">${sub}</span></button>`).join('');
-      document.getElementById('subjectChips').innerHTML = SUBJECT_CHIPS.map(([v, name, sub]) => { const c = v === 'ALL' ? data.length : data.filter(q => q.category && q.category.includes(v)).length;
+      const again = quiz ? 0 : ivAgainN(), types = quiz ? TYPE_CHIPS : again ? [['all', '전체 질문', '모든 질문에서'], ['again', '다시 연습할 질문', '답이 막혔던 질문만']] : [];
+      document.getElementById('typeRow').classList.toggle('hidden', !types.length);
+      document.getElementById('countLabel').textContent = types.length ? '03 · 문항 수' : '02 · 문항 수';
+      document.getElementById('typeChips').innerHTML = types.map(([v, name, sub]) => `<button data-type="${v}" aria-pressed="${setupType === v}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${setupType === v ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold text-indigo-600 dark:text-cyan-300">${v === 'calc' ? allQuizData.filter(q => q.type === 'calc').length : v === 'again' ? again : quiz ? allQuizData.length : allInterviewData.length}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1" style="word-break:keep-all">${sub}</span></button>`).join('');
+      document.getElementById('subjectChips').innerHTML = (quiz ? SUBJECT_CHIPS : [...SUBJECT_CHIPS, IV_CHIP]).map(([v, name, sub]) => { const c = v === 'ALL' ? data.length : data.filter(q => q.category && q.category.includes(v)).length;
         return `<button data-sub="${v}" aria-pressed="${v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v)}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${(v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v)) ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold ${c ? 'text-indigo-600 dark:text-cyan-300' : 'text-slate-400'}">${c}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1">${sub}</span></button>`; }).join('');
       document.getElementById('countChips').innerHTML = COUNT_OPTIONS[currentMode].map(c => `<button data-cnt="${c}" class="chip py-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] text-center ${String(c) === cnt ? 'chip-on' : ''}"><span class="font-display text-2xl font-bold text-slate-900 dark:text-white">${c}</span><span class="block text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">${unit}\u200b</span></button>`).join('');
     }
@@ -24210,7 +24214,7 @@
       applyMathRendering();
     }
     // ----- 면접 연출 (입장 애니메이션 + 면접관 말풍선). 설정/저사양/모션 감소 환경에서는 자동으로 꺼짐 -----
-    let ivIntroFor = null, ivTimers = [], ivTyping = null, ivSkip = null;
+    let ivT0 = 0, ivIntroFor = null, ivTimers = [], ivTyping = null, ivSkip = null;
     const ivPref = () => { try { return localStorage.getItem('ivAnim') !== 'off'; } catch (e) { return true; } };
     const ivAnimOn = () => ivPref() && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     function updateIvToggle() { const b = document.getElementById('ivAnimToggle'); if (b) b.textContent = ivPref() ? '🎬 면접 연출 끄기' : '🎬 면접 연출 켜기'; }
@@ -24220,7 +24224,7 @@
     function ivFinishTyping() { if (!ivTyping) return false; const t = ivTyping; ivClear(); t.done(); return true; }
     function ivAsk(i) {
       const title = document.getElementById('iTitle'), dots = document.getElementById('iDots'), reveal = document.getElementById('iRevealBtn'), full = String(i.question || '');
-      const done = () => { ivTyping = null; title.classList.remove('iv-typing'); title.textContent = full; dots.classList.add('hidden'); reveal.classList.remove('hidden'); reveal.classList.add('iv-pop'); applyMathRendering(); };
+      const done = () => { ivTyping = null; ivT0 = Date.now(); title.classList.remove('iv-typing'); title.textContent = full; dots.classList.add('hidden'); reveal.classList.remove('hidden'); reveal.classList.add('iv-pop'); applyMathRendering(); };
       if (!ivAnimOn() || /\$/.test(full)) return done();   // 수식이 있는 질문은 타이핑 없이 바로 표시
       title.textContent = ''; dots.classList.remove('hidden');
       ivTyping = { done };
@@ -24248,11 +24252,21 @@
       if (first && ivAnimOn()) { document.getElementById('iTitle').textContent = ''; ivIntro(() => ivAsk(i)); } else ivAsk(i);
       applyMathRendering();
     }
+    // 면접 답변 자기 평가: 막힌 질문을 표시해 두고 나중에 그 질문만 다시 연습한다. {질문 id: [1 다시 연습 | 2 말할 수 있음, 표시한 때]}
+    const IV_KEY = 'semiCbtIv';
+    const ivGet = () => { try { return JSON.parse(localStorage.getItem(IV_KEY)) || {}; } catch (e) { return {}; } };
+    const ivAgainN = () => { const o = ivGet(); return allInterviewData.filter(q => o[q.id]?.[0] === 1).length; };
+    function ivRate(v) { const id = filteredSession[currentIndex].id, o = ivGet(); if (o[id]?.[0] === v) delete o[id]; else o[id] = [v, Date.now()]; try { localStorage.setItem(IV_KEY, JSON.stringify(o)); } catch (e) {} ivRateDraw(id); }
+    function ivRateDraw(id) { const r = ivGet()[id]?.[0]; document.querySelectorAll('#iRate [data-v]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === r))); }
+    function ivAgain() { currentMode = 'interview'; const o = ivGet(); filteredSession = allInterviewData.filter(q => o[q.id]?.[0] === 1).sort((a, b) => o[a.id][1] - o[b.id][1]).slice(0, 10); if (!filteredSession.length) return; currentKeyword = null; currentIndex = 0; sessionLog = []; navTo('view-interview'); renderInterview(); }
     function revealInterview() {
       const i = filteredSession[currentIndex];
       document.getElementById('iRevealBtn').classList.add('hidden'); document.getElementById('iExpBox').classList.remove('hidden'); saveResume(); addPoints(1, null, { k: 'iv', cat: i.category, id: i.id }); document.getElementById('iBar').style.width = ((currentIndex + 1) / filteredSession.length * 100) + '%';
       document.getElementById('iKeywords').innerHTML = (i.key_points||[]).map(k=>`<span class="bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 px-2 py-1 rounded text-xs font-bold">#${k}</span>`).join('');
       document.getElementById('iAnsText').innerText = i.interview_answer;
+      const it = document.getElementById('iIntent'); it.classList.toggle('hidden', !i.intent); it.lastElementChild.textContent = i.intent || '';
+      const sec = ivT0 ? Math.round((Date.now() - ivT0) / 1000) : 0; ivT0 = 0; document.getElementById('iTime').textContent = sec >= 5 && sec < 1800 ? `답변에 걸린 시간 ${sec >= 60 ? Math.floor(sec / 60) + '분 ' : ''}${sec % 60}초` : '';
+      ivRateDraw(i.id);
       const fu = i.follow_up && stGet().ivFollow !== 0, fw = document.getElementById('iFollow'); fw.classList.toggle('hidden', !fu); fw.classList.remove('iv-pop'); void fw.offsetWidth; if (fu) fw.classList.add('iv-pop');
       if (fu) { document.getElementById('iFollowQ').innerText = i.follow_up; document.getElementById('iFollowA').innerText = i.follow_up_answer || ''; }
       const nxt = document.getElementById('iNextBtn');
@@ -24909,7 +24923,7 @@
     // 설정값(firebase-config.js)이 없으면 아무것도 보이지 않고, 지금처럼 이 기기에만 저장된다.
     // 로그인하면 출석·학습 기록·오답 노트·통계·즐겨찾기가 계정에 저장돼 기기가 바뀌어도 이어진다.
     // =====================================================
-    const SYNC_KEYS = ['semiCbtWafer', 'semiCbtDayLog', 'semiCbtWrong', 'semiCbtStats', 'semiCbtStarred', 'semiCbtPath', 'semiCbtGloss'];
+    const SYNC_KEYS = ['semiCbtWafer', 'semiCbtDayLog', 'semiCbtWrong', 'semiCbtStats', 'semiCbtStarred', 'semiCbtPath', 'semiCbtGloss', 'semiCbtIv'];
     const _lsSet = Storage.prototype.setItem;
     let acct = { user: null, ready: false, busy: false, last: 0, err: '' }, fb = null, pushTimer = null;
     Storage.prototype.setItem = function (k, v) { _lsSet.call(this, k, v); if (this === window.localStorage && acct.user && fb && SYNC_KEYS.includes(k)) { clearTimeout(pushTimer); pushTimer = setTimeout(() => syncNow(), 2500); } };
@@ -24920,6 +24934,7 @@
     }
     // 같은 기록이 두 기기에 있을 때 합치는 방법: 출석일·즐겨찾기는 합집합, 오답 노트는 더 최근 것, 날짜별 기록은 항목별로 큰 값, 통계는 문제 수가 더 많은 쪽
     const MERGE = {
+      semiCbtIv: (a, b) => { const o = Object.assign({}, b); Object.entries(a).forEach(([k, v]) => { if (!o[k] || v[1] >= o[k][1]) o[k] = v; }); return o; },
       semiCbtWafer: (a, b) => ({ days: [...new Set([...(a.days || []), ...(b.days || [])])].sort() }),
       semiCbtStarred: (a, b) => [...new Set([...(b || []), ...(a || [])])],
       semiCbtGloss: (a, b) => { const mg = (k) => { const o = Object.assign({}, (b && b[k]) || {}); Object.entries((a && a[k]) || {}).forEach(([n, v]) => { if (!o[n] || (v.l || 0) >= (o[n].l || 0)) o[n] = v; }); return o; }; const st = mg('s'), out = { t: mg('t') }; if (Object.keys(st).length) out.s = st; const days = Object.assign({}, (b && b.days) || {}); Object.entries((a && a.days) || {}).forEach(([d, n]) => { days[d] = Math.max(days[d] || 0, n); }); if (Object.keys(days).length) out.days = days; return out; },
