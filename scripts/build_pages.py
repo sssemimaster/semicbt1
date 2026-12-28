@@ -196,12 +196,14 @@ def must_replace_re(text, pattern, new, what):
 
 
 def make_shell(tpl, *, title, desc, canonical, ld, root, depth, boot_js, container_html, og_type="article"):
-    h = tpl
+    h = re.sub(r"<!--share-->.*?<!--/share-->", "", tpl, count=1, flags=re.S)   # 첫 화면용 공유 정보는 빼고 아래에서 글마다 새로 넣는다
+    site = canonical.split(f"/{OUT_DIR}/")[0] if canonical else ""
     if not re.search(r"<title>.*?</title>", h, re.S) or not re.search(r'<meta name="description" content="[^"]*">', h):
         sys.exit("index.html 의 <title> 또는 description 자리를 찾지 못했습니다.")
     h = re.sub(r"<title>.*?</title>", lambda m: f"<title>{esc(title)}</title>", h, count=1, flags=re.S)
     og = (f'<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{SITE_NAME}"><meta property="og:locale" content="ko_KR">'
-          f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta name="twitter:card" content="summary">'
+          f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
+          + (f'<meta property="og:image" content="{site}/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if site else '<meta name="twitter:card" content="summary">')
           + (f'<meta property="og:url" content="{esc(canonical)}">' if canonical else ""))
     can = f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ""
     h = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{esc(desc)}">{can}{og}', h, count=1)

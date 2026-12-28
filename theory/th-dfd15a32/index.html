@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=41"></script>
+  <script src="../../i18n.js?v=42"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -17,7 +17,8 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>몰딩 공정 정리 — 8. 패키징 공정 (Packaging) | 반도체 새김</title>
-  <meta name="description" content="반도체 소자는 외부 환경에 매우 민감하다. 먼지, 습기, 충격 같은 외부 요인에 의해 쉽게 손상될 수 있다. 이 때문에 반도체 소자를 보호하는 것이 필수적이다."><link rel="canonical" href="https://semicarve.com/theory/th-dfd15a32/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="몰딩 공정 정리 — 8. 패키징 공정 (Packaging) | 반도체 새김"><meta property="og:description" content="반도체 소자는 외부 환경에 매우 민감하다. 먼지, 습기, 충격 같은 외부 요인에 의해 쉽게 손상될 수 있다. 이 때문에 반도체 소자를 보호하는 것이 필수적이다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-dfd15a32/">
+  <meta name="description" content="몰딩은 와이어가 휘거나 끊어지지 않게 붙잡고, 습기와 먼지가 닿지 않게 막고, 손이나 장비로 다룰 수 있는 단단한 모양을 만든다. 에폭시만 쓰면 실리콘보다 훨씬 많이 늘어나고 줄어든다."><link rel="canonical" href="https://semicarve.com/theory/th-dfd15a32/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="몰딩 공정 정리 — 8. 패키징 공정 (Packaging) | 반도체 새김"><meta property="og:description" content="몰딩은 와이어가 휘거나 끊어지지 않게 붙잡고, 습기와 먼지가 닿지 않게 막고, 손이나 장비로 다룰 수 있는 단단한 모양을 만든다. 에폭시만 쓰면 실리콘보다 훨씬 많이 늘어나고 줄어든다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-dfd15a32/">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -420,6 +421,10 @@
     .iv-chat { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: 1.5rem; }
     .iv-avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #ffe4e6; overflow: hidden; border: 2px solid #fecdd3; }
     html.dark .iv-avatar { background: #3b1d2a; border-color: rgba(244,63,94,.35); }
+    .sx-hot { display: flex; flex-wrap: wrap; gap: .5rem; } .sx-hot button { min-height: 40px; padding: 0 1rem; border: 1px solid rgba(128,140,165,.35); border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .ex-it .pm-lk.chip:not(.on, .free) { display: none; }
+    .iv-intent { margin: 0 0 1rem; padding: .7rem .85rem; border-left: 3px solid #f43f5e; background: rgba(244,63,94,.07); border-radius: 0 .6rem .6rem 0; font-size: .8rem; line-height: 1.6; } .iv-intent b { display: block; font-size: .7rem; color: #be123c; } html.dark .iv-intent b { color: #fda4af; }
+    .iv-rate { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0 .75rem; } .iv-rate button { min-height: 44px; border: 1px solid rgba(128,140,165,.4); border-radius: .7rem; font-size: .82rem; font-weight: 700; } .iv-rate [data-v="1"][aria-pressed=true] { background: #e11d48; border-color: #e11d48; color: #fff; } .iv-rate [data-v="2"][aria-pressed=true] { background: #047857; border-color: #047857; color: #fff; }
     .iv-bubble { position: relative; flex: 1; min-width: 0; background: #f1f5f9; border-radius: 4px 16px 16px 16px; padding: .85rem 1rem; cursor: default; }
     html.dark .iv-bubble { background: #19233d; }
     .iv-bubble::before { content: ''; position: absolute; left: -7px; top: 14px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
@@ -472,6 +477,10 @@
     .th-tg-body { padding: 0 .95rem .85rem 2.05rem; font-size: .92rem; line-height: 1.8; color: #475569; } html.dark .th-tg-body { color: #cbd5e1; }
     /* ===== 이론 속 인터랙티브 그림 ({{diagram:id}}) ===== */
     figure.dg { margin: 1.8rem 0; padding: 1rem 1rem .9rem; border-radius: 16px; border: 1px solid var(--tbl-border); background: var(--tbl-bg); color: var(--tbl-text); }
+    figure.dg.dg-wait { min-height: 300px; background: linear-gradient(100deg, transparent 30%, rgba(128,140,165,.12) 50%, transparent 70%) 0 0 / 220% 100% var(--tbl-bg); animation: dgWait 1.4s linear infinite; } @keyframes dgWait { from { background-position: 160% 0; } to { background-position: -60% 0; } } @media (prefers-reduced-motion: reduce) { figure.dg.dg-wait { animation: none; } }
+    .dg-big { display: none; } @media (max-width: 640px) { .dg-big { display: block; margin: 0 0 .5rem auto; min-height: 32px; padding: 0 .75rem; border: 1px solid var(--tbl-border); border-radius: 999px; font-size: .74rem; font-weight: 600; } figure.dg.dg .dg-svg.big { display: block; overflow-x: auto; touch-action: auto; -webkit-overflow-scrolling: touch; } figure.dg.dg.dg .dg-svg.big svg { width: 185%; max-width: none; } }
+    #qTitle, #exTitle, #qOptions, #exOptions, #iTitle, #iGhost, #iFollowQ { word-break: keep-all; overflow-wrap: break-word; }
+    .dg-retry { width: 100%; min-height: 88px; font-size: .85rem; font-weight: 700; color: var(--badge-fg); }
     figure.dg .dg-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; font-size: .95rem; color: var(--heading); }
     figure.dg .dg-tag { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-fg); white-space: nowrap; }
     figure.dg .dg-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
@@ -676,7 +685,7 @@
     .adv-go { flex: none; font: 700 .75rem var(--adv-mono); color: var(--adv-dim); transition: color .15s, transform .15s; }
     .jx-soon { opacity: .72; }
     .adv-it.soon { cursor: default; opacity: .6; } .adv-it.soon:hover { background: transparent; } .adv-it.soon .adv-mo { color: var(--adv-dim); border-color: var(--adv-line); background: transparent; }
-    .adv-it .pm-lk { margin-left: .4rem; }
+    .adv-it .pm-lk { margin-left: .4rem; white-space: nowrap; }
     @media (max-width: 640px) {
       .adv-pt-h { padding: .8rem .9rem; gap: .65rem; } .adv-pt-n { font-size: 1.5rem; }
       .adv-pt-l { padding: .7rem .55rem .8rem; } .adv-nd { width: 1.7rem; height: 1.7rem; font-size: .68rem; } .adv-sc-h { padding: .6rem .7rem; gap: .6rem; }
@@ -778,7 +787,7 @@
     /* 좁은 화면의 표: 글자·여백을 줄이고 단어 중간에서 끊지 않아 세로로 길어지지 않게 */
     @media (max-width: 560px) {
       .custom-table-container table { font-size: .8rem !important; border-radius: 12px !important; margin-top: .6rem; margin-bottom: 1.4rem; }
-      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; vertical-align: top; }
+      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: break-word; vertical-align: top; }
     }
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
@@ -1761,7 +1770,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
 .m-toc { display: none; }
 /* (공통) 문제·면접 설정의 과목 고르기: 항상 한 줄에 2개, '전체 과목'은 맨 위 한 줄을 다 쓴다 */
 #subjectChips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#subjectChips > :first-child { grid-column: 1 / -1; }
+#subjectChips > :first-child, #subjectChips > :nth-child(6) { grid-column: 1 / -1; }
 /* 사업자 정보: 모바일에서는 접어 두고, 펼치면 한 줄씩 보여 준다. 데스크톱에서는 항상 펼쳐 둔다 */
 .biz-sum { list-style: none; display: inline-flex; align-items: center; gap: .3rem; } .biz-sum::-webkit-details-marker { display: none; }
 .biz-sum::after { content: '▾'; font-size: 10px; transition: transform .2s; } #bizBox[open] .biz-sum::after { transform: rotate(180deg); }
@@ -2220,7 +2229,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "몰딩 공정", "description": "반도체 소자는 외부 환경에 매우 민감하다. 먼지, 습기, 충격 같은 외부 요인에 의해 쉽게 손상될 수 있다. 이 때문에 반도체 소자를 보호하는 것이 필수적이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-dfd15a32/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "몰딩 공정"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "몰딩 공정", "description": "몰딩은 와이어가 휘거나 끊어지지 않게 붙잡고, 습기와 먼지가 닿지 않게 막고, 손이나 장비로 다룰 수 있는 단단한 모양을 만든다. 에폭시만 쓰면 실리콘보다 훨씬 많이 늘어나고 줄어든다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-28", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-dfd15a32/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "몰딩 공정"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2330,7 +2339,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <h2 class="text-[26px] sm:text-[30px] font-bold tracking-[-.03em] text-slate-900 dark:text-white leading-tight" style="text-wrap:balance;word-break:keep-all"><span class="text-indigo-600 dark:text-cyan-300">오늘의 학습을</span> 웨이퍼에 새겨보세요</h2>
           <p id="homeSummary" class="mt-2 text-sm text-slate-500 dark:text-slate-400">우리만의 반도체 학습공간</p>
         </div>
-        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span>이론 · 문제 · 면접 검색</span></button>
+        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span class="truncate">이론 · 문제 · 면접 검색</span></button>
       </section>
 
       <!-- 처음 온 사람을 위한 입구: 학습 코스 + 웨이퍼 한 장의 여정 (모바일 순서 CSS가 섹션 번호에 의존하므로 새 섹션을 만들지 않는다) -->
@@ -2482,10 +2491,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         </div>
         <button id="iRevealBtn" onclick="revealInterview()" class="w-full bg-slate-50 dark:bg-[#0a1020] hover:border-rose-400 text-slate-500 dark:text-slate-400 font-bold py-12 rounded-xl border-2 border-dashed border-slate-200 dark:border-white/15 transition"><span class="block text-2xl mb-1">🗣️</span>소리 내어 답해 본 뒤 눌러 확인하세요</button>
         <div id="iExpBox" class="mt-6 p-5 bg-rose-50/60 dark:bg-[#0a1020] border border-rose-100 dark:border-white/10 rounded-xl hidden">
-          <p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p>
+          <div id="iIntent" class="iv-intent hidden"><b>질문의 의도</b><p></p></div>
+          <div class="flex items-baseline justify-between gap-3"><p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p><span id="iTime" class="text-[11px] text-slate-400 dark:text-slate-500"></span></div>
           <div id="iKeywords" class="flex flex-wrap gap-2 mb-4"></div>
           <p id="iAnsText" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5 whitespace-pre-line"></p>
           <div id="iFollow" class="hidden mb-5 rounded-xl border border-dashed border-rose-200 dark:border-white/15 p-4"><p class="eyebrow mb-1.5" style="color:#f43f5e">FOLLOW-UP · 꼬리 질문</p><p id="iFollowQ" class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-2"></p><p id="iFollowA" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p></div>
+          <div id="iRate" class="iv-rate" role="group" aria-label="내 답변 표시"><button type="button" data-v="1" aria-pressed="false" onclick="ivRate(1)">다시 연습</button><button type="button" data-v="2" aria-pressed="false" onclick="ivRate(2)">말할 수 있음</button></div>
           <div class="flex gap-2 m-dock"><button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button><button id="iNextBtn" onclick="nextInterview()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button></div>
         </div>
         <div id="iIntro" class="iv-intro hidden" aria-hidden="true">
@@ -2533,7 +2544,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <button onclick="goBack()" class="back-link mb-5">← 뒤로</button>
       <div class="mb-5"><p class="eyebrow mb-1.5">SEARCH</p><h2 class="page-title text-slate-900 dark:text-white">통합 검색</h2></div>
       <div class="relative mb-4"><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">🔍</span>
-      <input type="text" id="globalSearchInput" oninput="debouncedSearch()" placeholder="이론 · 문제 · 면접 통합 검색 (예: 식각, DRAM)" class="pl-11 w-full bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 rounded-xl p-4 shadow-sm outline-none focus:border-[#67e8f9] transition font-medium mb-4"></div>
+      <input type="text" id="globalSearchInput" oninput="debouncedSearch()" placeholder="이론 · 용어 · 문제 · 면접 검색" aria-label="통합 검색" class="pl-11 w-full bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 rounded-xl p-4 shadow-sm outline-none focus:border-[#67e8f9] transition font-medium"></div>
       <div id="globalSearchResults" class="space-y-5"></div>
     </div>
 
@@ -2939,60 +2950,67 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">몰딩 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#몰딩공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>몰딩 공정의 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">몰딩 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#몰딩공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>몰딩 공정</div>
 
-<p class="th-gist">칩은 먼지, 습기, 충격에 약하다. 몰딩은 칩을 감싸서 외부로부터 보호한다.</p>
+<p class="th-gist">칩과 와이어를 에폭시 수지로 감싸 굳히는 공정이다. 충격과 습기에서 지키고 열을 내보낸다.</p>
 
-<p>반도체 소자는 외부 환경에 매우 민감하다. 먼지, 습기, 충격 같은 외부 요인에 의해 쉽게 손상될 수 있다. 이 때문에 반도체 소자를 보호하는 것이 필수적이다. 몰딩 공정은 반도체 칩을 외부 환경으로부터 보호한다. 몰딩이 제대로 되지 않으면 소자의 신뢰성이 떨어지고, 이는 제품의 수명과 성능에 직접적인 영향을 미친다. 따라서 몰딩 공정은 반도체 패키징에서 중요한 단계다.</p>
+<p><strong>몰딩</strong>은 기판에 붙이고 와이어나 범프로 연결한 칩을 수지로 덮어 굳히는 공정이다. 쓰는 재료를 <strong>EMC</strong>(Epoxy Molding Compound, 에폭시 몰딩 화합물)라고 한다. 흔히 보는 검은색 반도체의 겉모습이 이 EMC이다.</p>
+<p>몰딩은 와이어가 휘거나 끊어지지 않게 붙잡고, 습기와 먼지가 닿지 않게 막고, 손이나 장비로 다룰 수 있는 단단한 모양을 만든다.</p>
 <figure class="dg" data-dg="molding" data-cap="EMC가 칩을 감싸 굳는 과정과 보이드·와이어 스윕 같은 불량"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>몰딩 공정의 기본 원리</div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 재료</span>EMC에 들어 있는 것</div>
 
-<p class="th-gist">가열해 흐르게 만든 에폭시 수지를 틀에 채우고, 굳혀서 칩을 감싸는 공정이다.</p>
+<p class="th-gist">대부분은 실리카 가루이고 에폭시가 그것을 묶는다. 실리카가 많을수록 덜 늘어나지만 잘 흐르지 않는다.</p>
 
-<p>몰딩 공정은 반도체 소자를 보호하기 위해 에폭시 수지 같은 재료로 칩을 감싸는 과정이다. 이 공정은 칩을 외부 환경으로부터 격리시켜 물리적, 화학적 손상을 방지한다. 몰딩은 일반적으로 고온에서 액상 상태로 만든 재료를 몰드에 주입하고, 이를 냉각 및 경화시켜 단단한 보호막을 형성한다. 이렇게 만들어진 보호막은 칩의 기계적 강도를 높이고, 외부 충격이나 습기에 대한 내성을 강화한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>몰딩 공정의 직관적 이해</div>
+<ul>
+<li><strong>실리카 필러</strong>: 무게의 대부분을 차지하는 둥근 가루이다. 열팽창을 줄이고 단단하게 하며 습기를 덜 머금게 한다.</li>
+<li><strong>에폭시 수지와 경화제</strong>: 열을 받으면 서로 얽혀 굳는다. 한번 굳으면 다시 녹지 않는다.</li>
+<li><strong>첨가제</strong>: 색을 내는 카본 블랙, 금형에서 잘 떨어지게 하는 이형제, 불에 잘 타지 않게 하는 난연제, 칩과 잘 붙게 하는 결합제가 들어간다.</li>
+</ul>
+<p>에폭시만 쓰면 실리콘보다 훨씬 많이 늘어나고 줄어든다. 실리카를 섞어 칩과 기판의 중간쯤으로 맞춘다. 많이 넣을수록 열팽창은 줄지만 걸쭉해져서 와이어를 밀거나 좁은 틈을 채우지 못한다.</p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="제품에 따라 다르지만 보통 무게로 70~90% 정도이다.">필러의 비율</button></p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 공정</span>트랜스퍼 몰딩과 컴프레션 몰딩</div>
 
-<p class="th-gist">물건을 단단한 상자에 넣는 것과 비슷하지만, 칩의 전기적 특성을 해치지 않아야 한다.</p>
+<p class="th-gist">트랜스퍼는 녹인 수지를 밀어 넣고, 컴프레션은 수지를 깔아 놓고 칩을 눌러 담근다.</p>
 
-<p>몰딩 공정은 유리병에 물건을 넣어 보호하는 것과 비슷하다. 유리병이 외부 충격과 습기로부터 내부 물건을 보호하듯, 몰딩된 칩은 외부 환경으로부터 안전하게 보호된다. 다만, 몰딩은 유리병보다 훨씬 더 정교하고, 칩의 전기적 특성을 유지해야 한다는 점에서 차이가 있다. 몰딩은 단순한 보호를 넘어, 소자의 전기적 특성을 보존하면서도 외부 요인으로부터 완벽히 격리하는 역할을 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>몰딩 재료의 종류</div>
+<p><strong>트랜스퍼 몰딩</strong>은 금형 안에 기판을 넣고, 녹은 EMC를 피스톤으로 밀어 좁은 입구로 흘려 넣는다. 한 번에 많이 만들 수 있어 가장 널리 쓴다. 수지가 옆으로 흘러가므로 와이어를 밀 수 있다.</p>
+<p><strong>컴프레션 몰딩</strong>은 금형 바닥에 가루나 액체 수지를 깔아 녹인 뒤, 칩이 붙은 기판을 뒤집어 천천히 담근다. 수지가 옆으로 거의 흐르지 않아 와이어가 덜 쓸리고 버리는 수지도 적다. 얇은 패키지나 여러 층을 쌓은 메모리, 웨이퍼째 덮는 공정에 쓴다.</p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="금형 온도는 175℃ 안팎이고 1~2분 만에 굳힌다. 이어서 175℃ 안팎에서 몇 시간 더 굳히는 후경화를 한다.">조건의 예</button></p>
+<p>후경화를 하는 이유는 금형 안의 짧은 시간으로는 반응이 다 끝나지 않기 때문이다. 오븐에서 마저 굳혀야 강도와 유리 전이 온도가 제값에 이른다.</p>
+<div class="custom-highlight-box">[면접 팁] 두 방식을 비교할 때는 수지의 흐름으로 설명한다. 옆으로 흐르면 와이어를 밀고, 위에서 담그면 거의 밀지 않는다. 그래서 얇고 층이 많은 제품이 컴프레션으로 옮겨 갔다.</div>
 
-<p class="th-gist">주로 에폭시 수지를 쓰고, 열전도와 내열성을 맞추려고 첨가제를 섞는다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>점도와 시간의 겨루기</div>
 
-<p>몰딩 공정에서 사용하는 재료는 주로 에폭시 수지(Epoxy Resin)이다. 이 재료는 높은 기계적 강도와 열적 안정성을 제공한다. 에폭시 수지는 소자의 형태에 맞게 유연하게 변형될 수 있어 다양한 패키지 형태에 적합하다. 또한, 수분 흡수율이 낮아 소자를 외부 환경으로부터 효과적으로 보호한다. 몰딩 재료의 종류는 소자의 특성과 요구 조건에 따라 선택되며, 열전도성이나 내열성 같은 특성을 고려하여 다른 첨가제를 추가하기도 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>온도 및 압력의 영향</div>
+<p class="th-gist">EMC는 열을 받으면 먼저 묽어졌다가 굳으며 걸쭉해진다. 묽은 동안 모두 채워야 한다.</p>
 
-<p class="th-gist">온도가 높으면 잘 흐르지만 지나치면 열 손상이 생긴다. 압력이 부족하면 기포가 남고, 넘치면 소자가 변형된다.</p>
+<p>온도를 올리면 수지가 녹아 묽어지지만 동시에 굳는 반응도 시작된다. 그래서 점도는 내려갔다가 다시 올라간다. 가장 묽은 짧은 시간 안에 금형을 채워야 한다.</p>
+<p>빨리 밀면 수지가 아직 묽을 때 채울 수 있지만 흐름이 세서 와이어를 민다. 천천히 밀면 와이어는 덜 밀리지만 끝까지 차기 전에 굳기 시작한다. 온도를 올리면 처음에는 더 묽어지지만 빨리 굳는다. 온도, 압력, 미는 속도를 함께 맞추는 이유이다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>대표적인 불량</div>
 
-<p>몰딩 공정에서 온도와 압력은 몰딩 재료의 유동성과 최종 패키지의 품질에 큰 영향을 미친다. 높은 온도는 몰딩 재료의 점도를 낮춰 주입이 용이하게 하지만, 지나치게 높으면 소자나 <button type="button" class="th-term" data-def="칩이나 회로를 올려놓는 바탕이 되는 판이다.">기판</button>에 열 손상을 줄 수 있다. 압력은 재료의 균일한 분포를 돕는다. 적절한 압력은 소자 표면과 몰딩 재료 사이의 빈 공간을 최소화하여 기포 발생을 줄인다. 그러나 과도한 압력은 소자의 물리적 변형을 초래할 수 있다. 따라서, 온도와 압력은 공정 조건에 맞게 최적화되어야 한다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 몰딩 중 보이드와 와이어 스윕, 칩과 몰딩 재료 사이의 박리가 대표 불량이다. 박리된 틈에 수분이 들어가면 리플로우 중 팽창해 패키지가 갈라지는 팝콘 현상이 생길 수 있어 습기 관리를 한다.</div>
+<p class="th-gist">빈 공간, 와이어 쓸림, 덜 채워짐, 떨어짐, 휨이 대표적이다.</p>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>몰딩 공정의 메커니즘</div>
+<ul>
+<li><strong>보이드</strong>: 공기나 수지에서 나온 기체가 갇힌다. 금형을 진공으로 만들고 공기가 빠질 길을 둔다.</li>
+<li><strong>와이어 스윕</strong>: 흐르는 수지가 와이어를 밀어 이웃과 닿게 한다.</li>
+<li><strong>미충진</strong>: 끝까지 차기 전에 수지가 굳는다. 칩 위나 아래의 틈이 좁을 때 잘 생긴다.</li>
+<li><strong>박리</strong>: 수지와 칩, 또는 수지와 기판의 경계가 떨어진다. 습기가 스며드는 길이 된다.</li>
+<li><strong>휨</strong>: 식으면서 재료마다 다르게 줄어 패키지가 굽는다.</li>
+</ul>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>겉에서 볼 수 없는 불량</div>
 
-<p class="th-gist">준비, 주입, 경화, 냉각, 탈형 순서로 진행된다.</p>
+<p class="th-gist">와이어의 모양은 엑스선으로, 박리와 보이드는 초음파로 본다.</p>
 
-<p>몰딩 공정은 크게 다섯 단계로 나뉜다: 준비, 재료 주입, 경화, 냉각, 탈형. 준비 단계에서는 몰드와 소자의 청결 상태를 확인하고, 주입 단계에서는 가열된 몰딩 재료가 몰드에 주입된다. 경화 단계에서는 고온에서 재료가 경화되어 소자를 감싸며, 냉각 단계에서 온도가 낮아지면서 재료가 고체화된다. 마지막으로 탈형 단계에서는 완성된 패키지가 몰드에서 분리된다. 이 과정에서 각 단계의 정확한 시간과 조건이 소자의 품질을 결정짓는다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>몰딩 공정의 문제점</div>
-
-<p class="th-gist">재료가 고르게 차지 않거나 기포가 남기 쉽다. 재료마다 열팽창이 달라 금이 가기도 한다.</p>
-
-<p>몰딩 공정은 반도체 패키징에서 필수적인 단계지만, 실무에서는 여러 문제가 발생할 수 있다. 첫째, 몰딩 재료의 불균일한 분포가 제품 불량을 초래할 수 있다. 이는 패키지 내부의 스트레스를 증가시켜 전기적 특성을 저하시킨다. 둘째, 몰딩 공정 중 발생하는 잔류 응력은 패키지의 기계적 강도를 약화시킬 수 있다. 특히 고온 환경에서 패키지가 변형될 위험이 있다. 마지막으로, 몰딩 공정에서 사용되는 재료의 열적 특성에 따라 열 팽창 계수 차이로 인한 갈라짐이나 크랙이 생길 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>몰딩 공정의 효율 향상</div>
-
-<p class="th-gist">재료의 배합과 주입 조건을 다듬고, 칩과 열팽창이 비슷한 재료를 고른다.</p>
-
-<p>몰딩 공정의 문제점을 개선하기 위해 몇 가지 방법이 제안된다. 우선, 몰딩 재료의 배합과 분산성을 최적화하여 균일한 분포를 보장해야 한다. 이를 통해 스트레스를 줄이고 제품의 전기적 특성을 개선할 수 있다. 또한, 잔류 응력을 최소화하기 위해 몰딩 온도와 압력을 적절하게 조절하는 것이 중요하다. 몰딩 후 <button type="button" class="th-term" data-def="웨이퍼를 높은 온도로 가열해 결정의 손상을 회복하거나 원자를 안정된 자리로 옮기는 공정이다.">열처리</button>를 통해 응력을 완화하는 방법도 있다. 마지막으로, 재료의 열적 특성을 고려하여 열 팽창 계수를 맞추는 것이 크랙 발생을 줄이는 데 도움이 된다.</p>
-<div class="custom-highlight-box">[면접 팁] 몰딩의 목적을 외부 충격과 수분으로부터 칩 보호, 전기 절연, 형상 유지로 정리한다. 에폭시 몰딩 컴파운드에 실리카 필러를 넣어 열팽창 계수를 낮춘다는 점까지 말하면 좋다.</div>
+<p>굳은 뒤에는 속이 보이지 않는다. 금속인 와이어는 <strong>엑스선</strong>으로 휜 정도를 재고, 떨어지거나 빈 곳은 <strong>초음파 검사</strong>로 찾는다. 초음파는 공기를 만나면 거의 모두 되돌아오므로 얇은 틈도 뚜렷하게 보인다. 휨은 온도를 올리고 내리면서 표면의 높이를 재서 확인한다.</p>
+<div class="custom-highlight-box">[실무 코멘트] 신뢰성 시험 뒤에 박리가 늘었다면 EMC를 바꾸기 전에 몰딩 전 표면의 오염과 기판의 습기를 확인한다. 플라즈마 세정과 건조만으로 해결되는 때가 많다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li>몰딩 공정의 주요 문제점: 불균일한 재료 분포, 잔류 응력, 열 팽창 계수 차이</li>
-<li>균일한 분포 확보: 재료 배합과 분산성 최적화</li>
-<li>잔류 응력 감소: 온도·압력 조절, 열처리</li>
-<li>크랙 방지: 재료의 열적 특성 고려</li>
-<li>몰딩 공정의 개선 목표: 스트레스 감소, 전기적 특성 향상, 기계적 강도 유지</li>
+<li>몰딩은 EMC로 칩을 감싸 충격과 습기에서 지키는 공정이다.</li>
+<li>EMC는 대부분 실리카 필러이고, 많을수록 열팽창이 작지만 흐름이 나빠진다.</li>
+<li>트랜스퍼 몰딩은 수지를 옆으로 밀어 넣고, 컴프레션 몰딩은 칩을 수지에 담근다.</li>
+<li>금형 온도는 175℃ 안팎이고, 뒤이어 후경화로 반응을 끝낸다.</li>
+<li>대표 불량은 보이드, 와이어 스윕, 미충진, 박리, 휨이다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-06f971c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 백그라인딩과 다이싱</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-e1657ca9/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 종류와 구조 (BGA·QFP·CSP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-d25be160/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">와이어 본딩</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-f17f4387/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 열 방출</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
@@ -3037,7 +3055,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=80"></script>
+  <script src="../../site.js?v=81"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

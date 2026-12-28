@@ -51,11 +51,21 @@ async def check(browser, base, lang, width, dark):
     else:
         return [f"[{tag}] 자료를 불러오지 못함"]
 
+    if lang == "en":   # 기기마다 글꼴 너비가 다르므로 영어는 넓은 글꼴로도 넘치지 않는지 본다
+        await pg.add_style_tag(content="body *:not(.katex *) { font-family: 'DejaVu Sans', Verdana, sans-serif !important; }")
+
     async def look(name, js, need=40):
         errs.clear()
         try:
             await pg.evaluate(js)
             await pg.wait_for_timeout(250)
+            for _ in range(60):   # 글 속 그림은 따로 불러오므로 다 그려질 때까지 기다린다
+                if not await pg.evaluate("!!document.querySelector('figure.dg-wait')"):
+                    break
+                await pg.wait_for_timeout(100)
+            broken = await pg.evaluate("document.querySelectorAll('figure.dg-wait, .dg-retry').length + [...document.querySelectorAll('figure.dg[data-ready] .dg-svg')].filter(e=>!e.querySelector('svg')).length")
+            if broken:
+                fails.append(f"[{tag}] {name}: 그려지지 않은 그림 {broken}개")
             n = await pg.evaluate("(()=>{const v=[...document.querySelectorAll('[id^=\"view-\"]:not(.hidden)')];return v.reduce((a,e)=>a+e.innerText.trim().length,0)})()")
             if n < need:
                 fails.append(f"[{tag}] {name}: 화면이 비어 있음 (글자 {n}개)")
@@ -73,9 +83,14 @@ async def check(browser, base, lang, width, dark):
     for c, s in folders:
         await look(f"폴더 {c} / {s}", f"navTo('view-learning',{{level:'category',category:{json.dumps(c)}}})")
         await look(f"폴더 {c} / {s}", f"navTo('view-learning',{{level:'subject',category:{json.dumps(c)},subject:{json.dumps(s)}}})")
+    known = await pg.evaluate("figLoad(true).then(()=>allTheories.flatMap(t=>[...String(t.content||'').matchAll(/\\{\\{\\s*diagram:([a-z0-9-]+)/g)].filter(m=>!DIAGRAMS[m[1]]).map(m=>t.id+' '+m[1])))")
+    fails.extend(f"[{tag}] 없는 그림을 부르는 글: {x}" for x in known)
     ids = await pg.evaluate("allTheories.map(t=>t.id)")
     for i in ids:
         await look(f"이론 {i}", f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})", 150)
+    if lang == "en":   # 영어 화면에 번역이 빠져 한국어가 그대로 보이는 글
+        miss = await pg.evaluate("[...(window.__i18nMiss||[])]")
+        print(f"{tag}: 번역이 없는 글 {len(miss)}개", miss[:15])
     await ctx.close()
     print(f"{tag}: 화면 {len(VIEWS)}개, 폴더 {len(folders)}개, 이론 {len(ids)}편 확인")
     return fails

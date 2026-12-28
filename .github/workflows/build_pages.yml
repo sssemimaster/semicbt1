@@ -12,6 +12,8 @@ on:
       - 'data/theories.json'
       - 'index.html'
       - 'site.js'
+      - 'figs.js'
+      - 'figs-adv.js'
       - 'scripts/build_pages.py'
       - 'data/guide_questions.json'
   schedule:
@@ -56,7 +58,7 @@ jobs:
         cat > tw-build.config.js <<'EOF'
         module.exports = {
           darkMode: 'class',
-          content: ['./index.html', './site.js', './scripts/build_pages.py'],
+          content: ['./index.html', './site.js', './figs.js', './figs-adv.js', './scripts/build_pages.py'],
           plugins: [require('@tailwindcss/typography')],
         };
         EOF

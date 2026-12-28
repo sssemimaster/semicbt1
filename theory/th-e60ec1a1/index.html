@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=41"></script>
+  <script src="../../i18n.js?v=42"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -17,7 +17,8 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>금속 실리사이드와 콘택 정리 — 6. 금속 배선 공정 (Metallization) | 반도체 새김</title>
-  <meta name="description" content="반도체 소자에서 금속 실리사이드가 없다면 전기적 저항이 크게 증가한다. 이는 집적도가 높은 회로에서 전류가 원활하게 흐르지 못하게 되어 소자의 성능이 저하될 수 있다."><link rel="canonical" href="https://semicarve.com/theory/th-e60ec1a1/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="금속 실리사이드와 콘택 정리 — 6. 금속 배선 공정 (Metallization) | 반도체 새김"><meta property="og:description" content="반도체 소자에서 금속 실리사이드가 없다면 전기적 저항이 크게 증가한다. 이는 집적도가 높은 회로에서 전류가 원활하게 흐르지 못하게 되어 소자의 성능이 저하될 수 있다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-e60ec1a1/">
+  <meta name="description" content="트랜지스터가 켜졌을 때 전류는 콘택, 소스, 채널, 드레인, 콘택을 차례로 지난다. 채널이 길던 시절에는 채널의 저항이 가장 커서 나머지는 무시할 수 있었다."><link rel="canonical" href="https://semicarve.com/theory/th-e60ec1a1/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="금속 실리사이드와 콘택 정리 — 6. 금속 배선 공정 (Metallization) | 반도체 새김"><meta property="og:description" content="트랜지스터가 켜졌을 때 전류는 콘택, 소스, 채널, 드레인, 콘택을 차례로 지난다. 채널이 길던 시절에는 채널의 저항이 가장 커서 나머지는 무시할 수 있었다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-e60ec1a1/">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -420,6 +421,10 @@
     .iv-chat { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: 1.5rem; }
     .iv-avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #ffe4e6; overflow: hidden; border: 2px solid #fecdd3; }
     html.dark .iv-avatar { background: #3b1d2a; border-color: rgba(244,63,94,.35); }
+    .sx-hot { display: flex; flex-wrap: wrap; gap: .5rem; } .sx-hot button { min-height: 40px; padding: 0 1rem; border: 1px solid rgba(128,140,165,.35); border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .ex-it .pm-lk.chip:not(.on, .free) { display: none; }
+    .iv-intent { margin: 0 0 1rem; padding: .7rem .85rem; border-left: 3px solid #f43f5e; background: rgba(244,63,94,.07); border-radius: 0 .6rem .6rem 0; font-size: .8rem; line-height: 1.6; } .iv-intent b { display: block; font-size: .7rem; color: #be123c; } html.dark .iv-intent b { color: #fda4af; }
+    .iv-rate { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0 .75rem; } .iv-rate button { min-height: 44px; border: 1px solid rgba(128,140,165,.4); border-radius: .7rem; font-size: .82rem; font-weight: 700; } .iv-rate [data-v="1"][aria-pressed=true] { background: #e11d48; border-color: #e11d48; color: #fff; } .iv-rate [data-v="2"][aria-pressed=true] { background: #047857; border-color: #047857; color: #fff; }
     .iv-bubble { position: relative; flex: 1; min-width: 0; background: #f1f5f9; border-radius: 4px 16px 16px 16px; padding: .85rem 1rem; cursor: default; }
     html.dark .iv-bubble { background: #19233d; }
     .iv-bubble::before { content: ''; position: absolute; left: -7px; top: 14px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
@@ -472,6 +477,10 @@
     .th-tg-body { padding: 0 .95rem .85rem 2.05rem; font-size: .92rem; line-height: 1.8; color: #475569; } html.dark .th-tg-body { color: #cbd5e1; }
     /* ===== 이론 속 인터랙티브 그림 ({{diagram:id}}) ===== */
     figure.dg { margin: 1.8rem 0; padding: 1rem 1rem .9rem; border-radius: 16px; border: 1px solid var(--tbl-border); background: var(--tbl-bg); color: var(--tbl-text); }
+    figure.dg.dg-wait { min-height: 300px; background: linear-gradient(100deg, transparent 30%, rgba(128,140,165,.12) 50%, transparent 70%) 0 0 / 220% 100% var(--tbl-bg); animation: dgWait 1.4s linear infinite; } @keyframes dgWait { from { background-position: 160% 0; } to { background-position: -60% 0; } } @media (prefers-reduced-motion: reduce) { figure.dg.dg-wait { animation: none; } }
+    .dg-big { display: none; } @media (max-width: 640px) { .dg-big { display: block; margin: 0 0 .5rem auto; min-height: 32px; padding: 0 .75rem; border: 1px solid var(--tbl-border); border-radius: 999px; font-size: .74rem; font-weight: 600; } figure.dg.dg .dg-svg.big { display: block; overflow-x: auto; touch-action: auto; -webkit-overflow-scrolling: touch; } figure.dg.dg.dg .dg-svg.big svg { width: 185%; max-width: none; } }
+    #qTitle, #exTitle, #qOptions, #exOptions, #iTitle, #iGhost, #iFollowQ { word-break: keep-all; overflow-wrap: break-word; }
+    .dg-retry { width: 100%; min-height: 88px; font-size: .85rem; font-weight: 700; color: var(--badge-fg); }
     figure.dg .dg-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; font-size: .95rem; color: var(--heading); }
     figure.dg .dg-tag { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-fg); white-space: nowrap; }
     figure.dg .dg-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
@@ -676,7 +685,7 @@
     .adv-go { flex: none; font: 700 .75rem var(--adv-mono); color: var(--adv-dim); transition: color .15s, transform .15s; }
     .jx-soon { opacity: .72; }
     .adv-it.soon { cursor: default; opacity: .6; } .adv-it.soon:hover { background: transparent; } .adv-it.soon .adv-mo { color: var(--adv-dim); border-color: var(--adv-line); background: transparent; }
-    .adv-it .pm-lk { margin-left: .4rem; }
+    .adv-it .pm-lk { margin-left: .4rem; white-space: nowrap; }
     @media (max-width: 640px) {
       .adv-pt-h { padding: .8rem .9rem; gap: .65rem; } .adv-pt-n { font-size: 1.5rem; }
       .adv-pt-l { padding: .7rem .55rem .8rem; } .adv-nd { width: 1.7rem; height: 1.7rem; font-size: .68rem; } .adv-sc-h { padding: .6rem .7rem; gap: .6rem; }
@@ -778,7 +787,7 @@
     /* 좁은 화면의 표: 글자·여백을 줄이고 단어 중간에서 끊지 않아 세로로 길어지지 않게 */
     @media (max-width: 560px) {
       .custom-table-container table { font-size: .8rem !important; border-radius: 12px !important; margin-top: .6rem; margin-bottom: 1.4rem; }
-      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; vertical-align: top; }
+      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: break-word; vertical-align: top; }
     }
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
@@ -1761,7 +1770,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
 .m-toc { display: none; }
 /* (공통) 문제·면접 설정의 과목 고르기: 항상 한 줄에 2개, '전체 과목'은 맨 위 한 줄을 다 쓴다 */
 #subjectChips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#subjectChips > :first-child { grid-column: 1 / -1; }
+#subjectChips > :first-child, #subjectChips > :nth-child(6) { grid-column: 1 / -1; }
 /* 사업자 정보: 모바일에서는 접어 두고, 펼치면 한 줄씩 보여 준다. 데스크톱에서는 항상 펼쳐 둔다 */
 .biz-sum { list-style: none; display: inline-flex; align-items: center; gap: .3rem; } .biz-sum::-webkit-details-marker { display: none; }
 .biz-sum::after { content: '▾'; font-size: 10px; transition: transform .2s; } #bizBox[open] .biz-sum::after { transform: rotate(180deg); }
@@ -2220,7 +2229,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "금속 실리사이드와 콘택", "description": "반도체 소자에서 금속 실리사이드가 없다면 전기적 저항이 크게 증가한다. 이는 집적도가 높은 회로에서 전류가 원활하게 흐르지 못하게 되어 소자의 성능이 저하될 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-e60ec1a1/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "금속 실리사이드와 콘택"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "금속 실리사이드와 콘택", "description": "트랜지스터가 켜졌을 때 전류는 콘택, 소스, 채널, 드레인, 콘택을 차례로 지난다. 채널이 길던 시절에는 채널의 저항이 가장 커서 나머지는 무시할 수 있었다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-28", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-e60ec1a1/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "금속 실리사이드와 콘택"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2330,7 +2339,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <h2 class="text-[26px] sm:text-[30px] font-bold tracking-[-.03em] text-slate-900 dark:text-white leading-tight" style="text-wrap:balance;word-break:keep-all"><span class="text-indigo-600 dark:text-cyan-300">오늘의 학습을</span> 웨이퍼에 새겨보세요</h2>
           <p id="homeSummary" class="mt-2 text-sm text-slate-500 dark:text-slate-400">우리만의 반도체 학습공간</p>
         </div>
-        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span>이론 · 문제 · 면접 검색</span></button>
+        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span class="truncate">이론 · 문제 · 면접 검색</span></button>
       </section>
 
       <!-- 처음 온 사람을 위한 입구: 학습 코스 + 웨이퍼 한 장의 여정 (모바일 순서 CSS가 섹션 번호에 의존하므로 새 섹션을 만들지 않는다) -->
@@ -2482,10 +2491,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         </div>
         <button id="iRevealBtn" onclick="revealInterview()" class="w-full bg-slate-50 dark:bg-[#0a1020] hover:border-rose-400 text-slate-500 dark:text-slate-400 font-bold py-12 rounded-xl border-2 border-dashed border-slate-200 dark:border-white/15 transition"><span class="block text-2xl mb-1">🗣️</span>소리 내어 답해 본 뒤 눌러 확인하세요</button>
         <div id="iExpBox" class="mt-6 p-5 bg-rose-50/60 dark:bg-[#0a1020] border border-rose-100 dark:border-white/10 rounded-xl hidden">
-          <p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p>
+          <div id="iIntent" class="iv-intent hidden"><b>질문의 의도</b><p></p></div>
+          <div class="flex items-baseline justify-between gap-3"><p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p><span id="iTime" class="text-[11px] text-slate-400 dark:text-slate-500"></span></div>
           <div id="iKeywords" class="flex flex-wrap gap-2 mb-4"></div>
           <p id="iAnsText" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5 whitespace-pre-line"></p>
           <div id="iFollow" class="hidden mb-5 rounded-xl border border-dashed border-rose-200 dark:border-white/15 p-4"><p class="eyebrow mb-1.5" style="color:#f43f5e">FOLLOW-UP · 꼬리 질문</p><p id="iFollowQ" class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-2"></p><p id="iFollowA" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p></div>
+          <div id="iRate" class="iv-rate" role="group" aria-label="내 답변 표시"><button type="button" data-v="1" aria-pressed="false" onclick="ivRate(1)">다시 연습</button><button type="button" data-v="2" aria-pressed="false" onclick="ivRate(2)">말할 수 있음</button></div>
           <div class="flex gap-2 m-dock"><button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button><button id="iNextBtn" onclick="nextInterview()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button></div>
         </div>
         <div id="iIntro" class="iv-intro hidden" aria-hidden="true">
@@ -2533,7 +2544,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <button onclick="goBack()" class="back-link mb-5">← 뒤로</button>
       <div class="mb-5"><p class="eyebrow mb-1.5">SEARCH</p><h2 class="page-title text-slate-900 dark:text-white">통합 검색</h2></div>
       <div class="relative mb-4"><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">🔍</span>
-      <input type="text" id="globalSearchInput" oninput="debouncedSearch()" placeholder="이론 · 문제 · 면접 통합 검색 (예: 식각, DRAM)" class="pl-11 w-full bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 rounded-xl p-4 shadow-sm outline-none focus:border-[#67e8f9] transition font-medium mb-4"></div>
+      <input type="text" id="globalSearchInput" oninput="debouncedSearch()" placeholder="이론 · 용어 · 문제 · 면접 검색" aria-label="통합 검색" class="pl-11 w-full bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 rounded-xl p-4 shadow-sm outline-none focus:border-[#67e8f9] transition font-medium"></div>
       <div id="globalSearchResults" class="space-y-5"></div>
     </div>
 
@@ -2939,85 +2950,68 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">금속 실리사이드와 콘택</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#금속실리사이드와콘택</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>금속 실리사이드가 없다면</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">금속 실리사이드와 콘택</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#금속실리사이드와콘택</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>금속 실리사이드</div>
 
-<p class="th-gist">소자가 작아질수록 금속과 실리콘이 닿는 곳의 저항이 커진다. 실리사이드가 이 저항을 낮춘다.</p>
+<p class="th-gist">금속과 실리콘이 반응해 생긴 화합물이다. 도핑한 실리콘보다 저항이 훨씬 낮아 소스·드레인·게이트의 표면에 만든다.</p>
 
-<p>반도체 소자에서 금속 실리사이드가 없다면 전기적 저항이 크게 증가한다. 이는 집적도가 높은 회로에서 전류가 원활하게 흐르지 못하게 되어 소자의 성능이 저하될 수 있다. 특히, 반도체 소자의 크기가 줄어들면서 접촉 저항이 상대적으로 더 큰 문제가 되기 때문에 금속 실리사이드는 필수적이다. 금속 실리사이드는 실리콘과 금속이 결합하여 형성된 물질로, 주로 소스·드레인 영역에 사용되어 저항을 줄이고 전류 흐름을 개선한다.</p>
+<p><strong>금속 실리사이드</strong>는 니켈, 코발트, 티타늄 같은 금속을 실리콘과 반응시켜 만든 화합물이다. 실리콘 위에 금속을 얹은 것이 아니라 두 원소가 섞여 새로운 결정이 된 것이라서, 금속처럼 전기가 잘 통하면서 실리콘과도 단단히 붙는다.</p>
+<p><strong>콘택</strong>은 금속 배선이 소자에 닿는 자리이다. 배선이 구리나 텅스텐으로 되어 있어도 마지막에는 실리콘으로 전류를 넘겨줘야 하는데, 이 경계에서 저항이 크게 생긴다. 실리사이드는 배선과 실리콘 사이에 들어가 이 경계의 저항을 낮춘다.</p>
 <figure class="dg" data-dg="silicide" data-cap="금속 증착, 반응, 남은 금속 제거, 콘택 연결로 이어지는 살리사이드 공정"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>금속 실리사이드의 역할</div>
+<div class="custom-badge-heading"><span class="custom-badge">🌱 필요성</span>소자가 작아질수록 커지는 콘택 저항</div>
 
-<p class="th-gist">실리콘과 금속의 화합물로, 소스·드레인과 배선 사이의 전기적 접촉을 좋게 한다.</p>
+<p class="th-gist">채널의 저항은 미세화로 줄었지만 콘택의 저항은 면적이 줄어 커졌다. 이제 콘택이 전류를 제한한다.</p>
 
-<p>금속 실리사이드는 반도체 소자에서 전기적 접촉을 개선하고 열적 안정성을 제공한다. 우선, 금속 실리사이드는 전기적 접촉을 개선하여 소자의 성능을 높인다. 또한, 이러한 물질은 높은 열적 안정성을 제공하여 소자의 신뢰성을 높인다. 금속 실리사이드의 전도성은 순수 금속보다 낮지만, 실리콘과의 화학적 결합 덕분에 실리콘 기판과 잘 결합할 수 있어 전류 전달 경로를 효과적으로 만들 수 있다. 이러한 특성 덕분에 금속 실리사이드는 소자의 속도와 신뢰성을 높이는 데 기여한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>콘택의 중요성</div>
+<p>트랜지스터가 켜졌을 때 전류는 콘택, 소스, 채널, 드레인, 콘택을 차례로 지난다. 채널이 길던 시절에는 채널의 저항이 가장 커서 나머지는 무시할 수 있었다. 채널이 짧아지자 채널 저항은 줄었는데, 콘택은 닿는 면적이 작아져 저항이 오히려 커졌다.</p>
+<p>도핑을 많이 한 실리콘도 금속에 비하면 저항이 크다. 콘택이 소스의 한쪽 끝에만 닿아 있으면 전류가 실리콘 속을 길게 지나야 한다. 소스와 드레인의 표면 전체를 실리사이드로 덮으면 전류가 저항이 낮은 표면을 따라 퍼졌다가 채널 가까이에서 실리콘으로 들어간다.</p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="자료마다 조금 다르지만 저항이 낮은 상의 비저항은 TiSi₂ 13~20, CoSi₂ 15~20, NiSi 14~20 µΩ·cm 정도로 정리된다. 고농도로 도핑한 실리콘은 수백 µΩ·cm 이상이다.">비저항 비교</button></p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 공정</span>마스크 없이 필요한 자리에만 만드는 살리사이드</div>
 
-<p class="th-gist">콘택은 금속 배선과 소자를 잇는 자리이다. 여기의 저항이 회로 전체의 속도에 영향을 준다.</p>
+<p class="th-gist">금속을 전면에 입히고 가열하면 실리콘이 드러난 곳만 반응한다. 남은 금속은 약액으로 녹여 낸다.</p>
 
-<p>콘택은 금속 배선과 반도체 소자 사이의 전기적 연결을 담당한다. 이 연결이 불완전하면 전기적 신호 전달이 원활하지 않아 소자의 오류가 발생할 수 있다. 따라서, 콘택은 소자의 성능과 신뢰성에 직접적인 영향을 미친다. 콘택의 설계와 재료 선택은 신호 전달의 효율성을 결정짓는 중요한 요소이다. 특히, 콘택의 저항은 회로의 전체 저항에 중요한 기여를 하므로, 이를 최소화하는 것이 중요하다.</p>
-<div class="custom-highlight-box">[면접 팁] 금속 실리사이드가 실리콘과 결합하여 저항을 줄이는 메커니즘을 설명할 수 있어야 한다.</div>
+<p>소스, 드레인, 게이트에만 실리사이드를 만들고 싶지만, 이렇게 작은 자리에 마스크를 맞추기는 어렵다. 그래서 금속이 실리콘과는 반응하고 산화막이나 질화막과는 반응하지 않는 성질을 쓴다.</p>
+<ol>
+<li>표면의 자연 산화막을 없앤다. 얇은 산화막이라도 남으면 반응이 고르지 않다.</li>
+<li>웨이퍼 전체에 금속을 얇게 입힌다.</li>
+<li>1차 열처리를 한다. 실리콘이 드러난 소스, 드레인, 게이트에서만 실리사이드가 생긴다.</li>
+<li>약액으로 반응하지 않은 금속을 녹여 낸다. 게이트 옆벽의 스페이서 위에 남은 금속을 없애야 게이트와 소스가 붙지 않는다.</li>
+<li>필요하면 2차 열처리로 저항이 가장 낮은 결정 구조로 바꾼다.</li>
+</ol>
+<p>이렇게 위치가 저절로 맞는 방식을 자기 정렬 실리사이드(Self-aligned silicide), 줄여서 <strong>살리사이드</strong>라고 한다.</p>
+<div class="custom-highlight-box">[면접 팁] 살리사이드는 "금속 전면 증착 → 선택적 반응 → 남은 금속 제거"의 세 걸음으로 말하고, 스페이서가 게이트와 소스의 단락을 막는다는 점을 덧붙이면 공정과 구조를 함께 이해한 답이 된다.</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>금속 실리사이드 형성 메커니즘</div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>티타늄에서 코발트, 니켈로 바뀐 이유</div>
 
-<p class="th-gist">금속을 입히고 가열하면 금속과 실리콘이 반응해 실리사이드가 된다. 금속마다 알맞은 온도가 다르다.</p>
+<p class="th-gist">배선 폭이 좁아지면 티타늄은 저항이 커졌고, 코발트는 실리콘을 많이 썼다. 니켈은 낮은 온도에서 얇게 만들 수 있었다.</p>
 
-<p>금속 실리사이드는 금속과 실리콘이 반응하여 형성되는 화합물이다. 이 과정은 주로 고온에서 이루어지며, 금속 원자들이 실리콘 기판에 확산하면서 실리사이드 층을 형성한다. 이때 사용되는 금속의 종류와 반응 온도에 따라 형성되는 실리사이드의 구조와 특성이 달라진다. 예를 들어, 니켈 실리사이드(NiSi)는 낮은 온도에서도 형성되며 균일한 구조를 가진다. 반면, 코발트 실리사이드(CoSi₂)는 더 높은 온도에서 형성되며, 특정 응용에서 더 우수한 전기적 특성을 제공한다.</p>
-<p>온도는 실리사이드 형성에 중요한 변수로 작용한다. 온도가 높아지면 금속 원자들의 확산이 촉진되어 실리사이드 층이 빠르게 형성된다. 그러나 지나치게 높은 온도는 실리사이드 층의 균일성을 저하시킬 수 있어 주의가 필요하다. 압력 또한 실리사이드 형성에 영향을 미칠 수 있다. 고압 환경에서는 금속과 실리콘의 반응성이 증가하여, 보다 밀도 높은 실리사이드 층을 형성할 수 있다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 금속 실리사이드 형성 시, 적절한 온도와 압력 조건을 설정하는 것이 중요한 이유는 층의 균일성과 전기적 특성을 최적화하기 위해서이다.</div>
+<p>처음에는 <strong>티타늄 실리사이드</strong>(TiSi₂)를 많이 썼다. 티타늄 실리사이드는 먼저 저항이 큰 상으로 생겼다가 높은 온도에서 저항이 낮은 상으로 바뀐다. 게이트의 폭이 좁아지면 이 변화가 끝까지 일어나지 못해 저항이 커졌다.</p>
+<p><strong>코발트 실리사이드</strong>(CoSi₂)는 폭이 좁아도 저항이 잘 유지된다. 대신 만들 때 실리콘을 많이 소모한다. 소스와 드레인의 접합이 얕아지면 실리사이드가 접합을 뚫어 누설이 생길 수 있다.</p>
+<p><strong>니켈 실리사이드</strong>(NiSi)는 낮은 온도에서 생기고 실리콘을 덜 쓴다. 얕은 접합에 유리해서 뒤를 이었다. 약점은 열에 약하다는 것이다. 만든 뒤에 높은 온도를 거치면 막이 뭉쳐 끊어지거나 저항이 큰 NiSi₂로 바뀐다. 그래서 니켈 실리사이드를 만든 뒤에는 공정 온도를 낮게 유지한다.</p>
+<p>FinFET처럼 입체 구조가 된 뒤로는 전면에 넓게 만들기보다 콘택 구멍을 뚫고 그 바닥에 티타늄 계열의 얇은 실리사이드를 만드는 방식이 많이 쓰인다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>콘택 저항을 정하는 두 가지</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>전기적 특성 측정 방법</div>
+<p class="th-gist">금속과 실리콘 사이에는 장벽이 있다. 장벽을 낮추거나, 도핑을 높여 장벽을 얇게 만들면 저항이 줄어든다.</p>
 
-<p class="th-gist">4점 탐침으로 시트 저항을 재서 두께와 균일성을 평가한다.</p>
+<p>금속과 반도체가 닿으면 경계에 전자가 넘기 어려운 언덕이 생긴다. 이 언덕을 쇼트키 장벽이라고 한다. 저항을 낮추는 방법은 두 가지이다.</p>
+<ul>
+<li><strong>장벽을 낮춘다.</strong> n형과 p형에 알맞은 금속이 서로 다르므로, 한 가지 금속으로 둘 다 낮추기는 어렵다.</li>
+<li><strong>장벽을 얇게 한다.</strong> 표면의 도핑 농도를 아주 높이면 언덕의 폭이 얇아져 전자가 넘지 않고 뚫고 지나간다. 실제 공정에서 가장 효과가 큰 방법이다.</li>
+</ul>
+<p>그래서 콘택을 만들 때는 소스와 드레인 표면의 도핑을 최대한 높이고, 활성화되지 않은 불순물이 남지 않게 짧고 뜨거운 열처리를 한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>면저항과 콘택 저항의 구분</div>
 
-<p>금속 실리사이드의 전기적 특성은 주로 저항 측정을 통해 평가된다. <strong>시트 저항</strong>은 실리사이드 층의 두께와 균일성을 반영하는 중요한 지표이다. 이를 측정하기 위해 일반적으로 <strong>4점 프로브 측정법</strong>이 사용된다. 이 방법은 전류를 흐르게 하고 전압을 측정하여 저항을 계산하는 방식으로, 접촉 저항의 영향을 최소화할 수 있다.</p>
-<p>또한, 실리사이드의 전기적 특성을 평가하기 위해 <strong>홀 효과 측정법</strong>도 사용된다. 이는 캐리어 농도와 이동도를 동시에 측정할 수 있어, 실리사이드의 전도 특성을 보다 정확하게 파악할 수 있다. 이 두 가지 측정 방법을 통해 실리사이드 층의 전기적 특성을 종합적으로 평가할 수 있다.</p>
-<div class="custom-highlight-box">[흔한 오해] 금속 실리사이드가 항상 최상의 전기적 특성을 제공한다고 생각하는 것은 오해이다. 실리사이드의 특성은 형성 조건과 사용된 금속 종류에 따라 크게 달라진다.</div>
+<p class="th-gist">면저항은 4점 탐침으로, 콘택 저항은 간격이 다른 전극을 늘어놓은 패턴으로 잰다.</p>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>온도와 압력의 영향</div>
-
-<p class="th-gist">온도가 너무 낮으면 반응이 부족하고, 너무 높으면 층이 고르지 않게 된다.</p>
-
-<p>금속 실리사이드의 형성과 특성은 온도와 압력에 민감하게 반응한다. 온도가 높아질수록 반응 속도가 증가하지만, 너무 높으면 실리사이드 층의 비균일성이 발생할 수 있다. 반면, 적절한 온도는 실리사이드 형성을 최적화하여 낮은 저항을 달성할 수 있게 한다. 압력의 경우, 고압 환경은 금속과 실리콘 간의 반응을 촉진하여 더 균일하고 밀도 높은 실리사이드 층을 형성할 수 있도록 돕는다.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>변수</th>
-<th>영향</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>온도</td>
-<td>반응 속도 증가, 비균일성 위험</td>
-</tr>
-<tr>
-<td>압력</td>
-<td>반응 촉진, 밀도 증가</td>
-</tr>
-</tbody>
-</table></div>
-<p>이러한 변수들을 적절히 조절하면 금속 실리사이드의 형성을 최적화할 수 있으며, 전기적 특성을 개선할 수 있다. 실리사이드의 형성 조건을 잘 이해하고 제어하는 것이 실리콘 기반 소자의 성능 향상에 기여한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>현업에서의 문제 사례</div>
-
-<p class="th-gist">두께가 고르지 않거나 반응이 덜 끝나면 저항이 오르고 소자마다 특성이 달라진다.</p>
-
-<p>금속 실리사이드와 콘택은 반도체 소자의 성능을 좌우하는 중요한 요소다. 그러나 실리사이드 형성 중 불균일한 두께나 불완전한 반응은 시트 저항 증가로 이어진다. 이는 결국 소자의 전기적 특성을 저하시킨다. 또한, 콘택의 불량은 전기적 연결을 방해해 소자 간 신호 전달에 문제를 일으킨다. 이런 문제는 주로 공정 조건의 미세한 변화나 불순물의 혼입으로 발생한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>공정 조건 최적화</div>
-
-<p class="th-gist">온도와 압력을 정밀하게 제어해 실리사이드 층을 고르게 만든다.</p>
-
-<p>공정 안정성을 높이려면 금속 실리사이드 형성 시 온도와 압력을 정밀하게 제어해야 한다. 이상적인 조건은 온도가 너무 높지도 낮지도 않게 유지되는 것이다. 온도가 너무 높으면 실리사이드가 과도하게 확산되고, 너무 낮으면 형성이 불완전하다. 또한, 콘택의 경우 식각과 증착 공정의 균일성을 높여야 한다. 이는 식각 깊이와 증착 두께의 정확한 제어를 통해 달성할 수 있다. 이러한 공정 변수의 최적화는 시트 저항을 낮추고, 전기적 특성을 개선한다.</p>
-<div class="custom-highlight-box">[면접 팁] 금속 실리사이드 형성 시 온도와 압력이 층의 균일성과 전기적 특성에 미치는 영향을 설명할 수 있어야 한다.</div>
+<p>실리사이드 막 자체는 <strong>4점 탐침</strong>으로 면저항을 잰다. 막이 끊기거나 상이 바뀌면 면저항이 튀므로 열처리 조건을 점검하는 데 쓴다. 콘택 저항은 따로 재야 한다. 간격이 다른 전극을 여러 개 만들어 저항을 재고, 간격이 0일 때의 값을 구하면 콘택의 몫만 남는다. 이 방법을 TLM(전송선 방법)이라고 한다.</p>
+<div class="custom-highlight-box">[실무 코멘트] 면저항이 정상인데 구동 전류가 낮다면 콘택 저항을 의심한다. 콘택 구멍 바닥에 남은 식각 잔류물이나 산화막, 부족한 도핑 활성화가 흔한 원인이다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li>금속 실리사이드 형성 시 온도와 압력은 시트 저항에 직접 영향을 준다.</li>
-<li>콘택의 불량은 전기적 연결 문제를 초래할 수 있다.</li>
-<li>공정 조건의 최적화로 시트 저항을 낮출 수 있다.</li>
-<li>균일한 식각과 증착이 콘택의 품질을 좌우한다.</li>
-<li>공정 안정성을 위해 불순물 관리를 철저히 해야 한다.</li>
+<li>금속 실리사이드는 금속과 실리콘의 화합물로, 소스·드레인·게이트의 면저항과 콘택 저항을 낮춘다.</li>
+<li>살리사이드는 실리콘이 드러난 곳만 반응하는 성질을 써서 마스크 없이 만든다.</li>
+<li>TiSi₂는 좁은 폭에서 저항이 커지고, CoSi₂는 실리콘 소모가 많고, NiSi는 열에 약하다.</li>
+<li>콘택 저항은 장벽의 높이와 표면 도핑 농도가 정한다. 도핑을 높이면 전자가 장벽을 터널링한다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-5ecb8601/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Low-k 절연막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-40827e9b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">전자 이동(Electromigration)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-875b276d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">구리 다마신 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-262a617f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">배리어 메탈</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
@@ -3062,7 +3056,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=80"></script>
+  <script src="../../site.js?v=81"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

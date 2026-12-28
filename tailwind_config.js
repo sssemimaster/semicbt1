@@ -2,6 +2,6 @@
 // tw.css 는 .github/workflows/build-pages.yml 이 index.html 이 바뀔 때마다 다시 만든다.
 module.exports = {
   darkMode: 'class',
-  content: ['./index.html', './site.js', './scripts/build_pages.py'],
+  content: ['./index.html', './site.js', './figs.js', './figs-adv.js', './scripts/build_pages.py'],
   plugins: [require('@tailwindcss/typography')],
 };

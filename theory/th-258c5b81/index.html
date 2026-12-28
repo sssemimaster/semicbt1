@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=41"></script>
+  <script src="../../i18n.js?v=42"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -17,7 +17,8 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>반도체 소자 한눈에 이해하기 정리 — 입문 · 한눈에 보기 | 반도체 새김</title>
-  <meta name="description" content="반도체 소자는 실리콘 위에 만든 아주 작은 전기 부품이다. 하는 일은 크게 세 가지로 나뉜다."><link rel="canonical" href="https://semicarve.com/theory/th-258c5b81/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="반도체 소자 한눈에 이해하기 정리 — 입문 · 한눈에 보기 | 반도체 새김"><meta property="og:description" content="반도체 소자는 실리콘 위에 만든 아주 작은 전기 부품이다. 하는 일은 크게 세 가지로 나뉜다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-258c5b81/">
+  <meta name="description" content="반도체 소자는 실리콘 위에 만든 아주 작은 전기 부품이다. 하는 일은 크게 세 가지로 나뉜다."><link rel="canonical" href="https://semicarve.com/theory/th-258c5b81/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="반도체 소자 한눈에 이해하기 정리 — 입문 · 한눈에 보기 | 반도체 새김"><meta property="og:description" content="반도체 소자는 실리콘 위에 만든 아주 작은 전기 부품이다. 하는 일은 크게 세 가지로 나뉜다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-258c5b81/">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -420,6 +421,10 @@
     .iv-chat { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: 1.5rem; }
     .iv-avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #ffe4e6; overflow: hidden; border: 2px solid #fecdd3; }
     html.dark .iv-avatar { background: #3b1d2a; border-color: rgba(244,63,94,.35); }
+    .sx-hot { display: flex; flex-wrap: wrap; gap: .5rem; } .sx-hot button { min-height: 40px; padding: 0 1rem; border: 1px solid rgba(128,140,165,.35); border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .ex-it .pm-lk.chip:not(.on, .free) { display: none; }
+    .iv-intent { margin: 0 0 1rem; padding: .7rem .85rem; border-left: 3px solid #f43f5e; background: rgba(244,63,94,.07); border-radius: 0 .6rem .6rem 0; font-size: .8rem; line-height: 1.6; } .iv-intent b { display: block; font-size: .7rem; color: #be123c; } html.dark .iv-intent b { color: #fda4af; }
+    .iv-rate { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0 .75rem; } .iv-rate button { min-height: 44px; border: 1px solid rgba(128,140,165,.4); border-radius: .7rem; font-size: .82rem; font-weight: 700; } .iv-rate [data-v="1"][aria-pressed=true] { background: #e11d48; border-color: #e11d48; color: #fff; } .iv-rate [data-v="2"][aria-pressed=true] { background: #047857; border-color: #047857; color: #fff; }
     .iv-bubble { position: relative; flex: 1; min-width: 0; background: #f1f5f9; border-radius: 4px 16px 16px 16px; padding: .85rem 1rem; cursor: default; }
     html.dark .iv-bubble { background: #19233d; }
     .iv-bubble::before { content: ''; position: absolute; left: -7px; top: 14px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
@@ -472,6 +477,10 @@
     .th-tg-body { padding: 0 .95rem .85rem 2.05rem; font-size: .92rem; line-height: 1.8; color: #475569; } html.dark .th-tg-body { color: #cbd5e1; }
     /* ===== 이론 속 인터랙티브 그림 ({{diagram:id}}) ===== */
     figure.dg { margin: 1.8rem 0; padding: 1rem 1rem .9rem; border-radius: 16px; border: 1px solid var(--tbl-border); background: var(--tbl-bg); color: var(--tbl-text); }
+    figure.dg.dg-wait { min-height: 300px; background: linear-gradient(100deg, transparent 30%, rgba(128,140,165,.12) 50%, transparent 70%) 0 0 / 220% 100% var(--tbl-bg); animation: dgWait 1.4s linear infinite; } @keyframes dgWait { from { background-position: 160% 0; } to { background-position: -60% 0; } } @media (prefers-reduced-motion: reduce) { figure.dg.dg-wait { animation: none; } }
+    .dg-big { display: none; } @media (max-width: 640px) { .dg-big { display: block; margin: 0 0 .5rem auto; min-height: 32px; padding: 0 .75rem; border: 1px solid var(--tbl-border); border-radius: 999px; font-size: .74rem; font-weight: 600; } figure.dg.dg .dg-svg.big { display: block; overflow-x: auto; touch-action: auto; -webkit-overflow-scrolling: touch; } figure.dg.dg.dg .dg-svg.big svg { width: 185%; max-width: none; } }
+    #qTitle, #exTitle, #qOptions, #exOptions, #iTitle, #iGhost, #iFollowQ { word-break: keep-all; overflow-wrap: break-word; }
+    .dg-retry { width: 100%; min-height: 88px; font-size: .85rem; font-weight: 700; color: var(--badge-fg); }
     figure.dg .dg-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; font-size: .95rem; color: var(--heading); }
     figure.dg .dg-tag { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-fg); white-space: nowrap; }
     figure.dg .dg-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
@@ -676,7 +685,7 @@
     .adv-go { flex: none; font: 700 .75rem var(--adv-mono); color: var(--adv-dim); transition: color .15s, transform .15s; }
     .jx-soon { opacity: .72; }
     .adv-it.soon { cursor: default; opacity: .6; } .adv-it.soon:hover { background: transparent; } .adv-it.soon .adv-mo { color: var(--adv-dim); border-color: var(--adv-line); background: transparent; }
-    .adv-it .pm-lk { margin-left: .4rem; }
+    .adv-it .pm-lk { margin-left: .4rem; white-space: nowrap; }
     @media (max-width: 640px) {
       .adv-pt-h { padding: .8rem .9rem; gap: .65rem; } .adv-pt-n { font-size: 1.5rem; }
       .adv-pt-l { padding: .7rem .55rem .8rem; } .adv-nd { width: 1.7rem; height: 1.7rem; font-size: .68rem; } .adv-sc-h { padding: .6rem .7rem; gap: .6rem; }
@@ -778,7 +787,7 @@
     /* 좁은 화면의 표: 글자·여백을 줄이고 단어 중간에서 끊지 않아 세로로 길어지지 않게 */
     @media (max-width: 560px) {
       .custom-table-container table { font-size: .8rem !important; border-radius: 12px !important; margin-top: .6rem; margin-bottom: 1.4rem; }
-      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; vertical-align: top; }
+      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: break-word; vertical-align: top; }
     }
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
@@ -1761,7 +1770,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
 .m-toc { display: none; }
 /* (공통) 문제·면접 설정의 과목 고르기: 항상 한 줄에 2개, '전체 과목'은 맨 위 한 줄을 다 쓴다 */
 #subjectChips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#subjectChips > :first-child { grid-column: 1 / -1; }
+#subjectChips > :first-child, #subjectChips > :nth-child(6) { grid-column: 1 / -1; }
 /* 사업자 정보: 모바일에서는 접어 두고, 펼치면 한 줄씩 보여 준다. 데스크톱에서는 항상 펼쳐 둔다 */
 .biz-sum { list-style: none; display: inline-flex; align-items: center; gap: .3rem; } .biz-sum::-webkit-details-marker { display: none; }
 .biz-sum::after { content: '▾'; font-size: 10px; transition: transform .2s; } #bizBox[open] .biz-sum::after { transform: rotate(180deg); }
@@ -2330,7 +2339,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <h2 class="text-[26px] sm:text-[30px] font-bold tracking-[-.03em] text-slate-900 dark:text-white leading-tight" style="text-wrap:balance;word-break:keep-all"><span class="text-indigo-600 dark:text-cyan-300">오늘의 학습을</span> 웨이퍼에 새겨보세요</h2>
           <p id="homeSummary" class="mt-2 text-sm text-slate-500 dark:text-slate-400">우리만의 반도체 학습공간</p>
         </div>
-        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span>이론 · 문제 · 면접 검색</span></button>
+        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span class="truncate">이론 · 문제 · 면접 검색</span></button>
       </section>
 
       <!-- 처음 온 사람을 위한 입구: 학습 코스 + 웨이퍼 한 장의 여정 (모바일 순서 CSS가 섹션 번호에 의존하므로 새 섹션을 만들지 않는다) -->
@@ -2482,10 +2491,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         </div>
         <button id="iRevealBtn" onclick="revealInterview()" class="w-full bg-slate-50 dark:bg-[#0a1020] hover:border-rose-400 text-slate-500 dark:text-slate-400 font-bold py-12 rounded-xl border-2 border-dashed border-slate-200 dark:border-white/15 transition"><span class="block text-2xl mb-1">🗣️</span>소리 내어 답해 본 뒤 눌러 확인하세요</button>
         <div id="iExpBox" class="mt-6 p-5 bg-rose-50/60 dark:bg-[#0a1020] border border-rose-100 dark:border-white/10 rounded-xl hidden">
-          <p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p>
+          <div id="iIntent" class="iv-intent hidden"><b>질문의 의도</b><p></p></div>
+          <div class="flex items-baseline justify-between gap-3"><p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p><span id="iTime" class="text-[11px] text-slate-400 dark:text-slate-500"></span></div>
           <div id="iKeywords" class="flex flex-wrap gap-2 mb-4"></div>
           <p id="iAnsText" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5 whitespace-pre-line"></p>
           <div id="iFollow" class="hidden mb-5 rounded-xl border border-dashed border-rose-200 dark:border-white/15 p-4"><p class="eyebrow mb-1.5" style="color:#f43f5e">FOLLOW-UP · 꼬리 질문</p><p id="iFollowQ" class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-2"></p><p id="iFollowA" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p></div>
+          <div id="iRate" class="iv-rate" role="group" aria-label="내 답변 표시"><button type="button" data-v="1" aria-pressed="false" onclick="ivRate(1)">다시 연습</button><button type="button" data-v="2" aria-pressed="false" onclick="ivRate(2)">말할 수 있음</button></div>
           <div class="flex gap-2 m-dock"><button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button><button id="iNextBtn" onclick="nextInterview()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button></div>
         </div>
         <div id="iIntro" class="iv-intro hidden" aria-hidden="true">
@@ -2533,7 +2544,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <button onclick="goBack()" class="back-link mb-5">← 뒤로</button>
       <div class="mb-5"><p class="eyebrow mb-1.5">SEARCH</p><h2 class="page-title text-slate-900 dark:text-white">통합 검색</h2></div>
       <div class="relative mb-4"><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">🔍</span>
-      <input type="text" id="globalSearchInput" oninput="debouncedSearch()" placeholder="이론 · 문제 · 면접 통합 검색 (예: 식각, DRAM)" class="pl-11 w-full bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 rounded-xl p-4 shadow-sm outline-none focus:border-[#67e8f9] transition font-medium mb-4"></div>
+      <input type="text" id="globalSearchInput" oninput="debouncedSearch()" placeholder="이론 · 용어 · 문제 · 면접 검색" aria-label="통합 검색" class="pl-11 w-full bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 rounded-xl p-4 shadow-sm outline-none focus:border-[#67e8f9] transition font-medium"></div>
       <div id="globalSearchResults" class="space-y-5"></div>
     </div>
 
@@ -3076,7 +3087,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=80"></script>
+  <script src="../../site.js?v=81"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

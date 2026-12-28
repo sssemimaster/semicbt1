@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=41"></script>
+  <script src="../../i18n.js?v=42"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -17,7 +17,8 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>리페어와 리던던시 정리 — 7. EDS 공정 (Testing) | 반도체 새김</title>
-  <meta name="description" content="반도체 칩은 생산 과정에서 미세한 결함이 발생할 수 있다. 이런 결함은 칩의 기능을 저하시켜 최종 제품에서 불량으로 이어질 수 있다."><link rel="canonical" href="https://semicarve.com/theory/th-9f7d13d4/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="리페어와 리던던시 정리 — 7. EDS 공정 (Testing) | 반도체 새김"><meta property="og:description" content="반도체 칩은 생산 과정에서 미세한 결함이 발생할 수 있다. 이런 결함은 칩의 기능을 저하시켜 최종 제품에서 불량으로 이어질 수 있다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-9f7d13d4/">
+  <meta name="description" content="16 Gb DRAM 한 개에는 셀이 약 170억 개 들어 있다. 셀 하나가 불량일 확률이 10억 분의 1이라고 해도 칩마다 평균 17개의 불량 셀이 나온다. 여분이 없으면 이 칩은 모두 버려야 한다."><link rel="canonical" href="https://semicarve.com/theory/th-9f7d13d4/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="리페어와 리던던시 정리 — 7. EDS 공정 (Testing) | 반도체 새김"><meta property="og:description" content="16 Gb DRAM 한 개에는 셀이 약 170억 개 들어 있다. 셀 하나가 불량일 확률이 10억 분의 1이라고 해도 칩마다 평균 17개의 불량 셀이 나온다. 여분이 없으면 이 칩은 모두 버려야 한다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-9f7d13d4/">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -420,6 +421,10 @@
     .iv-chat { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: 1.5rem; }
     .iv-avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #ffe4e6; overflow: hidden; border: 2px solid #fecdd3; }
     html.dark .iv-avatar { background: #3b1d2a; border-color: rgba(244,63,94,.35); }
+    .sx-hot { display: flex; flex-wrap: wrap; gap: .5rem; } .sx-hot button { min-height: 40px; padding: 0 1rem; border: 1px solid rgba(128,140,165,.35); border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .ex-it .pm-lk.chip:not(.on, .free) { display: none; }
+    .iv-intent { margin: 0 0 1rem; padding: .7rem .85rem; border-left: 3px solid #f43f5e; background: rgba(244,63,94,.07); border-radius: 0 .6rem .6rem 0; font-size: .8rem; line-height: 1.6; } .iv-intent b { display: block; font-size: .7rem; color: #be123c; } html.dark .iv-intent b { color: #fda4af; }
+    .iv-rate { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0 .75rem; } .iv-rate button { min-height: 44px; border: 1px solid rgba(128,140,165,.4); border-radius: .7rem; font-size: .82rem; font-weight: 700; } .iv-rate [data-v="1"][aria-pressed=true] { background: #e11d48; border-color: #e11d48; color: #fff; } .iv-rate [data-v="2"][aria-pressed=true] { background: #047857; border-color: #047857; color: #fff; }
     .iv-bubble { position: relative; flex: 1; min-width: 0; background: #f1f5f9; border-radius: 4px 16px 16px 16px; padding: .85rem 1rem; cursor: default; }
     html.dark .iv-bubble { background: #19233d; }
     .iv-bubble::before { content: ''; position: absolute; left: -7px; top: 14px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
@@ -472,6 +477,10 @@
     .th-tg-body { padding: 0 .95rem .85rem 2.05rem; font-size: .92rem; line-height: 1.8; color: #475569; } html.dark .th-tg-body { color: #cbd5e1; }
     /* ===== 이론 속 인터랙티브 그림 ({{diagram:id}}) ===== */
     figure.dg { margin: 1.8rem 0; padding: 1rem 1rem .9rem; border-radius: 16px; border: 1px solid var(--tbl-border); background: var(--tbl-bg); color: var(--tbl-text); }
+    figure.dg.dg-wait { min-height: 300px; background: linear-gradient(100deg, transparent 30%, rgba(128,140,165,.12) 50%, transparent 70%) 0 0 / 220% 100% var(--tbl-bg); animation: dgWait 1.4s linear infinite; } @keyframes dgWait { from { background-position: 160% 0; } to { background-position: -60% 0; } } @media (prefers-reduced-motion: reduce) { figure.dg.dg-wait { animation: none; } }
+    .dg-big { display: none; } @media (max-width: 640px) { .dg-big { display: block; margin: 0 0 .5rem auto; min-height: 32px; padding: 0 .75rem; border: 1px solid var(--tbl-border); border-radius: 999px; font-size: .74rem; font-weight: 600; } figure.dg.dg .dg-svg.big { display: block; overflow-x: auto; touch-action: auto; -webkit-overflow-scrolling: touch; } figure.dg.dg.dg .dg-svg.big svg { width: 185%; max-width: none; } }
+    #qTitle, #exTitle, #qOptions, #exOptions, #iTitle, #iGhost, #iFollowQ { word-break: keep-all; overflow-wrap: break-word; }
+    .dg-retry { width: 100%; min-height: 88px; font-size: .85rem; font-weight: 700; color: var(--badge-fg); }
     figure.dg .dg-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; font-size: .95rem; color: var(--heading); }
     figure.dg .dg-tag { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-fg); white-space: nowrap; }
     figure.dg .dg-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
@@ -676,7 +685,7 @@
     .adv-go { flex: none; font: 700 .75rem var(--adv-mono); color: var(--adv-dim); transition: color .15s, transform .15s; }
     .jx-soon { opacity: .72; }
     .adv-it.soon { cursor: default; opacity: .6; } .adv-it.soon:hover { background: transparent; } .adv-it.soon .adv-mo { color: var(--adv-dim); border-color: var(--adv-line); background: transparent; }
-    .adv-it .pm-lk { margin-left: .4rem; }
+    .adv-it .pm-lk { margin-left: .4rem; white-space: nowrap; }
     @media (max-width: 640px) {
       .adv-pt-h { padding: .8rem .9rem; gap: .65rem; } .adv-pt-n { font-size: 1.5rem; }
       .adv-pt-l { padding: .7rem .55rem .8rem; } .adv-nd { width: 1.7rem; height: 1.7rem; font-size: .68rem; } .adv-sc-h { padding: .6rem .7rem; gap: .6rem; }
@@ -778,7 +787,7 @@
     /* 좁은 화면의 표: 글자·여백을 줄이고 단어 중간에서 끊지 않아 세로로 길어지지 않게 */
     @media (max-width: 560px) {
       .custom-table-container table { font-size: .8rem !important; border-radius: 12px !important; margin-top: .6rem; margin-bottom: 1.4rem; }
-      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; vertical-align: top; }
+      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: break-word; vertical-align: top; }
     }
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
@@ -1761,7 +1770,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
 .m-toc { display: none; }
 /* (공통) 문제·면접 설정의 과목 고르기: 항상 한 줄에 2개, '전체 과목'은 맨 위 한 줄을 다 쓴다 */
 #subjectChips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#subjectChips > :first-child { grid-column: 1 / -1; }
+#subjectChips > :first-child, #subjectChips > :nth-child(6) { grid-column: 1 / -1; }
 /* 사업자 정보: 모바일에서는 접어 두고, 펼치면 한 줄씩 보여 준다. 데스크톱에서는 항상 펼쳐 둔다 */
 .biz-sum { list-style: none; display: inline-flex; align-items: center; gap: .3rem; } .biz-sum::-webkit-details-marker { display: none; }
 .biz-sum::after { content: '▾'; font-size: 10px; transition: transform .2s; } #bizBox[open] .biz-sum::after { transform: rotate(180deg); }
@@ -2220,7 +2229,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "리페어와 리던던시", "description": "반도체 칩은 생산 과정에서 미세한 결함이 발생할 수 있다. 이런 결함은 칩의 기능을 저하시켜 최종 제품에서 불량으로 이어질 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f7d13d4/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "리페어와 리던던시"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "리페어와 리던던시", "description": "16 Gb DRAM 한 개에는 셀이 약 170억 개 들어 있다. 셀 하나가 불량일 확률이 10억 분의 1이라고 해도 칩마다 평균 17개의 불량 셀이 나온다. 여분이 없으면 이 칩은 모두 버려야 한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-28", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f7d13d4/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "리페어와 리던던시"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2330,7 +2339,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <h2 class="text-[26px] sm:text-[30px] font-bold tracking-[-.03em] text-slate-900 dark:text-white leading-tight" style="text-wrap:balance;word-break:keep-all"><span class="text-indigo-600 dark:text-cyan-300">오늘의 학습을</span> 웨이퍼에 새겨보세요</h2>
           <p id="homeSummary" class="mt-2 text-sm text-slate-500 dark:text-slate-400">우리만의 반도체 학습공간</p>
         </div>
-        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span>이론 · 문제 · 면접 검색</span></button>
+        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span class="truncate">이론 · 문제 · 면접 검색</span></button>
       </section>
 
       <!-- 처음 온 사람을 위한 입구: 학습 코스 + 웨이퍼 한 장의 여정 (모바일 순서 CSS가 섹션 번호에 의존하므로 새 섹션을 만들지 않는다) -->
@@ -2482,10 +2491,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         </div>
         <button id="iRevealBtn" onclick="revealInterview()" class="w-full bg-slate-50 dark:bg-[#0a1020] hover:border-rose-400 text-slate-500 dark:text-slate-400 font-bold py-12 rounded-xl border-2 border-dashed border-slate-200 dark:border-white/15 transition"><span class="block text-2xl mb-1">🗣️</span>소리 내어 답해 본 뒤 눌러 확인하세요</button>
         <div id="iExpBox" class="mt-6 p-5 bg-rose-50/60 dark:bg-[#0a1020] border border-rose-100 dark:border-white/10 rounded-xl hidden">
-          <p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p>
+          <div id="iIntent" class="iv-intent hidden"><b>질문의 의도</b><p></p></div>
+          <div class="flex items-baseline justify-between gap-3"><p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p><span id="iTime" class="text-[11px] text-slate-400 dark:text-slate-500"></span></div>
           <div id="iKeywords" class="flex flex-wrap gap-2 mb-4"></div>
           <p id="iAnsText" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5 whitespace-pre-line"></p>
           <div id="iFollow" class="hidden mb-5 rounded-xl border border-dashed border-rose-200 dark:border-white/15 p-4"><p class="eyebrow mb-1.5" style="color:#f43f5e">FOLLOW-UP · 꼬리 질문</p><p id="iFollowQ" class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-2"></p><p id="iFollowA" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p></div>
+          <div id="iRate" class="iv-rate" role="group" aria-label="내 답변 표시"><button type="button" data-v="1" aria-pressed="false" onclick="ivRate(1)">다시 연습</button><button type="button" data-v="2" aria-pressed="false" onclick="ivRate(2)">말할 수 있음</button></div>
           <div class="flex gap-2 m-dock"><button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button><button id="iNextBtn" onclick="nextInterview()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button></div>
         </div>
         <div id="iIntro" class="iv-intro hidden" aria-hidden="true">
@@ -2533,7 +2544,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <button onclick="goBack()" class="back-link mb-5">← 뒤로</button>
       <div class="mb-5"><p class="eyebrow mb-1.5">SEARCH</p><h2 class="page-title text-slate-900 dark:text-white">통합 검색</h2></div>
       <div class="relative mb-4"><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">🔍</span>
-      <input type="text" id="globalSearchInput" oninput="debouncedSearch()" placeholder="이론 · 문제 · 면접 통합 검색 (예: 식각, DRAM)" class="pl-11 w-full bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 rounded-xl p-4 shadow-sm outline-none focus:border-[#67e8f9] transition font-medium mb-4"></div>
+      <input type="text" id="globalSearchInput" oninput="debouncedSearch()" placeholder="이론 · 용어 · 문제 · 면접 검색" aria-label="통합 검색" class="pl-11 w-full bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 rounded-xl p-4 shadow-sm outline-none focus:border-[#67e8f9] transition font-medium"></div>
       <div id="globalSearchResults" class="space-y-5"></div>
     </div>
 
@@ -2939,101 +2950,88 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">리페어와 리던던시</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#리페어와리던던시</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>리페어의 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">리페어와 리던던시</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#리페어와리던던시</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>리페어와 리던던시</div>
 
-<p class="th-gist">작은 결함 하나 때문에 칩 전체를 버리면 손실이 크다. 리페어는 결함 부분만 바꿔 칩을 살린다.</p>
+<p class="th-gist">여분의 셀을 미리 만들어 두는 것이 리던던시, 불량 셀을 그 여분으로 바꾸는 것이 리페어이다.</p>
 
-<p>반도체 칩은 생산 과정에서 미세한 결함이 발생할 수 있다. 이런 결함은 칩의 기능을 저하시켜 최종 제품에서 불량으로 이어질 수 있다. 리페어는 이러한 결함을 보완하여 칩의 정상적인 동작을 유지하도록 돕는 과정이다. 칩의 생산 비용과 시간을 절감하기 위해서, 결함이 있는 칩을 완전히 버리는 대신, 리페어를 통해 활용할 수 있는 것이 경제적이다.</p>
+<p><strong>리던던시</strong>는 메모리 칩에 실제 용량보다 조금 많은 셀을 만들어 두는 설계이다. 보통 행이나 열을 통째로 더 둔다. <strong>리페어</strong>는 검사에서 찾은 불량 행이나 열의 주소를 여분의 행이나 열로 돌리는 작업이다. 불량 셀을 고치는 것이 아니라 쓰지 않도록 우회한다.</p>
 <figure class="dg" data-dg="repair-redundancy" data-cap="여분 행을 두고 불량 주소를 찾아 퓨즈로 바꿔 치는 과정"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>리던던시의 정의</div>
+<div class="custom-badge-heading"><span class="custom-badge">🌱 필요성</span>셀이 수십억 개일 때의 수율</div>
 
-<p class="th-gist">리던던시는 고장에 대비해 여분의 회로를 미리 넣어 두는 설계이다. 메모리의 여분 셀이 대표적이다.</p>
+<p class="th-gist">셀 하나만 불량이어도 칩 전체를 팔 수 없다면 수율은 거의 0이 된다. 여분이 있어야 메모리가 사업이 된다.</p>
 
-<p>리던던시는 반도체 칩에서 발생할 수 있는 결함을 대비해 여분의 회로나 부품을 미리 설계에 포함시키는 방식이다. 이러한 여분은 칩의 일부가 고장 나더라도 기능을 유지할 수 있도록 한다. 주로 메모리 칩에서 사용되며, 예를 들어 결함이 있는 메모리 셀을 비활성화하고 리던던트 셀을 활성화해 문제를 해결한다. 리던던시는 칩의 신뢰성과 <button type="button" class="th-term" data-def="만든 칩 가운데 정상 동작하는 칩의 비율이다.">수율</button>을 높인다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>리페어와 리던던시의 차이</div>
+<p>16 Gb DRAM 한 개에는 셀이 약 170억 개 들어 있다. 셀 하나가 불량일 확률이 10억 분의 1이라고 해도 칩마다 평균 17개의 불량 셀이 나온다. 여분이 없으면 이 칩은 모두 버려야 한다.</p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="16 Gb = 2³⁴ ≈ 1.72 × 10¹⁰개. 여기에 10⁻⁹을 곱하면 약 17개이다. 불량이 제멋대로 흩어진다고 보면 하나도 없을 확률은 e⁻¹⁷로 사실상 0이다.">계산</button></p>
+<p>불량의 상당수는 셀 하나, 또는 워드라인이나 비트라인 한 줄에 몰려 있다. 행 몇 개와 열 몇 개만 바꾸면 되므로, 칩 면적을 조금 더 쓰는 대신 수율을 크게 올릴 수 있다.</p>
+<div class="custom-highlight-box">[면접 팁] "면적을 조금 내주고 수율을 산다"로 시작한 뒤, 여분을 많이 두면 웨이퍼당 칩 수가 줄어 손해라는 점까지 말하면 절충을 이해한 답이 된다.</div>
 
-<p class="th-gist">리던던시는 설계할 때 준비해 둔 여분이고, 리페어는 제조 뒤에 그 여분으로 결함을 대신하는 작업이다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 공정</span>웨이퍼 검사에서 퓨즈까지</div>
 
-<p>리페어와 리던던시는 모두 결함을 보완하기 위한 방법이지만, 접근 방식에서 차이가 있다. 리페어는 결함이 발생한 후 이를 수정하는 과정이며, 리던던시는 결함을 미리 대비하는 설계적 접근이다. 리페어는 칩이 제조된 후에 이루어지는 반면, 리던던시는 설계 단계에서부터 계획된다. 이 두 방법은 결함을 최소화하고 칩의 성능을 최적화하는 데 서로 보완적이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>리페어 성공률 측정</div>
+<p class="th-gist">웨이퍼 상태에서 불량 주소를 모으고, 어떤 여분으로 바꿀지 계산하고, 그 주소를 칩에 영구히 기록한다.</p>
 
-<p class="th-gist">결함이 있던 칩 가운데 양품으로 살아난 비율로 평가한다. 높을수록 수율이 오른다.</p>
+<ol>
+<li><strong>웨이퍼 검사(EDS)</strong>: 셀마다 쓰고 읽어 불량 주소를 모은다. 뜨거운 조건과 차가운 조건에서 되풀이한다.</li>
+<li><strong>리페어 분석</strong>: 불량의 위치를 보고 행과 열 중 무엇으로 바꿀지 정한다. 여분으로 덮을 수 없으면 불량 칩으로 처리한다.</li>
+<li><strong>기록</strong>: 바꿀 주소를 퓨즈에 남긴다.</li>
+<li><strong>재검사</strong>: 바꾼 셀까지 포함해 다시 검사한다.</li>
+</ol>
+<p>칩이 동작할 때는 들어온 주소를 퓨즈에 적힌 주소와 견준다. 같으면 원래 행 대신 여분의 행을 켠다. 사용하는 쪽에서는 바뀐 사실을 알 수 없다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>레이저 퓨즈와 전기 퓨즈</div>
 
-<p>리페어는 칩의 결함을 수정하여 사용 가능한 상태로 만드는 과정이다. 성공률은 리페어가 얼마나 효과적으로 이루어졌는지를 보여준다. 이를 측정하기 위해, 결함이 발생한 칩 중에서 리페어를 통해 정상적으로 작동하는 칩의 비율을 계산한다. 이 비율은 <strong>리페어 성공률</strong>로 불리며, 리페어 과정의 효율성을 평가하는 중요한 지표이다. 리페어 성공률이 높을수록 반도체 제조 공정의 수율이 높아진다.</p>
-<blockquote>
-<p>결함이 발생하는 패턴을 분석하여 리페어 전략을 최적화하면, 더 높은 성공률을 달성할 수 있다.</p>
-</blockquote>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정 방법</span>리던던시 평가 기준</div>
+<p class="th-gist">레이저 퓨즈는 웨이퍼 상태에서만 끊을 수 있다. 전기 퓨즈는 패키지한 뒤에도 쓸 수 있다.</p>
 
-<p class="th-gist">결함을 몇 개까지 견디는지와, 바꾼 뒤에도 성능이 유지되는지로 평가한다.</p>
+<p><strong>레이저 퓨즈</strong>는 칩 위의 금속선을 레이저로 태워 끊는다. 확실하지만 퓨즈마다 자리가 넓게 필요하고, 패키지로 덮은 뒤에는 쓸 수 없다.</p>
+<p><strong>전기 퓨즈</strong>는 전류나 전압으로 기록한다. 가는 선에 큰 전류를 흘려 끊는 방식(eFuse)과, 얇은 절연막에 높은 전압을 걸어 뚫어서 잇는 방식(안티퓨즈)이 있다. 레이저 장비가 필요 없고 패키지한 뒤에도 기록할 수 있다.</p>
+<p>패키지한 뒤에 하는 리페어를 <strong>PPR</strong>(Post Package Repair)이라고 한다. DDR4부터 규격에 명령이 정의되어, 서버에 꽂아 쓰던 메모리의 불량 행도 여분으로 바꿀 수 있다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>행과 열 중 무엇으로 바꿀지</div>
 
-<p>리던던시는 시스템 내에 여분의 자원을 두어 결함 발생 시 이를 대체하는 방법이다. 리던던시의 효과를 평가하기 위해서는 주로 <strong>결함 허용도</strong>와 <strong>성능 유지</strong> 두 가지 기준을 사용한다. 결함 허용도는 시스템이 몇 개의 결함을 견딜 수 있는지를 나타내며, 성능 유지는 리던던시 적용 후에도 시스템이 원래의 성능을 얼마나 유지하는지를 평가한다. 이 두 가지 기준을 통해 리던던시의 효율성을 판단할 수 있으며, 시스템의 신뢰성을 높이는 데 기여한다.</p>
-<div class="custom-highlight-box">[흔한 오해] 리던던시는 항상 비용이 많이 든다는 오해가 있다. 그러나 리던던시를 적절히 설계하면 초기 비용보다 장기적인 유지보수 비용을 절감할 수 있다.</div>
+<p class="th-gist">한 줄에 몰린 불량은 그 줄을 바꾸면 하나로 끝난다. 흩어진 불량은 여분의 수 안에서 조합을 찾아야 한다.</p>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>값을 좌우하는 요인</div>
+<p>여분의 행이 2개, 열이 2개라고 하자. 한 행에 불량이 세 개 이상 있으면 열 두 개로는 모두 덮을 수 없으므로 그 행은 반드시 행으로 바꿔야 한다. 이런 것부터 먼저 정하고, 남은 불량을 행과 열에 나눠 맡긴다. 불량이 많으면 가능한 조합이 빠르게 늘어나므로 검사 시간 안에 답을 찾는 알고리즘이 중요하다.</p>
+<details class="th-toggle"><summary>직접 풀어 보기</summary><div class="th-tg-body">불량의 위치가 (행1, 열1), (행1, 열4), (행1, 열7), (행3, 열2), (행5, 열2)이고 여분은 행 1개, 열 1개이다. 행1에 불량이 3개이므로 여분의 행을 쓴다. 남은 두 개는 모두 열2에 있으므로 여분의 열을 쓰면 끝난다. 반대로 행3에 행을 쓰면 남은 불량을 열 하나로 덮을 수 없다.</div></details>
 
-<p class="th-gist">결함이 단순하고 여분이 많을수록 살릴 수 있는 칩이 늘어난다. 대신 여분은 면적과 복잡성을 키운다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>리페어와 ECC</div>
 
-<p>리페어 성공률과 리던던시 평가에는 여러 요인이 영향을 미친다. 리페어 성공률은 주로 <strong>결함의 유형</strong>과 <strong>리페어 기술</strong>에 따라 달라진다. 결함이 단순할수록 리페어가 용이하며, 최신 리페어 기술을 사용할수록 성공률이 높아진다. 반면, 리던던시의 효율성은 <strong>리던던트 자원의 수</strong>와 <strong>시스템 아키텍처</strong>에 크게 좌우된다. 리던던트 자원이 많을수록 결함 허용도가 높아지지만, 시스템의 복잡성이 증가할 수 있다.</p>
+<p class="th-gist">리페어는 늘 틀리는 셀을 미리 바꾸고, ECC는 가끔 틀리는 비트를 읽을 때마다 고친다.</p>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>요인</th>
-<th>리페어 성공률에 미치는 영향</th>
-<th>리던던시 평가에 미치는 영향</th>
+<th>항목</th>
+<th>리페어</th>
+<th>ECC</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>결함의 유형</td>
-<td>단순할수록 성공률 증가</td>
-<td>영향 없음</td>
+<td>대상</td>
+<td>고정된 불량 셀, 끊어진 줄</td>
+<td>드물게 뒤집히는 비트</td>
 </tr>
 <tr>
-<td>리페어 기술</td>
-<td>최신 기술일수록 성공률 증가</td>
-<td>영향 없음</td>
+<td>시점</td>
+<td>검사할 때 한 번</td>
+<td>읽을 때마다</td>
 </tr>
 <tr>
-<td>리던던트 자원의 수</td>
-<td>영향 없음</td>
-<td>많을수록 결함 허용도 증가</td>
-</tr>
-<tr>
-<td>시스템 아키텍처</td>
-<td>영향 없음</td>
-<td>복잡성이 증가할 수 있음</td>
+<td>비용</td>
+<td>여분의 행과 열, 퓨즈</td>
+<td>여분의 비트, 계산 회로와 시간</td>
 </tr>
 </tbody>
 </table></div>
-<div class="custom-highlight-box">[실무 코멘트] 메모리는 웨이퍼 테스트에서 불량 셀 주소를 찾고 퓨즈 등으로 예비 셀에 연결하는 리페어를 거친다. 예비 셀을 늘리면 수율은 오르지만 칩 면적이 커져 원가가 오르므로, 수율 향상과 면적 사이에서 균형을 잡는다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>현업에서의 리페어 문제</div>
-
-<p class="th-gist">모든 결함을 고칠 수는 없고 비용과 시간이 든다. 살린 칩의 장기 신뢰성도 확인해야 한다.</p>
-
-<p>리페어 기술은 결함이 있는 반도체 칩을 복구하는 데 사용되지만, 실무에서는 여러 문제가 발생한다. 첫 번째 문제는 리페어 성공률이다. 리페어가 완료되더라도 성능이 완전히 회복되지 않거나, 결함이 재발하는 경우가 있다. 이는 결함의 유형과 리페어 기술의 한계에 기인한다. 두 번째 문제는 리페어에 소요되는 시간과 비용이다. 리페어 작업은 세밀하고 복잡하여 시간이 많이 걸리고, 그에 따른 비용도 증가한다. 마지막으로, 리페어 후 칩의 신뢰성에 대한 우려가 있다. 리페어가 성공적으로 이루어졌더라도, 장기적인 사용 중에 결함이 다시 나타날 가능성은 여전히 존재한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>리던던시 적용 사례</div>
-
-<p class="th-gist">메모리는 여분의 셀을, 서버는 여분의 전원과 통신 경로를 두어 고장에 대비한다.</p>
-
-<p>리던던시는 시스템의 신뢰성을 높이기 위해 설계 단계에서부터 고려된다. 예를 들어, 서버나 데이터센터에서는 다중 전원 공급 장치나 네트워크 경로를 통해 리던던시를 구현한다. 이는 시스템이 특정 구성 요소의 고장에도 불구하고 계속해서 작동할 수 있도록 하여, 서비스 중단을 최소화한다. 반도체 설계에서는 리던던트 셀을 추가하여 결함이 발생한 셀을 대체하는 방식으로 리던던시를 구현한다. 이러한 방식은 주로 메모리 칩에서 사용되어, 결함 허용도를 높이고 성능을 유지할 수 있게 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>리페어와 리던던시의 효율성 향상</div>
-
-<p class="th-gist">결함을 미리 예측하고, 여분의 양을 알맞게 정해 면적 손실을 줄인다.</p>
-
-<p>리페어와 리던던시의 효율성을 높이기 위해서는 몇 가지 개선 방법이 고려된다. 먼저, 결함 예측 기술을 활용하여 잠재적인 결함을 사전에 인식하고 예방할 수 있다. 또한, 리페어 기술의 자동화와 최적화를 통해 시간을 단축하고 비용을 절감할 수 있다. 리던던시 측면에서는, 리던던트 자원의 수를 최적화하여 불필요한 자원을 줄이고, 시스템 아키텍처를 개선하여 결함 대응 능력을 높일 수 있다.</p>
-<div class="custom-highlight-box">[면접 팁] 리던던시는 예비 자원을 미리 만들어 두는 것이고, 리페어는 불량 위치를 그 예비 자원으로 바꿔 연결하는 동작이라는 구분을 분명히 말한다. 메모리에서 예비 행과 열로 대체하는 방식을 예로 든다.</div>
+<p>셀이 작아지면서 흩어진 불량이 늘어나자 DDR5는 칩 안에 ECC를 넣었다. 줄 단위의 불량은 리페어로, 낱개로 흩어진 비트는 ECC로 나눠 맡는다.</p>
+<div class="custom-highlight-box">[실무 코멘트] 리페어로 살아난 칩의 비율이 갑자기 늘면 최종 수율이 그대로여도 경고로 본다. 공정이 나빠진 것을 여분이 가려 주고 있을 뿐이라서, 여분이 다 쓰이는 순간 수율이 급격히 떨어진다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li>리페어는 결함 복구, 리던던시는 결함 대체</li>
-<li>리페어 성공률은 결함 유형과 리페어 기술에 영향받음</li>
-<li>리던던시 활용 예: 메모리 칩, 서버 시스템</li>
-<li>개선 방법: 결함 예측, 자동화, 최적화</li>
-<li>리던던시로 신뢰성 향상, 서비스 중단 최소화</li>
+<li>리던던시는 여분의 행과 열을 두는 설계, 리페어는 불량 주소를 여분으로 돌리는 작업이다.</li>
+<li>순서는 웨이퍼 검사, 리페어 분석, 퓨즈 기록, 재검사이다.</li>
+<li>레이저 퓨즈는 웨이퍼에서만, 전기 퓨즈와 안티퓨즈는 패키지한 뒤에도 쓸 수 있다.</li>
+<li>리페어는 고정된 불량에, ECC는 가끔 뒤집히는 비트에 쓴다.</li>
+<li>여분이 많으면 수율은 오르지만 칩이 커져 웨이퍼당 칩 수가 준다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-c222f819/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">번인 테스트</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 7. EDS 공정 (Testing)</span></a></li><li><a href="../th-a7912602/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">수율(Yield)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 7. EDS 공정 (Testing)</span></a></li><li><a href="../th-cc0d3a71/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">EDS 테스트 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 7. EDS 공정 (Testing)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
@@ -3078,7 +3076,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=80"></script>
+  <script src="../../site.js?v=81"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
