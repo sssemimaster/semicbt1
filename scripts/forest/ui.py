@@ -18,6 +18,10 @@ def card(on=False):
     s=S(12,12); s.flat(s.rect(0,1,12,10)|s.rect(1,0,10,12),(196,160,118)); s.flat(s.rect(1,1,10,10),(255,250,234) if not on else (255,244,204)); s.flat(s.rect(1,10,10,1),(232,212,178)); return s
 def chip():
     s=S(12,12); s.flat(s.rect(0,1,12,10)|s.rect(1,0,10,12),OUT); s.flat(s.rect(1,1,10,10),(74,48,52)); s.flat(s.rect(1,1,10,1),(120,82,74)); return s
-UI=dict(panel=panel(),green=btn('leaf'),teal=btn('teal'),gold=btn('gold'),grey=btn('stone'),card=card(),cardon=card(True),chip=chip())
+def plate():
+    s=S(24,24); s.flat(s.rect(0,1,24,22)|s.rect(1,0,22,24),OUT); q=s.rect(1,1,22,22); s.put(q,'wood',np.where(s.Y==1,5,np.where(s.Y>20,1.4,2.6))); s.put(s.rect(1,2,1,18)|s.rect(22,2,1,18),'wood',1.6)
+    for x in (3,20): s.px(x,4,R['gold'][5]); s.px(x,5,R['gold'][2])
+    return s
+UI=dict(plate=plate(),red=btn('red'),panel=panel(),green=btn('leaf'),teal=btn('teal'),gold=btn('gold'),grey=btn('stone'),card=card(),cardon=card(True),chip=chip())
 if __name__=='__main__':
     import json; json.dump({k:uri(v) for k,v in UI.items()},open('ui.json','w'))
