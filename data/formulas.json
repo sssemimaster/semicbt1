@@ -1,5 +1,13 @@
 {
  "v": 1,
+ "free": [
+  "np-ni2",
+  "vth",
+  "rayleigh",
+  "rc",
+  "yld",
+  "eot"
+ ],
  "folders": [
   {
    "id": "phys",

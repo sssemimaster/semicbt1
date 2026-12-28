@@ -96,6 +96,39 @@ async def check(browser, base, lang, width, dark):
         await pg.wait_for_timeout(100)
         if await pg.evaluate("document.querySelectorAll('#learningContainer .th-fmb, #learningContainer .th-fx').length"):
             fails.append(f"[{tag}] 이론 {i}: 이용권 없이 수식 창 단추가 보임")
+    # 수식 암기 화면: 이용권이 없으면 data.free 의 맛보기만 열리고, 연습·요약·면접 모음에도 그것만 나온다
+    await pg.evaluate("fmOpenView()")
+    await pg.wait_for_timeout(600)
+    fm = json.load(open("data/formulas.json", encoding="utf-8"))
+    free, every = set(fm["free"]), [f["id"] for f in fm["formulas"]]
+
+    async def fm_go(pos, wait=60):
+        await pg.evaluate(f"fmGo({json.dumps(pos)})")
+        await pg.wait_for_timeout(wait)
+        return await pg.evaluate("(()=>{const r=document.getElementById('fmRoot');return [r.querySelectorAll('.fm-big, .fm-card h4 + div, .fm-strip').length,r.querySelectorAll('.fm-buy').length,r.querySelectorAll('.fm-ivw').length,r.scrollWidth-r.clientWidth]})()")
+
+    for f in every:
+        big, buy, _, over = await fm_go({"p": "card", "id": f, "sheet": "vars"})
+        if (f in free) != (big > 0 and not buy) or (f not in free and await pg.evaluate("!!document.getElementById('fmOv')")) or over > 1:
+            fails.append(f"[{tag}] 수식 {f}: 이용권 없는 화면이 맛보기 목록과 다름 {big, buy, over}")
+    if (await fm_go({"p": "sheet"}, 300))[0] != len(free):
+        fails.append(f"[{tag}] 한 장 요약: 이용권 없이 맛보기 밖의 식이 보임")
+    want = sum(len(f["iv"]) for f in fm["formulas"] if f["id"] in free)
+    if (await fm_go({"p": "iv"}, 300))[2] != want:
+        fails.append(f"[{tag}] 면접 질문 모음: 이용권 없이 맛보기 밖의 질문이 보임")
+    for d in [x["id"] for x in fm["folders"]]:
+        r = await fm_go({"p": "list", "f": d}, 150)
+        if r[0] != sum(1 for f in fm["formulas"] if f["f"] == d and f["id"] in free) or r[3] > 1:
+            fails.append(f"[{tag}] 수식 목록 {d}: 잠긴 수식의 식이 보임 {r}")
+    await fm_go({"p": "home"}, 200)
+    await pg.evaluate("PRM.pass={active:true,until:Date.now()+864e5};passRender()")
+    await pg.wait_for_timeout(200)
+    for f in every:
+        big, buy, _, over = await fm_go({"p": "card", "id": f})
+        if not big or buy or over > 1:
+            fails.append(f"[{tag}] 수식 {f}: 이용권이 있는데 열리지 않음 {big, buy, over}")
+    await pg.evaluate("PRM.pass={active:false,until:null};passRender()")
+    await pg.wait_for_timeout(200)
     # 글을 연 채로 이용권이 확인되거나 끝나면 그 자리에서 켜지고 꺼진다
     gate = "(on)=>{PRM.pass={active:on,until:on?Date.now()+864e5:null};passRender();return document.querySelectorAll('#learningContainer .th-fmb').length}"
     fm_id = await pg.evaluate("(allTheories.find(t=>!t.premium&&t.category!==ADV_CAT&&/\\{\\{toggle/.test(t.content)&&/\\$[^$]*=/.test(t.content))||{}).id||''")
