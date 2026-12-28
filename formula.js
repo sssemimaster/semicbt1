@@ -1,7 +1,10 @@
 /* 수식 암기창: 수식 → 의미 → 적용 → 설명 → 면접을 카드 한 장에 묶어 외우는 화면
    - 화면(#view-formula)을 처음 열 때만 site.js 가 불러온다. 데이터는 data/formulas.json.
+     공개 파일에는 맛보기(free) 수식만 내용이 있고 나머지는 이름·식 표기뿐이다. 전체는 이용권이 있을 때 서버(ctx.premium)에서 받는다.
+     원본과 공개 파일 만드는 스크립트는 비공개 레포 semicbt-api(premium-fm, scripts/build-premium-fm.mjs)에 있다.
    - 수식은 KaTeX 로 그리고, 조각마다 \htmlClass 로 색을 입힌다. 같은 조각을 빈칸으로 가려 연습한다.
    - 카드의 세부 내용은 단어장처럼 아래에서 올라오는 창으로 연다. 열린 창은 learnState.fm.sheet 에 담겨 뒤로가기로 닫힌다.
+   - 이론 글에서는 화면을 옮기지 않고 FM.over() 로 같은 카드를 글 위에 띄운다(#fxOv). 여닫는 일과 방문 기록은 site.js 의 fx* 가 맡는다.
    - 학습 기록은 localStorage 'semiCbtFormula': { c: { 수식id: {b 칸, d 다음 복습일, l 마지막, m 외움, x: {유형: [맞힘, 전체]}} }, days: { 날짜: 푼 수 } } */
 (function () {
   'use strict';
@@ -9,7 +12,7 @@
   const TYPE_NAME = { cloze: '빈칸 채우기', trend: '방향 감각', scene: '상황 → 수식', recall: '떠올리기', say: '말하기', look: '새 수식' };
   const UD = ['증가', '감소', '변화 없음'];
   const SHEETS = { vars: '변수', trend: '변수 변화', scope: '적용 범위', say: '설명 순서', iv: '면접 질문', mem: '암기 포인트' };
-  let ctx = null, root = null, data = null, loading = null, S = null, sess = null, openIv = {}, cardTab = 'vars';
+  let ctx = null, root = null, data = null, loading = null, full = null, fullLoading = null, S = null, sess = null, openIv = {}, cardTab = 'vars';
   const wideQ = window.matchMedia('(min-width:1024px)'), wide = () => wideQ.matches;
 
   // ---------- 저장 ----------
@@ -34,8 +37,8 @@
   // ---------- 도우미 ----------
   const A = (s) => ctx.esc(String(s == null ? '' : s));
   // 본문 속 'V_th', 'C_ox' 같은 아래첨자 표기는 보기 좋게 바꾼다(식 자체는 KaTeX 가 그린다)
-  const E = (s) => A(s).replace(/([A-Za-z\u0370-\u03ff])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>');
-  const F = () => data.formulas;
+  const E = (s) => A(s).replace(/([A-Za-z\u0370-\u03ff])_([A-Za-z0-9]+?)(?=[A-Za-z]_|[^A-Za-z0-9]|$)/g, '$1<sub>$2</sub>');
+  const F = () => (data ? (full && ctx.pass() ? full : data).formulas : []);
   const byId = (id) => F().find((f) => f.id === id);
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -55,6 +58,7 @@
   // 큰 수식이 판보다 넓으면 잘리지 않을 만큼만 줄인다
   function fit(el) {
     const box = el.closest('.fm-big'); if (!box) return;
+    el.style.fontSize = '';
     const cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), k = el.querySelector('.katex'); if (!k || room <= 0) return;
     const w = Math.max(k.getBoundingClientRect().width, k.scrollWidth); if (w > room) el.style.fontSize = Math.max(.6, room / w * .97).toFixed(3) + 'em';
   }
@@ -64,6 +68,8 @@
         if (el.dataset.done === el.dataset.tex) return;
         tex(el, el.dataset.tex, el.dataset.disp === '1'); el.dataset.done = el.dataset.tex; fit(el);
       });
+      // 수식 글꼴이 늦게 오면 너비가 달라지므로 그때 다시 맞춘다
+      if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => (scope || root).querySelectorAll('.fm-big [data-tex]').forEach(fit));
     });
   }
   const T = (s, disp) => '<span class="fm-tex" data-tex="' + A(s) + '"' + (disp ? ' data-disp="1"' : '') + '></span>';
@@ -72,15 +78,23 @@
   const go = (p, keep) => { if (!keep) sess = null; ctx.go(p, keep); };
   const folder = (id) => data.folders.find((x) => x.id === id) || { name: '', desc: '' };
   const related = (f) => (f.rel || []).map(byId).filter(Boolean);
+  // 내용이 있는 수식만 열린다. 이용권이 없으면 data.free 의 맛보기뿐이고, 나머지는 이름과 잠금 표시만 보인다
+  const can = (id) => { const f = byId(id); return !!(f && f.tex) && (!!ctx.pass() || (data.free || []).indexOf(id) >= 0); };
+  const need = () => !!ctx.pass() && !full;   // 이용권이 있는데 전체 자료를 아직 안 받음
+  const open = () => F().filter((f) => can(f.id));
+  const lk = (id) => (can(id) ? '' : ' ' + ctx.lock);
+  const freeChips = () => '<div class="fm-chips">' + open().map((f) => '<button class="fm-chip k" data-a="card" data-id="' + f.id + '">' + E(f.name) + '</button>').join('') + '</div>';
+  const buyBox = (title, text) => '<div class="fm-card fm-buy">' + ctx.lock + '<p class="fm-q">' + title + '</p><p class="fm-par">' + text + '</p><button class="fm-btn full" data-a="buy">이용권 보기</button></div>';
   const CHEV = '<svg class="fm-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   // ---------- 스타일 ----------
   const CSS = `
-#fmRoot{--fm-ink:#14181f;--fm-sub:#525c6b;--fm-mute:#7b8594;--fm-line:#e6e8ec;--fm-card:#fff;--fm-soft:#f5f6f8;--fm-acc:#4f46e5;--fm-accbg:#eef1fd;--fm-onacc:#fff;--fm-ok:#2f7a55;--fm-okbg:#eef6f1;--fm-no:#b4443f;--fm-nobg:#fbefee;--fm-c1:#3b6ea5;--fm-c2:#b0651f;--fm-c3:#4d7c5a;--fm-c4:#7a5a8c;color:var(--fm-ink);max-width:560px;margin:0 auto;width:100%;padding-bottom:6rem;word-break:keep-all}
-html.dark #fmRoot{--fm-ink:#e8eaee;--fm-sub:#a3acb9;--fm-mute:#8390a2;--fm-line:#262d38;--fm-card:#151b24;--fm-soft:#1a212c;--fm-acc:#67e8f9;--fm-accbg:#16293a;--fm-onacc:#10151d;--fm-ok:#6cc29a;--fm-okbg:#14261e;--fm-no:#e58b86;--fm-nobg:#2a1a1b;--fm-c1:#7fa8d6;--fm-c2:#d9a066;--fm-c3:#86b896;--fm-c4:#b99ac9}
-#fmRoot *{box-sizing:border-box}
-#fmRoot button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#fmRoot sub{font-size:.75em;line-height:0}
+#fmRoot,.fm-host{--fm-ink:#14181f;--fm-sub:#525c6b;--fm-mute:#7b8594;--fm-line:#e6e8ec;--fm-card:#fff;--fm-soft:#f5f6f8;--fm-acc:#4f46e5;--fm-accbg:#eef1fd;--fm-onacc:#fff;--fm-ok:#2f7a55;--fm-okbg:#eef6f1;--fm-no:#b4443f;--fm-nobg:#fbefee;--fm-c1:#3b6ea5;--fm-c2:#b0651f;--fm-c3:#4d7c5a;--fm-c4:#7a5a8c;color:var(--fm-ink);word-break:keep-all}
+#fmRoot{max-width:560px;margin:0 auto;width:100%;padding-bottom:6rem}
+html.dark #fmRoot,html.dark .fm-host{--fm-ink:#e8eaee;--fm-sub:#a3acb9;--fm-mute:#8390a2;--fm-line:#262d38;--fm-card:#151b24;--fm-soft:#1a212c;--fm-acc:#67e8f9;--fm-accbg:#16293a;--fm-onacc:#10151d;--fm-ok:#6cc29a;--fm-okbg:#14261e;--fm-no:#e58b86;--fm-nobg:#2a1a1b;--fm-c1:#7fa8d6;--fm-c2:#d9a066;--fm-c3:#86b896;--fm-c4:#b99ac9}
+#fmRoot *,.fm-host *{box-sizing:border-box}
+#fmRoot button,.fm-host button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fmRoot sub,.fm-host sub{font-size:.75em;line-height:0}
 .fm-h{display:flex;align-items:flex-end;justify-content:space-between;gap:.6rem;margin:.1rem 0 1.1rem}
 .fm-h h2{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:0}
 .fm-eb{font-size:.74rem;font-weight:600;color:var(--fm-mute);margin:0 0 .2rem;letter-spacing:.01em}
@@ -147,7 +161,7 @@ html.dark .fm-tile{background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1px 
 .fm-btn.line{background:var(--fm-card);border:1px solid var(--fm-line);color:var(--fm-ink)}
 .fm-btn.full{flex:1}.fm-btn:disabled{opacity:.4}
 /* 어두운 화면: 넓은 버튼이 눈부시지 않게 가라앉은 색 */
-html.dark #fmRoot .fm-btn:not(.line){background:#173444;color:#b5ecf7;box-shadow:inset 0 0 0 1px #2b5366}
+html.dark :is(#fmRoot,.fm-host) .fm-btn:not(.line){background:#173444;color:#b5ecf7;box-shadow:inset 0 0 0 1px #2b5366}
 .fm-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--fm-card) 65%,transparent);display:flex;gap:.5rem;justify-content:center}
 .fm-dock>*{max-width:520px}
 body:not([data-view="view-formula"]) .fm-dock{display:none}
@@ -195,8 +209,24 @@ body:not([data-view="view-formula"]) .fm-dock{display:none}
 .fm-pb{overflow-y:auto;overscroll-behavior:contain;padding:.3rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom))}
 .fm-pb h3{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;margin:.2rem 0 1rem}.fm-pb h3 span{font-size:.78rem;font-weight:500;color:var(--fm-mute);margin-left:.5rem}
 body.fm-lock{overflow:hidden}
-@media (min-width:768px){.fm-ov{align-items:center;padding:1.5rem}.fm-pn{border-radius:1.3rem;transform:translateY(1.5rem);max-height:80vh}.fm-gr>i{visibility:hidden}}
+/* 이론 글 위에 뜨는 수식 창 */
+.fx-hd{position:relative;flex:none;padding:.95rem 0 .55rem;touch-action:none}.fx-hd>i{position:absolute;left:50%;top:.45rem;width:2.4rem;height:4px;margin-left:-1.2rem;border-radius:2px;background:var(--fm-line)}.fx-hd .fm-x{top:.85rem}
+.fx-hd h3,.fm-host .fm-pb h3{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.4;margin:.2rem 0 .35rem}.fx-hd h3{padding:.15rem 3.4rem 0 1.25rem;margin:0}.fx-hd h3 span{font-size:.78rem;font-weight:500;color:var(--fm-mute);margin-left:.5rem}.fm-host .fm-big{padding:.55rem .6rem;min-height:0}.fm-host .fm-hook{font-size:.88rem;line-height:1.65;margin:0 0 .85rem}
+.fx-sw{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin:.15rem 3.2rem 0 0;padding:0 .6rem 0 1.25rem}.fx-sw::-webkit-scrollbar{display:none}
+.fx-sw .fm-chip{flex:none;font-weight:600;color:var(--fm-sub)}.fx-sw .fm-chip[aria-selected=true]{background:var(--fm-accbg);border-color:transparent;color:var(--fm-acc)}
+.fx-tabs{position:sticky;top:-1px;z-index:2;display:flex;gap:1.15rem;overflow-x:auto;scrollbar-width:none;margin:.9rem -1.25rem 1rem;padding:0 1.25rem;background:var(--fm-card);border-bottom:1px solid var(--fm-line)}.fx-tabs::-webkit-scrollbar{display:none}
+.fx-tabs button{flex:none;border:0;background:none;padding:.7rem 0 .6rem;font-size:.88rem;font-weight:600;color:var(--fm-mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.fx-tabs button[aria-selected=true]{color:var(--fm-ink);border-color:var(--fm-acc)}
+.fx-note{display:grid;gap:.65rem;font-size:.9rem;line-height:1.75;color:var(--fm-sub)}.fx-note p{margin:0;min-width:0}
+.fx-note .katex{color:var(--fm-ink)}.fx-note .eq{overflow-x:auto;overflow-y:hidden;padding:.7rem .85rem;border-radius:.8rem;background:var(--fm-soft)}.fx-note .eq .katex{font-size:1.12em}
+.fx-end{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--fm-line);display:grid;gap:.8rem}.fx-end .fm-sec4{margin:0 0 .45rem}.fx-end .fm-btn{width:100%;font-size:.9rem;padding:.75rem 1rem}
+.fm-host :is(button,summary):focus-visible{outline:2px solid var(--fm-acc);outline-offset:2px}
+@media (min-width:768px){.fx-tabs{gap:1.35rem}.fx-hd>i{visibility:hidden}.fm-ov{align-items:center;padding:1.5rem}.fm-pn{border-radius:1.3rem;transform:translateY(1.5rem);max-height:80vh}.fm-gr>i{visibility:hidden}}
 .fm-hint{display:none}
+#fmRoot .ic{width:.95em;height:.95em;flex:none;vertical-align:-.12em;color:var(--fm-mute)}
+.fm-free .fm-chips{margin:.6rem 0 .7rem}.fm-free .fm-btn{width:100%;font-size:.9rem;padding:.7rem 1rem}
+.fm-lkd b,.fm-lkd h4{color:var(--fm-sub)}
+.fm-buy{display:grid;justify-items:center;text-align:center;gap:.5rem;padding:1.5rem 1.1rem 1.2rem}#fmRoot .fm-buy>.ic{width:1.6rem;height:1.6rem}.fm-buy .fm-q{margin:0}.fm-buy .fm-par{color:var(--fm-sub);font-size:.86rem}.fm-buy .fm-btn{justify-self:stretch;margin-top:.5rem}
 @media (min-width:1024px){
 #fmRoot{max-width:64rem;padding-bottom:2rem}#fmRoot[data-pg=study]{max-width:42rem}#fmRoot[data-pg=iv]{max-width:48rem}
 .fm-cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.4rem;align-items:start}.fm-cols .fm-lb:first-child{margin-top:.2rem}
@@ -230,15 +260,15 @@ body.fm-lock{overflow:hidden}
 
   // ---------- 화면: 홈 ----------
   function counts() {
-    const ids = F().map((f) => f.id);
-    return { total: ids.length, due: ids.filter(isDue).length, fresh: ids.filter(isNew).length, mast: ids.filter(isMastered).length };
+    const ids = F().map((f) => f.id), mine = ctx.pass() ? ids : open().map((f) => f.id);
+    return { total: ids.length, due: mine.filter(isDue).length, fresh: mine.filter(isNew).length, mast: ids.filter(isMastered).length };
   }
   function home() {
     const c = counts();
     let h = '<div class="fm-cols"><div><section class="fm-hero fm-plate"><div class="fm-hh"><h2>수식 암기</h2><button class="fm-link" data-a="sheet">한 장 요약</button></div>'
       + '<div class="fm-tiles">' + [['cloze', '빈칸 채우기', '수식 조각 맞히기'], ['trend', '방향 감각', '변수 변화에 따른 증감'], ['scene', '상황 → 수식', '쓰임새로 수식 찾기'], ['say', '말하기', '면접 답변 연습']]
         .map((m) => '<button class="fm-tile" data-a="mode" data-m="' + m[0] + '">' + ART[m[0]] + '<b>' + m[1] + '</b><span>' + m[2] + '</span></button>').join('') + '</div></section>';
-    h += '<div class="fm-sum"><p>외운 수식 <b>' + c.mast + '</b>/ ' + c.total + '<em>복습 대기 ' + c.due + ' · 연속 ' + streak() + '일</em></p>' + seg(F()) + '</div></div><div>';
+    h += '<div class="fm-sum"><p>외운 수식 <b>' + c.mast + '</b>/ ' + c.total + '<em>복습 대기 ' + c.due + ' · 연속 ' + streak() + '일</em></p>' + seg(F()) + '</div>' + (ctx.pass() ? '' : '<div class="fm-sum fm-free"><p><b>무료 맛보기</b><em>전체 수식은 이용권</em></p>' + freeChips() + '<button class="fm-btn line full" data-a="buy">이용권 보기</button></div>') + '</div><div>';
     h += '<div class="fm-lb">분야</div><div class="fm-list">' + data.folders.map((fo) => {
       const fs = F().filter((f) => f.f === fo.id); if (!fs.length) return '';
       return '<button class="fm-it" data-a="folder" data-f="' + A(fo.id) + '"><span class="fm-sym">' + T(fo.sym) + '</span><span class="fm-t"><b>' + E(fo.name) + '</b><span>' + E(fo.desc) + '</span></span><span class="fm-n">' + fs.length + '개</span>' + CHEV + '</button>';
@@ -251,13 +281,14 @@ body.fm-lock{overflow:hidden}
   function list(p) {
     const fo = folder(p.f), fs = F().filter((f) => f.f === p.f);
     let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>' + E(fo.name) + '</h2></div></div><div class="fm-list fm-g2">';
-    h += fs.map((f) => '<button class="fm-it" data-a="card" data-id="' + f.id + '" style="display:block"><span class="fm-t" style="display:block"><span style="display:flex;align-items:center;justify-content:space-between;margin:0"><b style="font-size:.97rem;font-weight:700;color:var(--fm-ink)">' + E(f.name) + '</b>' + dots(f.id) + '</span><div class="fm-strip">' + T(build(f, { color: true })) + '</div><span>' + E(f.hook) + '</span></span></button>').join('');
+    h += fs.map((f) => !can(f.id) ? '<button class="fm-it fm-lkd" data-a="card" data-id="' + f.id + '"><span class="fm-t"><b>' + E(f.name) + '</b></span>' + ctx.lock + '</button>' : '<button class="fm-it" data-a="card" data-id="' + f.id + '" style="display:block"><span class="fm-t" style="display:block"><span style="display:flex;align-items:center;justify-content:space-between;margin:0"><b style="font-size:.97rem;font-weight:700;color:var(--fm-ink)">' + E(f.name) + '</b>' + dots(f.id) + '</span><div class="fm-strip">' + T(build(f, { color: true })) + '</div><span>' + E(f.hook) + '</span></span></button>').join('');
     root.innerHTML = h + '</div>';
   }
 
   // ---------- 화면: 카드 ----------
   function card(p) {
     const f = byId(p.id); if (!f) return home();
+    if (!can(f.id)) return locked(f);
     const fo = folder(f.f), fs = F().filter((x) => x.f === f.f), i = fs.findIndex((x) => x.id === f.id);
     const rows = [['vars', T(f.vars.map((v) => v[0]).join(',\\ '))], ['trend', E(f.trends[0].q)], ['scope', E(f.when)], ['say', f.say.map((x) => E(x[0])).join(' › ')], ['iv', E(f.iv[0].q)], ['mem', E(f.mem)]];
     let h = '<div data-page="card" data-id="' + f.id + '">' + (wide() ? '<div class="fm-two"><div class="fm-lside">' : '') + '<div class="fm-h"><div><p class="fm-eb">' + E(fo.name) + '</p><h2>' + E(f.name) + '</h2>' + (f.en.toLowerCase() === f.name.toLowerCase() ? '' : '<div class="fm-en">' + E(f.en) + '</div>') + '</div>' + dots(f.id) + '</div>';
@@ -274,10 +305,15 @@ body.fm-lock{overflow:hidden}
       + (th ? '<button class="fm-chip k" data-a="theory" data-id="' + th + '">이론 · ' + E(f.th) + '</button>' : '')
       + (ctx.hasInterview(f.th) ? '<button class="fm-chip k" data-a="mini" data-t="' + A(f.th) + '">면접 연습</button>' : '')
       + f.terms.map((t) => '<button class="fm-chip" data-a="term" data-t="' + A(t) + '">' + E(t) + '</button>').join('')
-      + rel.map((r) => '<button class="fm-chip" data-a="card" data-id="' + r.id + '">수식 · ' + E(r.name) + '</button>').join('') + '</div>';
+      + rel.map((r) => '<button class="fm-chip" data-a="card" data-id="' + r.id + '">수식 · ' + E(r.name) + lk(r.id) + '</button>').join('') + '</div>';
     if (W) h += '</div><div><div class="fm-tabs" role="tablist">' + Object.keys(SHEETS).map((k) => '<button role="tab" data-a="tab" data-k="' + k + '" aria-selected="' + (k === cardTab) + '">' + SHEETS[k] + '</button>').join('') + '</div><div class="fm-card fm-tabb" id="fmTab">' + sheetBody(f, cardTab) + '</div></div></div>';
     h += '<div class="fm-nav">' + (i > 0 ? '<button data-a="card" data-id="' + fs[i - 1].id + '">← ' + E(fs[i - 1].name) + '</button>' : '<span></span>') + (i < fs.length - 1 ? '<button data-a="card" data-id="' + fs[i + 1].id + '">' + E(fs[i + 1].name) + ' →</button>' : '') + '</div></div>' + (W ? '' : prac);
     root.innerHTML = h;
+  }
+
+  function locked(f) {
+    root.innerHTML = '<div class="fm-h"><div><p class="fm-eb">' + E(folder(f.f).name) + '</p><h2>' + E(f.name) + '</h2></div></div>'
+      + buyBox('이용권으로 열리는 수식', '색으로 나눈 식, 변수, 적용 범위, 설명 순서, 면접 질문') + '<div class="fm-lb">무료 맛보기</div>' + freeChips();
   }
 
   // ---------- 아래에서 올라오는 창 ----------
@@ -305,18 +341,78 @@ body.fm-lock{overflow:hidden}
     if (quick) { ov.remove(); document.body.classList.remove('fm-lock'); return; }
     ov.removeAttribute('id'); ov.classList.remove('on'); document.body.classList.remove('fm-lock'); setTimeout(() => ov.remove(), 260);
   }
+  // ---------- 이론 글 위에 뜨는 수식 창 ----------
+  // o: { ids: 보여 줄 수식들, i: 처음 고른 것, note: 글에 적힌 식 풀이(HTML), title: 풀이만 있을 때의 제목, sub: 글 제목, close, practice(id) }
+  let X = null;
+  function overDraw() {
+    const ov = document.getElementById('fxOv'); if (!ov || !X) return;
+    const f = byId(X.ids[X.i]), pb = ov.querySelector('.fm-pb'), hd = ov.querySelector('.fx-hd>div');
+    const note = X.note ? '<div class="fx-note">' + X.note + '</div>' : '';
+    if (!f) { hd.innerHTML = '<h3>' + A(X.title) + '<span>' + A(X.sub) + '</span></h3>'; pb.innerHTML = note; return X.math(pb); }
+    const tabs = Object.assign(note ? { note: '본문 설명' } : {}, SHEETS); if (!tabs[X.tab]) X.tab = Object.keys(tabs)[0];
+    const rel = related(f).filter((r) => X.ids.indexOf(r.id) < 0);
+    const name = '<h3>' + E(f.name) + (window.LANG === 'en' || f.en.toLowerCase() === f.name.toLowerCase() ? '' : '<span>' + E(f.en) + '</span>') + '</h3>', many = X.ids.length > 1;
+    hd.innerHTML = many ? '<div class="fx-sw" role="tablist">' + X.ids.map((id, i) => '<button class="fm-chip" role="tab" data-x="pick" data-i="' + i + '" aria-selected="' + (i === X.i) + '">' + E(byId(id).name) + '</button>').join('') + '</div>' : name;
+    pb.innerHTML = (many ? name : '') + '<p class="fm-hook">' + E(f.hook) + '</p>'
+      + '<div class="fm-big fm-plate">' + T(build(f), 1) + '</div><div class="fm-leg">'
+      + f.pieces.map((pc) => '<button class="fm-lg sw' + pc.k.slice(1) + '" data-x="piece" data-k="' + pc.k + '"><span class="fm-lt">' + T(pc.tex) + '</span><span class="fm-ld">' + E(pc.role) + '</span></button>').join('') + '</div>'
+      + '<div class="fx-tabs" role="tablist">' + Object.keys(tabs).map((k) => '<button role="tab" data-x="tab" data-k="' + k + '" aria-selected="' + (k === X.tab) + '">' + tabs[k] + '</button>').join('') + '</div>'
+      + '<div class="fx-tab">' + (X.tab === 'note' ? note : sheetBody(f, X.tab)) + '</div>'
+      + '<div class="fx-end">' + (rel.length ? '<div><div class="fm-sec4">관련 수식</div><div class="fm-chips">' + rel.map((r) => '<button class="fm-chip" data-x="rel" data-id="' + r.id + '">' + E(r.name) + '</button>').join('') + '</div></div>' : '')
+      + '<button class="fm-btn line" data-x="practice">이 수식 연습</button></div>';
+    paint(pb); X.math(pb);
+    const on = hd.querySelector('.fx-sw [aria-selected=true]'); if (on) on.parentNode.scrollLeft = on.offsetLeft - 20;
+  }
+  function overClick(e) {
+    const ov = e.currentTarget; if (e.target === ov) return X && X.close();
+    const b = e.target.closest('[data-x]'); if (!b || !X) return;
+    const a = b.dataset.x, pb = ov.querySelector('.fm-pb');
+    if (a === 'close') X.close();
+    else if (a === 'practice') X.practice(X.ids[X.i]);
+    else if (a === 'pick' || a === 'rel') {   // 관련 수식도 창을 닫지 않고 그 자리에서 바꿔 보여 준다
+      if (a === 'rel') { X.ids = X.ids.concat(b.dataset.id); X.i = X.ids.length - 1; X.tab = 'vars'; } else X.i = +b.dataset.i;
+      overDraw(); pb.scrollTop = 0;
+    } else if (a === 'tab') {
+      const box = pb.querySelector('.fx-tab'), bar = b.parentNode; X.tab = b.dataset.k;
+      bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', x === b));
+      box.style.minHeight = box.offsetHeight + 'px';   // 짧은 내용으로 바꿔도 창이 줄었다 늘었다 하지 않게
+      box.innerHTML = X.tab === 'note' ? '<div class="fx-note">' + X.note + '</div>' : sheetBody(byId(X.ids[X.i]), X.tab); paint(box); X.math(box);
+      bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+      const low = box.getBoundingClientRect().bottom - pb.getBoundingClientRect().bottom;
+      if (low > 0) pb.scrollBy({ top: Math.min(low + 16, bar.getBoundingClientRect().top - pb.getBoundingClientRect().top), behavior: 'smooth' });
+    } else if (a === 'piece') {
+      const big = pb.querySelector('.fm-big'), on = !b.classList.contains('on');
+      pb.querySelectorAll('.fm-lg.on').forEach((x) => x.classList.remove('on'));
+      big.classList.toggle('fm-dim', on); big.querySelectorAll('.fm-p').forEach((x) => x.classList.toggle('hl', on && x.classList.contains(b.dataset.k)));
+      if (on) b.classList.add('on');
+    }
+  }
+  function over(o) {
+    overDrop(true); X = Object.assign({ i: 0, tab: '' }, o, { ids: o.ids.filter(can) }); X.i = Math.max(0, X.ids.indexOf(o.ids[o.i || 0]));
+    const ov = document.createElement('div'); ov.className = 'fm-ov fm-host'; ov.id = 'fxOv';
+    ov.innerHTML = '<div class="fm-pn" role="dialog" aria-modal="true" aria-label="수식"><div class="fx-hd"><i></i><div></div><button class="fm-x" data-x="close" aria-label="닫기">✕</button></div><div class="fm-pb"></div></div>';
+    document.body.appendChild(ov); document.body.classList.add('fm-lock');
+    ov.addEventListener('click', overClick); ctx.drag(ov, '.fm-pn', () => { if (X) X.close(); });
+    overDraw(); ov.querySelector('.fm-x').focus({ preventScroll: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('on')));
+  }
+  function overDrop(quick) {
+    X = null; const ov = document.getElementById('fxOv'); if (!ov) return;
+    document.body.classList.remove('fm-lock'); if (quick) return ov.remove();
+    ov.removeAttribute('id'); ov.classList.remove('on'); setTimeout(() => ov.remove(), 260);
+  }
   // ---------- 화면: 한 장 요약 · 면접 ----------
   function sheetPage() {
     let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>한 장 요약</h2></div></div>';
     data.folders.forEach((fo) => {
       const fs = F().filter((f) => f.f === fo.id); if (!fs.length) return;
-      h += '<div class="fm-lb">' + E(fo.name) + '</div><div class="fm-sheet-g">' + fs.map((f) => '<button class="fm-card" data-a="card" data-id="' + f.id + '"><h4>' + E(f.name) + '</h4><div style="overflow-x:auto">' + T(build(f, { color: true })) + '</div><p>' + E(f.hook) + '</p></button>').join('') + '</div>';
+      h += '<div class="fm-lb">' + E(fo.name) + '</div><div class="fm-sheet-g">' + fs.map((f) => !can(f.id) ? '<button class="fm-card fm-lkd" data-a="card" data-id="' + f.id + '"><h4>' + E(f.name) + lk(f.id) + '</h4></button>' : '<button class="fm-card" data-a="card" data-id="' + f.id + '"><h4>' + E(f.name) + '</h4><div style="overflow-x:auto">' + T(build(f, { color: true })) + '</div><p>' + E(f.hook) + '</p></button>').join('') + '</div>';
     });
     root.innerHTML = h;
   }
   function iv() {
     let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>면접 질문 모음</h2></div></div>';
-    data.folders.forEach((fo) => { const fs = F().filter((f) => f.f === fo.id); if (!fs.length) return; let n = 0; h += '<div class="fm-lb">' + E(fo.name) + '</div><div class="fm-list">';
+    data.folders.forEach((fo) => { const fs = open().filter((f) => f.f === fo.id); if (!fs.length) return; let n = 0; h += '<div class="fm-lb">' + E(fo.name) + '</div><div class="fm-list">';
     fs.forEach((f) => f.iv.forEach((q, k) => {
       const key = f.id + k, on = openIv[key];
       h += '<div class="fm-ivw" style="border-top:' + (n++ ? '1px solid var(--fm-line)' : '0') + '"><button class="fm-it" data-a="ivtog" data-k="' + key + '" style="align-items:flex-start"><span class="fm-t"><span style="margin:0 0 .15rem;font-size:.72rem">' + E(f.name) + '</span><b style="line-height:1.55">' + E(q.q) + '</b></span>' + CHEV + '</button>'
@@ -339,10 +435,11 @@ body.fm-lock{overflow:hidden}
   // 복습 시기가 된 수식, 아직 안 본 수식, 낮은 칸 순으로 골라 8장을 낸다
   function pickCards() {
     const rank = (f) => (isDue(f.id) ? 0 : isNew(f.id) ? 1 : 2 + (6 - st(f.id).b));
-    return shuffle(F()).sort((a, b) => rank(a) - rank(b)).slice(0, 8);
+    return shuffle(open()).sort((a, b) => rank(a) - rank(b)).slice(0, 8);
   }
   function startSession(kind, arg) {
     let steps = [];
+    if (kind === 'one' && !can(arg)) return;
     if (kind === 'one') {
       const f = byId(arg), b = st(arg).b;
       steps = [{ id: arg, type: 'cloze', n: f.pieces.length >= 3 ? 2 : 1 }, { id: arg, type: 'trend', t: pick(f.trends) }, { id: arg, type: 'scene', s: pick(f.scenes) }, { id: arg, type: 'recall' }, { id: arg, type: 'say', q: pick(f.iv) }];
@@ -448,17 +545,28 @@ body.fm-lock{overflow:hidden}
   }
 
   // ---------- 진행 ----------
+  const waitBox = (msg, more) => '<div class="fm-card" style="text-align:center;color:var(--fm-sub)">' + msg + (more || '') + '</div>';
   function render() {
+    if (need()) {
+      root.dataset.pass = 'true'; closeSheetDom(true); root.innerHTML = waitBox('불러오는 중');
+      fetchFull().then(() => { if (root.isConnected) render(); }).catch(() => {
+        if (!need()) return render();
+        root.innerHTML = waitBox('수식을 불러오지 못했습니다. 연결을 확인한 뒤 다시 열어 주세요.', '<p style="margin:.8rem 0 0"><button class="fm-btn line" data-a="retry">다시 시도</button></p>');
+      });
+      return;
+    }
     const p = pos();
+    if (p.p === 'study' && sess && sess.steps.some((s) => !can(s.id))) sess = null;
     if (p.p === 'study' && !sess) { ctx.set({ p: 'home' }); return render(); }
+    root.dataset.pass = String(!!ctx.pass());
     // 같은 카드에서 창만 열고 닫을 때는 화면을 다시 그리지 않는다(스크롤 유지)
     if (p.p === 'card' && root.querySelector('[data-page="card"][data-id="' + p.id + '"]')) {
-      if (p.sheet && byId(p.id)) showSheet(byId(p.id), p.sheet); else closeSheetDom();
+      if (p.sheet && byId(p.id) && can(p.id)) showSheet(byId(p.id), p.sheet); else closeSheetDom();
       return;
     }
     closeSheetDom(true); root.dataset.pg = p.p;
     ({ home, list: () => list(p), card: () => card(p), sheet: sheetPage, iv, study }[p.p] || home)();
-    if (p.p === 'card' && p.sheet && byId(p.id)) showSheet(byId(p.id), p.sheet);
+    if (p.p === 'card' && p.sheet && byId(p.id) && can(p.id)) showSheet(byId(p.id), p.sheet);
     paint();
   }
   function onClick(e) {
@@ -469,6 +577,8 @@ body.fm-lock{overflow:hidden}
     else if (a === 'folder') go({ p: 'list', f: b.dataset.f });
     else if (a === 'card') go({ p: 'card', id: b.dataset.id });
     else if (a === 'sheet') go({ p: 'sheet' });
+    else if (a === 'buy') ctx.buy();
+    else if (a === 'retry') render();
     else if (a === 'iv') go({ p: 'iv' });
     else if (a === 'home') { sess = null; go({ p: 'home' }); }
     else if (a === 'sheet-open') go(Object.assign({}, pos(), { sheet: b.dataset.k }), true);
@@ -515,12 +625,23 @@ body.fm-lock{overflow:hidden}
       .then((j) => { data = j; }).catch((e) => { loading = null; throw e; });
     return loading;
   }
+  function fetchFull() {
+    if (full) return Promise.resolve();
+    if (!fullLoading) fullLoading = ctx.premium().then((j) => { full = j; }).catch((e) => { fullLoading = null; throw e; });
+    return fullLoading;
+  }
   window.FM = {
     show(r, c) {
       root = r; ctx = c; init();
       if (!data) root.innerHTML = '<div class="fm-card" style="text-align:center;color:var(--fm-sub)">불러오는 중</div>';
       fetchData().then(() => { if (root.isConnected) render(); }).catch(() => { root.innerHTML = '<div class="fm-card" style="text-align:center;color:var(--fm-sub)">수식을 불러오지 못했습니다. 연결을 확인한 뒤 다시 열어 주세요.</div>'; });
     },
+    // 이론 글 위에 수식 창을 띄운다. 풀이만 있는 식은 수식 자료를 받지 않아도 열린다
+    over(o, c) {
+      ctx = ctx || c; injectCss(); S = S || load();
+      return (o.ids.length ? fetchData().then(() => (need() ? fetchFull() : null)) : Promise.resolve()).catch((e) => { if (!o.note) throw e; }).then(() => { if (o.live()) over(o); });
+    },
+    overDrop,
     render() { if (data && root) render(); },
     stats() { return data && S ? counts() : null; }
   };
