@@ -12,6 +12,9 @@ K=dict(
  frog=dict(f=(134,196,88),d=(74,138,66),m=(226,240,176),ear='eye',tail=None,ac=(76,168,96)),
  mole=dict(f=(116,98,112),d=(78,62,82),m=(246,196,184),ear=None,tail=None,ac=(150,108,200)),
  penguin=dict(f=(62,72,108),d=(40,46,76),m=(250,250,252),ear=None,tail=None,ac=(84,170,210)),
+ woodpecker=dict(f=(66,58,80),d=(40,34,52),m=(250,244,236),ear=None,tail='bird',ac=(214,70,60)),
+ panda=dict(f=(246,244,240),d=(52,46,62),m=(255,255,255),ear='round',tail=None,ac=(120,160,90)),
+ beaver=dict(f=(154,102,68),d=(104,66,48),m=(232,196,150),ear='small',tail=None,ac=(80,150,110)),
  otter=dict(f=(140,100,80),d=(98,68,62),m=(230,206,180),ear='small',tail='otter',ac=(62,88,160)),
 )
 def animal(kind,dr,fr,carry=False):
@@ -64,7 +67,7 @@ def animal(kind,dr,fr,carry=False):
         for ex,t in ((cx-5,0),(cx+2,1)):
             r(ex,y-9+t,3,9,f); r(ex+1,y-8+t,1,7,(250,170,176) if not up else f); r(ex+2,y-8+t,1,8,d)
     elif e=='round':
-        for ex in (cx-7,cx+3): s.flat(s.ell(ex+1.5,y+.5,2.4,2.4),f); r(ex+1,y,2,2,m if not up else d)
+        for ex in (cx-7,cx+3): s.flat(s.ell(ex+1.5,y+.5,2.4,2.4),d if kind=='panda' else f); r(ex+1,y,2,2,d if kind=='panda' or up else m)
     elif e in('point','tuft'):
         for ex,sg in ((cx-6,0),(cx+2,1)):
             for j in range(5): r(ex+(j//2 if 0 else (4-j)//2),y-4+j,1+j,1,f if j>1 or e=='tuft' else d)
@@ -91,6 +94,8 @@ def animal(kind,dr,fr,carry=False):
         q=s.rect(cx-6,y-1,12,3); s.put(q,'blue',np.where(s.Y==y-1,3,2)); q=s.rect(cx-5,y-4,10,3); s.put(q,'cream',4.6-(s.X-cx+5)*.14); r(cx-1,y-1,2,2,R['gold'][4])
         r(cx-5,y+10,10,2,R['red'][3]); r(cx-5,y+11,10,1,R['red'][2])
     else: s.put(h,SUIT,3.3-(s.X-cx)*.16-(s.Y-y-5)*.16)
+    if kind=='woodpecker':   # 붉은 볏
+        for j,w in enumerate((2,4,6)): r(cx-1-w//2+(0 if not side else -1),y-3+j,w,1,R['red'][4 if j==0 else 3])
     if up:
         r(cx-4,y+3,8,1,SUIT[1]) if kind!='otter' else None; tail() 
     elif side:
@@ -103,6 +108,9 @@ def animal(kind,dr,fr,carry=False):
             r(cx-1,y+6,2,2,(240,168,56))
         elif kind=='frog': r(cx-5,y+6,10,3,m); r(cx-3,y+6,6,1,d)
         elif kind=='mole': r(cx-3,y+6,6,3,m); r(cx-1,y+5,2,2,(240,132,140)); r(cx-1,y+8,2,1,(150,80,90))
+        elif kind=='woodpecker': r(cx-4,y+4,3,3,m); r(cx+1,y+4,3,3,m); r(cx-1,y+6,2,4,(150,150,168)); s.px(cx-1,y+9,(90,90,108))
+        elif kind=='panda': r(cx-5,y+3,3,4,d); r(cx+2,y+3,3,4,d); r(cx-1,y+6,2,2,(52,46,62))
+        elif kind=='beaver': r(cx-3,y+6,6,2,m); r(cx-1,y+5,2,2,(70,42,40)); r(cx-1,y+8,2,2,(255,252,230)); s.px(cx,y+9,(200,190,170))
         elif kind=='penguin': r(cx-4,y+5,8,4,m); r(cx-5,y+4,4,2,m); r(cx+1,y+4,4,2,m); r(cx-1,y+6,3,2,(244,152,48)); s.px(cx,y+8,(214,112,40))
         else: r(cx-2,y+6,4,3,m); r(cx-1,y+6,2,1,(70,40,50))
         for ex in (() if kind=='frog' else (cx-4,cx+2)): r(ex,y+4,2,2,(48,32,44)); s.px(ex,y+4,(255,255,255))
@@ -110,6 +118,10 @@ def animal(kind,dr,fr,carry=False):
     if carry and not up:
         ox=cx-5 if not side else cx+2
         q=s.rect(ox,y+11,10,7); s.put(q,'gold',np.where(s.Y==y+11,5,3)-(s.X-ox)*.1); s.edge(q); r(ox+2,y+14,6,2,(110,70,60)); r(ox+3,y+14,4,1,(224,232,244))
+    if side and kind=='woodpecker': r(cx+7,y+5,5,1,(150,150,168)); r(cx+7,y+6,3,1,(90,90,108))
+    if side and kind=='beaver': r(cx+6,y+7,2,3,(255,252,230))
+    if kind=='panda' and not up and not side:
+        for ex in (cx-4,cx+2): s.px(ex,y+4,(255,255,255))
     if side and kind=='penguin': r(cx+6,y+6,4,2,(244,152,48))
     if side and kind=='mole': r(cx+6,y+5,3,2,(240,132,140))
     s.outline((52,36,56)); return s
@@ -161,6 +173,28 @@ def icon(n):
             s.put(g,C,.6); s.put(q&~g&(X%6>1)&(X%6<5)&(Y%6>1)&(Y%6<5),C,.2 if n=='etd' else .9)
             if n=='etw': s.put(q&~g&(X%6==3)&(Y%6==5),C,.2)
         s.put(q&(d>8.2),C,np.where(s.X+s.Y<22,4,.6)); s.edge(q); s.flat(s.rect(11,20,2,2),OUT)
+    elif n in('ip','anl','dfc','dfp','dfa'):
+        C={'ip':[(92,40,96),(132,58,130),(176,86,160),(214,132,190),(250,208,232)],'anl':[(120,52,30),(172,78,38),(220,116,50),(248,166,80),(255,224,170)],'dfc':[(30,70,120),(46,104,164),(74,146,206),(130,190,232),(214,240,255)],'dfp':[(72,74,90),(108,112,130),(150,156,174),(194,200,214),(240,244,250)],'dfa':[(24,96,86),(36,138,116),(66,184,148),(128,222,184),(214,252,232)]}[n]
+        d=np.hypot(s.X-11.5,s.Y-11.5); q=d<=9.4; v=(s.X-11.5)*.7+(s.Y-11.5)
+        s.put(q,C,np.where(np.abs(v+3)<2.2,3.0,1.8-v*.05))
+        X,Y=s.X-3,s.Y-3; g=q&((X%6==0)|(Y%6==0))
+        if n=='ip': s.put(g,C,.5); s.put(q&~g&(X%3==1)&(Y%3==1),C,4)
+        elif n=='anl': s.put(g,C,.8); s.put(q&~g&(X%6==3)&(Y%6==3),C,4)
+        else:
+            s.put(g,C,.9)
+            if n=='dfa': s.put(q&((Y%3)==1),C,3.4)
+        s.put(q&(d>8.2),C,np.where(s.X+s.Y<22,4,.6)); s.edge(q); s.flat(s.rect(11,20,2,2),OUT)
+    elif n=='beam':
+        p=s.poly([(3,4),(9,4),(20,17),(16,21)]); s.put(p,'violet',3.6-(s.X-s.Y)*.06); s.edge(p); q=s.rect(2,2,8,6); s.put(q,'steel',4.4-(s.X-2)*.25); s.edge(q)
+        q=s.ell(16.5,19,6,3.4); s.put(q,'gold',4.6-(s.X-11)*.2); s.edge(q); s.px(16,17,(255,255,255))
+    elif n=='rtp':
+        for i,y in enumerate((3,8)):
+            q=s.rect(3,y,18,4); s.put(q,'gold',np.where(s.Y==y,5.6,4.0)); s.edge(q)
+        q=s.ell(11.5,18,9,3.4); s.put(q,'red',4.2-(s.X-3)*.08); s.edge(q)
+        for x in (6,11,16): s.flat(s.rect(x,13,2,3),R['red'][4])
+    elif n=='layer':
+        for i,(y,c) in enumerate(((15,'slate'),(10,'teal'),(5,'blue'))):
+            p=s.poly([(12,y-3),(22,y+1),(12,y+5),(2,y+1)]); s.put(p,c,4.4-(s.X-2)*.09); s.edge(p)
     elif n=='plasma':
         q=s.ell(11.5,13,9.5,8.5); s.put(q,'slate',4.6-(s.X-4)*.2); s.edge(q); w=s.ell(11.5,13,6,5.5); s.put(w,'violet',4.8-np.hypot(s.X-11.5,s.Y-13)*.5); s.edge(w)
         for a in ((11,9),(9,12),(13,13),(11,15)): s.px(a[0],a[1],(255,255,255))
@@ -207,7 +241,7 @@ def icon(n):
     elif n=='check':
         q=s.line([(5,12),(10,17),(19,6)],4); s.put(q,'gold',5); s.edge(q)
     return s
-ICONS=['etd','etw','circ','plasma','ash','resist','latent','pat','prdrop','mask','clean','oxd','oxw','bridge','o2','steam','quartz','poly','ingot','wafer','coin','leaf','boat','box','hammer','gear','book','heart','lock','check']
+ICONS=['ip','anl','dfc','dfp','dfa','beam','rtp','layer','etd','etw','circ','plasma','ash','resist','latent','pat','prdrop','mask','clean','oxd','oxw','bridge','o2','steam','quartz','poly','ingot','wafer','coin','leaf','boat','box','hammer','gear','book','heart','lock','check']
 if __name__=='__main__':
     sh=Image.new("RGBA",(320,440),(112,178,74,255))
     for j,k in enumerate(K):
