@@ -19,6 +19,12 @@ VIEWS = {
     "분석·품질 직무 체험": "navTo('view-jx-quality')", "설계 직무 체험": "navTo('view-jx-design')", "문제 설정": "openSetup('quiz')", "면접 설정": "openSetup('interview')",
     "오답 노트": "navTo('view-note')", "학습 통계": "navTo('view-subjects')", "라운지": "navTo('view-board')", "미니게임": "navTo('view-game')", "더보기": "navTo('view-menu')",
     "학습 코스": "ptOpen()", "웨이퍼의 여정": "navTo('view-flow')", "검색": "navTo('view-search')",
+    "직무 지도 회사 유형": "navTo('view-careers');['fabless','foundry','idm','equip','material','osat','all'].forEach(pickCareerType);['design','rnd','hq','sub','pkg','supply','it','lab','fab'].forEach(b=>selectCareerBuilding(b))",
+    "직무 목록": "navTo('view-careers');careerView('list')", "직무 상세": "(async()=>{careerView('map');await loadCareers();selectCareerJob(careersData[0].id);careersData.forEach(j=>csSwap(j.id));if(!document.querySelector('#cSheet.on .jd-do li'))throw new Error('직무 상세가 비어 있음')})()", "직무 상세 닫기": "csCloseSheet()",
+    "면접 질문": "(()=>{filteredSession=allInterviewData.filter((q,i)=>i%30===0).concat(allInterviewData.filter(q=>q.category==='인성·경험').slice(0,1));currentIndex=0;currentKeyword=null;currentMode='interview';navTo('view-interview');renderInterview()})()",
+    "면접 답 확인": "(()=>{for(;;){revealInterview();ivHit(0);ivRate(currentIndex%2+1);if(document.querySelectorAll('#iKeywords button').length<1||!document.getElementById('iAnsText').innerText)throw new Error('면접 답이 비어 있음');if(currentIndex===filteredSession.length-1)break;currentIndex++;renderInterview()}})()",
+    "면접 결과": "(()=>{ivLog.forEach((r,i)=>r.sec=20+i*17);showResult('interview');if(document.querySelectorAll('.rs-qs li').length!==filteredSession.length)throw new Error('질문별 기록이 빠짐')})()",
+    "채점 결과(칸 수)": "(()=>{[1,2,3,5,10,20,30].forEach(n=>{filteredSession=allQuizData.slice(0,n);sessionLog=filteredSession.map((q,i)=>({q,ok:i%2>0,picked:i%4?q.answer:-1}));correctCount=sessionLog.filter(r=>r.ok).length;currentKeyword='';examMeta={used:60,limit:90*n,blank:1};showResult('quiz');if(document.querySelectorAll('[data-die]').length!==n)throw new Error('웨이퍼 칸 수가 문항 수와 다름 '+n)});document.querySelector('[data-die]').dispatchEvent(new MouseEvent('click',{bubbles:true}));if(document.getElementById('rv-0').classList.contains('hidden'))throw new Error('칸을 눌러도 해설이 열리지 않음')})()",
     "채점 결과(수식 문제)": "(()=>{filteredSession=allQuizData.filter(q=>q.question.includes('$'));sessionLog=filteredSession.map(q=>({q,ok:false,picked:0}));correctCount=0;currentKeyword='';showResult('quiz')})()", "사이트 가이드": "guideOpen()", "이용권": "payOpen()",
 }
 
