@@ -2489,7 +2489,8 @@
       try {
         await fbStore();
         const ref = fb.doc(fb.db, 'users', acct.user.uid), snap = await fb.getDoc(ref), cloud = snap.exists() ? (snap.data().data || {}) : {};
-        let localChanged = false, remoteChanged = !snap.exists(); const out = {};
+        // 미니게임 '숲속의 반도체공장' 저장은 게임 화면이 직접 맞춘다. 여기서는 그대로 둔다.
+        let localChanged = false, remoteChanged = !snap.exists(); const out = cloud['semicarve-forest-v1'] ? { 'semicarve-forest-v1': cloud['semicarve-forest-v1'] } : {};
         SYNC_KEYS.forEach((k) => {
           const lraw = localStorage.getItem(k), l = jparse(lraw), r = jparse(cloud[k]); const m = l == null ? r : r == null ? l : MERGE[k](l, r); if (m == null) return;
           const s = JSON.stringify(m); out[k] = s; if (s !== lraw) { _lsSet.call(localStorage, k, s); localChanged = true; } if (s !== cloud[k]) remoteChanged = true;
@@ -2722,7 +2723,7 @@
       if (!fb) return; await syncNow();   // 평소엔 묻지 않고 로그아웃만 한다. 공용 기기는 '로그아웃하고 이 기기 기록 지우기'를 쓴다.
       try { await fb.U.signOut(fb.auth); } catch (e) {}
       hintSet(false);
-      if (wipe) { SYNC_KEYS.concat([TODAY_KEY]).forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} }); starredIds = []; wrongNotes = {}; stats = { cats: {}, topics: {}, total: { r: 0, t: 0 } }; attendDays = []; dayLog = {}; reloadFromStorage(); }
+      if (wipe) { SYNC_KEYS.concat([TODAY_KEY, 'semicarve-forest-v1', 'semicarve-forest-v1-backup', 'semicarve-forest-sync']).forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} }); starredIds = []; wrongNotes = {}; stats = { cats: {}, topics: {}, total: { r: 0, t: 0 } }; attendDays = []; dayLog = {}; reloadFromStorage(); }
       closeAcct();
     }
     async function acctDelete() {
