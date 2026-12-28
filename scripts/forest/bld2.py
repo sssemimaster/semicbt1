@@ -425,12 +425,88 @@ def repair(tier=1):
     for x in range(cx-24,cx+26,4): s.px(x,139,R['pink'][5]); s.px(x+1,139,R['gold'][5]); s.px(x+2,140,R['leaf'][4]); s.px(x,140,R['leaf'][3]); s.px(x+1,141,R['leaf'][2])
     shrub(s,cx-46,B,22,51,'leaf','pink'); shrub(s,cx+20,B,24,52,'leaf','cream'); s.flat(s.ell(cx-22,193,3,2),R['red'][4]) if False else None
     base_tufts(s,cx-44,cx-16,B,23); base_tufts(s,cx+10,cx+46,B,24); return fin(s,cx,B)
-ALL=dict(coat=coat,dev=dev,etch=etch,ash=ash,imp=imp,anneal=anneal,depo=depo,seed=seed,plate=plate,cmp=cmp,burn=burn,probe=probe,repair=repair)
+# ---------- 패키징: 바닷가 항구 ----------
+def saw(tier=1):
+    """다이싱소: 구멍 숭숭 치즈집. 지붕 위 동그란 절단날"""
+    CH_=[(150,92,34),(196,130,40),(234,170,54),(250,204,84),(255,226,122),(255,240,168),(255,250,210)]
+    s=S(150,136); B=122; cx=68
+    side=s.poly([(cx-56,B-56),(cx+42,B-92),(cx+60,B-78),(cx+60,B-2),(cx-56,B-2)]); s.put(side,CH_,4.0-(s.X-cx+56)/116*1.2-(s.Y-B+92)/92*.5+(noise(s.w,s.h,7,3)-.5)*.6); s.edge(side)
+    top=s.poly([(cx-56,B-56),(cx+42,B-92),(cx+60,B-78),(cx-40,B-44)]); s.put(top,CH_,5.6-(s.X-cx+56)/116*.8); s.edge(top); s.put(s.poly([(cx+42,B-92),(cx+60,B-78),(cx+60,B-73),(cx-40,B-39),(cx-40,B-44),(cx+59,B-78)])&side,CH_,2.2)
+    for x,y,rx,ry in ((cx-18,B-62,8,4),(cx+14,B-73,7,3.6),(cx+38,B-80,6,3),(cx-36,B-53,4,2)): q=s.ell(x,y,rx,ry)&top; s.put(q,CH_,2.6+(s.Y-y)*.3); 
+    for x,y,rr in ((cx+49,B-60,6),(cx-47,B-14,5),(cx+48,B-12,4),(cx+44,B-40,3.4),(cx-34,B-6,2.6),(cx+20,B-55,4)): q=s.ell(x,y,rr,rr)&side; s.put(q,CH_,1.4+(s.Y-y+rr)*.16+(s.X-x)*.08); s.put(q&(s.Y>y+rr-1.6),CH_,4.8)
+    rwin(s,cx+49,B-60,4,'wood'); glassbox(s,cx-26,B-41,52,26); rdoor(s,cx+36,B-27,14,25,'red')
+    # 절단날 바람개비
+    q=s.rect(cx-31,B-86,3,26); s.put(q,'wood',4.4); s.edge(q); d=np.hypot(s.X-cx+29.5,s.Y-B+88); th=np.arctan2(s.Y-B+88,s.X-cx+29.5); q=d<=13+((th*3.82)%1)*2.2; s.put(q,'steel',5.2-(s.X-cx+30)*.08-(s.Y-B+88)*.08); s.edge(q); s.put((d<=9)&(d>7.6),'gold',5); q=d<=3.4; s.put(q,'red',4.6); s.edge(q)
+    if tier>=2: cyl(s,cx-70,B-34,13,32,'blue',4,bands=(B-26,B-12)); bulbs(s,cx-52,B-46,cx+58,B-70,7,1)
+    if tier>=3: flag(s,cx+44,B-106,'pink'); q=s.poly([(cx+62,B-2),(cx+62,B-18),(cx+80,B-2)]); s.put(q,CH_,4.4); s.edge(q); s.put(s.ell(cx+67,B-6,2,2),CH_,2)
+    shrub(s,cx-54,B,18,71,'reed','red'); shrub(s,cx+6,B,20,72,'leaf','cream'); return fin(s,cx,B)
+def bond(tier=1):
+    """본딩소: 커다란 털실 뭉치를 얹은 바구니집"""
+    s=S(156,146); B=132; cx=74
+    # 바구니
+    m=s.poly([(cx-50,B-58),(cx+50,B-58),(cx+44,B-2),(cx-44,B-2)]); j=(s.Y-B+58)//5; i=(s.X-cx+60)//8; t=4.4-(s.X-cx+50)/100*1.6+np.where((i+j)%2==0,.7,-.7); t=np.where((s.Y-B+58)%5==4,t-1.3,t); s.put(m,'plank',np.clip(t,.6,6)); s.edge(m)
+    q=s.rect(cx-54,B-62,108,7); s.put(q,'plank',np.where((s.X+s.Y)%6<3,5.4,3.6)); s.edge(q)
+    # 털실
+    def ball(x,y,r,c,sd):
+        q=s.ell(x,y,r,r*.94); a=(s.X-x)/r; b=(s.Y-y)/r; w=np.where(a+b*.6<-.15,np.sin((a*1.0-b*1.4)*r*.62),np.where(a-b>.25,np.sin((a+b*1.2)*r*.62),np.sin((b*1.6+a*a*.6)*r*.6))); s.put(q,c,np.clip(4.2-a*1.1-b*1.2+w*.8,.8,6)); s.edge(q)
+    ball(cx+30,B-74,23,'teal',2); ball(cx-28,B-76,26,'red',1); ball(cx+4,B-92,25,'pink',3)
+    q=s.rect(cx-54,B-62,108,7); s.put(q,'plank',np.where((s.X+s.Y)%6<3,5.4,3.6)); s.edge(q)
+    # 뜨개바늘
+    for a,b in (((cx-34,B-122),(cx+4,B-72)),((cx+44,B-120),(cx+2,B-74))): q=s.line([a,b],3); s.put(q&(s.Y<B-90),'gold',4.8); s.edge(q&(s.Y<B-90)); q=s.ell(a[0],a[1],3.6,3.6); s.put(q,'gold',5.6-(s.X-a[0])*.3); s.edge(q)
+    glassbox(s,cx-26,B-41,52,26)
+    # 늘어진 실
+    P_=[(cx+50,B-66),(cx+58,B-50),(cx+54,B-30),(cx+62,B-12),(cx+72,B-6)]; s.flat(s.line(P_,4),OUT); s.put(s.line(P_,2),'pink',4.6); q=s.ell(cx+72,B-8,7,6.6); s.put(q,'pink',4.6-(s.X-cx-72)*.2+np.sin(s.X+s.Y*.8)*.6); s.edge(q)
+    rwin(s,cx-37,B-26,4); rwin(s,cx+37,B-26,4)
+    if tier>=2: bulbs(s,cx-50,B-52,cx+50,B-52,4,2); cyl(s,cx-68,B-32,13,30,'copper',4,bands=(B-24,B-12))
+    if tier>=3: ball(cx-60,B-44,9,'gold',4) if False else None; flag(s,cx+4,B-130,'teal'); q=s.ell(cx-50,B-66,5,5); s.put(q,'gold',5); s.edge(q)
+    shrub(s,cx-48,B,18,73,'leaf','pink'); shrub(s,cx+26,B,18,74,'reed','red'); return fin(s,cx,B)
+def mold(tier=1):
+    """몰딩소: 초콜릿이 흘러내리는 지붕의 과자집"""
+    CO=[(44,22,30),(70,36,40),(98,54,48),(130,76,58),(166,106,76),(204,148,108),(240,204,166)]
+    s=S(152,140); B=126; cx=72
+    m=wall(s,cx-48,B-62,96,60,'plaster',93); u=(s.X-cx+48); v=(s.Y-B+62); s.put(m,'plank',4.6-u/96*1.2+np.where((u%12==0)|(v%12==0),-1.8,0)+np.where((u%12==1)|(v%12==1),.8,0)); s.edge(m)      # 와플 벽
+    # 초콜릿 지붕
+    r_=s.poly([(cx-60,B-58),(cx-34,B-98),(cx+34,B-98),(cx+60,B-58)]); k=(s.X-cx)/60; t=4.0-k*1.5-(s.Y-B+98)/40*.6; gx=(s.X-cx+60)%15; gy=(s.Y-B+98)%13; t=np.where((gx<1.5)|(gy<1.5),t-1.6,np.where((gx<3)|(gy<3),t+1,t)); s.put(r_,CO,np.clip(t,.6,6)); s.edge(r_)
+    L=6+6*(np.sin(s.X/6.4+1)*.5+.5)+3*np.sin(s.X/3.1); q=(np.abs(s.X-cx)<=59)&(s.Y>=B-60)&(s.Y<=B-60+L); s.put(q,CO,np.interp(k,[-1,-.4,1],[3.2,4.4,2])); s.edge(q); s.put(q&(s.Y<B-57),CO,5)
+    # 크림과 체리
+    for x,rr in ((cx-22,8),(cx,11),(cx+22,8)): q=s.ell(x,B-98,rr,rr*.8); s.put(q,'snow',5.2-(s.X-x)/rr-(s.Y-B+98)/rr); s.edge(q,(150,130,150))
+    q=s.ell(cx,B-110,5,5); s.put(q,'red',4.8-(s.X-cx)*.3-(s.Y-B+110)*.3); s.edge(q); s.flat(s.line([(cx+1,B-114),(cx+5,B-120)],1),R['leaf'][3]); s.px(cx-2,B-112,(255,230,220))
+    # 웨하스 굴뚝
+    q=s.rect(cx+32,B-114,11,26); s.put(q,'plank',np.where((s.X+s.Y)%5==0,3,5)); s.edge(q)
+    glassbox(s,cx-26,B-41,52,26); rdoor(s,cx-45,B-28,13,26,'pink') if False else rwin(s,cx-37,B-24,5,'wood'); rwin(s,cx+37,B-24,5,'wood')
+    for i,x in enumerate(range(cx-44,cx+46,11)): q=s.ell(x,B-4,3.6,3.4); s.put(q,['red','gold','teal','violet','pink'][i%5],5-(s.X-x)*.3-(s.Y-B+4)*.3); s.edge(q)
+    # 막대사탕
+    for x,c in ((cx+60,'pink'),):
+        q=s.rect(x,B-28,2,26); s.put(q,'cream',5); s.edge(q); d=np.hypot(s.X-x-.5,s.Y-B+36); q=d<=9; s.put(q,'cream',5.4); s.a[q&(np.sin(np.arctan2(s.Y-B+36,s.X-x-.5)*2+d*.7)>0),:3]=R[c][3]; s.edge(q)
+    if tier>=2: cyl(s,cx-68,B-34,14,32,'red',4,bands=(B-26,B-12)); bulbs(s,cx-46,B-46,cx+46,B-46,3,3)
+    if tier>=3: flag(s,cx+37,B-126,'gold'); star(s,cx-16,B-102); star(s,cx+26,B-100)
+    shrub(s,cx+46,B,16,75,'leaf','pink'); return fin(s,cx,B)
+def final(tier=1):
+    """출하 검사소: 리본을 묶은 선물 상자집"""
+    s=S(150,140); B=126; cx=72
+    m=s.rect(cx-48,B-66,96,64); s.put(m,'blue',np.interp((s.X-cx+48)/96,[0,.2,.55,1],[4.4,5.2,4.4,3])); st=((s.X-cx+48)//12)%2==0; s.put(m&st,'blue',np.interp((s.X-cx+48)/96,[0,.2,.55,1],[5.2,6,5.2,4])); s.edge(m)
+    q=s.rect(cx-8,B-66,16,64); s.put(q,'gold',4.8-(s.X-cx+8)*.1); s.edge(q)
+    # 뚜껑
+    q=s.rect(cx-55,B-82,110,18); s.put(q,'blue',np.where(s.Y<B-79,6,4.8)-(s.X-cx+55)/110*1.4); s.edge(q); s.shade(s.rect(cx-48,B-63,96,3),(.62,.62,.78)); q=s.rect(cx-9,B-82,18,18); s.put(q,'gold',np.where(s.Y<B-79,6,4.8)); s.edge(q)
+    # 리본
+    for sg in (-1,1):
+        q=s.poly([(cx,B-84),(cx+sg*30,B-108),(cx+sg*36,B-94),(cx+sg*28,B-82)])|s.ell(cx+sg*24,B-94,13,10); s.put(q,'gold',5.2-(s.X-cx)*.02*sg-(s.Y-B+104)*.08); s.edge(q); q=s.ell(cx+sg*22,B-93,6,4.4); s.put(q,'gold',2); s.edge(q,(150,96,40))
+        q=s.poly([(cx+sg*4,B-82),(cx+sg*20,B-82),(cx+sg*30,B-70),(cx+sg*18,B-70)]); s.put(q,'gold',4.2); s.edge(q)
+    q=s.ell(cx-.5,B-88,8,7.4); s.put(q,'gold',5.8-(s.X-cx)*.14-(s.Y-B+88)*.12); s.edge(q)
+    glassbox(s,cx-26,B-41,52,26,'cream'); rdoor(s,cx+31,B-28,13,26,'red'); rwin(s,cx-38,B-24,5,'cream')
+    # 꼬리표
+    s.flat(s.line([(cx+40,B-66),(cx+58,B-50)],1),OUT); q=s.poly([(cx+54,B-54),(cx+66,B-50),(cx+62,B-34),(cx+50,B-38)]); s.put(q,'cream',5.2); s.edge(q); p=s.poly([(cx+58+math.cos(-1.57+i*.6283)*(5 if i%2==0 else 2.2),B-44+math.sin(-1.57+i*.6283)*(5 if i%2==0 else 2.2)) for i in range(10)]); s.put(p,'red',4)
+    # 작은 선물
+    for x,y,w,c,r__ in ((cx-68,B-16,16,'pink','cream'),(cx-62,B-27,10,'teal','gold')): q=s.rect(x,y,w,14 if w>12 else 11); s.put(q,c,4.8-(s.X-x)*.08); s.edge(q); s.put(s.rect(x+w//2-1,y,3,14 if w>12 else 11),r__,5)
+    if tier>=2: bulbs(s,cx-46,B-58,cx+46,B-58,5,2); q=s.rect(cx+52,B-20,18,18); s.put(q,'violet',4.6-(s.X-cx-52)*.08); s.edge(q); s.put(s.rect(cx+59,B-20,4,18),'gold',5)
+    if tier>=3: flag(s,cx-1,B-108,'red'); star(s,cx-24,B-102); star(s,cx+27,B-100)
+    shrub(s,cx-44,B,20,76,'leaf','gold'); base_tufts(s,cx+12,cx+50,B,25); return fin(s,cx,B)
+ALL=dict(coat=coat,dev=dev,etch=etch,ash=ash,imp=imp,anneal=anneal,depo=depo,seed=seed,plate=plate,cmp=cmp,burn=burn,probe=probe,repair=repair,saw=saw,bond=bond,mold=mold,final=final)
 if __name__=='__main__':
     import sys
     t=int(sys.argv[1]) if len(sys.argv)>1 else 1
     sh=Image.new('RGBA',(840,740),(112,170,90,255)); x=y=4; rh=0
-    for k,f in ALL.items():
+    for k,f in (list(ALL.items())[int(sys.argv[2]):] if len(sys.argv)>2 else ALL.items()):
         o=f(t)
         if x+o.w>836: x=4; y+=rh+4; rh=0
         sh.alpha_composite(o.img(),(x,y)); x+=o.w+4; rh=max(rh,o.h)

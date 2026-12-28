@@ -18,6 +18,10 @@ K=dict(
  sheep=dict(f=(240,214,192),d=(150,112,104),m=(255,238,226),ear='droop',tail='puff',ac=(196,110,150)),
  turtle=dict(f=(146,194,116),d=(84,128,78),m=(218,234,178),ear=None,tail='shell',ac=(62,150,136)),
  koala=dict(f=(164,170,186),d=(104,108,128),m=(240,242,248),ear='fluffy',tail=None,ac=(204,128,64)),
+ mouse=dict(f=(186,184,200),d=(120,114,140),m=(236,232,240),ear='side',tail='thin',ac=(240,186,72)),
+ kitty=dict(f=(246,236,224),d=(232,150,86),m=(255,250,244),ear='point',tail='curl',ac=(232,110,132)),
+ pig=dict(f=(246,186,186),d=(210,126,136),m=(250,208,204),ear='point',tail='curl',ac=(150,98,72)),
+ puppy=dict(f=(232,176,108),d=(160,104,62),m=(255,244,222),ear='droop',tail='curl',ac=(84,152,206)),
  capybara=dict(f=(178,128,82),d=(122,86,62),m=(212,166,118),ear='small',tail=None,ac=(208,96,72)),
  meerkat=dict(f=(222,180,122),d=(108,74,62),m=(250,232,196),ear='small',tail='thin',ac=(92,140,190)),
  monkey=dict(f=(152,100,72),d=(104,66,54),m=(250,208,166),ear='side',tail='curl',ac=(224,170,56)),
@@ -144,6 +148,10 @@ def animal(kind,dr,fr,carry=False):
         elif kind=='sheep': r(cx-2,y+6,4,3,m); r(cx-1,y+6,2,1,(196,112,120)); s.px(cx-1,y+8,(150,96,100)); s.px(cx,y+8,(150,96,100))
         elif kind=='turtle': r(cx-3,y+6,6,3,m); s.px(cx-2,y+6,d); s.px(cx+1,y+6,d); r(cx-2,y+8,4,1,d)
         elif kind=='koala': r(cx-3,y+6,6,3,m); r(cx-1,y+5,2,3,(70,60,72)); s.px(cx-1,y+5,(150,138,154))
+        elif kind=='mouse': r(cx-2,y+6,4,3,m); r(cx-1,y+6,2,2,(240,132,150)); s.px(cx-4,y+8,d); s.px(cx+3,y+8,d)
+        elif kind=='kitty': r(cx-5,y+3,4,2,d); r(cx+3,y+3,2,3,(120,104,116)); r(cx-2,y+6,4,3,m); r(cx-1,y+6,2,1,(236,120,136)); s.px(cx-2,y+8,(140,100,104)); s.px(cx+1,y+8,(140,100,104))
+        elif kind=='pig': r(cx-3,y+5,6,4,(236,140,150)); r(cx-3,y+5,6,1,(250,176,180)); r(cx-2,y+6,1,2,(140,66,82)); r(cx+1,y+6,1,2,(140,66,82))
+        elif kind=='puppy': r(cx-4,y+5,8,4,m); r(cx-1,y+5,2,2,(70,44,50)); r(cx-1,y+8,2,1,(244,128,140)); r(cx-4,y+3,2,1,m); r(cx+2,y+3,2,1,m)
         elif kind=='capybara': r(cx-4,y+5,8,4,m); r(cx-3,y+5,6,1,d); s.px(cx-2,y+6,(70,40,40)); s.px(cx+1,y+6,(70,40,40)); r(cx-1,y+8,2,1,d)
         elif kind=='meerkat': r(cx-5,y+3,4,4,d); r(cx+1,y+3,4,4,d); r(cx-3,y+6,6,3,m); r(cx-1,y+6,2,1,(70,40,50))
         elif kind=='monkey':
@@ -161,6 +169,8 @@ def animal(kind,dr,fr,carry=False):
     if kind=='panda' and not up and not side:
         for ex in (cx-4,cx+2): s.px(ex,y+4,(255,255,255))
     if side and kind=='penguin': r(cx+6,y+6,4,2,(244,152,48))
+    if side and kind=='pig': r(cx+6,y+5,3,4,(236,140,150)); s.px(cx+8,y+6,(140,66,82)); s.px(cx+8,y+7,(140,66,82))
+    if side and kind=='mouse': r(cx+7,y+6,2,2,(240,132,150))
     if side and kind=='mole': r(cx+6,y+5,3,2,(240,132,140))
     s.outline((52,36,56)); return s
 # ---------- 아이템·아이콘 (24x24) ----------
@@ -270,6 +280,41 @@ def icon(n):
         s.flat(s.rect(11,12,2,6),(255,96,96)); s.flat(s.rect(11,12,1,6),(255,210,200))
         s.flat(s.rect(3,18,7,3),(232,160,80)); s.flat(s.rect(14,18,7,3),(232,160,80))
         for x,y in ((9,16),(14,16),(8,19),(15,19),(11,21),(12,15)): s.px(x,y,(255,240,160))
+    elif n in('chp','wbd','fbd'):     # 칩 / 기판 위의 칩
+        if n=='chp':
+            q=s.rect(2,4,20,17); s.put(q,'slate',3.4-(s.X-2)*.06); s.edge(q); s.flat(s.rect(3,5,18,1),R['slate'][5])
+            for y in (7,14):
+                for x in (4,10,16): w=s.rect(x,y,5,5); s.put(w,[(40,86,130),(66,128,176),(106,176,212),(176,224,240)],2.4-(s.X-x+s.Y-y)*.3); s.px(x+1,y+1,(240,252,255)); s.flat(s.rect(x+1,y+3,3,1),(240,200,120))
+        else:
+            q=s.poly([(1,14),(12,8),(23,14),(12,21)]); s.put(q,'leaf',4-(s.X-2)*.06); s.edge(q); s.flat(s.poly([(1,15),(12,21),(12,23),(1,17)]),(30,84,62)); s.flat(s.poly([(12,21),(23,15),(23,17),(12,23)]),(22,64,54))
+            up=0 if n=='wbd' else -1
+            q=s.poly([(6,12+up),(12,9+up),(18,12+up),(12,15+up)]); s.put(q,[(40,86,130),(66,128,176),(106,176,212),(176,224,240)],2.6-(s.X-6)*.16) if n=='wbd' else s.put(q,'steel',5-(s.X-6)*.22); s.edge(q)
+            if n=='wbd':
+                for a,b,c_,d_ in ((7,12,3,14),(9,14,6,17),(15,14,18,17),(17,12,21,14)): s.flat(s.line([(a,b),((a+c_)//2,b-3),(c_,d_)],1),(255,214,96))
+            else:
+                for x,y in ((7,14),(10,16),(14,16),(17,14)): s.flat(s.rect(x,y,2,2),(255,214,96)); s.px(x,y,(255,250,220))
+    elif n in('pkg','fin'):
+        for i in range(5):
+            for x,y in ((1,6+i*3),(20,6+i*3)): s.flat(s.rect(x,y,3,2),OUT); s.flat(s.rect(x,y,3,1),R['steel'][4])
+        q=s.rect(4,3,16,18); s.put(q,'slate',2.6-(s.X-4)*.05-(s.Y-3)*.04); s.edge(q); s.flat(s.rect(5,4,14,1),R['slate'][4]); s.flat(s.rect(6,6,2,2),R['slate'][5])
+        if n=='fin':
+            p=s.poly([(12,6),(14,10),(18,10),(15,13),(16,18),(12,15),(8,18),(9,13),(6,10),(10,10)]); s.put(p,'gold',5-(s.X-6)*.12); s.edge(p,(150,96,40))
+        else:
+            for y,w in ((10,10),(13,8),(16,9)): s.flat(s.rect(7,y,w,1),(196,204,214))
+    elif n=='blade':
+        d=np.hypot(s.X-11.5,s.Y-10); q=d<=9.4; s.put(q,'steel',4.8-(s.X-11.5)*.14-(s.Y-10)*.12); s.edge(q); s.put((d<=9.4)&(d>8),'gold',4.4); q=d<=3.4; s.put(q,'slate',3); s.edge(q); s.px(11,9,(240,248,255)); s.flat(s.rect(2,20,20,2),(106,176,212)); s.flat(s.rect(11,18,2,4),OUT)
+    elif n=='bondw':
+        q=s.poly([(8,2),(16,2),(13,11),(11,11)]); s.put(q,'cream',4.8-(s.X-8)*.2); s.edge(q); s.flat(s.rect(11,11,2,3),(255,214,96)); q=s.ell(11.5,15,2.6,2.4); s.put(q,'gold',5); s.edge(q); q=s.rect(3,18,18,4); s.put(q,'leaf',3); s.edge(q); s.flat(s.rect(8,17,8,1),R['steel'][4])
+    elif n=='bondf':
+        q=s.rect(4,5,16,6); s.put(q,'steel',np.where(s.Y==5,5.6,3.6)); s.edge(q)
+        for x in (5,9,13,17): q=s.ell(x+.5,13.5,1.7,1.9); s.put(q,'gold',5); s.edge(q)
+        q=s.rect(2,17,20,4); s.put(q,'leaf',3.4); s.edge(q)
+    elif n=='mold':
+        q=s.rect(3,4,18,6); s.put(q,'steel',np.where(s.Y==4,5.6,3.6)); s.edge(q); q=s.rect(3,15,18,6); s.put(q,'steel',np.where(s.Y==15,5,3)); s.edge(q); q=s.rect(6,10,12,5); s.put(q,'slate',1.4); s.edge(q); s.flat(s.rect(7,11,10,1),R['slate'][3]); s.flat(s.rect(11,1,2,3),R['gold'][4])
+    elif n=='gift':
+        q=s.rect(3,9,18,12); s.put(q,'red',4.4-(s.X-3)*.1); s.edge(q); q=s.rect(2,6,20,4); s.put(q,'red',np.where(s.Y==6,5.4,4)); s.edge(q); s.put(s.rect(10,6,4,15),'gold',5)
+        for sg in (-1,1): q=s.ell(11.5+sg*4,4,3.6,2.4); s.put(q,'gold',4.6); s.edge(q)
+        q=s.rect(10,3,4,3); s.put(q,'gold',5.4)
     elif n=='beam':
         p=s.poly([(3,4),(9,4),(20,17),(16,21)]); s.put(p,'violet',3.6-(s.X-s.Y)*.06); s.edge(p); q=s.rect(2,2,8,6); s.put(q,'steel',4.4-(s.X-2)*.25); s.edge(q)
         q=s.ell(16.5,19,6,3.4); s.put(q,'gold',4.6-(s.X-11)*.2); s.edge(q); s.px(16,17,(255,255,255))
@@ -327,7 +372,7 @@ def icon(n):
     elif n=='check':
         q=s.line([(5,12),(10,17),(19,6)],4); s.put(q,'gold',5); s.edge(q)
     return s
-ICONS=['bin','tsw','gdw','heat','needle','fuse','sd','cup','mtl','target','drop','disc','ip','anl','dfc','dfp','dfa','beam','rtp','layer','etd','etw','circ','plasma','ash','resist','latent','pat','prdrop','mask','clean','oxd','oxw','bridge','o2','steam','quartz','poly','ingot','wafer','coin','leaf','boat','box','hammer','gear','book','heart','lock','check']
+ICONS=['chp','wbd','fbd','pkg','fin','blade','bondw','bondf','mold','gift','bin','tsw','gdw','heat','needle','fuse','sd','cup','mtl','target','drop','disc','ip','anl','dfc','dfp','dfa','beam','rtp','layer','etd','etw','circ','plasma','ash','resist','latent','pat','prdrop','mask','clean','oxd','oxw','bridge','o2','steam','quartz','poly','ingot','wafer','coin','leaf','boat','box','hammer','gear','book','heart','lock','check']
 if __name__=='__main__':
     sh=Image.new("RGBA",(320,440),(112,178,74,255))
     for j,k in enumerate(K):

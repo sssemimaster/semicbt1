@@ -61,8 +61,10 @@ b,em,small,i,h2{font-weight:400;font-style:normal}
 .rec b{color:#d07c2c;padding:0 2u}.rec .sub{margin-left:4u}
 .half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5u}.half .card:nth-child(2){margin-top:2u}.half .row{gap:2u;line-height:14u}.half .b{width:100%;margin-top:3u}
 #ie,#lt,#tc,#al,#sdc,#plc{width:72u;height:40u;flex:none;border:1u solid #2b1a24}
-#bnc{width:72u;height:40u;flex:none;border:1u solid #2b1a24;image-rendering:pixelated}
+#swc,#mvc,#bdc,#bnc{width:72u;height:40u;flex:none;border:1u solid #2b1a24;image-rendering:pixelated}
 #wmc{width:96u;height:60u;flex:none;border:1u solid #2b1a24;image-rendering:pixelated}
+.spd{position:relative;height:6u;margin-top:2u;background:#6a5058;border:1u solid #2b1a24}.spd i{display:block;height:100%;background:#8cf0a8}.spd u{position:absolute;top:-1u;bottom:-1u;width:1u;background:#fff3d8}
+.endg{display:grid;grid-template-columns:auto auto;gap:4u 1u;margin:6u -3u 0}.endg span{display:flex;align-items:center;gap:1u}.endg small{letter-spacing:-.3px;font-size:inherit;line-height:13u;color:#8a4e34}
 .fz{display:grid;grid-template-columns:repeat(7,22u);grid-auto-rows:20u;gap:2u;justify-content:center;margin:4u 0}
 .fz .h{border:1u solid #2b1a24;background:#d8c4a4;color:#5a3428;padding:0;font-size:9u;line-height:1}.fz .h.on{background:#f8cc5c}.fz .h:disabled{opacity:.55}
 .fz .c{border:1u solid #2b1a24;background:#4c6aa0}.fz .c.bad{background:#ff6a5a}.fz .c.cov{background:#e8b850}.fz .c.fix{background:#7ce08c}
@@ -138,7 +140,8 @@ const ITEM={
   ed:{n:'건식 식각 웨이퍼',i:'etd',v:104},ew:{n:'습식 식각 웨이퍼',i:'etw',v:92},k:{n:'식각 완료 웨이퍼',i:'circ',v:130},
   ip:{n:'이온주입 웨이퍼',i:'ip',v:165},an:{n:'열처리 웨이퍼',i:'anl',v:200},dc:{n:'CVD 막 웨이퍼',i:'dfc',v:252},dp:{n:'PVD 막 웨이퍼',i:'dfp',v:240},da:{n:'ALD 막 웨이퍼',i:'dfa',v:285},
   sd:{n:'시드 웨이퍼',i:'sd',v:330},cu:{n:'구리 도금 웨이퍼',i:'cup',v:390},mt:{n:'배선 웨이퍼',i:'mtl',v:480},
-  bn:{n:'번인 웨이퍼',i:'bin',v:540},pt:{n:'검사 완료 웨이퍼',i:'tsw',v:610},gd:{n:'EDS 완료 웨이퍼',i:'gdw',v:750}};
+  bn:{n:'번인 웨이퍼',i:'bin',v:540},pt:{n:'검사 완료 웨이퍼',i:'tsw',v:610},gd:{n:'EDS 완료 웨이퍼',i:'gdw',v:750},
+  ch:{n:'낱개 칩',i:'chp',v:860},wb:{n:'와이어 본딩 칩',i:'wbd',v:980},fb:{n:'플립칩 본딩 칩',i:'fbd',v:1060},md:{n:'몰딩 패키지',i:'pkg',v:1210},fin:{n:'완성 반도체',i:'fin',v:1500}};
 const TH='https://semicarve.com/theory/';
 const B={
   quarry:{n:'규석 채석장',who:'bear',x:90,y:214,out:'q',per:[1,2,3],dur:6,cap:8,cost:0,build:4,up:25,
@@ -177,7 +180,14 @@ const B={
   probe:{n:'프로브 검사소',who:'meerkat',x:368,y:2606,in:['bn',[5,10,15]],out:'pt',per:[5,10,15],batch:1,dur:35,cap:2,cost:15000,build:170,up:3600,
     memo:'프로브 카드의 탐침을 칩의 패드에 대면 테스터가 전기 신호를 보내 양품과 불량을 가린다. 결과는 칩 위치별로 웨이퍼 맵에 남는다. 예전에는 불량 칩에 잉크를 찍어 표시했다.',th:'th-cc0d3a71',tt:'EDS 테스트 흐름'},
   repair:{n:'리페어 공방',who:'monkey',x:130,y:2744,in:['pt',[5,10,15]],out:'gd',per:[5,10,15],batch:1,dur:40,cap:2,cost:17000,build:180,up:4000,
-    memo:'메모리 칩에는 여분의 행과 열이 미리 들어 있다. 불량 셀이 있는 줄의 주소를 여분 줄로 돌리고 퓨즈에 기록한 뒤 다시 검사한다. 고쳐 쓰는 칩이 늘수록 수율이 올라간다.',th:'th-9f7d13d4',tt:'리페어와 리던던시'}};
+    memo:'메모리 칩에는 여분의 행과 열이 미리 들어 있다. 불량 셀이 있는 줄의 주소를 여분 줄로 돌리고 퓨즈에 기록한 뒤 다시 검사한다. 고쳐 쓰는 칩이 늘수록 수율이 올라간다.',th:'th-9f7d13d4',tt:'리페어와 리던던시'},
+  saw:{n:'다이싱소',who:'mouse',x:336,y:2986,in:['gd',[5,10,15]],out:'ch',per:[5,10,15],batch:1,dur:36,cap:2,cost:20000,build:200,up:4600,
+    memo:'먼저 웨이퍼 뒷면을 갈아 얇게 만든다(백그라인딩). 775 µm이던 두께가 보통 수십~수백 µm로 줄어든다. 그다음 다이아몬드 날이나 레이저로 칩 사이의 절단선을 따라 잘라 칩을 하나씩 나눈다(다이싱).',th:'th-06f971c7',tt:'웨이퍼 백그라인딩과 다이싱'},
+  bond:{n:'본딩소',who:'kitty',x:120,y:3008,in:['ch',[5,10,15]],per:[5,10,15],batch:1,cap:2,cost:23000,build:210,up:5200},
+  mold:{n:'몰딩소',who:'pig',x:140,y:3172,inName:'본딩 칩',in:[['wb','fb'],[5,10,15]],out:'md',per:[5,10,15],batch:1,dur:42,cap:2,cost:26000,build:220,up:5800,
+    memo:'칩과 연결부를 에폭시 수지(EMC)로 감싸 굳힌다. 충격과 습기를 막고 단단한 모양을 만든다. 수지는 열을 받으면 묽어졌다가 굳으면서 다시 걸쭉해지므로, 가장 묽은 짧은 시간 안에 틀을 채워야 한다.',th:'th-dfd15a32',tt:'몰딩 공정'},
+  final:{n:'출하 검사소',who:'puppy',x:352,y:3178,in:['md',[5,10,15]],out:'fin',per:[5,10,15],batch:1,dur:36,cap:2,cost:30000,build:240,up:6600,
+    memo:'완성된 패키지를 하나씩 전기로 다시 검사한다(파이널 테스트). 불량을 걸러 내고, 통과한 제품은 속도 같은 성능에 따라 등급을 나눈다. 검사를 마친 반도체는 포장해 내보낸다.',th:'th-e1657ca9',tt:'패키지 종류와 구조'}};
 
 /* 노광탑 증축에 따른 광원. 파장이 짧아지는 실제 순서 */
 const WL=[['i-line',365],['KrF',248],['ArF',193]],PMUL=[1,1.4,1.9],WCOL=[['#c89cff','#7a4ee0'],['#a894ff','#5a48e0'],['#9cc0ff','#3c64e0']];
@@ -201,11 +211,15 @@ const DP={dc:{n:'CVD',s:'기체 반응',dur:35,ic:'dfc',th:'th-a749ea08',tt:'CVD
     memo:'아르곤 이온으로 타깃을 때려 튀어나온 원자를 쌓는다(스퍼터링). 주로 금속 막에 쓴다. 원자가 곧게 날아와 홈의 옆면과 바닥이 얇다.'},
   da:{n:'ALD',s:'한 층씩',dur:60,ic:'dfa',th:'th-f360b13a',tt:'ALD 공정',
     memo:'두 기체를 번갈아 넣어 한 겹씩 쌓는다. 표면이 가득 차면 저절로 멈춰 깊은 홈도 같은 두께가 된다. 두께는 사이클 수로 정하며 느리다.'}};
+const BD={wb:{n:'와이어 본딩',s:'금속선 · 낮은 비용',dur:50,ic:'bondw',th:'th-d25be160',tt:'와이어 본딩',
+    memo:'칩을 기판에 붙인 뒤, 칩의 패드와 기판의 단자를 가는 금속선으로 하나씩 잇는다. 선 끝을 녹여 만든 공을 패드에 누르면서 열과 초음파를 주면 붙는다. 선의 지름은 보통 15~25 µm이다.'},
+  fb:{n:'플립칩',s:'범프 · 짧은 연결',dur:40,ic:'bondf',th:'th-d2cc8f76',tt:'플립칩 패키지',
+    memo:'칩을 뒤집어 작은 금속 돌기(범프)로 기판에 바로 붙인다. 녹은 솔더의 표면 장력이 칩을 제자리로 끌어당긴다. 연결이 짧아 빠른 칩에 유리하고, 틈은 수지(언더필)로 채워 열로 늘고 줄 때 범프가 끊어지지 않게 한다.'}};
 /* 방식을 고를 수 있는 건물 */
-const MODES={furnace:OX,etch:ET,depo:DP};
+const MODES={furnace:OX,etch:ET,depo:DP,bond:BD};
 /* 딜-그로브 모델의 곡선: 처음엔 시간에 비례, 두꺼워질수록 느려짐 */
 const oxT=(m,f)=>{const{nm:X,A:a}=OX[m],g=clamp((f-.08)/.85,0,1);return(-a+Math.sqrt(a*a+4*(X*X+a*X)*g))/2;};
-const ORDER=['quarry','refinery','tower','workshop','wash','furnace','coat','scan','dev','etch','ash','imp','anneal','depo','seed','plate','cmp','burn','probe','repair'],ICON={burn:'heat',probe:'needle',repair:'fuse',seed:'target',plate:'drop',cmp:'disc',imp:'beam',anneal:'rtp',depo:'layer',etch:'plasma',ash:'ash',coat:'prdrop',scan:'mask',dev:'pat',bridge:'bridge',wash:'clean',furnace:'oxw',quarry:'quartz',refinery:'poly',tower:'ingot',workshop:'wafer',warehouse:'box',dock:'boat',bear:'heart'};
+const ORDER=['quarry','refinery','tower','workshop','wash','furnace','coat','scan','dev','etch','ash','imp','anneal','depo','seed','plate','cmp','burn','probe','repair','saw','bond','mold','final'],ICON={saw:'blade',bond:'bondw',mold:'mold',final:'gift',burn:'heat',probe:'needle',repair:'fuse',seed:'target',plate:'drop',cmp:'disc',imp:'beam',anneal:'rtp',depo:'layer',etch:'plasma',ash:'ash',coat:'prdrop',scan:'mask',dev:'pat',bridge:'bridge',wash:'clean',furnace:'oxw',quarry:'quartz',refinery:'poly',tower:'ingot',workshop:'wafer',warehouse:'box',dock:'boat',bear:'heart'};
 const BR={x:256,y:536,cost:300,build:20};
 const WH={n:'창고',x:110,y:512,up:50},DOCK={x:184,y:566},MAXLV=10;
 const UPT=[0,15,60,240,720,1800,3600,2*HOUR,4*HOUR,8*HOUR];
@@ -213,17 +227,17 @@ const DIA=[150,200,300],DMUL=[1,1.5,2.2];
 const tier=l=>l>=7?2:l>=4?1:0;
 const CH=[['웨이퍼 제조','실리콘 웨이퍼 만들기'],['산화 공정','표면에 산화막 기르기'],['포토 공정','빛으로 회로 무늬 옮기기'],['식각 공정','필요 없는 부분 깎아 내기'],['증착·이온주입 공정','얇은 막을 쌓고 불순물 넣기'],['금속 배선 공정','소자를 금속선으로 잇기'],['EDS 공정','칩의 전기적 특성 검사'],['패키징 공정','칩을 잘라 보호하고 연결하기']];
 const SHOPS=['달팽이 시계방','박쥐 천문대','귀뚜라미 라디오','두루미 전파사','두더지 광산','사슴 우체국','오리 등대','고양이 오락실'];
-const SAY={mole:['파는 건 자신 있음','옆으로는 안 파는 게 실력','플라즈마 빛은 눈 부셔도 끝까지 봄'],sheep:['털 한 올 안 떨어지게','얇아도 빈틈은 없게','막이 끊기면 처음부터'],turtle:['서두르면 빈틈이 생김','바닥부터 천천히','도금액 농도 확인 완료'],capybara:['따뜻하면 만사 느긋','뜨겁게 걸러야 나중에 탈이 없음','머리 위 귤은 장비에 안 올림'],meerkat:['바늘 끝을 늘 확인','두리번거리다 불량 발견','맵에 빨간 점 하나'],monkey:['여분 줄은 아껴 쓰기','퓨즈 끊는 손끝은 정확하게','고치고 나면 다시 검사'],koala:['반짝일 때까지 살살','너무 갈면 오목해짐','졸려도 신호는 안 놓침'],woodpecker:['나무 대신 실리콘을 콕콕','깊이는 힘 조절, 양은 세기','빗나가면 다시 겨눔'],panda:['따끈따끈, 하지만 짧게','오래 달구면 도펀트가 산책 감','제자리 찾는 걸 보면 뿌듯'],beaver:['한 겹씩 쌓는 건 자신 있음','입구부터 막히면 곤란','둑 쌓던 솜씨로 고르게'],penguin:['불 앞도 괜찮음','남은 감광막 없음 확인','태우고 나면 꼭 씻기'],bear:['돌이 유난히 반짝이는 날','곡괭이는 천천히, 정확하게','점심은 꿀빵'],fox:['불순물은 콧바람도 안 됨','온도 정상, 기분도 정상','꼬리는 방진복 안에 못 넣음'],rabbit:['서두르면 결정이 틀어짐','천천히 돌리고, 천천히 올리고','귀에 맞는 후드 구함'],squirrel:['거울인 줄 알고 머리 빗음','도토리보다 얇게 썰었음','오늘은 물레방아가 잘 돎'],raccoon:['씻는 건 자신 있음','먼지 한 톨까지 찾아냄','초순수는 마시는 물이 아님'],hedgehog:['가시는 후드 밖으로','색만 봐도 두께를 앎','불은 천천히 올리는 법'],hamster:['오늘 달린 거리 12 km','멈추면 두께가 달라짐','가장자리까지 고르게'],owl:['밤눈은 노란 불에도 밝음','숨 쉴 때도 흔들리지 않기','한 칸 옮기고, 찍고, 또 한 칸'],frog:['물 온도는 언제나 일정하게','헹굼까지 해야 끝','무늬가 떠오르는 순간이 좋음'],otter:['물살 좋음, 출항 준비 끝','젖으면 안 되는 짐은 처음','강 끝에 바다가 있음'],cat:['고르릉','…','야옹']};
+const SAY={mouse:['치즈도 칩도 반듯하게','얇을수록 살살 다루기','절단선 밖은 안 건드림'],kitty:['실은 엉키면 안 됨','공 만들고, 누르고, 당기고','초음파 소리가 기분 좋음'],pig:['초콜릿처럼 매끈하게','묽을 때가 기회','빈틈 하나 없이 채움'],puppy:['빠른 칩은 냄새부터 다름','하나씩 꼼꼼히 확인','배 뜨기 전에 포장 완료'],mole:['파는 건 자신 있음','옆으로는 안 파는 게 실력','플라즈마 빛은 눈 부셔도 끝까지 봄'],sheep:['털 한 올 안 떨어지게','얇아도 빈틈은 없게','막이 끊기면 처음부터'],turtle:['서두르면 빈틈이 생김','바닥부터 천천히','도금액 농도 확인 완료'],capybara:['따뜻하면 만사 느긋','뜨겁게 걸러야 나중에 탈이 없음','머리 위 귤은 장비에 안 올림'],meerkat:['바늘 끝을 늘 확인','두리번거리다 불량 발견','맵에 빨간 점 하나'],monkey:['여분 줄은 아껴 쓰기','퓨즈 끊는 손끝은 정확하게','고치고 나면 다시 검사'],koala:['반짝일 때까지 살살','너무 갈면 오목해짐','졸려도 신호는 안 놓침'],woodpecker:['나무 대신 실리콘을 콕콕','깊이는 힘 조절, 양은 세기','빗나가면 다시 겨눔'],panda:['따끈따끈, 하지만 짧게','오래 달구면 도펀트가 산책 감','제자리 찾는 걸 보면 뿌듯'],beaver:['한 겹씩 쌓는 건 자신 있음','입구부터 막히면 곤란','둑 쌓던 솜씨로 고르게'],penguin:['불 앞도 괜찮음','남은 감광막 없음 확인','태우고 나면 꼭 씻기'],bear:['돌이 유난히 반짝이는 날','곡괭이는 천천히, 정확하게','점심은 꿀빵'],fox:['불순물은 콧바람도 안 됨','온도 정상, 기분도 정상','꼬리는 방진복 안에 못 넣음'],rabbit:['서두르면 결정이 틀어짐','천천히 돌리고, 천천히 올리고','귀에 맞는 후드 구함'],squirrel:['거울인 줄 알고 머리 빗음','도토리보다 얇게 썰었음','오늘은 물레방아가 잘 돎'],raccoon:['씻는 건 자신 있음','먼지 한 톨까지 찾아냄','초순수는 마시는 물이 아님'],hedgehog:['가시는 후드 밖으로','색만 봐도 두께를 앎','불은 천천히 올리는 법'],hamster:['오늘 달린 거리 12 km','멈추면 두께가 달라짐','가장자리까지 고르게'],owl:['밤눈은 노란 불에도 밝음','숨 쉴 때도 흔들리지 않기','한 칸 옮기고, 찍고, 또 한 칸'],frog:['물 온도는 언제나 일정하게','헹굼까지 해야 끝','무늬가 떠오르는 순간이 좋음'],otter:['물살 좋음, 출항 준비 끝','젖으면 안 되는 짐은 처음','강 끝에 바다가 있음'],cat:['고르릉','…','야옹']};
 
 /* ---------- 저장 ---------- */
 const KEY='semicarve-forest-v1';
 const zero=()=>Object.fromEntries(Object.keys(ITEM).map(k=>[k,0]));
-const fresh=()=>({v:1,coin:30,xp:0,lv:1,inv:zero(),tot:zero(),b:{},wh:{lv:1,up:0},br:{lv:0,up:0},ord:[],oid:1,del:0,delw:0,delo:0,delm:0,delk:0,epd:0,delf:0,imh:0,adj:0,cpe:0,delmt:0,cln:0,rep:0,delg:0,aln:0,pet:0,qd:[],last:Date.now(),set:{mus:1,sfx:1,sky:0},seen:0});
+const fresh=()=>({v:1,coin:30,xp:0,lv:1,inv:zero(),tot:zero(),b:{},wh:{lv:1,up:0},br:{lv:0,up:0},ord:[],oid:1,del:0,delw:0,delo:0,delm:0,delk:0,epd:0,delf:0,imh:0,adj:0,cpe:0,delmt:0,cln:0,rep:0,delg:0,cut:0,mld:0,srt:0,delx:0,aln:0,pet:0,qd:[],last:Date.now(),set:{mus:1,sfx:1,sky:0},seen:0});
 let G=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){const f=fresh();G=Object.assign(fresh(),s);for(const k of['inv','tot','set','br'])G[k]=Object.assign(f[k],s[k]);
   // 1장만 있던 때의 저장은 할 일을 번호로 세었음
   if(!s.qd)G.qd=['quarry1','q6','pet','refinery1','p3','del1','tower1','g1','workshop1','w10','delw','quarry3','wh2','refinery3','del15','tower4','w200','workshop4','del60','quarry7','refinery7','tower7','w3000','workshop7','lv20'].slice(0,s.quest||0);delete G.quest;}}catch(e){}
-for(const k of ORDER)G.b[k]=Object.assign({lv:0,up:0,q:0,t:0,out:0,auto:0,haul:0,boost:0},k==='furnace'?{mode:'od'}:k==='etch'?{mode:'ed'}:k==='depo'?{mode:'dc'}:k==='scan'||k==='imp'||k==='plate'?{al:0}:k==='probe'?{al:0,jn:0}:k==='repair'?{al:0,pz:0,done:0,pick:[]}:{},G.b[k]);
+for(const k of ORDER)G.b[k]=Object.assign({lv:0,up:0,q:0,t:0,out:0,auto:0,haul:0,boost:0},k==='furnace'?{mode:'od'}:k==='etch'?{mode:'ed'}:k==='depo'?{mode:'dc'}:k==='bond'?{mode:'wb'}:k==='saw'?{al:0,cn:0}:k==='mold'?{al:0,ok:0}:k==='final'?{al:0,sq:0,sd:0}:k==='scan'||k==='imp'||k==='plate'?{al:0}:k==='probe'?{al:0,jn:0}:k==='repair'?{al:0,pz:0,done:0,pick:[]}:{},G.b[k]);
 /* 재료가 여러 가지면 많이 가진 쪽을 씀 */
 const inI=k=>{const a=B[k].in[0];return Array.isArray(a)?a.reduce((p,q)=>G.inv[q]>G.inv[p]?q:p):a;};
 const outOf=k=>MODES[k]?G.b[k].mode:B[k].out,inN=k=>{const n=B[k].in[1];return n.length?n[tier(G.b[k].lv)]:n;};
@@ -308,7 +322,7 @@ const bdur=k=>MODES[k]?MODES[k][G.b[k].mode].dur:B[k].dur,dur=k=>bdur(k)*Math.po
 const slots=k=>B[k].cap+Math.max(0,G.b[k].lv-1)*(k==='quarry'?3:1);
 const per=k=>B[k].per[tier(G.b[k].lv)];
 const upCost=(k,l)=>Math.round((k==='warehouse'?WH.up:B[k].up)*Math.pow(2.05,l-1)/5)*5;
-const val=i=>Math.round(ITEM[i].v*(i!=='q'&&i!=='p'?DMUL[tier(G.b.tower.lv)]:1)*(['r','x','m','ed','ew','k','ip','an','dc','dp','da','sd','cu','mt','bn','pt','gd'].includes(i)?PMUL[tier(G.b.scan.lv)]:1));
+const val=i=>Math.round(ITEM[i].v*(i!=='q'&&i!=='p'?DMUL[tier(G.b.tower.lv)]:1)*(['r','x','m','ed','ew','k','ip','an','dc','dp','da','sd','cu','mt','bn','pt','gd','ch','wb','fb','md','fin'].includes(i)?PMUL[tier(G.b.scan.lv)]:1));
 const need=l=>Math.round(30*Math.pow(l,1.7));
 const fmt=n=>Math.floor(n).toLocaleString('en-US');
 const tm=s=>{s=Math.max(0,Math.ceil(s));if(s<60)return T('{0}초',s);if(s<HOUR)return s%60?T('{0}분 {1}초',s/60|0,s%60):T('{0}분',s/60|0);const m=(s%HOUR)/60|0;return m?T('{0}시간 {1}분',s/HOUR|0,m):T('{0}시간',s/HOUR|0);};
@@ -324,7 +338,7 @@ function step(k,dt,now,log){
   else if(b.out<slots(k))b.t+=dt*sp;
   const d=dur(k);
   while(b.t>=d){
-    b.t-=d;if(k==='probe'){b.ok=b.al?0:dirtyAt(b);b.jn++;}if(k==='repair'&&b.done){b.done=0;b.pz++;b.pick=[];}if(b.al)b.al=0;if(k==='cmp'){b.ok=b.nok||0;b.nok=0;}b.out+=per(k);if(D.in)b.q--;else b.out=Math.min(b.out,slots(k));
+    b.t-=d;if(k==='probe'){b.ok=b.al?0:dirtyAt(b);b.jn++;}if(k==='repair'&&b.done){b.done=0;b.pz++;b.pick=[];}if(k==='saw')b.cn=0;if(k==='mold')b.ok=b.al;if(k==='final'){b.sq=0;b.sd++;}if(b.al)b.al=0;if(k==='cmp'){b.ok=b.nok||0;b.nok=0;}b.out+=per(k);if(D.in)b.q--;else b.out=Math.min(b.out,slots(k));
     if(log)log.made[outOf(k)]+=per(k);else onMade(k);
     if((D.in&&b.q<=0)||(!D.in&&b.out>=slots(k))){b.t=0;break;}
   }
@@ -360,13 +374,13 @@ function newOrder(must){
 }
 /* 납품이 할 일인데 맞는 주문이 없으면 하나를 바꿔 줌 */
 function guide(){
-  const q=quest(),want=!q?null:q.id==='delw'?['w']:q.id==='delo'?['ow','od']:q.id==='delm'?['m']:q.id==='delk'?['k']:q.id==='delf'?['dc','dp','da']:q.id==='delmt'?['mt']:q.id==='delg'?['gd']:null;if(!want||G.ord.some(o=>!o.at&&Object.keys(o.it).every(i=>want.includes(i))))return;
+  const q=quest(),want=!q?null:q.id==='delw'?['w']:q.id==='delo'?['ow','od']:q.id==='delm'?['m']:q.id==='delk'?['k']:q.id==='delf'?['dc','dp','da']:q.id==='delmt'?['mt']:q.id==='delg'?['gd']:q.id==='delx'?['fin']:null;if(!want||G.ord.some(o=>!o.at&&Object.keys(o.it).every(i=>want.includes(i))))return;
   const i=G.ord.findIndex(o=>!can(o));if(i>=0)G.ord[i]=newOrder(want.reduce((a,b)=>G.inv[b]>G.inv[a]?b:a));
 }
 /* 맞는 주문이 하나도 없으면 2분마다 하나를 바꿈 */
 let dry=0;
 function orders(){while(G.ord.length<3)G.ord.push(newOrder());guide();const now=Date.now();
-  if(G.ord.some(can))dry=now;else if(!dry||dry>now)dry=now;else if(now-dry>120e3){dry=now;const i=G.ord.reduce((a,o,j)=>!o.at&&(a<0||o.id<G.ord[a].id)?j:a,-1);if(i>=0){const have=['gd','pt','bn','mt','cu','sd','da','dc','dp','an','ip','k','ed','ew','m','ow','od','w','g','p','q'].filter(k=>G.inv[k]>=4);G.ord[i]=newOrder(have[Math.random()*Math.min(3,have.length)|0]);}}
+  if(G.ord.some(can))dry=now;else if(!dry||dry>now)dry=now;else if(now-dry>120e3){dry=now;const i=G.ord.reduce((a,o,j)=>!o.at&&(a<0||o.id<G.ord[a].id)?j:a,-1);if(i>=0){const have=['fin','md','fb','wb','ch','gd','pt','bn','mt','cu','sd','da','dc','dp','an','ip','k','ed','ew','m','ow','od','w','g','p','q'].filter(k=>G.inv[k]>=4);G.ord[i]=newOrder(have[Math.random()*Math.min(3,have.length)|0]);}}
   G.ord.forEach((o,i)=>{if(o.at&&now>=o.at)G.ord[i]=newOrder();});}
 const can=o=>!o.at&&Object.keys(o.it).every(i=>G.inv[i]>=o.it[i]);
 
@@ -383,8 +397,9 @@ const QS=[lvq('quarry',1,20),cnt('q6','규석 {0}개 모으기','quarry',6,()=>G
   lvq('imp',1,1500),cnt('i5','첫 이온 주입','imp',1,()=>G.tot.ip,1800),cnt('imh','주입 깊이 맞추기','imp',1,()=>G.imh,900),lvq('anneal',1,1500),cnt('a5','첫 열처리','anneal',1,()=>G.tot.an,2000),lvq('depo',1,1800),cnt('d5','첫 박막 증착','depo',1,()=>G.tot.dc+G.tot.dp+G.tot.da,2200),cnt('dm3','세 가지 방식으로 증착','depo',3,()=>(G.tot.dc>0)+(G.tot.dp>0)+(G.tot.da>0),1500),cnt('delf','증착 웨이퍼 납품','dock',1,()=>G.delf,2400),
   lvq('seed',1,2200),cnt('sd1','첫 배리어·시드 막','seed',1,()=>G.tot.sd,2600),lvq('plate',1,2400),cnt('cu1','첫 구리 도금','plate',1,()=>G.tot.cu,2800),cnt('adj','첨가제 농도 맞추기','plate',1,()=>G.adj,1200),lvq('cmp',1,2600),cnt('mt1','첫 배선 연마','cmp',1,()=>G.tot.mt,3000),cnt('cpe','연마 종점 잡기','cmp',1,()=>G.cpe,1400),cnt('delmt','배선 웨이퍼 납품','dock',1,()=>G.delmt,3600),
   lvq('burn',1,2800),cnt('bn1','첫 번인','burn',1,()=>G.tot.bn,3200),lvq('probe',1,3000),cnt('pt1','첫 전기 검사','probe',1,()=>G.tot.pt,3400),cnt('cln','더러워진 탐침 닦기','probe',1,()=>G.cln,1600),lvq('repair',1,3200),cnt('gd1','첫 리페어','repair',1,()=>G.tot.gd,3800),cnt('rep','여분 줄로 불량 셀 덮기','repair',1,()=>G.rep,2000),cnt('delg','EDS 완료 웨이퍼 납품','dock',1,()=>G.delg,4800),
+  lvq('saw',1,5000),cnt('ch1','첫 칩 자르기','saw',1,()=>G.tot.ch,5200),cnt('cut','절단선 맞춰 자르기','saw',1,()=>G.cut,2400),lvq('bond',1,5400),cnt('bd1','첫 본딩','bond',1,()=>G.tot.wb+G.tot.fb,5600),lvq('mold',1,5800),cnt('md1','첫 몰딩','mold',1,()=>G.tot.md,6000),cnt('mld','가장 묽을 때 수지 채우기','mold',1,()=>G.mld,2600),lvq('final',1,6400),cnt('fn1','첫 완성 반도체','final',1,()=>G.tot.fin,7000),cnt('srt','속도별로 등급 나누기','final',1,()=>G.srt,3000),cnt('delx','완성 반도체 납품','dock',1,()=>G.delx,15000),cnt('bd2','와이어 본딩·플립칩 모두 해 보기','bond',2,()=>(G.tot.wb>0)+(G.tot.fb>0),4000),
   lvq('quarry',3,80),cnt('wh2','창고 Lv {0}','warehouse',2,()=>G.wh.lv,80),lvq('refinery',3,150),cnt('del15','납품 {0}회','dock',15,()=>G.del,300),
-  lvq('tower',4,600),cnt('w200','웨이퍼 {0}장 가공','workshop',200,()=>G.tot.w,800),lvq('workshop',4,900),lvq('wash',4,1200),lvq('furnace',4,1800),lvq('coat',4,2000),lvq('scan',4,3000),lvq('dev',4,2500),lvq('etch',4,3500),lvq('ash',4,3200),lvq('imp',4,4500),lvq('anneal',4,4000),lvq('depo',4,5000),lvq('seed',4,5500),lvq('plate',4,6000),lvq('cmp',4,6500),lvq('burn',4,7000),lvq('probe',4,7500),lvq('repair',4,8000),cnt('m300','패턴 웨이퍼 {0}장','dev',300,()=>G.tot.m,5000),cnt('ox300','산화 웨이퍼 {0}장','furnace',300,()=>G.tot.od+G.tot.ow,2500),cnt('del60','납품 {0}회','dock',60,()=>G.del,1500),
+  lvq('tower',4,600),cnt('w200','웨이퍼 {0}장 가공','workshop',200,()=>G.tot.w,800),lvq('workshop',4,900),lvq('wash',4,1200),lvq('furnace',4,1800),lvq('coat',4,2000),lvq('scan',4,3000),lvq('dev',4,2500),lvq('etch',4,3500),lvq('ash',4,3200),lvq('imp',4,4500),lvq('anneal',4,4000),lvq('depo',4,5000),lvq('seed',4,5500),lvq('plate',4,6000),lvq('cmp',4,6500),lvq('burn',4,7000),lvq('probe',4,7500),lvq('repair',4,8000),lvq('saw',4,9000),lvq('bond',4,9500),lvq('mold',4,10000),lvq('final',4,11000),cnt('m300','패턴 웨이퍼 {0}장','dev',300,()=>G.tot.m,5000),cnt('ox300','산화 웨이퍼 {0}장','furnace',300,()=>G.tot.od+G.tot.ow,2500),cnt('del60','납품 {0}회','dock',60,()=>G.del,1500),
   lvq('quarry',7,2000),lvq('refinery',7,3000),lvq('tower',7,6000),cnt('w3000','웨이퍼 {0}장 가공','workshop',3000,()=>G.tot.w,9000),lvq('workshop',7,9000),lvq('wash',7,10000),lvq('furnace',7,14000),lvq('scan',7,20000),cnt('lv20','마을 Lv {0}','dock',20,()=>G.lv,15000)];
 const quest=()=>QS.find(q=>!G.qd.includes(q.id));
 
@@ -414,7 +429,7 @@ const flip=(n,x,y)=>{const s=SP[n];c.save();c.translate(x,0);c.scale(-1,1);c.dra
 const abgr=(r,g,b)=>(255<<24|b<<16|g<<8|r)>>>0;
 const WP=[[34,88,164],[42,112,190],[54,140,210],[78,170,226],[118,200,238],[172,226,248],[232,248,252]].map(a=>abgr(...a));
 /* 구역별 물: 강, 협곡 개울, 호수, 온천 */
-const WPZ=[WP,...[[[28,92,140],[36,118,168],[52,146,188],[84,178,206],[128,208,222],[184,232,238],[236,250,250]],[[20,96,132],[28,120,150],[42,146,166],[70,174,184],[112,204,204],[170,230,226],[232,250,246]],[[92,186,178],[112,202,190],[134,216,202],[158,228,214],[184,238,226],[212,246,238],[244,254,250]]].map(z=>z.map(a=>abgr(...a)))];
+const WPZ=[WP,...[[[28,92,140],[36,118,168],[52,146,188],[84,178,206],[128,208,222],[184,232,238],[236,250,250]],[[20,96,132],[28,120,150],[42,146,166],[70,174,184],[112,204,204],[170,230,226],[232,250,246]],[[92,186,178],[112,202,190],[134,216,202],[158,228,214],[184,238,226],[212,246,238],[244,254,250]],[[24,112,168],[30,134,186],[44,160,200],[76,190,212],[122,216,224],[186,238,236],[246,254,252]]].map(z=>z.map(a=>abgr(...a)))];
 const NT=new Float32Array(4096);{let s=7;for(let i=0;i<4096;i++){s=(s*16807)%2147483647;NT[i]=s/2147483647;}}
 function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y);let fx=x-xi,fy=y-yi;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);const a=(xi&63),b=((xi+1)&63),p=(yi&63)<<6,q=((yi+1)&63)<<6;const u=NT[p+a]+(NT[p+b]-NT[p+a])*fx,v=NT[q+a]+(NT[q+b]-NT[q+a])*fx;return u+(v-u)*fy;}
 let wc,wx,wim,w32,wIdx,wS,wN,wD,wZ,rowAt,fc,fx2,fim,f32,FALL,pc,px2,pim,p32,PMASK;
@@ -429,8 +444,8 @@ function initWater(){
   for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){const i=y*W+x;if(!solid[i])continue;let d=dist[i];if(x<W-1)d=Math.min(d,dist[i+1]+1);if(y<H-1)d=Math.min(d,dist[i+W]+1);dist[i]=d;}
   const R=WD.riv,arc=[0];for(let i=1;i<R.length;i++)arc.push(arc[i-1]+Math.hypot(R[i][0]-R[i-1][0],R[i][1]-R[i-1][1]));
   const id=[],ss=[],nn=[],zz=[];rowAt=new Int32Array(H+1);
-  for(let y=0;y<H;y++){rowAt[y]=id.length;for(let x=0;x<W;x++){const i=y*W+x;if(!wat[i])continue;id.push(i);const z=y<900?0:y<1660?1:y<2370?2:3;zz.push(z);
-    if(z){ss.push(z===1?-x*.9+y*.5:x*.8+y*.35);nn.push(z===1?y+x*.4:y*1.5);continue;}
+  for(let y=0;y<H;y++){rowAt[y]=id.length;for(let x=0;x<W;x++){const i=y*W+x;if(!wat[i])continue;id.push(i);const z=y<900?0:y<1660?1:y<2370?2:y<2900?3:4;zz.push(z);
+    if(z){ss.push(z===1?-x*.9+y*.5:z===4?-y*1.5:x*.8+y*.35);nn.push(z===1?y+x*.4:z===4?x*.5:y*1.5);continue;}
     if(y<104){ss.push(y);nn.push(x-392);continue;}
     let b=1e9,k=0;for(let j=0;j<R.length;j++){const d=(R[j][0]-x)**2+(R[j][1]-y)**2;if(d<b){b=d;k=j;}}
     const a=R[Math.max(0,k-1)],q=R[Math.min(R.length-1,k+1)];let tx=q[0]-a[0],ty=q[1]-a[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;
@@ -449,7 +464,7 @@ function water(t){
   const q=Math.floor(t*10);if(q===wT)return;wT=q;t=q/10;
   const y0=Math.max(0,Math.floor(cam.y)-2),y1=Math.min(H,y0+vh+4),e=rowAt[y1];
   for(let k=rowAt[y0];k<e;k++){
-    const d=wD[k],s=wS[k],n=wN[k],z=wZ[k],sp=z?[0,14,2.4,1.2][z]:k<rowAt[104]?22:9;
+    const d=wD[k],s=wS[k],n=wN[k],z=wZ[k],sp=z?[0,14,2.4,1.2,4.5][z]:k<rowAt[104]?22:9;
     const a=vn((s-t*sp)*.075,n*.17+3),b=vn((s-t*sp*1.35)*.1+9,n*.42);
     let l=d<3?3:d<6?2:d<13?1:0;if(a>.64)l++;if(a<.25&&l)l--;
     if(b>.485&&b<.53&&a>.36)l=l<3?l+2:5;
@@ -480,7 +495,7 @@ function initLight(){
   for(let y=0;y<128;y++)for(let x=0;x<128;x++){const d=Math.hypot(x-63.5,y-63.5)/64;let v=Math.max(0,1-d);v=v*(.55+.45*v);v=Math.floor(v*7+((x+y)&1)*.5)/7;const i=(y*128+x)*4;im.data[i]=255;im.data[i+1]=196;im.data[i+2]=118;im.data[i+3]=v*255;}
   g.putImageData(im,0,0);
 }
-const LIT={burn:[[0,-66,40],[0,-10,34],[-70,-14,18]],probe:[[0,-44,60],[0,-86,28]],repair:[[0,-88,40],[2,-126,18]],seed:[[0,-28,38],[0,-106,22]],plate:[[0,-24,50],[0,-52,34]],cmp:[[-28,-46,34],[16,-34,40]],imp:[[74,-30,34],[-73,-26,30]],anneal:[[0,-22,36],[0,-48,36],[-56,-10,20]],depo:[[0,-28,36],[0,-72,30],[0,-100,22]],etch:[[0,-34,46],[-58,-34,18],[58,-34,18],[-12,-100,18]],ash:[[0,-26,38],[-20,-70,20],[20,-70,20]],coat:[[10,-23,48],[0,-65,24]],dev:[[-10,-23,48],[-10,-76,18]],scan:[[0,-61,64],[0,-123,30]],wash:[[23,97,26],[58,97,26],[40,104,20],[108,98,38]],furnace:[[74,100,54],[74,150,24]],quarry:[[64,69,26],[87,69,26]],refinery:[[28,104,30],[79,104,30],[54,82,18],[111,105,34]],tower:[[41,137,24],[78,137,24],[60,108,46]],workshop:[[41,97,28],[86,97,28],[63,106,20]],warehouse:[[24,68,24],[83,68,24]]};
+const LIT={saw:[[0,-28,38],[49,-60,18]],bond:[[0,-28,38],[-37,-26,16],[37,-26,16]],mold:[[0,-28,38],[-37,-24,16],[37,-24,16]],final:[[0,-28,38],[0,-86,26]],burn:[[0,-66,40],[0,-10,34],[-70,-14,18]],probe:[[0,-44,60],[0,-86,28]],repair:[[0,-88,40],[2,-126,18]],seed:[[0,-28,38],[0,-106,22]],plate:[[0,-24,50],[0,-52,34]],cmp:[[-28,-46,34],[16,-34,40]],imp:[[74,-30,34],[-73,-26,30]],anneal:[[0,-22,36],[0,-48,36],[-56,-10,20]],depo:[[0,-28,36],[0,-72,30],[0,-100,22]],etch:[[0,-34,46],[-58,-34,18],[58,-34,18],[-12,-100,18]],ash:[[0,-26,38],[-20,-70,20],[20,-70,20]],coat:[[10,-23,48],[0,-65,24]],dev:[[-10,-23,48],[-10,-76,18]],scan:[[0,-61,64],[0,-123,30]],wash:[[23,97,26],[58,97,26],[40,104,20],[108,98,38]],furnace:[[74,100,54],[74,150,24]],quarry:[[64,69,26],[87,69,26]],refinery:[[28,104,30],[79,104,30],[54,82,18],[111,105,34]],tower:[[41,137,24],[78,137,24],[60,108,46]],workshop:[[41,97,28],[86,97,28],[63,106,20]],warehouse:[[24,68,24],[83,68,24]]};
 
 /* ---------- 입자 ---------- */
 let P=[];
@@ -498,14 +513,14 @@ let bub;
 function initBubble(){bub=mk(32,36);const g=bub.getContext('2d');const f=(col,o)=>{g.fillStyle=col;g.fillRect(4-o,1-o+1,24+o*2,28+o*2-1);g.fillRect(2-o,4-o,28+o*2,22+o*2);g.fillRect(3-o,3-o,26+o*2,24+o*2);};f('#2c1e2e',1);f('#fffaf0',0);g.fillStyle='#e8d8c0';g.fillRect(4,27,24,2);g.fillStyle='#2c1e2e';for(let i=0;i<6;i++)g.fillRect(11+i,30+i-1,10-i*2,1);g.fillStyle='#fffaf0';for(let i=0;i<4;i++)g.fillRect(13+i,28+i,6-i*2,1);}
 
 /* ---------- 직원 ---------- */
-const N={Q:[96,224],QP:[180,247],J1:[236,250],R:[296,260],PT:[236,298],PL:[182,350],PR:[290,350],PB:[236,396],M:[170,394],TW:[104,396],J2:[247,440],WS:[324,472],J3:[250,484],JB:[192,508],WH:[122,522],D:[182,542],BR:[254,520],BS:[256,640],S1:[256,722],WA:[362,730],S2:[248,756],FU:[124,797],P1:[238,876],P2:[198,1004],CO:[108,1016],P3:[214,1062],P4:[250,1122],HL:[330,1140],SC:[333,1082],P5:[257,1186],DV:[130,1196],C1:[258,1234],C2:[258,1344],EC:[120,1354],C3:[256,1402],C4:[256,1478],C5:[266,1574],AS:[352,1582],D1:[258,1662],D2:[248,1716],IM:[130,1732],D3:[244,1756],D4:[300,1784],AN:[370,1788],D5:[240,1922],DE:[150,1932],L1:[241,1968],L2:[241,2040],L3:[241,2130],LS:[178,2131],MS:[112,2148],L4:[241,2160],MP:[352,2176],L5:[241,2300],L6:[240,2324],MC:[150,2334],T1:[248,2380],T2:[240,2440],T3:[229,2514],EB:[122,2522],T4:[241,2588],T5:[300,2624],EP:[366,2624],T6:[264,2642],T7:[290,2676],T8:[250,2734],ER:[132,2762],ST:[234,190],UP:[233,66]};
-const ED='Q-QP QP-J1 J1-R J1-PT PT-PL PT-PR PL-PB PR-PB PL-M PB-M M-TW PB-J2 J2-WS J2-J3 J3-JB JB-WH JB-D J3-BR BR-BS BS-S1 S1-WA S1-S2 S2-FU S2-P1 P1-P2 P2-CO P2-P3 P3-P4 P4-HL HL-SC P4-P5 P5-DV P5-C1 C1-C2 C2-EC C2-C3 C3-C4 C4-C5 C5-AS C5-D1 D1-D2 D2-IM D2-D3 D3-D4 D4-AN D3-D5 D5-DE D5-L1 L1-L2 L2-L3 L3-LS LS-MS L3-L4 L4-MP L4-L5 L5-L6 L6-MC L6-T1 T1-T2 T2-T3 T3-EB T3-T4 T4-T5 T5-EP T4-T6 T6-T7 T7-T8 T8-ER J1-ST ST-UP'.split(' ').map(e=>e.split('-'));
+const N={Q:[96,224],QP:[180,247],J1:[236,250],R:[296,260],PT:[236,298],PL:[182,350],PR:[290,350],PB:[236,396],M:[170,394],TW:[104,396],J2:[247,440],WS:[324,472],J3:[250,484],JB:[192,508],WH:[122,522],D:[182,542],BR:[254,520],BS:[256,640],S1:[256,722],WA:[362,730],S2:[248,756],FU:[124,797],P1:[238,876],P2:[198,1004],CO:[108,1016],P3:[214,1062],P4:[250,1122],HL:[330,1140],SC:[333,1082],P5:[257,1186],DV:[130,1196],C1:[258,1234],C2:[258,1344],EC:[120,1354],C3:[256,1402],C4:[256,1478],C5:[266,1574],AS:[352,1582],D1:[258,1662],D2:[248,1716],IM:[130,1732],D3:[244,1756],D4:[300,1784],AN:[370,1788],D5:[240,1922],DE:[150,1932],L1:[241,1968],L2:[241,2040],L3:[241,2130],LS:[178,2131],MS:[112,2148],L4:[241,2160],MP:[352,2176],L5:[241,2300],L6:[240,2324],MC:[150,2334],T1:[248,2380],T2:[240,2440],T3:[229,2514],EB:[122,2522],T4:[241,2588],T5:[300,2624],EP:[366,2624],T6:[264,2642],T7:[290,2676],T8:[250,2734],K1:[350,2714],K2:[410,2713],K3:[436,2770],K4:[430,2850],K5:[422,3000],KS:[332,3006],K6:[240,3022],KB:[120,3026],K7:[236,3120],K8:[236,3194],KM:[140,3190],KF:[352,3196],K9:[275,3236],KP:[275,3326],ER:[132,2762],ST:[234,190],UP:[233,66]};
+const ED='Q-QP QP-J1 J1-R J1-PT PT-PL PT-PR PL-PB PR-PB PL-M PB-M M-TW PB-J2 J2-WS J2-J3 J3-JB JB-WH JB-D J3-BR BR-BS BS-S1 S1-WA S1-S2 S2-FU S2-P1 P1-P2 P2-CO P2-P3 P3-P4 P4-HL HL-SC P4-P5 P5-DV P5-C1 C1-C2 C2-EC C2-C3 C3-C4 C4-C5 C5-AS C5-D1 D1-D2 D2-IM D2-D3 D3-D4 D4-AN D3-D5 D5-DE D5-L1 L1-L2 L2-L3 L3-LS LS-MS L3-L4 L4-MP L4-L5 L5-L6 L6-MC L6-T1 T1-T2 T2-T3 T3-EB T3-T4 T4-T5 T5-EP T4-T6 T6-T7 T7-T8 T8-ER T7-K1 K1-K2 K2-K3 K3-K4 K4-K5 K5-KS KS-K6 K6-KB K6-K7 K7-K8 K8-KM K8-KF K8-K9 K9-KP J1-ST ST-UP'.split(' ').map(e=>e.split('-'));
 const NB={};for(const[a,b]of ED){(NB[a]=NB[a]||[]).push(b);(NB[b]=NB[b]||[]).push(a);}
 function route(a,b){const pr={[a]:null},q=[a];while(q.length){const u=q.shift();if(u===b)break;for(const v of NB[u])if(!(v in pr)){pr[v]=u;q.push(v);}}const r=[];let u=b;while(u){r.unshift(u);u=pr[u];}return r;}
-const HOME={quarry:'Q',refinery:'R',tower:'TW',workshop:'WS',wash:'WA',furnace:'FU',coat:'CO',scan:'SC',dev:'DV',etch:'EC',ash:'AS',imp:'IM',anneal:'AN',depo:'DE',seed:'MS',plate:'MP',cmp:'MC',burn:'EB',probe:'EP',repair:'ER'};
+const HOME={quarry:'Q',refinery:'R',tower:'TW',workshop:'WS',wash:'WA',furnace:'FU',coat:'CO',scan:'SC',dev:'DV',etch:'EC',ash:'AS',imp:'IM',anneal:'AN',depo:'DE',seed:'MS',plate:'MP',cmp:'MC',burn:'EB',probe:'EP',repair:'ER',saw:'KS',bond:'KB',mold:'KM',final:'KF'};
 const A=[];
 function hire(k,who,node){if(A.some(a=>a.who===who))return;const[x,y]=N[node];A.push({who,b:k,home:node,at:node,x,y,dir:'d',f:0,ft:0,path:[],wait:1+Math.random()*3,carry:0,hop:0,say:null,off:(Math.random()-.5)*6});}
-const ROAM={};for(const[ks,ns]of[[['coat','scan','dev'],['CO','P2','P4','SC','DV']],[['etch','ash'],['EC','C2','C3','C4','AS']],[['imp','anneal','depo'],['IM','D2','D3','AN','DE']],[['seed','plate','cmp'],['LS','L3','L4','MP','MC','L5']],[['burn','probe','repair'],['EB','T2','T4','EP','T7','ER']]])for(const k of ks)ROAM[k]=ns;
+const ROAM={};for(const[ks,ns]of[[['coat','scan','dev'],['CO','P2','P4','SC','DV']],[['etch','ash'],['EC','C2','C3','C4','AS']],[['imp','anneal','depo'],['IM','D2','D3','AN','DE']],[['seed','plate','cmp'],['LS','L3','L4','MP','MC','L5']],[['burn','probe','repair'],['EB','T2','T4','EP','T7','ER']],[['saw','bond','mold','final'],['KS','KB','K6','KM','KF','KP','K7']]])for(const k of ks)ROAM[k]=ns;
 function goTo(a,n){a.path=route(a.at,n).slice(1);}
 function walk(a,dt){
   if(a.hop>0){a.hop-=dt;return;}
@@ -543,7 +558,7 @@ function initScene(){
   for(const k of ORDER)if(G.b[k].lv)hire(k,B[k].who,HOME[k]);hire('dock','otter','D');
 }
 const vis=(x,y,w,h)=>x+w>cam.x&&x-w<cam.x+vw&&y>cam.y-4&&y-h<cam.y+vh;
-const SHW={etch:[0,0],plate:[0,0],anneal:[0,0],dev:[-52,136],ash:[-48,104],imp:[-100,208],depo:[-46,100],seed:[-46,98],cmp:[-70,156],burn:[-56,122],probe:[-70,146],repair:[-34,72]};
+const SHW={saw:[-56,124],bond:[-44,98],mold:[-48,106],final:[-48,106],etch:[0,0],plate:[0,0],anneal:[0,0],dev:[-52,136],ash:[-48,104],imp:[-100,208],depo:[-46,100],seed:[-46,98],cmp:[-70,156],burn:[-56,122],probe:[-70,146],repair:[-34,72]};
 function bspr(k){const b=G.b[k];return b.lv?k+(tier(b.lv)+1):b.up?'site':'lot';}
 function drawB(k,t){
   const D=B[k],b=G.b[k],n=bspr(k),x=D.x,y=D.y;
@@ -568,6 +583,10 @@ function drawB(k,t){
   if(k==='burn')burnIn(x,y-43,b,t,on);
   if(k==='probe')probeIn(x,y,b,t,on);
   if(k==='repair')repairIn(x,y-66,b,t,on);
+  if(k==='saw')sawIn(x,y,b,t,on);
+  if(k==='bond')bondIn(x,y,b,t,on);
+  if(k==='mold')moldIn(x,y,b,t,on);
+  if(k==='final')finalIn(x,y,b,t,on);
   if(k==='furnace')furnaceIn(x,y,b,t,on);
   if(k==='workshop')spr('wheel'+(Math.floor(t*(on?9:4))%6),388,470);
   if(k==='quarry'){const q=(t*.35)%4;if(q<1.4){const cy=y-22+q*22;c.save();c.beginPath();c.rect(x-20,y-26,40,60);c.clip();spr('cart',x,Math.round(cy));c.restore();}else spr('cart',x,y+9);}
@@ -763,6 +782,51 @@ function repairIn(x,y,b,t,on){
   if(on&&(t*1.6)%1>.4){R(hx,wy+7,1,8,'#ff6060');R(hx-1,wy+15,3,1,'#ffffff');if((t*9)%1<.5){R(hx-3,wy+14,1,1,'#ffe080');R(hx+3,wy+13,1,1,'#ffe080');}}
   R(wx+2,wy+6,2,16,'rgba(255,255,255,.3)');
 }
+/* 다이싱 창: 앞부분은 뒷면을 가는 숫돌, 뒷부분은 칩 사이를 지나는 절단날 */
+function sawIn(x,y,b,t,on){
+  const wx=x-26,wy=y-41,R=(a,c2,w,h,q)=>{c.fillStyle=q;c.fillRect(a,c2,w,h);},f=on?clamp(b.t/dur('saw'),0,1):b.out?1:0,gr=on&&f<.35;
+  R(wx,wy,52,26,'#22304c');R(x-22,wy+22,44,3,'#2c1e2e');R(x-21,wy+23,42,1,'#8ea4bc');
+  if(!on&&!b.out)return R(wx+2,wy+4,2,14,'rgba(255,255,255,.3)');
+  const h=gr?Math.round(6-f/.35*3):3;R(x-19,wy+22-h,38,h,'#5a88b8');R(x-19,wy+22-h,38,1,'#c8e4f4');
+  if(gr){const q=Math.round(Math.sin(t*2)*6);R(x-13+q,wy+8,26,22-h-8-2,'#8ea4bc');R(x-13+q,wy+8,26,2,'#dce8f0');for(let j=0;j<6;j++)R(x-12+q+((j*5+Math.floor(t*20))%25),wy+20-h,2,2,'#f0c050');if((t*9)%1<.5)R(x-16+q,wy+18-h,1,2,'#e8f4fc');}
+  else{const n=on?Math.floor((f-.35)/.65*7):7;for(let j=0;j<n&&j<7;j++)R(x-16+j*5,wy+19,1,3,'#22304c');
+    if(on){const bx=x-16+n*5,k=Math.floor(t*20)%2;disc(bx,wy+11,8,8,'#c8d6e2',0);disc(bx,wy+11,3,3,'#e0503c',0);for(let j=0;j<4;j++){const a=t*12+j*1.57;R(Math.round(bx+Math.cos(a)*6),Math.round(wy+11+Math.sin(a)*6),1,1,'#5c7090');}R(bx-4-k,wy+20,2,1,'#a8e0f8');R(bx+3+k,wy+19,2,1,'#a8e0f8');}}
+  R(wx+2,wy+4,2,14,'rgba(255,255,255,.3)');
+}
+/* 본딩 창: 와이어는 바늘이 오가며 고리를 만들고, 플립칩은 뒤집힌 칩이 내려앉음 */
+function bondIn(x,y,b,t,on){
+  const wx=x-26,wy=y-41,R=(a,c2,w,h,q)=>{c.fillStyle=q;c.fillRect(a,c2,w,h);},f=on?clamp(b.t/dur('bond'),0,1):b.out?1:0,wb=b.mode==='wb';
+  R(wx,wy,52,26,'#3a2a48');R(x-22,wy+20,44,4,'#2c1e2e');R(x-21,wy+21,42,2,'#4c9458');
+  if(on||b.out>0){
+    if(wb){R(x-8,wy+16,16,4,'#5a88b8');R(x-8,wy+16,16,1,'#c8e4f4');const N=6,n=Math.floor(f*N);
+      const wire=(i,k)=>{const s=i%2?1:-1,x0=x+s*(3+(i>>1)*2),x1=x+s*(12+(i>>1)*3);for(let j=0;j<=12*k;j++){const u=j/12;R(Math.round(x0+(x1-x0)*u),Math.round(wy+16+u*4-Math.sin(u*3.14)*(6+(i>>1)*1.5)),1,1,'#ffd860');}};
+      for(let i=0;i<n;i++)wire(i,1);
+      if(on&&n<N){const k=(f*N)%1,s=n%2?1:-1,x0=x+s*(3+(n>>1)*2),x1=x+s*(12+(n>>1)*3),px_=Math.round(x0+(x1-x0)*k),py=Math.round(wy+15+k*4-Math.sin(k*3.14)*(7+(n>>1)*1.5));wire(n,k);R(px_-2,wy,5,Math.max(1,py-wy-4),'#f0e0c8');R(px_-1,py-5,3,4,'#d8c4a4');R(px_,py-1,1,2,'#fff0a0');}}
+    else{const k=clamp(f/.35,0,1),cy=Math.round(wy+4+k*9),dx=f<.6?Math.round((1-clamp((f-.35)/.25,0,1))*3):0;
+      if(f>.7){R(x-11,wy+17,22,3,'#e8a860');R(x-11+Math.round(22*clamp((f-.7)/.25,0,1)),wy+17,Math.max(0,22-Math.round(22*clamp((f-.7)/.25,0,1))),3,'#3a2a48');}
+      R(x-9+dx,cy,18,4,'#c8d6e2');R(x-9+dx,cy+3,18,1,'#5a88b8');for(let j=0;j<5;j++)R(x-8+dx+j*4,cy+4,2,3,f>.35&&f<.62?'#ff9050':'#f8cc5c');
+      if(on&&f<.4){R(x-3+dx,wy,6,cy-wy,'#8ea4bc');}}}
+  R(wx+2,wy+4,2,14,'rgba(255,255,255,.3)');
+}
+/* 몰딩 창: 위아래 금형 사이로 검은 수지가 차오름 */
+function moldIn(x,y,b,t,on){
+  const wx=x-26,wy=y-41,R=(a,c2,w,h,q)=>{c.fillStyle=q;c.fillRect(a,c2,w,h);},f=on?clamp(b.t/dur('mold'),0,1):b.out?1:0;
+  const op=on?(f<.12?Math.round((1-f/.12)*5):f>.92?Math.round((f-.92)/.08*5):0):5;
+  R(wx,wy,52,26,on?'#4a2430':'#2a2040');R(x-22,wy+20,44,5,'#8ea4bc');R(x-22,wy+20,44,1,'#dce8f0');
+  for(const s of[-1,1]){const cx=x+s*11;R(cx-8,wy+18,16,2,'#4c9458');R(cx-3,wy+16,6,2,'#5a88b8');R(cx-6,wy+15,2,3,'#ffd860');R(cx+4,wy+15,2,3,'#ffd860');
+    if(on||b.out){const q=Math.round(16*clamp((f-.3)/.35,0,1));if(q)R(s<0?cx+8-q:cx-8,wy+12,q,7,'#2a2430');if(q>14)R(cx-7,wy+12,14,1,'#5a5266');}}
+  R(x-22,wy+3-op+2,44,7,'#8ea4bc');R(x-22,wy+3-op+8,44,2,'#5c7090');R(x-22,wy+5-op,44,1,'#dce8f0');
+  if(on){R(x-2,wy,4,Math.round(4+8*clamp((f-.3)/.35,0,1)),'#f0c050');if(f<.92)for(let j=0;j<5;j++)R(x-20+j*10,wy+23,3,1,(Math.floor(t*4)+j)%2?'#ff9050':'#ffd070');}
+  R(wx+2,wy+4,2,12,'rgba(255,255,255,.3)');
+}
+/* 출하 검사 창: 검사 소켓을 지난 칩에 도장이 찍혀 나감 */
+function finalIn(x,y,b,t,on){
+  const wx=x-26,wy=y-41,R=(a,c2,w,h,q)=>{c.fillStyle=q;c.fillRect(a,c2,w,h);},p=on?(t*.55)%1:0,dn=on&&p>.45&&p<.85;
+  R(wx,wy,52,26,'#24405c');R(wx,wy+20,52,5,'#2c1e2e');R(wx,wy+21,52,3,'#5c7090');for(let j=0;j<8;j++)R(wx+((j*7+(on&&!dn?Math.floor(t*14):0))%52),wy+22,3,1,'#8ea4bc');
+  if(on||b.out>0)for(let j=-1;j<3;j++){const q=Math.round(x+(j-.5)*20+(on?(p<.45?p/.45*20:20):10))-10;if(q<wx+1||q>wx+43)continue;const ok=q>x-2;for(const s of[0,3,6])R(q-1,wy+15+s-(s>5?1:0),10,1,'#c8d6e2');R(q,wy+13,8,7,'#2a2430');R(q,wy+13,8,1,'#5a5266');if(ok)R(q+3,wy+15,3,3,'#ffd860');}
+  R(x-5,wy,10,dn?9:5,'#f0c050');R(x-4,wy+(dn?9:5),8,3,'#8ea4bc');for(let j=0;j<4;j++)R(x-3+j*2,wy+(dn?12:8),1,1,'#ffe896');
+  R(wx+44,wy+3,5,5,on?(dn?'#ffd860':'#8cf0a8'):'#5c7090');R(wx+2,wy+4,2,12,'rgba(255,255,255,.3)');
+}
 /* 공정을 잇는 천장 레일. 두 번째 레일은 산화로 앞에서 갈라져 도포소 지붕으로 */
 const RAILS=[
   {on:()=>G.br.lv,p:[[294,444],[294,705],[176,705]],pole:[[294,484],[294,530],[294,618],[294,680],[294,744],[240,744],[186,744]],s:6,q:[],hold:0},
@@ -773,9 +837,13 @@ const RAILS=[
   {k:'sled',on:()=>G.b.imp.lv,p:[[312,1586],[270,1604],[252,1716],[176,1736],[250,1724],[300,1791],[338,1793],[300,1791],[242,1810],[236,1920],[186,1936]],s:0,q:[],hold:0},
   {k:'rope',on:()=>G.b.seed.lv,p:[[208,1878],[182,2078]],st:[[208,1934],[182,2134]],s:0,q:[],hold:0},
   {k:'raft',on:()=>G.b.plate.lv,p:[[180,2178],[182,2208],[330,2208],[200,2208],[198,2254]],s:0,q:[],hold:0},
-  {k:'hcart',on:()=>G.b.burn.lv,p:[[206,2336],[240,2330],[248,2380],[240,2440],[229,2512],[176,2526],[229,2518],[239,2588],[330,2630],[264,2646],[288,2680],[250,2734],[186,2764]],s:0,q:[],hold:0}];
+  {k:'hcart',on:()=>G.b.burn.lv,p:[[206,2336],[240,2330],[248,2380],[240,2440],[229,2512],[176,2526],[229,2518],[239,2588],[330,2630],[264,2646],[288,2680],[250,2734],[186,2764]],s:0,q:[],hold:0},
+  {k:'hcart',on:()=>G.b.saw.lv,p:[[186,2764],[250,2736],[292,2692],[350,2716],[410,2714],[436,2770],[430,2850],[422,2996],[388,3010]],s:0,q:[],hold:0},
+  /* 꼬마 기차 */
+  {k:'train',on:()=>G.b.bond.lv,p:[[330,3054],[170,3054],[46,3054],[46,3216],[150,3216],[352,3216]],s:0,q:[],hold:0}];
+const SHIP=[372,3372];
 const BATH=[[288,2476,'bath_capy',0],[326,2472,'bath_mon',2],[308,2464,'bath_capy',4],[392,2448,'bath_mon',1]];
-const STOP={wash:[0,6,232],furnace:[0,232,374],coat:[1,2,'2'],scan:[1,'2','3'],dev:[2,'0','1'],etch:[2,'1','2'],ash:[2,'2','3'],imp:[3,'0','3'],anneal:[3,'3','6'],depo:[3,'6','10'],seed:[4,'0','1'],plate:[5,'0','2'],cmp:[5,'2','4'],burn:[6,'0','5'],probe:[6,'5','8'],repair:[6,'8','12']};
+const STOP={wash:[0,6,232],furnace:[0,232,374],coat:[1,2,'2'],scan:[1,'2','3'],dev:[2,'0','1'],etch:[2,'1','2'],ash:[2,'2','3'],imp:[3,'0','3'],anneal:[3,'3','6'],depo:[3,'6','10'],seed:[4,'0','1'],plate:[5,'0','2'],cmp:[5,'2','4'],burn:[6,'0','5'],probe:[6,'5','8'],repair:[6,'8','12'],saw:[7,'0','8'],bond:[8,'0','1'],mold:[8,'1','4'],final:[8,'4','5']};
 /* 따옴표 숫자는 꺾이는 점의 번호. 거리로 바꿔 둠 */
 for(const k in STOP){const q=STOP[k],P=RAILS[q[0]].p,at=n=>{let s=0;for(let i=1;i<=n;i++)s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return s;};for(const i of[1,2])if(typeof q[i]==='string')q[i]=at(+q[i]);}
 const railAt=(R,s)=>{const P=R.p,len=i=>Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);let i=1;while(i<P.length-1&&s>=len(i))s-=len(i++);const a=P[i-1],b=P[i],f=s/len(i);return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];};
@@ -797,8 +865,9 @@ function drawRope(R,t){
 /* 땅과 물 위를 다니는 것 */
 function rider(R,t){
   const[a,b]=railAt(R,R.s),mv=R.job&&R.hold<=0,x=Math.round(a),y=Math.round(b)+(R.k==='raft'?Math.round(Math.sin(t*1.8)*.8):mv?Math.floor(t*9)%2:0),q=railAt(R,R.s-3);
-  c.fillStyle=R.k==='raft'?'rgba(12,60,84,.3)':'rgba(24,40,62,.24)';c.fillRect(x-17,y-2,36,4);
-  (mv&&R.job.to<R.s!==(q[0]>a+.5)?flip:spr)(R.k+(R.job&&R.job.full?1:0),x,y);
+  c.fillStyle=R.k==='raft'?'rgba(12,60,84,.3)':'rgba(24,40,62,.24)';c.fillRect(x-(R.k==='train'?32:17),y-2,R.k==='train'?66:36,4);
+  if(mv&&Math.abs(q[0]-a)>.5)R.fl=(q[0]>a)!==(R.job.to<R.s);
+  (R.fl?flip:spr)(R.k+(R.job&&R.job.full?1:0),x,y);
   if(mv&&Math.random()<.25)add(R.k==='raft'?{k:'px',x:x+(Math.random()-.5)*36,y:y+2,vx:0,vy:3,life:.6,col:'#e8fbf8',s:2}:{k:'px',x:x-14+Math.random()*8,y:y-1,vx:(Math.random()-.5)*14,vy:-10,g:50,life:.4,col:R.k==='sled'?'#ffffff':'#e8dcc4',s:1});
 }
 function drawRail(R,t){
@@ -831,7 +900,7 @@ function draw(t,dt){
   dyn.push([boat.y,()=>{if(boat.st==='back')flip('boat',Math.round(boat.x),by);else spr('boat',Math.round(boat.x),by);if(boat.st==='load'||boat.st==='out'){spr('i_box',Math.round(boat.x)+16,by-18);}}]);
   if(!G.br.lv)dyn.push([528,()=>spr('barrier',256,528)]);for(const R of RAILS)if(R.on()){for(const[x,y]of R.pole||[])dyn.push([y,()=>spr('pole',x,y)]);for(const[x,y]of R.st||[])dyn.push([y,()=>spr('pylon',x,y)]);if(R.k&&R.k!=='rope')dyn.push([railAt(R,R.s)[1],()=>rider(R,t)]);}
   WD.signs.forEach(([x,y],i)=>dyn.push([y,()=>{spr('sign',x,y);num(i+4,x,y-27,'#fff3d8');}]));
-  for(const a of A)if(!a.in)dyn.push([a.x>228&&a.x<254&&a.y>2178&&a.y<2230?2230:a.y,()=>drawA(a)]);dyn.push([2209.5,()=>spr('archb',241,2228)]);for(const[x,y,n,o]of BATH)dyn.push([y,()=>spr(n,x,y+Math.round(Math.sin(t*1.3+o)*.8))]);
+  for(const a of A)if(!a.in)dyn.push([a.x>228&&a.x<254&&a.y>2178&&a.y<2230?2230:a.y,()=>drawA(a)]);dyn.push([2209.5,()=>spr('archb',241,2228)]);dyn.push([3366,()=>{c.fillStyle='rgba(12,60,96,.3)';c.fillRect(SHIP[0]-54,SHIP[1]-4,118,7);spr('ship',SHIP[0],SHIP[1]+Math.round(Math.sin(t*1.1)*1.2));}]);if(G.delx)dyn.push([2998,()=>spr('trophy',232,2998)]);for(const[x,y,n,o]of BATH)dyn.push([y,()=>spr(n,x,y+Math.round(Math.sin(t*1.3+o)*.8))]);
   dyn.push([cat.y,()=>{const y=Math.round(cat.y-(cat.hop>0?Math.abs(Math.sin(cat.hop*9))*4:0));c.fillStyle='rgba(24,40,52,.25)';c.fillRect(Math.round(cat.x)-6,Math.round(cat.y)-1,13,2);(cat.l?flip:spr)('cat'+cat.f,Math.round(cat.x),y);}]);
   dyn.sort((a,b)=>a[0]-b[0]);let j=0;const gust=CALM?0:.55+.45*Math.sin(t*.31);
   for(const s of STA){
@@ -852,7 +921,7 @@ function draw(t,dt){
     lx.setTransform(1,0,0,1,-ix,-iy);lx.globalCompositeOperation='source-over';lx.globalAlpha=1;lx.fillStyle=`rgb(${col.map(v=>v|0)})`;lx.fillRect(ix,iy,vw,vh);
     if(nt>0){lx.globalCompositeOperation='lighter';const L=(x,y,r,a=1)=>{if(!vis(x,y+r,r,r*2))return;lx.globalAlpha=clamp(nt*a*(.92+.08*Math.sin(t*3+x)),0,1);lx.drawImage(rad,Math.round(x-r),Math.round(y-r),r*2,r*2);};
       for(const k of[...ORDER,'warehouse']){const D=k==='warehouse'?WH:B[k],n=k==='warehouse'?'warehouse1':bspr(k);if(n==='lot'||n==='site')continue;const ax={wash:[66,115],furnace:[74,159],quarry:[75,108],refinery:[68,126],tower:[60,154],workshop:[64,115],warehouse:[54,90]}[k]||[0,0];for(const[a,b,r]of LIT[k])L(D.x-ax[0]+a,D.y-ax[1]+b,r*1.8,1);}
-      for(const s of STA)if(s[3]===3)L(s[0]+(s[2]==='lampR'?6:0),s[1]-28,72,1);L(boat.x+33,by-38,34,.9);L(236,344,52,.45);for(const a of A)L(a.x,a.y-12,20,.35);}
+      for(const s of STA)if(s[3]===3)L(s[0]+(s[2]==='lampR'?6:0),s[1]-28,72,1);L(boat.x+33,by-38,34,.9);L(236,344,52,.45);L(66,3240,90,1);L(SHIP[0]-40,SHIP[1]-44,56,.9);if(G.delx)L(232,2960,60,.8);for(const a of A)L(a.x,a.y-12,20,.35);}
     lx.globalAlpha=1;c.globalCompositeOperation='multiply';c.drawImage(lc,ix,iy);
     if(nt>.1){c.globalCompositeOperation='lighter';for(const s of STA)if(s[3]===3&&vis(s[0],s[1],30,50)){c.globalAlpha=nt*.5;c.drawImage(rad,s[0]-15+(s[2]==='lampR'?5:0),s[1]-43,30,30);}c.globalAlpha=1;}c.globalCompositeOperation='source-over';
   }
@@ -930,7 +999,7 @@ function setMode(m){
 }
 function deliver(id){
   const i=G.ord.findIndex(o=>o.id===id),o=G.ord[i];if(!o||!can(o))return sfx('no');
-  for(const k in o.it)G.inv[k]-=o.it[k];G.del++;if(o.it.w)G.delw++;if(o.it.od||o.it.ow)G.delo++;if(o.it.m)G.delm++;if(o.it.k)G.delk++;if(o.it.dc||o.it.dp||o.it.da)G.delf++;if(o.it.mt)G.delmt++;if(o.it.gd)G.delg++;gain(o.coin);xp(o.xp);o.at=Date.now()+(G.del<6?20:45+Math.random()*90)*1000;
+  for(const k in o.it)G.inv[k]-=o.it[k];G.del++;if(o.it.w)G.delw++;if(o.it.od||o.it.ow)G.delo++;if(o.it.m)G.delm++;if(o.it.k)G.delk++;if(o.it.dc||o.it.dp||o.it.da)G.delf++;if(o.it.mt)G.delmt++;if(o.it.gd)G.delg++;if(o.it.fin&&++G.delx===1)setTimeout(finale,900);gain(o.coin);xp(o.xp);o.at=Date.now()+(G.del<6?20:45+Math.random()*90)*1000;
   sfx('coin');fly('coin',boat.x>0?boat.x+20:DOCK.x,DOCK.y-24,o.coin);if(boat.st==='in'){boat.st='load';boat.t=0;}buzz(14);redraw();save();
 }
 function pet(a){
@@ -951,7 +1020,7 @@ function shut(){cur=null;sheet.classList.remove('on');$('veil').classList.remove
 function redraw(force){if(!cur)return;const[h,after]=cur();if(force||h!==sig){sig=h;const s=inn.scrollTop,m=/^<h2>([\s\S]*?)<\/h2>/.exec(h);$('plate').innerHTML=m[1];inn.innerHTML=h.slice(m[0].length);inn.scrollTop=s;}if(after)after();}
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,v]=b.dataset.a.split(':');ACT[a](v,b);});
 let sure=0;
-const ACT={shut,collect:k=>collect(k),load:k=>load(k),build:k=>build(k),mode:m=>setMode(m),align:()=>align(),endpoint:()=>endpoint(),shoot:()=>shoot(),dose:()=>dose(),stopcmp:()=>stopCmp(),clean:()=>cleanTip(),fuse:v=>fuse(v),deliver:v=>deliver(+v),skip:v=>{const i=G.ord.findIndex(o=>o.id===+v);if(i>=0){G.ord[i].at=Date.now()+30e3;sfx('tap');redraw();}},
+const ACT={shut,collect:k=>collect(k),load:k=>load(k),build:k=>build(k),mode:m=>setMode(m),align:()=>align(),endpoint:()=>endpoint(),shoot:()=>shoot(),dose:()=>dose(),stopcmp:()=>stopCmp(),clean:()=>cleanTip(),fuse:v=>fuse(v),cutline:()=>cutLine(),press:()=>press(),grade:v=>grade(+v),end:()=>openEnd(),deliver:v=>deliver(+v),skip:v=>{const i=G.ord.findIndex(o=>o.id===+v);if(i>=0){G.ord[i].at=Date.now()+30e3;sfx('tap');redraw();}},
   auto:k=>{G.b[k].auto^=1;sfx('tap');redraw();},haul:k=>{G.b[k].haul^=1;sfx('tap');redraw();},sell:v=>{const[i,m]=v.split('*'),n=m==='a'?G.inv[i]:Math.min(+m,G.inv[i]);if(n){G.inv[i]-=n;gain(n*val(i));sfx('coin');redraw();}},
   set:k=>{G.set[k]^=1;audioSet();sfx('tap');redraw();},sky:v=>{G.set.sky=+v;sfx('tap');redraw();},claim:claim,go:k=>{shut();goTarget(k);},
   login:()=>login(),logout:()=>logout(),finish:()=>finish(),spd:v=>{G.set.spd=+v;sfx('tap');redraw();save();},
@@ -1115,6 +1184,68 @@ function fuseCard(){
   for(let r=0;r<FZ;r++){g+=head('r'+r);for(let c=0;c<FZ;c++){const hit=bad.some(d=>d[0]===r&&d[1]===c),cov=covered(b.pick,[r,c]);g+=`<i class="c ${hit?(cov?'fix':'bad'):cov?'cov':''}"></i>`;}}
   return`<div class="card"><div class="row"><div class="g">${b.done?T('대체 완료 · 속도 2배'):T('불량 셀 덮기')}</div><span class="sub">${T('여분 행 {0} · 열 {1}',left('r'),left('c'))}</span></div><div class="fz">${g}</div><p class="sub">${T(b.done?'다음 작업에서 새 문제':!b.q?'작업을 넣으면 시작':'▶ ▼를 눌러 줄째 바꿈. 빨간 셀을 모두 덮으면 성공')}</p></div>`;
 }
+/* 다이싱: 날이 절단선 위에 왔을 때 세 번 자름 */
+const sawOff=()=>Math.sin(performance.now()/1000*(1.6+G.b.saw.cn*.45))*8;
+function sawDraw(){
+  const e=$('swc');if(!e)return;const g=e.getContext('2d'),b=G.b.saw,R=(a,c2,w,h,q)=>{g.fillStyle=q;g.fillRect(a,c2,w,h);},n=b.al?3:b.cn;
+  R(0,0,72,40,'#5a88b8');
+  for(let i=0;i<4;i++)for(let j=0;j<3;j++){const X=1+i*18,Y=1+j*13;R(X+1,Y+1,14,10,'#3a5c8c');R(X+2,Y+2,12,1,'#8cc0e4');R(X+3,Y+4,4,5,'#e8b860');R(X+9,Y+4,4,2,'#8cc0e4');R(X+9,Y+7,4,2,'#8cc0e4');}
+  for(let i=0;i<3;i++){const X=17+i*18;R(X,0,2,40,i<n?'#1a1626':'#a8d0ec');}
+  if(b.q&&!b.al){const o=sawOff(),X=Math.round(18+n*18+o),ok=Math.abs(o)<=2;R(X-1,0,2,40,ok?'#8cf0a8':'#ff7868');R(X-4,0,8,3,ok?'#8cf0a8':'#ff7868');R(X-2,3,4,2,ok?'#8cf0a8':'#ff7868');}
+  const o=$('swv');if(o)o.textContent=b.al?T('칩 모서리까지 깨끗함'):!b.q?T('작업을 넣으면 시작'):T('자른 줄 {0}/3',n);
+}
+function cutLine(){
+  const b=G.b.saw;if(!b.q||b.al)return;
+  if(Math.abs(sawOff())>2.4){sfx('no');toast(T('칩에 닿을 뻔함 · 밝은 절단선에 맞춰 다시'),'blade');return;}
+  b.cn++;sfx('plop');buzz(8);
+  if(b.cn>=3){b.al=1;G.cut++;sfx('up');buzz(14);toast(T('반듯하게 절단 · 속도 2배'),'blade');spark(B.saw.x,B.saw.y-60,16,['#ffe892','#ffffff','#a8e0f8']);xp(4);}
+  save();hud();redraw();
+}
+/* 본딩 단면 */
+function bondDraw(){
+  const e=$('bdc');if(!e)return;const g=e.getContext('2d'),b=G.b.bond,f=b.q?clamp(b.t/dur('bond'),0,1):b.out?1:0,R=(a,c2,w,h,q)=>{if(w>0&&h>0){g.fillStyle=q;g.fillRect(a,c2,w,h);}};
+  R(0,0,72,40,'#fdf3df');R(4,30,64,7,'#4c9458');R(4,30,64,1,'#8cc88c');let s;
+  if(b.mode==='wb'){R(22,22,28,8,'#5a88b8');R(22,22,28,1,'#c8e4f4');R(22,29,28,1,'#e8a860');const n=Math.floor(f*4+.001);
+    for(let i=0;i<4;i++){const d=i%2?1:-1,x0=36+d*(i<2?11:7),x1=36+d*(i<2?24:29);R(x1-2,29,4,1,'#f0b040');R(x0-1,21,3,1,'#f0b040');if(i<n||(i===n&&b.q)){const k=i<n?1:(f*4)%1;for(let j=0;j<=24*k;j++){const u=j/24;R(Math.round(x0+(x1-x0)*u),Math.round(20+u*9-Math.sin(u*3.14)*(i<2?8:14)),1,1,'#d89018');}if(i<n||k>.02)R(x0-1,19,3,2,'#f0b040');}}
+    s=!b.q&&!b.out?'낱개 칩을 넣으면 시작':f<1?'공을 눌러 붙이고 선을 끌어 단자까지':'모든 단자 연결 완료';}
+  else{const cy=Math.round(6+clamp(f/.3,0,1)*13),dx=Math.round((1-clamp((f-.35)/.25,0,1))*4),hot=f>.32&&f<.62,u=clamp((f-.7)/.25,0,1);
+    R(18,27,Math.round(38*u),3,'#e8a860');R(20+dx,cy,32,6,'#a8bccc');R(20+dx,cy+5,32,2,'#5a88b8');for(let i=0;i<6;i++){R(22+dx+i*5,cy+7,3,4,hot?'#ff9050':'#f0b040');R(22+i*5,29,3,1,'#f0b040');}
+    s=!b.q&&!b.out?'낱개 칩을 넣으면 시작':f<.32?'뒤집은 칩을 기판에 올리는 중':f<.62?'솔더가 녹으며 제자리로 끌려감':f<.95?'틈에 수지를 채우는 중(언더필)':'범프 연결 완료';}
+  const o=$('bdv');if(o)o.textContent=T(s);
+}
+/* 몰딩: 수지의 점도는 내려갔다가 다시 올라감. 가장 묽을 때 밀어 넣으면 성공 */
+const MV0=.3,MV1=.52,visc=q=>q<.41?8+22*Math.pow(q/.41,.8):30-24*Math.pow((q-.41)/.59,1.3);
+function moldDraw(){
+  const e=$('mvc');if(!e)return;const b=G.b.mold,f=b.q?clamp(b.t/dur('mold'),0,1):b.out?1:0,g=e.getContext('2d'),R=(a,c2,w,h,q)=>{if(w>0&&h>0){g.fillStyle=q;g.fillRect(a,c2,w,h);}};
+  R(0,0,72,40,'#241c40');for(let y=9;y<40;y+=10)R(0,y,72,1,'#352c58');R(Math.round(MV0*71),0,Math.round((MV1-MV0)*71),40,'rgba(140,240,168,.18)');
+  for(let x=0;x<72;x++){const y=Math.round(visc(x/71)),p=x?Math.round(visc((x-1)/71)):y,q=x/71;R(x,Math.min(y,p),1,Math.abs(y-p)+2,q<MV0?'#f0a050':q<MV1?'#8cf0a8':'#d88cff');}
+  if(b.q){const X=Math.round(f*71);R(X,0,1,40,'rgba(255,255,255,.35)');R(X-1,Math.round(visc(f))-1,4,4,'#ffffff');}
+  const o=$('mvv');if(o)o.textContent=T(b.al?'빈틈 없이 채움':!b.q?(b.out?(b.ok?'빈틈 없이 굳음':'작은 빈틈이 남음'):'작업을 넣으면 시작'):f<MV0?'데워지며 묽어지는 중':f<MV1?'가장 묽은 때 · 지금 채우기':'굳으면서 걸쭉해짐');
+}
+function press(){
+  const b=G.b.mold;if(!b.q||b.al)return;const f=b.t/dur('mold');
+  if(f<MV0){sfx('no');toast(T('아직 걸쭉함 · 와이어가 휠 수 있음'),'mold');}
+  else if(f<=MV1){b.al=1;G.mld++;sfx('up');buzz(14);toast(T('빈틈 없이 채움 · 속도 2배'),'mold');spark(B.mold.x,B.mold.y-60,16,['#f0c8a0','#ffffff','#ffb0c0']);xp(4);save();}
+  else{sfx('no');toast(T('이미 굳는 중 · 다음 작업에서 다시'),'mold');}
+  hud();redraw();
+}
+/* 출하 검사: 측정한 속도를 보고 등급을 나눔 */
+const spOf=b=>{const v=rnd(b.sd*13+b.sq*5+2);return Math.round(v<.3?42+v*70:v<.65?66+(v-.3)*52:86+(v-.65)*38);},gradeOf=v=>v>=85?2:v>=65?1:0;
+function grade(k){
+  const b=G.b.final;if(!b.q||b.al)return;
+  if(gradeOf(spOf(b))!==k){sfx('no');toast(T('기준을 다시 확인'),'gift');return;}
+  b.sq++;sfx('pop');buzz(8);
+  if(b.sq>=5){b.al=1;G.srt++;sfx('up');buzz(14);toast(T('등급 분류 완료 · 속도 2배'),'gift');spark(B.final.x,B.final.y-70,16,['#ffe892','#ffffff','#a8d0ff']);xp(4);}
+  save();hud();redraw();
+}
+function gradeCard(){
+  const b=G.b.final,on=b.q>0&&!b.al,v=spOf(b);
+  return`<div class="card"><div class="row"><div class="g">${b.al?T('분류 완료 · 속도 2배'):T('등급 나누기')}</div><span class="sub">${b.al?'':`${b.sq}/5`}</span></div>${b.al?`<p class="sub">${T('다음 작업에서 새 묶음')}</p>`:`<div class="row" style="margin-top:4px">${ic('pkg')}<div class="g">${T('측정 속도')} <b>${on?v:'-'}</b><div class="spd"><i style="width:${on?v:0}%"></i><u style="left:65%"></u><u style="left:85%"></u></div></div></div><div class="btns">${['불량','보통','빠름'].map((n,i)=>`<button class="b ${['grey','teal','gold'][i]}" data-a="grade:${i}" ${on?'':'disabled'}>${T(n)}</button>`).join('')}</div><p class="sub" style="margin-top:4px">${T('65 미만 불량, 65~84 보통, 85 이상 빠름')}</p>`}</div>`;
+}
+/* 여덟 공정을 모두 지나 첫 완성품이 나간 순간 */
+function finale(){shut();look(232,2960);sfx('up');for(let i=0;i<7;i++)setTimeout(()=>{spark(160+Math.random()*150,2880+Math.random()*90,34,[['#ffe892','#ffffff','#f8cc5c'],['#ff9a9a','#ffd0dc','#ffffff'],['#8cf0a8','#a8e0f8','#ffffff']][i%3]);sfx(i%2?'coin':'bell');},700+i*330);setTimeout(openEnd,3400);}
+function openEnd(){open(()=>[`<h2>${ic('fin')}${T('8대 공정 완주')}</h2><div class="card on"><p class="memo" style="text-align:center">${T('규석 한 덩이에서 완성 반도체까지')}</p><div class="endg">${CH.map((h,i)=>`<span>${ic(['wafer','oxw','pat','circ','ip','mtl','gdw','fin'][i])}<small>${T(h[0])}</small></span>`).join('')}</div></div>
+<div class="card"><div class="row"><div class="g">${T('가공한 웨이퍼')}</div><b>${fmt(G.tot.w)}</b></div><div class="row"><div class="g">${T('완성한 반도체')}</div><b>${fmt(G.tot.fin)}</b></div><div class="row"><div class="g">${T('납품')}</div><b>${fmt(G.del)}</b></div></div><p class="sub" style="margin-top:6px">${T('항구 마을에 금빛 칩 기념비가 세워짐. 증축과 납품은 계속 이어짐')}</p><div class="btns"><button class="b gold" data-a="shut">${T('계속하기')}</button></div>`],'puppy');}
 /* 종점 검출: 깎는 막이 남아 있는 동안은 신호가 높고, 다 깎이면 떨어짐 */
 const EPT=.66,etF=()=>{const b=G.b.etch;return b.q?clamp(b.t/dur('etch'),0,1):b.out?1:0;};
 function epDraw(){
@@ -1169,24 +1300,28 @@ function openB(k){
     const cmx=k==='cmp'?`<div class="row" style="margin-top:6px"><canvas id="cmx" width="64" height="40"></canvas><div class="g">${T('단면')}<br><span class="sub" id="cmv"></span></div></div><p class="sub" style="margin-top:4px">${T('실제 칩은 구리를 캡핑막으로 덮고, 홈 파기부터 되풀이해 여러 층을 쌓음. 소자와 첫 배선은 콘택으로 이음')}</p>`:'';
     const bnc=k==='burn'?`<div class="row" style="margin-top:6px"><canvas id="bnc" width="72" height="40"></canvas><div class="g">${T('욕조 곡선')}<br><span class="sub" id="bnv"></span></div></div><p class="sub" style="margin-top:4px">${T('세로는 고장률, 가로는 사용 시간. 번인을 너무 오래 걸면 멀쩡한 칩의 수명까지 깎임')}</p>`:'';
     const wmc=k==='probe'?`<div class="card"><div class="row"><canvas id="wmc" width="64" height="40"></canvas><div class="g">${b.al?T('세척 완료 · 속도 2배'):T('웨이퍼 맵')}<br><span class="sub" id="wmv"></span></div></div>${b.al?'':`<button class="b gold" style="margin-top:4px;width:100%" data-a="clean" ${b.q?'':'disabled'}>${T('탐침 닦기')}</button>`}<p class="sub" style="margin-top:4px">${T('초록 양품, 빨강 불량, 주황은 탐침 오염으로 잘못 찍힌 칩. 실제 검사는 DC, 기능·AC, 리페어, 최종 분류 순')}</p></div>`:'';
-    const fzc=k==='repair'?fuseCard():'';
+    const fzc=k==='repair'?fuseCard():k==='final'?gradeCard():'';
+    const swc=k==='saw'?`<div class="card row"><canvas id="swc" width="72" height="40"></canvas><div class="g">${b.al?T('절단 완료 · 속도 2배'):T('절단선 맞추기')}<br><span class="sub" id="swv"></span>${b.al?'':`<button class="b gold" style="margin-top:3px;width:100%" data-a="cutline" ${b.q?'':'disabled'}>${T('자르기')}</button>`}</div></div>`:'';
+    const mvc=k==='mold'?`<div class="card row"><canvas id="mvc" width="72" height="40"></canvas><div class="g">${b.al?T('충전 완료 · 속도 2배'):T('수지의 점도')}<br><span class="sub" id="mvv"></span>${b.al?'':`<button class="b gold" style="margin-top:3px;width:100%" data-a="press" ${b.q?'':'disabled'}>${T('밀어 넣기')}</button>`}</div></div><p class="sub" style="margin-top:4px">${T('선이 아래로 갈수록 묽음')}</p>`:'';
+    const bdc=k==='bond'?`<div class="row" style="margin-top:6px"><canvas id="bdc" width="72" height="40"></canvas><div class="g">${T('단면')}<br><span class="sub" id="bdv"></span></div></div>`:'';
     const h=`<h2>${ic(ICON[k])}${T(D.n)}<em>Lv ${l}</em></h2>${mode}
-<div class="card">${rec(l)}${film}${cut}${lat}${tr}${sdc}${cmx}${bnc}<div class="bar"><i id="pb"></i></div><div class="slots">${sl}</div><p class="sub" style="text-align:center;margin-top:4px">${D.in?T('작업 {0}/{1} · 완성 {2}개',b.q,n,b.out):T('보관 {0}/{1}',b.out,n)}${dia}</p></div>
-<div class="btns">${D.in?`<button class="b teal" data-a="load:${k}" ${b.q>=n||b.nx||G.inv[inI(k)]<inN(k)?'disabled':''}>${T('재료 넣기')}</button>`:''}<button class="b" data-a="collect:${k}" ${b.out?'':'disabled'}>${T('받기')} ${b.out||''}</button></div>${align}${epd}${ie}${plc}${cms}${wmc}${fzc}
+<div class="card">${rec(l)}${film}${cut}${lat}${tr}${sdc}${cmx}${bnc}${bdc}<div class="bar"><i id="pb"></i></div><div class="slots">${sl}</div><p class="sub" style="text-align:center;margin-top:4px">${D.in?T('작업 {0}/{1} · 완성 {2}개',b.q,n,b.out):T('보관 {0}/{1}',b.out,n)}${dia}</p></div>
+<div class="btns">${D.in?`<button class="b teal" data-a="load:${k}" ${b.q>=n||b.nx||G.inv[inI(k)]<inN(k)?'disabled':''}>${T('재료 넣기')}</button>`:''}<button class="b" data-a="collect:${k}" ${b.out?'':'disabled'}>${T('받기')} ${b.out||''}</button></div>${align}${epd}${ie}${plc}${cms}${wmc}${swc}${mvc}${fzc}
 ${l>=3&&D.in?`<div class="card row"><div class="g">${T('자동 투입')}<br><span class="sub">${T('창고에 재료가 있으면 바로 넣음')}</span></div><button class="tog ${b.auto?'on':''}" data-a="auto:${k}" aria-label="${T('자동 투입')}"></button></div>`:''}
 ${l>=5?`<div class="card row"><div class="g">${T('자동 운반')}<br><span class="sub">${T('완성품을 창고로 옮김')}</span></div><button class="tog ${b.haul?'on':''}" data-a="haul:${k}" aria-label="${T('자동 운반')}"></button></div>`:''}
 <div class="card on"><div class="row"><div class="g">${l>=MAXLV?T('증축 완료'):T('증축')+' Lv '+nl}<br><span class="sub">${l>=MAXLV?'':gainT}</span></div></div>${l>=MAXLV?'':`<div class="btns" style="margin-top:6px"><button class="b gold" data-a="build:${k}" ${b.up||!rich(price)?'disabled':''}>${b.up?T('공사 중'):`${ic('coin','s')}${fmt(price)} · ${tm(UPT[l])}`}</button></div>`}</div>${memo}`;
-    return[h,()=>{if(k==='scan')alignDraw();if(k==='etch'){cutDraw();epDraw();}if(k==='imp')impDraw();if(k==='anneal')latDraw();if(k==='depo')trDraw();if(k==='seed')seedDraw();if(k==='plate')plateDraw();if(k==='cmp')cmpDraw();if(k==='burn')burnDraw();if(k==='probe')mapDraw();const p=$('pb'),f=clamp(b.t/dur(k),0,1);if(p)p.style.width=f*100+'%';const o=$('ox');if(o){const v=b.q?oxT(b.mode,f):b.out?OX[b.mode].nm:0;oxDisc(o,oxc(v));$('nm').textContent=Math.round(v);$('mk').style.left=v/3+'%';}}];
+    return[h,()=>{if(k==='scan')alignDraw();if(k==='etch'){cutDraw();epDraw();}if(k==='imp')impDraw();if(k==='anneal')latDraw();if(k==='depo')trDraw();if(k==='seed')seedDraw();if(k==='plate')plateDraw();if(k==='cmp')cmpDraw();if(k==='burn')burnDraw();if(k==='probe')mapDraw();if(k==='saw')sawDraw();if(k==='bond')bondDraw();if(k==='mold')moldDraw();const p=$('pb'),f=clamp(b.t/dur(k),0,1);if(p)p.style.width=f*100+'%';const o=$('ox');if(o){const v=b.q?oxT(b.mode,f):b.out?OX[b.mode].nm:0;oxDisc(o,oxc(v));$('nm').textContent=Math.round(v);$('mk').style.left=v/3+'%';}}];
   },B[k].who);
 }
 function openBox(){open(()=>{
-  const m=cap(),l=G.wh.lv,price=upCost('warehouse',l),made={od:'furnace',ow:'furnace',ed:'etch',ew:'etch',dc:'depo',dp:'depo',da:'depo'};for(const k of ORDER)made[B[k].out]=k;
+  const m=cap(),l=G.wh.lv,price=upCost('warehouse',l),made={od:'furnace',ow:'furnace',ed:'etch',ew:'etch',dc:'depo',dp:'depo',da:'depo',wb:'bond',fb:'bond'};for(const k of ORDER)made[B[k].out]=k;
   const rows=`<div class="half">${Object.keys(ITEM).filter(i=>i==='q'||G.b[made[i]].lv||G.inv[i]).map(i=>{const I=ITEM[i],n=G.inv[i],k=Math.min(5,n)||5;return`<div class="card"><div class="row">${ic(I.i)}<div class="g">${T(I.n)}<br><span class="sub"><b>${n}</b>/${m}</span></div></div><button class="b teal" data-a="sell:${i}*5" ${n?'':'disabled'}>${T('{0}개',k)} ${ic('coin')}${fmt(k*val(i))}</button></div>`;}).join('')}</div>`;
   return[`<h2>${ic('box')}${T('창고')}<em>Lv ${l}</em></h2>${rows}<p class="sub" style="margin-top:8px">${T('납품하면 여기서 파는 값의 약 1.7배')}</p><div class="card on"><div class="row"><div class="g">${l>=MAXLV?T('증축 완료'):T('증축')+' Lv '+(l+1)}<br><span class="sub">${l>=MAXLV?'':T('품목별 보관 +{0}',l>=5?30:10)}</span></div>${l>=MAXLV?'':`<button class="b gold" data-a="build:warehouse" ${G.wh.up||!rich(price)?'disabled':''}>${G.wh.up?T('공사 중'):`${ic('coin','s')}${fmt(price)} · ${tm(UPT[l])}`}</button>`}</div></div>`];});}
 function openShip(){open(()=>{
   const now=Date.now();return[`<h2>${ic('boat')}${T('납품')}</h2>`+G.ord.map(o=>o.at?`<div class="card row"><div class="g sub" style="text-align:center;padding:14px 0">${T('다음 주문 오는 중')} <span data-t="${o.at}"></span></div></div>`:`<div class="card ${can(o)?'on':''}"><div class="row"><div class="g">${T(SHOPS[o.who])}</div><button class="sub" style="padding:6px" data-a="skip:${o.id}">${T('다른 주문')}</button></div><div class="row" style="flex-wrap:wrap"><div class="g row">${Object.keys(o.it).map(i=>`${ic(ITEM[i].i)}<span class="nums" style="color:${G.inv[i]>=o.it[i]?'#3f7d34':'#b8432f'}">${G.inv[i]}/${o.it[i]}</span>`).join('')}</div><button class="b ${can(o)?'':'grey'}" data-a="deliver:${o.id}" ${can(o)?'':'disabled'}>${ic('coin','s')}${fmt(o.coin)}</button></div></div>`).join('')+`<p class="sub" style="margin-top:8px">${T('납품 {0}회 · 숫자는 가진 수량/필요한 수량',G.del)}</p>`,
     ()=>sheet.querySelectorAll('[data-t]').forEach(e=>e.textContent=tm((+e.dataset.t-Date.now())/1000))];});}
-function openBook(){open(()=>[`<h2>${ic('book')}${T('8대 공정')}</h2>`+CH.map((h,i)=>{const on=!i||(i===1&&G.br.lv)||(i===2&&G.b.furnace.lv)||(i===3&&G.b.dev.lv)||(i===4&&G.b.imp.lv)||(i===5&&G.b.seed.lv)||(i===6&&G.b.burn.lv);return`<div class="card row ${on?'on':''}">${ic(on?['wafer','oxw','pat','circ','ip','mtl','gdw'][i]:'lock')}<div class="g">${i+1}. ${T(h[0])}<br><span class="sub">${T(h[1])}</span></div><span class="sub">${on?T('진행 중'):i===1?T('다리 정비 후'):i===2?T('산화로 완공 후'):i===3?T('현상소 완공 후'):i===4?T('애싱소 완공 후'):i===5?T('증착소 완공 후'):i===6?T('연마소 완공 후'):T('준비 중')}</span></div>`;}).join('')+`<p class="sub" style="margin-top:8px">${T('앞 공정의 웨이퍼가 다음 공정의 재료가 됨. 다음은 패키징 공정')}</p>`]);}
+function openBook(){open(()=>{const ON=[1,G.br.lv,G.b.furnace.lv,G.b.dev.lv,G.b.imp.lv,G.b.seed.lv,G.b.burn.lv,G.b.saw.lv],WAIT=['','다리 정비 후','산화로 완공 후','현상소 완공 후','애싱소 완공 후','증착소 완공 후','연마소 완공 후','리페어 공방 완공 후'];
+  return[`<h2>${ic('book')}${T('8대 공정')}</h2>`+CH.map((h,i)=>`<div class="card row ${ON[i]?'on':''}">${ic(ON[i]?['wafer','oxw','pat','circ','ip','mtl','gdw','fin'][i]:'lock')}<div class="g">${i+1}. ${T(h[0])}<br><span class="sub">${T(h[1])}</span></div><span class="sub">${ON[i]?T((i<7?ON[i+1]:G.delx)?'완료':'진행 중'):T(WAIT[i])}</span></div>`).join('')+(G.delx?`<div class="btns"><button class="b gold" data-a="end">${T('완주 기록')}</button></div>`:`<p class="sub" style="margin-top:8px">${T('앞 공정의 웨이퍼가 다음 공정의 재료가 됨. 마지막은 패키징과 출하')}</p>`)];});}
 function openSet(){if(ON_SITE)acctSdk().catch(()=>{});open(()=>[`<h2>${ic('gear')}${T('설정')}</h2>
 <div class="card row"><div class="g">${T('음악')}</div><button class="tog ${G.set.mus?'on':''}" data-a="set:mus" aria-label="${T('음악')}"></button></div>
 <div class="card row"><div class="g">${T('효과음')}</div><button class="tog ${G.set.sfx?'on':''}" data-a="set:sfx" aria-label="${T('효과음')}"></button></div>
@@ -1302,7 +1437,7 @@ function frame(ms){
   if(cam.tx!==null){const k=1-Math.exp(-dt*6);cam.x+=(cam.tx-cam.x)*k;cam.y+=(cam.ty-cam.y)*k;if(Math.abs(cam.tx-cam.x)+Math.abs(cam.ty-cam.y)<.3)cam.tx=null;bound();}
   else if(!ptr.size&&(Math.abs(cam.vx)>2||Math.abs(cam.vy)>2)){cam.x+=cam.vx*dt;cam.y+=cam.vy*dt;const k=Math.exp(-dt*5);cam.vx*=k;cam.vy*=k;bound();}
   if(!started&&!CALM){cam.y=clamp(170+Math.sin(t*.12)*70,0,H-DH/S);bound();}
-  emit+=dt;if(emit>.42){emit=0;const r=G.b.refinery,w=G.b.workshop;if(r.lv){smoke(B.refinery.x-33,B.refinery.y-100);if(r.q)smoke(B.refinery.x+51,B.refinery.y-(tier(r.lv)===2?122:100));}if(w.lv)smoke(B.workshop.x+23,B.workshop.y-100);const f=G.b.furnace;if(f.lv&&f.q){smoke(B.furnace.x+1,B.furnace.y-(tier(f.lv)===2?160:154),1);if(f.mode==='ow')smoke(B.furnace.x+53,B.furnace.y-54);}for(const[k,m,x,y]of[['ash',0,38,130],['etch',0,28,128],['burn',0,80,97],['burn',0,83,99],['anneal',1,24,95],['coat',1,31,97],['dev',1,17,114],['cmp',1,-43,122],['imp',1,90,102]])if(tier(G.b[k].lv)>=m&&G.b[k].lv&&G.b[k].q)smoke(B[k].x+x,B[k].y-y);for(const[x,y,w]of[[306,2470,36],[388,2444,22]])if(vis(x,y,50,60)&&Math.random()<.8)smoke(x+(Math.random()-.5)*2*w,y-4+Math.random()*8);if(G.b.wash.q&&Math.random()<.6)smoke(B.wash.x+20+Math.random()*42,B.wash.y-32);if(boat.st==='out'||boat.st==='back')smoke(boat.x+(boat.st==='back'?5:-5),boat.y-52);
+  emit+=dt;if(emit>.42){emit=0;const r=G.b.refinery,w=G.b.workshop;if(r.lv){smoke(B.refinery.x-33,B.refinery.y-100);if(r.q)smoke(B.refinery.x+51,B.refinery.y-(tier(r.lv)===2?122:100));}if(w.lv)smoke(B.workshop.x+23,B.workshop.y-100);const f=G.b.furnace;if(f.lv&&f.q){smoke(B.furnace.x+1,B.furnace.y-(tier(f.lv)===2?160:154),1);if(f.mode==='ow')smoke(B.furnace.x+53,B.furnace.y-54);}for(const[k,m,x,y]of[['ash',0,38,130],['etch',0,28,128],['burn',0,80,97],['burn',0,83,99],['anneal',1,24,95],['coat',1,31,97],['dev',1,17,114],['cmp',1,-43,122],['mold',0,37,118],['imp',1,90,102]])if(tier(G.b[k].lv)>=m&&G.b[k].lv&&G.b[k].q)smoke(B[k].x+x,B[k].y-y);if(vis(SHIP[0],SHIP[1],80,110)&&Math.random()<.5)smoke(SHIP[0]-41,SHIP[1]-86);for(const[x,y,w]of[[306,2470,36],[388,2444,22]])if(vis(x,y,50,60)&&Math.random()<.8)smoke(x+(Math.random()-.5)*2*w,y-4+Math.random()*8);if(G.b.wash.q&&Math.random()<.6)smoke(B.wash.x+20+Math.random()*42,B.wash.y-32);if(boat.st==='out'||boat.st==='back')smoke(boat.x+(boat.st==='back'?5:-5),boat.y-52);
     for(const s of STA)if(s[2].startsWith('pink')&&vis(s[0],s[1],20,50)&&Math.random()<.2)leaves(s[0],s[1]-26,1,['#fcd4ce','#e28694']);
     for(let i=0;i<3;i++)add({k:'px',x:236+(i-1)*4,y:324,vx:(i-1)*13+(Math.random()-.5)*4,vy:-16,g:86,life:.95,col:['#d8f4ff','#a8e0f8','#fff'][i],s:1});}
   draw(t,dt);if($('al'))alignDraw();

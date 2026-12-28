@@ -136,7 +136,7 @@ def shadow(x,y,rx,ry,f=(.70,.74,.84)):
 occ=np.zeros((H,W),bool)
 SZ={'tree0':17,'tree1':21,'tree2':15,'tree3':18,'tree4':13,'olive0':15,'pink0':17,'pink1':19,'pine0':14,'pine1':11,'pine2':17,'pine3':13}
 sm=np.zeros((H,W),bool)
-DR=random.Random(1); SZ.update({k:v for k,v in dict(gk0=17,gk1=13,gk2=20,gk3=16,gk4=12,sp0=15,sp1=12,sp2=18,sp3=10,ck0=18,ck1=21,ck2=14,bare0=9,bare1=9,hd0=14,hd1=11,hd2=17,hd3=11).items()})
+DR=random.Random(1); SZ.update({k:v for k,v in dict(gk0=17,gk1=13,gk2=20,gk3=16,gk4=12,sp0=15,sp1=12,sp2=18,sp3=10,ck0=18,ck1=21,ck2=14,bare0=9,bare1=9,palm0=15,palm1=13,palm2=17,hd0=14,hd1=11,hd2=17,hd3=11).items()})
 for x,y,k in TR: sm|=s.ell(x+4,y,SZ[k],SZ[k]*.42)
 for x,y,k in BU: sm|=s.ell(x+2,y,8,3.4)
 s.shade(sm&~WATER,(.70,.74,.84))
