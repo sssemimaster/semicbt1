@@ -1,5 +1,7 @@
 /* 수식 암기창: 수식 → 의미 → 적용 → 설명 → 면접을 카드 한 장에 묶어 외우는 화면
    - 화면(#view-formula)을 처음 열 때만 site.js 가 불러온다. 데이터는 data/formulas.json.
+     공개 파일에는 맛보기(free) 수식만 내용이 있고 나머지는 이름·식 표기뿐이다. 전체는 이용권이 있을 때 서버(ctx.premium)에서 받는다.
+     원본과 공개 파일 만드는 스크립트는 비공개 레포 semicbt-api(premium-fm, scripts/build-premium-fm.mjs)에 있다.
    - 수식은 KaTeX 로 그리고, 조각마다 \htmlClass 로 색을 입힌다. 같은 조각을 빈칸으로 가려 연습한다.
    - 카드의 세부 내용은 단어장처럼 아래에서 올라오는 창으로 연다. 열린 창은 learnState.fm.sheet 에 담겨 뒤로가기로 닫힌다.
    - 이론 글에서는 화면을 옮기지 않고 FM.over() 로 같은 카드를 글 위에 띄운다(#fxOv). 여닫는 일과 방문 기록은 site.js 의 fx* 가 맡는다.
@@ -10,7 +12,7 @@
   const TYPE_NAME = { cloze: '빈칸 채우기', trend: '방향 감각', scene: '상황 → 수식', recall: '떠올리기', say: '말하기', look: '새 수식' };
   const UD = ['증가', '감소', '변화 없음'];
   const SHEETS = { vars: '변수', trend: '변수 변화', scope: '적용 범위', say: '설명 순서', iv: '면접 질문', mem: '암기 포인트' };
-  let ctx = null, root = null, data = null, loading = null, S = null, sess = null, openIv = {}, cardTab = 'vars';
+  let ctx = null, root = null, data = null, loading = null, full = null, fullLoading = null, S = null, sess = null, openIv = {}, cardTab = 'vars';
   const wideQ = window.matchMedia('(min-width:1024px)'), wide = () => wideQ.matches;
 
   // ---------- 저장 ----------
@@ -36,7 +38,7 @@
   const A = (s) => ctx.esc(String(s == null ? '' : s));
   // 본문 속 'V_th', 'C_ox' 같은 아래첨자 표기는 보기 좋게 바꾼다(식 자체는 KaTeX 가 그린다)
   const E = (s) => A(s).replace(/([A-Za-z\u0370-\u03ff])_([A-Za-z0-9]+?)(?=[A-Za-z]_|[^A-Za-z0-9]|$)/g, '$1<sub>$2</sub>');
-  const F = () => (data ? data.formulas : []);
+  const F = () => (data ? (full && ctx.pass() ? full : data).formulas : []);
   const byId = (id) => F().find((f) => f.id === id);
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -76,8 +78,9 @@
   const go = (p, keep) => { if (!keep) sess = null; ctx.go(p, keep); };
   const folder = (id) => data.folders.find((x) => x.id === id) || { name: '', desc: '' };
   const related = (f) => (f.rel || []).map(byId).filter(Boolean);
-  // 이용권이 없으면 data.free 에 적은 맛보기 수식만 열린다. 나머지는 이름과 잠금 표시만 보인다
-  const can = (id) => ctx.pass() || (data.free || []).indexOf(id) >= 0;
+  // 내용이 있는 수식만 열린다. 이용권이 없으면 data.free 의 맛보기뿐이고, 나머지는 이름과 잠금 표시만 보인다
+  const can = (id) => { const f = byId(id); return !!(f && f.tex) && (!!ctx.pass() || (data.free || []).indexOf(id) >= 0); };
+  const need = () => !!ctx.pass() && !full;   // 이용권이 있는데 전체 자료를 아직 안 받음
   const open = () => F().filter((f) => can(f.id));
   const lk = (id) => (can(id) ? '' : ' ' + ctx.lock);
   const freeChips = () => '<div class="fm-chips">' + open().map((f) => '<button class="fm-chip k" data-a="card" data-id="' + f.id + '">' + E(f.name) + '</button>').join('') + '</div>';
@@ -257,7 +260,7 @@ body.fm-lock{overflow:hidden}
 
   // ---------- 화면: 홈 ----------
   function counts() {
-    const ids = F().map((f) => f.id), mine = open().map((f) => f.id);
+    const ids = F().map((f) => f.id), mine = ctx.pass() ? ids : open().map((f) => f.id);
     return { total: ids.length, due: mine.filter(isDue).length, fresh: mine.filter(isNew).length, mast: ids.filter(isMastered).length };
   }
   function home() {
@@ -385,7 +388,7 @@ body.fm-lock{overflow:hidden}
     }
   }
   function over(o) {
-    overDrop(true); X = Object.assign({ i: 0, tab: '' }, o, { ids: o.ids.filter(byId) }); X.i = Math.max(0, X.ids.indexOf(o.ids[o.i || 0]));
+    overDrop(true); X = Object.assign({ i: 0, tab: '' }, o, { ids: o.ids.filter(can) }); X.i = Math.max(0, X.ids.indexOf(o.ids[o.i || 0]));
     const ov = document.createElement('div'); ov.className = 'fm-ov fm-host'; ov.id = 'fxOv';
     ov.innerHTML = '<div class="fm-pn" role="dialog" aria-modal="true" aria-label="수식"><div class="fx-hd"><i></i><div></div><button class="fm-x" data-x="close" aria-label="닫기">✕</button></div><div class="fm-pb"></div></div>';
     document.body.appendChild(ov); document.body.classList.add('fm-lock');
@@ -542,7 +545,16 @@ body.fm-lock{overflow:hidden}
   }
 
   // ---------- 진행 ----------
+  const waitBox = (msg, more) => '<div class="fm-card" style="text-align:center;color:var(--fm-sub)">' + msg + (more || '') + '</div>';
   function render() {
+    if (need()) {
+      root.dataset.pass = 'true'; closeSheetDom(true); root.innerHTML = waitBox('불러오는 중');
+      fetchFull().then(() => { if (root.isConnected) render(); }).catch(() => {
+        if (!need()) return render();
+        root.innerHTML = waitBox('수식을 불러오지 못했습니다. 연결을 확인한 뒤 다시 열어 주세요.', '<p style="margin:.8rem 0 0"><button class="fm-btn line" data-a="retry">다시 시도</button></p>');
+      });
+      return;
+    }
     const p = pos();
     if (p.p === 'study' && sess && sess.steps.some((s) => !can(s.id))) sess = null;
     if (p.p === 'study' && !sess) { ctx.set({ p: 'home' }); return render(); }
@@ -566,6 +578,7 @@ body.fm-lock{overflow:hidden}
     else if (a === 'card') go({ p: 'card', id: b.dataset.id });
     else if (a === 'sheet') go({ p: 'sheet' });
     else if (a === 'buy') ctx.buy();
+    else if (a === 'retry') render();
     else if (a === 'iv') go({ p: 'iv' });
     else if (a === 'home') { sess = null; go({ p: 'home' }); }
     else if (a === 'sheet-open') go(Object.assign({}, pos(), { sheet: b.dataset.k }), true);
@@ -612,6 +625,11 @@ body.fm-lock{overflow:hidden}
       .then((j) => { data = j; }).catch((e) => { loading = null; throw e; });
     return loading;
   }
+  function fetchFull() {
+    if (full) return Promise.resolve();
+    if (!fullLoading) fullLoading = ctx.premium().then((j) => { full = j; }).catch((e) => { fullLoading = null; throw e; });
+    return fullLoading;
+  }
   window.FM = {
     show(r, c) {
       root = r; ctx = c; init();
@@ -621,7 +639,7 @@ body.fm-lock{overflow:hidden}
     // 이론 글 위에 수식 창을 띄운다. 풀이만 있는 식은 수식 자료를 받지 않아도 열린다
     over(o, c) {
       ctx = ctx || c; injectCss(); S = S || load();
-      return (data || !o.ids.length ? Promise.resolve() : fetchData()).catch((e) => { if (!o.note) throw e; }).then(() => { if (o.live()) over(o); });
+      return (o.ids.length ? fetchData().then(() => (need() ? fetchFull() : null)) : Promise.resolve()).catch((e) => { if (!o.note) throw e; }).then(() => { if (o.live()) over(o); });
     },
     overDrop,
     render() { if (data && root) render(); },

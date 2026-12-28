@@ -97,10 +97,24 @@ async def check(browser, base, lang, width, dark):
         if await pg.evaluate("document.querySelectorAll('#learningContainer .th-fmb, #learningContainer .th-fx').length"):
             fails.append(f"[{tag}] 이론 {i}: 이용권 없이 수식 창 단추가 보임")
     # 수식 암기 화면: 이용권이 없으면 data.free 의 맛보기만 열리고, 연습·요약·면접 모음에도 그것만 나온다
-    await pg.evaluate("fmOpenView()")
-    await pg.wait_for_timeout(600)
     fm = json.load(open("data/formulas.json", encoding="utf-8"))
     free, every = set(fm["free"]), [f["id"] for f in fm["formulas"]]
+    # 공개 파일에는 맛보기 밖 수식의 내용이 없어야 한다(전체는 서버가 이용권을 확인하고 준다)
+    fails.extend(f"[{tag}] 수식 {f['id']}: 공개 파일에 유료 내용이 있음" for f in fm["formulas"] if (f["id"] in free) != ("tex" in f) or (f["id"] not in free and set(f) - {"id", "f", "name", "en", "th", "eq"}))
+    # 검사에서는 바깥 접속이 막혀 있어, 서버 대신 맛보기 카드를 본뜬 전체 자료를 돌려준다. 처음 한 번은 실패시킨다
+    fake = fm
+    if tag.startswith("en"):   # 영어 화면에는 서버가 번역본을 준다
+        m = json.load(open("data/en/formulas.json", encoding="utf-8"))
+        def tr(x, key=None):
+            if isinstance(x, list):
+                return x if key == "terms" else [tr(v) for v in x]
+            if isinstance(x, dict):
+                return {k: v if k == "th" else tr(v, k) for k, v in x.items()}
+            return m.get(x, x) if isinstance(x, str) else x
+        fake = tr(fm)
+    await pg.evaluate("(pub)=>{const s=pub.formulas.find(f=>f.tex);window.__asked=0;fmPremium=async()=>{if(!window.__asked++)throw new Error('offline');return {...pub,formulas:pub.formulas.map(f=>f.tex?f:{...s,...f})}}}", fake)
+    await pg.evaluate("fmOpenView()")
+    await pg.wait_for_timeout(600)
 
     async def fm_go(pos, wait=60):
         await pg.evaluate(f"fmGo({json.dumps(pos)})")
@@ -121,8 +135,14 @@ async def check(browser, base, lang, width, dark):
         if r[0] != sum(1 for f in fm["formulas"] if f["f"] == d and f["id"] in free) or r[3] > 1:
             fails.append(f"[{tag}] 수식 목록 {d}: 잠긴 수식의 식이 보임 {r}")
     await fm_go({"p": "home"}, 200)
+    if await pg.evaluate("window.__asked"):
+        fails.append(f"[{tag}] 수식: 이용권 없이 전체 자료를 요청함")
     await pg.evaluate("PRM.pass={active:true,until:Date.now()+864e5};passRender()")
-    await pg.wait_for_timeout(200)
+    await pg.wait_for_timeout(300)
+    if not await pg.evaluate("!!document.querySelector('#fmRoot [data-a=retry]') && !document.querySelector('#fmRoot .fm-buy, #fmRoot .fm-free')"):
+        fails.append(f"[{tag}] 수식: 전체 자료를 못 받았을 때 다시 시도 안내가 없음")
+    await pg.evaluate("(document.querySelector('#fmRoot [data-a=retry]')||{click(){}}).click()")
+    await pg.wait_for_timeout(300)
     for f in every:
         big, buy, _, over = await fm_go({"p": "card", "id": f})
         if not big or buy or over > 1:
