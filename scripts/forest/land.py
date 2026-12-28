@@ -1,5 +1,5 @@
-"""포토부터 EDS까지의 땅. 공정마다 지형, 흙, 길, 나무가 다름
-포토 = 은행나무 숲과 언덕, 식각 = 바위 협곡, 증착·이온주입 = 눈 고원, 금속 배선 = 호수, EDS = 벚꽃 온천 마을"""
+"""포토부터 패키징까지의 땅. 공정마다 지형, 흙, 길, 나무가 다름
+포토 = 은행나무 숲과 언덕, 식각 = 바위 협곡, 증착·이온주입 = 눈 고원, 금속 배선 = 호수, EDS = 벚꽃 온천 마을, 패키징 = 바닷가 항구"""
 from kit import *
 R.update(
  ginkgo=[(96,54,40),(156,90,40),(206,138,44),(236,182,56),(250,212,84),(255,234,130),(255,249,196)],
@@ -13,10 +13,11 @@ R.update(
  spring=[(90,142,84),(106,162,90),(126,182,98),(148,198,108),(176,216,124),(206,232,150)],
  spine=[(24,42,66),(34,62,82),(46,86,100),(72,120,130),(186,210,228),(230,242,250),(255,255,255)],
  reed=[(60,56,44),(104,96,54),(146,140,68),(182,178,88),(212,206,116),(236,230,158),(250,246,206)],
+ beach=[(210,170,116),(224,188,132),(238,208,154),(247,222,174),(252,235,196),(255,247,222)],
  plank=[(74,46,46),(110,70,56),(146,98,68),(180,128,84),(208,158,106),(232,190,138),(248,220,176)],
 )
 Y0=862          # 여기서부터 새 땅
-H=2860
+H=3460
 # 경계
 rimE=lambda x:1232+8*np.sin(x/41.0)+5*np.sin(x/17.0+1)          # 협곡 위 가장자리
 rimM=lambda x:1972+7*np.sin(x/36.0+2)+4*np.sin(x/14.0)           # 호수 위 얼음 절벽
@@ -28,9 +29,9 @@ def paint(s,rng,dist,cr,PMold):
     W,HH=s.w,s.h; X,Y=s.X,s.Y
     n8=noise(W,HH,9,105); n20=noise(W,HH,24,106); n5=noise(W,HH,5,107); n40=noise(W,HH,52,108); hx=h2(X,Y,3); nw=(n20-.5)*46+(n8-.5)*16
     Bm=np.zeros((HH,W),np.int8)
-    Bm[Y>Y0+22+nw*.9]=1; Bm[Y>rimE(X)]=2; Bm[Y>1606+nw*1.1]=3; Bm[Y>rimM(X)]=4; Bm[Y>2352+nw*.6]=5
+    Bm[Y>Y0+22+nw*.9]=1; Bm[Y>rimE(X)]=2; Bm[Y>1606+nw*1.1]=3; Bm[Y>rimM(X)]=4; Bm[Y>2352+nw*.6]=5; Bm[Y>2872+nw*.8]=6
     new=Bm>0
-    G={1:('agrass',1.9),2:('clay',2.4),3:('snow',3.3),4:('lakeg',2.0),5:('spring',2.1)}
+    G={1:('agrass',1.9),2:('clay',2.4),3:('snow',3.3),4:('lakeg',2.0),5:('spring',2.1),6:('beach',2.9)}
     for k,(r,b) in G.items():
         q=Bm==k
         t=b+(n20-.5)*2.2+(n8-.5)*1.2+(hx-.5)*.5+(n40-.5)*1.0
@@ -38,7 +39,7 @@ def paint(s,rng,dist,cr,PMold):
         if k==3: t=3.5+(n40-.5)*2.4+(n20-.5)*1.4+(n5-.5)*.4
         s.put(q,r,np.clip(t,.5,4.6 if k==3 else 3.7))
     # 경계에 섞이는 점
-    for k,r in ((1,'agrass'),(3,'snow'),(5,'spring')):
+    for k,r in ((1,'agrass'),(3,'snow'),(5,'spring'),(6,'beach')):
         e=dil8(dil8(dil8(Bm==k)))&(Bm==k-1)&(h2(X//2,Y//2,k)>.55); s.put(e,r,2.2)
     # ---------- 언덕과 절벽 ----------
     MASK={}
@@ -93,7 +94,8 @@ def paint(s,rng,dist,cr,PMold):
        ([(258,1322),(256,1370),(256,1400)],9),([(256,1342),(190,1352),(120,1350)],8),([(256,1476),(262,1540),(272,1600),(262,1660),(246,1730),(242,1800),(240,1880),(240,1966)],8.5),([(264,1580),(310,1580),(352,1577)],7.5),
        ([(250,1716),(200,1730),(130,1728)],7.5),([(246,1752),(296,1784),(370,1784)],7.5),([(240,1922),(200,1930),(150,1928)],7.5),
        ([(241,2016),(240,2040)],9),([(240,2320),(248,2380),(240,2440),(228,2514),(236,2572),(262,2640),(290,2676),(306,2700)],8.5),([(230,2512),(180,2520),(122,2518)],8),([(244,2590),(300,2624),(368,2622)],8),([(290,2676),(262,2722),(210,2758),(130,2760)],8),([(296,2690),(350,2716),(410,2712)],8),
-       ([(240,2322),(190,2330),(150,2328)],8)]
+       ([(240,2322),(190,2330),(150,2328)],8),
+       ([(410,2712),(436,2770),(430,2850),(426,2930),(420,3000)],8.5),([(420,3000),(380,3008),(330,3008),(240,3022),(120,3026)],8),([(238,3022),(236,3060),(236,3130),(236,3194)],8.5),([(236,3194),(190,3192),(140,3190)],8),([(236,3194),(300,3196),(352,3196),(420,3200)],8)]
     pd=np.full((HH,W),1e9)
     for p,w in P: pd=np.minimum(pd,dist(cr(p),w))
     pd=pd+(n8-.5)*6+(n5-.5)*3
@@ -105,8 +107,8 @@ def paint(s,rng,dist,cr,PMold):
     e=dil(PM)&~PM&~CL
     for k,r in {1:'agrass',2:'clay',3:'snow',4:'lakeg'}.items(): s.put(e&(zone==k),r,np.where(h2(X,Y,2)>.4,.6,1.4))
     # 온천 마을은 돌을 깐 길
-    q=PM&(zone==5); jj=np.floor((Y+n8*3)/7).astype(int); wv=9+(h2(jj,0,5)*7); ii=np.floor((X+h2(jj,1,5)*20)/wv).astype(int); fx=(X+h2(jj,1,5)*20)-ii*wv; fy=(Y+n8*3)-jj*7
-    t=4.2+(h2(ii,jj,6)-.5)*1.6-ins*.8; t=np.where((fx<1.1)|(fy<1.1),1.9,t); t=np.where((fy>=1.1)&(fy<2.2)&(fx>=1.1),t+.5,t); s.put(q,'stone',np.clip(t,1.2,5.4)); s.put(e&(zone==5),'spring',np.where(h2(X,Y,2)>.4,.4,1.2))
+    q=PM&(zone>=5); jj=np.floor((Y+n8*3)/7).astype(int); wv=9+(h2(jj,0,5)*7); ii=np.floor((X+h2(jj,1,5)*20)/wv).astype(int); fx=(X+h2(jj,1,5)*20)-ii*wv; fy=(Y+n8*3)-jj*7
+    t=4.2+(h2(ii,jj,6)-.5)*1.6-ins*.8; t=np.where((fx<1.1)|(fy<1.1),1.9,t); t=np.where((fy>=1.1)&(fy<2.2)&(fx>=1.1),t+.5,t); s.put(q&(zone==5),'stone',np.clip(t,1.2,5.4)); s.put(q&(zone==6),'cream',np.clip(t-.2,1.4,5.2)); s.put(e&(zone==5),'spring',np.where(h2(X,Y,2)>.4,.4,1.2)); s.put(e&(zone==6),'beach',np.where(h2(X,Y,2)>.4,.4,1.4))
     for _ in range(1500):
         x,y=rng.randrange(W-6),rng.randrange(Y0,HH-4)
         if not(PM[y,x] and pd[y,x]<-3): continue
@@ -136,8 +138,10 @@ def paint(s,rng,dist,cr,PMold):
     WAT|=lake
     spa=((((X-306)/50.0)**2+((Y-2470)/22.0)**2+(n8-.5)*.24)<1)|((((X-388)/34.0)**2+((Y-2444)/15.0)**2+(n8-.5)*.24)<1)
     WAT|=spa
+    shore=3246+8*np.sin(X/44.0+.6)+4*np.sin(X/17.0); isle=(((X-66)/46.0)**2+((Y-3334)/17.0)**2+(n8-.5)*.3)<1
+    sea=(Y>shore)&~isle; WAT|=sea
     def sh(m,k): o=np.zeros_like(m); o[k:]=m[:-k]; return o
-    LAKE=WAT&(Y>1900)&(Y<2360); CR=WAT&(Y<1600); SPA=WAT&(Y>2360)
+    LAKE=WAT&(Y>1900)&(Y<2360); CR=WAT&(Y<1600); SPA=WAT&(Y>2360)&(Y<2900)
     b1=CR&~sh(CR,11); boulders(s,b1&(Y<rimE(X)),'rock',141,cw=9,ch=10); boulders(s,b1&(Y>rimE(X)),'redrock',142,cw=10,ch=12)
     b2=LAKE&~sh(LAKE,6); boulders(s,b2,'rock',143,cw=9,ch=8,base=3.4)
     b3=SPA&~sh(SPA,4); s.put(b3,'stone',1.6+hx)
@@ -146,6 +150,7 @@ def paint(s,rng,dist,cr,PMold):
     def beach(m,lo,hi,r,k):
         b=(~WAT)&(sh(m,3)|sh(m,k)|np.roll(sh(m,3),3,1)|np.roll(sh(m,3),-3,1))&(Y>lo)&(Y<hi)&~CL&(n8>.12); s.put(b&~PM,r,np.clip(3.8+(h2(X,Y,9)-.5)*1.2-sh(m,2)*1.4,0,5)); return b
     bea=beach(LAKE,2060,2400,'sand',9)|beach(CR&(Y>rimE(X)),1300,1600,'clay',5)
+    wet=(Y>shore-9+n8*5)&~WAT&(Y>3200); s.put(wet&~isle,'beach',np.clip(.2+(n8-.5)*1.4+(Y<shore-6)*1.2,0,2)); ig=isle|dil(isle); boulders(s,(isle|sh(isle,6))&(Y>3318),'stone',151,cw=11,ch=10,base=3.4); s.put(isle&(Y<3336)&((((X-66)/40.0)**2+((Y-3328)/10.0)**2)<1),'spring',2.4+hx); WAT&=~(isle|sh(isle,6)); WATER&=WAT
     s.shade(dil(WATER)&~WATER&bank,(.55,.55,.72)); sd=(~WAT)&dil(WAT)&~bea&(Y>Y0); s.put(sd,'rock',1.4+hx*2)
     g=random.Random(5)
     for cx_,cy_,rx,ry in ((306,2468,53,25),(388,2442,37,18)):   # 온천 가장자리 돌
@@ -164,9 +169,22 @@ def paint(s,rng,dist,cr,PMold):
     boards(284,2116,146,62,False)       # 도금소 마루
     boards(244,1398,24,62,True)         # 협곡 다리
     boards(158,2150,22,12,False); boards(186,2262,24,13,False)
+    boards(262,3230,26,112,True); boards(236,3336,78,18,False)       # 항구
+    # 꼬마 기차 선로
+    tp=[]; r_=16
+    for x in range(420,44+r_,-1): tp.append((x,3052,0,1))
+    for a in range(0,91,3): t_=math.radians(a); tp.append((44+r_-math.sin(t_)*r_,3052+r_-math.cos(t_)*r_,-math.sin(t_),-math.cos(t_)))
+    for y in range(3052+r_,3214-r_): tp.append((44,y,1,0))
+    for a in range(0,91,3): t_=math.radians(a); tp.append((44+r_-math.cos(t_)*r_,3214-r_+math.sin(t_)*r_,-math.cos(t_),math.sin(t_)))
+    for x in range(44+r_,452): tp.append((x,3214,0,1))
+    TR_=np.zeros((HH,W),bool)
+    for i,(x,y,nx,ny) in enumerate(tp):
+        if i%7==0: q=s.line([(x-nx*8,y-ny*6),(x+nx*8,y+ny*6)],3); s.flat(dil(q),(96,66,58)); s.put(q,'plank',3.4); TR_|=dil(q)
+    for sg in (-1,1):
+        for x,y,nx,ny in tp: a,b=int(round(x+nx*5*sg)),int(round(y+ny*3.4*sg)); s.px(a,b+1,(58,52,74)); s.px(a,b,R['steel'][4]); TR_[b:b+2,a]=1
     WATER&=~BD; WAT&=~BD
     # 장식: 낙엽, 꽃잎, 마른 풀, 꽃
-    blk=WAT|CL|BD
+    blk=WAT|CL|BD|dil8(TR_)
     free=~blk&~PM&~bea
     def tuft(x,y,k,r,b):
         for i in range(-k,k+1):
@@ -193,6 +211,12 @@ def paint(s,rng,dist,cr,PMold):
                 for i in range(w): s.px(x+i,y-int(1.6*math.sin(i/w*3.14)),R['snow'][5]); s.px(x+i,y+1-int(1.6*math.sin(i/w*3.14)),R['snow'][1])
             elif rng.random()<.25: tuft(x,y,1,'spine',2)
         elif z==4: tuft(x,y,rng.choice([1,2,2]),'lakeg',2)
+        elif z==6:
+            if y>3236: continue
+            if rng.random()<.3 and y<3000: tuft(x,y,rng.choice([1,2,2]),'reed',3)
+            elif rng.random()<.4:
+                for i in range(rng.randrange(5,13)): s.px(x+i,y+int(1.2*math.sin(i/2.2)),R['beach'][0]); s.px(x+i,y+1+int(1.2*math.sin(i/2.2)),R['beach'][5])
+            elif rng.random()<.3: s.px(x,y,(255,250,240)); s.px(x+1,y,(250,190,180)); s.px(x,y+1,(230,160,150))
         else:
             if rng.random()<.45: tuft(x,y,rng.choice([1,2]),'spring',2)
             else:
@@ -200,7 +224,7 @@ def paint(s,rng,dist,cr,PMold):
     def flower(x,y,c):
         s.px(x,y-1,R[c][5]); s.px(x-1,y,R[c][5]); s.px(x+1,y,R[c][4]); s.px(x,y+1,R[c][3]); s.px(x,y,R['gold'][4]); s.px(x,y+2,R['leaf'][2])
     for _ in range(60):
-        a,b=rng.randrange(W),rng.randrange(2010,HH); c=rng.choice(['cream','violet','blue','gold'] if b<2360 else ['pink','cream','pink','red'])
+        a,b=rng.randrange(W),rng.randrange(2010,2860); c=rng.choice(['cream','violet','blue','gold'] if b<2360 else ['pink','cream','pink','red'])
         for _ in range(rng.randrange(3,8)):
             x,y=int(a+rng.gauss(0,8)),int(b+rng.gauss(0,5))
             if 3<x<W-3 and Y0<y<HH-5 and free[y,x]: flower(x,y,c)
@@ -312,6 +336,74 @@ def hump(k,frame=0):
     else:
         s.flat(s.rect(8,8,9,7),m); s.flat(s.rect(9,10,2,1),(60,40,44)); s.flat(s.rect(14,10,2,1),(60,40,44)); s.flat(s.rect(11,13,3,1),d); q=s.rect(8,3,9,4); s.flat(q,(250,250,250)); s.edge(q)
     return s
+def palm(seed,h):
+    s=S(66,h+22); g=random.Random(seed); lean=g.choice([-9,8]); bx=33-lean/2; 
+    for y in range(16,h+18):
+        k=(y-16)/(h+2); x=bx+lean*(1-k)**1.6; w=2.4+k*1.6
+        for i in range(int(-w),int(w)+1): s.px(int(x+i),y,R['wood'][int(np.clip(4.4-(i+w)/(2*w)*2.6-(1.4 if y%5==0 else 0),0,6))])
+    tx,ty=bx+lean,17
+    for a,l in ((-2.9,24),(-2.4,21),(-1.9,16),(-1.2,17),(-.7,21),(-.2,25),(.35,19),(2.8,19)):
+        P_=[]
+        for i in range(int(l)): 
+            t=i/l; P_.append((tx+math.cos(a)*i,ty+math.sin(a)*i*.8+t*t*13))
+        for i,(x,y) in enumerate(P_):
+            w=3.6*math.sin(min(1,(i+2)/len(P_))*3.0)+.6
+            for j in range(int(-w),int(w)+1): s.px(int(x),int(y+j),R['leaf'][int(np.clip(4.6-(j+w)/(2*w+.1)*3-(a>0)*.8+(i%3==0)*-.8,1,6))])
+    for dx,dy in ((-3,3),(2,4),(0,1)): q=s.ell(tx+dx,ty+dy,2.6,2.6); s.put(q,'wood',3.6-(s.X-tx-dx)*.5)
+    s.outline((36,52,50)); return s.crop()
+def shell(k):
+    s=S(18,16)
+    if k<2: q=s.poly([(9,13),(2,6),(5,2),(9,1),(13,2),(16,6)]); s.put(q,'pink' if k else 'cream',5.4-((s.X-2)%4==0)*1.6-(s.Y)*.08); s.edge(q)
+    else:
+        P_=[(9+math.cos(-1.57+i*.6283)*(7 if i%2==0 else 3),8+math.sin(-1.57+i*.6283)*(7 if i%2==0 else 3)) for i in range(10)]; q=s.poly(P_); s.put(q,'maple',4.6-(s.X-9)*.12); s.edge(q); s.px(9,8,(255,240,200))
+    return s.crop()
+def lampP():
+    """항구 가로등"""
+    s=S(20,46); q=s.rect(8,14,4,28); s.put(q,'cream',np.where((s.Y//4)%2==0,5.4,4)); s.a[q&((s.Y//4)%2==1),:3]=R['blue'][4]; s.edge(q); q=s.rect(5,40,10,4); s.put(q,'stone',4.6); s.edge(q); q=s.ell(9.5,9,6,6); s.put(q,'gold',6-np.hypot(s.X-7.5,s.Y-7)*.28,glow=True); s.edge(q); q=s.rect(6,14,8,2); s.put(q,'gold',4); s.edge(q); return s.crop()
+def parasol():
+    s=S(54,56); q=s.rect(26,18,3,34); s.put(q,'cream',np.where(s.X==26,5.6,3.6)); s.edge(q); d=(s.ell(27,24,24,20)&(s.Y<=24)); st=np.floor((np.arcsin(np.clip((s.X-27)/(24*np.sqrt(np.clip(1-((s.Y-24)/20.0)**2,.01,1))),-1,1))/1.5708+1)*3.5).astype(int)
+    s.put(d&(st%2==0),'red',4.8-(s.X-3)/48*1.6); s.put(d&(st%2==1),'cream',5.6-(s.X-3)/48*1.4); s.edge(d); q=s.ell(27,4,2.4,2.4); s.put(q,'gold',5); s.edge(q)
+    q=s.poly([(6,48),(22,44),(24,50),(8,54)]); s.put(q,'teal',4.6); s.edge(q); return s.crop()
+def castle():
+    s=S(44,36)
+    for x,w,h_ in ((4,10,16),(28,10,16),(14,14,22)):
+        q=s.rect(x,32-h_,w,h_); s.put(q,'beach',2.4-(s.X-x)/w*2); s.edge(q,(132,92,66))
+        for i in range(0,w,4): q=s.rect(x+i,30-h_,2,3); s.put(q,'beach',3); s.edge(q,(132,92,66))
+    s.flat(s.rect(19,24,4,8),(140,98,70)); s.flat(s.rect(20,0,1,8),OUT); q=s.poly([(21,1),(29,3),(21,6)]); s.put(q,'red',4.6); return s.crop()
+def ball():
+    s=S(18,18); q=s.ell(8.5,8.5,7,7); s.put(q,'cream',5.6); a=np.arctan2(s.Y-6,s.X-6)
+    for i,c in enumerate(('red','blue','gold')): s.put(q&(((a+3.14)/2.09).astype(int)==i)&(np.sin(a*1.5+i)>-.2),c,4.8-(s.X-8)*.1-(s.Y-8)*.1)
+    s.edge(q); return s.crop()
+def towel():
+    s=S(40,20); q=s.poly([(6,2),(38,2),(33,17),(1,17)]); s.put(q,'blue',np.where((s.X//4)%2==0,5.6,4)); s.edge(q); q=s.ell(30,6,4,2.4); s.put(q,'cream',5.4); s.edge(q); return s.crop()
+def cratep():
+    s=S(20,18); q=s.rect(2,3,15,13); s.put(q,'plank',np.where((s.Y-3)%4==3,2.4,4.4)-(s.X-2)/15); s.edge(q); s.put(s.rect(2,3,2,13)|s.rect(15,3,2,13),'plank',5); s.flat(s.rect(7,7,6,5),R['blue'][4]); s.flat(s.rect(9,8,2,3),(255,250,240)); return s.crop()
+def rowboat():
+    s=S(52,26); q=s.poly([(2,8),(50,8),(42,22),(10,22)]); s.put(q,'teal',4.6-(s.Y-8)*.12-(s.X)/70); s.edge(q); s.flat(s.rect(4,8,44,2),(255,248,230)); q=s.rect(16,11,4,4)|s.rect(30,11,4,4); s.put(q,'plank',4); s.edge(q); return s.crop()
+def lighthouse():
+    s=S(54,122); v=np.clip((s.Y-34)/78.0,0,1); hw=9+7*v; q=(np.abs(s.X-26.5)<=hw)&(s.Y>=34)&(s.Y<=112); k=(s.X-26.5)/hw; b=np.interp(k,[-1,-.4,1],[4,5.8,3]); s.put(q,'cream',b); s.put(q&(((s.Y-34)//13)%2==1),'red',b-.6); s.edge(q)
+    q=s.rect(13,30,28,5); s.put(q,'slate',np.where(s.Y==30,5.4,3.4)); s.edge(q); q=s.rect(18,15,18,15); s.put(q,'gold',5.8-np.abs(s.X-26.5)*.12,glow=True); s.edge(q); s.flat(s.rect(23,15,1,15)|s.rect(30,15,1,15),(110,80,70)); q=s.poly([(14,15),(26,3),(27,3),(39,15)]); s.put(q,'red',4.8-(s.X-14)*.08); s.edge(q); q=s.ell(26.5,3,2.4,2.4); s.put(q,'gold',5); s.edge(q)
+    q=s.rect(22,96,9,16)|s.ell(26,97,4.6,4.6); s.put(q,'wood',3.8); s.edge(q)
+    for y in (52,76): q=s.rect(24,y,5,6); s.put(q,'gold',5); s.edge(q)
+    return s.crop()
+def ship():
+    """완성된 반도체를 싣고 나갈 배"""
+    s=S(150,96); h_=s.poly([(4,58),(146,54),(132,86),(18,86)]); s.put(h_,'blue',4.8-(s.Y-54)*.06-(s.X)/150*1.2); s.edge(h_); s.put(h_&(s.Y>77),'red',4-(s.X)/150*1.4); s.put(h_&(s.Y<61+ (74-s.X)*.03),'cream',5.4-(s.X)/150)
+    for x in range(26,118,16): q=s.ell(x,70,3,3); s.put(q,'gold',5.4,glow=True); s.edge(q)
+    # 화물
+    for i,(x,y,c) in enumerate(((56,42,'red'),(74,42,'gold'),(92,41,'teal'),(110,41,'pink'),(65,28,'violet'),(83,28,'blue'),(101,27,'red'))): q=s.rect(x,y,17,14); s.put(q,c,np.where((s.X-x)%4==0,3.2,4.6)-(s.X-x)*.04); s.edge(q); s.flat(s.rect(x+6,y+4,5,5),(255,248,230)); s.flat(s.rect(x+7,y+5,3,3),(60,70,98))
+    q=s.rect(18,28,32,30); s.put(q,'cream',5.6-(s.X-18)*.04); s.edge(q); q=s.rect(14,23,40,6); s.put(q,'red',np.where(s.Y==23,5.4,3.8)); s.edge(q)
+    for x in (22,31,40): q=s.rect(x,33,6,7); s.put(q,'gold',5.4,glow=True); s.edge(q)
+    q=s.rect(27,6,12,17); s.put(q,'gold',np.interp((s.X-27)/12,[0,.3,1],[3.6,5.2,2.6])); s.edge(q); s.put(s.rect(27,10,12,5),'cream',5.4); q=s.rect(26,3,14,4); s.put(q,'slate',3.4); s.edge(q)
+    s.put(s.rect(130,26,2,28),'wood',4); q=s.poly([(132,27),(145,31),(132,36)]); s.put(q,'gold',4.8); s.edge(q); return s
+def trophy():
+    """8대 공정 완주 기념비: 금빛 칩"""
+    s=S(74,86); q=s.ell(36.5,72,33,10); s.put(q,'stone',2.6); s.edge(q); q=s.ell(36.5,68,33,10); s.put(q,'cream',4.8-(s.X-36)/50); s.edge(q); g=random.Random(5)
+    for i in range(34): a=g.random()*6.283; x,y=36+math.cos(a)*28,68+math.sin(a)*7; c=g.choice(['pink','red','gold','violet','cream']); s.flat(s.rect(int(x),int(y),2,2),R[c][5]); s.px(int(x),int(y)+2,R['leaf'][3])
+    q=s.rect(26,50,21,17); s.put(q,'stone',np.where(s.Y==50,5.8,4.4)-(s.X-26)*.05); s.edge(q); s.flat(s.rect(30,56,13,5),R['gold'][4])
+    for i in range(5):
+        for x in (8,58): s.flat(s.rect(x,13+i*7,8,4),OUT); s.put(s.rect(x+1,14+i*7,6,2),'gold',5)
+    q=s.rect(14,6,45,44); s.put(q,'gold',5.4-(s.X-14)*.04-(s.Y-6)*.03); s.edge(q); q=s.rect(18,10,37,36); s.put(q,'amber',3.6-(s.X-18)*.03); s.edge(q,(150,96,40)); p=s.poly([(36+math.cos(-1.5708+i*.6283)*(15 if i%2==0 else 6.4),29+math.sin(-1.5708+i*.6283)*(15 if i%2==0 else 6.4)) for i in range(10)]); s.put(p,'gold',6-(s.X-22)*.06); s.edge(p,(150,96,40)); return s
 def vehicles():
     """FOUP을 나르는 탈것. 0은 빈 것, 1은 실은 것"""
     def foup(s,x,y): q=s.rect(x,y,12,10); s.put(q,'amber',np.where(s.Y==y,5.4,3.6)-(s.X-x)*.12); s.edge(q); s.flat(s.rect(x+2,y+3,8,4),(255,246,214)); s.flat(s.rect(x+4,y-2,4,2),OUT)
@@ -336,6 +428,13 @@ def vehicles():
         q=s.poly([(8,16),(36,16),(33,23),(11,23)]); s.put(q,'plank',np.where(s.Y==16,5.4,3.6)); s.edge(q); s.flat(s.line([(8,16),(2,12)],3),OUT); s.put(s.line([(8,16),(2,12)],1),'plank',5)
         for x in (15,29): q=s.ell(x,25,5,5); s.put(q,'wood',2); s.edge(q); s.put(s.ell(x,25,2.4,2.4),'gold',4)
         o[f'hcart{f}']=(s,22,30)
+    for f in (0,1):      # 꼬마 기차
+        s=S(74,40); q=s.rect(44,14,22,14); s.put(q,'red',np.interp((s.Y-14)/14,[0,.25,1],[4,5.4,2.6])); s.edge(q); q=s.rect(36,6,13,22); s.put(q,'teal',4.6-(s.X-36)*.1); s.edge(q); q=s.rect(39,10,7,7); s.put(q,'gold',5.4); s.edge(q); q=s.rect(34,3,17,4); s.put(q,'cream',np.where(s.Y==3,5.8,4)); s.edge(q)
+        q=s.rect(58,6,5,8); s.put(q,'slate',4); s.edge(q); q=s.rect(56,3,9,4); s.put(q,'gold',4.8); s.edge(q); q=s.ell(66,20,2.4,2.4); s.put(q,'gold',5.8); s.edge(q)
+        q=s.rect(5,20,24,8); s.put(q,'amber',np.where(s.Y==20,5,3.2)); s.edge(q); s.flat(s.rect(29,25,7,2),OUT)
+        if f: foup(s,11,10)
+        for x,r_ in ((10,3.6),(23,3.6),(40,4),(51,4),(62,4)): q=s.ell(x,30,r_,r_); s.put(q,'slate',3); s.edge(q); s.put(s.ell(x,30,1.4,1.4),'gold',5)
+        o[f'train{f}']=(s,36,33)
     s=S(30,66)
     for a,b in (((4,62),(13,8)),((25,62),(16,8))): s.flat(s.line([a,b],4),OUT); s.put(s.line([a,b],2),'wood',4 if a[0]<10 else 2.6)
     for y,w in ((24,7),(40,12),(54,17)): q=s.rect(15-w//2-1,y,w+1,2); s.put(q,'wood',3.4); s.edge(q)
@@ -353,14 +452,16 @@ def sprites(add,SP):
     for i in range(2): o=lily(80+i); add(f'lily{i}',o,o.w//2,o.h//2)
     add('gbush0',bush(91,10,7,'ginkgo')); add('gbush1',bush(92,11,7,'maple')); add('dbush',bush(93,9,6,'reed')); add('pbush',bush(94,11,8,'leaf','pink')); add('sbush',bush(95,10,6,'spine')); add('lbush',bush(96,11,7,'leaf','violet'))
     for i,(a,b,c,r) in enumerate([(1,11,8,'redrock'),(2,7,5,'redrock'),(3,11,8,'icerock'),(4,7,5,'icerock'),(5,12,8,'stone')]): add(f'rk{i}',rock(100+a,b,c,r))
+    for i,(a,b) in enumerate([(1,50),(2,42),(3,58)]): add(f'palm{i}',palm(a,b))
+    add('shell0',shell(0)); add('shell1',shell(1)); add('star0',shell(2)); add('lampP',lampP()); add('parasol',parasol()); add('castle',castle()); add('ball',ball()); add('towel',towel()); add('cratep',cratep()); add('light',lighthouse()); add('boatp',rowboat()); o=ship(); add('ship',o,74,86); add('trophy',trophy())
     add('lampR',lampR()); add('lampT',lampT()); add('lampS',lampS()); add('snowman',snowman()); add('barrel',barrel()); add('icecube',cube()); g=gate(); add('gate',g,59,79); a=archb(); add('archb',a,22,54)
     for k in ('capy','mon'): add('bath_'+k,hump(k),12,17)
 
 # ---------- 자리 ----------
-POS=dict(coat=(106,1000),scan=(334,1066),dev=(130,1180),etch=(120,1336),ash=(352,1564),imp=(130,1714),anneal=(372,1770),depo=(150,1914),seed=(106,2130),plate=(356,2168),cmp=(140,2314),burn=(122,2504),probe=(368,2606),repair=(130,2744))
+POS=dict(coat=(106,1000),scan=(334,1066),dev=(130,1180),etch=(120,1336),ash=(352,1564),imp=(130,1714),anneal=(372,1770),depo=(150,1914),seed=(106,2130),plate=(356,2168),cmp=(140,2314),burn=(122,2504),probe=(368,2606),repair=(130,2744),saw=(336,2986),bond=(120,3008),mold=(140,3172),final=(352,3178))
 SIGNS=[(300,1214),(214,1604),(282,1954),(196,2362),(424,2700)]
 # 건물이 서거나 가리지 말아야 할 곳
-FOOT=[(20,882,172,1052),(280,900,410,1092),(56,1064,226,1230),(40,1236,206,1356),(290,1440,436,1616),(14,1630,244,1764),(296,1690,440,1816),(80,1720,222,1962),(20,2010,190,2170),(270,2040,440,2190),(40,2200,240,2334),(26,2366,214,2550),(284,2486,462,2652),(34,2530,232,2790),(188,2340,308,2436),(250,2430,440,2516),(300,1846,446,1930),(230,1380,284,1500),(340,1150,460,1230),(318,1330,430,1450),(278,1130,350,1160),(228,1180,290,1420)]+[(x-24,y-34,x+24,y+20) for x,y in SIGNS]
+FOOT=[(20,882,172,1052),(280,900,410,1092),(56,1064,226,1230),(40,1236,206,1356),(290,1440,436,1616),(14,1630,244,1764),(296,1690,440,1816),(80,1720,222,1962),(20,2010,190,2170),(270,2040,440,2190),(40,2200,240,2334),(26,2366,214,2550),(284,2486,462,2652),(34,2530,232,2790),(256,2880,470,3030),(40,2890,206,3046),(56,3058,222,3240),(270,3060,452,3240),(224,3060,300,3240),(186,2900,280,3014),(188,2340,308,2436),(250,2430,440,2516),(300,1846,446,1930),(230,1380,284,1500),(340,1150,460,1230),(318,1330,430,1450),(278,1130,350,1160),(228,1180,290,1420)]+[(x-24,y-34,x+24,y+20) for x,y in SIGNS]
 def plant(rng,LD,rail):
     PM,blk,B,CL=LD['PM'],LD['blk'],LD['B'],LD['CL']; HH,W=PM.shape; TR=[]; BU=[]; D=[]
     def ok(x,y,r=8,foot=True):
@@ -371,11 +472,12 @@ def plant(rng,LD,rail):
         if foot and any(a<x<c and b<y<d for a,b,c,d in FOOT): return False
         if foot and r>7 and any(a<x<c and b<y<d for a,b,c,d in rail): return False
         return True
-    KIND={1:['gk0','gk1','gk2','gk3','gk4','gk0','gk2'],2:['hd0','hd2','hd3','hd3','hd1','pine1','olive0'],3:['sp0','sp1','sp2','sp3','sp0','bare0','bare1'],4:['tree0','tree2','olive0','tree4','pine1','tree3'],5:['ck0','ck1','ck2','ck0','ck1','pine0','tree2']}
+    KIND={1:['gk0','gk1','gk2','gk3','gk4','gk0','gk2'],2:['hd0','hd2','hd3','hd3','hd1','pine1','olive0'],3:['sp0','sp1','sp2','sp3','sp0','bare0','bare1'],4:['tree0','tree2','olive0','tree4','pine1','tree3'],5:['ck0','ck1','ck2','ck0','ck1','pine0','tree2'],6:['palm0','palm1','palm2']}
     def bio(y,x): return int(B[min(HH-1,max(0,int(y))),min(W-1,max(0,int(x)))]) or 1
     def dens(x,y):
         z=bio(y,x); e=min(x,W-x)
-        if y>2792: return .95
+        if 2790<y<2868: return 0 if 388<x<474 else .92
+        if z==6: return .8 if e<24 else .3 if e<44 else .06 if y<3000 else .02
         if 1596<y<1622 and not 190<x<330: return .8
         if e<26: return {2:.5}.get(z,.92)
         if e<46: return {2:.12,4:.45}.get(z,.6)
@@ -388,10 +490,10 @@ def plant(rng,LD,rail):
         k=rng.choice(KIND[bio(y,x)])
         hh={'hd2':(20,44,68),'hd0':(18,40)}.get(k,(16,32))      # 잎이나 바위가 건물을 가리는 자리는 비움
         if any(a-12<x<c+12 and b<y-h<d-6 for h in hh for a,b,c,d in FOOT): continue
-        if y>2792: k=rng.choice(['ck0','ck1','pine0','pine2','tree0','tree1','pine3','ck2'])
+        if 2790<y<2868: k=rng.choice(['ck0','ck1','pine0','pine2','tree0','tree1','palm0','palm1'] if y<2844 else ['palm0','palm1','palm2','tree2'])
         TR.append((x,y,k))
-    BK={1:['gbush0','gbush1','rock0','stump','gbush0'],2:['rk0','rk1','dbush','dbush','rk0'],3:['rk2','rk3','sbush','sbush','icecube'],4:['lbush','bush1','fern','rock1','lbush'],5:['pbush','pbush','rk4','fern','bush3']}
-    for z,n in ((1,15),(2,20),(3,15),(4,10),(5,16)):
+    BK={1:['gbush0','gbush1','rock0','stump','gbush0'],2:['rk0','rk1','dbush','dbush','rk0'],3:['rk2','rk3','sbush','sbush','icecube'],4:['lbush','bush1','fern','rock1','lbush'],5:['pbush','pbush','rk4','fern','bush3'],6:['shell0','shell1','star0','dbush','rock1']}
+    for z,n in ((1,15),(2,20),(3,15),(4,10),(5,16),(6,20)):
         c=0
         for _ in range(900):
             x,y=rng.uniform(6,W-6),rng.uniform(Y0,HH)
@@ -405,5 +507,5 @@ def plant(rng,LD,rail):
     D+=[(228,1000,'lamp'),(286,1160,'lamp'),(176,1206,'lamp'),(166,1030,'bench'),(62,1024,'logs'),(300,1080,'fence'),(400,1090,'fence'),(224,1330,'lampT'),(292,1336,'lampT'),(226,1412,'lampT'),(286,1476,'lampT'),(296,1590,'barrel'),(408,1574,'barrel'),(420,1580,'barrel'),
         (282,1640,'lampS'),(214,1748,'lampS'),(276,1890,'lampS'),(438,1784,'lampS'),(214,1960,'lampS'),(294,1900,'snowman'),(56,1926,'icecube'),(74,1932,'icecube'),(64,1920,'icecube'),(276,1734,'logs'),
         (222,2042,'lamp'),(260,2042,'lamp'),(438,2184,'lamp'),(260,2312,'lamp'),(48,2146,'fence'),(270,2330,'bench'),(420,2130,'barrel'),
-        (262,2452,'lampR'),(210,2544,'lampR'),(268,2574,'lampR'),(304,2640,'lampR'),(206,2776,'lampR'),(330,2716,'lampR'),(274,2520,'bench'),(420,2486,'pbush'),(248,2420,'gate')]
+        (262,2452,'lampR'),(210,2544,'lampR'),(268,2574,'lampR'),(304,2640,'lampR'),(206,2776,'lampR'),(330,2716,'lampR'),(274,2520,'bench'),(420,2486,'pbush'),(396,2880,'lampP'),(454,2952,'lampP'),(256,3078,'lampP'),(214,3164,'lampP'),(440,3166,'lampP'),(252,3240,'lampP'),(300,3346,'lampP'),(442,3040,'parasol'),(30,2960,'parasol'),(24,3240,'castle'),(448,3098,'ball'),(66,3236,'towel'),(226,2962,'cratep'),(424,3130,'cratep'),(438,3136,'cratep'),(66,3338,'light'),(420,3238,'boatp'),(248,2420,'gate')]
     return [(x,y,k) for x,y,k in TR],BU,LY,WR,D
