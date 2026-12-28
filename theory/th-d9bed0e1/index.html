@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=39"></script>
+  <script src="../../i18n.js?v=40"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>SPC 관리도 읽기 정리 — 분석·품질 직무 | 반도체 새김</title>
-  <meta name="description" content="이용권으로 읽을 수 있는 심화 가이드입니다."><link rel="canonical" href="https://semicarve.com/theory/th-d9bed0e1/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="SPC 관리도 읽기 정리 — 분석·품질 직무 | 반도체 새김"><meta property="og:description" content="이용권으로 읽을 수 있는 심화 가이드입니다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-d9bed0e1/">
+  <meta name="description" content="현장에는 매일 숫자가 쌓인다. 막 두께, 선폭, 챔버 압력, 식각률, 입자 수. 이 숫자들은 같은 조건으로 돌려도 매번 조금씩 다르다. 그래서 어려운 질문이 생긴다."><link rel="canonical" href="https://semicarve.com/theory/th-d9bed0e1/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="SPC 관리도 읽기 정리 — 분석·품질 직무 | 반도체 새김"><meta property="og:description" content="현장에는 매일 숫자가 쌓인다. 막 두께, 선폭, 챔버 압력, 식각률, 입자 수. 이 숫자들은 같은 조건으로 돌려도 매번 조금씩 다르다. 그래서 어려운 질문이 생긴다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-d9bed0e1/">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2115,6 +2115,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   .ps-l h5{margin:0;padding:.55rem .9rem .1rem;font-size:.66rem;font-weight:800;color:var(--cy)} .ps-l details ul{margin:0;padding:.2rem .9rem .65rem 1.9rem;display:grid;gap:.2rem;font-size:.7rem;line-height:1.5;color:var(--ink);list-style:disc}
   .ps-f{margin:0;padding:.6rem .9rem;border-top:1px solid var(--line);font-size:.66rem;line-height:1.55;color:var(--dim);word-break:keep-all}
   .pass-scope.mini{margin:0 0 .9rem} .pass-scope.mini .ps-row{padding:.45rem .9rem} .pml-btns+.pass-scope,.pm-lock .pass-scope{max-width:22rem;margin-left:auto;margin-right:auto}
+  .gq{margin:1.4rem 1rem;padding:1rem 1.1rem;border:1px solid rgba(128,140,165,.35);border-radius:.9rem} .gq h2,.gq h4{margin:0 0 .6rem;font-size:.85rem;font-weight:800} .gq ol{margin:0;padding-left:1.1rem;list-style:decimal;font-size:.85rem;line-height:1.7;word-break:keep-all} .gq li+li{margin-top:.35rem} .gq small{display:block;margin-top:.6rem;font-size:.66rem;opacity:.6}
+  .gq-pay{margin:1.4rem 0 0;padding:1rem;border:1px solid rgba(128,140,165,.35);border-radius:.9rem;text-align:center;font-size:.85rem;line-height:1.8}
   .adv-tz-end{margin:1.2rem 0 0;padding-top:.7rem;border-top:1px dashed rgba(128,140,165,.5);text-align:center;font-size:.72rem;font-weight:700;opacity:.65}
   .pm-price{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem .9rem;margin:0 0 .8rem;font-size:.8rem;color:var(--h)} .pm-price i{font-style:normal;color:var(--dim)} .pm-price small{flex-basis:100%;text-align:center;font-size:.66rem;color:var(--dim)}
   .pm-have{display:block;margin:.6rem auto 0;background:none;border:0;padding:0;font-size:.72rem;color:var(--dim);text-decoration:underline;cursor:pointer}
@@ -2218,7 +2220,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SPC 관리도 읽기", "description": "이용권으로 읽을 수 있는 심화 가이드입니다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d9bed0e1/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "SPC 관리도 읽기"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SPC 관리도 읽기", "description": "현장에는 매일 숫자가 쌓인다. 막 두께, 선폭, 챔버 압력, 식각률, 입자 수. 이 숫자들은 같은 조건으로 돌려도 매번 조금씩 다르다. 그래서 어려운 질문이 생긴다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2026-12-27", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d9bed0e1/", "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".paywall"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "SPC 관리도 읽기"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2937,7 +2939,39 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">심화 이론 <span class="opacity-50">/</span> 분석·품질 직무 <span class="opacity-50">·</span> 약 20분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">SPC 관리도 읽기</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#분석·품질 직무</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#SPC</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#관리도</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#공정 능력</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#이상 신호</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><p>이용권으로 읽을 수 있는 심화 가이드입니다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-c7188c38/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">FDC와 OCAP</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li><li><a href="../th-ef716684/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">5-Why와 불량 보고서</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li><li><a href="../th-1886d83d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">측정을 믿는 법 (Gauge R&amp;R)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li><li><a href="../th-7d4000b6/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Excursion 대응: Hold · 영향 범위 · 처분</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li></ul></nav></div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">심화 이론 <span class="opacity-50">/</span> 분석·품질 직무 <span class="opacity-50">·</span> 약 20분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">SPC 관리도 읽기</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#분석·품질 직무</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#SPC</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#관리도</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#공정 능력</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#이상 신호</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">✏️ 개요</span>숫자의 흔들림을 한 장의 그림으로</div>
+
+<p>현장에는 매일 숫자가 쌓인다. 막 두께, 선폭, 챔버 압력, 식각률, 입자 수. 이 숫자들은 같은 조건으로 돌려도 매번 조금씩 다르다. 그래서 어려운 질문이 생긴다. 오늘 나온 값이 평소의 흔들림 안인지, 무언가 바뀌었다는 신호인지를 어떻게 구분할까?</p>
+<p>그 답이 <button type="button" class="th-term" data-def="Control Chart. 시간 순서대로 찍은 점에 중심선(CL)과 위아래 관리 한계(UCL·LCL)를 그은 그림. 점이 평소의 흔들림 안인지 이상 신호인지 가르는 도구.">관리도</button>다. SPC(통계적 공정 관리)는 이 그림을 써서 공정이 안정된 상태인지를 매일 지켜보는 방법이다. 이 글은 관리도가 어떻게 만들어지는지, 어떤 모양이 이상 신호인지, 신호가 나왔을 때 무엇을 하는지를 차례로 보고, 마지막에 직접 차트를 보고 판정하는 연습을 한다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>관리도가 말해 주는 것</th>
+<th>말해 주지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공정</td>
+<td>평소와 같은지 달라졌는지</td>
+<td>왜 달라졌는지</td>
+</tr>
+<tr>
+<td>제품</td>
+<td>불량이 날 가능성이 커졌는지</td>
+<td>지금 이 웨이퍼가 합격인지</td>
+</tr>
+<tr>
+<td>시점</td>
+<td>변화가 일어난 가장 이른 때</td>
+<td>어떻게 고칠지</td>
+</tr>
+</tbody>
+</table></div>
+<div class="custom-highlight-box">[읽는 법] 관리도는 합격과 불합격을 가르는 그림이 아니다. 공정이 스스로 약속한 평소 모습에서 벗어났는지를 보는 그림이라서, 불량이 나기 전에 먼저 울리는 경보가 된다.</div>
+
+<figure class="dg" data-dg="fld-spc-shots" data-cap="고르게 흩어지는 흔들림은 받아들이고, 무리가 옮겨 가거나 한 점이 튀는 것은 잡아낸다"></figure></div><section class="gq"><h2>면접 대비 질문</h2><ol><li>관리 한계와 규격 한계의 차이는?</li><li>한계 안에 있어도 이상으로 보는 패턴은?</li><li>범위 차트를 먼저 보는 이유는?</li></ol><small>본문 내용으로 만든 연습 질문</small></section><div class="paywall gq-pay"><p><b>이 글의 나머지는 이용권으로 열립니다.</b></p><p>30일 4,900원 · 90일 11,900원 · 자동 결제 없음</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-c7188c38/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">FDC와 OCAP</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li><li><a href="../th-ef716684/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">5-Why와 불량 보고서</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li><li><a href="../th-1886d83d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">측정을 믿는 법 (Gauge R&amp;R)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li><li><a href="../th-7d4000b6/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Excursion 대응: Hold · 영향 범위 · 처분</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
@@ -2981,7 +3015,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=78"></script>
+  <script src="../../site.js?v=79"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

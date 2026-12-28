@@ -23,6 +23,8 @@ import os
 import re
 import shutil
 import sys
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 
 try:
@@ -34,6 +36,10 @@ SITE_NAME = "반도체 새김"
 CAT_ORDER = ["반도체 기초 이론", "반도체 소자", "반도체 8대 공정", "차세대 첨단 기술", "심화 이론", "기타"]
 OUT_DIR = "theory"
 MANIFEST = os.path.join(OUT_DIR, ".manifest.json")
+TEASERS = "data/teasers.json"            # 유료 글의 공개 미리보기(서버 /preview 응답)를 받아 둔 것
+QUESTIONS = "data/guide_questions.json"  # 유료 글마다 붙이는 면접 대비 질문
+TEASER_API = "https://semicbt-api.semicarve.workers.dev"
+PRICE_LINE = "30일 4,900원 · 90일 11,900원 · 자동 결제 없음"   # 실제 금액은 서버가 정한다. 바꾸면 site.js 의 PAY.passes 와 함께
 esc = html.escape
 
 
@@ -51,6 +57,50 @@ def site_url():
         owner, name = repo.split("/", 1)
         return f"https://{owner}.github.io" if name.lower() == f"{owner}.github.io".lower() else f"https://{owner}.github.io/{name}"
     return ""
+
+
+# ---------------------------------------------------------------- 유료 글의 공개 미리보기
+def read_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def load_teasers(ids):
+    """서버가 로그인 없이 주는 것(잠긴 글은 첫 절, 무료 맛보기는 전체)만 받는다. 못 받으면 저장해 둔 것을 그대로 쓴다."""
+    old = read_json(TEASERS, {})
+    new = {i: old[i] for i in ids if i in old}
+    api = os.environ.get("TEASER_API", TEASER_API).rstrip("/")
+    failed = 0
+    for i in ids if api else []:
+        req = urllib.request.Request(f"{api}/preview/{urllib.parse.quote(i)}", headers={"User-Agent": "semicarve-build"})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                got = json.load(r)
+            if got.get("body"):
+                new[i] = {"body": got["body"], "full": bool(got.get("full"))}
+            failed = 0
+        except Exception as e:   # 네트워크·서버 오류: 페이지 생성은 계속한다
+            failed += 1
+            print(f"⚠️ 미리보기를 못 받음 {i}: {e}")
+            if failed >= 3:
+                break
+    if new != old:
+        with open(TEASERS, "w", encoding="utf-8") as f:
+            json.dump(new, f, ensure_ascii=False, indent=1, sort_keys=True)
+    return new
+
+
+def paid_extra_html(questions, locked):
+    out = ""
+    if questions:
+        lis = "".join(f"<li>{esc(q)}</li>" for q in questions)
+        out += f'<section class="gq"><h2>{"면접 대비 질문" if locked else "읽고 답해 보기"}</h2><ol>{lis}</ol><small>본문 내용으로 만든 연습 질문</small></section>'
+    if locked:
+        out += f'<div class="paywall gq-pay"><p><b>이 글의 나머지는 이용권으로 열립니다.</b></p><p>{PRICE_LINE}</p></div>'
+    return out
 
 
 # ---------------------------------------------------------------- 마크다운 → HTML (index.html 의 렌더링과 같은 규칙)
@@ -174,7 +224,7 @@ def make_shell(tpl, *, title, desc, canonical, ld, root, depth, boot_js, contain
 LINK_CARD = 'class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"'
 
 
-def detail_html(it, body, minutes, rel):
+def detail_html(it, body, minutes, rel, extra=""):
     t = it["t"]
     tags = "".join(f'<span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#{esc(str(x))}</span>' for x in (t.get("tags") or []))
     rel_html = ""
@@ -186,7 +236,7 @@ def detail_html(it, body, minutes, rel):
             f'<p class="eyebrow mb-2">{esc(it["cat"])} <span class="opacity-50">/</span> {esc(it["sub"])} <span class="opacity-50">·</span> 약 {minutes}분 읽기</p>'
             f'<h1 class="page-title text-slate-900 dark:text-white mb-3">{esc(t["title"])}</h1>'
             f'<div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10">{tags}</div>'
-            f'<div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none">{body}</div></div></div>{rel_html}')
+            f'<div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none">{body}</div>{extra}</div></div>{rel_html}')
 
 
 def hub_html(items, cats):
@@ -216,16 +266,21 @@ def main():
     except (FileNotFoundError, json.JSONDecodeError):
         manifest = {}
 
+    teasers = load_teasers([str(t.get("id")) for t in theories if t.get("premium") and t.get("id")])
+    questions = read_json(QUESTIONS, {})
     used, items = set(), []
     for t in theories:
         tid = t.get("id") or t["title"]
-        items.append(dict(t=t, id=tid, slug=slugify(tid, used), cat=t.get("category") or "기타", sub=t.get("subject") or "일반", desc=plain_description(str(t.get("content", "")))))
+        pv = teasers.get(str(tid)) if t.get("premium") else None
+        text = pv["body"] if pv else str(t.get("content", ""))   # 유료 글은 공개 데이터에 안내문만 있으므로 미리보기를 쓴다
+        items.append(dict(t=t, id=tid, slug=slugify(tid, used), cat=t.get("category") or "기타", sub=t.get("subject") or "일반", desc=plain_description(text), text=text,
+                          q=(questions.get(str(tid)) or {}).get("ko") if t.get("premium") else None, locked=bool(t.get("premium")) and not (pv and pv["full"])))
 
     os.makedirs(OUT_DIR, exist_ok=True)
     new_manifest = {}
     for it in items:
         t = it["t"]; slug = it["slug"]
-        h = hashlib.sha1(json.dumps([t.get("title"), t.get("category"), t.get("subject"), t.get("content"), t.get("tags")], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+        h = hashlib.sha1(json.dumps([t.get("title"), t.get("category"), t.get("subject"), t.get("content"), t.get("tags")] + ([it["text"], it["q"], it["locked"]] if t.get("premium") else []), ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
         old = manifest.get(slug, {})
         it["lastmod"] = old["lastmod"] if old.get("hash") == h else today
         new_manifest[slug] = {"hash": h, "lastmod": it["lastmod"]}
@@ -240,9 +295,12 @@ def main():
                   {"@type": "ListItem", "position": 3, "name": t["title"]}]}]
         if url:
             ld[0]["mainEntityOfPage"] = url
+        if it["locked"]:   # 검색엔진에 유료 구간이 있음을 알린다(가려 놓고 다른 내용을 보여 주는 것과 구분)
+            ld[0]["isAccessibleForFree"] = False
+            ld[0]["hasPart"] = {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".paywall"}
         page = make_shell(tpl, title=f'{t["title"]} 정리 — {it["sub"] if it["sub"] != "일반" else it["cat"]} | {SITE_NAME}', desc=it["desc"], canonical=url, ld=ld, root="../../", depth=2,
                           boot_js=f"window.BOOT_THEORY={json.dumps(str(it['id']), ensure_ascii=False)};",
-                          container_html=detail_html(it, render_markdown(str(t.get("content", ""))), minutes, rel))
+                          container_html=detail_html(it, render_markdown(it["text"]), minutes, rel, paid_extra_html(it["q"], it["locked"]) if t.get("premium") else ""))
         d = os.path.join(OUT_DIR, slug); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page)

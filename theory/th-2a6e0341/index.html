@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=39"></script>
+  <script src="../../i18n.js?v=40"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>ECP(전해도금) 장비 사용 가이드 정리 — 장비 사용 | 반도체 새김</title>
-  <meta name="description" content="이용권으로 읽을 수 있는 심화 가이드입니다."><link rel="canonical" href="https://semicarve.com/theory/th-2a6e0341/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="ECP(전해도금) 장비 사용 가이드 정리 — 장비 사용 | 반도체 새김"><meta property="og:description" content="이용권으로 읽을 수 있는 심화 가이드입니다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-2a6e0341/">
+  <meta name="description" content="최신 칩의 금속 배선은 대부분 구리다. 그런데 구리는 알루미늄처럼 넓게 깔아 놓고 식각해서 모양을 만들기가 어렵다. 그래서 순서를 뒤집는다."><link rel="canonical" href="https://semicarve.com/theory/th-2a6e0341/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="ECP(전해도금) 장비 사용 가이드 정리 — 장비 사용 | 반도체 새김"><meta property="og:description" content="최신 칩의 금속 배선은 대부분 구리다. 그런데 구리는 알루미늄처럼 넓게 깔아 놓고 식각해서 모양을 만들기가 어렵다. 그래서 순서를 뒤집는다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-2a6e0341/">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2115,6 +2115,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   .ps-l h5{margin:0;padding:.55rem .9rem .1rem;font-size:.66rem;font-weight:800;color:var(--cy)} .ps-l details ul{margin:0;padding:.2rem .9rem .65rem 1.9rem;display:grid;gap:.2rem;font-size:.7rem;line-height:1.5;color:var(--ink);list-style:disc}
   .ps-f{margin:0;padding:.6rem .9rem;border-top:1px solid var(--line);font-size:.66rem;line-height:1.55;color:var(--dim);word-break:keep-all}
   .pass-scope.mini{margin:0 0 .9rem} .pass-scope.mini .ps-row{padding:.45rem .9rem} .pml-btns+.pass-scope,.pm-lock .pass-scope{max-width:22rem;margin-left:auto;margin-right:auto}
+  .gq{margin:1.4rem 1rem;padding:1rem 1.1rem;border:1px solid rgba(128,140,165,.35);border-radius:.9rem} .gq h2,.gq h4{margin:0 0 .6rem;font-size:.85rem;font-weight:800} .gq ol{margin:0;padding-left:1.1rem;list-style:decimal;font-size:.85rem;line-height:1.7;word-break:keep-all} .gq li+li{margin-top:.35rem} .gq small{display:block;margin-top:.6rem;font-size:.66rem;opacity:.6}
+  .gq-pay{margin:1.4rem 0 0;padding:1rem;border:1px solid rgba(128,140,165,.35);border-radius:.9rem;text-align:center;font-size:.85rem;line-height:1.8}
   .adv-tz-end{margin:1.2rem 0 0;padding-top:.7rem;border-top:1px dashed rgba(128,140,165,.5);text-align:center;font-size:.72rem;font-weight:700;opacity:.65}
   .pm-price{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem .9rem;margin:0 0 .8rem;font-size:.8rem;color:var(--h)} .pm-price i{font-style:normal;color:var(--dim)} .pm-price small{flex-basis:100%;text-align:center;font-size:.66rem;color:var(--dim)}
   .pm-have{display:block;margin:.6rem auto 0;background:none;border:0;padding:0;font-size:.72rem;color:var(--dim);text-decoration:underline;cursor:pointer}
@@ -2218,7 +2220,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ECP(전해도금) 장비 사용 가이드", "description": "이용권으로 읽을 수 있는 심화 가이드입니다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-2a6e0341/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "ECP(전해도금) 장비 사용 가이드"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ECP(전해도금) 장비 사용 가이드", "description": "최신 칩의 금속 배선은 대부분 구리다. 그런데 구리는 알루미늄처럼 넓게 깔아 놓고 식각해서 모양을 만들기가 어렵다. 그래서 순서를 뒤집는다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2026-12-27", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-2a6e0341/", "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".paywall"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "ECP(전해도금) 장비 사용 가이드"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2937,7 +2939,55 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">심화 이론 <span class="opacity-50">/</span> 장비 사용 <span class="opacity-50">·</span> 약 23분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">ECP(전해도금) 장비 사용 가이드</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#도금장비</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#ECP</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#전해도금</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#현장실무</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#트러블슈팅</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><p>이용권으로 읽을 수 있는 심화 가이드입니다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-543f9c26/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">플라즈마 식각(RIE) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-48959d30/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">노광(스캐너) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-a9bbdb24/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PECVD(플라즈마 CVD) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-e9cf52fa/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CMP(화학적 기계 연마) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li></ul></nav></div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">심화 이론 <span class="opacity-50">/</span> 장비 사용 <span class="opacity-50">·</span> 약 23분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">ECP(전해도금) 장비 사용 가이드</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#도금장비</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#ECP</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#전해도금</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#현장실무</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#트러블슈팅</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">✏️ 개요</span>전해도금 장비의 역할</div>
+
+<p>최신 칩의 금속 배선은 대부분 <strong>구리</strong>다. 그런데 구리는 알루미늄처럼 넓게 깔아 놓고 식각해서 모양을 만들기가 어렵다. 그래서 순서를 뒤집는다. 절연막에 먼저 <strong>홈(트렌치)과 구멍(비아)</strong> 을 파 두고, 그 안을 구리로 채운 뒤, 밖으로 넘친 구리를 갈아낸다. 이 방식을 <strong>다마신</strong> 공정이라 하고, 가운데의 "채우기"를 맡는 장비가 <strong>ECP</strong>(Electrochemical Plating, 전해도금) 장비다.</p>
+<p>원리는 한 줄로 말할 수 있다. 구리 이온이 녹아 있는 약액에 웨이퍼를 담그고, 웨이퍼를 <strong>음극</strong>으로 삼아 전류를 흘리면, 구리 이온이 웨이퍼 표면에서 전자를 받아 <strong>금속 구리로 달라붙는다</strong>. 진공도 플라즈마도 쓰지 않고, 상온 부근의 액체 속에서 막이 자란다.</p>
+<figure class="dg" data-dg="ecp-principle" data-cap="전해도금의 원리: 양극, 음극(웨이퍼), 약액 속 구리 이온, 전원"></figure>
+
+<p><strong>배선 채움에 전해도금을 쓰는 이유</strong></p>
+<ul>
+<li><strong>속도</strong>: 분당 수백 nm에서 µm 가까이 쌓을 수 있어, 진공 증착보다 두꺼운 구리를 훨씬 빨리 만든다.</li>
+<li><strong>바닥부터 채우기</strong>: 약액에 넣는 첨가제 덕분에 좁은 홈의 <strong>바닥이 먼저</strong> 차오른다. 틈이나 빈 구멍 없이 채울 수 있다.</li>
+<li><strong>낮은 온도</strong>: 20~25 ℃ 부근에서 진행하므로 아래층에 열 부담이 거의 없다.</li>
+<li><strong>장비와 재료 비용</strong>: 진공 챔버가 필요 없고 재료 이용 효율이 높다.</li>
+</ul>
+<p><strong>조건도 분명하다.</strong> 전기가 통해야 자라므로, 도금 전에 웨이퍼 전체에 얇은 <strong>구리 시드층</strong>이 있어야 한다. 절연막 위에는 도금이 되지 않고, 시드가 끊긴 곳은 비어 버린다. 그래서 전해도금은 항상 <strong>PVD(배리어·시드) 다음, CMP 앞</strong>에 놓인다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>막을 만드는 방법</th>
+<th>강점</th>
+<th>약점</th>
+<th>구리 배선에서 맡는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PVD (스퍼터링)</td>
+<td>타깃 원자를 날려 붙임</td>
+<td>순도, 접착력</td>
+<td>좁은 홈의 옆면·바닥에 약함</td>
+<td>배리어(Ta/TaN)와 얇은 시드</td>
+</tr>
+<tr>
+<td>CVD / ALD</td>
+<td>가스가 표면에서 반응</td>
+<td>구멍 속까지 고름</td>
+<td>느림, 원료와 불순물 관리</td>
+<td>얇은 라이너·배리어 (공정에 따라)</td>
+</tr>
+<tr>
+<td>전해도금 (ECP)</td>
+<td>약액 속 이온이 전자를 받아 석출</td>
+<td>빠름, 바닥부터 채움</td>
+<td>시드 필요, 약액 관리</td>
+<td>홈과 구멍을 채우는 벌크 구리</td>
+</tr>
+</tbody>
+</table></div>
+<div class="custom-highlight-box">[읽는 법] 이 글의 수치는 공개된 특허와 논문, 장비 자료에서 흔히 보이는 범위를 정리한 것이다. 실제 값은 장비 제조사, 약액 조합, 공정 세대에 따라 다르고, 현장의 기준은 항상 해당 레시피 문서의 규격이다.</div></div><section class="gq"><h2>면접 대비 질문</h2><ol><li>첨가제가 홈을 바닥부터 채우는 원리는?</li><li>가장자리는 두껍고 중심은 얇은 이유(단자 효과)는?</li><li>홈 바닥의 보이드와 가운데 심은 원인이 어떻게 다른가?</li></ol><small>본문 내용으로 만든 연습 질문</small></section><div class="paywall gq-pay"><p><b>이 글의 나머지는 이용권으로 열립니다.</b></p><p>30일 4,900원 · 90일 11,900원 · 자동 결제 없음</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-543f9c26/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">플라즈마 식각(RIE) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-48959d30/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">노광(스캐너) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-a9bbdb24/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PECVD(플라즈마 CVD) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-e9cf52fa/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CMP(화학적 기계 연마) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
@@ -2981,7 +3031,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=78"></script>
+  <script src="../../site.js?v=79"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -23920,9 +23920,11 @@
             </dl>
           </header>
           ${locked && !t.content ? '' : `<div class="adv-bodywrap"><div class="custom-table-container theory-body adv-body prose prose-slate dark:prose-invert max-w-none">${math.restore(safeHtml(marked.parse(rawMarkdown)))}</div>${locked ? '<p class="adv-tz-end">미리보기 끝</p>' : ''}</div>`}
+          ${t0.premium ? `<div id="gqBox" data-id="${escH(t0.id)}"></div>` : ''}
           ${fldK && !locked ? `<div class="adv-cta"><div><b>다음 글로 이어 가기</b><p>${t.subject} 로드맵에서 다음 글을 골라 이어서 읽어 보세요.</p></div><button type="button" onclick="navTo('view-learning',{level:'subject',category:'${ADV_CAT}',subject:'${t.subject}'})">${t.subject} 로드맵 보기 →</button></div>` : ''}
           ${labK && !locked ? `<div class="adv-cta"><div><b>직접 다뤄 보고 싶다면</b><p>${escH(LABS[labK].title)}에서 이 글의 내용을 직접 조작해 볼 수 있어요.</p></div><button type="button" onclick="labOpen('${labK}')">${escH(LABS[labK].title)} 열기 →</button></div>` : ''}`;
-        container.appendChild(card); appendTheoryExp(t, card); hydrateDiagrams(card); advIndex(card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
+        container.appendChild(card); appendTheoryExp(t, card); hydrateDiagrams(card); advIndex(card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (t0.premium) gqFill(t0.id, locked);
+      if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
       }
       
       card.innerHTML = `
@@ -24999,6 +25001,16 @@
     // 무료 맛보기: 로그인·이용권 없이 열리는 심화 이론 1편·장비 체험 1개(같은 장비). 서버 FREE_PREVIEW 와 같은 목록으로 맞춘다
     const FREE_PREVIEW = new Set(['TH-543f9c26', 'lab-etch']);
     PRM.unlocked = new Set(FREE_PREVIEW); PRM.owned = new Set(FREE_PREVIEW);
+    // 유료 글의 면접 대비 질문(공개 자료). 잠긴 글에서는 무엇에 답할 수 있게 되는지, 열린 글에서는 읽고 점검하는 용도
+    let gqP = null;
+    function gqFill(id, locked) {
+      if (!gqP) gqP = fetch(ROOT + 'data/guide_questions.json').then((r) => (r.ok ? r.json() : Promise.reject())).catch(() => { gqP = null; return {}; });
+      gqP.then((all) => {
+        const box = document.getElementById('gqBox'); if (!box || box.dataset.id !== id) return;
+        const q = all[id] && all[id][window.LANG === 'en' ? 'en' : 'ko']; if (!q) return;
+        box.innerHTML = `<section class="gq"><h4>${locked ? '면접 대비 질문' : '읽고 답해 보기'}</h4><ol>${q.map((x) => `<li>${escH(x)}</li>`).join('')}</ol><small>본문 내용으로 만든 연습 질문</small></section>`;
+      });
+    }
     // 로그인 없이 읽는 것: 맛보기는 전체, 잠긴 이론 글은 첫 절. 체험 코드는 언어 구분이 없다
     async function pubGet(id) {
       const r = await fetch(API_BASE + '/preview/' + encodeURIComponent(id) + (window.LANG === 'en' && id.startsWith('TH-') ? '?lang=en' : ''));

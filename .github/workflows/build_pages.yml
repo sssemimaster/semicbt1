@@ -13,6 +13,7 @@ on:
       - 'index.html'
       - 'site.js'
       - 'scripts/build_pages.py'
+      - 'data/guide_questions.json'
   schedule:
     - cron: '17 20 * * *'
   workflow_dispatch:
@@ -72,6 +73,7 @@ jobs:
         git config --global user.name 'github-actions[bot]'
         git config --global user.email 'github-actions[bot]@users.noreply.github.com'
         git add theory sitemap.xml robots.txt data/theory_pages.json tw.css
+        if [ -f data/teasers.json ]; then git add data/teasers.json; fi
         if git diff --staged --quiet; then
           echo "변경 사항 없음 - 커밋 생략"
           exit 0
