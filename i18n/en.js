@@ -9968,8 +9968,10 @@ Object.assign(window.I18N_EN, {
   "그림을 불러오지 못했어요. 다시 불러오기": "The figure couldn't be loaded. Try again",
   "원래 크기": "Original size",
   "본문 설명": "In this article",
-  "이론 글 속 수식 창": "Formula sheet in theory articles",
-  "읽던 화면에서 변수·적용 범위·면접 질문 보기": "Variables, scope and interview questions without leaving the article",
+  "전체 수식은 이용권": "All formulas with a pass",
+  "이용권으로 열리는 수식": "This formula opens with a pass",
+  "색으로 나눈 식, 변수, 적용 범위, 설명 순서, 면접 질문": "Color-coded equation, variables, scope, explanation order and interview questions",
+  "전체 수식 카드·연습과 이론 글 속 수식 창": "Every formula card and drill, plus the formula sheet in theory articles",
   "관련 수식": "Related formulas",
   "수식 보기": "View the formula",
   "수식을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.": "Couldn't load the formula. Check your internet connection and tap again."

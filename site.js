@@ -555,7 +555,7 @@
         + row('심화 이론', adv.length, '편', '장비 사용 · 현장 직무 · 분석·품질 · 설계', groups.map(([g, list]) => `<h5>${g}</h5>${names(list)}`).join(''))
         + row('장비 체험', labs.length, '개', '공정 장비를 직접 조작', names(labs))
         + row('직무 체험', jxs.length, '개', '현장에서 하는 판단 연습', names(jxs))
-        + `<li class="ps-row"><span><b>이론 글 속 수식 창</b>${full ? '<small>읽던 화면에서 변수·적용 범위·면접 질문 보기</small>' : ''}</span></li>`
+        + `<li class="ps-row"><span><b>수식 암기</b>${full ? '<small>전체 수식 카드·연습과 이론 글 속 수식 창</small>' : ''}</span></li>`
         + `</ul>${full ? '<p class="ps-f">기간 중 새로 올라오는 유료 콘텐츠도 포함돼요. 기초 이론·문제·면접·단어장은 이용권 없이 무료예요.</p>' : ''}</div>`;
     }
     function payClientKey() {
@@ -3342,7 +3342,7 @@
     function fmLoad() {
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=9'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=10'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
@@ -3366,6 +3366,7 @@
     function fmCtx() {
       return {
         esc: escH, base: ROOT, pos: fmPos, go: fmGo, back: fmBack, drag: sheetDrag,
+        pass: fxOn, buy: () => payOpen(), lock: ico('lock'),
         set: (pos) => { learnState = { ...learnState, fm: pos }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; },
         theoryId: (title) => { const t = (typeof allTheories !== 'undefined' ? allTheories : []).find((x) => x.title === title); return t ? t.id : ''; },
         hasInterview: (title) => matchItems(allInterviewData, title).length > 0,
@@ -3377,20 +3378,22 @@
     //  여는 곳: 글 속 '수식으로 보기'(.th-fmb), 수식 카드가 있는 식(.th-fx), 용어 말풍선의 '수식 보기', 글 아래 수식 단추.
     //  지금 열린 창은 learnState.fx = { ids, i, t } 에 담아 방문 기록에 쌓는다(t: 글 속 몇 번째 풀이인지). 그래서 휴대폰의 뒤로가기는 창만 닫는다.
     //  글 속 식과 카드는 formulas.json 의 tex 와 eq(글에 쓰인 다른 표기)를 견주어 잇는다.
-    //  이용권이 있는 계정에만 보인다. 없으면 풀이는 글 안에서 펼치고, 글 아래 단추는 수식 암기 화면으로 간다.
-    let fmIndex = null, fxList = null, fxMap = null, fxFrom = null, fxLeaving = false;
+    //  이용권이 있는 계정에만 보인다. 없으면 풀이는 글 안에서 펼치고, 글 아래 단추는 수식 암기 화면으로 간다(맛보기 data.free 밖은 잠김).
+    let fmIndex = null, fxList = null, fxFree = [], fxMap = null, fxFrom = null, fxLeaving = false;
     const fxNorm = (x) => String(x).replace(/\\[dt]frac/g, '\\frac').replace(/\\(?:left|right|cdot)(?![A-Za-z])|\\[,;:!]/g, '').replace(/\\(?:mathrm|text)\{([^{}]*)\}/g, '$1').replace(/\s+/g, '')
       .replace(/\\frac(\d)(\d)/g, '\\frac{$1}{$2}').replace(/([\^_])\{(.)\}/g, '$1$2');
     function fxOn() { return !!PRM.pass.active; }
-    // 이용권 상태가 바뀌면(로그인 확인이 늦게 끝난 때 포함) 보고 있는 이론 글을 다시 그려 수식 창을 켜거나 끈다
+    // 이용권 상태가 바뀌면(로그인 확인이 늦게 끝난 때 포함) 보고 있는 수식 암기 화면·이론 글을 다시 그린다
     function fxGate() {
+      const r = document.getElementById('fmRoot');
+      if (currentViewId === 'view-formula' && window.FM && r.dataset.pass && r.dataset.pass !== String(fxOn())) { r.innerHTML = ''; window.FM.render(); return; }
       const c = document.querySelector('#learningContainer [data-fxo]');
       if (!c || currentViewId !== 'view-learning' || learnState.level !== 'detail' || !!c.dataset.fxo === fxOn()) return;
       renderDetailDOM(learnState.theoryId); fxSync();
     }
     function fxPrepare() {
       if (!fmIndex) fmIndex = fetch(ROOT + 'data/formulas.json').then((r) => (r.ok ? r.json() : null)).then((j) => {
-        fxList = (j && j.formulas) || []; fxMap = new Map();
+        fxList = (j && j.formulas) || []; fxFree = (j && j.free) || []; fxMap = new Map();
         fxList.forEach((f) => [f.tex.replace(/\[\[(p\d)\]\]/g, (m, k) => (f.pieces.find((p) => p.k === k) || {}).tex || ''), ...(f.eq || [])].forEach((x) => fxMap.set(fxNorm(x), f.id)));
         fxLink(); return fxList;
       }).catch(() => { fmIndex = null; return []; });
@@ -3468,7 +3471,7 @@
         mine.forEach((f, k) => {   // 이 이론의 수식마다 단추 하나
           const b = document.createElement('button'); b.type = 'button'; if (on) b.setAttribute('aria-haspopup', 'dialog'); if (mine.length % 2 && mine.length > 1 && !k) b.style.gridColumn = '1 / -1';
           b.className = 'w-full bg-white dark:bg-[#0a1020] border-2 border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-sm py-3 px-2 rounded-xl transition leading-snug';
-          b.innerHTML = '<span class="block text-[11px] font-bold opacity-60">' + (on ? '수식' : '수식 암기') + '</span><span>' + escH(window.LANG === 'en' ? f.en : f.name) + '</span>';
+          b.innerHTML = '<span class="block text-[11px] font-bold opacity-60">' + (on ? '수식' : '수식 암기') + (on || fxFree.includes(f.id) ? '' : ' ' + ico('lock')) + '</span><span>' + escH(window.LANG === 'en' ? f.en : f.name) + '</span>';
           b.onclick = () => (on ? fxOpenId(f.id, b) : navTo('view-formula', { fm: { p: 'card', id: f.id } }));
           box.appendChild(b);
         });

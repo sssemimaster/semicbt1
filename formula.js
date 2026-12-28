@@ -76,6 +76,12 @@
   const go = (p, keep) => { if (!keep) sess = null; ctx.go(p, keep); };
   const folder = (id) => data.folders.find((x) => x.id === id) || { name: '', desc: '' };
   const related = (f) => (f.rel || []).map(byId).filter(Boolean);
+  // 이용권이 없으면 data.free 에 적은 맛보기 수식만 열린다. 나머지는 이름과 잠금 표시만 보인다
+  const can = (id) => ctx.pass() || (data.free || []).indexOf(id) >= 0;
+  const open = () => F().filter((f) => can(f.id));
+  const lk = (id) => (can(id) ? '' : ' ' + ctx.lock);
+  const freeChips = () => '<div class="fm-chips">' + open().map((f) => '<button class="fm-chip k" data-a="card" data-id="' + f.id + '">' + E(f.name) + '</button>').join('') + '</div>';
+  const buyBox = (title, text) => '<div class="fm-card fm-buy">' + ctx.lock + '<p class="fm-q">' + title + '</p><p class="fm-par">' + text + '</p><button class="fm-btn full" data-a="buy">이용권 보기</button></div>';
   const CHEV = '<svg class="fm-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   // ---------- 스타일 ----------
@@ -214,6 +220,10 @@ body.fm-lock{overflow:hidden}
 .fm-host :is(button,summary):focus-visible{outline:2px solid var(--fm-acc);outline-offset:2px}
 @media (min-width:768px){.fx-tabs{gap:1.35rem}.fx-hd>i{visibility:hidden}.fm-ov{align-items:center;padding:1.5rem}.fm-pn{border-radius:1.3rem;transform:translateY(1.5rem);max-height:80vh}.fm-gr>i{visibility:hidden}}
 .fm-hint{display:none}
+#fmRoot .ic{width:.95em;height:.95em;flex:none;vertical-align:-.12em;color:var(--fm-mute)}
+.fm-free .fm-chips{margin:.6rem 0 .7rem}.fm-free .fm-btn{width:100%;font-size:.9rem;padding:.7rem 1rem}
+.fm-lkd b,.fm-lkd h4{color:var(--fm-sub)}
+.fm-buy{display:grid;justify-items:center;text-align:center;gap:.5rem;padding:1.5rem 1.1rem 1.2rem}#fmRoot .fm-buy>.ic{width:1.6rem;height:1.6rem}.fm-buy .fm-q{margin:0}.fm-buy .fm-par{color:var(--fm-sub);font-size:.86rem}.fm-buy .fm-btn{justify-self:stretch;margin-top:.5rem}
 @media (min-width:1024px){
 #fmRoot{max-width:64rem;padding-bottom:2rem}#fmRoot[data-pg=study]{max-width:42rem}#fmRoot[data-pg=iv]{max-width:48rem}
 .fm-cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.4rem;align-items:start}.fm-cols .fm-lb:first-child{margin-top:.2rem}
@@ -247,15 +257,15 @@ body.fm-lock{overflow:hidden}
 
   // ---------- 화면: 홈 ----------
   function counts() {
-    const ids = F().map((f) => f.id);
-    return { total: ids.length, due: ids.filter(isDue).length, fresh: ids.filter(isNew).length, mast: ids.filter(isMastered).length };
+    const ids = F().map((f) => f.id), mine = open().map((f) => f.id);
+    return { total: ids.length, due: mine.filter(isDue).length, fresh: mine.filter(isNew).length, mast: ids.filter(isMastered).length };
   }
   function home() {
     const c = counts();
     let h = '<div class="fm-cols"><div><section class="fm-hero fm-plate"><div class="fm-hh"><h2>수식 암기</h2><button class="fm-link" data-a="sheet">한 장 요약</button></div>'
       + '<div class="fm-tiles">' + [['cloze', '빈칸 채우기', '수식 조각 맞히기'], ['trend', '방향 감각', '변수 변화에 따른 증감'], ['scene', '상황 → 수식', '쓰임새로 수식 찾기'], ['say', '말하기', '면접 답변 연습']]
         .map((m) => '<button class="fm-tile" data-a="mode" data-m="' + m[0] + '">' + ART[m[0]] + '<b>' + m[1] + '</b><span>' + m[2] + '</span></button>').join('') + '</div></section>';
-    h += '<div class="fm-sum"><p>외운 수식 <b>' + c.mast + '</b>/ ' + c.total + '<em>복습 대기 ' + c.due + ' · 연속 ' + streak() + '일</em></p>' + seg(F()) + '</div></div><div>';
+    h += '<div class="fm-sum"><p>외운 수식 <b>' + c.mast + '</b>/ ' + c.total + '<em>복습 대기 ' + c.due + ' · 연속 ' + streak() + '일</em></p>' + seg(F()) + '</div>' + (ctx.pass() ? '' : '<div class="fm-sum fm-free"><p><b>무료 맛보기</b><em>전체 수식은 이용권</em></p>' + freeChips() + '<button class="fm-btn line full" data-a="buy">이용권 보기</button></div>') + '</div><div>';
     h += '<div class="fm-lb">분야</div><div class="fm-list">' + data.folders.map((fo) => {
       const fs = F().filter((f) => f.f === fo.id); if (!fs.length) return '';
       return '<button class="fm-it" data-a="folder" data-f="' + A(fo.id) + '"><span class="fm-sym">' + T(fo.sym) + '</span><span class="fm-t"><b>' + E(fo.name) + '</b><span>' + E(fo.desc) + '</span></span><span class="fm-n">' + fs.length + '개</span>' + CHEV + '</button>';
@@ -268,13 +278,14 @@ body.fm-lock{overflow:hidden}
   function list(p) {
     const fo = folder(p.f), fs = F().filter((f) => f.f === p.f);
     let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>' + E(fo.name) + '</h2></div></div><div class="fm-list fm-g2">';
-    h += fs.map((f) => '<button class="fm-it" data-a="card" data-id="' + f.id + '" style="display:block"><span class="fm-t" style="display:block"><span style="display:flex;align-items:center;justify-content:space-between;margin:0"><b style="font-size:.97rem;font-weight:700;color:var(--fm-ink)">' + E(f.name) + '</b>' + dots(f.id) + '</span><div class="fm-strip">' + T(build(f, { color: true })) + '</div><span>' + E(f.hook) + '</span></span></button>').join('');
+    h += fs.map((f) => !can(f.id) ? '<button class="fm-it fm-lkd" data-a="card" data-id="' + f.id + '"><span class="fm-t"><b>' + E(f.name) + '</b></span>' + ctx.lock + '</button>' : '<button class="fm-it" data-a="card" data-id="' + f.id + '" style="display:block"><span class="fm-t" style="display:block"><span style="display:flex;align-items:center;justify-content:space-between;margin:0"><b style="font-size:.97rem;font-weight:700;color:var(--fm-ink)">' + E(f.name) + '</b>' + dots(f.id) + '</span><div class="fm-strip">' + T(build(f, { color: true })) + '</div><span>' + E(f.hook) + '</span></span></button>').join('');
     root.innerHTML = h + '</div>';
   }
 
   // ---------- 화면: 카드 ----------
   function card(p) {
     const f = byId(p.id); if (!f) return home();
+    if (!can(f.id)) return locked(f);
     const fo = folder(f.f), fs = F().filter((x) => x.f === f.f), i = fs.findIndex((x) => x.id === f.id);
     const rows = [['vars', T(f.vars.map((v) => v[0]).join(',\\ '))], ['trend', E(f.trends[0].q)], ['scope', E(f.when)], ['say', f.say.map((x) => E(x[0])).join(' › ')], ['iv', E(f.iv[0].q)], ['mem', E(f.mem)]];
     let h = '<div data-page="card" data-id="' + f.id + '">' + (wide() ? '<div class="fm-two"><div class="fm-lside">' : '') + '<div class="fm-h"><div><p class="fm-eb">' + E(fo.name) + '</p><h2>' + E(f.name) + '</h2>' + (f.en.toLowerCase() === f.name.toLowerCase() ? '' : '<div class="fm-en">' + E(f.en) + '</div>') + '</div>' + dots(f.id) + '</div>';
@@ -291,10 +302,15 @@ body.fm-lock{overflow:hidden}
       + (th ? '<button class="fm-chip k" data-a="theory" data-id="' + th + '">이론 · ' + E(f.th) + '</button>' : '')
       + (ctx.hasInterview(f.th) ? '<button class="fm-chip k" data-a="mini" data-t="' + A(f.th) + '">면접 연습</button>' : '')
       + f.terms.map((t) => '<button class="fm-chip" data-a="term" data-t="' + A(t) + '">' + E(t) + '</button>').join('')
-      + rel.map((r) => '<button class="fm-chip" data-a="card" data-id="' + r.id + '">수식 · ' + E(r.name) + '</button>').join('') + '</div>';
+      + rel.map((r) => '<button class="fm-chip" data-a="card" data-id="' + r.id + '">수식 · ' + E(r.name) + lk(r.id) + '</button>').join('') + '</div>';
     if (W) h += '</div><div><div class="fm-tabs" role="tablist">' + Object.keys(SHEETS).map((k) => '<button role="tab" data-a="tab" data-k="' + k + '" aria-selected="' + (k === cardTab) + '">' + SHEETS[k] + '</button>').join('') + '</div><div class="fm-card fm-tabb" id="fmTab">' + sheetBody(f, cardTab) + '</div></div></div>';
     h += '<div class="fm-nav">' + (i > 0 ? '<button data-a="card" data-id="' + fs[i - 1].id + '">← ' + E(fs[i - 1].name) + '</button>' : '<span></span>') + (i < fs.length - 1 ? '<button data-a="card" data-id="' + fs[i + 1].id + '">' + E(fs[i + 1].name) + ' →</button>' : '') + '</div></div>' + (W ? '' : prac);
     root.innerHTML = h;
+  }
+
+  function locked(f) {
+    root.innerHTML = '<div class="fm-h"><div><p class="fm-eb">' + E(folder(f.f).name) + '</p><h2>' + E(f.name) + '</h2></div></div>'
+      + buyBox('이용권으로 열리는 수식', '색으로 나눈 식, 변수, 적용 범위, 설명 순서, 면접 질문') + '<div class="fm-lb">무료 맛보기</div>' + freeChips();
   }
 
   // ---------- 아래에서 올라오는 창 ----------
@@ -387,13 +403,13 @@ body.fm-lock{overflow:hidden}
     let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>한 장 요약</h2></div></div>';
     data.folders.forEach((fo) => {
       const fs = F().filter((f) => f.f === fo.id); if (!fs.length) return;
-      h += '<div class="fm-lb">' + E(fo.name) + '</div><div class="fm-sheet-g">' + fs.map((f) => '<button class="fm-card" data-a="card" data-id="' + f.id + '"><h4>' + E(f.name) + '</h4><div style="overflow-x:auto">' + T(build(f, { color: true })) + '</div><p>' + E(f.hook) + '</p></button>').join('') + '</div>';
+      h += '<div class="fm-lb">' + E(fo.name) + '</div><div class="fm-sheet-g">' + fs.map((f) => !can(f.id) ? '<button class="fm-card fm-lkd" data-a="card" data-id="' + f.id + '"><h4>' + E(f.name) + lk(f.id) + '</h4></button>' : '<button class="fm-card" data-a="card" data-id="' + f.id + '"><h4>' + E(f.name) + '</h4><div style="overflow-x:auto">' + T(build(f, { color: true })) + '</div><p>' + E(f.hook) + '</p></button>').join('') + '</div>';
     });
     root.innerHTML = h;
   }
   function iv() {
     let h = '<div class="fm-h"><div><p class="fm-eb">수식 암기</p><h2>면접 질문 모음</h2></div></div>';
-    data.folders.forEach((fo) => { const fs = F().filter((f) => f.f === fo.id); if (!fs.length) return; let n = 0; h += '<div class="fm-lb">' + E(fo.name) + '</div><div class="fm-list">';
+    data.folders.forEach((fo) => { const fs = open().filter((f) => f.f === fo.id); if (!fs.length) return; let n = 0; h += '<div class="fm-lb">' + E(fo.name) + '</div><div class="fm-list">';
     fs.forEach((f) => f.iv.forEach((q, k) => {
       const key = f.id + k, on = openIv[key];
       h += '<div class="fm-ivw" style="border-top:' + (n++ ? '1px solid var(--fm-line)' : '0') + '"><button class="fm-it" data-a="ivtog" data-k="' + key + '" style="align-items:flex-start"><span class="fm-t"><span style="margin:0 0 .15rem;font-size:.72rem">' + E(f.name) + '</span><b style="line-height:1.55">' + E(q.q) + '</b></span>' + CHEV + '</button>'
@@ -416,10 +432,11 @@ body.fm-lock{overflow:hidden}
   // 복습 시기가 된 수식, 아직 안 본 수식, 낮은 칸 순으로 골라 8장을 낸다
   function pickCards() {
     const rank = (f) => (isDue(f.id) ? 0 : isNew(f.id) ? 1 : 2 + (6 - st(f.id).b));
-    return shuffle(F()).sort((a, b) => rank(a) - rank(b)).slice(0, 8);
+    return shuffle(open()).sort((a, b) => rank(a) - rank(b)).slice(0, 8);
   }
   function startSession(kind, arg) {
     let steps = [];
+    if (kind === 'one' && !can(arg)) return;
     if (kind === 'one') {
       const f = byId(arg), b = st(arg).b;
       steps = [{ id: arg, type: 'cloze', n: f.pieces.length >= 3 ? 2 : 1 }, { id: arg, type: 'trend', t: pick(f.trends) }, { id: arg, type: 'scene', s: pick(f.scenes) }, { id: arg, type: 'recall' }, { id: arg, type: 'say', q: pick(f.iv) }];
@@ -527,15 +544,17 @@ body.fm-lock{overflow:hidden}
   // ---------- 진행 ----------
   function render() {
     const p = pos();
+    if (p.p === 'study' && sess && sess.steps.some((s) => !can(s.id))) sess = null;
     if (p.p === 'study' && !sess) { ctx.set({ p: 'home' }); return render(); }
+    root.dataset.pass = String(!!ctx.pass());
     // 같은 카드에서 창만 열고 닫을 때는 화면을 다시 그리지 않는다(스크롤 유지)
     if (p.p === 'card' && root.querySelector('[data-page="card"][data-id="' + p.id + '"]')) {
-      if (p.sheet && byId(p.id)) showSheet(byId(p.id), p.sheet); else closeSheetDom();
+      if (p.sheet && byId(p.id) && can(p.id)) showSheet(byId(p.id), p.sheet); else closeSheetDom();
       return;
     }
     closeSheetDom(true); root.dataset.pg = p.p;
     ({ home, list: () => list(p), card: () => card(p), sheet: sheetPage, iv, study }[p.p] || home)();
-    if (p.p === 'card' && p.sheet && byId(p.id)) showSheet(byId(p.id), p.sheet);
+    if (p.p === 'card' && p.sheet && byId(p.id) && can(p.id)) showSheet(byId(p.id), p.sheet);
     paint();
   }
   function onClick(e) {
@@ -546,6 +565,7 @@ body.fm-lock{overflow:hidden}
     else if (a === 'folder') go({ p: 'list', f: b.dataset.f });
     else if (a === 'card') go({ p: 'card', id: b.dataset.id });
     else if (a === 'sheet') go({ p: 'sheet' });
+    else if (a === 'buy') ctx.buy();
     else if (a === 'iv') go({ p: 'iv' });
     else if (a === 'home') { sess = null; go({ p: 'home' }); }
     else if (a === 'sheet-open') go(Object.assign({}, pos(), { sheet: b.dataset.k }), true);
