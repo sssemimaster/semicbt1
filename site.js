@@ -2377,7 +2377,7 @@
     document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (document.getElementById('wfLog')) closeWaferLog(); });
 
     // ---------- 새기는 순간 연출 ----------
-    const tween = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = (t) => { const p = Math.min(1, (t - t0) / ms); fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+    const tween = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = (t) => { const p = Math.max(0, Math.min(1, (t - t0) / ms)); fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
     function runCeremony(info) {
       return new Promise(async (done) => {
         const key = dateStr(), dk = isDark(), cells = waferCells(info.m), cell = cells[info.dm - 1], sum = daySummary(key), st = streakNow(), main = dayMain(key);
@@ -2395,7 +2395,7 @@
         document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('on'));
         let skip = false, finished = false;   // 'animation reduce' OS 설정과 무관하게 연출을 보여 주고, 건너뛰기 버튼은 그대로 둔다
         const $ = (id) => document.getElementById(id);
-        const tw = (ms2, fn) => new Promise(res => { const t0 = performance.now(); const f = (t) => { const p = skip ? 1 : Math.min(1, (t - t0) / ms2); fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+        const tw = (ms2, fn) => new Promise(res => { const t0 = performance.now(); const f = (t) => { const p = skip ? 1 : Math.max(0, Math.min(1, (t - t0) / ms2)); fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
         $('wfcSkip').onclick = () => { skip = true; $('wfcSkip').hidden = true; };
         const close = () => { if (!finished) return; document.removeEventListener('keydown', onKey); o.classList.remove('on'); setTimeout(() => { o.remove(); done(); }, 250); };
         const onKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); if (finished) close(); else skip = true; } };
@@ -2934,7 +2934,7 @@
     function countUp(el) {
       const to = parseFloat(el.dataset.cu); if (isNaN(to)) return; if (REDUCE || to === 0) { el.textContent = to; return; }
       const t0 = performance.now(), dur = 900;
-      const f = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+      const f = (t) => { const p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
     }
     function runCountUps(root) { (root || document).querySelectorAll('[data-cu]').forEach(countUp); }
     function confetti() {
@@ -3982,7 +3982,7 @@ ${skyHTML}
       if (el._r) cancelAnimationFrame(el._r);
       if (gdReduce() || !ms) { el.textContent = to.toLocaleString(); return; }
       const t0 = performance.now();
-      const f = (t) => { const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e).toLocaleString(); if (p < 1) el._r = requestAnimationFrame(f); };
+      const f = (t) => { const p = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e).toLocaleString(); if (p < 1) el._r = requestAnimationFrame(f); };
       el.textContent = '0'; el._r = requestAnimationFrame(f);
     }
     // 자료(이론·문제·면접)는 온보딩이 뜬 뒤에 도착하므로, 도착하면 통계 숫자를 채우고 올라가는 움직임을 다시 시작한다

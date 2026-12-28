@@ -18,7 +18,8 @@ VIEWS = {
     "로드맵": "navTo('view-roadmap')", "직무 체험": "navTo('view-experience')", "장비 체험": "navTo('view-equip')", "현장 직무 체험": "navTo('view-jx-field')",
     "분석·품질 직무 체험": "navTo('view-jx-quality')", "설계 직무 체험": "navTo('view-jx-design')", "문제 설정": "openSetup('quiz')", "면접 설정": "openSetup('interview')",
     "오답 노트": "navTo('view-note')", "학습 통계": "navTo('view-subjects')", "라운지": "navTo('view-board')", "미니게임": "navTo('view-game')", "더보기": "navTo('view-menu')",
-    "학습 코스": "ptOpen()", "웨이퍼의 여정": "navTo('view-flow')", "검색": "navTo('view-search')", "사이트 가이드": "guideOpen()", "이용권": "payOpen()",
+    "학습 코스": "ptOpen()", "웨이퍼의 여정": "navTo('view-flow')", "검색": "navTo('view-search')",
+    "채점 결과(수식 문제)": "(()=>{filteredSession=allQuizData.filter(q=>q.question.includes('$'));sessionLog=filteredSession.map(q=>({q,ok:false,picked:0}));correctCount=0;currentKeyword='';showResult('quiz')})()", "사이트 가이드": "guideOpen()", "이용권": "payOpen()",
 }
 
 

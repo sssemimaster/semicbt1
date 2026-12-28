@@ -2,6 +2,10 @@
   {
     "date": "2026-12-28",
     "ko": [
+      "휴대폰에서 채점 결과 화면이 옆으로 밀리던 문제 수정",
+      "첫 안내 화면의 숫자가 잠깐 음수로 보이던 문제 수정",
+      "‘DRAM 속으로’·‘반도체 공장 부수기’ 게임이 열리지 않을 수 있던 문제 수정",
+      "TSV 공정 면접 질문의 분류 수정",
       "이론 글의 수식 창, 맛보기 외에는 잠금 표시",
       "미니게임 ‘숲속의 반도체공장’ 추가 (웨이퍼 제조, 산화, 포토 공정)",
       "‘숲속의 반도체공장’ 구글 계정 연동 (다른 기기에서 이어 하기)",
@@ -25,6 +29,10 @@
       "폰에서 표의 단어가 중간에 끊기던 문제 수정"
     ],
     "en": [
+      "Fixed the results screen sliding sideways on phones",
+      "Fixed the intro screen numbers briefly showing as negative",
+      "Fixed the DRAM zoom and fab mini games possibly failing to open",
+      "Recategorised a TSV interview question",
       "Formula sheet in articles now shows a lock outside the free previews",
       "New mini game: Forest Chip Works (wafer manufacturing, oxidation, photolithography)",
       "Forest Chip Works: sign in with Google to continue on other devices",
