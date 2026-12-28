@@ -19,7 +19,7 @@ window.BIZ = {
     rep: 'Chae Jae Wook (채제욱)',
     mailOrderNo: '2026-Bucheon Wonmi-2460',
     address: 'No. 301, Bldg. 2710, 25 Sangdong-ro, Wonmi-gu, Bucheon-si, Gyeonggi-do, Republic of Korea',
-    host: 'GitHub, Inc. (web hosting) · Cloudflare, Inc. (payment and token server)',
+    host: 'GitHub, Inc. (web hosting) · Cloudflare, Inc. (payment server)',
     privacyOfficer: 'Chae Jae Wook (채제욱)',
     termsEffective: 'December 25, 2026',
     refundEffective: 'December 25, 2026',

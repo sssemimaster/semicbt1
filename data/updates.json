@@ -2,12 +2,34 @@
   {
     "date": "2026-12-28",
     "ko": [
-      "네 번째 미니게임 '웨이퍼 썰기' 추가",
-      "유료 글마다 면접 대비 질문 3개 추가"
+        "네 번째 미니게임 '웨이퍼 썰기' 추가",
+      "유료 글마다 면접 대비 질문 3개 추가",
+      "장비 사용 가이드 목록이 열리지 않던 문제 수정",
+      "이론 글 본문이 간혹 비어 보이던 문제 수정",
+      "면접 인성·경험 질문 12개와 직무 질문 10개 추가",
+      "면접 답안 72개 다시 작성",
+      "면접 연습에 자기 평가와 '다시 연습할 질문' 추가",
+      "개념 문제 42개 교체",
+      "기본 이론 글 11편 다시 작성 (TSV, 플립칩, SRAM 등)",
+      "검색에 단어장 용어 추가",
+      "폰에서 그림 크게 보기",
+      "첫 화면을 여는 속도 개선",
+      "폰에서 표의 단어가 중간에 끊기던 문제 수정"
     ],
     "en": [
-      "Fourth mini game added: Wafer Slice",
-      "Three interview prep questions for every paid article"
+        "Fourth mini game added: Wafer Slice",
+      "Three interview prep questions for every paid article",
+      "Fixed the equipment guide list that failed to open",
+      "Fixed theory articles that could show an empty body",
+      "12 personal and experience questions and 10 technical questions for interviews",
+      "72 interview answers rewritten",
+      "Self-rating in interview practice, with a list of questions to practice again",
+      "42 concept questions replaced",
+      "11 basic theory articles rewritten (TSV, flip chip, SRAM and more)",
+      "Glossary terms in search",
+      "Enlarge diagrams on phones",
+      "Faster first load",
+      "Fixed words breaking mid-word in tables on phones"
     ]
   },
   {

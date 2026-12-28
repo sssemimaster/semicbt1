@@ -49,12 +49,13 @@
   // 사전은 영어일 때만 받는다(한국어 사용자는 추가 다운로드 없음). 그려지기 전에 있어야 깜빡임이 없어 동기로 불러온다.
   // 이론 정적 페이지(theory/<id>/)에서도 찾도록 이 파일이 있는 곳을 기준으로 주소를 만든다.
   var BASE = ''; try { BASE = document.currentScript.src.replace(/i18n\.js.*$/, ''); } catch (e) {}
-  document.write('<script src="' + BASE + 'i18n/en.js?v=63"><\/script>');
+  document.write('<script src="' + BASE + 'i18n/en.js?v=65"><\/script>');
 
   var HAN = /[가-힣ㄱ-ㆎ]/;
   var NUM = /[-−]?\d+(?:[.,]\d+)*(?:×10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/g;
   var miss = window.__i18nMiss = new Set();
   var cache = new Map();
+  var ONE = /(^|[^\d.,])1 ((?:\w+ )?)(question|article|item|day|term|topic|minute|hour|post|comment|time|step|chapter|lesson|card|formula|unit|wafer|lot|point|person)s(?![\w-])/g;
   function D() { return window.I18N_EN || {}; }
   var PH = null;
   function phs() {
@@ -114,6 +115,7 @@
       var parts = k.match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g) || [k]; parts = parts.map(function (p) { return p.trim(); });
       if (parts.length > 1) { var out = parts.map(function (p) { var x = look(p); return x == null ? null : x; }); if (out.every(function (x) { return x != null; })) v = out.join(' '); }
     }
+    if (v != null && k.indexOf('1') >= 0) v = v.replace(ONE, '$11 $2$3');   // 1개일 때는 단수로: '1 questions' → '1 question'
     if (v == null) { miss.add(k); c = s; } else c = (/^[.,;:)!?]/.test(v) ? '' : lead) + v + trail;
     if (cache.size > 20000) cache.clear();
     cache.set(s, c); return c;

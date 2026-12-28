@@ -1,0 +1,33 @@
+name: Check Site
+
+# 병합하기 전에 사이트가 깨지지 않았는지 확인합니다. (AI 호출 없음, 저장소에 쓰지 않음)
+#  1) 스크립트에 없는 이름을 쓴 곳이 있는지 (지운 기능의 흔적이 남아 화면이 멈추는 실수를 잡는다)
+#  2) 모든 화면·폴더·이론 글을 실제 브라우저로 열어 오류, 빈 화면, 가로 넘침이 있는지
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Undefined names
+      run: |
+        npm install --no-save --no-audit --no-fund eslint@8.57.1
+        npx eslint --no-eslintrc -c scripts/eslint.check.json --rule '{"no-undef":"off"}' figs.js figs-adv.js
+        cat site.js figs.js figs-adv.js > /tmp/all.js && npx eslint --no-eslintrc -c scripts/eslint.check.json --no-ignore /tmp/all.js jx.js roadmap.js formula.js board.js i18n.js legal-en.js biz-info.js sw.js
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Open every screen
+      run: |
+        pip install playwright
+        playwright install --with-deps chromium
+        python scripts/smoke_test.py

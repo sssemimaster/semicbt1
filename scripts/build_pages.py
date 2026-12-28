@@ -196,12 +196,14 @@ def must_replace_re(text, pattern, new, what):
 
 
 def make_shell(tpl, *, title, desc, canonical, ld, root, depth, boot_js, container_html, og_type="article"):
-    h = tpl
+    h = re.sub(r"<!--share-->.*?<!--/share-->", "", tpl, count=1, flags=re.S)   # 첫 화면용 공유 정보는 빼고 아래에서 글마다 새로 넣는다
+    site = canonical.split(f"/{OUT_DIR}/")[0] if canonical else ""
     if not re.search(r"<title>.*?</title>", h, re.S) or not re.search(r'<meta name="description" content="[^"]*">', h):
         sys.exit("index.html 의 <title> 또는 description 자리를 찾지 못했습니다.")
     h = re.sub(r"<title>.*?</title>", lambda m: f"<title>{esc(title)}</title>", h, count=1, flags=re.S)
     og = (f'<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{SITE_NAME}"><meta property="og:locale" content="ko_KR">'
-          f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta name="twitter:card" content="summary">'
+          f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
+          + (f'<meta property="og:image" content="{site}/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' if site else '<meta name="twitter:card" content="summary">')
           + (f'<meta property="og:url" content="{esc(canonical)}">' if canonical else ""))
     can = f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ""
     h = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{esc(desc)}">{can}{og}', h, count=1)
@@ -216,6 +218,10 @@ def make_shell(tpl, *, title, desc, canonical, ld, root, depth, boot_js, contain
     h = must_replace_re(h, r'<script src="i18n\.js\?v=(\d+)"></script>', rf'<script src="{root}i18n.js?v=\1"></script>', "i18n.js 스크립트")
     # 본 스크립트(site.js)도 같은 이유로 root 를 붙인다. (index.html 이 1MB 를 넘지 않게 따로 뺀 파일)
     h = must_replace_re(h, r'<script src="site\.js\?v=(\d+)"></script>', rf'<script src="{root}site.js?v=\1"></script>', "site.js 스크립트")  # 버전 숫자는 index.html 에서 올릴 때마다 바뀐다
+    # 마크다운·수식 라이브러리(vendor/)도 사이트 안에 있어서 root 를 붙인다. 못 불러오면 본문이 빈 화면이 된다.
+    if h.count('src="vendor/') < 4 or h.count('href="vendor/') < 1:
+        sys.exit("index.html 에서 vendor/ 라이브러리 자리를 찾지 못했습니다.")
+    h = h.replace('src="vendor/', f'src="{root}vendor/').replace('href="vendor/', f'href="{root}vendor/')
     h = must_replace(h, 'id="theoryHubLink" href="theory/"', f'id="theoryHubLink" href="{root}theory/"', "푸터의 이론 목록 링크")
     h = must_replace(h, 'id="privacyFooterLink" href="privacy.html"', f'id="privacyFooterLink" href="{root}privacy.html"', "푸터의 개인정보 처리방침 링크")
     return h

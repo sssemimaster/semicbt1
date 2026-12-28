@@ -1,24 +1,24 @@
 [
 {
 "id": "INT-09d497d1",
-"_h": "3ee261c5",
-"question": "What trade-offs come up when designing a system with chiplets?",
-"follow_up": "Then when you have to weigh performance and cost at the same time, what approach would you take?",
-"follow_up_answer": "In that case, I'd analyze each chiplet's function and performance requirements to find the most effective combination. I'd also choose the best process for each one, so we meet the performance requirements while keeping cost as low as possible.",
-"interview_answer": "In chiplet-based design, you have to weigh the trade-off between performance and cost. You pick the best process for the function each chiplet handles, and from there find the combination that maximizes performance while cutting cost. This approach also makes the design more flexible.",
+"_h": "04152d3e",
+"question": "What do you gain and what do you lose when you design a system with chiplets?",
+"follow_up": "Why isn't every product built with chiplets?",
+"follow_up_answer": "If the die is small, its yield is already high, so splitting it gains little. When the interface area plus packaging and test cost more than that gain, a single die is cheaper. Mobile chips, which are tight on area and power, are a good example.",
+"interview_answer": "You gain in yield and process choice, and you lose in the connections between dies. Small dies are less likely to hit a defect, and only the compute part needs the expensive leading-edge node. On the other hand, a signal between chiplets uses more power and arrives later than one on the same die, and every chiplet spends area on interface circuits. So I would keep blocks that exchange a lot of data on one chiplet, and split off blocks that gain little from scaling, such as I/O and analog, onto a mature node.",
 "key_points": [
-"Trade-offs",
-"Performance",
-"Cost",
-"Optimization"
+"Yield",
+"Process choice",
+"Die-to-die power",
+"Partitioning"
 ]
 },
 {
 "id": "INT-51c502a3",
-"_h": "46aa6638",
+"_h": "5faa1be6",
 "question": "Could you explain the concept of chiplets?",
 "follow_up": "So why do you think chiplets are needed?",
-"follow_up_answer": "Chiplets reduce design complexity and let each function use the process best suited to it. That leads to lower manufacturing cost and better performance, which strengthens a company's competitiveness in the chip industry.",
+"follow_up_answer": "The larger a die is, the more likely it is to hit at least one defect, so yield falls. A die larger than the scanner's exposure field is also hard to make at all. And I/O and analog circuits barely shrink on advanced nodes, so it makes sense to spend the expensive process only on the compute part.",
 "interview_answer": "Chiplets divide one large chip by function into small chips that are made separately and then connected in one package. Smaller chips are less likely to hit a defect, so yield rises, and each can use the process that suits it: a leading-edge process for compute, a mature one for I/O. A chiplet design can also be reused in the next product. In exchange, the circuits connecting the chips use area and power, and if a defect appears after assembly, good chiplets are thrown away too, so testing for good dies before attaching is important.",
 "key_points": [
 "Higher yield",
@@ -29,16 +29,16 @@
 },
 {
 "id": "INT-68a7d1fd",
-"_h": "f2b2570e",
-"question": "How would you approach the complexity of the FOWLP manufacturing process?",
-"follow_up": "What do you think are the ways to reduce that complexity?",
-"follow_up_answer": "Process automation can raise the precision of each step and cut human error. I'd also consider materials innovation to make the process more efficient.",
-"interview_answer": "FOWLP manufacturing involves many steps, so it's quite complex. To deal with that, I'd look at automating the process, and raising precision at every step is key. Because FOWLP packages at the wafer level, it involves redistributing chips and extending their connections. That spreads the chip's external connections across a wider area, improving electrical performance and heat dissipation. But such a complex process means high upfront investment and more chances for defects at each step. So the right approach is to raise efficiency through materials innovation and process automation.",
+"_h": "fda4d3fb",
+"question": "What is hardest to control in FOWLP?",
+"follow_up": "What is the advantage of building the redistribution layer first and attaching dies later?",
+"follow_up_answer": "The redistribution layer can be tested first, and dies go only on good sites, so expensive dies aren't wasted. Die shift during molding is also reduced. The cost is an extra step to bump and attach the dies.",
+"interview_answer": "The position of the dies and the warpage of the panel. When good dies are placed and molded, the resin shrinks and the dies shift slightly, so the redistribution layer drawn on top no longer lines up with the pads. The actual die positions are therefore measured after molding and corrected during exposure. Warpage comes from the different thermal expansion of die and resin, so filler is added to lower the resin's expansion and the process runs on a carrier.",
 "key_points": [
-"Manufacturing complexity",
-"Process automation",
-"Materials innovation",
-"Precision"
+"Die shift",
+"Redistribution alignment",
+"Warpage",
+"Expansion mismatch"
 ]
 },
 {
@@ -57,127 +57,128 @@
 },
 {
 "id": "INT-926d9413",
-"_h": "b9c6294e",
-"question": "What design approaches can you use to reduce the hot-carrier effect?",
-"follow_up": "If we assume we can't lower the voltage, what alternatives are there?",
-"follow_up_answer": "Without lowering voltage, you can adjust the drain structure — for example with a lightly doped drain — or use high-k gate dielectrics. These approaches reduce the effect of the electric field and ease the hot-carrier effect. Adopting newer structures such as FinFETs is also effective.",
-"interview_answer": "To reduce the hot-carrier effect, you can soften the peak electric field near the drain, for example with a lightly doped drain (LDD), or apply a gate dielectric made of high-k material. These methods minimize the effect of the field and suppress trap formation. Three-dimensional structures like FinFETs can also improve the field distribution and reduce the hot-carrier effect.",
+"_h": "07188d8e",
+"question": "How should a device be designed to reduce hot carrier effects?",
+"follow_up": "What is left if the supply voltage can't be lowered?",
+"follow_up_answer": "Use a longer channel, or stack transistors in series so each one sees less drain voltage. In the circuit, keep input signals from switching slowly, which shortens the time when high current and high drain voltage overlap.",
+"interview_answer": "The key is to lower the peak field at the drain end. A lightly doped region (LDD) on the drain side spreads the voltage over a wider region and weakens the field. You can also lower the supply voltage, or use a longer channel in high-voltage circuits. Annealing the interface in deuterium makes its bonds harder to break. The LDD adds series resistance and costs drive current, though, so its doping and length have to be tuned together.",
 "key_points": [
-"Design approaches",
-"Drain engineering",
-"High-k materials",
-"FinFET structure"
+"Drain field",
+"LDD",
+"Supply voltage",
+"Series resistance"
 ]
 },
 {
 "id": "INT-260a6393",
-"_h": "087e5536",
+"_h": "50d06aa8",
 "question": "Could you explain the hot-carrier effect?",
-"follow_up": "Why do you think that happens?",
-"follow_up_answer": "The hot-carrier effect happens because electrons and holes gain high energy and create traps inside the device. Those traps change the electrical characteristics and can ultimately degrade performance. That's why understanding and managing the hot-carrier effect is so important in device design.",
-"interview_answer": "The hot-carrier effect occurs when electrons and holes gain high energy under strong electric fields. This creates traps inside the device, which change its electrical characteristics and degrade performance. In MOSFETs especially, the effect becomes pronounced when the field between the channel and drain is strong, so managing it is essential in device design.",
+"follow_up": "Why does it happen mainly near the drain?",
+"follow_up_answer": "In saturation the channel pinches off before the drain, and the remaining drain voltage drops across that short region. Electrons also face a lower barrier into the oxide than holes, so it is usually worse in NMOS.",
+"interview_answer": "Carriers accelerated by the strong lateral field in the channel gain a lot of energy and gradually damage the device. Near the drain these energetic carriers cause impact ionization or jump toward the oxide, where they break interface bonds and get trapped. The threshold voltage shifts and the drive current drops. It isn't a sudden failure but damage that builds up in use, so it is treated as a lifetime problem. It gets worse when the channel shrinks and the voltage doesn't come down with it.",
 "key_points": [
-"Hot carriers",
-"Trap formation",
-"Performance degradation",
-"Device design"
+"Lateral field",
+"Impact ionization",
+"Interface traps",
+"Threshold shift"
 ]
 },
 {
 "id": "INT-2329f521",
-"_h": "ff551ced",
-"question": "Could you explain the stress problems that can arise in the STI process?",
-"follow_up": "How could that problem be solved?",
-"follow_up_answer": "Stress problems mainly arise after trench etching. To solve them, you can optimize the etch profile or choose high-quality insulating fill materials. These methods help raise device reliability.",
-"interview_answer": "Stress in the STI process mainly arises after trench etching, and it can hurt device reliability. The stress depends on trench depth and how well the insulator fills it: deeper trenches improve electrical isolation, but they can also increase stress. That can create defects in the device's physical structure, which eventually leads to performance loss. So it's important to optimize the etch profile or use high-quality insulating materials. That approach raises reliability and is essential for guaranteeing performance in high-density integrated circuits.",
+"_h": "86a9dd9e",
+"question": "Why does STI put stress on a transistor, and what does it do?",
+"follow_up": "How do you reduce the effect of the stress?",
+"follow_up_answer": "Round the trench corners, use a nitride liner to stop further oxidation of the wall, and tune the temperature that densifies the fill. In layout, match the active area length and add dummy patterns so that paired transistors see the same stress.",
+"interview_answer": "The oxide in the trench and the silicon expand differently, and later heat steps oxidize the trench wall, which adds volume. The active area is squeezed from both sides. Compression along the channel lowers electron mobility and raises hole mobility, so NMOS tends to slow down and PMOS to speed up. If the stress is severe, crystal defects form at the corners and cause junction leakage.",
 "key_points": [
-"STI",
-"Stress problems",
-"Solutions",
-"Reliability"
+"Expansion mismatch",
+"Compressive stress",
+"Mobility change",
+"Dislocations"
 ]
 },
 {
 "id": "INT-96ae1c84",
-"_h": "3831c61f",
-"question": "Could you compare the pros and cons of LOCOS and STI?",
-"follow_up": "Then why is STI better suited to high-density integrated circuits?",
-"follow_up_answer": "STI uses space efficiently and gives sharper boundaries, so it reduces interference between devices in high-density circuits. LOCOS, on the other hand, can cause interference because of the bird's beak, so it isn't suited to high-density designs.",
-"interview_answer": "LOCOS and STI are the two main techniques for isolating devices, and each has clear pros and cons. LOCOS grows a thick oxide to provide a physical barrier, but the bird's beak that forms in the process hurts space efficiency. STI, by contrast, etches a shallow trench and fills it with insulator, using space more efficiently and holding up well in fine patterns. That's why LOCOS isn't suited to high-density integrated circuits, and STI is mainly used. Each technique has its strengths under certain conditions, but in practice STI tends to be far more widely used.",
+"_h": "880e8a9e",
+"question": "Why did the industry move from LOCOS to STI?",
+"follow_up": "What goes wrong if the STI corner is sharp?",
+"follow_up_answer": "The field concentrates there and the gate oxide is thinner, so that part turns on first as a parasitic transistor and leakage rises when the device should be off. After the trench is etched, the wall is lightly oxidized to round the corner.",
+"interview_answer": "LOCOS isolates devices by growing thick oxide wherever nitride doesn't cover the silicon. It is simple, but the oxidant creeps under the nitride and the oxide spreads like a bird's beak, which takes away active area and leaves an uneven surface. STI etches a shallow trench, fills it with oxide and planarizes it by CMP. The edge is nearly vertical and the surface is flat, so it became the standard from about the 0.25 µm generation, when device spacing got tight.",
 "key_points": [
-"LOCOS",
-"STI",
-"Pros and cons",
-"High-density ICs"
+"Bird's beak",
+"Lost active area",
+"Trench",
+"Planarization"
 ]
 },
 {
 "id": "INT-bb1fe8b7",
-"_h": "1daafead",
+"_h": "4d892c40",
 "question": "Could you talk about problems that can occur in wet etching and how to solve them?",
-"follow_up": "How would you set up the process to prevent that problem?",
-"follow_up_answer": "To prevent it, I'd precisely control the chemical solution's concentration and temperature. I'd also improve how the bath is agitated so the reaction happens uniformly. That keeps the etch rate steady and reduces excessive lateral etching.",
-"interview_answer": "In wet etching, isotropy can degrade pattern accuracy. Because the chemical removes material evenly in every direction, the sides get affected during patterning, so unwanted parts may be left behind or removed. That becomes an even more serious problem in chipmaking, which demands very fine patterns. To solve it, I'd precisely control the solution's concentration and temperature and improve agitation so the reaction is uniform. That keeps the etch rate steady and reduces excessive lateral etching. Hybrid approaches that combine dry and wet etching are also being researched, opening the door to even more precise control of etch profiles.",
+"follow_up": "Why use buffered HF instead of plain HF to etch oxide?",
+"follow_up_answer": "Fluoride is consumed during etching, so the rate changes. Adding ammonium fluoride replenishes it and keeps the rate steady. It also lifts the photoresist less.",
+"interview_answer": "The most common problem is undercut, where the chemical gets under the mask. Layers with critical dimensions use dry etch, and if wet etch is used, the undercut is added to the mask size in advance. The chemical changes with use, so temperature, concentration and number of uses are controlled. If the wafer stays in after the film is gone, the sides and the layer below keep etching, so timing has to be exact. Fine patterns can collapse from the surface tension of water while drying, so the drying method matters too.",
 "key_points": [
-"Problems",
-"Solutions",
-"Precise control",
-"Agitation"
+"Undercut",
+"Concentration and temperature",
+"Overetch",
+"Pattern collapse"
 ]
 },
 {
 "id": "INT-df248bd2",
-"_h": "684245f8",
+"_h": "2914956e",
 "question": "Could you explain the isotropic nature of wet etching?",
-"follow_up": "Could you explain in more detail why isotropy can cause problems?",
-"follow_up_answer": "Isotropic etching removes material evenly in every direction, so when forming fine patterns, areas you didn't want to touch can get eaten away. In complex structures especially, lateral etching becomes more pronounced and pattern accuracy can drop. It directly affects circuit performance, so it's a very important issue.",
-"interview_answer": "The isotropic nature of wet etching means material is removed evenly in every direction. It comes from the way a chemical solution dissolves specific materials on the wafer surface, selectively removing them through chemical reactions. When forming complex patterns, this isotropy can affect the sides too, raising the chance that unwanted areas get eroded. So it must be considered in process design, and it matters even more in chipmaking, which demands fine patterns. In practice, it also means the solution's concentration and temperature have to be controlled precisely to keep wet etching effective.",
+"follow_up": "Is isotropic etching ever an advantage?",
+"follow_up_answer": "Yes, when you need to remove a film hidden beside or beneath a structure. Removing the SiGe between nanosheets in GAA, or the nitride between layers in 3D NAND with phosphoric acid, needs an etch that works sideways.",
+"interview_answer": "The chemical has no direction, so it dissolves every surface it touches at the same rate. Etch 100 nm down and you also etch about 100 nm sideways. The opening ends up wider than the mask, so it works only for patterns much wider than the film is thick. Today it is used mostly to strip whole films or to clean. There are exceptions. Etching single-crystal silicon in KOH leaves sloped faces, because the rate depends on the crystal plane.",
 "key_points": [
-"Isotropy",
-"Fine patterns",
-"Erosion",
-"Accuracy"
+"No direction",
+"Undercut",
+"Pattern width limit",
+"Crystal plane dependence"
 ]
 },
 {
 "id": "INT-37f6f7cf",
-"_h": "9b0c2b8a",
+"_h": "2856436f",
 "question": "Why does mechanical stability drop when using low-k dielectrics?",
-"follow_up": "What can you do in that situation?",
-"follow_up_answer": "Mechanical stability drops because the many pores weaken the film's physical strength. In that situation, you can optimize the pore structure and improve the chemical composition to raise mechanical strength.",
-"interview_answer": "Low-k dielectrics lose mechanical stability because, to lower the dielectric constant, their structure includes many pores. That weakens physical strength and makes mechanical stress damage more likely. So I think keeping the right balance is important. To do that, you can optimize the pore structure and improve the chemical composition.",
+"follow_up": "How is this handled in the process?",
+"follow_up_answer": "Lower the CMP pressure, strengthen the bonds with a UV cure and improve adhesion to the layers above and below. A structure at the die edge stops cracks from spreading inward. Low-k is used mainly in the dense lower layers, while the wide upper wires use strong oxide.",
+"interview_answer": "Because the ways of lowering the dielectric constant also weaken the film. Adding carbon groups breaks up the silicon-oxygen network, and adding pores reduces the area that carries the load, so stiffness and adhesion drop together. The film can then peel during CMP, or crack under the stress from thermal expansion mismatch in packaging. If the pores are connected, moisture and chemicals get in and the dielectric constant rises again.",
 "key_points": [
-"Mechanical stability",
-"Pore structure",
-"Chemical composition",
-"Strength"
+"Carbon groups",
+"Pores",
+"Elastic modulus",
+"Delamination"
 ]
 },
 {
 "id": "INT-5e19c560",
-"_h": "902e27b6",
+"_h": "e8a7cc76",
 "question": "Could you explain why low-k dielectrics are needed?",
-"follow_up": "Why do that?",
-"follow_up_answer": "Low-k dielectrics are needed to reduce parasitic capacitance and speed up signal transmission. If the dielectric between wires has a high dielectric constant, signals slow down, so low-k films are used to solve that and optimize chip performance.",
-"interview_answer": "Low-k dielectrics are needed to speed up signal transmission between wires. Their low dielectric constant reduces parasitic capacitance, which minimizes electrical interference and raises overall chip performance. That makes low-k dielectrics an essential part of semiconductor processing.",
+"follow_up": "Air has the lowest dielectric constant. Why not use air everywhere?",
+"follow_up_answer": "Air can't support the wires and carries heat poorly. The structure could collapse when the next layer is built or during CMP. So air gaps are used only in a few of the tightest layers, where they help most.",
+"interview_answer": "Because interconnect delay is set by resistance times capacitance. As wires get closer, the capacitance between neighbors grows, so signals slow down, couple into each other and use more switching power. Capacitance is proportional to the dielectric constant, so replacing oxide at about 4 with a low-k film at around 3 reduces all three for the same wiring.",
 "key_points": [
-"Parasitic capacitance",
-"Signal speed",
-"Chip performance",
-"Low-k dielectrics"
+"RC delay",
+"Line-to-line capacitance",
+"Crosstalk",
+"Switching power"
 ]
 },
 {
 "id": "INT-b0f543e0",
-"_h": "9a6cdd52",
-"question": "Could you explain how metal silicide improves electrical contact?",
-"follow_up": "Why does that happen?",
-"follow_up_answer": "Metal silicide bonds chemically with silicon, lowering electrical resistance. That lets current flow smoothly, and as a result, device performance improves. Silicide is actually less conductive than pure metal, but its bond with silicon is what improves the electrical contact.",
-"interview_answer": "Metal silicide improves electrical contact, reducing the device's resistance and helping current flow smoothly. That's possible because of its chemical bond with silicon: silicide is less conductive than pure metal, but the bond makes the contact electrically more reliable. The end result is better device performance.",
+"_h": "7ea8f3a5",
+"question": "Why are metal silicides used?",
+"follow_up": "What would you change to lower contact resistance further?",
+"follow_up_answer": "Contact resistance depends on the barrier height between metal and silicon and on the surface doping. Higher surface doping thins the barrier so carriers tunnel through, and a metal with a lower barrier helps more. Structures that widen the contact area are also used.",
+"interview_answer": "A silicide is a compound made by reacting metal with silicon, typically nickel, cobalt or titanium silicide. Its resistivity is far lower than even heavily doped silicon, so forming it on the source, drain and gate lowers both sheet and contact resistance. Metal is deposited everywhere and annealed, it reacts only where silicon is exposed, and the leftover metal is dissolved. It forms only where it is needed without a mask, which is why it is called self-aligned silicide, or salicide.",
 "key_points": [
-"Electrical contact",
-"Lower resistance",
-"Better device performance"
+"Sheet resistance",
+"Contact resistance",
+"Self-alignment",
+"Selective reaction"
 ]
 },
 {
@@ -196,291 +197,296 @@
 },
 {
 "id": "INT-69ddcd5a",
-"_h": "2e2904d8",
+"_h": "0cf1cd72",
 "question": "Could you explain why wafer back grinding is needed?",
-"follow_up": "Then what problems can occur if the wafer gets too thin?",
-"follow_up_answer": "If the wafer gets too thin, it can crack or lose mechanical strength. That can lead to lower chip performance and reliability problems, so keeping the right thickness is important.",
-"interview_answer": "Wafer back grinding thins the wafer so the chips can fit into packages. A thick wafer can't shed heat effectively, which can hurt performance. And if the thickness isn't uniform, chips may not work properly after packaging, so back grinding is needed to address these problems.",
+"follow_up": "What goes wrong if the wafer gets too thin?",
+"follow_up_answer": "It warps, is hard to handle and breaks easily. Strength drops sharply if the damage left by grinding remains. So the damaged layer is removed by polishing or etching at the end, and the wafer is handled on tape or a carrier.",
+"interview_answer": "A 300 mm wafer is about 775 µm thick so that it doesn't bend or break during processing. The circuits sit only in a thin layer at the surface, so once the front side is done the back can be ground away. A thinner die makes a lower package, allows stacking and shorter TSVs, and shortens the heat path through the back of the die.",
 "key_points": [
-"Heat dissipation",
-"Performance loss",
-"Thickness uniformity"
+"Wafer thickness",
+"Package height",
+"Die stacking",
+"TSV"
 ]
 },
 {
 "id": "INT-91456230",
-"_h": "b8ce5ec3",
+"_h": "0b25c4da",
 "question": "Could you compare the pros and cons of BGA and CSP?",
-"follow_up": "So in what situation would you choose BGA between the two?",
-"follow_up_answer": "I'd choose BGA when I need high I/O density and efficient heat dissipation. It's especially suited to high-performance processors and memory modules where performance is critical.",
-"interview_answer": "BGA and CSP are package types, each with its own strengths and weaknesses. BGA offers high I/O density and excellent heat dissipation, because the solder balls arrayed under the chip carry electrical signals effectively and help release heat efficiently. CSP, on the other hand, offers miniaturization and good electrical characteristics, making it a fit for small electronics such as mobile devices. Its drawbacks are relatively higher manufacturing cost and more complex thermal management. That's why BGA suits high-performance processors, while CSP is better when saving space matters. So it's important to choose the right package for the application.",
+"follow_up": "For what product would you choose a large BGA?",
+"follow_up_answer": "A processor or network chip that needs hundreds to thousands of pins and produces a lot of heat. The wide substrate leaves room to fan out the wiring, and a heat sink is easy to mount.",
+"interview_answer": "The two terms use different criteria. BGA describes a structure with solder balls arrayed across the bottom of the package. CSP describes a package nearly the same size as the die, usually no more than 1.2 times its area. A large BGA can carry many pins and spread heat well but takes up space. A CSP is small and light, which suits mobile products, but its fine ball pitch makes board routing hard and its joints are weaker in a drop.",
 "key_points": [
-"BGA",
-"CSP",
-"Heat dissipation",
-"I/O density"
+"Ball array",
+"Package size",
+"Pin count",
+"Ball pitch"
 ]
 },
 {
 "id": "INT-dce3756f",
-"_h": "f369401d",
+"_h": "cd6a7d33",
 "question": "Could you explain why packaging matters?",
-"follow_up": "Then what happens if something goes wrong in packaging?",
-"follow_up_answer": "If packaging goes wrong, the chip can be damaged or signals may not pass through cleanly. And if heat isn't dissipated properly, performance can drop.",
-"interview_answer": "Packaging plays an important role: it protects the chip from the outside environment, carries electrical signals, and releases heat. Without it, the chip's functions can't be used, and performance loss or damage can occur. So packaging is an essential step that guarantees chip performance and reliability.",
+"follow_up": "What kinds of failures come from the package?",
+"follow_up_answer": "Materials expand by different amounts, so solder joints crack or layers separate. Absorbed moisture can expand during reflow and burst the package. Molding can sweep the wires or leave voids. Temperature cycling and high-temperature, high-humidity tests catch these early.",
+"interview_answer": "Packaging does four jobs. It fans out the die's fine pad pitch to one the board can accept, supplies power, carries heat out, and protects the die from moisture and shock. These days it also decides performance. When dies sit close together, as with HBM or 2.5D packages, signals travel a shorter distance, so bandwidth rises and energy per bit falls.",
 "key_points": [
-"Reliability",
-"Heat dissipation",
-"Signal transmission",
-"Chip protection"
+"Electrical connection",
+"Power delivery",
+"Heat removal",
+"Protection"
 ]
 },
 {
 "id": "INT-2ccce3bd",
-"_h": "43c4595e",
+"_h": "3611ab42",
 "question": "Could you explain why annealing after ion implantation is important?",
-"follow_up": "Then what should you watch out for during annealing?",
-"follow_up_answer": "During annealing, it's important to get the implanted ions evenly distributed in the crystal lattice. Too high a temperature or too long a time can cause defects, so you have to set optimal conditions.",
-"interview_answer": "Annealing after ion implantation is an important step that helps the implanted ions settle evenly into the wafer's crystal structure. It lets the ions bond into the lattice and the dopants sit stably in place. So setting the right anneal conditions is essential for reducing defects and optimizing device performance.",
+"follow_up": "Why do dopants spread faster than expected right after implantation?",
+"follow_up_answer": "The implant leaves extra silicon atoms between lattice sites, and these briefly speed up the diffusion of dopants such as boron. This is called transient enhanced diffusion. It is reduced by ramping quickly to remove the defects first, or by co-implanting carbon to capture the extra silicon atoms.",
+"interview_answer": "It has two purposes. One is to repair the crystal broken by the incoming ions. The other is to activate the dopants by moving them onto silicon lattice sites, because a dopant stuck between sites gives no electrons or holes. The problem is that too much heat makes the dopants spread and the junction deepen. So shallow junctions use spike or laser annealing, which reaches a high temperature of around 1,000 °C or more for a very short time.",
 "key_points": [
-"Why annealing matters",
-"Defect repair",
-"Uniform ion distribution"
+"Crystal repair",
+"Activation",
+"Diffusion",
+"High temperature, short time"
 ]
 },
 {
 "id": "INT-50da7d90",
-"_h": "27cddeca",
+"_h": "e038a3f5",
 "question": "Could you explain how ion implantation affects device performance?",
-"follow_up": "Why does it have that effect?",
-"follow_up_answer": "By controlling the concentration and type of impurities through ion implantation, you can change a semiconductor's electrical characteristics. That can improve switching speed or reduce power consumption. But if implantation isn't done properly, performance can suffer.",
-"interview_answer": "Ion implantation plays an important role in device performance. It's the core process that controls the type and concentration of impurities to raise conductivity and improve switching speed. Device performance depends heavily on electrical characteristics at the atomic level, and poor doping can degrade it. For example, when impurity ions are implanted into the wafer to shape its electrical characteristics, implant depth and concentration matter a great deal. Depth determines how far the ions go into the wafer, and concentration is the number of ions per unit volume. If implantation isn't done properly, performance can drop, so it's important to tune implant energy and dose to keep the concentration uniform.",
+"follow_up": "What happens if the dose was higher than the target?",
+"follow_up_answer": "It depends on where. Too much boron in an NMOS channel raises the threshold voltage and lowers the current. In the source and drain, resistance falls but the junction may deepen and leak more. Sheet resistance and threshold voltage show it.",
+"interview_answer": "Ion implantation sets dose and depth separately, so a single transistor gets several implants for different purposes. In the channel it sets the threshold voltage, and in the source and drain it lowers resistance. The light region before the drain reduces the field, and halo implants at the channel ends reduce short-channel effects. Deep well implants isolate devices from each other.",
 "key_points": [
-"Impurity concentration",
-"Electrical characteristics",
-"Switching speed",
-"Power consumption"
+"Dose",
+"Energy",
+"Threshold voltage",
+"Halo"
 ]
 },
 {
 "id": "INT-d88bf3b2",
-"_h": "57261c32",
-"question": "When a leakage current problem comes up, how would you approach solving it?",
-"follow_up": "Are there any limits or conditions to that approach?",
-"follow_up_answer": "Using a high-k gate dielectric can reduce leakage current, but the material doesn't always guarantee optimal performance. Depending on the high-k material's properties, the device's electrical characteristics can also change, so it needs careful review.",
-"interview_answer": "To solve a leakage problem, I'd consider using a high-k gate dielectric. It reduces tunneling current and helps raise device reliability. But electrical characteristics can change depending on the material's properties, so careful review and testing are needed.",
+"_h": "790fcb9f",
+"question": "Gate leakage has increased in a MOS structure. How would you approach it?",
+"follow_up": "What new problems come with high-k?",
+"follow_up_answer": "In direct contact with silicon the interface is poor, so mobility drops and the threshold voltage becomes unstable. A very thin oxide is therefore left in between, and the gate is metal instead of polysilicon. That remaining oxide limits how far the equivalent thickness can go down.",
+"interview_answer": "First I'd find out which kind of leakage it is. If the oxide is thinner than 2 nm, direct tunneling is large to begin with. If a thicker film suddenly leaks more, I'd suspect defects or contamination. Varying voltage, temperature and area helps separate them. Tunneling barely changes with temperature, while defects show up only on some dies. If the film is simply too thin, high-k gives the same capacitance with a thicker film. If defects are the cause, I'd check the pre-oxidation clean, particles and thickness uniformity first.",
 "key_points": [
-"Leakage current",
-"High-k materials",
-"Device reliability",
-"Electrical characteristics"
+"Tunneling",
+"Defect leakage",
+"Temperature dependence",
+"High-k"
 ]
 },
 {
 "id": "INT-7ba6f83a",
-"_h": "e1cc046c",
+"_h": "72250ff0",
 "question": "Could you explain the accumulation, depletion and inversion states of a MOS capacitor?",
-"follow_up": "Could you explain why the charge distribution changes that way in each state?",
-"follow_up_answer": "In accumulation, the gate voltage pulls holes up under the oxide, so charge accumulates there. In depletion, as the gate voltage increases, holes are pushed away and almost no mobile charge is left. Finally, in inversion, the gate voltage is high enough that conduction electrons gather at the surface, flipping the polarity of the charge.",
-"interview_answer": "A MOS capacitor operates in three states: accumulation, depletion and inversion. In accumulation, at low voltage, holes gather and charge accumulates; in depletion, as voltage rises, holes are pushed away and almost no mobile charge remains. In inversion, at high voltage, conduction electrons gather and the charge polarity flips. These states change with voltage and are essential for controlling device operation precisely.",
+"follow_up": "Why do low- and high-frequency C-V curves differ in inversion?",
+"follow_up_answer": "The electrons in the inversion layer are generated slowly by heat. At low frequency they follow the signal and capacitance returns to the oxide value. At high frequency they can't keep up and it stays at the minimum. In a MOSFET the source and drain supply electrons directly, so it recovers even at high frequency.",
+"interview_answer": "I'll take a P-type substrate. A negative gate voltage draws holes to the surface, which is accumulation. A positive voltage pushes the holes away and leaves only negatively charged acceptor ions, which forms the depletion layer. Raise the voltage until the surface bends enough and electrons gather there, so the surface behaves like N-type. That is inversion. The inversion layer is the MOSFET channel, and the gate voltage where strong inversion starts is the threshold voltage.",
 "key_points": [
 "Accumulation",
 "Depletion",
 "Inversion",
-"Charge distribution"
+"Threshold voltage"
 ]
 },
 {
 "id": "INT-340434fe",
-"_h": "d2178c4b",
+"_h": "7a6718ea",
 "question": "Why is a smaller subthreshold swing better?",
-"follow_up": "What methods can you use to improve the swing?",
-"follow_up_answer": "To improve swing, you can thin the gate oxide to strengthen gate control or use structures and materials that couple the gate more tightly to the channel. These help raise switching speed and power efficiency, optimizing device performance.",
-"interview_answer": "The smaller the swing, the more steeply a transistor's current rises near the threshold voltage. That means the device can turn on and off faster, which helps switching speed and power efficiency. So reducing swing is important for raising device performance.",
+"follow_up": "What would you change to reduce the swing?",
+"follow_up_answer": "Make the gate hold the channel more tightly. Reduce the equivalent thickness of the gate dielectric, wrap the channel on more sides as in FinFET or GAA, and reduce interface traps. Going below 60 mV/dec takes a device that turns on by another principle, such as tunneling.",
+"interview_answer": "Swing is the gate voltage needed to change the current by a factor of ten. If it is small, the current drops sharply with a small change in voltage, so there is less off-state leakage at the same threshold voltage. If the same leakage is allowed, the threshold and supply voltages can come down and save power. An ordinary MOSFET can't go below about 60 mV/dec at room temperature, so we look at how close a device gets to that limit.",
 "key_points": [
-"Switching speed",
-"Power efficiency",
-"Gate oxide thickness",
-"High-mobility materials"
+"mV/dec",
+"Off-state leakage",
+"Supply voltage",
+"60 mV/dec limit"
 ]
 },
 {
 "id": "INT-9e24962c",
-"_h": "08d46932",
+"_h": "56010498",
 "question": "Could you explain subthreshold current?",
-"follow_up": "Then how does a large subthreshold current affect a device?",
-"follow_up_answer": "If subthreshold current is large, the device wastes power even when it's off, lowering overall efficiency. Especially in mobile devices that need low-power components, this can shorten battery life.",
-"interview_answer": "Subthreshold current is the current that flows below the threshold voltage. Because it flows in tiny amounts even when the transistor is off, it affects power consumption. In low-power devices such as mobile devices especially, a large subthreshold current lowers efficiency and can hurt battery life.",
+"follow_up": "Wouldn't raising the threshold voltage solve it?",
+"follow_up_answer": "Leakage falls, but drive current at the same supply voltage also falls and the circuit slows down. So one chip mixes transistors with different threshold voltages and uses the low ones only on speed-critical paths. Idle blocks are power-gated.",
+"interview_answer": "It is the current that flows between source and drain even when the gate voltage is below threshold and the transistor is considered off. There are few electrons in the channel, but not zero, and some from the source cross the barrier and diffuse to the drain. The current depends exponentially on gate voltage, so a slightly lower threshold raises it a lot, and higher temperature raises it further. On a chip with billions of transistors it is a large part of standby power.",
 "key_points": [
-"Power consumption",
-"Device efficiency",
-"Transistors",
-"Low-power devices"
+"Weak inversion",
+"Diffusion current",
+"Exponential dependence",
+"Standby power"
 ]
 },
 {
 "id": "INT-9bde8020",
-"_h": "bf3f5009",
-"question": "Could you compare the pros and cons of annealing and RTP?",
-"follow_up": "In what situations would you choose RTP?",
-"follow_up_answer": "RTP can process at high temperature in a short time, preventing the wafer from overheating. It's the right choice especially when you need fast temperature changes or must minimize thermal stress. That's why it's widely used in modern chipmaking.",
-"interview_answer": "Annealing and RTP are two important heat treatments in semiconductor processing, each with its own characteristics. Conventional annealing is good for removing wafer defects and optimizing the crystal structure. It holds the wafer at high temperature for a set time, activating dopants and recovering electrical characteristics. RTP, on the other hand, processes the wafer at high temperature for a short time, minimizing thermal damage. That reduces physical deformation and shortens process time. Its drawback is that thermal uniformity is harder to achieve. So the two should be used appropriately depending on the situation. Conventional annealing takes longer and uses more energy, but it's essential for recovering electrical performance. RTP reduces wafer damage with short heat treatments, but extra effort is needed to solve uniformity issues. Understanding these traits and applying them properly helps make chipmaking more efficient.",
+"_h": "6196bad7",
+"question": "What is the difference between furnace annealing and RTP?",
+"follow_up": "Which steps would you use RTP for?",
+"follow_up_answer": "Activating dopants while keeping the junction shallow, and forming silicide. For driving a well deep or growing thick oxide, a furnace is the right choice.",
+"interview_answer": "A furnace heats dozens of wafers or more at once, for tens of minutes to hours. Temperature is even and throughput is high, but the long heating spreads the dopants. RTP heats one wafer at a time with lamps and processes it for only seconds to tens of seconds. Diffusion is small, but throughput is lower, and it is harder to keep the temperature even across the wafer and to measure it accurately.",
 "key_points": [
-"Annealing strengths",
-"RTP strengths",
-"Choosing by situation"
+"Batch and single-wafer",
+"Thermal budget",
+"Diffusion",
+"Temperature uniformity"
 ]
 },
 {
 "id": "INT-03fabda1",
-"_h": "ff55f043",
+"_h": "51198f0b",
 "question": "Could you explain why annealing is needed?",
-"follow_up": "Why do those defects form?",
-"follow_up_answer": "Defects form during ion implantation as impurities are driven into the wafer. The crystal takes physical and chemical stress and its structure is damaged, which degrades electrical characteristics. So annealing is needed to remove those defects and restore the structure.",
-"interview_answer": "Annealing is a process for removing wafer defects and restoring physical properties. Defects created inside the wafer after ion implantation can degrade electrical characteristics. Heat-treating at high temperature reduces those defects and realigns the crystal structure, improving electrical performance.",
+"follow_up": "What else do you consider when setting temperature and time?",
+"follow_up_answer": "The total heat the existing structure can take, which is the thermal budget. Junctions deepen with heat, and once metal wiring is in place the limit is usually around 400 °C. The result is checked by sheet resistance and junction depth.",
+"interview_answer": "Annealing has a different purpose at each step. After ion implantation it repairs the crystal and activates the dopants. After metal deposition it forms silicide, and it densifies deposited oxides. Near the end, an anneal at 400-something °C in hydrogen fills broken bonds at the oxide interface. So when I look at an anneal condition, I first check what that step is meant to change.",
 "key_points": [
-"Defect removal",
-"Restoring electrical characteristics",
-"Physical stress"
+"Crystal repair",
+"Activation",
+"Densification",
+"Interface improvement"
 ]
 },
 {
 "id": "INT-fcb92d71",
-"_h": "7339a501",
-"question": "What problems can occur if drift current grows excessively in a high-voltage device?",
-"follow_up": "Then what are efficient ways to reduce drift current?",
-"follow_up_answer": "To reduce drift current, it's important to design the device for a uniform electric-field distribution. For example, you can tune the gate oxide thickness or use high-k materials to control the field efficiently. These methods help make the device more stable.",
-"interview_answer": "In a high-voltage device, if drift current grows excessively, heat increases and device lifetime can shorten. That can lead to performance loss, so managing drift current properly is essential. So in device design, it's important to make the field distribution uniform and use high-k materials where needed.",
+"_h": "8e88f154",
+"question": "How does drift current change when the electric field becomes very large?",
+"follow_up": "How do high-voltage devices avoid breakdown?",
+"follow_up_answer": "They place a long, lightly doped drift region on the drain side to spread the field. The resistance of that region adds conduction loss. Superjunction structures and materials such as SiC and GaN ease this trade between breakdown voltage and on-resistance.",
+"interview_answer": "At low fields, carrier velocity is proportional to the field. At high fields carriers lose more energy in collisions with the lattice and stop getting faster, which is velocity saturation. In silicon that is about 10⁷ cm/s. This is why current in a short-channel transistor grows nearly linearly with gate voltage instead of with its square. At even higher fields, impact ionization multiplies the carriers and leads to breakdown.",
 "key_points": [
-"High-voltage devices",
-"Rising drift current",
-"Field distribution",
-"Gate oxide"
+"Velocity saturation",
+"Mobility",
+"Impact ionization",
+"Breakdown"
 ]
 },
 {
 "id": "INT-9d04170b",
-"_h": "f68494c8",
+"_h": "57a1b9bd",
 "question": "Could you explain the difference between drift current and diffusion current?",
-"follow_up": "Then could you explain why drift current depends on the electric field while diffusion current depends on concentration differences?",
-"follow_up_answer": "Drift current depends on field strength because an external electric field moves charges in an orderly way. Diffusion current, on the other hand, arises naturally from a difference in carrier concentration, so it doesn't need an electric field. These principles are very important for understanding how semiconductor devices work.",
-"interview_answer": "Drift current is current from charges moved by an external electric field. Diffusion current, by contrast, comes from a difference in carrier concentration. In other words, drift current is orderly charge movement, while diffusion current is spontaneous movement. The two rest on different principles, and device design has to consider each one's characteristics.",
+"follow_up": "What happens to the two currents in a PN junction with no voltage applied?",
+"follow_up_answer": "Both flow, but they are equal and opposite, so the total is zero. Forward bias lowers the barrier and diffusion grows. Reverse bias blocks diffusion and leaves only a small drift current.",
+"interview_answer": "Drift current flows because an electric field pushes carriers. Diffusion current flows because carriers spread from high to low concentration. So drift depends on carrier concentration and field, and diffusion on the concentration gradient. In devices, the channel current of a MOSFET that is on is mostly drift, while forward current in a PN junction and current below threshold are mostly diffusion.",
 "key_points": [
-"Drift current",
-"Diffusion current",
 "Electric field",
-"Concentration difference"
+"Concentration gradient",
+"Channel current",
+"Junction current"
 ]
 },
 {
 "id": "INT-1a4fa810",
-"_h": "45e93735",
+"_h": "1a01b68a",
 "question": "What problems can arise in 3D NAND's stacked structure?",
-"follow_up": "What approaches could solve those problems?",
-"follow_up_answer": "The problems with stacking are process complexity and thermal management. Precise lithography and etching can reduce alignment errors between layers. Researching new materials and structures to improve heat dissipation is another important direction.",
-"interview_answer": "The biggest problem with 3D NAND stacking is the growing process complexity. The more layers there are, the harder it gets to align each layer and etch uniformly, which can hurt production yield. Heat also becomes harder to dissipate, which can cause reliability problems. Solving these takes precise lithography and research into new materials.",
+"follow_up": "What methods are used to keep adding layers?",
+"follow_up_answer": "The stack is built and etched in two or more parts, which makes aligning the upper and lower holes a new challenge. Etching at very low temperature keeps deep holes straight, a backside film offsets the warpage, and peripheral circuits go under the cells or on a separate bonded wafer.",
+"interview_answer": "The hardest part is etching the deep channel holes. As the layer count grows the holes get deeper, so the top and bottom diameters differ and the hole bows or tilts. Cell characteristics then vary from layer to layer. Stress from hundreds of oxide and nitride layers warps the wafer, and the longer polysilicon channel carries less read current.",
 "key_points": [
-"Process complexity",
-"Thermal management",
-"Lithography technology",
-"Better heat dissipation"
+"High-aspect-ratio etch",
+"Layer-to-layer variation",
+"Wafer warpage",
+"Lower cell current"
 ]
 },
 {
 "id": "INT-34812d2b",
-"_h": "e6dc4e79",
+"_h": "9462c7cd",
 "question": "Could you explain why 3D NAND is needed?",
-"follow_up": "What do you think caused that need?",
-"follow_up_answer": "Mainly the need for more storage capacity. In 2D NAND, cells have to keep shrinking, which can cause electrical interference problems. 3D NAND solves this by stacking cells vertically while increasing capacity.",
-"interview_answer": "3D NAND became necessary because the conventional 2D NAND structure struggled to meet growing demand for storage capacity. 2D NAND has to keep shrinking its cells, which can cause electrical interference. 3D NAND stacks cells vertically, using space efficiently and increasing capacity without shrinking the cells.",
+"follow_up": "Is adding layers the only way to increase capacity?",
+"follow_up_answer": "No. You can store more bits per cell, tighten the hole pitch or move peripheral circuits under the cells. More bits means more voltage states to tell apart, 16 for QLC, so speed and write endurance go down.",
+"interview_answer": "Shrinking planar NAND made two problems worse. Neighboring cells interfered with each other, and each cell held so few electrons that losing a handful disturbed the data. Scaling became difficult in the mid-10 nm range. So instead of shrinking sideways, cells were stacked upward. That leaves room for larger, more reliable cells, capacity grows with the layer count, and storing three or four bits per cell became easier.",
 "key_points": [
-"More storage capacity",
-"Electrical interference",
-"3D structure",
-"Efficient use of space"
+"Cell interference",
+"Stored electrons",
+"Vertical stacking",
+"Multi-bit cells"
 ]
 },
 {
 "id": "INT-25bab19e",
-"_h": "982760d9",
-"question": "Why do resolution and depth of focus matter in photolithography?",
-"follow_up": "Could you explain the trade-off between the two?",
-"follow_up_answer": "Resolution sets the smallest line width, and depth of focus is the range of depth over which the pattern stays in focus. The two are closely linked: raising NA to improve resolution reduces depth of focus, which creates a trade-off. So it's important to balance them.",
-"interview_answer": "Resolution and depth of focus are the key factors that decide pattern accuracy in photolithography. Resolution sets the smallest line width, and depth of focus defines the range of focus on the wafer. The two trade off against each other — raising resolution can shrink depth of focus — so process conditions have to be tuned carefully.",
+"_h": "36a7e28f",
+"question": "Why are resolution and depth of focus considered together in photolithography?",
+"follow_up": "How do the two change when NA increases?",
+"follow_up_answer": "Resolution improves in inverse proportion to NA, while depth of focus shrinks with the square of NA. Going from 0.33 to 0.55 improves resolution about 1.7 times but cuts depth of focus to roughly a third. So the resist has to be thinner and the wafer flatter.",
+"interview_answer": "Resolution is the smallest line you can print, and depth of focus is the height range in which the pattern stays in spec when focus is slightly off. A wafer has steps and warpage and the resist has thickness, so not every point can sit exactly in focus. Even if fine lines can be printed, too little depth of focus changes the line width or blurs the pattern on some dies. So the two are judged together as a process window that tolerates small changes in dose and focus.",
 "key_points": [
-"Resolution",
-"Depth of focus",
-"Trade-off",
-"Pattern accuracy"
+"Minimum line width",
+"Focus range",
+"Wafer topography",
+"Process window"
 ]
 },
 {
 "id": "INT-be80c89d",
-"_h": "812170d8",
+"_h": "2eb932f0",
 "question": "When an overlay (alignment) error occurs in photolithography, how would you approach solving it?",
-"follow_up": "In that situation, how could the exposure tool's performance be improved?",
-"follow_up_answer": "To reduce overlay error, the exposure tool's precision needs to go up. You can use higher-resolution optics or calibrate the tool regularly to minimize errors. Optimizing the tool's alignment system and correction models is also a good approach.",
-"interview_answer": "When an overlay error occurs, I'd first analyze the cause thoroughly, then check tool calibration and the work environment. In photolithography, overlay error is when the pattern on the wafer is shifted from its expected position, and it can cause serious defects in later steps. It's affected by the exposure tool's precision, the photoresist's properties and environmental conditions, so each factor needs a close look. Then, if needed, I'd raise the tool's performance with higher-resolution optics or adopt newer technology such as EUV lithography. Regular inspections should keep the tool precise, and work on improving photoresist quality should continue. Finally, it's important to tightly control temperature, humidity and cleanliness, since they directly affect whether photolithography succeeds.",
+"follow_up": "What if you found it after etching?",
+"follow_up_answer": "It can't be undone, so I'd hold the lot and widen the check to lots that ran under the same conditions. I'd see whether the error is within the design margin, measure contact resistance and leakage, and then decide whether to continue.",
+"interview_answer": "First I'd break the overlay data into components. If the whole wafer is shifted, rotated or scaled, it can be corrected on the scanner. If only some spots are off irregularly, I'd suspect wafer warpage, distortion from an earlier heat step or a particle on the chuck. I'd also check whether it appears only on a certain tool or layer pair. If the wafer hasn't been etched yet, the resist can be stripped and exposed again to save it.",
 "key_points": [
-"Overlay error",
-"Problem solving",
-"Exposure tool",
-"Precision"
+"Overlay components",
+"Scanner correction",
+"Wafer distortion",
+"Rework"
 ]
 },
 {
 "id": "INT-d4b0e80e",
-"_h": "832c6156",
+"_h": "25664903",
 "question": "Could you explain the difference between SADP and LELE?",
-"follow_up": "In what situations would one approach be more advantageous?",
-"follow_up_answer": "SADP forms patterns using spacers, so uniformity of spacer width matters. LELE needs two alignments, so overlay accuracy is critical. So it's important to choose the right approach based on the device's characteristics and requirements.",
-"interview_answer": "Instead of printing the pattern twice, SADP forms the desired pattern using spacers on the sidewalls. LELE, on the other hand, forms patterns through two rounds of exposure and etch. Which one is chosen depends on the device's characteristics and requirements: spacer thickness is what matters in SADP, while overlay accuracy is key in LELE.",
+"follow_up": "Which layers suit which method?",
+"follow_up_answer": "SADP suits lines that repeat at the same pitch, such as fins or memory word lines. LELE suits contact holes and wiring with irregular shapes. More splits mean more cost and tighter overlay, so the choice is compared with a single EUV exposure.",
+"interview_answer": "In SADP, a thin film is deposited on the sides of a mandrel printed with one exposure, the mandrel is removed, and the remaining film is the pattern. Line width is set by the film thickness, so it is uniform, and the two lines are aligned automatically. It suits regular lines, so an extra mask is needed to cut the unwanted parts. LELE splits the pattern in two and repeats exposure and etch. Shapes are free, but the alignment error between exposures becomes a spacing error.",
 "key_points": [
-"SADP",
-"LELE",
-"Using spacers",
-"Overlay accuracy"
+"Spacer",
+"Self-alignment",
+"Two exposures",
+"Overlay"
 ]
 },
 {
 "id": "INT-a3688254",
-"_h": "c3896a1b",
+"_h": "3ecefcc8",
 "question": "Could you explain why multi-patterning is needed?",
-"follow_up": "What caused that need?",
-"follow_up_answer": "As line widths shrink, existing patterning methods can't deliver the resolution needed. That can lead to lower device performance and yield. Multi-patterning is needed to solve those problems.",
-"interview_answer": "Multi-patterning is needed to overcome resolution limits in chipmaking. As line widths shrink, conventional single patterning can no longer achieve the resolution required. That can lead to lower device performance and yield. Multi-patterning techniques solve these problems and make finer patterns possible.",
+"follow_up": "Why use multi-patterning when EUV exists?",
+"follow_up_answer": "EUV also has a limit for a single exposure, so tighter layers still have to be split. EUV tools are expensive too, so for layers with a looser pitch, splitting on existing scanners can be the better choice.",
+"interview_answer": "Because a single exposure has a limit on the spacing it can print. An immersion scanner at 193 nm with an NA of 1.35 is limited in practice to dense lines about 38 nm wide. Tighter layers are split into two or more exposures, or the pitch is halved with spacers. The price is more steps, more cost and tighter overlay control.",
 "key_points": [
-"Resolution limits",
-"Device performance",
-"Process efficiency",
-"Pattern accuracy"
+"Resolution limit",
+"Immersion lithography",
+"Pattern splitting",
+"More steps"
 ]
 },
 {
 "id": "INT-8f458d5d",
-"_h": "b15bcaa2",
+"_h": "7ab6f03a",
 "question": "Could you briefly explain OPC?",
-"follow_up": "Why is that correction needed?",
-"follow_up_answer": "OPC is needed to correct pattern distortion so the device keeps working as intended. Distorted patterns can degrade device performance, so OPC makes sure patterns transfer accurately. That's essential for the stability and performance of high-density integrated circuits.",
-"interview_answer": "OPC is a technique that predicts and corrects pattern distortion caused by diffraction. It's essential for raising the precision of photolithography in chipmaking. Pattern distortion comes from the diffraction of light, and its effect grows the finer the pattern. OPC works by predicting, from the design data, the distortion that will occur during actual exposure and adding features to the mask to compensate. That ensures the intended pattern transfers accurately and guarantees device performance. But OPC has limits: pattern complexity grows, process variability remains, and it costs time and money. Overcoming those challenges depends on design automation and high-performance computing resources.",
+"follow_up": "What can't OPC fix?",
+"follow_up_answer": "It can't bring back light the lens never collected, so spacing below the limit set by wavelength and aperture can't be printed. Then the pattern must be split or the wavelength shortened. More complex correction also makes masks slower and more expensive to produce.",
+"interview_answer": "OPC calculates the distortion that will occur during exposure and changes the mask shape in the opposite direction beforehand. When a pattern is smaller than the wavelength, diffraction rounds the corners, shortens line ends and makes dense and isolated lines print at different widths. So line ends on the mask are enlarged, small squares are added to corners, and thin assist lines too narrow to print are placed beside isolated lines.",
 "key_points": [
-"Pattern distortion",
-"Accurate pattern transfer",
-"Maintaining device performance"
+"Diffraction",
+"Line-end shortening",
+"Assist features",
+"Mask correction"
 ]
 },
 {
 "id": "INT-ee64d7ed",
-"_h": "6ab886ef",
+"_h": "038eae78",
 "question": "What problems can occur if cleaning time runs too long in wafer cleaning?",
-"follow_up": "Then how could cleaning time be optimized?",
-"follow_up_answer": "If cleaning runs too long, the risk of damaging the wafer surface goes up. To optimize it, I'd analyze cleaning time versus effectiveness experimentally to set the right time, and introduce a real-time monitoring system for immediate feedback.",
-"interview_answer": "If cleaning runs too long, the risk of damaging the wafer surface increases. At the same time, cleaning matters because contamination on the wafer surface causes big problems in chipmaking: tiny particles or impurities left behind can distort patterns or cause defects in later steps. As circuits shrink, wafer cleanliness becomes even more important. So cleaning time has to be set just right, and experimental analysis plus real-time monitoring help find the optimal time. To prevent incomplete cleaning or chemical contamination, it's also necessary to introduce automation and control chemical concentrations precisely.",
+"follow_up": "How do you set the right cleaning time?",
+"follow_up_answer": "Vary the time and measure particle removal, film loss and roughness together. Pick the range where removal has leveled off and the loss is within the limit. If particles still remain, change the megasonic or chemical conditions instead of adding time.",
+"interview_answer": "Cleaning chemicals don't remove only contamination. They also etch the wafer surface a little. SC1, with ammonia and hydrogen peroxide, roughens silicon if it runs long, and the thin oxide grown on it becomes less reliable. Dilute HF thins oxide that should stay. Beyond some point the contamination removal no longer improves, so extra time only adds loss.",
 "key_points": [
-"Cleaning time",
-"Wafer damage",
-"Optimization",
-"Real-time monitoring"
+"Surface roughness",
+"Film loss",
+"Removal saturation",
+"Oxide reliability"
 ]
 },
 {
@@ -527,198 +533,198 @@
 },
 {
 "id": "INT-be02d3db",
-"_h": "741f173b",
-"question": "What approach would you use to control oxide thickness in the oxidation process?",
-"follow_up": "If that approach fails, what's your alternative?",
-"follow_up_answer": "You can control oxide thickness by adjusting temperature and oxidizing-gas concentration. If that fails, you could apply correction factors based on experimental data or use additional modeling that adjusts the oxidant's diffusion rate.",
-"interview_answer": "To control oxide thickness, I'd raise the temperature or adjust the oxidizing gas concentration. These directly affect the oxidation rate, so they're effective for hitting the target thickness. If they don't give the desired result, I'd consider adding correction factors or adjusting the diffusion rate in the model.",
+"_h": "e5134c10",
+"question": "The oxide thickness is off target. How would you bring it back?",
+"follow_up": "What if the thickness keeps drifting after you correct the time?",
+"follow_up_answer": "I'd suspect the tool and the incoming wafers rather than the recipe. I'd check temperature by zone, gas flow, position in the tube, waiting time after cleaning and substrate doping. Whether it varies by position or drifts over time narrows down the cause.",
+"interview_answer": "Thickness is set by temperature, time, and the type and pressure of the oxidant. I'd first measure monitor wafers to see how far off it is, and normally adjust the time. Changing temperature affects uniformity and existing junctions as well as the rate, so I'd leave that for last. The basic rule is slow dry oxidation for thin films and fast wet oxidation for thick ones, and the starting time comes from the Deal-Grove model or past data.",
 "key_points": [
-"Temperature control",
-"Oxidizing gas concentration",
-"Experimental correction",
-"Alternative modeling"
+"Monitor wafers",
+"Time correction",
+"Dry and wet",
+"Side effects of temperature"
 ]
 },
 {
 "id": "INT-6bcd5124",
-"_h": "1ebaca77",
-"question": "Could you explain why the Deal–Grove model matters in oxidation?",
-"follow_up": "Then what do you think the model's limitations are?",
-"follow_up_answer": "The Deal–Grove model is less accurate in the very early stage of growth, especially for thin oxides, and its predictive power can drop at high temperatures or pressures. Overcoming those limits requires experimental correction factors or additional modeling techniques.",
-"interview_answer": "The Deal–Grove model is an important tool for predicting oxide growth rate. It explains how growth slows as the oxide thickens, which lets you predict the process time needed for a target thickness. But it needs supplementing in the very early growth stage and in extreme conditions, where its predictions are weaker.",
+"_h": "1457c6c1",
+"question": "Can you explain the Deal-Grove model?",
+"follow_up": "When does the model not fit well?",
+"follow_up_answer": "In early dry oxidation, below a few tens of nanometers, real growth is faster than the model predicts. So it can't be used as is for thin gate oxides, and corrected equations or measured data are used. The constants also change with crystal orientation and doping.",
+"interview_answer": "It explains the growth of thermal oxide in two steps. The oxidant diffuses through the oxide already there, then reacts at the silicon interface. When the film is thin, the reaction sets the rate and thickness grows linearly with time. When it is thick, diffusion sets the rate and thickness grows with the square root of time. So the thicker the film, the longer it takes to add the same amount, and we use this relation to calculate the time needed.",
 "key_points": [
-"Predicting oxide growth",
-"Early linear stage",
-"High-temperature conditions",
-"Model supplements"
+"Diffusion",
+"Interface reaction",
+"Linear region",
+"Parabolic region"
 ]
 },
 {
 "id": "INT-2c535e03",
-"_h": "63b4df7f",
-"question": "What methods would you consider to stabilize the threshold voltage?",
-"follow_up": "If that doesn't work, what alternative approach would you take?",
-"follow_up_answer": "If keeping the gate oxide thickness uniform doesn't work, I'd control channel doping more precisely or add a temperature-compensation circuit to minimize variation. I'd also look at strengthening the process monitoring system to detect and respond to changes in real time.",
-"interview_answer": "To stabilize the threshold voltage, it's important to keep the gate oxide thickness uniform and control channel doping precisely. You can also design a temperature-compensation circuit to offset voltage shifts from temperature changes. These methods improve transistor reliability and performance.",
+"_h": "9015fb0b",
+"question": "The threshold voltage varies from wafer to wafer. What would you check first?",
+"follow_up": "Why do even neighboring transistors on the same die differ?",
+"follow_up_answer": "In a small channel there are only tens of dopant atoms, so a small difference in their number or position changes the threshold voltage. Line roughness and metal gate grains also matter. FinFET and GAA, with nearly undoped channels, vary less.",
+"interview_answer": "I'd go through what sets the threshold voltage: gate dielectric thickness, channel doping, gate metal work function, and charge in the oxide and at the interface. First I'd split the variation into within-wafer, wafer-to-wafer and lot-to-lot. Then I'd overlay the thickness data, implant dose and sheet resistance trends on the threshold voltage. If thickness and doping look normal, I'd check whether the C-V curve has shifted sideways and suspect charge or contamination.",
 "key_points": [
-"Threshold voltage stabilization",
-"Gate oxide thickness",
-"Temperature-compensation circuit",
-"Process monitoring"
+"Splitting the variation",
+"Dielectric thickness",
+"Channel doping",
+"C-V shift"
 ]
 },
 {
 "id": "INT-e398a291",
-"_h": "f1d06451",
+"_h": "47b9f701",
 "question": "Could you explain threshold voltage?",
-"follow_up": "Could you explain why threshold voltage matters so much?",
-"follow_up_answer": "Threshold voltage is the critical voltage that decides how a transistor operates. Below it, current essentially doesn't flow, so it largely determines switching performance. If it isn't set properly, leakage current can occur or power can be used inefficiently, which also affects device stability and reliability.",
-"interview_answer": "Threshold voltage is the minimum voltage needed to switch a transistor from off to on. Only above this voltage does a channel form and current flow, so it's crucial to switching performance. If the threshold voltage isn't right, current can flow when it shouldn't, causing leakage.",
+"follow_up": "Is a low threshold voltage better, or a high one?",
+"follow_up_answer": "It depends on the use. A low one gives more current and speed at the same voltage, but off-state leakage grows exponentially. With a swing of 80 mV/dec, lowering it by 80 mV makes leakage about ten times larger. So speed-critical and standby-critical circuits use different values.",
+"interview_answer": "It is the gate voltage at which enough carriers gather under the gate to open a channel. It adds up from the work function difference between gate and substrate, charge in the oxide, the potential needed to invert the surface, and the oxide voltage that supports the depletion charge. So higher channel doping or a thicker oxide raises it. In production it is adjusted by implanting the channel or changing the gate metal.",
 "key_points": [
-"Definition of threshold voltage",
-"Switching performance",
-"Leakage current",
-"Device stability"
+"Channel formation",
+"Work function difference",
+"Channel doping",
+"Oxide thickness"
 ]
 },
 {
 "id": "INT-46805fd2",
-"_h": "6c4ca059",
-"question": "What trade-offs should you consider when adjusting doping concentration?",
-"follow_up": "Could you explain how that trade-off affects the actual process?",
-"follow_up_answer": "Raising doping increases carrier concentration and improves conductivity, but it can also raise power consumption. That can directly affect device reliability and yield, so the trade-off has to be considered, and process optimization is needed.",
-"interview_answer": "When adjusting doping concentration, you have to weigh carrier concentration against power consumption. Higher doping increases carrier concentration and improves conductivity, but power consumption can rise too. These changes affect device reliability, so precise concentration control during processing is essential.",
+"_h": "bbdf706a",
+"question": "What do you gain and lose by raising the doping concentration?",
+"follow_up": "Does resistance keep falling if you keep adding dopant?",
+"follow_up_answer": "No. There is a limit to how much dissolves in silicon. Beyond it, dopants cluster or fail to reach lattice sites and give no carriers. The amount actually activated is checked by sheet resistance or Hall measurement.",
+"interview_answer": "Resistance goes down. But carriers collide with dopant ions more often and mobility falls, so resistance doesn't drop in proportion to doping. At a junction the depletion layer gets thinner and the field rises, so leakage and junction capacitance grow and breakdown voltage falls. That is why the source and drain are doped very heavily, the channel lightly, and the extension between them moderately.",
 "key_points": [
-"Doping concentration",
-"Carrier concentration",
-"Power consumption",
-"Reliability"
+"Resistivity",
+"Impurity scattering",
+"Junction field",
+"Doping by region"
 ]
 },
 {
 "id": "INT-5768f33b",
-"_h": "87bac2b0",
+"_h": "b6876be3",
 "question": "Could you explain how carrier concentration affects a device's electrical characteristics?",
-"follow_up": "Could you explain further why that happens?",
-"follow_up_answer": "High carrier concentration lets current flow smoothly, so the device switches faster. If the concentration is too low, conductivity drops and the device doesn't work properly. So the right concentration has to be maintained to optimize device performance.",
-"interview_answer": "Carrier concentration is a key factor in a device's electrical characteristics. High concentration lets current flow smoothly and improves switching speed, while low concentration reduces conductivity and keeps the device from working properly. So maintaining the right carrier concentration is essential for performance and efficiency.",
+"follow_up": "What happens to carrier concentration when temperature rises a lot?",
+"follow_up_answer": "Around room temperature it stays almost constant at the doping level. At much higher temperature, thermally generated electrons and holes exceed the doping, the difference between N-type and P-type fades, and junctions stop working properly. That is why devices have an operating temperature limit.",
+"interview_answer": "Conductivity is proportional to carrier concentration times mobility. In doped silicon the majority carrier concentration nearly equals the doping, and minority carriers fall in inverse proportion. What sets a semiconductor apart from a metal is that this concentration is set by doping and can be changed by voltage. A MOSFET changes the surface carrier concentration by more than a million times with the gate voltage to switch the current.",
 "key_points": [
-"Carrier concentration",
-"Electrical characteristics",
-"Switching speed",
-"Conductivity"
+"Conductivity",
+"Majority and minority carriers",
+"Doping",
+"Voltage control"
 ]
 },
 {
 "id": "INT-9543866a",
-"_h": "9f952ae3",
+"_h": "0f590866",
 "question": "What approaches can you take to solve electromigration problems?",
-"follow_up": "Which of those approaches do you think is most effective?",
-"follow_up_answer": "Metal alloying is an effective method: adding small amounts of other elements strengthens bonding in the metal and improves resistance to electromigration. This can be especially effective in fine wiring structures.",
-"interview_answer": "There are several approaches to electromigration. First, alloying the metal can raise its resistance to electromigration. Second, optimizing the wiring structure can reduce current density. Finally, managing temperature slows the movement of metal atoms and suppresses electromigration.",
+"follow_up": "Which of these would you start with?",
+"follow_up_answer": "I'd look at where it failed. If only a certain wire or via opens, the current density there, meaning the design, is the likely cause. If failures spread evenly across many wires, I'd look at the process, such as the cap interface or the grains in the plated film.",
+"interview_answer": "I'd work in two directions: lower the current density, and block the paths atoms move along. In design, widen wires where current concentrates and use several vias. In the process, cap the top of the copper with a metal such as cobalt to block the interface, which is the fastest path, and grow larger grains so there are fewer grain boundaries. Lifetime depends strongly on current density and temperature, so I'd check the wires in the hottest spots first.",
 "key_points": [
-"Problem solving",
-"Metal alloying",
-"Wiring optimization",
-"Temperature management"
+"Current density",
+"Cobalt cap",
+"Grain boundaries",
+"Temperature"
 ]
 },
 {
 "id": "INT-9491701a",
-"_h": "fd017b6c",
+"_h": "70f3f7b5",
 "question": "Could you explain what electromigration is?",
-"follow_up": "Then could you describe specifically how electromigration affects device reliability?",
-"follow_up_answer": "Electromigration physically deforms metal wiring, which shortens device lifetime. At high current density and high temperature especially, metal atoms move faster and structural defects can form.",
-"interview_answer": "Electromigration is when electrons flowing through a metal push its atoms along. As current flows, the electrons' motion moves metal atoms, so certain spots can thin out or break. This hurts device reliability and ultimately shortens device lifetime.",
+"follow_up": "Why does it get worse as wires shrink?",
+"follow_up_answer": "The cross-section shrinks, so the same current means a higher current density. Surfaces and grain boundaries also take up a larger share of the wire, which gives atoms more easy paths. The barrier takes some of the width too, so the actual copper is even smaller.",
+"interview_answer": "When a large current flows through a wire for a long time, electrons strike the metal atoms and slowly push them in the direction of electron flow. Where atoms leave, a void grows, and resistance rises until the wire opens. Where they pile up, the metal bulges and can touch the next wire. It speeds up with current density and temperature. A wire is fine at first and degrades in use, so it is checked with lifetime tests.",
 "key_points": [
-"Electromigration",
-"Reliability",
-"Device lifetime",
-"Structural defects"
+"Electron collisions",
+"Voids",
+"Hillocks",
+"Current density and temperature"
 ]
 },
 {
 "id": "INT-13d3f0d3",
-"_h": "661b6717",
+"_h": "e71ac0a0",
 "question": "How would you approach scratch problems in CMP?",
-"follow_up": "What are specific improvements for solving scratch problems?",
-"follow_up_answer": "To solve scratch problems, it's important to check the slurry composition and pad condition regularly and replace them when needed. Pressure and speed should also be tuned during the process to minimize scratches.",
-"interview_answer": "Scratches in CMP create defects on the wafer surface that can seriously affect later steps. They degrade wafer flatness and cause pattern distortion, which ultimately leads to lower circuit performance. Since modern chips have multilayer structures, unevenness between layers accumulates and makes the problem worse. So to solve scratch problems, it's essential to closely check slurry composition and pad condition and replace them when needed. Slurry chemistry directly affects polishing efficiency and removal rate, so keeping the right composition matters. Pad wear should also be checked and the pad replaced periodically to secure uniformity.",
+"follow_up": "How do you tell whether the cause is the tool or the slurry?",
+"follow_up_answer": "Compare tools that use the same slurry. If scratches rise on all of them, look at the slurry or its supply line. If only one tool is worse, look at its pad, conditioner and head. Counting large particles in the slurry makes it more certain.",
+"interview_answer": "Scratches usually come from a large particle caught between the pad and the wafer. I'd check whether slurry particles clumped, whether debris built up on the pad, or whether diamond came loose from the conditioner. The length and direction of the scratches, and whether they cluster on one head or pad, narrow it down. The fixes are to filter the slurry right before use, replace pads on time and finish with a light, low-pressure polish.",
 "key_points": [
-"Scratch problems",
-"Slurry composition",
-"Pad condition",
-"Process control"
+"Large particles",
+"Slurry clumping",
+"Pad conditioner",
+"Filter"
 ]
 },
 {
 "id": "INT-00e9d81b",
-"_h": "e65e2276",
-"question": "What trade-offs arise when adjusting pressure in CMP?",
-"follow_up": "Higher pressure raises removal rate, but what other problems can it cause?",
-"follow_up_answer": "Higher pressure increases removal rate, but it also raises the risk of surface damage. So you have to find the optimal pressure, weighing uniformity and quality together.",
-"interview_answer": "Adjusting pressure in CMP can raise removal rate, but too much pressure can damage the surface. That's because CMP flattens the wafer by combining chemical reaction with mechanical friction. Higher pressure means the pad presses harder on the wafer, raising removal rate, but the risk of surface damage rises too. So pressure adjustment has to balance removal rate and uniformity. That's why optimizing variables such as pressure, speed and slurry composition is key to maintaining quality in CMP.",
+"_h": "bbd2de34",
+"question": "What gets better and what gets worse when you raise the pressure in CMP?",
+"follow_up": "How would you keep the removal rate at a lower pressure?",
+"follow_up_answer": "Raise the relative speed between pad and wafer, or adjust the slurry chemistry, such as the oxidizer and complexing agent. If the speed is too high the slurry doesn't stay evenly in place, so that has to be checked too.",
+"interview_answer": "Removal rate is roughly proportional to pressure times relative speed, so higher pressure polishes faster. But the pad is pressed into the low areas as well, so it loses the ability to remove only the high ones. Dishing in wide wires, erosion in dense areas and scratches increase, and weak low-k films can peel. So most of the material is removed at high pressure first, and the pressure is lowered as the end of the film approaches.",
 "key_points": [
-"Pressure adjustment",
 "Removal rate",
-"Surface damage",
-"Uniformity"
+"Planarization ability",
+"Dishing",
+"Pressure by step"
 ]
 },
 {
 "id": "INT-967a60d3",
-"_h": "5b24c65a",
+"_h": "b0a5a1d2",
 "question": "Could you explain the difference between PVD and CVD?",
-"follow_up": "Then which method should you choose in particular situations?",
-"follow_up_answer": "For complex structures, CVD may be the better fit. Because it forms films through chemical reactions, it can keep thickness uniform and works well even in deep trenches and narrow gaps.",
-"interview_answer": "PVD deposits films by physical means and suits relatively simple structures. CVD, by contrast, forms films through chemical reactions, so it can keep thickness uniform even over complex topography. So it's important to choose the right method based on the structure's complexity.",
+"follow_up": "Which would you pick to fill a deep contact hole?",
+"follow_up_answer": "A thin, even liner by ALD or CVD, then tungsten CVD for the fill. With PVD alone the opening tends to close first and leave a void. PVD is better for quickly coating a wide, flat surface with metal.",
+"interview_answer": "PVD knocks atoms off a solid target and sends them to the wafer. CVD flows gas and forms the film by a reaction at the wafer surface. PVD atoms travel in nearly straight lines, so the walls and bottom of a deep trench are thin, but it deposits pure metal quickly at low temperature. CVD gas reaches into the trench and reacts there, so coverage is even, but it needs a reaction temperature and can leave byproducts or impurities.",
 "key_points": [
-"PVD",
-"CVD",
+"Physical deposition",
+"Surface reaction",
 "Step coverage",
-"Structural complexity"
+"Process temperature"
 ]
 },
 {
 "id": "INT-e95913e2",
-"_h": "94e5c15f",
-"question": "What factors should you consider when adjusting deposition temperature in PVD?",
-"follow_up": "What are the pros and cons of raising the temperature?",
-"follow_up_answer": "Raising the temperature can speed up deposition and improve crystallinity. But too high a temperature can damage materials, so proper temperature control is important.",
-"interview_answer": "When adjusting deposition temperature in PVD, you need to consider deposition rate and film crystallinity. Higher temperature increases the vaporization rate, which speeds up deposition and can improve crystallinity. But too high a temperature can damage materials, so care is needed. Other variables such as substrate rotation speed and vacuum level also need to be considered, both in the lab and in volume production. Proper temperature control is essential for PVD to succeed.",
+"_h": "f421cf45",
+"question": "How does wafer temperature affect a sputtered film?",
+"follow_up": "What happens if the film stress is too high?",
+"follow_up_answer": "The film peels or cracks, and the wafer warps, which hurts alignment in the next exposure. Adjusting deposition pressure and substrate bias moves the stress toward tensile or compressive.",
+"interview_answer": "The deposition rate in sputtering is set mainly by power and pressure, while wafer temperature changes the quality of the film. At a higher temperature, arriving atoms move more on the surface, so gaps shrink, grains grow, and the film is denser with lower resistance. But the surface can get rough, the film can react with the layer below, and thermal stress remains after cooling. A copper seed clumps and breaks up when hot, so it is kept cold instead.",
 "key_points": [
-"Deposition temperature",
-"Deposition rate",
-"Crystallinity",
-"Material damage"
+"Surface movement",
+"Grains",
+"Thermal stress",
+"Copper seed clumping"
 ]
 },
 {
 "id": "INT-3451975a",
-"_h": "a5cb3d2b",
-"question": "How would you approach the trade-off between power consumption and data retention time in refresh?",
-"follow_up": "Then how do you see temperature changes affecting that trade-off?",
-"follow_up_answer": "Temperature changes affect how fast charge leaks from the capacitor; at high temperature, the refresh interval has to be shortened to protect data, which costs more power. At low temperature, the interval can be lengthened to save power. So a dynamic response to temperature is needed to find the right balance.",
-"interview_answer": "The trade-off between power consumption and data retention in refresh is very important. The shorter the refresh interval, the more power it consumes; the longer the interval, the less power, but the more you depend on cells retaining data that long. So striking the right balance between the two is key in practice.",
+"_h": "f96e3b69",
+"question": "Refreshing less often saves power. Why can't the interval be made as long as you like?",
+"follow_up": "How does temperature affect this?",
+"follow_up_answer": "Leakage grows quickly with temperature, so retention gets shorter. The standard doubles the refresh rate above 85 °C. At low temperature the interval can be longer, which saves standby power.",
+"interview_answer": "Refresh reads a whole row and writes it back, so it uses power and that area can't be read or written meanwhile. A longer interval helps both power and performance. The problem is that data is lost first in the weakest cells, not the average one. Out of billions of cells, the few with the shortest retention set the interval for all. So weak cells are replaced with spares, and on-die ECC corrects a bit or two, which leaves room for a longer interval.",
 "key_points": [
-"Power consumption",
-"Data retention time",
-"Trade-off",
-"Temperature changes"
+"Refresh power",
+"Retention time",
+"Weak cells",
+"On-die ECC"
 ]
 },
 {
 "id": "INT-f55cc112",
-"_h": "f0fb29e2",
+"_h": "2943623a",
 "question": "Could you explain why refresh is needed?",
-"follow_up": "What problems would occur without refresh?",
-"follow_up_answer": "Without refresh, charge stored in DRAM cell capacitors leaks away and data is gradually lost. Eventually the stored data becomes unreadable and system reliability drops. So refresh is essential to maintain data integrity.",
-"interview_answer": "Refresh is the process of periodically rewriting the data stored in DRAM. It's needed because charge stored in the capacitors leaks, which can cause data loss. Without refresh, data gradually corrupts or becomes unreadable, so it must be performed to maintain data integrity.",
+"follow_up": "Why don't SRAM and NAND need refresh?",
+"follow_up_answer": "In SRAM, two cross-coupled inverters hold the value as long as power is on. NAND traps electrons in a layer surrounded by insulator, so it keeps data for a long time without power. In exchange, SRAM cells are large, and NAND writes slowly and wears out.",
+"interview_answer": "DRAM stores data as charge on a tiny capacitor, and that charge slowly leaks out through the junction and the off transistor. Left alone, 0 and 1 can no longer be told apart. So before the charge is gone, each cell is read and its value written back. That is refresh. Under standard conditions every row is restored once within 64 ms.",
 "key_points": [
-"Refresh",
-"Data loss",
-"Reliability",
-"Integrity"
+"Capacitor charge",
+"Leakage",
+"Write-back",
+"64 ms"
 ]
 },
 {
@@ -751,128 +757,128 @@
 },
 {
 "id": "INT-343183bb",
-"_h": "025e702f",
-"question": "When bowing occurs, how can the problem be solved?",
-"follow_up": "If that method doesn't apply under certain conditions, what alternatives would you consider?",
-"follow_up_answer": "Adjusting plasma density and ion energy is the basic solution. But if that doesn't apply, I'd consider forming a sidewall passivation layer or optimizing etch time. These alternatives are also effective at easing bowing.",
-"interview_answer": "To solve bowing, adjusting plasma density and ion energy is key. That raises anisotropy in the etch and helps reduce bowing. Bowing occurs mainly in dry etching, where ion directionality and non-uniform plasma bombardment make the sidewalls bend irregularly. Depending on the depth of the trench or via hole, the sidewalls curve, making it hard to fill conductive or insulating material uniformly in later steps. Adjusting plasma density and ion energy optimizes how often and how hard ions strike, effectively easing bowing. Forming a sidewall protection layer or optimizing etch time can also help. These methods give real help in reducing bowing.",
+"_h": "096cf07f",
+"question": "A deep hole came out bowed in the middle after etching. How would you fix it?",
+"follow_up": "What if changing the conditions doesn't reduce it?",
+"follow_up_answer": "Pause the etch, coat the sidewall with a thin protective film and continue, or etch the hole in two parts. A harder mask or a much lower wafer temperature can also help.",
+"interview_answer": "It means ions are hitting that depth at an angle and the sidewall protection there is thin. First I'd lower the pressure so ions scatter less and raise the bias to keep them vertical. I'd increase the gas that forms the protective film, in small steps, because too much stops the etch at the bottom. If the mask opening has worn into a slope, ions bounce off it into the wall, so I'd check the mask too. I'd change one thing at a time and confirm with cross-sections.",
 "key_points": [
-"Problem solving",
-"Plasma density control",
-"Ion energy control",
-"Sidewall protection layer"
+"Ion scattering",
+"Sidewall protection",
+"Mask shape",
+"One variable at a time"
 ]
 },
 {
 "id": "INT-c0070d7c",
-"_h": "5d2904ab",
+"_h": "9e0fbd82",
 "question": "Could you explain what bowing is?",
-"follow_up": "Why does it happen?",
-"follow_up_answer": "Bowing is mainly caused by non-uniform bombardment from ions and plasma. When ions strike the sidewalls too much, the etch becomes asymmetric and the sidewalls bulge. It's especially pronounced in dry etching.",
-"interview_answer": "Bowing is when sidewalls bend unevenly during semiconductor etching, mainly in dry etching. It's driven mostly by the angular spread of ions and the reactivity of the etch gas: ions accelerated vertically mostly etch the bottom, but the sidewalls also receive some energy and get etched, producing a bulge. Bowing can affect a pattern's electrical characteristics and degrade device performance, and it creates uneven thickness when conductive or insulating material is filled in later, hurting reliability. So optimizing etch conditions and choosing the right etch equipment are very important for minimizing bowing.",
+"follow_up": "How do you tell it from taper or notching?",
+"follow_up_answer": "Look at where the cross-section is wide. If it narrows toward the bottom, it is taper, usually from too much protective film. If it is cut sideways at the bottom interface, it is notching, caused by charge on the insulator bending the ions. Bowing is widest in the middle.",
+"interview_answer": "Bowing is when the middle of the sidewall bulges like a jar during dry etching of a deep hole or trench. Ions that bounced off the mask edge or were deflected by the gas concentrate at a certain depth, and if the protective film is thin there, the wall is etched sideways. A bowed hole has a thinner wall to its neighbor and may merge with it, and when it is filled the narrow opening closes first and leaves a void.",
 "key_points": [
-"Bowing",
-"Ions and plasma",
-"Asymmetric etching",
-"Dry etching"
+"Sidewall etching",
+"Ion direction",
+"Protective film",
+"Void"
 ]
 },
 {
 "id": "INT-142bcbbf",
-"_h": "65588be4",
+"_h": "04031d9d",
 "question": "Could you explain the difference between wire bonding and flip-chip bonding?",
-"follow_up": "Then what do you see as the pros and cons of each?",
-"follow_up_answer": "Wire bonding is simple and cheap, but it's slower and not suited to high density. Flip-chip bonding is faster and enables high-density packaging, but it costs more and the process is complex.",
-"interview_answer": "The difference between wire bonding and flip-chip bonding comes down to the bonding method and process complexity. Wire bonding is a simple way to connect chip and package, with low cost and a relatively easy process. But it's slower electrically and isn't suited to high-density packaging. Flip-chip bonding, by contrast, is faster and enables high-density packaging, but the process is complex and costs more. These differences decide where each technology is used and what performance it delivers. For example, flip chip may be preferred where high-speed data transfer is needed, while wire bonding may fit better where cost efficiency matters. So each technology should be chosen to fit specific conditions and requirements.",
+"follow_up": "Which products still use a lot of wire bonding?",
+"follow_up_answer": "NAND packages that stack dies with a slight offset and bond them from the side, and analog, power and microcontroller products with few pins. These are areas where price and reliability matter more than speed.",
+"interview_answer": "Wire bonding connects pads at the die edge to the substrate one by one with fine metal wire. The equipment is common and cheap and adapts easily to different die sizes, but the wires are long, which hurts high-speed signals, and the number of terminals is limited. Flip chip turns the die over and attaches it all at once through bumps across its face. The signal path is short, there is room for many terminals and heat leaves through the back of the die, but it needs bumps, underfill and a fine substrate, so it costs more.",
 "key_points": [
-"Wire bonding",
-"Flip-chip bonding",
-"Pros and cons",
+"Connection length",
+"Terminal count",
+"Heat removal",
 "Cost"
 ]
 },
 {
 "id": "INT-108ffbb8",
-"_h": "05406811",
+"_h": "38c9412a",
 "question": "When bonding failures occur in wire bonding, what factors would you consider to solve the problem?",
-"follow_up": "Then how would your approach change if specific conditions changed?",
-"follow_up_answer": "If temperature is too low or pressure is uneven, adjusting them can raise bond strength. Additional steps to improve the precision of the automated system may also be needed.",
-"interview_answer": "When bonding failures occur, I'd first check the bonding parameters — temperature and pressure — and also check the bond pads for contamination and the condition of the wire. Temperature is a key factor that helps the wire fuse with the bond pad; without the right temperature, the bond may not form properly. Pressure strengthens the physical bond; the wire only attaches firmly to the pad under the right pressure. I'd solve the problem by considering all these factors together. Pad contamination and mechanical damage to the wire are common causes of bonding failure, so management to prevent them in advance is needed. That means precisely controlling bonding parameters and upgrading equipment to raise the precision of the automated system.",
+"follow_up": "What should you watch for when switching from gold to copper wire?",
+"follow_up_answer": "Copper is harder than gold, so it takes more force and can damage circuits or weak dielectric under the pad. It also oxidizes easily, so a protective gas is used while forming the ball, or the wire is coated with palladium.",
+"interview_answer": "I'd start with where and how it came apart. If the ball didn't stick to the pad, I'd suspect a contaminated or oxidized pad, too little ultrasonic energy or force, or a low temperature. If the area under the pad cracked, it is the opposite, too much force or ultrasonic energy. If the wire broke at the neck, I'd look at the loop shape and the ball formation settings. The values and break locations from shear and pull tests tell which it is.",
 "key_points": [
-"Bonding failures",
-"Bonding parameters",
-"Precision",
-"Temperature and pressure"
+"Failure location",
+"Pad contamination",
+"Ultrasonic energy and force",
+"Shear and pull tests"
 ]
 },
 {
 "id": "INT-a2e1f7af",
-"_h": "fb13d4c0",
+"_h": "aee16b37",
 "question": "Could you explain why leakage current increases as the channel gets shorter?",
-"follow_up": "How could the design be adjusted in this situation?",
-"follow_up_answer": "To keep leakage minimal while shortening the channel, you can adjust gate oxide thickness or use high-performance high-k materials. These technical approaches improve the device's electrical characteristics and help reduce unwanted current.",
-"interview_answer": "Leakage increases as the channel shortens because electrons can travel between source and drain more easily; the gate loses some control to the drain. Current flows along unintended paths, degrading the device's electrical characteristics and ultimately product reliability. Leakage that flows even when the device is off increases power consumption and generates heat, which can lower performance and lifetime. So minimizing leakage is very important in modern device design.",
+"follow_up": "How do you tell which leakage it is by measurement?",
+"follow_up_answer": "Measure current against gate voltage at a low and a high drain voltage. If the curve shifts sideways, it is DIBL. If current doesn't fall as the gate goes lower, it is punch-through. If it rises again at even lower gate voltage, it is GIDL where the gate overlaps the drain.",
+"interview_answer": "The depletion regions of the source and drain take up a larger part of the channel, so the gate can no longer hold the barrier by itself. The drain voltage pulls down the barrier at the source, which is DIBL, and the threshold voltage also falls. Off-state current depends exponentially on the barrier, so a small drop raises it a lot. In a worse case the two depletion regions meet deep under the channel, which is punch-through, and the gate can't stop it.",
 "key_points": [
-"Channel length",
-"Rising leakage current",
-"Gate oxide",
-"High-k materials"
+"Depletion regions",
+"DIBL",
+"Barrier lowering",
+"Punch-through"
 ]
 },
 {
 "id": "INT-e6fc36dc",
-"_h": "f5c28d08",
+"_h": "00d94f6a",
 "question": "Could you explain how leakage current affects device performance?",
-"follow_up": "Then why do you think leakage current increases?",
-"follow_up_answer": "There are several reasons, but the most typical is electrons tunneling through a gate oxide that has become thin. A shorter channel also makes source-to-drain leakage more likely, and incomplete doping or defects can make the problem worse.",
-"interview_answer": "Leakage current increases a device's power consumption, generating heat and degrading performance, which ultimately lowers reliability. It arises when electrons flow along unwanted paths, degrading electrical characteristics and product efficiency. Leakage grows especially as the gate oxide thins or the channel shortens. This is more pronounced in modern devices that are smaller and must deliver high performance, and in low-power devices such as mobile and IoT devices, leakage raises total system power and shortens battery life. That's why controlling leakage is so important.",
+"follow_up": "How do you decide which leakage to reduce first?",
+"follow_up_answer": "It depends on the product. Logic standby power is usually dominated by channel leakage, so threshold voltage and power gating come first. In DRAM cells, junction leakage and GIDL matter. If it changes a lot with temperature, suspect the channel or the junction. If it barely changes, suspect tunneling.",
+"interview_answer": "Leakage uses power even when the chip does nothing. Battery products lose standby time, and large chips heat up. Higher temperature raises leakage again, so the two can feed each other. In memory it shows up as lost data, and the DRAM refresh interval is set by leakage. The paths are subthreshold channel leakage, gate tunneling, junction leakage and GIDL.",
 "key_points": [
-"Performance loss",
-"Higher power consumption",
-"Heat generation",
-"Lower reliability"
+"Standby power",
+"Heat",
+"Data retention",
+"Leakage paths"
 ]
 },
 {
 "id": "INT-8ea8090b",
-"_h": "9db9211a",
-"question": "What situations should you consider when applying repair?",
-"follow_up": "How would you prioritize those situations?",
-"follow_up_answer": "I'd prioritize repair success rate, time required and cost. Generally, methods with high success rates and low cost are applied first, and then I'd judge based on reliability after repair.",
-"interview_answer": "When applying repair, you need to consider the defect type, the repair technology, the repair success rate, and the time and cost involved. Since the repair approach differs by defect type, identifying that first is important. Post-repair reliability also needs to be considered to choose the best method.",
+"_h": "f3247ec2",
+"question": "What do you look at when repairing faulty cells on a memory wafer?",
+"follow_up": "Do you assign spare rows or spare columns first?",
+"follow_up_answer": "I'd start with lines that have no alternative. If a row has more faulty bits than there are spare columns left, it must be replaced with a spare row. After that, the remaining spares go to scattered bits.",
+"interview_answer": "First, whether it can be repaired. I'd map the faults, separate single bits, whole lines and clusters, and decide where to use spare rows and columns. The number of spares is fixed, so I'd look first for placements where one spare covers several bits. If there are more faults than spares, or a peripheral circuit is broken, it can't be repaired. After the swap it is tested again.",
 "key_points": [
-"Repair success rate",
-"Cost",
-"Reliability",
-"Prioritization"
+"Fail bitmap",
+"Spare rows and columns",
+"Placement",
+"Retest"
 ]
 },
 {
 "id": "INT-c765732b",
-"_h": "44707a5c",
+"_h": "09926ac5",
 "question": "Could you explain the difference between repair and redundancy?",
-"follow_up": "Why did you frame it that way?",
-"follow_up_answer": "Repair fixes defects after they occur, while redundancy is a design approach that prepares in advance. The two play complementary roles in minimizing defects and optimizing system performance.",
-"interview_answer": "Repair is the process of fixing a defect after it occurs, while redundancy is a design approach that prepares for defects in advance. In other words, repair happens after the chip is made, and redundancy is considered from the design stage. Both aim to reduce defects and improve performance, but because their approaches differ, each fits different situations.",
+"follow_up": "Why is redundancy used so much in memory?",
+"follow_up_answer": "The same cell repeats billions of times, so a faulty cell is easy to replace with an identical spare. Yield would collapse if one bad cell scrapped the die. Logic circuits are all different, so spares are mostly used in embedded SRAM or at the core level.",
+"interview_answer": "Redundancy is the spare rows and columns built in at design time. Repair is the work of replacing the faulty addresses found in test with those spares. One is the preparation and the other is the action. Wafer test finds the faults, the best use of spares is calculated, and fuses are blown by laser or electrically to redirect the addresses. The user never notices.",
 "key_points": [
-"Repair",
-"Redundancy",
-"Differences",
-"Complementary roles"
+"Spare cells",
+"Address swap",
+"Fuses",
+"Yield recovery"
 ]
 },
 {
 "id": "INT-32fc4415",
-"_h": "79f52502",
+"_h": "922aaf43",
 "question": "Could you explain why the dielectric constant matters in high-k/metal gate technology?",
-"follow_up": "Then what are the advantages of a higher dielectric constant?",
-"follow_up_answer": "A higher dielectric constant lowers EOT, increasing electrical control. That improves device performance and reduces leakage current. Thanks to these traits, stability can be maintained even in highly integrated circuits.",
-"interview_answer": "In high-k/metal gate technology, the dielectric constant is a key factor in the device's electrical characteristics. Using a high-k material lets you increase physical thickness while keeping the same electrical control — that is, achieving a small EOT. As a result, leakage current drops and device performance improves.",
+"follow_up": "So is a higher dielectric constant always better?",
+"follow_up_answer": "No. Materials with a high dielectric constant usually have a small band gap, so the barrier is low and leakage can rise again. They also have to withstand heat on silicon and keep a clean interface, and hafnium-based films strike the balance.",
+"interview_answer": "The gate's control comes from capacitance, which is proportional to the dielectric constant and inversely proportional to thickness. Thinning the oxide to raise capacitance hit a wall below 2 nm because of tunneling leakage. Hafnium oxide, with a dielectric constant around 20, gives the same capacitance with a much thicker film. For example, 3 nm of hafnium oxide has about the same capacitance as 0.6 nm of silicon oxide. The extra thickness makes it harder for electrons to get through.",
 "key_points": [
-"Dielectric constant",
-"EOT",
-"Better performance",
-"Lower leakage current"
+"Capacitance",
+"Tunneling leakage",
+"Equivalent oxide thickness",
+"Hafnium oxide"
 ]
 },
 {
@@ -1031,44 +1037,44 @@
 },
 {
 "id": "INT-ff8d557b",
-"_h": "139aa540",
+"_h": "e9babddb",
 "question": "How can SRAM's power consumption problem be solved?",
-"follow_up": "Would that method work in every situation, or only under certain conditions?",
-"follow_up_answer": "Solving power consumption calls for design that minimizes standby power. But this applies differently depending on process technology and temperature. For example, power consumption can rise at higher temperature, so temperature management should go hand in hand.",
-"interview_answer": "SRAM's power consumption problem can be solved by minimizing standby power at the design stage. For example, you can design circuits that cut power to parts that don't need it. But this applies differently as process technology advances and temperature changes, so an approach suited to the situation is needed.",
+"follow_up": "What goes wrong if you keep lowering the voltage?",
+"follow_up_answer": "Transistors vary slightly, so the weakest cells fail first, either losing their value or failing to write. The minimum operating voltage is therefore set by weak cells, not the average. 8T cells and read or write assist circuits bring it down.",
+"interview_answer": "SRAM has many cells and can't be switched off without losing data, so standby leakage is a large share. Cells are built from high-threshold transistors, and the voltage is lowered during idle to just above the point where data is lost. Blocks whose data isn't needed are powered off. During operation, bit lines are split into short pieces so less charge is moved each time.",
 "key_points": [
-"Power consumption",
-"Standby power",
-"Design optimization",
-"Temperature management"
+"Standby leakage",
+"Retention voltage",
+"Power gating",
+"Split bit lines"
 ]
 },
 {
 "id": "INT-6f649cdf",
-"_h": "a4b625c6",
+"_h": "4231cf65",
 "question": "Could you explain SRAM's basic structure?",
-"follow_up": "Could you explain why it's designed that way?",
-"follow_up_answer": "SRAM's structure of two inverters plus access transistors enables stable data storage. This design gives fast reads and writes and keeps high reliability without complex circuitry. That makes SRAM well suited to high-speed memory applications such as CPU caches.",
-"interview_answer": "An SRAM cell is typically made of six transistors. Two cross-coupled inverters store the data, and the remaining transistors handle the connection to outside circuitry. Thanks to this structure, SRAM offers fast reads and writes without needing complex circuitry, making it a fit for high-speed memory applications.",
+"follow_up": "How do you keep the data from flipping during a read?",
+"follow_up_answer": "Make the pull-down transistor that holds the 0 stronger than the access transistor. For a write, the access transistor has to beat the pull-up transistor. The sizes of the three are chosen to meet both conditions.",
+"interview_answer": "The most common is the 6T cell with six transistors. Four of them form two inverters, each feeding the other's input, which holds a 0 or a 1. The other two are access transistors that connect the cell to the bit lines when the word line turns on. It holds its value while powered, needs no refresh and is fast, but the cell is large, so capacity is hard to increase. That is why it is used for processor caches.",
 "key_points": [
-"SRAM structure",
-"Inverters",
-"Transistors",
-"Reliability"
+"6T cell",
+"Cross-coupled inverters",
+"Access transistors",
+"Cache"
 ]
 },
 {
 "id": "INT-4efd4470",
-"_h": "8bab87c0",
+"_h": "5549cb25",
 "question": "What problems arise if alignment error occurs in hybrid bonding?",
-"follow_up": "What methods can reduce alignment error?",
-"follow_up_answer": "Reducing alignment error requires equipment with nanometer-level precision. Optical alignment techniques and precise sensors also enable more accurate positioning.",
-"interview_answer": "Alignment error makes the electrical connections between chips poor, which can cause signal loss or data transfer errors. That's tied to the principle of hybrid bonding, where mechanical and electrical bonding must happen at the same time. If alignment isn't accurate, contact between the metal pads is incomplete and electrical signals don't pass properly. That can slow data transfer or cause errors, degrading overall system performance. In situations requiring high-speed data transfer, these problems can be even more critical. So precise equipment and techniques to minimize alignment error are needed.",
+"follow_up": "How do you reduce misalignment?",
+"follow_up_answer": "View the marks on both parts together with infrared light, and correct for size differences caused by warpage and thermal expansion. One pad can be made slightly larger for margin. Even with good alignment, one small particle lifts a wide area, so surface cleanliness matters just as much.",
+"interview_answer": "Hybrid bonding joins copper pads to copper pads and dielectric to dielectric directly. A small misalignment reduces the copper contact area and raises resistance. A larger one brings pads close to their neighbors, which causes leakage or shorts, and leaves copper touching the opposite dielectric, where it can diffuse. Solder bumps pull themselves into place when they melt, but copper pads don't, so the finer the pitch, the stricter the alignment.",
 "key_points": [
-"Alignment error",
-"Electrical connection problems",
-"Precision equipment",
-"Optical alignment techniques"
+"Contact area",
+"Higher resistance",
+"Shorts",
+"Alignment tolerance"
 ]
 },
 {
@@ -1101,30 +1107,30 @@
 },
 {
 "id": "INT-74c73bac",
-"_h": "76ade218",
+"_h": "2ae2d421",
 "question": "Could you explain how temperature and pressure affect package quality in molding?",
-"follow_up": "Then could you be specific about how to optimize these two variables?",
-"follow_up_answer": "To optimize temperature and pressure, it's important to first understand the molding material's properties. Generally, you set an appropriate temperature range and find, through experiments, the pressure that gives the best package quality. Along the way, adjusting the time of each stage can improve package uniformity.",
-"interview_answer": "Temperature and pressure strongly affect the molding material's flow and the package's final quality. Higher temperature lowers the material's viscosity and makes injection easier, but too high a temperature can thermally damage the device. Proper pressure helps distribute the material evenly and reduces bubbles, improving package quality.",
+"follow_up": "In what order would you set the conditions?",
+"follow_up_answer": "I'd start from the resin supplier's viscosity and cure data, then narrow the range with a designed experiment that varies temperature, injection speed and pressure together. X-ray shows the wires, and acoustic inspection shows voids and delamination.",
+"interview_answer": "Molding resin thins and flows when heated, then hardens with time. If it is too hot, it starts to harden before filling is done, leaving gaps and pushing the wires. If it is too cool, it is stiff, flows poorly and cures too little. Low pressure leaves bubbles, and too much bends wires or squeezes resin out through gaps in the mold. So the goal is to finish filling while the resin is still thin.",
 "key_points": [
-"Temperature",
-"Pressure",
-"Package quality",
-"Optimization"
+"Viscosity",
+"Curing",
+"Incomplete fill",
+"Wire sweep"
 ]
 },
 {
 "id": "INT-c4b5e05c",
-"_h": "07131084",
+"_h": "83f80b88",
 "question": "What problems can occur in the molding process?",
-"follow_up": "What are ways to solve these problems?",
-"follow_up_answer": "The main problems are uneven material distribution, residual stress and thermal expansion mismatch. To solve them, it's important to optimize material formulation and dispersion and to control temperature and pressure properly during processing. Relieving residual stress through heat treatment should also be considered.",
-"interview_answer": "Problems in molding include uneven material distribution, residual stress and thermal expansion mismatch. These can degrade the device's electrical characteristics, directly affecting product reliability and performance. For example, uneven distribution increases stress inside the package and hurts electrical characteristics, and residual stress can weaken the package mechanically. Thermal expansion mismatch also creates a risk of splitting or cracking. So solving these problems means optimizing the molding material's formulation and dispersion and setting molding temperature and pressure properly. That reduces stress and improves the product's electrical characteristics.",
+"follow_up": "How do you reduce warpage?",
+"follow_up_answer": "Match the thermal expansion of the materials. Add more silica filler to lower the resin's expansion, and adjust the copper balance of the substrate and the mold thickness. A package that is flat at room temperature can still warp at solder reflow, so warpage is measured while heating.",
+"interview_answer": "There are five typical ones: voids from trapped air, wire sweep where flowing resin pushes the wires, incomplete fill, delamination between the resin and the die or substrate, and warpage on cooling. The first three come mainly from resin viscosity and injection conditions, delamination from surface contamination and moisture, and warpage from the different thermal expansion of the materials.",
 "key_points": [
-"Uneven distribution",
-"Residual stress",
-"Thermal expansion coefficient",
-"Solutions"
+"Voids",
+"Wire sweep",
+"Delamination",
+"Warpage"
 ]
 },
 {
@@ -1143,30 +1149,30 @@
 },
 {
 "id": "INT-1aa6b79a",
-"_h": "9f6fe3a5",
+"_h": "af79d2b3",
 "question": "Could you explain the core concept of the CVD process?",
-"follow_up": "Why did you explain it that way?",
-"follow_up_answer": "CVD is an essential technology for depositing uniform thin films, which is especially important for device performance and reliability. Without uniform films, electrical characteristics can degrade, so a process that solves this is necessary.",
-"interview_answer": "CVD is a technology that forms thin films from gaseous precursors. It produces films of uniform thickness and composition, keeping device performance stable. CVD also has the advantage that, by tuning reaction conditions, you can readily get films of the material you want.",
+"follow_up": "How do you choose between LPCVD and PECVD?",
+"follow_up_answer": "By the temperature the layers underneath can take. Before metal, when a dense, even film is needed, LPCVD at roughly 600 to 800 °C. After metal, PECVD at 400 °C or below. Its film tends to hold more hydrogen and may cover steps less evenly.",
+"interview_answer": "CVD flows a gas containing the material into a chamber, lets it react on the wafer surface, keeps only the solid film and removes the byproducts as gas. At lower temperature the surface reaction sets the rate, so temperature control matters. At higher temperature the supply of gas sets it, so flow control matters. Lowering the pressure gives uniform LPCVD, and helping the reaction with plasma gives PECVD at a lower temperature.",
 "key_points": [
-"Thin-film deposition",
-"Device performance",
-"Reliability",
-"Uniformity"
+"Surface reaction",
+"Reaction-limited",
+"Transport-limited",
+"LPCVD and PECVD"
 ]
 },
 {
 "id": "INT-a4114342",
-"_h": "15a29e78",
-"question": "Could you talk about ways to make burn-in testing more efficient?",
-"follow_up": "Which of those methods do you think is most effective?",
-"follow_up_answer": "I think optimizing test conditions is most effective. It shortens test time and reduces the load on equipment, raising overall efficiency. Using data analysis to predict early-failure patterns also helps a lot.",
-"interview_answer": "To make burn-in more efficient, optimizing test conditions is key. Adjusting temperature and voltage lets you cut unnecessary testing and focus where it's needed. Introducing automation built on the latest technology also saves labor and time. These approaches help raise overall efficiency.",
+"_h": "bf62dee7",
+"question": "How would you shorten burn-in time?",
+"follow_up": "How do you decide whether it is safe to cut?",
+"follow_up_answer": "I'd estimate how many failures the shorter time would miss and check that it stays within the failure rate promised to the customer. I'd try it on part of the volume first, and go back to the original time to confirm whenever the process or design changes.",
+"interview_answer": "Burn-in raises temperature and voltage to bring out early failures, so it costs time and equipment. First I'd look at when failures appear over time. If most come early, the later hours can be cut. Raising voltage and temperature, within the range that doesn't harm good dies, gives the same effect in less time. Burning in at wafer level saves packaging cost, and another option is to burn in only dies with unusually high standby current.",
 "key_points": [
-"Efficiency",
-"Optimizing conditions",
-"Data analysis",
-"Automation"
+"Early failures",
+"Acceleration",
+"Wafer-level burn-in",
+"Selective burn-in"
 ]
 },
 {
@@ -1185,16 +1191,16 @@
 },
 {
 "id": "INT-1d56d387",
-"_h": "a96c6d1d",
-"question": "How would you approach the complexity and cost of FinFET manufacturing?",
-"follow_up": "If manufacturing cost had to come down, what methods are there?",
-"follow_up_answer": "Process automation and materials improvements are key to cutting manufacturing cost. Automation reduces human error and improves consistency, and new materials can simplify manufacturing. These approaches help make high-volume production more feasible.",
-"interview_answer": "The complexity and cost of FinFET manufacturing come mainly from its 3D structure. Photolithography and etching get more complex, which can raise failure rates and increase cost per wafer. So the problem should be addressed with technology that raises etch selectivity and with process automation.",
+"_h": "b2a9ac38",
+"question": "Why is a FinFET harder to make than a planar transistor?",
+"follow_up": "Then why is it used instead of planar?",
+"follow_up_answer": "The gate holds the channel from three sides, so leakage is low. The supply voltage can come down, and because the sidewalls also conduct, more current flows in the same area. When this reaches its limit, the next step is GAA, which wraps all four sides.",
+"interview_answer": "Because the channel stands up as a thin, tall fin. Fin width and height set the current, so any unevenness in the etch or oxide recess becomes device variation. The pitch is tight enough to need multi-patterning, and the fins must not collapse when they dry after cleaning. The gate dielectric and metal have to cover the sidewalls evenly, which calls for ALD. Shadowing also makes angled implants difficult.",
 "key_points": [
-"Manufacturing complexity",
-"Cost",
-"Process automation",
-"Materials improvement"
+"Fin width and height",
+"Multi-patterning",
+"ALD",
+"Pattern collapse"
 ]
 },
 {
@@ -1227,16 +1233,16 @@
 },
 {
 "id": "INT-349ecd49",
-"_h": "17bb5b5b",
+"_h": "3a23ea9a",
 "question": "Could you explain the basic structure and operating principle of NAND flash?",
-"follow_up": "Could you explain what advantages that structure gives for data storage?",
-"follow_up_answer": "NAND flash stores electrons in a floating gate, which makes it non-volatile, so data stays even when power is off. Connecting many cells in series also lets it store data efficiently.",
-"interview_answer": "NAND flash is made of floating-gate transistors, each with two gates. Data is stored using the tunneling effect, by injecting electrons into or removing them from the floating gate. Thanks to this structure, NAND flash is non-volatile, keeping data with the power off, and it stores data efficiently by connecting many cells in series.",
+"follow_up": "What are the pros and cons of connecting cells in series?",
+"follow_up_answer": "Cells don't each need a contact, so they are small and good for capacity. But the read current has to pass through many cells, so it is small and slow. That is why NAND reads and writes by page and erases by block.",
+"interview_answer": "A NAND cell is a transistor with an extra layer between gate and channel that traps electrons. Planar NAND mostly used a floating gate, and 3D NAND mostly uses a nitride layer. With about 20 V on the gate, electrons tunnel through a thin oxide and are trapped, and with the opposite bias they leave. More trapped electrons mean a higher threshold voltage, so the data is read by applying a reference voltage and seeing whether the cell turns on. The electrons stay when power is off, so it is non-volatile.",
 "key_points": [
-"Non-volatility",
-"Floating gate",
-"Data retention",
-"Efficiency"
+"Charge storage layer",
+"Tunneling",
+"Threshold voltage",
+"Non-volatile"
 ]
 },
 {
@@ -1269,72 +1275,72 @@
 },
 {
 "id": "INT-056dcc70",
-"_h": "1e7d46f1",
+"_h": "333d1823",
 "question": "What trade-offs should be considered when designing a 2.5D interposer?",
-"follow_up": "For example, what problems can arise if you increase wiring density?",
-"follow_up_answer": "Higher wiring density raises the chance of signal interference, which can lower overall system reliability. And if wire length increases, signal delay can grow and hurt performance. So wiring density needs to be optimized.",
-"interview_answer": "When designing a 2.5D interposer, wiring density and wire length must be considered. Higher wiring density raises the chance of signal interference, which can hurt system performance. Longer wires increase signal delay and can slow data transfer. So balancing the two is important. Optimizing wiring density, for example, requires considering electrical resistance and thermal conductivity, which are closely tied to the interposer's material choice. These considerations matter a lot in practice: wiring density and length need to be tuned from the earliest design stage to maximize overall system performance.",
+"follow_up": "What happens to the signals when interposer wires get closer?",
+"follow_up_answer": "Thinner lines have more resistance, and closer neighbors mean more crosstalk. So instead of running a few lines very fast, many short lines run at a moderate speed, which is how HBM works. Ground lines between signals also cut interference.",
+"interview_answer": "You choose between dense wiring and cost. A silicon interposer is made with chip processes, so it can carry connections like HBM with more than a thousand signals, but it is large, expensive and warps easily. If it is bigger than the scanner field, it has to be exposed in stitched parts. An interposer with wiring in organic resin is cheaper and can be larger, but its lines are coarser. A compromise is to place small silicon bridges only where dense connections are needed.",
 "key_points": [
 "Wiring density",
-"Signal interference",
-"Lower reliability",
-"Signal delay"
+"Interposer size",
+"Cost",
+"Silicon bridge"
 ]
 },
 {
 "id": "INT-a5a2d520",
-"_h": "977f1dc4",
+"_h": "cff5c133",
 "question": "What problems arise if the barrier metal is too thin?",
-"follow_up": "Then what methods should you consider for controlling thickness?",
-"follow_up_answer": "Adjusting the deposition technique is key to controlling thickness. For example, ALD (atomic layer deposition) forms films of uniform thickness, maximizing the diffusion-blocking effect.",
-"interview_answer": "If the barrier metal is too thin, it's less effective at stopping metal atoms from diffusing into the semiconductor. That can degrade the device's electrical characteristics and cause reliability problems. So maintaining the right thickness is very important. Barrier thickness directly affects diffusion blocking and resistance, so the optimal thickness must be set with both in mind.",
+"follow_up": "Then why not just make it thicker?",
+"follow_up_answer": "The barrier is far more resistive than copper, so it costs more as wires narrow. With 3 nm on each side of a 20 nm wire, only 14 nm of copper is left. So ALD is used for a thin, continuous film, or cobalt and ruthenium liners to reduce the thickness.",
+"interview_answer": "Copper gets through the barrier into the dielectric or the silicon. In the dielectric it raises leakage between wires and causes early breakdown. In silicon it creates defects that increase leakage. Where the barrier breaks on the sidewall, copper adheres poorly, leaving voids during plating and weak spots for electromigration. So I'd look at the thinnest point, not the average thickness.",
 "key_points": [
-"Thickness problems",
-"Diffusion-blocking effect",
-"Deposition technique",
-"ALD"
+"Copper diffusion",
+"Dielectric breakdown",
+"Poor adhesion",
+"Minimum thickness"
 ]
 },
 {
 "id": "INT-d5411c89",
-"_h": "ca8242e2",
-"question": "Could you explain one of the factors that affects barrier metal performance?",
-"follow_up": "Could you be specific about how that factor affects performance?",
-"follow_up_answer": "For example, the deposition method strongly affects thickness uniformity and deposition rate. PVD and CVD work differently, so the barrier's properties can differ depending on the choice.",
-"interview_answer": "Barrier metal performance depends heavily on the deposition method, because techniques such as PVD (physical vapor deposition) and CVD (chemical vapor deposition) each have their own characteristics. The deposition method ultimately affects the barrier's thickness uniformity and resistance, which directly affect the device's electrical characteristics and reliability. So choosing the right deposition method is very important. For example, ALD (atomic layer deposition) is good at forming uniform films and can help improve barrier thickness and uniformity. But applying it requires fine-tuning process conditions and fully understanding each technique's pros and cons before choosing.",
+"_h": "7cedf710",
+"question": "What must a barrier metal for copper wiring provide?",
+"follow_up": "How do you check that the barrier is doing its job?",
+"follow_up_answer": "After an anneal, look at cross-sections and composition to see whether copper has crossed. Also hold it at high temperature under voltage and compare how leakage grows and when the dielectric breaks down.",
+"interview_answer": "First, it has to stop copper. Copper spreads quickly along grain boundaries, so a dense film with few of them works best, which is why tantalum nitride is common. Second, adhesion. Copper doesn't stick well to tantalum nitride, so a layer of tantalum goes on top. Third, it has to be thin and continuous. Copper escapes through a single break in the sidewall, so ALD is used in narrow trenches.",
 "key_points": [
-"Performance factors",
-"Deposition method",
-"Thickness uniformity",
-"PVD vs. CVD"
+"Diffusion blocking",
+"Tantalum nitride",
+"Adhesion layer",
+"Coverage"
 ]
 },
 {
 "id": "INT-e51f3d59",
-"_h": "c0a904bd",
-"question": "What specific methods can improve heat-dissipation performance?",
-"follow_up": "In what situations are those methods more effective?",
-"follow_up_answer": "Adding heat sinks or heat pipes is especially effective for high-power devices. These structural elements extend the heat path and help heat dissipate faster. Using high-thermal-conductivity materials is also effective at reducing thermal resistance, so combining them to suit the situation gives the best performance.",
-"interview_answer": "Several methods can improve heat dissipation. For example, optimizing the package design by adding heat sinks or heat pipes is effective. Choosing materials with high thermal conductivity also reduces thermal resistance, helping improve the device's thermal stability.",
+"_h": "75d53de8",
+"question": "A chip runs hotter than its target. How would you improve the cooling?",
+"follow_up": "Which matters more, the upward path or the downward one?",
+"follow_up_answer": "It depends on the package. In a flip-chip processor the back of the die faces up, so the path to the heat sink does most of the work. In a small package without a heat sink, the path to the board matters, so you add thermal vias and copper area in the substrate.",
+"interview_answer": "I'd split the heat path into sections and fix the most blocked one first. Upward, heat goes from the die through the thermal interface material, lid and heat sink to the air. Downward, it goes through the bumps and substrate to the board. Measuring the temperature drop across each section shows where the thermal resistance is. If it is the interface material, make it thinner or change it. If it is the air side, use a larger heat sink or more airflow. Thinning the die or adding thermal vias also helps.",
 "key_points": [
-"Heat sinks",
-"Heat pipes",
-"Material choice",
-"High-power devices"
+"Thermal resistance",
+"Thermal interface material",
+"Heat sink",
+"Temperature drop by section"
 ]
 },
 {
 "id": "INT-455f7635",
-"_h": "1afc5cdf",
-"question": "What factors should you consider to optimize heat dissipation in package design?",
-"follow_up": "Which of those factors do you think is most important?",
-"follow_up_answer": "I think the most important is the package material's thermal conductivity. Materials with high thermal conductivity release heat effectively and help a lot in lowering device temperature. Package design and environmental conditions matter too, but material choice is the foundation, so it should be considered first.",
-"interview_answer": "Optimizing heat dissipation in package design means considering several factors. First, the package material's thermal conductivity is very important. Beyond that, the form of the design structure and additional elements such as heat sinks can help promote heat dissipation. Finally, ambient temperature also affects heat dissipation, so ways to manage it are needed too.",
+"_h": "37b6713d",
+"question": "What do you calculate in the thermal design of a package?",
+"follow_up": "When is there a problem even though the average temperature is fine?",
+"follow_up_answer": "When there is a hot spot, where power concentrates in a small area such as a compute block. The average can be low while that spot exceeds the limit. Spread the hot blocks apart and use a lid that spreads heat sideways.",
+"interview_answer": "Whether the junction temperature stays below its limit. Junction temperature is the ambient temperature plus power times thermal resistance. For example, at 45 °C ambient, 10 W and 5 °C/W, the junction is at 95 °C. I'd also look at where on the die the power concentrates, and whether the stress from different thermal expansions is acceptable. In a stacked package I'd check separately how heat leaves the middle dies.",
 "key_points": [
-"Package materials",
-"Thermal conductivity",
-"Design optimization",
-"Environmental conditions"
+"Junction temperature",
+"Thermal resistance",
+"Power density",
+"Thermal stress"
 ]
 },
 {
@@ -1381,16 +1387,16 @@
 },
 {
 "id": "INT-62381f4b",
-"_h": "e6495e20",
+"_h": "7fcd52d3",
 "question": "Could you explain the concepts of resolution and depth of focus?",
-"follow_up": "Could you explain how these two concepts affect device performance?",
-"follow_up_answer": "With poor resolution, patterns transfer blurry and current may stray from its intended path. With insufficient depth of focus, patterns blur depending on substrate height, which can impair the whole device's function. Both lower device performance and yield, so they're very important concepts.",
-"interview_answer": "Resolution describes how fine a pattern photolithography can produce, and depth of focus is the range of depth over which the pattern can form sharply. With poor resolution, patterns smear and the device's electrical characteristics can vary; with insufficient depth of focus, changes in wafer flatness can blur patterns. So both strongly affect device performance and yield.",
+"follow_up": "How does a shortage of either one show up in the device?",
+"follow_up_answer": "With too little resolution, neighboring lines merge or break. With too little depth of focus, line width changes where the wafer has steps or warpage, so gate length and threshold voltage differ from die to die. Contact holes may also fail to open.",
+"interview_answer": "Resolution is the smallest spacing that can be printed as separate features. It is proportional to the wavelength and inversely proportional to the numerical aperture. Depth of focus is the range above and below the focal plane where the pattern still comes out right, and it is inversely proportional to the square of the numerical aperture. Both depend on wavelength and aperture, so raising the aperture for resolution shrinks the depth of focus even faster.",
 "key_points": [
-"Resolution",
-"Depth of focus",
-"Device performance",
-"Pattern transfer"
+"Wavelength",
+"Numerical aperture",
+"Process factor",
+"Focus range"
 ]
 },
 {
@@ -1507,10 +1513,10 @@
 },
 {
 "id": "INT-f2f220b3",
-"_h": "3991cbdb",
+"_h": "93d54506",
 "question": "How do a PN junction diode's characteristics change with temperature, and how is that handled in design?",
-"follow_up": "How do you raise heat-transfer efficiency when designing a cooling system?",
-"follow_up_answer": "The key is reducing the thermal resistance along the heat path. Use materials with high thermal conductivity, reduce contact resistance between the chip and heat sink with a TIM, widen the heat-dissipating area, and optimize coolant or airflow. The design adds up all the thermal resistances so the junction temperature stays within limits.",
+"follow_up": "Leakage heats the device, and heat raises leakage. How do you prevent this thermal runaway?",
+"follow_up_answer": "Lower the thermal resistance to remove heat quickly, and sense the temperature to cut the current or the operating speed. When diodes run in parallel, current tends to crowd into the hot one, so add series resistors or group devices with matched characteristics.",
 "interview_answer": "As temperature rises, more carriers are generated thermally, so the PN junction's reverse saturation current increases exponentially and the forward voltage at a given current decreases. Rising reverse leakage increases standby power and can lead to thermal runaway, where heat drives more leakage. On the device side, the first response is securing heat paths to keep junction temperature down, drawing heat out with high-conductivity materials, heat-spreading structures and heat sinks. On the circuit side, temperature sensors can correct the operating point, and protection circuits can limit operation when overheating.",
 "key_points": [
 "Reverse leakage current",
@@ -1867,6 +1873,326 @@
 "CFET's vertical stacking",
 "Wiring room from backside power",
 "Research and adoption stage"
+]
+},
+{
+"id": "INT-df31e82d",
+"_h": "640a2d58",
+"question": "Can you explain how the depletion layer forms in a PN junction?",
+"interview_answer": "When P-type and N-type meet, the difference in concentration makes electrons spread from N to P and holes from P to N. They leave behind ions that can't move: positive ions on the N side and negative ions on the P side. These create an electric field that pushes back carriers trying to spread further. When the two effects balance, the movement stops, and the region left with almost no carriers is the depletion layer. The potential difference across it is the built-in potential.",
+"follow_up": "What happens to the depletion layer under reverse bias?",
+"follow_up_answer": "The barrier rises and the layer widens, mostly into the lightly doped side. Because it is wider, junction capacitance falls. If the voltage keeps rising, the field gets strong enough for avalanche or tunneling breakdown.",
+"key_points": [
+"Diffusion",
+"Fixed ions",
+"Built-in field",
+"Built-in potential"
+]
+},
+{
+"id": "INT-4eeb92e0",
+"_h": "4812330b",
+"question": "Can you walk through how a DRAM cell is read?",
+"interview_answer": "First the bit line is set to half the supply voltage. When the word line turns on, the cell capacitor and the bit line connect and share charge. If the cell held a 1, the bit line rises slightly, and if it held a 0, it falls slightly. The change is only around 0.1 V, so the sense amplifier compares it with a reference bit line and drives the two apart to a full 0 and 1. The read disturbs the charge in the cell, so that full voltage refills the cell before the word line turns off.",
+"follow_up": "Why is it important to keep the cell capacitance?",
+"follow_up_answer": "The signal on the bit line depends on the ratio of cell capacitance to bit line capacitance. If the cell capacitance shrinks with the cell, the signal shrinks too and reads fail. So the capacitor is built tall and uses a dielectric with a high constant, such as zirconium oxide.",
+"key_points": [
+"Precharge",
+"Charge sharing",
+"Sense amplifier",
+"Write-back"
+]
+},
+{
+"id": "INT-e5b0a6d7",
+"_h": "81a32599",
+"question": "Why is it hard to keep shrinking the DRAM cell?",
+"interview_answer": "Because the charge needed for a read hardly goes down even when the cell gets smaller. With less floor area the capacitor has to be thinner and taller, but etching deep, straight holes is hard and thin pillars collapse easily. A smaller transistor also leaks more, so data fades sooner. That is why the channel is dug downward with a buried gate to keep its length, and work is under way on vertical transistors and stacked cells.",
+"follow_up": "What is it called when reading one row repeatedly changes data in the next?",
+"follow_up_answer": "Row hammer. When one word line is switched on and off many times in a short period, charge slips out of cells in nearby rows and values flip. It gets worse as cells get closer. The remedy is to detect rows that are activated often and refresh their neighbors first.",
+"key_points": [
+"Cell capacitance",
+"High-aspect-ratio capacitor",
+"Cell leakage",
+"Buried gate"
+]
+},
+{
+"id": "INT-6f7a8f42",
+"_h": "31606c64",
+"question": "Why can dry etching produce nearly vertical shapes?",
+"interview_answer": "Because ions, radicals and sidewall protection work together. The voltage between the plasma and the wafer accelerates ions straight down. Radicals spread in all directions and react with the surface, but the reaction is much faster at the bottom, where ions strike. Few ions reach the sidewall, so polymer from the gas stays there as a protective film. The bottom etches quickly and the sides hardly at all.",
+"follow_up": "What happens with only ions, or only radicals?",
+"follow_up_answer": "Ions alone give direction, but they are slow and etch every film alike, so selectivity is poor. Radicals alone are selective but etch in all directions, like wet etching. Together they are much faster than either one.",
+"key_points": [
+"Ion direction",
+"Radical reaction",
+"Sidewall protection",
+"Anisotropy"
+]
+},
+{
+"id": "INT-6728cb64",
+"_h": "966b0ba6",
+"question": "On the same wafer, narrow trenches came out shallower than wide ones. Why, and what would you do?",
+"interview_answer": "In a narrow, deep trench it is harder for radicals and ions to reach the bottom and for byproducts to get out. The etch rate depends on the aspect ratio. I'd lower the pressure so ions travel straighter, and pulse the bias to give byproducts time to leave. Some difference always remains, so I'd put an etch stop layer underneath and overetch to even out the depth. Selectivity has to be high enough that the bottom of the wide trench doesn't break through.",
+"follow_up": "Is the difference between dense and sparse patterns the same effect?",
+"follow_up_answer": "No, that is loading. Where there is more area to etch, radicals are used up faster and the rate falls. Dummy patterns that even out the density, or conditions with a plentiful supply of radicals, reduce it.",
+"key_points": [
+"Aspect ratio dependence",
+"Byproduct removal",
+"Pulsed plasma",
+"Etch stop layer"
+]
+},
+{
+"id": "INT-9d9fd6ae",
+"_h": "019255e0",
+"question": "What has to change to print finer patterns in lithography?",
+"interview_answer": "The smallest printable line is proportional to the wavelength and inversely proportional to the numerical aperture, multiplied by k1, a factor for how demanding the process is. So there are three ways. Shortening the wavelength took us from KrF to ArF to EUV. Raising the aperture gave immersion and High-NA EUV. k1 is lowered by shaping the illumination and using phase-shift masks and OPC. In a single exposure k1 can't go below 0.25, so beyond that the pattern is split.",
+"follow_up": "What new difficulties came with EUV?",
+"follow_up_answer": "Light at 13.5 nm is absorbed even by air and lenses. It has to travel in vacuum and be steered by mirrors, and some is lost at each one. There are also fewer photons for the same energy, which roughens lines and causes random defects where patterns break or merge.",
+"key_points": [
+"Wavelength",
+"Numerical aperture",
+"k1",
+"Multi-patterning"
+]
+},
+{
+"id": "INT-60b8764f",
+"_h": "8a917888",
+"question": "Why does yield fall as the die gets larger?",
+"interview_answer": "If defects land on the wafer at random, a larger die is more likely to be hit by at least one. In the simple model, yield falls exponentially with defect density times die area. At 0.1 defects per cm², a 1 cm² die yields about 90% and a 4 cm² die about 67%. A large die also means fewer dies per wafer, so its cost is hurt twice.",
+"follow_up": "How does reality differ from this model?",
+"follow_up_answer": "Real defects often cluster instead of spreading evenly. Clusters put several defects on dies that are already bad, so yield comes out higher than the simple calculation. Models that include clustering are used, and systematic failures caused by process conditions are handled separately.",
+"key_points": [
+"Defect density",
+"Die area",
+"Exponential relation",
+"Dies per wafer"
+]
+},
+{
+"id": "INT-1f4ace65",
+"_h": "31d34bfb",
+"question": "What are the steps for making a TSV, and what needs the most control?",
+"interview_answer": "Etch a deep hole in the silicon, coat the wall with insulator, add a barrier and copper seed, then fill it by electroplating. Remove the extra copper by CMP and grind the back of the wafer until the copper at the bottom is exposed. Plating needs the most care. If the opening closes first, a void remains, so additives make the bottom grow faster than the top and the hole fills from below. For that, the seed must be continuous all the way down the wall.",
+"follow_up": "Why aren't transistors placed close to a TSV?",
+"follow_up_answer": "Copper expands several times more than silicon, so it pushes or pulls the surrounding silicon as temperature changes. That stress shifts the mobility and threshold voltage of nearby transistors, so a zone without devices is kept around each TSV.",
+"key_points": [
+"Deep etch",
+"Insulator",
+"Bottom-up fill",
+"Backside reveal"
+]
+},
+{
+"id": "INT-d5e6b1ac",
+"_h": "19baefbc",
+"question": "Why is dry oxidation used for thin gate oxides?",
+"interview_answer": "It grows slowly and the film quality is good. Dry oxidation with oxygen is much slower than wet oxidation with steam, so a few nanometers can be controlled precisely by time. The film is dense and the interface with silicon has few defects, so leakage is low and breakdown voltage is high. The gate oxide touches the channel and decides mobility and lifetime, so quality comes before speed.",
+"follow_up": "Then where is wet oxidation used?",
+"follow_up_answer": "Where hundreds of nanometers or more have to be grown quickly, such as thick isolation oxide or oxide used as a mask. Steam dissolves into oxide more readily, so growth is several times faster or more at the same temperature.",
+"key_points": [
+"Slow growth",
+"Thickness control",
+"Interface quality",
+"Breakdown"
+]
+},
+{
+"id": "INT-87d1297a",
+"_h": "76c948c7",
+"question": "Why are (100) wafers mainly used for MOSFETs?",
+"interview_answer": "Because the interface with the oxide is the best. A (100) surface has fewer broken bonds than (111), so there are fewer interface traps after oxidation. The threshold voltage is more stable and less mobility is lost. Electron mobility is also high on (100), which helps NMOS. So the seed crystal is oriented from the start of ingot growth, and each sliced wafer gets a notch to mark the direction.",
+"follow_up": "How is the notch used in the process?",
+"follow_up_answer": "Tools find the notch to align the wafer. In lithography every layer has to be placed in the same direction for the patterns to line up. In ion implantation the wafer is tilted at a set angle to the crystal to reduce channeling, where ions slip deep between the atoms.",
+"key_points": [
+"Crystal orientation",
+"Interface traps",
+"Mobility",
+"Notch"
+]
+},
+{
+"id": "INT-c9d002dd",
+"_h": "4ec4b3bb",
+"question": "Why did you apply for this role at our company?",
+"interview_answer": "(Example, process role) In an undergraduate lab I kept the deposition time exactly the same, yet the film thickness came out different every time. When I found out that the chamber warm-up time had varied, I was drawn to how one condition can change a result. I looked into what a process engineer does in a day, and it was reading data, changing conditions and checking again, which is what I spent the most time on in the lab. That is why I applied. After joining, I would first learn what normal data looks like on my assigned tool.",
+"follow_up": "Other companies have the same role. Why us?",
+"follow_up_answer": "Find the reason in the company's products and process. Pick one fact confirmed in its newsroom or business report, and say in one sentence how it connects to the work you want to do. Leave out anything you could say about any company, such as pay or size.",
+"intent": "They want to see whether you know the work and chose it, not how well you praise the company.",
+"key_points": [
+"A cause you lived through",
+"What the role does",
+"Overlap with your experience",
+"First action after joining"
+]
+},
+{
+"id": "INT-36fadd07",
+"_h": "70951e53",
+"question": "Tell me about a failure and what you changed afterwards.",
+"interview_answer": "(Example) My team built a sensor device, and it didn't work the day before the presentation. I had checked only the circuit I was responsible for and said it was done, and we found out too late that the voltages didn't match once everything was connected. We barely managed the demo by swapping an adapter. Since then I first agree on a table of the values each part exchanges, and I put everything together once at the halfway point. In the next semester's project we found the same kind of problem two weeks early and fixed it.",
+"follow_up": "Weren't your teammates at fault too?",
+"follow_up_answer": "This may test whether you blame others. Acknowledge the facts briefly, then return to what you could have changed. For example: \"The schedule did slip in places, but I was the one who didn't suggest putting it together earlier.\"",
+"intent": "The size of the failure matters less than whether you look for the cause in yourself and whether your next action really changed.",
+"key_points": [
+"Concrete situation",
+"Your responsibility",
+"What you changed",
+"The next result"
+]
+},
+{
+"id": "INT-55e3d332",
+"_h": "2fe7ebc1",
+"question": "How did you resolve a disagreement in a team?",
+"interview_answer": "(Example) We disagreed on an experiment. One side wanted to change temperature first, and I wanted to change time. After an hour of trying to persuade each other, I suggested that we each write down the result we expected as a number. We tried both conditions on two small samples, and temperature had a much larger effect. I was wrong, but we cut the remaining experiments in half. Since then, when opinions differ, I first ask what we would need to see to decide.",
+"follow_up": "What if there had been no time to check?",
+"follow_up_answer": "You can say you would start with the option that is easier to undo if it turns out wrong. Add that you would settle who decides, and follow the decision even if it isn't yours.",
+"intent": "Not who won, but what you used as the basis for the decision.",
+"key_points": [
+"Point of disagreement",
+"Basis for deciding",
+"Small check",
+"Result and lesson"
+]
+},
+{
+"id": "INT-84d37a90",
+"_h": "7a0af8bf",
+"question": "Have you solved a problem using data?",
+"interview_answer": "(Example) Resistance readings in our lab came out high every afternoon. Everyone blamed the samples, but I re-sorted two weeks of values by time and room temperature. The readings were high only on days when the room was 3 °C warmer. I measured the same sample alternately in the morning and afternoon and confirmed that it was the measurement environment, not the sample. We added a step to measure a reference resistor first and correct for it, and the variation within a day fell to less than half.",
+"follow_up": "If your hypothesis had been wrong, what would you have checked next?",
+"follow_up_answer": "It helps to say you had listed candidates in advance. For example, if it wasn't temperature, you would have checked warm-up time, the operator and the contacts, in order of how easy they were to check.",
+"intent": "This is the question closest to the actual work. They look for how you turned a guess into something confirmed.",
+"key_points": [
+"What looked odd",
+"Sorting the data",
+"Confirming the cause",
+"Result in numbers"
+]
+},
+{
+"id": "INT-d136cdea",
+"_h": "0c33b2f2",
+"question": "How do you understand the difference between process and equipment engineers?",
+"interview_answer": "They look at different things in front of the same tool. A process engineer looks at the wafer. When film thickness or line width moves off target, they adjust conditions such as temperature, pressure and time. An equipment engineer looks at the state of the tool. They replace parts on schedule and repair faults to cut downtime. Real problems often sit on the boundary. When thickness drifts, both have to read the data together to tell whether it is the recipe or a part, so I think knowing the other side's work matters.",
+"follow_up": "Then why did you choose the role you applied for?",
+"follow_up_answer": "Answer with which kind of work you have done longer. If you liked taking things apart and fixing them, equipment. If you liked changing conditions and comparing results, process. Add one experience that shows it.",
+"intent": "They want you to separate the two by the day's work, not by the job title.",
+"key_points": [
+"Result and tool",
+"Adjusting conditions",
+"Maintenance",
+"Shared data"
+]
+},
+{
+"id": "INT-73c4262a",
+"_h": "36661785",
+"question": "Can you handle shift work and cleanroom work?",
+"interview_answer": "(Example) I know that a cleanroom runs around the clock, so shifts are necessary. Last summer I worked nights in a warehouse for two months and learned that my body holds up only if I keep my sleeping hours close to the same on days off. I have also felt, in a lab course, how hot and stuffy a cleanroom suit gets over a long day. I applied knowing the hard parts, and I consider looking after my health part of the job.",
+"follow_up": "What do you think matters most at a shift change?",
+"follow_up_answer": "The handover. If the next person doesn't know, the same problem has to be examined from the start. Say you would write down, in order, which tool stopped and why, what was checked and what remains.",
+"intent": "They look for preparation rather than willpower. Saying you can do it is not enough.",
+"key_points": [
+"Why it is needed",
+"Similar experience",
+"How you manage it",
+"Honesty"
+]
+},
+{
+"id": "INT-1635f4d8",
+"_h": "0bc9ad67",
+"question": "What would you do if someone told you to skip a safety step because of a deadline?",
+"interview_answer": "I would not skip the step. Bypassing an interlock or a gas check can injure someone, and an accident would delay delivery far more. Instead I would ask why it is urgent, finish the preparation that can run in parallel, and see whether the wafers can move to another tool. If it goes beyond what I can decide, I would tell the person in charge right away and get a decision. I would also record what was asked and how it was handled.",
+"follow_up": "What if a senior colleague says \"everyone does it this way\"?",
+"follow_up_answer": "Answer with a question that checks rather than blames. For example: \"I'm still learning, so could you show me where it says this step can be left out?\" If there is no such rule, say you would not do it.",
+"intent": "Saying you would follow the rule is the minimum. They want to hear how you would help the other person and the work too.",
+"key_points": [
+"Not skipping",
+"The reason",
+"An alternative",
+"Reporting and records"
+]
+},
+{
+"id": "INT-f60a7440",
+"_h": "0f53c7b2",
+"question": "What is your weakness, and how do you deal with it?",
+"interview_answer": "(Example) I start slowly because I check details. I once spent two days on the first paragraph of a report. Now I write a rough outline of the whole thing within 30 minutes and leave the detailed checks for later. I also promised to show someone a draft two days before the deadline. Last semester I finished all six assignments by the day before they were due.",
+"follow_up": "What if that weakness becomes a problem at work?",
+"follow_up_answer": "Name the situation yourself first. For example: \"My first analysis may take long because I keep checking, so I'll ask in advance when you need a conclusion and how firm it has to be.\" Avoid weaknesses that are strengths in disguise, or ones that would be fatal for the job.",
+"intent": "They care less about the weakness than whether you see yourself accurately and have a way to manage it.",
+"key_points": [
+"A real weakness",
+"The problem it caused",
+"How you manage it",
+"What changed"
+]
+},
+{
+"id": "INT-7e22a406",
+"_h": "54964e68",
+"question": "Your major differs from this role. How did you fill the gap?",
+"interview_answer": "(Example) I studied mechanical engineering, so I never took device physics. First I organized the eight major processes until I could explain them aloud. Then I regrouped them around why each one is needed to build a single MOSFET. When I realized that the heat transfer and vacuum I had learned apply directly to deposition tools, I wrote a survey report on temperature uniformity in CVD chambers. I am still learning device theory, but I can explain the heat and flow inside the tool from my own major.",
+"follow_up": "Could you explain one of the things you studied right now?",
+"follow_up_answer": "This can follow at once, so prepare one. Practice giving the definition, why it is needed and what to control, within a minute. If you are asked something you don't know, say what you do know and how you would find out the rest.",
+"intent": "They look at how you studied and how deeply, more than at the fact that your major is different.",
+"key_points": [
+"What was missing",
+"Order of study",
+"Link to your major",
+"Where you are now"
+]
+},
+{
+"id": "INT-75e8767c",
+"_h": "1d5e5e54",
+"question": "Have you ever stepped in on something that wasn't your job?",
+"interview_answer": "(Example) Several people in my club shared a piece of equipment, and when it broke, nobody knew when the trouble had begun. I wasn't in charge of it, but I put a log sheet next to it with just three columns: condition before use, settings and anything unusual. At first only I filled it in. A month later we found the cause of a heater failure in the log, and after that everyone used it. Newer members now keep improving the form.",
+"follow_up": "What if the others hadn't cooperated?",
+"follow_up_answer": "Say you would reduce the effort of writing and show that it is useful, rather than demand it. Making one case where the log solved something quickly, and sharing it, works better than persuading with words.",
+"intent": "Not to hear you boast, but to see whether you noticed a need and finished it in a way that helped others.",
+"key_points": [
+"The problem you noticed",
+"Starting small",
+"Others joining in",
+"What remained"
+]
+},
+{
+"id": "INT-9a70de84",
+"_h": "29a4305a",
+"question": "What do you want to do in your first year?",
+"interview_answer": "In the first three months I would learn the normal state of my assigned tool, because I can't recognize a fault without knowing the normal values. During that time I would also learn the safety training and work procedures thoroughly. In the next three months I would sort the common alarms and defects by type, so I have fewer questions for senior colleagues. By the end of the year, my goal is to take one small problem from start to finish and leave a report on its cause and result.",
+"follow_up": "What if the work turns out different from what you expected?",
+"follow_up_answer": "First accept that it may. Say you would find out what your task does within the whole process and look for something to improve there. It is enough to show that you wouldn't take assigned work lightly because of what you would rather do.",
+"intent": "They look for whether you know the realistic order for a new hire, not for a grand dream.",
+"key_points": [
+"Learning what is normal",
+"Procedures and safety",
+"Sorting by type",
+"Completing one problem"
+]
+},
+{
+"id": "INT-4d8c3fff",
+"_h": "f7105b67",
+"question": "Is there anything you would like to add?",
+"interview_answer": "(Example) When you asked about etch selectivity, I spoke only about the mask, and I didn't mention that selectivity to the layer below matters too, because that layer has to survive the overetch. While preparing for this interview I enjoyed turning things I didn't know into things I do, and I'd like to keep doing that on the line. Thank you for your time.",
+"follow_up": "Do you have any questions for us?",
+"follow_up_answer": "Instead of something you could search for, or pay, prepare one question about the work. Asking what new hires take on first, and the mistake they make most often, shows interest in the job.",
+"intent": "This is a chance to leave one new piece of information. It is better not to end with only a greeting or a promise.",
+"key_points": [
+"Completing a missed answer",
+"A short reason",
+"What you want to do",
+"About 30 seconds"
 ]
 }
 ]

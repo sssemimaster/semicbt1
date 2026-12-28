@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=41"></script>
+  <script src="../../i18n.js?v=42"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -17,7 +17,8 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>와이어 본딩 정리 — 8. 패키징 공정 (Packaging) | 반도체 새김</title>
-  <meta name="description" content="반도체 칩은 내부에서 수많은 전기 신호를 처리하지만, 외부와 연결되지 않으면 그 성능을 발휘할 수 없다. 와이어 본딩은 칩의 전극과 패키지의 리드(외부 연결 단자)를 전기적으로 연결하는 공정이다."><link rel="canonical" href="https://semicarve.com/theory/th-d25be160/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="와이어 본딩 정리 — 8. 패키징 공정 (Packaging) | 반도체 새김"><meta property="og:description" content="반도체 칩은 내부에서 수많은 전기 신호를 처리하지만, 외부와 연결되지 않으면 그 성능을 발휘할 수 없다. 와이어 본딩은 칩의 전극과 패키지의 리드(외부 연결 단자)를 전기적으로 연결하는 공정이다."><meta name="twitter:card" content="summary"><meta property="og:url" content="https://semicarve.com/theory/th-d25be160/">
+  <meta name="description" content="설비가 싸고 칩이나 기판의 모양이 바뀌어도 프로그램만 고치면 되므로, 메모리와 센서, 전력 반도체에서 지금도 널리 쓴다. NAND처럼 칩을 계단 모양으로 쌓을 때도 층마다 와이어로 잇는다."><link rel="canonical" href="https://semicarve.com/theory/th-d25be160/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="와이어 본딩 정리 — 8. 패키징 공정 (Packaging) | 반도체 새김"><meta property="og:description" content="설비가 싸고 칩이나 기판의 모양이 바뀌어도 프로그램만 고치면 되므로, 메모리와 센서, 전력 반도체에서 지금도 널리 쓴다. NAND처럼 칩을 계단 모양으로 쌓을 때도 층마다 와이어로 잇는다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-d25be160/">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -33,13 +34,13 @@
 
   
   <script>(function(){try{var d=document.documentElement;if(location.search||location.hash||/\/theory\//.test(location.pathname)||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)||+localStorage.getItem('semiCbtOnboardUntil')>Date.now()||sessionStorage.getItem('semiCbtOnboardS')==='1')return;d.classList.add('onb-pre');setTimeout(function(){d.classList.remove('onb-pre')},3500)}catch(e){}})();</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/marked@18.2.0/lib/marked.umd.js" integrity="sha384-DDYDxilZ1LlqPSbaRHlrwh12h+3fUewuQj7HjscrZIWt5bGyQ+n0DHtIoZE3i3zU" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous"></script>
+  <script defer src="../../vendor/marked.umd.js"></script>
+  <script defer src="../../vendor/purify.min.js"></script>
   
   <!-- 수식 렌더링 (KaTeX) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous" media="print" onload="this.media='all'">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" media="print" onload="this.media='all'">
+  <script defer src="../../vendor/katex/katex.min.js"></script>
+  <script defer src="../../vendor/katex/auto-render.min.js"></script>
 
   <style>
     /* ===== 라이트/다크 색상 토큰 (html.dark 일 때 아래 값으로 바뀜) ===== */
@@ -420,6 +421,10 @@
     .iv-chat { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: 1.5rem; }
     .iv-avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #ffe4e6; overflow: hidden; border: 2px solid #fecdd3; }
     html.dark .iv-avatar { background: #3b1d2a; border-color: rgba(244,63,94,.35); }
+    .sx-hot { display: flex; flex-wrap: wrap; gap: .5rem; } .sx-hot button { min-height: 40px; padding: 0 1rem; border: 1px solid rgba(128,140,165,.35); border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .ex-it .pm-lk.chip:not(.on, .free) { display: none; }
+    .iv-intent { margin: 0 0 1rem; padding: .7rem .85rem; border-left: 3px solid #f43f5e; background: rgba(244,63,94,.07); border-radius: 0 .6rem .6rem 0; font-size: .8rem; line-height: 1.6; } .iv-intent b { display: block; font-size: .7rem; color: #be123c; } html.dark .iv-intent b { color: #fda4af; }
+    .iv-rate { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0 .75rem; } .iv-rate button { min-height: 44px; border: 1px solid rgba(128,140,165,.4); border-radius: .7rem; font-size: .82rem; font-weight: 700; } .iv-rate [data-v="1"][aria-pressed=true] { background: #e11d48; border-color: #e11d48; color: #fff; } .iv-rate [data-v="2"][aria-pressed=true] { background: #047857; border-color: #047857; color: #fff; }
     .iv-bubble { position: relative; flex: 1; min-width: 0; background: #f1f5f9; border-radius: 4px 16px 16px 16px; padding: .85rem 1rem; cursor: default; }
     html.dark .iv-bubble { background: #19233d; }
     .iv-bubble::before { content: ''; position: absolute; left: -7px; top: 14px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
@@ -472,6 +477,10 @@
     .th-tg-body { padding: 0 .95rem .85rem 2.05rem; font-size: .92rem; line-height: 1.8; color: #475569; } html.dark .th-tg-body { color: #cbd5e1; }
     /* ===== 이론 속 인터랙티브 그림 ({{diagram:id}}) ===== */
     figure.dg { margin: 1.8rem 0; padding: 1rem 1rem .9rem; border-radius: 16px; border: 1px solid var(--tbl-border); background: var(--tbl-bg); color: var(--tbl-text); }
+    figure.dg.dg-wait { min-height: 300px; background: linear-gradient(100deg, transparent 30%, rgba(128,140,165,.12) 50%, transparent 70%) 0 0 / 220% 100% var(--tbl-bg); animation: dgWait 1.4s linear infinite; } @keyframes dgWait { from { background-position: 160% 0; } to { background-position: -60% 0; } } @media (prefers-reduced-motion: reduce) { figure.dg.dg-wait { animation: none; } }
+    .dg-big { display: none; } @media (max-width: 640px) { .dg-big { display: block; margin: 0 0 .5rem auto; min-height: 32px; padding: 0 .75rem; border: 1px solid var(--tbl-border); border-radius: 999px; font-size: .74rem; font-weight: 600; } figure.dg.dg .dg-svg.big { display: block; overflow-x: auto; touch-action: auto; -webkit-overflow-scrolling: touch; } figure.dg.dg.dg .dg-svg.big svg { width: 185%; max-width: none; } }
+    #qTitle, #exTitle, #qOptions, #exOptions, #iTitle, #iGhost, #iFollowQ { word-break: keep-all; overflow-wrap: break-word; }
+    .dg-retry { width: 100%; min-height: 88px; font-size: .85rem; font-weight: 700; color: var(--badge-fg); }
     figure.dg .dg-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; font-size: .95rem; color: var(--heading); }
     figure.dg .dg-tag { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-fg); white-space: nowrap; }
     figure.dg .dg-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
@@ -676,7 +685,7 @@
     .adv-go { flex: none; font: 700 .75rem var(--adv-mono); color: var(--adv-dim); transition: color .15s, transform .15s; }
     .jx-soon { opacity: .72; }
     .adv-it.soon { cursor: default; opacity: .6; } .adv-it.soon:hover { background: transparent; } .adv-it.soon .adv-mo { color: var(--adv-dim); border-color: var(--adv-line); background: transparent; }
-    .adv-it .pm-lk { margin-left: .4rem; }
+    .adv-it .pm-lk { margin-left: .4rem; white-space: nowrap; }
     @media (max-width: 640px) {
       .adv-pt-h { padding: .8rem .9rem; gap: .65rem; } .adv-pt-n { font-size: 1.5rem; }
       .adv-pt-l { padding: .7rem .55rem .8rem; } .adv-nd { width: 1.7rem; height: 1.7rem; font-size: .68rem; } .adv-sc-h { padding: .6rem .7rem; gap: .6rem; }
@@ -778,7 +787,7 @@
     /* 좁은 화면의 표: 글자·여백을 줄이고 단어 중간에서 끊지 않아 세로로 길어지지 않게 */
     @media (max-width: 560px) {
       .custom-table-container table { font-size: .8rem !important; border-radius: 12px !important; margin-top: .6rem; margin-bottom: 1.4rem; }
-      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; vertical-align: top; }
+      .custom-table-container th, .custom-table-container td { padding: .42rem .55rem; line-height: 1.45; word-break: keep-all; overflow-wrap: break-word; vertical-align: top; }
     }
     /* 수식: 좁은 화면에서 긴 수식이 잘리지 않고 가로 스크롤 되도록 */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 1rem 0 !important; }
@@ -853,8 +862,8 @@
     #learningContainer .adv-pt-n, #learningContainer .adv-mo, #learningContainer .adv-it .tk-dp, #learningContainer .adv-go { display: none; }
     #learningContainer .adv-pt-h > div { display: flex; align-items: center; gap: .7rem; }
     #learningContainer .adv-pt-h > div::before { content: ''; order: 1; flex: 1; height: 1px; background: var(--ls-edge); }
-    #learningContainer .adv-pt-h b { font-size: .84rem; color: var(--adv-am); white-space: nowrap; }
-    #learningContainer .adv-pt-h em { order: 2; margin: 0; font-size: .72rem; font-weight: 600; color: var(--ls-mute); white-space: nowrap; }
+    #learningContainer .adv-pt-h b { font-size: .84rem; color: var(--adv-am); min-width: 0; }
+    #learningContainer .adv-pt-h em { order: 2; flex: none; margin: 0; font-size: .72rem; font-weight: 600; color: var(--ls-mute); white-space: nowrap; }
     #learningContainer .adv-pt-l { padding: 0; }
     #learningContainer .adv-st { padding-bottom: 1.4rem; } #learningContainer .adv-st:last-child { padding-bottom: 0; }
     #learningContainer .adv-sc { border: 0; border-radius: 0; background: none; overflow: visible; }
@@ -1761,7 +1770,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
 .m-toc { display: none; }
 /* (공통) 문제·면접 설정의 과목 고르기: 항상 한 줄에 2개, '전체 과목'은 맨 위 한 줄을 다 쓴다 */
 #subjectChips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#subjectChips > :first-child { grid-column: 1 / -1; }
+#subjectChips > :first-child, #subjectChips > :nth-child(6) { grid-column: 1 / -1; }
 /* 사업자 정보: 모바일에서는 접어 두고, 펼치면 한 줄씩 보여 준다. 데스크톱에서는 항상 펼쳐 둔다 */
 .biz-sum { list-style: none; display: inline-flex; align-items: center; gap: .3rem; } .biz-sum::-webkit-details-marker { display: none; }
 .biz-sum::after { content: '▾'; font-size: 10px; transition: transform .2s; } #bizBox[open] .biz-sum::after { transform: rotate(180deg); }
@@ -2220,7 +2229,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   #cSheetBody .custom-highlight-box { margin:0; font-size:1rem; line-height:1.75; border-radius:16px; border-left-width:5px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "와이어 본딩", "description": "반도체 칩은 내부에서 수많은 전기 신호를 처리하지만, 외부와 연결되지 않으면 그 성능을 발휘할 수 없다. 와이어 본딩은 칩의 전극과 패키지의 리드(외부 연결 단자)를 전기적으로 연결하는 공정이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d25be160/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "와이어 본딩"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "와이어 본딩", "description": "설비가 싸고 칩이나 기판의 모양이 바뀌어도 프로그램만 고치면 되므로, 메모리와 센서, 전력 반도체에서 지금도 널리 쓴다. NAND처럼 칩을 계단 모양으로 쌓을 때도 층마다 와이어로 잇는다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-28", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d25be160/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "와이어 본딩"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2330,7 +2339,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <h2 class="text-[26px] sm:text-[30px] font-bold tracking-[-.03em] text-slate-900 dark:text-white leading-tight" style="text-wrap:balance;word-break:keep-all"><span class="text-indigo-600 dark:text-cyan-300">오늘의 학습을</span> 웨이퍼에 새겨보세요</h2>
           <p id="homeSummary" class="mt-2 text-sm text-slate-500 dark:text-slate-400">우리만의 반도체 학습공간</p>
         </div>
-        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span>이론 · 문제 · 면접 검색</span></button>
+        <button onclick="navTo('view-search')" class="flex items-center gap-2.5 w-full sm:w-72 px-4 h-11 rounded-xl bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-sm text-slate-400 hover:border-indigo-400 dark:hover:border-cyan-300/60 transition text-left">🔍 <span class="truncate">이론 · 문제 · 면접 검색</span></button>
       </section>
 
       <!-- 처음 온 사람을 위한 입구: 학습 코스 + 웨이퍼 한 장의 여정 (모바일 순서 CSS가 섹션 번호에 의존하므로 새 섹션을 만들지 않는다) -->
@@ -2482,10 +2491,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         </div>
         <button id="iRevealBtn" onclick="revealInterview()" class="w-full bg-slate-50 dark:bg-[#0a1020] hover:border-rose-400 text-slate-500 dark:text-slate-400 font-bold py-12 rounded-xl border-2 border-dashed border-slate-200 dark:border-white/15 transition"><span class="block text-2xl mb-1">🗣️</span>소리 내어 답해 본 뒤 눌러 확인하세요</button>
         <div id="iExpBox" class="mt-6 p-5 bg-rose-50/60 dark:bg-[#0a1020] border border-rose-100 dark:border-white/10 rounded-xl hidden">
-          <p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p>
+          <div id="iIntent" class="iv-intent hidden"><b>질문의 의도</b><p></p></div>
+          <div class="flex items-baseline justify-between gap-3"><p class="eyebrow mb-2" style="color:#f43f5e">KEY POINTS</p><span id="iTime" class="text-[11px] text-slate-400 dark:text-slate-500"></span></div>
           <div id="iKeywords" class="flex flex-wrap gap-2 mb-4"></div>
           <p id="iAnsText" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5 whitespace-pre-line"></p>
           <div id="iFollow" class="hidden mb-5 rounded-xl border border-dashed border-rose-200 dark:border-white/15 p-4"><p class="eyebrow mb-1.5" style="color:#f43f5e">FOLLOW-UP · 꼬리 질문</p><p id="iFollowQ" class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-2"></p><p id="iFollowA" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p></div>
+          <div id="iRate" class="iv-rate" role="group" aria-label="내 답변 표시"><button type="button" data-v="1" aria-pressed="false" onclick="ivRate(1)">다시 연습</button><button type="button" data-v="2" aria-pressed="false" onclick="ivRate(2)">말할 수 있음</button></div>
           <div class="flex gap-2 m-dock"><button onclick="openReportModal()" class="w-1/3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/15 text-rose-600 dark:text-rose-400 py-2.5 rounded-lg text-sm font-semibold">🚨 제보</button><button id="iNextBtn" onclick="nextInterview()" class="w-2/3 pbtn py-2.5 rounded-lg text-sm font-bold">다음</button></div>
         </div>
         <div id="iIntro" class="iv-intro hidden" aria-hidden="true">
@@ -2533,7 +2544,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <button onclick="goBack()" class="back-link mb-5">← 뒤로</button>
       <div class="mb-5"><p class="eyebrow mb-1.5">SEARCH</p><h2 class="page-title text-slate-900 dark:text-white">통합 검색</h2></div>
       <div class="relative mb-4"><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">🔍</span>
-      <input type="text" id="globalSearchInput" oninput="debouncedSearch()" placeholder="이론 · 문제 · 면접 통합 검색 (예: 식각, DRAM)" class="pl-11 w-full bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 rounded-xl p-4 shadow-sm outline-none focus:border-[#67e8f9] transition font-medium mb-4"></div>
+      <input type="text" id="globalSearchInput" oninput="debouncedSearch()" placeholder="이론 · 용어 · 문제 · 면접 검색" aria-label="통합 검색" class="pl-11 w-full bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 rounded-xl p-4 shadow-sm outline-none focus:border-[#67e8f9] transition font-medium"></div>
       <div id="globalSearchResults" class="space-y-5"></div>
     </div>
 
@@ -2877,7 +2888,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <h3 class="mn-lb">소통</h3>
       <div class="mn-card mn-list">
         <button type="button" class="mn-row" onclick="navTo('view-board')"><span>라운지</span><em>응원·건의 남기기 ›</em></button>
-        <button type="button" class="mn-row" onclick="navTo('view-game')"><span>미니게임</span><em>게임 4종 ›</em></button>
+        <button type="button" class="mn-row" onclick="navTo('view-game')"><span>미니게임</span><em>게임 3종 ›</em></button>
       </div>
       <h3 class="mn-lb">설정</h3>
       <div class="mn-card mn-list">
@@ -2904,7 +2915,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
         <a class="mg-card" href="/game/" onclick="mgLeave()"><img src="game/thumbs/fab.webp" width="640" height="360" loading="lazy" alt=""><span><b>반도체 공장 부수기</b><small>90초 파괴 점수 랭킹</small></span></a>
         <a class="mg-card" href="/game/wash/" onclick="mgLeave()"><img src="game/thumbs/wash.webp" width="640" height="360" loading="lazy" alt=""><span><b>웨이퍼 세정</b><small>얼룩 씻어 내기와 칩 도감 12종</small></span></a>
         <a class="mg-card" href="/game/zoom/" onclick="mgLeave()"><img src="game/thumbs/zoom.webp" width="640" height="360" loading="lazy" alt=""><span><b>DRAM 속으로</b><small>노트북에서 실리콘 원자까지 확대</small></span></a>
-        <a class="mg-card" href="/game/slice/" onclick="mgLeave()"><img src="game/thumbs/slice.webp" width="640" height="360" loading="lazy" alt=""><span><b>웨이퍼 썰기</b><small>톡톡 눌러 써는 스트레스 해소</small></span></a>
       </div>
     </div>
     <!-- 📖 반도체 용어 단어장 -->
@@ -2940,84 +2950,96 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">와이어 본딩</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#와이어본딩</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>와이어 본딩의 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">와이어 본딩</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#와이어본딩</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>와이어 본딩</div>
 
-<p class="th-gist">칩의 전극과 패키지의 단자를 잇는 공정이다. 이 연결이 있어야 칩이 외부와 신호를 주고받는다.</p>
+<p class="th-gist">칩의 패드와 기판을 머리카락보다 가는 금속선으로 잇는 공정이다. 가장 오래되고 지금도 가장 널리 쓰인다.</p>
 
-<p>반도체 칩은 내부에서 수많은 전기 신호를 처리하지만, 외부와 연결되지 않으면 그 성능을 발휘할 수 없다. <strong>와이어 본딩</strong>은 칩의 전극과 패키지의 리드(외부 연결 단자)를 전기적으로 연결하는 공정이다. 이 과정이 어긋나거나 제대로 이루어지지 않으면, 칩은 외부 장치와 신호를 주고받을 수 없어 무용지물이 된다. </p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>와이어 본딩의 기본 원리</div>
-
-<p class="th-gist">가는 금속선을 열, 압력, 초음파로 패드에 붙인다. 금, 구리, 알루미늄 선을 쓴다.</p>
-
-<p>와이어 본딩은 얇은 금속 와이어를 이용해 칩과 패키지를 연결하는 방법이다. 주로 금(Au), 알루미늄(Al), 구리(Cu) 와이어가 사용된다. 전구의 전극과 전선이 잘 맞물려야 전기가 흐르듯, 와이어 본딩도 전극과 와이어가 정확히 결합해야 한다. 다만, 전구의 경우엔 손으로 쉽게 연결할 수 있지만, 와이어 본딩은 미세한 작업이므로 정밀한 기계와 기술이 필요하다.</p>
-<p>와이어 본딩은 보통 열, 압력, 초음파를 이용해 와이어를 칩의 패드에 결합한다. 결합 방식에 따라 열초음파 본딩(Thermosonic Bonding)과 초음파 본딩(Ultrasonic Bonding)으로 나뉜다. 열초음파 본딩은 금 와이어, 초음파 본딩은 알루미늄 와이어에 주로 사용된다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>공정의 직관적 이해</div>
-
-<p class="th-gist">머리카락보다 가는 선을 정확한 자리에 붙이는 일이라 높은 정밀도가 필요하다.</p>
-
-<p>와이어 본딩은 미세한 금속 와이어를 칩의 전극과 패키지 리드에 연결하는 작업이다. 이 과정에서 공정 장비는 와이어를 정확한 위치에 놓고, 필요한 열과 압력을 가해 결합을 완성한다. 칩의 크기와 와이어의 두께가 매우 작기 때문에 고도의 정밀성이 요구된다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 동작 원리</span>와이어 본딩의 동작 원리</div>
-
-<p class="th-gist">볼 본딩은 선 끝을 구슬로 만들어 붙이고, 웨지 본딩은 선을 옆으로 눌러 붙인다.</p>
-
-<p>와이어 본딩은 반도체 칩과 외부 회로를 전기적으로 연결하는 공정이다. 이 과정에서 매우 얇은 금속 와이어가 사용되며, 주로 금(Au)이나 알루미늄(Al) 와이어가 쓰인다. 와이어 본딩은 일반적으로 두 가지 방식으로 이루어진다: <strong>볼 본딩</strong>과 <strong>웨지 본딩</strong>이다. </p>
-<p>볼 본딩은 와이어 끝에 작은 금속 구슬을 형성하여 칩의 본딩 패드에 접합하는 방식이다. 열과 압력을 가해 금속 구슬이 본딩 패드에 융합된다. 웨지 본딩은 와이어를 기계적으로 눌러서 본딩 패드에 직접 접합하는 방식이다. 이 방식은 주로 알루미늄 와이어에 사용된다. 두 방식 모두 전기적 연결을 위해 열, 초음파, 압력 등의 물리적 힘을 활용한다.</p>
+<p><strong>와이어 본딩</strong>은 칩을 기판이나 리드프레임에 붙인 뒤, 칩의 패드와 바깥 단자를 가는 금속선으로 하나씩 잇는 공정이다. 선의 지름은 보통 15~25 µm로 머리카락의 몇 분의 일이다.</p>
+<p>설비가 싸고 칩이나 기판의 모양이 바뀌어도 프로그램만 고치면 되므로, 메모리와 센서, 전력 반도체에서 지금도 널리 쓴다. NAND처럼 칩을 계단 모양으로 쌓을 때도 층마다 와이어로 잇는다.</p>
 <figure class="dg" data-dg="wire-bonding" data-cap="볼 형성, 1차 본딩, 루프와 2차 본딩, 그리고 본딩 변수의 적정 범위"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>와이어 본딩의 주요 변수와 영향</div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 공정</span>볼, 1차, 루프, 2차</div>
 
-<p class="th-gist">온도, 압력, 초음파가 부족하면 덜 붙고, 지나치면 선이나 패드가 상한다.</p>
+<p class="th-gist">선 끝을 녹여 공을 만들고, 칩 패드에 누르고, 선을 끌어 기판에 붙인 뒤 끊는다.</p>
 
-<p>와이어 본딩의 품질은 여러 변수에 의해 크게 좌우된다. 대표적인 변수로는 온도, 압력, 초음파 진폭이 있다. 이들 변수는 본딩 강도와 신뢰성에 직접적인 영향을 미친다. </p>
-<p>온도는 와이어와 본딩 패드 간의 융합을 돕는 중요한 요소다. 너무 낮으면 접합이 제대로 이루어지지 않고, 너무 높으면 와이어가 손상될 수 있다. 압력은 물리적 접합을 강화하는 역할을 한다. 적절한 압력을 가해야만 와이어가 본딩 패드에 견고하게 결합된다. 초음파 진폭은 본딩 과정에서 와이어와 패드 간의 마찰을 증가시켜 접합을 돕는다. 이 세 변수가 적절히 조절되지 않으면 본딩 결함이 발생할 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>다른 본딩 기술과의 차이</div>
+<ol>
+<li><strong>볼 형성</strong>: 모세관처럼 생긴 도구(캐필러리) 끝에 나온 선을 전기 불꽃으로 녹인다. 녹은 금속이 표면 장력으로 둥글게 뭉친다.</li>
+<li><strong>1차 본딩</strong>: 볼을 칩의 패드에 누르면서 열과 초음파를 준다. 볼이 납작해지며 붙는다.</li>
+<li><strong>루프 형성</strong>: 도구가 정해진 길을 따라 움직이며 선의 높이와 모양을 만든다.</li>
+<li><strong>2차 본딩</strong>: 선의 옆면을 기판의 단자에 눌러 붙인다. 물고기 꼬리 모양의 자국이 남아 스티치 본딩이라고 한다.</li>
+<li><strong>절단</strong>: 선을 당겨 끊고 다음 볼을 만든다.</li>
+</ol>
+<p>이 방식을 볼 본딩이라고 한다. 알루미늄 선은 쐐기 모양의 도구로 양쪽을 모두 눌러 붙이는 <strong>웨지 본딩</strong>을 주로 쓴다. 큰 전류가 흐르는 전력 반도체에 굵은 알루미늄 선이 쓰인다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>열, 힘, 초음파의 역할</div>
 
-<p class="th-gist">와이어 본딩은 간단하고 싸다. 플립칩은 비싸지만 더 많은 연결을 촘촘하게 만든다.</p>
+<p class="th-gist">초음파가 표면의 산화막을 깨고, 힘이 두 금속을 밀착시키고, 열이 원자의 확산을 돕는다.</p>
 
-<p>와이어 본딩은 플립칩 본딩과 같은 다른 본딩 기술과 몇 가지 차이를 가진다. 와이어 본딩은 상대적으로 간단하고 비용이 적게 들지만, 본딩 속도가 느리고 고밀도 패키징에 적합하지 않다. 반면, 플립칩 본딩은 본딩 속도가 빠르고 고밀도 패키징이 가능하지만, 공정이 복잡하고 비용이 높다.</p>
+<p>금속끼리 깨끗한 면이 맞닿으면 녹이지 않아도 붙는다. 문제는 알루미늄 패드의 표면에 늘 얇은 산화막이 있다는 것이다. 초음파 진동이 볼을 좌우로 문질러 산화막을 깨고 새 금속 면을 드러낸다. 누르는 힘이 두 면을 맞대고, 열이 금속을 무르게 하고 확산을 돕는다.</p>
+<p>세 가지는 모두 알맞은 범위가 있다. 모자라면 붙지 않고, 지나치면 볼이 너무 눌리거나 패드 아래의 절연막에 금이 간다. 시간까지 더한 네 변수를 바꿔 가며 붙는 힘과 손상을 함께 재서 적정 범위를 정한다.</p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="열과 초음파를 함께 쓸 때 칩을 150~300℃로 데운다고 적은 특허가 많다. 초음파 없이 열과 힘만 쓰는 방식은 300℃ 이상이 필요해 요즘은 드물다.">온도</button></p>
+<div class="custom-highlight-box">[면접 팁] 변수를 묻는 질문에는 초음파, 힘, 온도, 시간의 네 가지를 말하고 각각이 하는 일을 한마디씩 붙인다. 이어서 "모자라면 떨어지고 지나치면 패드가 깨진다"로 적정 범위의 뜻을 설명한다.</div>
+
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>금, 구리, 은, 알루미늄</div>
+
+<p class="th-gist">금은 다루기 쉽지만 비싸고, 구리는 싸고 잘 통하지만 단단하고 산화한다.</p>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>본딩 기술</th>
+<th>재료</th>
 <th>장점</th>
-<th>단점</th>
+<th>약점</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>와이어 본딩</td>
-<td>간단하고 비용이 적음</td>
-<td>본딩 속도가 느림, 고밀도에 비적합</td>
+<td>금</td>
+<td>산화하지 않고 물러서 잘 붙음</td>
+<td>비쌈, 알루미늄과 만나 화합물이 두껍게 자람</td>
 </tr>
 <tr>
-<td>플립칩 본딩</td>
-<td>본딩 속도가 빠르고 고밀도 가능</td>
-<td>공정이 복잡하고 비용이 높음</td>
+<td>구리</td>
+<td>값이 싸고 저항이 낮음</td>
+<td>단단해 패드가 상하기 쉽고 산화를 막을 기체가 필요</td>
+</tr>
+<tr>
+<td>은 합금</td>
+<td>금보다 싸고 구리보다 무름</td>
+<td>습기와 염소에 약함</td>
+</tr>
+<tr>
+<td>알루미늄</td>
+<td>알루미늄 패드와 같은 금속, 굵게 쓰기 좋음</td>
+<td>볼을 만들기 어려워 웨지 본딩을 씀</td>
 </tr>
 </tbody>
 </table></div>
-<div class="custom-highlight-box">[실무 코멘트] 금 와이어는 구리 와이어로 많이 대체되었다. 구리는 단단하고 산화되기 쉬워 패드 손상을 살피고 질소 같은 보호 가스 환경에서 본딩해야 한다. 이후 몰딩 중 와이어가 휘는 와이어 스윕도 관리 대상이다.</div>
+<p>구리는 볼을 만들 때 산화되지 않도록 질소와 수소를 섞은 기체를 뿌린다. 겉에 팔라듐을 입힌 구리선이 널리 쓰인다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>대표적인 불량</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>와이어 본딩의 문제점</div>
+<p class="th-gist">볼이 떨어지거나, 패드 아래가 깨지거나, 선이 쓸려 이웃과 닿거나, 화합물이 자라 빈틈이 생긴다.</p>
 
-<p class="th-gist">가장 흔한 문제는 접합 불량이다. 패드 오염, 선의 손상, 맞지 않는 접합 조건이 원인이다.</p>
+<ul>
+<li><strong>볼 들림</strong>: 패드가 오염되었거나 에너지가 모자라 볼이 떨어진다.</li>
+<li><strong>패드 크랙</strong>: 힘이나 초음파가 지나쳐 패드 아래의 절연막에 금이 간다. 구리선과 약한 저유전율 절연막에서 잘 생긴다.</li>
+<li><strong>와이어 스윕</strong>: 몰딩할 때 흐르는 수지가 선을 밀어 이웃한 선과 닿는다.</li>
+<li><strong>금속간 화합물의 과성장</strong>: 금과 알루미늄 사이의 화합물은 조금 있어야 잘 붙지만, 높은 온도에 오래 두면 두꺼워지고 확산 속도의 차이로 빈틈이 생긴다. 이 빈틈을 커켄달 보이드라고 한다.</li>
+</ul>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>당겨 보고 밀어 보는 시험</div>
 
-<p>와이어 본딩은 반도체 패키징 공정에서 널리 사용되지만, 몇 가지 문제점이 있다. 가장 흔한 문제는 <strong>본딩 불량</strong>이다. 이는 본딩 패드의 오염, 와이어의 기계적 손상, 본딩 파라미터의 부적절한 설정 등 다양한 요인에 의해 발생한다. 특히, 본딩 온도와 압력은 와이어와 패드의 접합 강도에 직접적인 영향을 미친다. 또한, 생산 속도를 높이기 위해 자동화된 시스템을 사용하는 경우, 장비의 정밀도와 유지보수 상태가 중요하다. 이러한 문제들은 제품의 신뢰성과 <button type="button" class="th-term" data-def="만든 칩 가운데 정상 동작하는 칩의 비율이다.">수율</button>에 큰 영향을 미친다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>와이어 본딩의 개선 방향</div>
+<p class="th-gist">선을 걸어 당기는 풀 시험과 볼을 옆에서 미는 전단 시험으로 붙은 힘을 확인한다.</p>
 
-<p class="th-gist">패드를 깨끗이 처리하고, 선의 재료와 굵기, 접합 조건을 최적화한다.</p>
-
-<p>와이어 본딩의 문제점을 해결하기 위해 다양한 개선 방법이 연구되고 있다. <strong>본딩 패드의 표면 처리</strong>를 통해 오염을 최소화하고, 와이어의 재료와 직경을 최적화하여 기계적 강도를 높이는 것이 한 방법이다. 또한, 본딩 파라미터를 정밀하게 제어하고, 자동화 시스템의 정밀도를 높이기 위한 장비 업그레이드가 필요하다. 최근에는 <strong>레이저 본딩</strong>과 같은 비접촉식 본딩 기술이 개발되어, 전통적인 본딩 문제를 해결하고 있다. 이러한 개선 방안은 와이어 본딩의 안정성을 높이고, 생산성을 향상시키는 데 기여한다.</p>
-<div class="custom-highlight-box">[면접 팁] 와이어 본딩은 칩 패드에 볼 본딩을 먼저 하고 기판이나 리드 쪽에는 스티치 본딩으로 잇는 순서와, 열·압력·초음파 에너지를 쓴다는 점을 답한다. 플립칩과 비교해 어떤 점이 유리하고 불리한지를 한 묶음으로 말한다.</div>
+<p><strong>풀 시험</strong>은 선의 가운데를 고리로 걸어 끊어질 때까지 당긴다. 힘의 크기만큼 끊어진 자리가 중요하다. 선의 중간이 끊어지면 접합부가 선보다 강하다는 뜻이고, 볼이 통째로 떨어지면 접합이 약하다는 뜻이다. <strong>전단 시험</strong>은 볼을 옆에서 밀어 접합면의 세기를 직접 잰다.</p>
+<div class="custom-highlight-box">[실무 코멘트] 볼이 갑자기 떨어지기 시작하면 본딩 조건을 올리기 전에 패드 표면부터 본다. 식각 잔류물이나 불소, 유기물이 남아 있으면 조건을 올려도 패드만 상한다. 본딩 전에 플라즈마로 세정하는 이유이다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
 
 <ul>
-<li>본딩 불량의 주요 원인: 패드 오염, 와이어 손상</li>
-<li>본딩 파라미터: 온도와 압력이 접합 강도에 영향</li>
-<li>개선 방법: 표면 처리, 재료 최적화, 파라미터 제어</li>
-<li>자동화 시스템의 정밀도와 유지보수 중요</li>
-<li>레이저 본딩: 비접촉식 본딩 기술로 문제 해결 가능</li>
+<li>순서는 볼 형성, 1차 본딩, 루프, 2차(스티치) 본딩, 절단이다.</li>
+<li>네 변수는 초음파, 힘, 온도, 시간이다. 초음파가 산화막을 깬다.</li>
+<li>금은 잘 붙지만 비싸고, 구리는 싸지만 단단하고 산화한다.</li>
+<li>대표 불량은 볼 들림, 패드 크랙, 와이어 스윕, 금속간 화합물의 과성장이다.</li>
+<li>풀 시험은 힘과 함께 끊어진 자리를 보고, 전단 시험은 볼의 접합면을 잰다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-06f971c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 백그라인딩과 다이싱</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-e1657ca9/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 종류와 구조 (BGA·QFP·CSP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-dfd15a32/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">몰딩 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-f17f4387/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 열 방출</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
@@ -3039,7 +3061,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   <footer class="border-t border-slate-200 dark:border-white/10 mt-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm">
       <div><div class="font-bold text-slate-800 dark:text-white">반도체 <span class="text-indigo-600 dark:text-cyan-300">새김</span></div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">오늘의 배움을 새기다 · LEARN · RECORD · EVOLVE</p><button type="button" onclick="guideOpen()" class="mt-2 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">사이트 가이드</button><button type="button" onclick="navTo('view-board')" class="mt-2 ml-4 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">라운지</button><button type="button" onclick="navTo('view-game')" class="mt-2 ml-4 text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline">미니게임</button></div>
-      <p class="text-xs text-slate-400 dark:text-slate-500 sm:max-w-sm sm:text-right leading-relaxed">AI가 생성한 문제와 이론은 검수 후 게시돼요. 오류를 발견하면 문제 풀이 중 🚨 제보를 눌러 알려 주세요.<br><a id="theoryHubLink" href="../../theory/" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">이론 전체 목록 보기</a> · <a id="privacyFooterLink" href="../../privacy.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">개인정보 처리방침</a> · <a id="termsFooterLink" href="terms.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">이용약관</a> · <a id="refundFooterLink" href="refund.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">환불정책</a></p>
+      <p class="text-xs text-slate-400 dark:text-slate-500 sm:max-w-sm sm:text-right leading-relaxed">AI가 생성한 문제와 이론은 검수 후 게시돼요. 오류를 발견하면 문제 풀이 중 🚨 제보를 눌러 알려 주세요.<br><a id="theoryHubLink" href="../../theory/" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">이론 전체 목록 보기</a> · <a id="privacyFooterLink" href="../../privacy.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">개인정보 처리방침</a> · <a id="termsFooterLink" href="terms.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">이용약관</a> · <a id="refundFooterLink" href="refund.html" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">환불정책</a><span hidden> · <a id="ftcFooterLink" href="#" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">사업자정보 확인</a></span></p>
     </div>
     <details id="bizBox" class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 -mt-3 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500"><summary class="biz-sum cursor-pointer select-none font-bold">사업자 정보</summary><div id="bizInfo" class="mt-1.5"></div></details>
   </footer>
@@ -3062,7 +3084,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=79"></script>
+  <script src="../../site.js?v=81"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
