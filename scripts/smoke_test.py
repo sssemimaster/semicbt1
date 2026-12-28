@@ -90,6 +90,20 @@ async def check(browser, base, lang, width, dark):
         await look(f"이론 {i}", f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})", 150)
     # 글 위에 뜨는 수식 창: 글마다 열리고, 식이 제대로 그려지고, 뒤로가기로 창만 닫혀야 한다
     errs.clear()
+    # 수식 창은 이용권 전용: 이용권이 없으면 어느 글에도 여는 곳이 없어야 한다
+    for i in ids:
+        await pg.evaluate(f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})")
+        await pg.wait_for_timeout(100)
+        if await pg.evaluate("document.querySelectorAll('#learningContainer .th-fmb, #learningContainer .th-fx').length"):
+            fails.append(f"[{tag}] 이론 {i}: 이용권 없이 수식 창 단추가 보임")
+    # 글을 연 채로 이용권이 확인되거나 끝나면 그 자리에서 켜지고 꺼진다
+    gate = "(on)=>{PRM.pass={active:on,until:on?Date.now()+864e5:null};passRender();return document.querySelectorAll('#learningContainer .th-fmb').length}"
+    fm_id = await pg.evaluate("(allTheories.find(t=>!t.premium&&t.category!==ADV_CAT&&/\\{\\{toggle/.test(t.content)&&/\\$[^$]*=/.test(t.content))||{}).id||''")
+    await pg.evaluate(f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(fm_id)}}})")
+    await pg.wait_for_timeout(150)
+    if not await pg.evaluate(gate, True) or await pg.evaluate(gate, False):
+        fails.append(f"[{tag}] 이론 {fm_id}: 이용권 상태를 따라 수식 창 단추가 바뀌지 않음")
+    await pg.evaluate("PRM.pass={active:true,until:Date.now()+864e5}")
     sheets = 0
     for i in ids:
         await pg.evaluate(f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})")

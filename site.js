@@ -555,6 +555,7 @@
         + row('심화 이론', adv.length, '편', '장비 사용 · 현장 직무 · 분석·품질 · 설계', groups.map(([g, list]) => `<h5>${g}</h5>${names(list)}`).join(''))
         + row('장비 체험', labs.length, '개', '공정 장비를 직접 조작', names(labs))
         + row('직무 체험', jxs.length, '개', '현장에서 하는 판단 연습', names(jxs))
+        + `<li class="ps-row"><span><b>이론 글 속 수식 창</b>${full ? '<small>읽던 화면에서 변수·적용 범위·면접 질문 보기</small>' : ''}</span></li>`
         + `</ul>${full ? '<p class="ps-f">기간 중 새로 올라오는 유료 콘텐츠도 포함돼요. 기초 이론·문제·면접·단어장은 이용권 없이 무료예요.</p>' : ''}</div>`;
     }
     function payClientKey() {
@@ -1296,7 +1297,7 @@
       const gi = btn.dataset.gl != null ? +btn.dataset.gl : btn.classList.contains('th-val') ? -1 : glFind(btn.textContent);
       if (btn.dataset.gl != null && glData) p.textContent = glData.terms[gi].d;
       if (gi >= 0) { const go = document.createElement('button'); go.type = 'button'; go.className = 'th-tip-go'; go.textContent = '단어장에서 보기 →'; go.onclick = (e) => { e.stopPropagation(); glFromTheory(gi); }; tip.append(go); }
-      const fw = gi >= 0 && btn.closest('#learningContainer .theory-body') && fxList ? glNorm(glData.terms[gi].t) : '', fm = fw && fxList.find((f) => glNorm(f.name) === fw);
+      const fw = fxOn() && gi >= 0 && btn.closest('#learningContainer .theory-body') && fxList ? glNorm(glData.terms[gi].t) : '', fm = fw && fxList.find((f) => glNorm(f.name) === fw);
       if (fm) { const go = document.createElement('button'); go.type = 'button'; go.className = 'th-tip-go'; go.textContent = '수식 보기'; go.onclick = (e) => { e.stopPropagation(); fxOpenId(fm.id, btn); }; tip.append(go); }
       document.body.appendChild(tip); btn.setAttribute('aria-expanded', 'true');
       const r = btn.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
@@ -1413,7 +1414,7 @@
       rawMarkdown = rawMarkdown.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
       rawMarkdown = rawMarkdown.replace(VAL_RE, (m, w, d) => `<button type="button" class="th-term th-val" data-t="정확한 값" data-def="${escH(d.trim())}">${escH(w.trim())}</button>`);
       rawMarkdown = rawMarkdown.replace(TERM_RE, (m, w, d) => `<button type="button" class="th-term" data-def="${escH(d.trim())}">${escH(w.trim())}</button>`);
-      rawMarkdown = rawMarkdown.replace(TOGGLE_RE, (m, ti, body) => !adv && fxHasEq(body, math) ? fxToggle(ti, body) : `\n\n<details class="th-toggle"><summary>${escH(ti.trim())}</summary><div class="th-tg-body">${safeHtml(marked.parseInline(body.trim()))}</div></details>\n\n`);
+      rawMarkdown = rawMarkdown.replace(TOGGLE_RE, (m, ti, body) => !adv && fxOn() && fxHasEq(body, math) ? fxToggle(ti, body) : `\n\n<details class="th-toggle"><summary>${escH(ti.trim())}</summary><div class="th-tg-body">${safeHtml(marked.parseInline(body.trim()))}</div></details>\n\n`);
       rawMarkdown = rawMarkdown.replace(GIST_RE, (m, g) => `\n\n<p class="th-gist">${safeHtml(marked.parseInline(g.trim()))}</p>\n\n`);
       rawMarkdown = rawMarkdown.replace(DG_RE, (m, id, cap) => `\n\n<figure class="dg" data-dg="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
       rawMarkdown = rawMarkdown.replace(PR_RE, (m, id, cap) => `\n\n<figure class="dg" data-pr="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
@@ -1448,7 +1449,7 @@
           ${t0.premium ? `<div id="gqBox" data-id="${escH(t0.id)}"></div>` : ''}
           ${fldK && !locked ? `<div class="adv-cta"><div><b>다음 글로 이어 가기</b><p>${t.subject} 로드맵에서 다음 글을 골라 이어서 읽어 보세요.</p></div><button type="button" onclick="navTo('view-learning',{level:'subject',category:'${ADV_CAT}',subject:'${t.subject}'})">${t.subject} 로드맵 보기 →</button></div>` : ''}
           ${labK && !locked ? `<div class="adv-cta"><div><b>직접 다뤄 보고 싶다면</b><p>${escH(LABS[labK].title)}에서 이 글의 내용을 직접 조작해 볼 수 있어요.</p></div><button type="button" onclick="labOpen('${labK}')">${escH(LABS[labK].title)} 열기 →</button></div>` : ''}`;
-        container.appendChild(card); fxPrepare(); appendTheoryExp(t, card); hydrateDiagrams(card, true); advIndex(card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (t0.premium) gqFill(t0.id, locked);
+        card.dataset.fxo = fxOn() ? '1' : ''; container.appendChild(card); fxPrepare(); appendTheoryExp(t, card); hydrateDiagrams(card, true); advIndex(card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (t0.premium) gqFill(t0.id, locked);
       if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
       }
       
@@ -1473,7 +1474,7 @@
           </div>
         </div>
       `;
-      container.appendChild(card);
+      card.dataset.fxo = fxOn() ? '1' : ''; container.appendChild(card);
       appendTheoryFormula(t, card);
       appendTheoryExp(t, card);
       appendTheoryCareers(t, card);
@@ -2576,7 +2577,7 @@
       const chip = document.getElementById('navPass'), tx = document.getElementById('navPassText');
       if (chip) chip.classList.toggle('hidden', !!acct.user && !PRM.loaded); if (tx) tx.textContent = PRM.pass.active ? '이용 중' : '이용권';
       if (typeof renderAcct === 'function') renderAcct();
-      pmBadges();
+      pmBadges(); fxGate();
     }
     async function meLoad() {
       if (!acct.user) { PRM.loaded = false; PRM.unlocked = new Set(FREE_PREVIEW); PRM.owned = new Set(FREE_PREVIEW); PRM.pass = { active: false, until: null }; PRM.cache = {}; passRender(); return; }
@@ -3376,9 +3377,17 @@
     //  여는 곳: 글 속 '수식으로 보기'(.th-fmb), 수식 카드가 있는 식(.th-fx), 용어 말풍선의 '수식 보기', 글 아래 수식 단추.
     //  지금 열린 창은 learnState.fx = { ids, i, t } 에 담아 방문 기록에 쌓는다(t: 글 속 몇 번째 풀이인지). 그래서 휴대폰의 뒤로가기는 창만 닫는다.
     //  글 속 식과 카드는 formulas.json 의 tex 와 eq(글에 쓰인 다른 표기)를 견주어 잇는다.
+    //  이용권이 있는 계정에만 보인다. 없으면 풀이는 글 안에서 펼치고, 글 아래 단추는 수식 암기 화면으로 간다.
     let fmIndex = null, fxList = null, fxMap = null, fxFrom = null, fxLeaving = false;
     const fxNorm = (x) => String(x).replace(/\\[dt]frac/g, '\\frac').replace(/\\(?:left|right|cdot)(?![A-Za-z])|\\[,;:!]/g, '').replace(/\\(?:mathrm|text)\{([^{}]*)\}/g, '$1').replace(/\s+/g, '')
       .replace(/\\frac(\d)(\d)/g, '\\frac{$1}{$2}').replace(/([\^_])\{(.)\}/g, '$1$2');
+    function fxOn() { return !!PRM.pass.active; }
+    // 이용권 상태가 바뀌면(로그인 확인이 늦게 끝난 때 포함) 보고 있는 이론 글을 다시 그려 수식 창을 켜거나 끈다
+    function fxGate() {
+      const c = document.querySelector('#learningContainer [data-fxo]');
+      if (!c || currentViewId !== 'view-learning' || learnState.level !== 'detail' || !!c.dataset.fxo === fxOn()) return;
+      renderDetailDOM(learnState.theoryId); fxSync();
+    }
     function fxPrepare() {
       if (!fmIndex) fmIndex = fetch(ROOT + 'data/formulas.json').then((r) => (r.ok ? r.json() : null)).then((j) => {
         fxList = (j && j.formulas) || []; fxMap = new Map();
@@ -3400,7 +3409,7 @@
     const fxMine = () => (fxList || []).filter((f) => f.th === fxTheory().title).map((f) => f.id);
     // 글 속 식 가운데 수식 카드가 있는 것을 누를 수 있게 표시한다 (글 하나에 카드마다 한 번)
     function fxLink() {
-      const body = fxBody(); if (!body || !fxMap || currentViewId !== 'view-learning') return;
+      const body = fxBody(); if (!body || !fxMap || !fxOn() || currentViewId !== 'view-learning') return;
       const used = new Set([...body.querySelectorAll('.th-fx')].map((e) => e.dataset.fx));
       body.querySelectorAll('.katex').forEach((k) => {
         if (k.closest('.th-fms, .th-fx, button, summary, a, figure')) return;
@@ -3412,7 +3421,7 @@
       if (learnState.fx) fxSync();
     }
     function fxOpen(fx, from) {
-      if (learnState.fx) return; hideThTip(); fxFrom = from || null; fxLeaving = false;
+      if (learnState.fx || !fxOn()) return; hideThTip(); fxFrom = from || null; fxLeaving = false;
       if (navLog[navIdx]) navLog[navIdx].y = window.scrollY;
       learnState = { ...learnState, fx }; pushNav('view-learning'); fxSync();
     }
@@ -3431,7 +3440,7 @@
     }
     let fxShown = '';
     function fxSync() {
-      const fx = currentViewId === 'view-learning' && learnState.level === 'detail' ? learnState.fx : null, key = fx ? learnState.theoryId + JSON.stringify(fx) : '';
+      const fx = fxOn() && currentViewId === 'view-learning' && learnState.level === 'detail' ? learnState.fx : null, key = fx ? learnState.theoryId + JSON.stringify(fx) : '';
       if (key === fxShown) return; fxShown = key;
       if (!fx) { if (window.FM) window.FM.overDrop(); if (fxFrom && fxFrom.isConnected) fxFrom.focus({ preventScroll: true }); fxFrom = null; return; }
       const src = fx.t == null ? null : (fxBody() || document).querySelectorAll('.th-fms')[fx.t], t = fxTheory();
@@ -3455,12 +3464,12 @@
       fxPrepare().then((list) => {
         const mine = list.filter((f) => f.th === t.title); const grid = card.querySelector('.grid');
         if (!mine.length || !grid || grid.querySelector('.fm-th-btn')) return;
-        const box = document.createElement('div'); box.className = 'fm-th-btn'; box.style.cssText = 'grid-column:1/-1;display:grid;grid-template-columns:repeat(' + (mine.length > 1 ? 2 : 1) + ',minmax(0,1fr));gap:.5rem';
+        const on = fxOn(), box = document.createElement('div'); box.className = 'fm-th-btn'; box.style.cssText = 'grid-column:1/-1;display:grid;grid-template-columns:repeat(' + (mine.length > 1 ? 2 : 1) + ',minmax(0,1fr));gap:.5rem';
         mine.forEach((f, k) => {   // 이 이론의 수식마다 단추 하나
-          const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog'); if (mine.length % 2 && mine.length > 1 && !k) b.style.gridColumn = '1 / -1';
+          const b = document.createElement('button'); b.type = 'button'; if (on) b.setAttribute('aria-haspopup', 'dialog'); if (mine.length % 2 && mine.length > 1 && !k) b.style.gridColumn = '1 / -1';
           b.className = 'w-full bg-white dark:bg-[#0a1020] border-2 border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-sm py-3 px-2 rounded-xl transition leading-snug';
-          b.innerHTML = '<span class="block text-[11px] font-bold opacity-60">수식</span><span>' + escH(window.LANG === 'en' ? f.en : f.name) + '</span>';
-          b.onclick = () => fxOpenId(f.id, b);
+          b.innerHTML = '<span class="block text-[11px] font-bold opacity-60">' + (on ? '수식' : '수식 암기') + '</span><span>' + escH(window.LANG === 'en' ? f.en : f.name) + '</span>';
+          b.onclick = () => (on ? fxOpenId(f.id, b) : navTo('view-formula', { fm: { p: 'card', id: f.id } }));
           box.appendChild(b);
         });
         grid.appendChild(box);
