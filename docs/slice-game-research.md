@@ -20,3 +20,16 @@
 ## 판단(자료가 아닌 제작 판단)
 - 합성 효과음이 손맛 부족의 가장 큰 원인으로 추정
 - 아무 때나 눌러도 같은 결과라 기다림과 노림이 없음 → 접근 링 + 절단선 타이밍 제안
+
+## 적용 (2026-12-28)
+| 적용한 것 | 근거 |
+|---|---|
+| 도착 원에 맞춰 누르는 PERFECT 판정 | 제작 판단 |
+| 절단선 방향으로 쪼개기 | Beat Saber의 방향 안내에서 착안 |
+| PERFECT 순간의 멈춤·확대 | 타격감 연구(Lin 외) |
+| 벤 자리에 남는 가루 | Fruit Ninja의 흔적 연출에서 착안 |
+| 녹음 효과음 10개 | Kenney Impact Sounds, CC0 1.0 |
+
+효과음 파일: `impact_glass_light_000~002`, `impact_glass_medium_000~002`, `impact_glass_heavy_000·001·004`, `impact_punch_heavy_000`.
+원 배포처는 https://kenney.nl/assets/impact-sounds 이고, 이 작업 환경에서는 접속이 막혀 위 GitHub 사본에서 받음. 라이선스는 사본의 LICENSE 파일(CC0 1.0)로 확인.
+32kHz 모노 WAV로 바꾸고 0.45초 이내로 자름.
