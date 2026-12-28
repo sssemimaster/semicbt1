@@ -3342,7 +3342,7 @@
     function fmLoad() {
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=10'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=11'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
@@ -3363,10 +3363,16 @@
       learnState = { ...l }; if (window.FM) window.FM.render(); return true;
     }
     function fmOpenView() { navTo('view-formula', { fm: { p: 'home' } }); }
+    // 수식 암기 전체 카드: 공개 파일에는 맛보기만 있고, 서버가 이용권을 확인한 뒤에만 전체를 준다
+    async function fmPremium() {
+      const r = await apiJson('/content/formulas' + (window.LANG === 'en' ? '?lang=en' : ''));
+      if (r.status !== 200 || !r.body.body) throw new Error('formulas ' + r.status);
+      return JSON.parse(r.body.body);
+    }
     function fmCtx() {
       return {
         esc: escH, base: ROOT, pos: fmPos, go: fmGo, back: fmBack, drag: sheetDrag,
-        pass: fxOn, buy: () => payOpen(), lock: ico('lock'),
+        pass: fxOn, premium: () => fmPremium(), buy: () => payOpen(), lock: ico('lock'),
         set: (pos) => { learnState = { ...learnState, fm: pos }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; },
         theoryId: (title) => { const t = (typeof allTheories !== 'undefined' ? allTheories : []).find((x) => x.title === title); return t ? t.id : ''; },
         hasInterview: (title) => matchItems(allInterviewData, title).length > 0,
@@ -3377,7 +3383,7 @@
     // ===== 이론 글 위 수식 창: 글을 떠나지 않고 수식 카드(formula.js)를 아래에서 올려 보여 준다 =====
     //  여는 곳: 글 속 '수식으로 보기'(.th-fmb), 수식 카드가 있는 식(.th-fx), 용어 말풍선의 '수식 보기', 글 아래 수식 단추.
     //  지금 열린 창은 learnState.fx = { ids, i, t } 에 담아 방문 기록에 쌓는다(t: 글 속 몇 번째 풀이인지). 그래서 휴대폰의 뒤로가기는 창만 닫는다.
-    //  글 속 식과 카드는 formulas.json 의 tex 와 eq(글에 쓰인 다른 표기)를 견주어 잇는다.
+    //  글 속 식과 카드는 formulas.json 의 tex 와 eq(글에 쓰인 다른 표기, 잠긴 수식은 eq 만)를 견주어 잇는다.
     //  이용권이 있는 계정에만 보인다. 없으면 풀이는 글 안에서 펼치고, 글 아래 단추는 수식 암기 화면으로 간다(맛보기 data.free 밖은 잠김).
     let fmIndex = null, fxList = null, fxFree = [], fxMap = null, fxFrom = null, fxLeaving = false;
     const fxNorm = (x) => String(x).replace(/\\[dt]frac/g, '\\frac').replace(/\\(?:left|right|cdot)(?![A-Za-z])|\\[,;:!]/g, '').replace(/\\(?:mathrm|text)\{([^{}]*)\}/g, '$1').replace(/\s+/g, '')
@@ -3394,7 +3400,7 @@
     function fxPrepare() {
       if (!fmIndex) fmIndex = fetch(ROOT + 'data/formulas.json').then((r) => (r.ok ? r.json() : null)).then((j) => {
         fxList = (j && j.formulas) || []; fxFree = (j && j.free) || []; fxMap = new Map();
-        fxList.forEach((f) => [f.tex.replace(/\[\[(p\d)\]\]/g, (m, k) => (f.pieces.find((p) => p.k === k) || {}).tex || ''), ...(f.eq || [])].forEach((x) => fxMap.set(fxNorm(x), f.id)));
+        fxList.forEach((f) => [...(f.tex ? [f.tex.replace(/\[\[(p\d)\]\]/g, (m, k) => (f.pieces.find((p) => p.k === k) || {}).tex || '')] : []), ...(f.eq || [])].forEach((x) => fxMap.set(fxNorm(x), f.id)));
         fxLink(); return fxList;
       }).catch(() => { fmIndex = null; return []; });
       return fmIndex;
