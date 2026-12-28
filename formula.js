@@ -2,6 +2,7 @@
    - 화면(#view-formula)을 처음 열 때만 site.js 가 불러온다. 데이터는 data/formulas.json.
    - 수식은 KaTeX 로 그리고, 조각마다 \htmlClass 로 색을 입힌다. 같은 조각을 빈칸으로 가려 연습한다.
    - 카드의 세부 내용은 단어장처럼 아래에서 올라오는 창으로 연다. 열린 창은 learnState.fm.sheet 에 담겨 뒤로가기로 닫힌다.
+   - 이론 글에서는 화면을 옮기지 않고 FM.over() 로 같은 카드를 글 위에 띄운다(#fxOv). 여닫는 일과 방문 기록은 site.js 의 fx* 가 맡는다.
    - 학습 기록은 localStorage 'semiCbtFormula': { c: { 수식id: {b 칸, d 다음 복습일, l 마지막, m 외움, x: {유형: [맞힘, 전체]}} }, days: { 날짜: 푼 수 } } */
 (function () {
   'use strict';
@@ -34,8 +35,8 @@
   // ---------- 도우미 ----------
   const A = (s) => ctx.esc(String(s == null ? '' : s));
   // 본문 속 'V_th', 'C_ox' 같은 아래첨자 표기는 보기 좋게 바꾼다(식 자체는 KaTeX 가 그린다)
-  const E = (s) => A(s).replace(/([A-Za-z\u0370-\u03ff])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>');
-  const F = () => data.formulas;
+  const E = (s) => A(s).replace(/([A-Za-z\u0370-\u03ff])_([A-Za-z0-9]+?)(?=[A-Za-z]_|[^A-Za-z0-9]|$)/g, '$1<sub>$2</sub>');
+  const F = () => (data ? data.formulas : []);
   const byId = (id) => F().find((f) => f.id === id);
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -55,6 +56,7 @@
   // 큰 수식이 판보다 넓으면 잘리지 않을 만큼만 줄인다
   function fit(el) {
     const box = el.closest('.fm-big'); if (!box) return;
+    el.style.fontSize = '';
     const cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), k = el.querySelector('.katex'); if (!k || room <= 0) return;
     const w = Math.max(k.getBoundingClientRect().width, k.scrollWidth); if (w > room) el.style.fontSize = Math.max(.6, room / w * .97).toFixed(3) + 'em';
   }
@@ -64,6 +66,8 @@
         if (el.dataset.done === el.dataset.tex) return;
         tex(el, el.dataset.tex, el.dataset.disp === '1'); el.dataset.done = el.dataset.tex; fit(el);
       });
+      // 수식 글꼴이 늦게 오면 너비가 달라지므로 그때 다시 맞춘다
+      if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => (scope || root).querySelectorAll('.fm-big [data-tex]').forEach(fit));
     });
   }
   const T = (s, disp) => '<span class="fm-tex" data-tex="' + A(s) + '"' + (disp ? ' data-disp="1"' : '') + '></span>';
@@ -76,11 +80,12 @@
 
   // ---------- 스타일 ----------
   const CSS = `
-#fmRoot{--fm-ink:#14181f;--fm-sub:#525c6b;--fm-mute:#7b8594;--fm-line:#e6e8ec;--fm-card:#fff;--fm-soft:#f5f6f8;--fm-acc:#4f46e5;--fm-accbg:#eef1fd;--fm-onacc:#fff;--fm-ok:#2f7a55;--fm-okbg:#eef6f1;--fm-no:#b4443f;--fm-nobg:#fbefee;--fm-c1:#3b6ea5;--fm-c2:#b0651f;--fm-c3:#4d7c5a;--fm-c4:#7a5a8c;color:var(--fm-ink);max-width:560px;margin:0 auto;width:100%;padding-bottom:6rem;word-break:keep-all}
-html.dark #fmRoot{--fm-ink:#e8eaee;--fm-sub:#a3acb9;--fm-mute:#8390a2;--fm-line:#262d38;--fm-card:#151b24;--fm-soft:#1a212c;--fm-acc:#67e8f9;--fm-accbg:#16293a;--fm-onacc:#10151d;--fm-ok:#6cc29a;--fm-okbg:#14261e;--fm-no:#e58b86;--fm-nobg:#2a1a1b;--fm-c1:#7fa8d6;--fm-c2:#d9a066;--fm-c3:#86b896;--fm-c4:#b99ac9}
-#fmRoot *{box-sizing:border-box}
-#fmRoot button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#fmRoot sub{font-size:.75em;line-height:0}
+#fmRoot,.fm-host{--fm-ink:#14181f;--fm-sub:#525c6b;--fm-mute:#7b8594;--fm-line:#e6e8ec;--fm-card:#fff;--fm-soft:#f5f6f8;--fm-acc:#4f46e5;--fm-accbg:#eef1fd;--fm-onacc:#fff;--fm-ok:#2f7a55;--fm-okbg:#eef6f1;--fm-no:#b4443f;--fm-nobg:#fbefee;--fm-c1:#3b6ea5;--fm-c2:#b0651f;--fm-c3:#4d7c5a;--fm-c4:#7a5a8c;color:var(--fm-ink);word-break:keep-all}
+#fmRoot{max-width:560px;margin:0 auto;width:100%;padding-bottom:6rem}
+html.dark #fmRoot,html.dark .fm-host{--fm-ink:#e8eaee;--fm-sub:#a3acb9;--fm-mute:#8390a2;--fm-line:#262d38;--fm-card:#151b24;--fm-soft:#1a212c;--fm-acc:#67e8f9;--fm-accbg:#16293a;--fm-onacc:#10151d;--fm-ok:#6cc29a;--fm-okbg:#14261e;--fm-no:#e58b86;--fm-nobg:#2a1a1b;--fm-c1:#7fa8d6;--fm-c2:#d9a066;--fm-c3:#86b896;--fm-c4:#b99ac9}
+#fmRoot *,.fm-host *{box-sizing:border-box}
+#fmRoot button,.fm-host button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fmRoot sub,.fm-host sub{font-size:.75em;line-height:0}
 .fm-h{display:flex;align-items:flex-end;justify-content:space-between;gap:.6rem;margin:.1rem 0 1.1rem}
 .fm-h h2{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:0}
 .fm-eb{font-size:.74rem;font-weight:600;color:var(--fm-mute);margin:0 0 .2rem;letter-spacing:.01em}
@@ -147,7 +152,7 @@ html.dark .fm-tile{background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1px 
 .fm-btn.line{background:var(--fm-card);border:1px solid var(--fm-line);color:var(--fm-ink)}
 .fm-btn.full{flex:1}.fm-btn:disabled{opacity:.4}
 /* 어두운 화면: 넓은 버튼이 눈부시지 않게 가라앉은 색 */
-html.dark #fmRoot .fm-btn:not(.line){background:#173444;color:#b5ecf7;box-shadow:inset 0 0 0 1px #2b5366}
+html.dark :is(#fmRoot,.fm-host) .fm-btn:not(.line){background:#173444;color:#b5ecf7;box-shadow:inset 0 0 0 1px #2b5366}
 .fm-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--fm-card) 65%,transparent);display:flex;gap:.5rem;justify-content:center}
 .fm-dock>*{max-width:520px}
 body:not([data-view="view-formula"]) .fm-dock{display:none}
@@ -195,7 +200,19 @@ body:not([data-view="view-formula"]) .fm-dock{display:none}
 .fm-pb{overflow-y:auto;overscroll-behavior:contain;padding:.3rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom))}
 .fm-pb h3{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;margin:.2rem 0 1rem}.fm-pb h3 span{font-size:.78rem;font-weight:500;color:var(--fm-mute);margin-left:.5rem}
 body.fm-lock{overflow:hidden}
-@media (min-width:768px){.fm-ov{align-items:center;padding:1.5rem}.fm-pn{border-radius:1.3rem;transform:translateY(1.5rem);max-height:80vh}.fm-gr>i{visibility:hidden}}
+/* 이론 글 위에 뜨는 수식 창 */
+.fx-hd{position:relative;flex:none;padding:.95rem 0 .55rem;touch-action:none}.fx-hd>i{position:absolute;left:50%;top:.45rem;width:2.4rem;height:4px;margin-left:-1.2rem;border-radius:2px;background:var(--fm-line)}.fx-hd .fm-x{top:.85rem}
+.fx-hd h3,.fm-host .fm-pb h3{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.4;margin:.2rem 0 .35rem}.fx-hd h3{padding:.15rem 3.4rem 0 1.25rem;margin:0}.fx-hd h3 span{font-size:.78rem;font-weight:500;color:var(--fm-mute);margin-left:.5rem}.fm-host .fm-big{padding:.55rem .6rem;min-height:0}.fm-host .fm-hook{font-size:.88rem;line-height:1.65;margin:0 0 .85rem}
+.fx-sw{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin:.15rem 3.2rem 0 0;padding:0 .6rem 0 1.25rem}.fx-sw::-webkit-scrollbar{display:none}
+.fx-sw .fm-chip{flex:none;font-weight:600;color:var(--fm-sub)}.fx-sw .fm-chip[aria-selected=true]{background:var(--fm-accbg);border-color:transparent;color:var(--fm-acc)}
+.fx-tabs{position:sticky;top:-1px;z-index:2;display:flex;gap:1.15rem;overflow-x:auto;scrollbar-width:none;margin:.9rem -1.25rem 1rem;padding:0 1.25rem;background:var(--fm-card);border-bottom:1px solid var(--fm-line)}.fx-tabs::-webkit-scrollbar{display:none}
+.fx-tabs button{flex:none;border:0;background:none;padding:.7rem 0 .6rem;font-size:.88rem;font-weight:600;color:var(--fm-mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.fx-tabs button[aria-selected=true]{color:var(--fm-ink);border-color:var(--fm-acc)}
+.fx-note{display:grid;gap:.65rem;font-size:.9rem;line-height:1.75;color:var(--fm-sub)}.fx-note p{margin:0;min-width:0}
+.fx-note .katex{color:var(--fm-ink)}.fx-note .eq{overflow-x:auto;overflow-y:hidden;padding:.7rem .85rem;border-radius:.8rem;background:var(--fm-soft)}.fx-note .eq .katex{font-size:1.12em}
+.fx-end{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--fm-line);display:grid;gap:.8rem}.fx-end .fm-sec4{margin:0 0 .45rem}.fx-end .fm-btn{width:100%;font-size:.9rem;padding:.75rem 1rem}
+.fm-host :is(button,summary):focus-visible{outline:2px solid var(--fm-acc);outline-offset:2px}
+@media (min-width:768px){.fx-tabs{gap:1.35rem}.fx-hd>i{visibility:hidden}.fm-ov{align-items:center;padding:1.5rem}.fm-pn{border-radius:1.3rem;transform:translateY(1.5rem);max-height:80vh}.fm-gr>i{visibility:hidden}}
 .fm-hint{display:none}
 @media (min-width:1024px){
 #fmRoot{max-width:64rem;padding-bottom:2rem}#fmRoot[data-pg=study]{max-width:42rem}#fmRoot[data-pg=iv]{max-width:48rem}
@@ -304,6 +321,66 @@ body.fm-lock{overflow:hidden}
     const ov = document.getElementById('fmOv'); if (!ov) return;
     if (quick) { ov.remove(); document.body.classList.remove('fm-lock'); return; }
     ov.removeAttribute('id'); ov.classList.remove('on'); document.body.classList.remove('fm-lock'); setTimeout(() => ov.remove(), 260);
+  }
+  // ---------- 이론 글 위에 뜨는 수식 창 ----------
+  // o: { ids: 보여 줄 수식들, i: 처음 고른 것, note: 글에 적힌 식 풀이(HTML), title: 풀이만 있을 때의 제목, sub: 글 제목, close, practice(id) }
+  let X = null;
+  function overDraw() {
+    const ov = document.getElementById('fxOv'); if (!ov || !X) return;
+    const f = byId(X.ids[X.i]), pb = ov.querySelector('.fm-pb'), hd = ov.querySelector('.fx-hd>div');
+    const note = X.note ? '<div class="fx-note">' + X.note + '</div>' : '';
+    if (!f) { hd.innerHTML = '<h3>' + A(X.title) + '<span>' + A(X.sub) + '</span></h3>'; pb.innerHTML = note; return X.math(pb); }
+    const tabs = Object.assign(note ? { note: '본문 설명' } : {}, SHEETS); if (!tabs[X.tab]) X.tab = Object.keys(tabs)[0];
+    const rel = related(f).filter((r) => X.ids.indexOf(r.id) < 0);
+    const name = '<h3>' + E(f.name) + (window.LANG === 'en' || f.en.toLowerCase() === f.name.toLowerCase() ? '' : '<span>' + E(f.en) + '</span>') + '</h3>', many = X.ids.length > 1;
+    hd.innerHTML = many ? '<div class="fx-sw" role="tablist">' + X.ids.map((id, i) => '<button class="fm-chip" role="tab" data-x="pick" data-i="' + i + '" aria-selected="' + (i === X.i) + '">' + E(byId(id).name) + '</button>').join('') + '</div>' : name;
+    pb.innerHTML = (many ? name : '') + '<p class="fm-hook">' + E(f.hook) + '</p>'
+      + '<div class="fm-big fm-plate">' + T(build(f), 1) + '</div><div class="fm-leg">'
+      + f.pieces.map((pc) => '<button class="fm-lg sw' + pc.k.slice(1) + '" data-x="piece" data-k="' + pc.k + '"><span class="fm-lt">' + T(pc.tex) + '</span><span class="fm-ld">' + E(pc.role) + '</span></button>').join('') + '</div>'
+      + '<div class="fx-tabs" role="tablist">' + Object.keys(tabs).map((k) => '<button role="tab" data-x="tab" data-k="' + k + '" aria-selected="' + (k === X.tab) + '">' + tabs[k] + '</button>').join('') + '</div>'
+      + '<div class="fx-tab">' + (X.tab === 'note' ? note : sheetBody(f, X.tab)) + '</div>'
+      + '<div class="fx-end">' + (rel.length ? '<div><div class="fm-sec4">관련 수식</div><div class="fm-chips">' + rel.map((r) => '<button class="fm-chip" data-x="rel" data-id="' + r.id + '">' + E(r.name) + '</button>').join('') + '</div></div>' : '')
+      + '<button class="fm-btn line" data-x="practice">이 수식 연습</button></div>';
+    paint(pb); X.math(pb);
+    const on = hd.querySelector('.fx-sw [aria-selected=true]'); if (on) on.parentNode.scrollLeft = on.offsetLeft - 20;
+  }
+  function overClick(e) {
+    const ov = e.currentTarget; if (e.target === ov) return X && X.close();
+    const b = e.target.closest('[data-x]'); if (!b || !X) return;
+    const a = b.dataset.x, pb = ov.querySelector('.fm-pb');
+    if (a === 'close') X.close();
+    else if (a === 'practice') X.practice(X.ids[X.i]);
+    else if (a === 'pick' || a === 'rel') {   // 관련 수식도 창을 닫지 않고 그 자리에서 바꿔 보여 준다
+      if (a === 'rel') { X.ids = X.ids.concat(b.dataset.id); X.i = X.ids.length - 1; X.tab = 'vars'; } else X.i = +b.dataset.i;
+      overDraw(); pb.scrollTop = 0;
+    } else if (a === 'tab') {
+      const box = pb.querySelector('.fx-tab'), bar = b.parentNode; X.tab = b.dataset.k;
+      bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', x === b));
+      box.style.minHeight = box.offsetHeight + 'px';   // 짧은 내용으로 바꿔도 창이 줄었다 늘었다 하지 않게
+      box.innerHTML = X.tab === 'note' ? '<div class="fx-note">' + X.note + '</div>' : sheetBody(byId(X.ids[X.i]), X.tab); paint(box); X.math(box);
+      bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+      const low = box.getBoundingClientRect().bottom - pb.getBoundingClientRect().bottom;
+      if (low > 0) pb.scrollBy({ top: Math.min(low + 16, bar.getBoundingClientRect().top - pb.getBoundingClientRect().top), behavior: 'smooth' });
+    } else if (a === 'piece') {
+      const big = pb.querySelector('.fm-big'), on = !b.classList.contains('on');
+      pb.querySelectorAll('.fm-lg.on').forEach((x) => x.classList.remove('on'));
+      big.classList.toggle('fm-dim', on); big.querySelectorAll('.fm-p').forEach((x) => x.classList.toggle('hl', on && x.classList.contains(b.dataset.k)));
+      if (on) b.classList.add('on');
+    }
+  }
+  function over(o) {
+    overDrop(true); X = Object.assign({ i: 0, tab: '' }, o, { ids: o.ids.filter(byId) }); X.i = Math.max(0, X.ids.indexOf(o.ids[o.i || 0]));
+    const ov = document.createElement('div'); ov.className = 'fm-ov fm-host'; ov.id = 'fxOv';
+    ov.innerHTML = '<div class="fm-pn" role="dialog" aria-modal="true" aria-label="수식"><div class="fx-hd"><i></i><div></div><button class="fm-x" data-x="close" aria-label="닫기">✕</button></div><div class="fm-pb"></div></div>';
+    document.body.appendChild(ov); document.body.classList.add('fm-lock');
+    ov.addEventListener('click', overClick); ctx.drag(ov, '.fm-pn', () => { if (X) X.close(); });
+    overDraw(); ov.querySelector('.fm-x').focus({ preventScroll: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('on')));
+  }
+  function overDrop(quick) {
+    X = null; const ov = document.getElementById('fxOv'); if (!ov) return;
+    document.body.classList.remove('fm-lock'); if (quick) return ov.remove();
+    ov.removeAttribute('id'); ov.classList.remove('on'); setTimeout(() => ov.remove(), 260);
   }
   // ---------- 화면: 한 장 요약 · 면접 ----------
   function sheetPage() {
@@ -521,6 +598,12 @@ body.fm-lock{overflow:hidden}
       if (!data) root.innerHTML = '<div class="fm-card" style="text-align:center;color:var(--fm-sub)">불러오는 중</div>';
       fetchData().then(() => { if (root.isConnected) render(); }).catch(() => { root.innerHTML = '<div class="fm-card" style="text-align:center;color:var(--fm-sub)">수식을 불러오지 못했습니다. 연결을 확인한 뒤 다시 열어 주세요.</div>'; });
     },
+    // 이론 글 위에 수식 창을 띄운다. 풀이만 있는 식은 수식 자료를 받지 않아도 열린다
+    over(o, c) {
+      ctx = ctx || c; injectCss(); S = S || load();
+      return (data || !o.ids.length ? Promise.resolve() : fetchData()).catch((e) => { if (!o.note) throw e; }).then(() => { if (o.live()) over(o); });
+    },
+    overDrop,
     render() { if (data && root) render(); },
     stats() { return data && S ? counts() : null; }
   };

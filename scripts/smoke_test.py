@@ -88,6 +88,25 @@ async def check(browser, base, lang, width, dark):
     ids = await pg.evaluate("allTheories.map(t=>t.id)")
     for i in ids:
         await look(f"이론 {i}", f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})", 150)
+    # 글 위에 뜨는 수식 창: 글마다 열리고, 식이 제대로 그려지고, 뒤로가기로 창만 닫혀야 한다
+    errs.clear()
+    sheets = 0
+    for i in ids:
+        await pg.evaluate(f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})")
+        await pg.wait_for_timeout(120)
+        for k in range(await pg.evaluate("document.querySelectorAll('.th-fmb, .th-fx, .fm-th-btn button').length")):
+            await pg.evaluate(f"document.querySelectorAll('.th-fmb, .th-fx, .fm-th-btn button')[{k}].click()")
+            await pg.wait_for_timeout(150)
+            r = await pg.evaluate("(()=>{const o=document.querySelector('#fxOv .fm-pb');return o?[o.querySelectorAll('.katex').length,o.querySelectorAll('.katex-error').length,/\\$|@@MATH/.test(o.innerText),o.scrollWidth-o.clientWidth]:null})()")
+            if not r or not r[0] or r[1] or r[2] or r[3] > 1:
+                fails.append(f"[{tag}] 이론 {i}: 수식 창 {k + 1}번째 이상 {r}")
+            await pg.evaluate("history.back()")
+            await pg.wait_for_timeout(100)
+            if await pg.evaluate("!!document.getElementById('fxOv') || learnState.theoryId !== " + json.dumps(i)):
+                fails.append(f"[{tag}] 이론 {i}: 뒤로가기로 수식 창만 닫히지 않음")
+            sheets += 1
+    fails.extend(f"[{tag}] 수식 창: {x}" for x in errs)
+    print(f"{tag}: 수식 창 {sheets}개 확인")
     if lang == "en":   # 영어 화면에 번역이 빠져 한국어가 그대로 보이는 글
         miss = await pg.evaluate("[...(window.__i18nMiss||[])]")
         print(f"{tag}: 번역이 없는 글 {len(miss)}개", miss[:15])

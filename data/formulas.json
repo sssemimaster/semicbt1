@@ -55,6 +55,10 @@
     "ni"
    ],
    "tex": "[[p1]]=[[p2]]",
+   "eq": [
+    "np=n_i^2",
+    "p=n_i^2/n"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -527,6 +531,9 @@
     "rho"
    ],
    "tex": "\\mu=\\dfrac{[[p1]]\\,[[p2]]}{[[p3]]}",
+   "eq": [
+    "\\mu=q\\tau/m^*"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -646,6 +653,9 @@
     "rs"
    ],
    "tex": "\\rho=\\dfrac{1}{[[p1]]\\,([[p2]]+[[p3]])}",
+   "eq": [
+    "\\sigma=q(n\\mu_n+p\\mu_p)"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -763,6 +773,9 @@
     "einstein"
    ],
    "tex": "J_{diff}=[[p1]]\\,[[p2]]\\,[[p3]]",
+   "eq": [
+    "J_{n,diff}=qD_n\\dfrac{dn}{dx}"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -876,6 +889,9 @@
     "np-ni2"
    ],
    "tex": "\\dfrac{[[p1]]}{[[p2]]}=[[p3]]",
+   "eq": [
+    "\\dfrac{D_n}{\\mu_n}=\\dfrac{D_p}{\\mu_p}=\\dfrac{kT}{q}"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -1355,6 +1371,9 @@
     "idsat"
    ],
    "tex": "C_{ox}=\\dfrac{[[p1]]\\,[[p2]]}{[[p3]]}",
+   "eq": [
+    "C_{ox}=\\frac{\\varepsilon_{ox}}{t_{ox}}"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -1996,6 +2015,9 @@
     "gm"
    ],
    "tex": "I_D=[[p1]]\\left(1+[[p2]]\\,[[p3]]\\right)",
+   "eq": [
+    "I_D\\approx I_{D,sat}(1+\\lambda V_{DS})"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -2233,6 +2255,11 @@
     "dibl"
    ],
    "tex": "SS=\\left(1+[[p1]]\\right)[[p2]]\\ln 10",
+   "eq": [
+    "SS=\\dfrac{dV_{GS}}{d(\\log_{10}I_D)}=m\\dfrac{kT}{q}\\ln 10",
+    "m=1+\\dfrac{C_d}{C_{ox}}",
+    "m=1+C_d/C_{ox}"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -2468,6 +2495,9 @@
     "cox"
    ],
    "tex": "\\Delta V=[[p1]]\\cdot\\dfrac{[[p2]]}{[[p3]]}",
+   "eq": [
+    "V_{BL}=\\dfrac{C_S V_{DD}+C_{BL}V_{DD}/2}{C_S+C_{BL}}"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -2952,6 +2982,9 @@
     "dof"
    ],
    "tex": "R=[[p1]]\\,\\dfrac{[[p2]]}{[[p3]]}",
+   "eq": [
+    "R=k_1\\lambda/NA"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -3073,6 +3106,9 @@
     "rayleigh"
    ],
    "tex": "DOF=[[p1]]\\,\\dfrac{[[p2]]}{[[p3]]}",
+   "eq": [
+    "DOF=k_2\\lambda/NA^2"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -3200,6 +3236,10 @@
     "sc"
    ],
    "tex": "S=\\dfrac{[[p1]]}{[[p2]]}",
+   "eq": [
+    "S=R_{대상}/R_{지킬 막}",
+    "S=R_{\\text{target}}/R_{\\text{protected}}"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -3304,6 +3344,9 @@
     "rs"
    ],
    "tex": "N_p=\\dfrac{[[p1]]}{[[p2]]\\,[[p3]]}",
+   "eq": [
+    "N(x)=\\dfrac{Q}{\\sqrt{2\\pi}\\Delta R_p}\\exp\\left[-\\dfrac{(x-R_p)^2}{2\\Delta R_p^{2}}\\right]"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -3531,6 +3574,9 @@
     "af"
    ],
    "tex": "k=[[p1]]\\,\\exp\\!\\left(-\\dfrac{[[p2]]}{[[p3]]}\\right)",
+   "eq": [
+    "R=R_0e^{-E_a/kT}"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -3866,6 +3912,9 @@
     "sel"
    ],
    "tex": "RR=[[p1]]\\,[[p2]]\\,[[p3]]",
+   "eq": [
+    "R=k \\cdot P \\cdot V \\cdot C"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -4097,6 +4146,9 @@
     "pdyn"
    ],
    "tex": "\\tau\\propto[[p1]]\\,[[p2]]\\,[[p3]]",
+   "eq": [
+    "\\tau\\propto R\\times C"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -4349,6 +4401,10 @@
     "af"
    ],
    "tex": "T_J=[[p1]]+[[p2]]\\,[[p3]]",
+   "eq": [
+    "R_{\\text{th}}=\\frac{\\Delta T}{P}",
+    "R_{th}=\\Delta T/P"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -4472,6 +4528,9 @@
     "arr"
    ],
    "tex": "AF=\\exp\\!\\left[\\dfrac{[[p1]]}{[[p2]]}\\left([[p3]]-[[p4]]\\right)\\right]",
+   "eq": [
+    "AF=\\exp\\left[\\dfrac{E_a}{k}\\left(\\dfrac{1}{T_1}-\\dfrac{1}{T_2}\\right)\\right]"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -4594,6 +4653,9 @@
     "dpw"
    ],
    "tex": "Y=e^{-[[p1]]\\,[[p2]]}",
+   "eq": [
+    "Y=e^{-AD}"
+   ],
    "pieces": [
     {
      "k": "p1",
@@ -5149,6 +5211,10 @@
     "rc"
    ],
    "tex": "BW=\\dfrac{[[p1]]\\times[[p2]]}{[[p3]]}",
+   "eq": [
+    "=\\dfrac{\\text{입출력 폭(비트)}\\times\\text{핀당 속도(Gbps)}}{8}",
+    "=\\dfrac{\\text{I/O width (bits)}\\times\\text{speed per pin (Gbps)}}{8}"
+   ],
    "pieces": [
     {
      "k": "p1",
