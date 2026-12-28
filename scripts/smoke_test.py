@@ -1,0 +1,102 @@
+"""모든 화면을 실제 브라우저로 한 번씩 열어 보고, 오류나 빈 화면이 있으면 실패한다. (배포 전 점검용, AI 호출 없음)
+
+사이트 밖 주소는 모두 막고 연다. 외부 서비스가 멈춰도 글과 문제는 열려야 하기 때문이다.
+사용법(저장소 맨 위에서):  pip install playwright && playwright install chromium && python scripts/smoke_test.py
+"""
+import asyncio
+import functools
+import http.server
+import json
+import sys
+import threading
+
+from playwright.async_api import async_playwright
+
+VIEWS = {
+    "홈": "navTo('view-lobby')", "이론 첫 화면": "navTo('view-learning',{level:'home'})", "학습 단원": "navTo('view-learning',{level:'courses'})",
+    "기본 이론": "navTo('view-learning',{level:'basic'})", "단어장": "glOpenView()", "수식 암기": "fmOpenView()", "직무 지도": "navTo('view-careers')",
+    "로드맵": "navTo('view-roadmap')", "직무 체험": "navTo('view-experience')", "장비 체험": "navTo('view-equip')", "현장 직무 체험": "navTo('view-jx-field')",
+    "분석·품질 직무 체험": "navTo('view-jx-quality')", "설계 직무 체험": "navTo('view-jx-design')", "문제 설정": "openSetup('quiz')", "면접 설정": "openSetup('interview')",
+    "오답 노트": "navTo('view-note')", "학습 통계": "navTo('view-subjects')", "라운지": "navTo('view-board')", "미니게임": "navTo('view-game')", "더보기": "navTo('view-menu')",
+    "학습 코스": "ptOpen()", "웨이퍼의 여정": "navTo('view-flow')", "검색": "navTo('view-search')", "사이트 가이드": "guideOpen()", "이용권": "payOpen()",
+}
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+async def check(browser, base, lang, width, dark):
+    tag = f"{lang} {width}px {'다크' if dark else '라이트'}"
+    ctx = await browser.new_context(viewport={"width": width, "height": 844}, service_workers="block", reduced_motion="reduce", color_scheme="dark" if dark else "light")
+    await ctx.add_init_script("try{localStorage.setItem('semiCbtOnboardUntil',String(Date.now()+9e9))}catch(e){}")
+    pg = await ctx.new_page()
+    errs, fails = [], []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+    pg.on("response", lambda r: errs.append(f"{r.status} {r.url}") if r.status >= 400 and r.url.startswith(base) else None)
+
+    async def route(r):
+        u = r.request.url
+        if u.startswith((base, "data:", "blob:")):
+            await r.continue_()
+        else:
+            await r.abort()
+    await pg.route("**/*", route)
+    await pg.goto(f"{base}/index.html?lang={lang}")
+    for _ in range(100):   # 사이트 보안 정책(CSP) 때문에 wait_for_function 대신 직접 기다린다
+        if await pg.evaluate("typeof allTheories !== 'undefined' && allTheories.length > 0"):
+            break
+        await pg.wait_for_timeout(200)
+    else:
+        return [f"[{tag}] 자료를 불러오지 못함"]
+
+    async def look(name, js, need=40):
+        errs.clear()
+        try:
+            await pg.evaluate(js)
+            await pg.wait_for_timeout(250)
+            n = await pg.evaluate("(()=>{const v=[...document.querySelectorAll('[id^=\"view-\"]:not(.hidden)')];return v.reduce((a,e)=>a+e.innerText.trim().length,0)})()")
+            if n < need:
+                fails.append(f"[{tag}] {name}: 화면이 비어 있음 (글자 {n}개)")
+            over = await pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
+            if over > 1:
+                fails.append(f"[{tag}] {name}: 가로로 {over}px 넘침")
+        except Exception as e:
+            fails.append(f"[{tag}] {name}: {str(e).splitlines()[0][:200]}")
+        fails.extend(f"[{tag}] {name}: {x}" for x in errs)
+
+    for name, js in VIEWS.items():
+        await look(name, js)
+        await pg.evaluate("try{payClose()}catch(e){}")
+    folders = await pg.evaluate("[...new Set(allTheories.map(t=>JSON.stringify([t.category,t.subject])))].map(JSON.parse)")
+    for c, s in folders:
+        await look(f"폴더 {c} / {s}", f"navTo('view-learning',{{level:'category',category:{json.dumps(c)}}})")
+        await look(f"폴더 {c} / {s}", f"navTo('view-learning',{{level:'subject',category:{json.dumps(c)},subject:{json.dumps(s)}}})")
+    ids = await pg.evaluate("allTheories.map(t=>t.id)")
+    for i in ids:
+        await look(f"이론 {i}", f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})", 150)
+    await ctx.close()
+    print(f"{tag}: 화면 {len(VIEWS)}개, 폴더 {len(folders)}개, 이론 {len(ids)}편 확인")
+    return fails
+
+
+async def main():
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory="."))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}"
+    fails = []
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for args in [("ko", 390, False), ("ko", 1280, True), ("en", 390, True)]:
+            fails += await check(b, base, *args)
+        await b.close()
+    srv.shutdown()
+    for f in fails:
+        print("실패", f)
+    print("모두 통과" if not fails else f"실패 {len(fails)}건")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(asyncio.run(main()))
