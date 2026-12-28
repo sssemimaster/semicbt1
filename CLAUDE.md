@@ -8,6 +8,8 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `python scripts/graphify_sync.py` (not bare `graphify update .`) to keep the graph current (AST-only, no API cost). It first mirrors the inline `<script>` of root *.html into `.graphify-src/*.inline.js`; graph nodes with `src=.graphify-src/index.inline.js loc=L123` are `index.html:123` (line numbers are identical), so Read/Edit index.html at that line.
 - The app's main script lives in `site.js` (it was split out of index.html so each page stays well under 1 MB for crawlers/AI readers such as Glean). Graph nodes in `site.js` are read/edited there directly. Keep index.html small: do not put large scripts or data back inline; Tailwind scans `site.js` too (see `tailwind_config.js` and `build_pages.yml`).
+- Diagram code is not in `site.js`: basic-theory figures and shared helpers live in `figs.js`, equipment/job/practice figures in `figs-adv.js`. `figLoad()` in `site.js` fetches them only when an article needs one. Their English strings are in `i18n/en-figs.js` and `i18n/en-figs-adv.js`. Whenever any of these four files changes, raise `FIG_V` in `site.js`, or returning visitors keep the old copy.
+- Before pushing, run `python scripts/smoke_test.py` (opens every screen and article with outside hosts blocked). `.github/workflows/check_site.yml` runs the same check.
 - graphify-out/ and .graphify-src/ are git-ignored on purpose: the graph is local to this PC and is not committed. Rebuild it locally with the sync script above; do not add these folders to git.
 
 ## 업데이트 내역
