@@ -1,0 +1,7 @@
+{
+  "root": true,
+  "env": { "browser": true, "es2022": true, "serviceworker": true },
+  "parserOptions": { "ecmaVersion": 2022, "sourceType": "script" },
+  "globals": { "marked": "readonly", "DOMPurify": "readonly", "renderMathInElement": "readonly", "katex": "readonly", "THREE": "readonly", "AUTHNICE": "readonly", "T": "readonly", "JX": "readonly" },
+  "rules": { "no-undef": "error", "no-dupe-keys": "error", "no-const-assign": "error", "no-func-assign": "error", "no-dupe-else-if": "error", "no-unreachable": "error", "no-unsafe-finally": "error" }
+}

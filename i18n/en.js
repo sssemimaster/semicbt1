@@ -4102,6 +4102,7 @@ window.I18N_EN = {
 "장비를 직접 조작해 봐요": "Run the tools yourself",
 "장비 사용 · 레시피 설정 · 트러블슈팅 · 현장 직무 · 설계 직무. 장비 체험에 들어가기 전에 읽는 현장 가이드예요.": "Equipment use · recipe setup · troubleshooting · field work · design work. A field guide to read before you step into the equipment lab.",
 "사업자 정보": "Business information",
+"사업자정보 확인": "Business registration check (KFTC)",
 "공정 장비 체험": "Process Equipment Lab",
 "장비를 직접 조작해 레시피를 정하고, 결과가 어떻게 달라지는지 확인해 보세요.": "Operate the tools, set the recipe and see how the result changes.",
 "노광 장비 2D 화면": "Lithography scanner 2D view",

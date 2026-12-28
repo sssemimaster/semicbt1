@@ -485,6 +485,7 @@
         const it = (k, v) => v ? `<span class="inline-block mr-3"><span>${k}</span> <span data-noi18n>${escH(v)}</span></span>` : '';
         const bb = document.getElementById('bizBox'); if (bb && matchMedia('(min-width:768px)').matches) bb.open = true;
         box.innerHTML = it('상호', B.name) + it('대표', B.rep) + it('사업자등록번호', B.regNo) + it('통신판매업 신고', B.mailOrderNo) + it('주소', B.address) + it('전화', B.tel) + it('문의', B.email) + it('호스팅', B.host);
+        const fl = document.getElementById('ftcFooterLink'); if (fl && B.regNo) { fl.href = 'https://www.ftc.go.kr/bizCommPop.do?wrkr_no=' + B.regNo.replace(/\D/g, ''); fl.parentElement.hidden = false; }   // 공정위 사업자정보 공개페이지(전자상거래법 시행규칙 제7조 제2항)
       };
       document.head.appendChild(sc);
     }
@@ -1217,7 +1218,7 @@
             const g = byLab[k];
             if (!g) return `<div class="adv-it soon" aria-disabled="true"><span class="adv-mo" aria-hidden="true">${mo}</span><span class="adv-tx"><b>${nm}</b><em>가이드 준비 중</em></span></div>`;
             const mins = g.mins || Math.max(1, Math.round(String(g.content).length / MIN_CH));
-            return `<button type="button" class="adv-it" onclick="navTo('view-learning',{level:'detail',theoryId:'${g.id}'})"><span class="adv-mo" aria-hidden="true">${mo}</span><span class="adv-tx"><b>${escH(g.title)}${g.premium ? pmLk(g.id) : ''}</b><em>약 ${mins}분 읽기</em></span>${g.premium ? tkMeta(PRICE_HINT.theory, true, 3) : ''}<span class="adv-go" aria-hidden="true">→</span></button>`;
+            return `<button type="button" class="adv-it" onclick="navTo('view-learning',{level:'detail',theoryId:'${g.id}'})"><span class="adv-mo" aria-hidden="true">${mo}</span><span class="adv-tx"><b>${escH(g.title)}${g.premium ? pmLk(g.id) : ''}</b><em>약 ${mins}분 읽기</em></span>${g.premium ? tkMeta(1, true, 3) : ''}<span class="adv-go" aria-hidden="true">→</span></button>`;
           }).join('');
           return `<li class="adv-st${ready ? '' : ' soon'}"><div class="adv-sc"><div class="adv-sc-h"><span class="adv-nd">${pad(no)}</span><div><b>${st.t}</b><em>${st.d}</em></div></div><div class="adv-sc-l">${items}</div></div></li>`;
         }).join('');
