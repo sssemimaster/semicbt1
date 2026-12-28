@@ -89,6 +89,7 @@
     .custom-highlight-box { display: block; position: relative; padding-left: calc(1.5rem + 1.4rem + 12px); overflow-wrap: anywhere; }
     .custom-highlight-box::before { position: absolute; left: 1.5rem; top: 1.2rem; }
     .custom-highlight-box .katex { overflow-wrap: normal; }
+    .katex { position: relative; }   /* 화면 낭독용 사본(.katex-mathml)이 잘린 줄 밖으로 나가 가로 스크롤이 생기는 것을 막는다 */
     /* --- 모션 --- */
     @keyframes viewIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
     @keyframes riseIn { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
@@ -3088,7 +3089,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=86"></script>
+  <script src="../../site.js?v=87"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
