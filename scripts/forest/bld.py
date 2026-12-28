@@ -570,6 +570,96 @@ def cmpb(tier=1):
     if tier>=2: flowers(s,x0+1,126,10,51); flowers(s,x1-12,126,10,52)
     if tier>=3: ivy(s,x0+3,96,4,18,53); lampglow(s,x0-6,98)
     base_tufts(s,(2 if tier>1 else x0-6),cx,B-1,51); base_tufts(s,cx,x1+24,B-1,52); return s
+def burnb(tier=1):
+    """번인실: 큰 온도계가 달린 돔 화덕과 김이 오르는 나무 온탕"""
+    s=S(144,144); B=132; cx=62
+    x0,x1=18,106; m=wall(s,x0,78,x1-x0,52,'brick',61); s.edge(m)
+    q=wall(s,x0-3,121,x1-x0+6,11,'stone',62); s.edge(q)
+    # 둥근 화덕 지붕
+    dome=s.ell(cx-.5,80,50,36)&(s.Y<=80); u=(s.X-cx+50)/100
+    s.put(dome,'fire',np.clip(4.6-u*2.4-(s.Y-44)/40+np.where(((s.Y-44)//7+((s.X-cx+60)//11))%2,0,.35),.6,6)); s.put(dome&(((s.Y-44)%7==0)),'fire',1.6); s.edge(dome)
+    ev=s.rect(x0-7,79,x1-x0+14,4); s.put(ev,'gold' if tier>=3 else 'wood',np.where(s.Y==79,5,2.6)); s.edge(ev); s.shade(s.rect(x0,83,x1-x0,3),(.62,.58,.72))
+    chimney(s,x0+10,30,10,28)
+    # 지붕 위 온도계
+    q=s.rect(cx-6,20,12,34)|s.ell(cx-.5,56,10,9); s.put(q,'cream',5.2-(s.X-cx+10)*.12); s.edge(q)
+    s.flat(s.rect(cx-2,30,4,26),(214,68,56)); s.flat(s.ell(cx-.5,56,5.5,5),(214,68,56)); s.flat(s.rect(cx-3,54,2,3),(255,186,168))
+    for y in (26,32,38,44): s.flat(s.rect(cx+2,y,4,1),(92,66,76))
+    q=s.rect(cx-31,87,62,34); s.put(q,'steel',np.where((s.Y==87)|(s.X==cx-31),5.6,3.6)-(s.X-cx)/50); s.edge(q)
+    q=s.rect(cx-27,91,54,26); s.put(q,'violet',.6); s.edge(q); s.win=(cx-27,91,54,26)
+    if tier>=2: cyl(s,x1+3,90,13,40,'amber',4,bands=(98,118))
+    # 온탕
+    tx=1; q=s.rect(tx,116,28,14)|s.ell(tx+13.5,129,14,3.6); s.put(q,'wood',4.4-(s.X-tx)*.1); s.edge(q)
+    for px_ in range(tx+4,tx+27,6): s.put(s.rect(px_,118,1,13),'wood',2.0)
+    s.put(s.rect(tx,123,28,2),'slate',4.0-(s.X-tx)*.08)
+    top=s.ell(tx+13.5,116,14,4.6); s.put(top,'wood',4.8); s.edge(top); liq=s.ell(tx+13.5,116.5,11.6,3.2); s.put(liq,'teal',4.9-(s.X-tx)*.07)
+    for x,y in ((tx+7,116),(tx+8,116),(tx+18,117)): s.px(x,y,(236,255,252))
+    q=s.ell(tx+17,115,3,2.6); s.put(q,'amber',4.6); s.edge(q)
+    for x,y,rr in ((tx+8,108,3),(tx+13,101,2.4),(tx+10,95,1.8)):
+        q=s.ell(x,y,rr,rr); s.put(q,[(196,206,220),(214,224,236),(232,240,248),(248,252,255),(255,255,255)],2.8-(s.X-x)*.4)
+    if tier>=2: flowers(s,x0+1,126,10,61); flowers(s,x1-12,126,10,62)
+    if tier>=3: ivy(s,x0+3,96,4,18,63); lampglow(s,x0-6,98)
+    base_tufts(s,1,cx,B-1,61); base_tufts(s,cx,x1+(20 if tier>1 else 8),B-1,62); return s
+def probeb(tier=1):
+    """프로브 검사소: 지붕에 커다란 프로브 카드"""
+    s=S(136,144); B=132; cx=64
+    if tier>=2: cyl(s,4,88,13,42,'blue',4,bands=(96,120))
+    x0,x1=20,108; m=wall(s,x0,78,x1-x0,52,'plaster',71); s.edge(m)
+    for bx in (x0,x1-5): beam(s,bx,78,5,48,'wood',2.6,seed=bx+7)
+    q=wall(s,x0-3,121,x1-x0+6,11,'grey',72); s.edge(q)
+    r_=roof(s,[(x0-9,82),(x0+8,60),(x1-8,60),(x1+9,82)],'violet',seed=73); s.edge(r_)
+    ev=s.rect(x0-10,81,x1-x0+20,3); s.put(ev,'gold' if tier>=3 else 'wood',np.where(s.Y==81,5,2.6)); s.edge(ev); s.shade(s.rect(x0,85,x1-x0,3),(.62,.58,.72))
+    for px_ in (cx-28,cx+24): q=s.rect(px_,40,4,22); s.put(q,'steel',4.6-(s.X-px_)*.6); s.edge(q)
+    # 프로브 카드: 초록 기판, 금색 탐침
+    PCB=[(20,62,52),(30,88,62),(44,116,72),(70,146,84),(112,178,100),(164,208,128),(214,236,170)]
+    for k,x in enumerate(range(cx-20,cx+21,5)):
+        lean=int(round((cx-x)*.42)); 
+        for j in range(17): s.flat(s.rect(x+int(lean*j/17),40+j,2,1),R['gold'][5 if k%2 else 4] if j<14 else (70,48,40))
+    side=s.ell(cx-.5,39,36,12); s.put(side,PCB,1.8-(s.X-cx+36)/72); s.edge(side)
+    top=s.ell(cx-.5,35,36,12); s.put(top,PCB,4.6-(s.X-cx+36)/72*2.2); s.edge(top)
+    s.put(s.ell(cx-.5,35,29,9.4)&~s.ell(cx-.5,35,27,8.6),'gold',4.4); s.put(s.ell(cx-.5,35,15,5),'slate',2.0); s.put(s.ell(cx-.5,34,11,3.4),'slate',3.6)
+    for x,y in ((cx-24,34),(cx+22,34),(cx-12,28),(cx+9,28),(cx-13,42),(cx+10,42)): s.flat(s.rect(x,y,3,2),R['gold'][5])
+    q=s.rect(cx-31,87,62,34); s.put(q,'steel',np.where((s.Y==87)|(s.X==cx-31),5.6,3.6)-(s.X-cx)/50); s.edge(q)
+    q=s.rect(cx-27,91,54,26); s.put(q,'violet',.6); s.edge(q); s.win=(cx-27,91,54,26)
+    # 테스터: 화면에 파형
+    q=s.rect(x1+5,98,19,34); s.put(q,'slate',4.6-(s.X-x1-5)*.18); s.edge(q); s.flat(s.rect(x1+8,102,13,9),(34,52,58))
+    for k,y in enumerate((108,108,104,104,108,108,104,104,108,108,105,105,108)): s.flat(s.rect(x1+8+k,y,1,2),(132,240,150))
+    s.flat(s.rect(x1+9,115,3,3),R['gold'][4]); s.flat(s.rect(x1+15,115,3,3),(226,96,80)); s.put(s.line([(x1+8,122),(x1+20,122)],1),'slate',1); s.put(s.line([(x1+8,126),(x1+20,126)],1),'slate',1)
+    pipe(s,[(x1+14,98),(x1+14,90),(x1,90)],2)
+    if tier>=2: flowers(s,x0+1,126,10,71); flowers(s,x1-12,126,10,72)
+    if tier>=3: ivy(s,x0+3,96,4,18,73); lampglow(s,x0-6,98)
+    base_tufts(s,(2 if tier>1 else x0-6),cx,B-1,71); base_tufts(s,cx,x1+26,B-1,72); return s
+def repairb(tier=1):
+    """리페어 공방: 지붕의 레이저 머리와 큰 돋보기 간판"""
+    s=S(136,144); B=132; cx=64
+    if tier>=2: cyl(s,4,88,13,42,'red',4,bands=(96,120))
+    x0,x1=20,108; m=wall(s,x0,78,x1-x0,52,'grey',81); s.edge(m)
+    for bx in (x0,x1-5): beam(s,bx,78,5,48,'slate',2.8,seed=bx+8)
+    q=wall(s,x0-3,121,x1-x0+6,11,'stone',82); s.edge(q)
+    r_=roof(s,[(x0-9,82),(cx-20,46),(cx+20,46),(x1+9,82)],'blue',seed=83); s.edge(r_)
+    ev=s.rect(x0-10,81,x1-x0+20,3); s.put(ev,'gold' if tier>=3 else 'wood',np.where(s.Y==81,5,2.6)); s.edge(ev); s.shade(s.rect(x0,85,x1-x0,3),(.62,.58,.72))
+    rd=s.rect(cx-22,42,44,5); s.put(rd,'slate',np.where(s.Y<44,5.6,3.4)); s.edge(rd)
+    # 레이저 머리
+    q=s.rect(cx-24,12,48,6); s.put(q,'steel',np.where(s.Y==12,5.6,3.4)); s.edge(q)
+    for px_ in (cx-24,cx+19): q=s.rect(px_,18,5,25); s.put(q,'steel',4.6-(s.X-px_)*.5); s.edge(q)
+    q=s.rect(cx-8,16,16,14); s.put(q,'gold',np.where(s.Y==16,5.6,4.0)-(s.X-cx+8)*.16); s.edge(q); s.flat(s.rect(cx-4,20,8,3),R['slate'][1])
+    q=s.rect(cx-3,30,6,4); s.put(q,'slate',3.4); s.edge(q)
+    s.flat(s.rect(cx-1,34,2,8),(255,96,96)); s.flat(s.rect(cx-1,34,1,8),(255,214,204))
+    for x,y in ((cx-6,40),(cx+5,40),(cx-4,37),(cx+3,37),(cx-8,43),(cx+7,43)): s.px(x,y,(255,240,160))
+    # 돋보기 간판
+    d=np.hypot(s.X-cx+.5,s.Y-63)
+    q=s.line([(cx+6,70),(cx+15,79)],4); s.flat(s.line([(cx+6,70),(cx+15,79)],6),OUT); s.put(q,'wood',3.6)
+    ring=d<=11; s.put(ring,'gold',5.4-(s.X-cx+11)*.14); s.edge(ring); g=d<=8; s.put(g,'glass',4.6-(s.X-cx+8)*.14); 
+    for i in range(3):
+        for j in range(3): s.flat(s.rect(cx-5+i*4,59+j*4,3,3),(224,86,70) if (i,j)==(1,1) else (70,104,122))
+    q=s.rect(cx-31,87,62,34); s.put(q,'steel',np.where((s.Y==87)|(s.X==cx-31),5.6,3.6)-(s.X-cx)/50); s.edge(q)
+    q=s.rect(cx-27,91,54,26); s.put(q,'violet',.6); s.edge(q); s.win=(cx-27,91,54,26)
+    # 여분 부품 상자
+    q=s.rect(x1+6,108,18,24); s.put(q,'wood',4.6-(s.X-x1-6)*.16); s.edge(q)
+    for y in (115,123): s.put(s.rect(x1+6,y,18,1),'wood',1.8)
+    s.flat(s.rect(x1+10,110,10,3),R['cream'][4]); s.flat(s.rect(x1+10,118,10,3),R['cream'][4])
+    if tier>=2: flowers(s,x0+1,126,10,81); flowers(s,x1-12,126,10,82)
+    if tier>=3: ivy(s,x0+3,96,4,18,83); lampglow(s,x0-6,98)
+    base_tufts(s,(2 if tier>1 else x0-6),cx,B-1,81); base_tufts(s,cx,x1+26,B-1,82); return s
 def link():
     """건물 사이 노란 복도"""
     s=S(40,48); m=wall(s,2,16,34,26,'plaster',3); s.edge(m); q=wall(s,2,36,34,6,'grey',4); s.edge(q); rf=roof(s,[(0,18),(0,8),(38,8),(38,18)],'slate',seed=2,lit=4); s.edge(rf); yellow(s,8,23,22,8); return s
@@ -655,7 +745,7 @@ if __name__=='__main__':
         if getattr(s,'front',None) is not None: 
             q=S(s.w,s.h); q.blit(s,0,0); q.blit(s.front,0,0); return q
         return s
-    L=[seedb(1),seedb(3),plateb(1),plateb(3),cmpb(1),cmpb(3),implant(1),implant(3),anneal(1),anneal(3),depo(1),depo(3),etch(1),etch(2),etch(3),ash(1),ash(3),coat(1),coat(3),scan(1),scan(2),scan(3),develop(1),develop(3),link(),pond(),hwheel(0),hhub(0)]
+    L=[burnb(1),burnb(3),probeb(1),probeb(3),repairb(1),repairb(3),seedb(1),seedb(3),plateb(1),plateb(3),cmpb(1),cmpb(3),implant(1),implant(3),anneal(1),anneal(3),depo(1),depo(3),etch(1),etch(2),etch(3),ash(1),ash(3),coat(1),coat(3),scan(1),scan(2),scan(3),develop(1),develop(3),link(),pond(),hwheel(0),hhub(0)]
     for s in L:
         s=F(s).crop()
         if x+s.w>466: x=4;y+=rowh+4;rowh=0
