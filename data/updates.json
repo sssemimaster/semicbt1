@@ -2,6 +2,7 @@
   {
     "date": "2026-12-28",
     "ko": [
+      "이론 글의 수식 창, 맛보기 외에는 잠금 표시",
       "수식 암기, 맛보기 수식 외에는 이용권 전환",
       "이론 글을 읽던 화면에서 바로 보는 수식 자료 (변수, 적용 범위, 면접 질문 등, 이용권)",
       "더보기의 라운지·미니게임 칸 디자인 정리",
@@ -20,6 +21,7 @@
       "폰에서 표의 단어가 중간에 끊기던 문제 수정"
     ],
     "en": [
+      "Formula sheet in articles now shows a lock outside the free previews",
       "Formulas now need a pass, apart from a few free samples",
       "Formula details without leaving the theory article (variables, scope, interview questions and more; pass)",
       "Tidied up the Lounge and Mini games tiles in More",

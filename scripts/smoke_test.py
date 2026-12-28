@@ -90,12 +90,38 @@ async def check(browser, base, lang, width, dark):
         await look(f"이론 {i}", f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})", 150)
     # 글 위에 뜨는 수식 창: 글마다 열리고, 식이 제대로 그려지고, 뒤로가기로 창만 닫혀야 한다
     errs.clear()
-    # 수식 창은 이용권 전용: 이용권이 없으면 어느 글에도 여는 곳이 없어야 한다
+    # 이용권이 없어도 창은 올라오고, 맛보기 밖의 수식과 풀이는 잠금만 보여야 한다
+    free = json.load(open("data/formulas.json", encoding="utf-8"))["free"]
+    peek = """(free)=>{const o=document.querySelector('#fxOv .fm-pb');if(!o)return null;
+        const t=learnState.fx.t,src=t==null?null:document.querySelectorAll('.th-fms')[t],ids=src?fxIds(src):[];
+        const card=!!o.querySelector('.fm-big'),note=!!o.querySelector('.fx-note');
+        return {lock:!!o.querySelector('.fm-buy'),card,note,
+            leak:(note&&!(ids.length&&ids.every(x=>free.includes(x))))||(card&&!free.includes(learnState.fx.ids[learnState.fx.i]))}}"""
+    shut = 0
     for i in ids:
         await pg.evaluate(f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})")
-        await pg.wait_for_timeout(100)
-        if await pg.evaluate("document.querySelectorAll('#learningContainer .th-fmb, #learningContainer .th-fx').length"):
-            fails.append(f"[{tag}] 이론 {i}: 이용권 없이 수식 창 단추가 보임")
+        await pg.wait_for_timeout(120)
+        for k in range(await pg.evaluate("document.querySelectorAll('.th-fmb, .th-fx, .fm-th-btn button').length")):
+            await pg.evaluate(f"document.querySelectorAll('.th-fmb, .th-fx, .fm-th-btn button')[{k}].click()")
+            await pg.wait_for_timeout(150)
+            r = await pg.evaluate(peek, free)
+            if not r or r["lock"] == (r["card"] or r["note"]) or r["leak"]:
+                fails.append(f"[{tag}] 이론 {i}: 이용권 없는 수식 창 {k + 1}번째 이상 {r}")
+            elif r["lock"] and not shut:   # 잠긴 창의 '이용권 보기'는 창을 닫고 이용권 화면을 연다
+                await pg.evaluate("document.querySelector('#fxOv .fm-buy button').click()")
+                await pg.wait_for_timeout(500)
+                if not await pg.evaluate("!!document.getElementById('payM') && !document.getElementById('fxOv') && learnState.theoryId===" + json.dumps(i)):
+                    fails.append(f"[{tag}] 이론 {i}: 잠긴 창의 이용권 보기가 이용권 화면을 열지 않음")
+                await pg.evaluate("payClose()")
+                await pg.wait_for_timeout(300)
+                shut += 1
+                continue
+            await pg.evaluate("history.back()")
+            await pg.wait_for_timeout(100)
+            shut += 1
+    if not shut:
+        fails.append(f"[{tag}] 이용권 없이 수식 창이 하나도 열리지 않음")
+    print(f"{tag}: 이용권 없는 수식 창 {shut}개 확인")
     # 수식 암기 화면: 이용권이 없으면 data.free 의 맛보기만 열리고, 연습·요약·면접 모음에도 그것만 나온다
     fm = json.load(open("data/formulas.json", encoding="utf-8"))
     free, every = set(fm["free"]), [f["id"] for f in fm["formulas"]]
@@ -149,13 +175,18 @@ async def check(browser, base, lang, width, dark):
             fails.append(f"[{tag}] 수식 {f}: 이용권이 있는데 열리지 않음 {big, buy, over}")
     await pg.evaluate("PRM.pass={active:false,until:null};passRender()")
     await pg.wait_for_timeout(200)
-    # 글을 연 채로 이용권이 확인되거나 끝나면 그 자리에서 켜지고 꺼진다
-    gate = "(on)=>{PRM.pass={active:on,until:on?Date.now()+864e5:null};passRender();return document.querySelectorAll('#learningContainer .th-fmb').length}"
+    # 글을 연 채로 이용권이 확인되면 열려 있던 잠긴 창이 그 자리에서 풀린다
     fm_id = await pg.evaluate("(allTheories.find(t=>!t.premium&&t.category!==ADV_CAT&&/\\{\\{toggle/.test(t.content)&&/\\$[^$]*=/.test(t.content))||{}).id||''")
     await pg.evaluate(f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(fm_id)}}})")
-    await pg.wait_for_timeout(150)
-    if not await pg.evaluate(gate, True) or await pg.evaluate(gate, False):
-        fails.append(f"[{tag}] 이론 {fm_id}: 이용권 상태를 따라 수식 창 단추가 바뀌지 않음")
+    await pg.wait_for_timeout(200)
+    await pg.evaluate("(document.querySelector('#learningContainer .th-fmb')||{click(){}}).click()")
+    await pg.wait_for_timeout(300)
+    await pg.evaluate("PRM.pass={active:true,until:Date.now()+864e5};passRender()")
+    await pg.wait_for_timeout(600)
+    if not await pg.evaluate("!!document.querySelector('#fxOv .fm-pb .katex') && !document.querySelector('#fxOv .fm-buy')"):
+        fails.append(f"[{tag}] 이론 {fm_id}: 이용권이 확인돼도 잠긴 수식 창이 풀리지 않음")
+    await pg.evaluate("history.back()")
+    await pg.wait_for_timeout(200)
     await pg.evaluate("PRM.pass={active:true,until:Date.now()+864e5}")
     sheets = 0
     for i in ids:

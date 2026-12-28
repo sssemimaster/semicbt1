@@ -1298,7 +1298,7 @@
       const gi = btn.dataset.gl != null ? +btn.dataset.gl : btn.classList.contains('th-val') ? -1 : glFind(btn.textContent);
       if (btn.dataset.gl != null && glData) p.textContent = glData.terms[gi].d;
       if (gi >= 0) { const go = document.createElement('button'); go.type = 'button'; go.className = 'th-tip-go'; go.textContent = '단어장에서 보기 →'; go.onclick = (e) => { e.stopPropagation(); glFromTheory(gi); }; tip.append(go); }
-      const fw = fxOn() && gi >= 0 && btn.closest('#learningContainer .theory-body') && fxList ? glNorm(glData.terms[gi].t) : '', fm = fw && fxList.find((f) => glNorm(f.name) === fw);
+      const fw = gi >= 0 && btn.closest('#learningContainer .theory-body') && fxList ? glNorm(glData.terms[gi].t) : '', fm = fw && fxList.find((f) => glNorm(f.name) === fw);
       if (fm) { const go = document.createElement('button'); go.type = 'button'; go.className = 'th-tip-go'; go.textContent = '수식 보기'; go.onclick = (e) => { e.stopPropagation(); fxOpenId(fm.id, btn); }; tip.append(go); }
       document.body.appendChild(tip); btn.setAttribute('aria-expanded', 'true');
       const r = btn.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
@@ -1415,7 +1415,7 @@
       rawMarkdown = rawMarkdown.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
       rawMarkdown = rawMarkdown.replace(VAL_RE, (m, w, d) => `<button type="button" class="th-term th-val" data-t="정확한 값" data-def="${escH(d.trim())}">${escH(w.trim())}</button>`);
       rawMarkdown = rawMarkdown.replace(TERM_RE, (m, w, d) => `<button type="button" class="th-term" data-def="${escH(d.trim())}">${escH(w.trim())}</button>`);
-      rawMarkdown = rawMarkdown.replace(TOGGLE_RE, (m, ti, body) => !adv && fxOn() && fxHasEq(body, math) ? fxToggle(ti, body) : `\n\n<details class="th-toggle"><summary>${escH(ti.trim())}</summary><div class="th-tg-body">${safeHtml(marked.parseInline(body.trim()))}</div></details>\n\n`);
+      rawMarkdown = rawMarkdown.replace(TOGGLE_RE, (m, ti, body) => !adv && fxHasEq(body, math) ? fxToggle(ti, body) : `\n\n<details class="th-toggle"><summary>${escH(ti.trim())}</summary><div class="th-tg-body">${safeHtml(marked.parseInline(body.trim()))}</div></details>\n\n`);
       rawMarkdown = rawMarkdown.replace(GIST_RE, (m, g) => `\n\n<p class="th-gist">${safeHtml(marked.parseInline(g.trim()))}</p>\n\n`);
       rawMarkdown = rawMarkdown.replace(DG_RE, (m, id, cap) => `\n\n<figure class="dg" data-dg="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
       rawMarkdown = rawMarkdown.replace(PR_RE, (m, id, cap) => `\n\n<figure class="dg" data-pr="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
@@ -3343,7 +3343,7 @@
     function fmLoad() {
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=11'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=12'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
@@ -3385,7 +3385,7 @@
     //  여는 곳: 글 속 '수식으로 보기'(.th-fmb), 수식 카드가 있는 식(.th-fx), 용어 말풍선의 '수식 보기', 글 아래 수식 단추.
     //  지금 열린 창은 learnState.fx = { ids, i, t } 에 담아 방문 기록에 쌓는다(t: 글 속 몇 번째 풀이인지). 그래서 휴대폰의 뒤로가기는 창만 닫는다.
     //  글 속 식과 카드는 formulas.json 의 tex 와 eq(글에 쓰인 다른 표기, 잠긴 수식은 eq 만)를 견주어 잇는다.
-    //  이용권이 있는 계정에만 보인다. 없으면 풀이는 글 안에서 펼치고, 글 아래 단추는 수식 암기 화면으로 간다(맛보기 data.free 밖은 잠김).
+    //  창은 누구에게나 올라온다. 이용권이 없으면 맛보기(data.free) 수식만 내용이 보이고, 나머지와 그 풀이는 잠금으로 보인다(formula.js).
     let fmIndex = null, fxList = null, fxFree = [], fxMap = null, fxFrom = null, fxLeaving = false;
     const fxNorm = (x) => String(x).replace(/\\[dt]frac/g, '\\frac').replace(/\\(?:left|right|cdot)(?![A-Za-z])|\\[,;:!]/g, '').replace(/\\(?:mathrm|text)\{([^{}]*)\}/g, '$1').replace(/\s+/g, '')
       .replace(/\\frac(\d)(\d)/g, '\\frac{$1}{$2}').replace(/([\^_])\{(.)\}/g, '$1$2');
@@ -3419,7 +3419,7 @@
     const fxMine = () => (fxList || []).filter((f) => f.th === fxTheory().title).map((f) => f.id);
     // 글 속 식 가운데 수식 카드가 있는 것을 누를 수 있게 표시한다 (글 하나에 카드마다 한 번)
     function fxLink() {
-      const body = fxBody(); if (!body || !fxMap || !fxOn() || currentViewId !== 'view-learning') return;
+      const body = fxBody(); if (!body || !fxMap || currentViewId !== 'view-learning') return;
       const used = new Set([...body.querySelectorAll('.th-fx')].map((e) => e.dataset.fx));
       body.querySelectorAll('.katex').forEach((k) => {
         if (k.closest('.th-fms, .th-fx, button, summary, a, figure')) return;
@@ -3431,7 +3431,7 @@
       if (learnState.fx) fxSync();
     }
     function fxOpen(fx, from) {
-      if (learnState.fx || !fxOn()) return; hideThTip(); fxFrom = from || null; fxLeaving = false;
+      if (learnState.fx) return; hideThTip(); fxFrom = from || null; fxLeaving = false;
       if (navLog[navIdx]) navLog[navIdx].y = window.scrollY;
       learnState = { ...learnState, fx }; pushNav('view-learning'); fxSync();
     }
@@ -3450,20 +3450,22 @@
     }
     let fxShown = '';
     function fxSync() {
-      const fx = fxOn() && currentViewId === 'view-learning' && learnState.level === 'detail' ? learnState.fx : null, key = fx ? learnState.theoryId + JSON.stringify(fx) : '';
+      const fx = currentViewId === 'view-learning' && learnState.level === 'detail' ? learnState.fx : null, key = fx ? learnState.theoryId + JSON.stringify(fx) + fxOn() : '';
       if (key === fxShown) return; fxShown = key;
       if (!fx) { if (window.FM) window.FM.overDrop(); if (fxFrom && fxFrom.isConnected) fxFrom.focus({ preventScroll: true }); fxFrom = null; return; }
       const src = fx.t == null ? null : (fxBody() || document).querySelectorAll('.th-fms')[fx.t], t = fxTheory();
       const math = (el) => { if (typeof renderMathInElement === 'function' && el.textContent.includes('$')) renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); };
       fmLoad().then(() => window.FM.over({
         ids: fx.ids, i: fx.i, note: src ? src.innerHTML : '', title: src ? src.previousElementSibling.textContent.trim() : '', sub: t.title || '', math, close: fxClose, live: () => fxShown === key,
-        practice: (id) => navTo('view-formula', { fx: undefined, fm: { p: 'card', id } })
+        practice: (id) => navTo('view-formula', { fx: undefined, fm: { p: 'card', id } }),
+        buy: () => { fxClose(); payOpen(); }
       }, fmCtx())).catch(() => { if (fxShown === key) { pmToast('수식을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); fxClose(); } });
     }
     document.addEventListener('click', (e) => {
       const b = e.target.closest && e.target.closest('.th-fmb, .th-fx'); if (!b || !fxBody() || !fxBody().contains(b)) return;
       if (b.dataset.fx) return fxOpenId(b.dataset.fx, b);
-      const src = b.nextElementSibling; fxPrepare().then(() => fxOpen({ ids: fxIds(src), i: 0, t: [...fxBody().querySelectorAll('.th-fms')].indexOf(src) }, b));
+      const src = b.nextElementSibling;   // 이용권이 없으면 맛보기 수식이 있는 풀이는 그 수식부터 연다
+      fxPrepare().then(() => { const ids = fxIds(src); fxOpen({ ids, i: fxOn() ? 0 : Math.max(0, ids.findIndex((id) => fxFree.includes(id))), t: [...fxBody().querySelectorAll('.th-fms')].indexOf(src) }, b); });
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && learnState.fx && currentViewId === 'view-learning') return fxClose();
@@ -3476,10 +3478,10 @@
         if (!mine.length || !grid || grid.querySelector('.fm-th-btn')) return;
         const on = fxOn(), box = document.createElement('div'); box.className = 'fm-th-btn'; box.style.cssText = 'grid-column:1/-1;display:grid;grid-template-columns:repeat(' + (mine.length > 1 ? 2 : 1) + ',minmax(0,1fr));gap:.5rem';
         mine.forEach((f, k) => {   // 이 이론의 수식마다 단추 하나
-          const b = document.createElement('button'); b.type = 'button'; if (on) b.setAttribute('aria-haspopup', 'dialog'); if (mine.length % 2 && mine.length > 1 && !k) b.style.gridColumn = '1 / -1';
+          const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog'); if (mine.length % 2 && mine.length > 1 && !k) b.style.gridColumn = '1 / -1';
           b.className = 'w-full bg-white dark:bg-[#0a1020] border-2 border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-sm py-3 px-2 rounded-xl transition leading-snug';
-          b.innerHTML = '<span class="block text-[11px] font-bold opacity-60">' + (on ? '수식' : '수식 암기') + (on || fxFree.includes(f.id) ? '' : ' ' + ico('lock')) + '</span><span>' + escH(window.LANG === 'en' ? f.en : f.name) + '</span>';
-          b.onclick = () => (on ? fxOpenId(f.id, b) : navTo('view-formula', { fm: { p: 'card', id: f.id } }));
+          b.innerHTML = '<span class="block text-[11px] font-bold opacity-60">수식' + (on || fxFree.includes(f.id) ? '' : ' ' + ico('lock')) + '</span><span>' + escH(window.LANG === 'en' ? f.en : f.name) + '</span>';
+          b.onclick = () => fxOpenId(f.id, b);
           box.appendChild(b);
         });
         grid.appendChild(box);

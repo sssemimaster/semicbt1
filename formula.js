@@ -83,6 +83,7 @@
   const need = () => !!ctx.pass() && !full;   // 이용권이 있는데 전체 자료를 아직 안 받음
   const open = () => F().filter((f) => can(f.id));
   const lk = (id) => (can(id) ? '' : ' ' + ctx.lock);
+  const shut = (id) => !ctx.pass() && !can(id);   // 이용권이 없어 잠긴 수식 (이용권이 있는데 자료를 못 받은 것은 아님)
   const freeChips = () => '<div class="fm-chips">' + open().map((f) => '<button class="fm-chip k" data-a="card" data-id="' + f.id + '">' + E(f.name) + '</button>').join('') + '</div>';
   const buyBox = (title, text) => '<div class="fm-card fm-buy">' + ctx.lock + '<p class="fm-q">' + title + '</p><p class="fm-par">' + text + '</p><button class="fm-btn full" data-a="buy">이용권 보기</button></div>';
   const CHEV = '<svg class="fm-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -226,6 +227,7 @@ body.fm-lock{overflow:hidden}
 #fmRoot .ic{width:.95em;height:.95em;flex:none;vertical-align:-.12em;color:var(--fm-mute)}
 .fm-free .fm-chips{margin:.6rem 0 .7rem}.fm-free .fm-btn{width:100%;font-size:.9rem;padding:.7rem 1rem}
 .fm-lkd b,.fm-lkd h4{color:var(--fm-sub)}
+.fx-lock{margin:.2rem 0 1.1rem}.fm-host .fm-buy>.ic{width:1.6rem;height:1.6rem}
 .fm-buy{display:grid;justify-items:center;text-align:center;gap:.5rem;padding:1.5rem 1.1rem 1.2rem}#fmRoot .fm-buy>.ic{width:1.6rem;height:1.6rem}.fm-buy .fm-q{margin:0}.fm-buy .fm-par{color:var(--fm-sub);font-size:.86rem}.fm-buy .fm-btn{justify-self:stretch;margin-top:.5rem}
 @media (min-width:1024px){
 #fmRoot{max-width:64rem;padding-bottom:2rem}#fmRoot[data-pg=study]{max-width:42rem}#fmRoot[data-pg=iv]{max-width:48rem}
@@ -344,21 +346,28 @@ body.fm-lock{overflow:hidden}
   // ---------- 이론 글 위에 뜨는 수식 창 ----------
   // o: { ids: 보여 줄 수식들, i: 처음 고른 것, note: 글에 적힌 식 풀이(HTML), title: 풀이만 있을 때의 제목, sub: 글 제목, close, practice(id) }
   let X = null;
+  // 이용권이 없으면 창은 올라오되 잠긴 수식과 그 풀이는 가려 두고, 맛보기 수식으로 가는 단추를 함께 둔다
+  function overLock(f) {
+    const free = open().filter((r) => !f || r.id !== f.id);
+    return '<div class="fx-lock">' + buyBox(f ? '이용권으로 열리는 수식' : '이용권으로 열리는 풀이', f ? '색으로 나눈 식, 변수, 적용 범위, 설명 순서, 면접 질문' : '본문 식의 뜻과 기호 설명').replace('data-a=', 'data-x=') + '</div>'
+      + (free.length ? '<div class="fm-sec4">무료 맛보기</div><div class="fm-chips">' + free.map((r) => '<button class="fm-chip" data-x="rel" data-id="' + r.id + '">' + E(r.name) + '</button>').join('') + '</div>' : '');
+  }
   function overDraw() {
     const ov = document.getElementById('fxOv'); if (!ov || !X) return;
     const f = byId(X.ids[X.i]), pb = ov.querySelector('.fm-pb'), hd = ov.querySelector('.fx-hd>div');
     const note = X.note ? '<div class="fx-note">' + X.note + '</div>' : '';
-    if (!f) { hd.innerHTML = '<h3>' + A(X.title) + '<span>' + A(X.sub) + '</span></h3>'; pb.innerHTML = note; return X.math(pb); }
-    const tabs = Object.assign(note ? { note: '본문 설명' } : {}, SHEETS); if (!tabs[X.tab]) X.tab = Object.keys(tabs)[0];
+    if (!f) { hd.innerHTML = '<h3>' + A(X.title) + '<span>' + A(X.sub) + '</span></h3>'; pb.innerHTML = X.noteShut ? overLock() : note; return X.math(pb); }
+    const tabs = Object.assign(note && !X.noteShut ? { note: '본문 설명' } : {}, SHEETS); if (!tabs[X.tab]) X.tab = Object.keys(tabs)[0];
     const rel = related(f).filter((r) => X.ids.indexOf(r.id) < 0);
     const name = '<h3>' + E(f.name) + (window.LANG === 'en' || f.en.toLowerCase() === f.name.toLowerCase() ? '' : '<span>' + E(f.en) + '</span>') + '</h3>', many = X.ids.length > 1;
-    hd.innerHTML = many ? '<div class="fx-sw" role="tablist">' + X.ids.map((id, i) => '<button class="fm-chip" role="tab" data-x="pick" data-i="' + i + '" aria-selected="' + (i === X.i) + '">' + E(byId(id).name) + '</button>').join('') + '</div>' : name;
+    hd.innerHTML = many ? '<div class="fx-sw" role="tablist">' + X.ids.map((id, i) => '<button class="fm-chip" role="tab" data-x="pick" data-i="' + i + '" aria-selected="' + (i === X.i) + '">' + E(byId(id).name) + (shut(id) ? ' ' + ctx.lock : '') + '</button>').join('') + '</div>' : name;
+    if (shut(f.id)) { pb.innerHTML = (many ? name : '') + overLock(f); return; }
     pb.innerHTML = (many ? name : '') + '<p class="fm-hook">' + E(f.hook) + '</p>'
       + '<div class="fm-big fm-plate">' + T(build(f), 1) + '</div><div class="fm-leg">'
       + f.pieces.map((pc) => '<button class="fm-lg sw' + pc.k.slice(1) + '" data-x="piece" data-k="' + pc.k + '"><span class="fm-lt">' + T(pc.tex) + '</span><span class="fm-ld">' + E(pc.role) + '</span></button>').join('') + '</div>'
       + '<div class="fx-tabs" role="tablist">' + Object.keys(tabs).map((k) => '<button role="tab" data-x="tab" data-k="' + k + '" aria-selected="' + (k === X.tab) + '">' + tabs[k] + '</button>').join('') + '</div>'
       + '<div class="fx-tab">' + (X.tab === 'note' ? note : sheetBody(f, X.tab)) + '</div>'
-      + '<div class="fx-end">' + (rel.length ? '<div><div class="fm-sec4">관련 수식</div><div class="fm-chips">' + rel.map((r) => '<button class="fm-chip" data-x="rel" data-id="' + r.id + '">' + E(r.name) + '</button>').join('') + '</div></div>' : '')
+      + '<div class="fx-end">' + (rel.length ? '<div><div class="fm-sec4">관련 수식</div><div class="fm-chips">' + rel.map((r) => '<button class="fm-chip" data-x="rel" data-id="' + r.id + '">' + E(r.name) + lk(r.id) + '</button>').join('') + '</div></div>' : '')
       + '<button class="fm-btn line" data-x="practice">이 수식 연습</button></div>';
     paint(pb); X.math(pb);
     const on = hd.querySelector('.fx-sw [aria-selected=true]'); if (on) on.parentNode.scrollLeft = on.offsetLeft - 20;
@@ -368,6 +377,7 @@ body.fm-lock{overflow:hidden}
     const b = e.target.closest('[data-x]'); if (!b || !X) return;
     const a = b.dataset.x, pb = ov.querySelector('.fm-pb');
     if (a === 'close') X.close();
+    else if (a === 'buy') X.buy();
     else if (a === 'practice') X.practice(X.ids[X.i]);
     else if (a === 'pick' || a === 'rel') {   // 관련 수식도 창을 닫지 않고 그 자리에서 바꿔 보여 준다
       if (a === 'rel') { X.ids = X.ids.concat(b.dataset.id); X.i = X.ids.length - 1; X.tab = 'vars'; } else X.i = +b.dataset.i;
@@ -388,7 +398,11 @@ body.fm-lock{overflow:hidden}
     }
   }
   function over(o) {
-    overDrop(true); X = Object.assign({ i: 0, tab: '' }, o, { ids: o.ids.filter(can) }); X.i = Math.max(0, X.ids.indexOf(o.ids[o.i || 0]));
+    overDrop(true);
+    const ids = o.ids.filter((id) => can(id) || (!ctx.pass() && byId(id)));
+    // 본문 풀이는 딸린 수식이 모두 맛보기일 때만 이용권 없이 보인다
+    X = Object.assign({ i: 0, tab: '' }, o, { ids, noteShut: !ctx.pass() && !(o.ids.length && o.ids.every(can)) });
+    X.i = Math.max(0, ids.indexOf(o.ids[o.i || 0]));
     const ov = document.createElement('div'); ov.className = 'fm-ov fm-host'; ov.id = 'fxOv';
     ov.innerHTML = '<div class="fm-pn" role="dialog" aria-modal="true" aria-label="수식"><div class="fx-hd"><i></i><div></div><button class="fm-x" data-x="close" aria-label="닫기">✕</button></div><div class="fm-pb"></div></div>';
     document.body.appendChild(ov); document.body.classList.add('fm-lock');
@@ -639,7 +653,7 @@ body.fm-lock{overflow:hidden}
     // 이론 글 위에 수식 창을 띄운다. 풀이만 있는 식은 수식 자료를 받지 않아도 열린다
     over(o, c) {
       ctx = ctx || c; injectCss(); S = S || load();
-      return (o.ids.length ? fetchData().then(() => (need() ? fetchFull() : null)) : Promise.resolve()).catch((e) => { if (!o.note) throw e; }).then(() => { if (o.live()) over(o); });
+      return (o.ids.length || !ctx.pass() ? fetchData().then(() => (need() ? fetchFull() : null)) : Promise.resolve()).catch((e) => { if (!o.note) throw e; }).then(() => { if (o.live()) over(o); });
     },
     overDrop,
     render() { if (data && root) render(); },
