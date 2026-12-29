@@ -1,0 +1,58 @@
+# 면접 문항 추가 근거 (2026-12-29)
+
+## 추가한 것
+
+- 인성·경험 10문항 (12 → 22)
+- 직무 실무 18문항 신설 (설비·현장 6, 품질·분석 6, 설계 6)
+- 전체 156 → 184문항, 한국어·영어
+
+## 주제를 고를 때 본 자료
+
+검색 3번으로 나온 취업 사이트의 면접 후기·예상 질문 글을 읽고 주제만 참고. 질문과 답변 문장은 가져오지 않고 새로 작성. 공식 기출이 아닌 2차 자료.
+
+| 자료 | 본 내용 |
+| --- | --- |
+| https://www.jobplanet.co.kr/contents/news-8235 | SK하이닉스 면접 예상 질문, 인재상(패기·VWBE) |
+| https://www.jobplanet.co.kr/contents/news-8503 | 새 기술을 빠르게 익힌 경험, 다른 관점을 받아들인 경험 |
+| https://www.jobplanet.co.kr/contents/news-8364 | 생산·제조 직군의 안전·납기 판단 질문 |
+| https://www.comento.kr/job-questions/삼성전자/모든직무/삼성전자ds_인턴%20면접-626359 | 자기소개서 기반 경험 검증 비중 |
+| https://people.incruit.com/community/bbsintvview.asp?BdNo=103&cmmno=19077 | 인성 면접 비중, 최근 이슈 질문 |
+
+## 답변 내용
+
+- 인성 답변은 가상의 예시. 실제 인물의 경험이 아님
+- 직무 답변은 새로 작성한 뒤 아래 자료와 주제별로 대조함. 자료 문장은 옮기지 않음
+- 유료 심화 글의 본문은 사용하지 않음
+- 인성·경험과 직무 실무 답안 원본은 비공개 서버 저장소에 두고, 이 저장소에는 맛보기 5문항만 답까지 둠
+
+## 직무 답변 대조 자료 (2026-12-29 검색)
+
+검색 결과의 요약·발췌를 읽고 대조. 원문 전체를 정독한 것은 아님.
+
+| 주제 | 자료 |
+| --- | --- |
+| 관리 한계와 규격 한계 | https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/capability-analysis/supporting-topics/basics/specification-limits/ |
+| Cp·Cpk | https://itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm |
+| 반복성·재현성·치우침 | https://itl.nist.gov/div898/handbook/mpc/section4/mpc4.htm |
+| 8D와 임시 봉쇄 | https://asq.org/quality-resources/eight-disciplines-8d |
+| 압력 상승 곡선, 누설·아웃개싱 | https://normandale.edu/academics/degrees-certificates/vacuum-and-thin-film-technology/articles/rate-of-rise-curves-as-a-diagnostic-tool.html |
+| 챔버 시즈닝 | 미국 특허 7067432, 12032355 |
+| 특수가스 | https://portal.kosha.or.kr/openapi/v1/file/down/FL00015884118/3 (KOSHA GUIDE P-12-2012) |
+| 장비 안전 인터락 | https://www.semi.org/en/standards-watch-2022-June/safety-interlock-design-systems-in-semi-s2 |
+| 공통점 분석 | https://www.informs-sim.org/wsc12papers/includes/files/inv222.pdf |
+| 클록 도메인 교차 | https://web.stanford.edu/class/ee183/handouts/synchronization_pres.pdf |
+| 셋업·홀드 | https://docs.amd.com/r/en-US/ug906-vivado-design-analysis/Determining-if-Hold-Fixing-is-Negatively-Impacting-the-Design |
+| 코드·기능 커버리지 | https://dvcon-proceedings.org/wp-content/uploads/lies-damned-lies-and-coverage.pdf |
+| 저전력 설계 | https://synopsys.com/glossary/what-is-low-power-design.html |
+| DRC·LVS | https://www.allaboutcircuits.com/TEXTBOOK/designing-analog-chips/layout/drc-and-lvs/ |
+| 스캔·ATPG | 미국 특허 10963612 |
+
+파티클 증가 접근, 알람 대응 순서, PM 복귀 점검 순서는 일반적인 현장 절차를 정리한 것으로, 문항 전체를 뒷받침하는 단일 문헌은 없음.
+
+## 대조 뒤 고친 곳
+
+- 8D: 임시 봉쇄를 재현 시험보다 앞으로
+- 영향 범위 좁히기: 간헐적 이상에는 중간 표본 방식이 통하지 않는다는 조건 추가
+- Gauge R&R: 반복성과 재현성 구분
+- 압력 상승: 내부에 갇힌 기체 언급 추가
+- 비동기 FIFO(주소 → 읽기·쓰기 포인터), 스캔(한두 클록), 전압 효과 표현
