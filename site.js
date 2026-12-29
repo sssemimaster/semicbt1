@@ -424,7 +424,7 @@
       let iv = '';
       for (const k of (j.know || [])) {
         const ref = careerTheoryRef(k.theory_hint); if (!ref || ref.kind !== 'theory') continue;
-        const t = allTheories.find(x => x.id === ref.id), n = t ? Math.min(2, matchItems(allInterviewData, t.title).length) : 0;
+        const t = allTheories.find(x => x.id === ref.id), n = t ? Math.min(2, matchItems(ivOpenList(), t.title).length) : 0;
         if (n) { iv = `<button type="button" onclick="startMiniInterview('${jsq(t.title)}')" class="jd-iv"><span><b>관련 면접 문항 연습</b><small>${escH(t.title)} · ${n}문항</small></span><i aria-hidden="true"></i></button>`; break; }
       }
       const src = (j.sources || []).filter(s => s && /^https?:\/\//.test(s.url || '')).map(s => `<li><a href="${escH(s.url)}" target="_blank" rel="noopener noreferrer">${escH(s.title || s.url)}</a></li>`).join('');
@@ -481,7 +481,7 @@
         // 영어 모드: data/en/ 의 번역을 원본 위에 덮어쓴다(없거나 낡은 항목은 한국어 원본 그대로)
         const enJ = (name) => window.LANG === 'en' ? getJson('en/' + name).then(r => (r && r.ok) ? r.json() : null).catch(() => null) : Promise.resolve(null);
         const [qEn, iEn, tEn] = await Promise.all([enJ('questions.json'), enJ('interviews.json'), enJ('theories.json')]);
-        if(qRes && qRes.ok) allQuizData = window.i18nOverlay(await qRes.json(), qEn, 'questions'); if(iRes && iRes.ok) allInterviewData = window.i18nOverlay(await iRes.json(), iEn, 'interviews');
+        if(qRes && qRes.ok) allQuizData = window.i18nOverlay(await qRes.json(), qEn, 'questions'); if(iRes && iRes.ok) allInterviewData = window.i18nOverlay(await iRes.json(), iEn, 'interviews'); ivSync();
         if(tRes && tRes.ok) {
           const raw = window.i18nOverlay(await tRes.json(), tEn, 'theories');
           allTheories = raw.filter(t => !String(t.content || '').includes('채워질 예정')).map((t, idx) => ({ ...t, id: t.id || "T-" + idx, category: t.category || "기타", subject: t.subject || "일반" }));
@@ -533,8 +533,9 @@
         + row('심화 이론', adv.length, '편', '장비 사용 · 현장 직무 · 분석·품질 · 설계', groups.map(([g, list]) => `<h5>${g}</h5>${names(list)}`).join(''))
         + row('장비 체험', labs.length, '개', '공정 장비를 직접 조작', names(labs))
         + row('직무 체험', jxs.length, '개', '현장에서 하는 판단 연습', names(jxs))
+        + row('면접 질문·답안', allInterviewData.filter((q) => q.category === '직무 실무' || q.category === '인성·경험').length, '문항', '직무 실무 · 인성·경험', '<ul><li>질문·모범 답안·꼬리 질문·핵심어 점검</li></ul>')
         + `<li class="ps-row"><span><b>수식 암기</b>${full ? '<small>전체 수식 카드·연습과 이론 글 속 수식 창</small>' : ''}</span></li>`
-        + `</ul>${full ? '<p class="ps-f">기간 중 새로 올라오는 유료 콘텐츠도 포함돼요. 기초 이론·문제·면접·단어장은 이용권 없이 무료예요.</p>' : ''}</div>`;
+        + `</ul>${full ? '<p class="ps-f">기간 중 새로 올라오는 유료 콘텐츠도 포함돼요. 기초 이론·문제·전공 면접·단어장은 이용권 없이 무료예요.</p>' : ''}</div>`;
     }
     function payClientKey() {
       if (!PAY.cfgP) PAY.cfgP = new Promise((res) => { if (typeof window.NICEPAY_CLIENT_ID === 'string') return res(); const s = document.createElement('script'); s.src = ROOT + 'nicepay-config.js?v=' + Date.now(); s.onload = s.onerror = res; document.head.appendChild(s); });
@@ -765,7 +766,7 @@
       const t = allTheories.find(x => x.id === id); if (!t) return;
       const go = p.get('go');
       if (go === 'quiz' && matchItems(allQuizData, t.title).length) return startMiniQuiz(t.title);
-      if (go === 'interview' && matchItems(allInterviewData, t.title).length) return startMiniInterview(t.title);
+      if (go === 'interview' && matchItems(ivOpenList(), t.title).length) return startMiniInterview(t.title);
       openTheory(id);
     }
 
@@ -1386,7 +1387,7 @@
       const adv = t.category === ADV_CAT;
       const card = document.createElement('div'); card.className = adv ? (JOB_CFG[t.subject] ? 'adv-doc ' + JOB_CFG[t.subject].cls : 'adv-doc') : "bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden";
       const kwAttr = String(t.title).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-      const qN = Math.min(3, matchItems(allQuizData, t.title).length); const iN = Math.min(2, matchItems(allInterviewData, t.title).length);
+      const qN = Math.min(3, matchItems(allQuizData, t.title).length); const iN = Math.min(2, matchItems(ivOpenList(), t.title).length);
       if (!mdTildeOff && typeof marked !== 'undefined') { marked.use({ tokenizer: { del() { return undefined; } } }); mdTildeOff = true; }   // '800~1100 ... 600~800' 처럼 ~ 가 두 번 나오면 가운데가 취소선이 되므로, 이 사이트는 취소선 문법을 쓰지 않는다
       const math = stashMath(t.content); let rawMarkdown = math.text;
       // '**용어(영문)**는' 처럼 괄호 뒤에 한글이 바로 붙으면 marked가 굵게 처리를 못 해서 ** 가 그대로 보임 -> 직접 변환
@@ -1512,6 +1513,37 @@
     // 이론과 관련된 문제/면접 문항 찾기
     //  1순위: theory_id 로 직접 연결된 문항 (새로 생성되는 문항은 모두 이쪽)
     //  2순위: 예전 문항 — 제목이 포함되거나, 제목이 영문 약어로 시작하면(DRAM, EDS …) 같은 대분류 안에서 약어가 단어로 등장하는 문항
+    // 🔒 '직무 실무'·'인성·경험' 면접: 공개 파일에는 질문 없이 번호·분류만 있다(locked). 이용권이 있으면 연습을 시작할 때 서버에서 받아 채운다
+    let ivPaidP = null; const ivStubs = new Map();   // 채우기 전 모습(이용권이 끝나거나 로그아웃하면 되돌린다)
+    const ivOpenList = () => (PRM.pass.active ? allInterviewData : allInterviewData.filter((q) => !q.locked));   // 지금 연습할 수 있는 문항
+    function ivPaid() {
+      if (!PRM.pass.active || !allInterviewData.some((q) => q.locked)) return Promise.resolve();
+      if (!ivPaidP) ivPaidP = apiJson('/content/interviews' + (window.LANG === 'en' ? '?lang=en' : '')).then((r) => {
+        if (r.status !== 200 || !r.body.body || !PRM.pass.active) return;
+        const m = new Map(JSON.parse(r.body.body).items.map((x) => [x.id, x]));
+        allInterviewData.forEach((q) => {
+          const full = m.get(q.id); if (!full || !q.locked) return;
+          ivStubs.set(q, { ...q }); Object.assign(q, full); delete q.locked;
+        });
+      }).catch(() => {}).finally(() => { ivPaidP = null; });
+      return ivPaidP;
+    }
+    function ivSync() {
+      if (PRM.pass.active) return;   // 질문은 실제로 연습할 때 받는다(받는 순간 '이용권을 쓴 것'으로 남아 전액 환불 기준이 달라진다)
+      ivStubs.forEach((stub, q) => { Object.keys(q).forEach((k) => delete q[k]); Object.assign(q, stub); }); ivStubs.clear();
+    }
+    // 면접 화면으로 들어간다. 아직 받지 않은 문항이 섞였으면 받고 나서 열고, 이용권이 없으면 이용권 화면을 띄운다
+    function ivEnter() {
+      const list = filteredSession;
+      if (!list.some((q) => q.locked)) { navTo('view-interview'); renderInterview(); return; }
+      if (!PRM.pass.active) return payOpen();
+      const from = currentViewId;
+      ivPaid().then(() => {
+        if (filteredSession !== list || currentViewId !== from) return;
+        if (list.some((q) => q.locked)) return pmToast('질문을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요');
+        ivEnter();
+      });
+    }
     function matchItems(data, keyword) {
       const k = String(keyword || '').trim();
       if (!k) return [];
@@ -1536,11 +1568,11 @@
       currentIndex = 0; correctCount = 0; sessionLog = []; currentMode = 'quiz'; navTo('view-quiz'); renderQuiz();
     }
     function startMiniInterview(keyword) {
-      const list = matchItems(allInterviewData, keyword);
+      const list = matchItems(ivOpenList(), keyword);
       if (list.length === 0) return alert("현재 등록된 관련 면접 문항이 없습니다.");
       currentKeyword = keyword;
       filteredSession = list.sort(() => Math.random() - 0.5).slice(0, 2);
-      currentIndex = 0; correctCount = 0; currentMode = 'interview'; navTo('view-interview'); renderInterview();
+      currentIndex = 0; correctCount = 0; currentMode = 'interview'; ivEnter();
     }
     // 결과 화면에서 '다른 유형으로 이어가기' (이론에서 시작했으면 같은 주제로, 아니면 설정 화면으로)
     function continueTo(mode) {
@@ -1573,7 +1605,7 @@
       clearResume(); navTo('view-result');
       const fromReview = mode === 'quiz' && reviewCtx && reviewCtx.ref === filteredSession; reviewCtx = null;
       const fromPath = mode === 'quiz' && pathQuizCtx && pathQuizCtx.ref === filteredSession; if (fromPath) pathMarkQuiz(pathQuizCtx.ids); pathQuizCtx = null;
-      const hero = document.getElementById('resultHero'), other = mode === 'quiz' ? 'interview' : 'quiz', otherReady = !currentKeyword || matchItems(other === 'interview' ? allInterviewData : allQuizData, currentKeyword).length > 0;
+      const hero = document.getElementById('resultHero'), other = mode === 'quiz' ? 'interview' : 'quiz', otherReady = !currentKeyword || matchItems(other === 'interview' ? ivOpenList() : allQuizData, currentKeyword).length > 0;
       const topic = currentKeyword ? `<p class="rs-topic">주제: ${escH(currentKeyword)}</p>` : '', cell = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
       const next = other === 'interview' ? '면접 연습으로 이어가기' : '문제 풀이로 이어가기';
       const acts = (main) => `<div class="rs-act">${main}<div><button type="button" onclick="continueTo('${other}')" ${otherReady ? '' : 'disabled'}>${next}</button><button type="button" onclick="navTo('view-lobby')">홈으로</button></div></div>`;
@@ -1644,35 +1676,46 @@
     // 문제 유형: 전체 / 계산 문제만 (문제 풀이에서만 고른다)
     let setupType = 'all';
     const TYPE_CHIPS = [['all', '전체 문제', '개념과 계산을 섞어서'], ['calc', '계산 문제', '수식으로 값 구하기 · 계산기 필요']];
-    const IV_CHIP = ['인성·경험', '인성·경험', '지원 동기 · 협업 · 문제 해결'];
-    const setupData = () => currentMode !== 'quiz' ? (setupType === 'again' ? allInterviewData.filter(q => ivGet()[q.id]?.[0] === 1) : allInterviewData) : setupType === 'calc' ? allQuizData.filter(q => q.type === 'calc') : allQuizData;
+    const IV_CHIPS = [['직무 실무', '직무 실무', '설비 · 품질 · 설계 현장'], ['인성·경험', '인성·경험', '지원 동기 · 협업 · 문제 해결']];
+    const setupData = () => currentMode !== 'quiz' ? (setupType === 'again' ? ivOpenList().filter(q => ivGet()[q.id]?.[0] === 1) : ivOpenList()) : setupType === 'calc' ? allQuizData.filter(q => q.type === 'calc') : allQuizData;
     function setupPool() {
       const subs = [...setupSubs];
       const data = setupData();
       return data.filter(q => !subs.length || (q.category && subs.some(s => q.category.includes(s))));
     }
     const SUBJECT_CHIPS = [['ALL', '전체 과목', '모든 분야를 섞어서'], ['반도체 기초 이론', '기초 이론', '밴드 · 캐리어 · 접합'], ['반도체 소자', '소자', '트랜지스터 · 메모리'], ['반도체 8대 공정', '8대 공정', '웨이퍼부터 패키징까지'], ['차세대 첨단 기술', '첨단 기술', '차세대 소자 · 패키징']];
+    const ivLockedN = (cat) => (PRM.pass.active ? 0 : allInterviewData.filter((q) => q.locked && q.category === cat).length);
+    const ivNeedPass = () => currentMode !== 'quiz' && !PRM.pass.active && IV_CHIPS.some(([v]) => setupSubs.has(v));   // 이용권이 있어야 하는 과목을 골랐는지
     function updateSetupHint() {
       const n = setupPool().length, want = parseInt(document.getElementById('select-count').value || '0'), real = Math.min(n, want);
       const unit = currentMode === 'quiz' ? '문제' : '면접 문항', exam = currentMode === 'quiz' && document.getElementById('examToggle').checked;
       const sel = setupSubs.size > 1 ? `선택한 ${setupSubs.size}개 과목의 ` : '', sp = document.getElementById('subjPick'); if (sp) sp.textContent = setupSubs.size ? `· ${setupSubs.size}개 선택됨` : '· 여러 개 고를 수 있어요';
       document.getElementById('setupHint').textContent = n === 0 ? `선택한 과목에 등록된 ${unit}가 아직 없어요.` : (n < want ? `${sel}${unit} ${n}개뿐이라 모두 출제해요.` : `${sel}${unit} ${n}개 중 ${want}개를 무작위로 출제해요.`);
+      const need = ivNeedPass(); if (need) document.getElementById('setupHint').textContent = '직무 실무·인성·경험은 이용권이 있어야 열려요';
+      document.getElementById('setupStart').textContent = need ? '이용권 보기 →' : '시작하기 →';
       const min = exam ? Math.ceil(real * 1.5) : Math.max(1, Math.round(real * (currentMode === 'quiz' ? 1 : 2)));
-      document.getElementById('setupTime').textContent = real ? `${exam ? '제한' : '약'} ${min}분` : '–';
-      document.getElementById('setupMeter').style.width = (want ? Math.min(100, real / want * 100) : 0) + '%';
+      document.getElementById('setupTime').textContent = real && !need ? `${exam ? '제한' : '약'} ${min}분` : '–';
+      document.getElementById('setupMeter').style.width = (want && !need ? Math.min(100, real / want * 100) : 0) + '%';
       const data = setupData(), cnt = document.getElementById('select-count').value, quiz = currentMode === 'quiz';
       const again = quiz ? 0 : ivAgainN(), types = quiz ? TYPE_CHIPS : again ? [['all', '전체 질문', '모든 질문에서'], ['again', '다시 연습할 질문', '답이 막혔던 질문만']] : [];
       document.getElementById('typeRow').classList.toggle('hidden', !types.length);
       document.getElementById('countLabel').textContent = types.length ? '03 · 문항 수' : '02 · 문항 수';
-      document.getElementById('typeChips').innerHTML = types.map(([v, name, sub]) => `<button data-type="${v}" aria-pressed="${setupType === v}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${setupType === v ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold text-indigo-600 dark:text-cyan-300">${v === 'calc' ? allQuizData.filter(q => q.type === 'calc').length : v === 'again' ? again : quiz ? allQuizData.length : allInterviewData.length}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1" style="word-break:keep-all">${sub}</span></button>`).join('');
-      document.getElementById('subjectChips').innerHTML = (quiz ? SUBJECT_CHIPS : [...SUBJECT_CHIPS, IV_CHIP]).map(([v, name, sub]) => { const c = v === 'ALL' ? data.length : data.filter(q => q.category && q.category.includes(v)).length;
-        return `<button data-sub="${v}" aria-pressed="${v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v)}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${(v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v)) ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold ${c ? 'text-indigo-600 dark:text-cyan-300' : 'text-slate-400'}">${c}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1">${sub}</span></button>`; }).join('');
+      document.getElementById('typeChips').innerHTML = types.map(([v, name, sub]) => `<button data-type="${v}" aria-pressed="${setupType === v}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${setupType === v ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold text-indigo-600 dark:text-cyan-300">${v === 'calc' ? allQuizData.filter(q => q.type === 'calc').length : v === 'again' ? again : quiz ? allQuizData.length : ivOpenList().length}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1" style="word-break:keep-all">${sub}</span></button>`).join('');
+      document.getElementById('subjectChips').innerHTML = (quiz ? SUBJECT_CHIPS : [...SUBJECT_CHIPS, ...IV_CHIPS]).map(([v, name, sub]) => { const lockN = quiz || v === 'ALL' ? 0 : ivLockedN(v), c = v === 'ALL' ? data.length : data.filter(q => q.category && q.category.includes(v)).length;
+        const on = v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v), tail = lockN ? `<span class="iv-paid">${ico('lock')} ${lockN}</span>` : `<span class="font-mono text-xs font-bold ${c ? 'text-indigo-600 dark:text-cyan-300' : 'text-slate-400'}">${c}</span>`;
+        return `<button data-sub="${v}" aria-pressed="${on}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${on ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b>${tail}</span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1">${v === 'ALL' && !quiz && !PRM.pass.active ? '위 4개 분야를 섞어서' : sub}</span></button>`; }).join('');
+      const ln = document.getElementById('ivLockNote'), locked = quiz ? 0 : IV_CHIPS.reduce((a, [v]) => a + ivLockedN(v), 0);
+      ln.classList.toggle('hidden', !locked); ln.querySelector('span').textContent = `직무 실무·인성·경험 ${locked}문항은 이용권으로 열려요`;
       document.getElementById('countChips').innerHTML = COUNT_OPTIONS[currentMode].map(c => `<button data-cnt="${c}" class="chip py-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] text-center ${String(c) === cnt ? 'chip-on' : ''}"><span class="font-display text-2xl font-bold text-slate-900 dark:text-white">${c}</span><span class="block text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">${unit}\u200b</span></button>`).join('');
     }
     document.getElementById('subjectChips').addEventListener('click', (e) => { const b = e.target.closest('[data-sub]'); if (!b) return; const v = b.dataset.sub; if (v === 'ALL') setupSubs.clear(); else if (setupSubs.has(v)) setupSubs.delete(v); else setupSubs.add(v); updateSetupHint(); });
     document.getElementById('typeChips').addEventListener('click', (e) => { const b = e.target.closest('[data-type]'); if (b) { setupType = b.dataset.type; updateSetupHint(); } });
     document.getElementById('countChips').addEventListener('click', (e) => { const b = e.target.closest('[data-cnt]'); if (b) { document.getElementById('select-count').value = b.dataset.cnt; updateSetupHint(); } });
     function startSession() {
+      if (currentMode !== 'quiz') {
+        if (acct.user && !PRM.loaded && IV_CHIPS.some(([v]) => setupSubs.has(v))) return pmToast('이용권 확인 중이에요. 잠시 뒤 다시 눌러 주세요');
+        if (ivNeedPass()) return payOpen();
+      }
       const cnt = parseInt(document.getElementById('select-count').value) || COUNT_DEFAULT[currentMode];
       filteredSession = setupPool(); mixReview = null;
       if (filteredSession.length === 0) return alert("선택한 과목에 등록된 문항이 없습니다.");
@@ -1687,8 +1730,8 @@
       else filteredSession = shuf(filteredSession).slice(0, cnt);
       currentKeyword = null; currentIndex = 0; correctCount = 0; sessionLog = [];
       if (currentMode === 'quiz' && document.getElementById('examToggle').checked) return startExam();
-      navTo(currentMode === 'quiz' ? 'view-quiz' : 'view-interview');
-      if (currentMode === 'quiz') renderQuiz(); else renderInterview();
+      if (currentMode !== 'quiz') return ivEnter();
+      navTo('view-quiz'); renderQuiz();
     }
     
     function renderQuiz() {
@@ -1768,7 +1811,8 @@
     const ivWho = (q) => q.category === '인성·경험' ? 2 : (currentIndex + 1) % 2;
     const IV_WHO = ['실무 면접관', '기술 면접관', '인사 면접관'];
     // 말하는 순서 안내: 기준 시간(1분)을 세 토막으로 나눠 지금 어디쯤인지 짚어 준다
-    const ivSteps = (q) => q.category === '인성·경험' ? [['상황', '언제, 어떤 일이었는지'], ['행동', '내가 한 일과 이유'], ['결과', '달라진 점과 배운 점']] : [['결론', '핵심을 한 문장으로'], ['이유', '원리와 근거'], ['예시', '공정·수치·사례']];
+    const IV_STEPS = { intro: [['한 줄 소개', '어떤 사람인지'], ['대표 경험', '근거가 되는 한 가지'], ['직무 연결', '입사 후 할 일']], view: [['결론', '생각을 한 문장으로'], ['이유', '그렇게 생각하는 근거'], ['행동', '실제로 할 일']] };
+    const ivSteps = (q) => IV_STEPS[q.steps] || (q.category === '인성·경험' ? [['상황', '언제, 어떤 일이었는지'], ['행동', '내가 한 일과 이유'], ['결과', '달라진 점과 배운 점']] : [['결론', '핵심을 한 문장으로'], ['이유', '원리와 근거'], ['예시', '공정·수치·사례']]);
     function ivFinishTyping() { if (!ivTyping) return false; const t = ivTyping; ivClear(); t.done(); return true; }
     function ivAsk(i) {
       const title = document.getElementById('iTitle'), full = String(i.question || '');
@@ -1797,6 +1841,7 @@
       o.onclick = end; ivSkip = () => { sc.classList.remove('in'); end(); }; ivLater(end, 2100);
     }
     function renderInterview() {
+      if (filteredSession[currentIndex].locked) { navTo('view-lobby'); return ivEnter(); }   // 도중에 이용권이 끝난 경우
       const i = filteredSession[currentIndex], n = filteredSession.length;
       if (ivLogFor !== filteredSession) { ivLogFor = filteredSession; ivLog = []; }
       ivBuild(); ivClear(); ivSkip = null; updateIvToggle();
@@ -1815,10 +1860,10 @@
     // 면접 답변 자기 평가: 막힌 질문을 표시해 두고 나중에 그 질문만 다시 연습한다. {질문 id: [1 다시 연습 | 2 말할 수 있음, 표시한 때]}
     const IV_KEY = 'semiCbtIv';
     const ivGet = () => { try { return JSON.parse(localStorage.getItem(IV_KEY)) || {}; } catch (e) { return {}; } };
-    const ivAgainN = () => { const o = ivGet(); return allInterviewData.filter(q => o[q.id]?.[0] === 1).length; };
+    const ivAgainN = () => { const o = ivGet(); return ivOpenList().filter(q => o[q.id]?.[0] === 1).length; };
     function ivRate(v) { const id = filteredSession[currentIndex].id, o = ivGet(); if (o[id]?.[0] === v) delete o[id]; else o[id] = [v, Date.now()]; try { localStorage.setItem(IV_KEY, JSON.stringify(o)); } catch (e) {} ivRateDraw(id); }
     function ivRateDraw(id) { const r = ivGet()[id]?.[0]; document.querySelectorAll('#iRate [data-v]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === r))); }
-    function ivAgain() { currentMode = 'interview'; const o = ivGet(); filteredSession = allInterviewData.filter(q => o[q.id]?.[0] === 1).sort((a, b) => o[a.id][1] - o[b.id][1]).slice(0, 10); if (!filteredSession.length) return; currentKeyword = null; currentIndex = 0; sessionLog = []; navTo('view-interview'); renderInterview(); }
+    function ivAgain() { currentMode = 'interview'; const o = ivGet(); filteredSession = ivOpenList().filter(q => o[q.id]?.[0] === 1).sort((a, b) => o[a.id][1] - o[b.id][1]).slice(0, 10); if (!filteredSession.length) return; currentKeyword = null; currentIndex = 0; sessionLog = []; ivEnter(); }
     // 핵심어 점검: 답변에 넣은 핵심어를 직접 누른다. 결과 화면에서 빠뜨린 핵심어로 모아 보여 준다
     function ivHit(k) {
       const r = ivLog[currentIndex]; if (!r) return; r.chk = true; r.hit = r.hit.includes(k) ? r.hit.filter(x => x !== k) : r.hit.concat(k); ivHitDraw(); saveResume();
@@ -1830,12 +1875,13 @@
     }
     const ivSec = (s) => s >= 60 ? `${Math.floor(s / 60)}분 ${s % 60}초` : `${s}초`;
     function revealInterview() {
+      if (filteredSession[currentIndex].locked) return payOpen();
       const i = filteredSession[currentIndex], n = filteredSession.length, sec = ivT0 ? Math.round((Date.now() - ivT0) / 1000) : 0; ivT0 = 0; ivClear();
       ivLog[currentIndex] = { q: i, sec: sec >= 5 && sec < 1800 ? sec : 0, hit: [], chk: false };
       document.getElementById('iRevealBtn').classList.add('hidden'); document.getElementById('iExpBox').classList.remove('hidden'); ivPhase('review');
       saveResume(); addPoints(1, null, { k: 'iv', cat: i.category, id: i.id }); document.getElementById('iBar').style.width = ((currentIndex + 1) / n * 100) + '%';
       document.getElementById('iKeywords').innerHTML = (i.key_points || []).map((k, x) => `<button type="button" aria-pressed="false" onclick="ivHit(${x})">${escH(k)}</button>`).join(''); ivHitDraw();
-      document.getElementById('iAnsText').innerText = i.interview_answer;
+      document.getElementById('iAnsText').innerText = i.interview_answer || '';
       const it = document.getElementById('iIntent'); it.classList.toggle('hidden', !i.intent); it.lastElementChild.textContent = i.intent || '';
       document.getElementById('iTime').textContent = ivLog[currentIndex].sec ? `답변 시간 ${ivSec(ivLog[currentIndex].sec)}` : '';
       ivRateDraw(i.id);
@@ -2626,7 +2672,7 @@
       const chip = document.getElementById('navPass'), tx = document.getElementById('navPassText');
       if (chip) chip.classList.toggle('hidden', !!acct.user && !PRM.loaded); if (tx) tx.textContent = PRM.pass.active ? '이용 중' : '이용권';
       if (typeof renderAcct === 'function') renderAcct();
-      pmBadges(); fxGate();
+      pmBadges(); fxGate(); ivSync(); if (currentViewId === 'view-setup') updateSetupHint();
     }
     async function meLoad() {
       if (!acct.user) { PRM.loaded = false; PRM.unlocked = new Set(FREE_PREVIEW); PRM.owned = new Set(FREE_PREVIEW); PRM.pass = { active: false, until: null }; PRM.cache = {}; passRender(); return; }
@@ -2814,7 +2860,7 @@
         : `<div class="wl-card ac-card"><div class="wl-top"><div><p class="eyebrow">MY ACCOUNT</p><h3>내 기록을 계정에 저장하기</h3></div><button type="button" class="wl-x" onclick="closeAcct()" aria-label="닫기">✕</button></div>
           <ul class="ac-list"><li>폰과 PC에서 같은 출석·웨이퍼·오답 노트를 이어 쓸 수 있어요</li><li>브라우저 데이터를 지워도 기록이 남아요</li><li>지금까지 이 기기에 쌓은 기록은 그대로 계정으로 합쳐져요</li></ul>
           ${IN_APP ? inAppHtml() : `<button type="button" class="ac-google" onclick="acctSignIn()">${gLogo}<span>구글로 로그인</span></button>`}${IN_APP ? '' : err}
-          <p class="ac-note">기본 이론·문제·단어장·면접·오답 노트는 로그인 없이 쓸 수 있어요. 무료 맛보기도 로그인 없이 볼 수 있고, 이용권은 로그인이 필요해요. 구글 이름·이메일·프로필 사진과 학습 기록만 저장해요.</p><p class="ac-priv">${priv}</p></div>`;
+          <p class="ac-note">기본 이론·문제·단어장·전공 면접·오답 노트는 로그인 없이 쓸 수 있어요. 무료 맛보기도 로그인 없이 볼 수 있고, 이용권은 로그인이 필요해요. 구글 이름·이메일·프로필 사진과 학습 기록만 저장해요.</p><p class="ac-priv">${priv}</p></div>`;
     }
     idle(acctInit, 3000);
     function updateNav() {
@@ -3040,7 +3086,7 @@
     // 📁 폴더 단위 풀기: 폴더(대분류/소분류)에 속한 이론과 연결된 문제·면접을 모아서 출제
     let folderCtx = null;
     function folderPool(kind, category, subject) {
-      const data = kind === 'quiz' ? allQuizData : allInterviewData, map = new Map();
+      const data = kind === 'quiz' ? allQuizData : ivOpenList(), map = new Map();
       allTheories.filter(t => t.category === category && (!subject || t.subject === subject) && !String(t.content).includes('채워질 예정'))
         .forEach(t => matchItems(data, t.title).forEach(x => map.set(x.id, x)));
       if (!subject) data.filter(x => x.category === category).forEach(x => map.set(x.id, x));
@@ -3062,7 +3108,8 @@
       const list = folderPool(kind, folderCtx.category, folderCtx.subject); if (!list.length) return;
       filteredSession = list.sort(() => Math.random() - 0.5).slice(0, kind === 'quiz' ? 10 : 5);
       currentKeyword = null; currentIndex = 0; correctCount = 0; sessionLog = []; currentMode = kind;
-      navTo(kind === 'quiz' ? 'view-quiz' : 'view-interview'); if (kind === 'quiz') renderQuiz(); else renderInterview();
+      if (kind !== 'quiz') return ivEnter();
+      navTo('view-quiz'); renderQuiz();
     }
 
     // ▶ 이어 풀기: 풀던 세션(문제/면접)을 저장해 두었다가 홈에서 이어서 시작
@@ -3092,7 +3139,8 @@
       filteredSession = list; currentIndex = r.next; correctCount = r.correct || 0; currentKeyword = r.kw || null; currentMode = r.mode;
       sessionLog = (r.log || []).map(e => { const q = e && list.find(x => x.id === e.id); return q ? { q, picked: e.picked, ok: e.picked === q.answer } : null; });
       if (r.mode === 'interview') { ivLogFor = filteredSession; ivLog = (r.iv || []).map((e, k) => e && list[k] ? { q: list[k], sec: e[0], hit: e[1] || [], chk: !!e[2] } : null); }
-      navTo(r.mode === 'quiz' ? 'view-quiz' : 'view-interview'); if (r.mode === 'quiz') renderQuiz(); else renderInterview();
+      if (r.mode !== 'quiz') return ivEnter();
+      navTo('view-quiz'); renderQuiz();
     }
 
     // 🔍 통합 검색 (이론 · 문제 · 면접)
@@ -3424,7 +3472,7 @@
         pass: fxOn, premium: () => fmPremium(), buy: () => payOpen(), lock: ico('lock'),
         set: (pos) => { learnState = { ...learnState, fm: pos }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; },
         theoryId: (title) => { const t = (typeof allTheories !== 'undefined' ? allTheories : []).find((x) => x.title === title); return t ? t.id : ''; },
-        hasInterview: (title) => matchItems(allInterviewData, title).length > 0,
+        hasInterview: (title) => matchItems(ivOpenList(), title).length > 0,
         mini: startMiniInterview, openTheory,
         openTerm: (name) => { loadGlossary().then(() => { const i = glFind(name); if (i >= 0) glFromTheory(i); else glOpenView(); }); },
       };
@@ -3590,7 +3638,7 @@
     }
     function rmPractice(id) {   // 로드맵에서 고른 면접 문항 하나만 연습
       const q = allInterviewData.find((x) => x.id === id); if (!q) return;
-      currentKeyword = ''; filteredSession = [q]; currentIndex = 0; correctCount = 0; currentMode = 'interview'; navTo('view-interview'); renderInterview();
+      currentKeyword = ''; filteredSession = [q]; currentIndex = 0; correctCount = 0; currentMode = 'interview'; ivEnter();
     }
     // ===== 🎮 직무 체험(현장·설계): 화면을 처음 열 때만 jx.js 를 불러온다 =====
     // 체험 4가지(알람 콘솔·SPC 운영실·파형 디버거·타이밍 ECO)는 #view-jx-run 한 화면을 함께 쓴다.

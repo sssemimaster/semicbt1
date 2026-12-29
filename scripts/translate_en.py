@@ -133,8 +133,8 @@ def run(kind, limit):
     out, done, skipped = [], 0, 0
     for x in src:
         k = key(x)
-        if not k:
-            continue
+        if not k or x.get('locked'):
+            continue  # 잠긴 면접 문항은 내용이 서버에만 있다
         if kind == 'theories' and x.get('category') == '심화 이론':
             continue  # 유료 글은 공개 레포에서 다루지 않는다
         h = src_hash(x, kind)
