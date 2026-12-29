@@ -2441,385 +2441,218 @@
   {
     "id": "INT-257f39ae",
     "category": "인성·경험",
-    "topic": "자기소개",
-    "steps": "intro",
-    "difficulty": "기초",
-    "question": "1분 동안 자기소개를 해 주세요.",
-    "interview_answer": "(예시 · 공정 직무) 저는 결과가 달라지면 이유를 끝까지 확인하는 지원자입니다. 학부 실험에서 같은 조건인데도 박막 두께가 다르게 나와, 3주 동안 시료 위치와 예열 시간을 하나씩 바꿔 가며 원인을 찾았습니다. 그 과정에서 조건을 한 번에 하나만 바꾸고 기록하는 습관이 생겼습니다. 이 습관은 데이터를 보고 조건을 조정하는 공정 엔지니어의 일과 맞닿아 있다고 생각합니다. 입사하면 담당 공정의 정상 상태부터 빠르게 익히겠습니다.",
-    "follow_up": "방금 말한 경험에서 본인이 직접 한 일은 정확히 무엇인가요?",
-    "follow_up_answer": "팀이 한 일과 내가 한 일을 나눠 말합니다. 예를 들어 \"측정은 셋이 나눠 했고, 바꿀 조건의 순서를 정하고 기록표를 만든 것은 저였습니다\"처럼 동작으로 답합니다.",
-    "intent": "성장 과정이 아니라, 이 직무에 왜 맞는 사람인지를 짧게 정리할 수 있는지 봅니다.",
-    "key_points": [
-      "나를 한 줄로",
-      "대표 경험 하나",
-      "직무와의 연결",
-      "1분 안팎"
-    ]
+    "locked": true
   },
   {
     "id": "INT-c9d002dd",
     "category": "인성·경험",
-    "topic": "지원 동기",
-    "difficulty": "기초",
-    "question": "우리 회사의 이 직무에 지원한 이유를 말씀해 주세요.",
-    "interview_answer": "(예시 · 공정 직무) 학부 실험에서 증착 시간을 똑같이 맞췄는데도 막 두께가 매번 달랐습니다. 챔버를 예열한 시간이 달랐다는 것을 알고 나서, 조건 하나가 결과를 바꾸는 일에 끌렸습니다. 공정 엔지니어가 하루에 하는 일을 찾아보니 데이터를 보고 조건을 바꾸고 다시 확인하는 일이었습니다. 제가 실험실에서 가장 오래 붙잡고 있던 일과 같아서 지원했습니다. 입사하면 먼저 담당 설비의 정상 데이터를 익히겠습니다.",
-    "follow_up": "다른 회사에도 같은 직무가 있는데 왜 우리 회사인가요?",
-    "follow_up_answer": "회사의 제품과 공정에서 이유를 찾습니다. 뉴스룸이나 사업보고서에서 확인한 사실 하나를 고르고, 그 사실이 내가 하고 싶은 일과 어떻게 이어지는지를 한 문장으로 말합니다. 연봉이나 규모처럼 어느 회사에나 할 수 있는 말은 뺍니다.",
-    "intent": "회사 칭찬이 아니라, 이 일을 알고 골랐는지를 봅니다.",
-    "key_points": [
-      "직접 겪은 계기",
-      "직무가 하는 일",
-      "내 경험과 겹치는 점",
-      "입사 후 첫 행동"
-    ]
+    "locked": true
   },
   {
     "id": "INT-36fadd07",
     "category": "인성·경험",
-    "topic": "실패 경험",
-    "difficulty": "기초",
-    "question": "실패했던 경험과 그 뒤에 무엇을 바꿨는지 말씀해 주세요.",
     "locked": true
   },
   {
     "id": "INT-55e3d332",
     "category": "인성·경험",
-    "topic": "갈등 해결",
-    "difficulty": "기초",
-    "question": "팀에서 의견이 부딪혔을 때 어떻게 해결했나요?",
     "locked": true
   },
   {
     "id": "INT-84d37a90",
     "category": "인성·경험",
-    "topic": "문제 해결",
-    "difficulty": "중급",
-    "question": "데이터를 근거로 문제를 해결한 경험이 있나요?",
     "locked": true
   },
   {
     "id": "INT-d136cdea",
     "category": "인성·경험",
-    "topic": "직무 이해",
-    "difficulty": "중급",
-    "question": "공정 직무와 설비 직무의 차이를 어떻게 이해하고 있나요?",
     "locked": true
   },
   {
     "id": "INT-73c4262a",
     "category": "인성·경험",
-    "topic": "교대 근무",
-    "difficulty": "기초",
-    "question": "교대 근무나 클린룸 근무를 잘할 수 있나요?",
     "locked": true
   },
   {
     "id": "INT-1635f4d8",
     "category": "인성·경험",
-    "topic": "안전과 원칙",
-    "difficulty": "중급",
-    "question": "납기가 급한데 안전 절차를 줄이자는 말을 들으면 어떻게 하시겠어요?",
     "locked": true
   },
   {
     "id": "INT-f60a7440",
     "category": "인성·경험",
-    "topic": "장단점",
-    "difficulty": "기초",
-    "question": "본인의 단점은 무엇이고 어떻게 다루고 있나요?",
     "locked": true
   },
   {
     "id": "INT-7e22a406",
     "category": "인성·경험",
-    "topic": "직무 역량",
-    "difficulty": "중급",
-    "question": "전공이 직무와 다른데, 부족한 부분을 어떻게 채웠나요?",
     "locked": true
   },
   {
     "id": "INT-75e8767c",
     "category": "인성·경험",
-    "topic": "협업",
-    "difficulty": "중급",
-    "question": "맡은 일이 아니었는데 나서서 한 경험이 있나요?",
     "locked": true
   },
   {
     "id": "INT-9a70de84",
     "category": "인성·경험",
-    "topic": "입사 후 포부",
-    "difficulty": "기초",
-    "question": "입사 후 1년 동안 무엇을 하고 싶나요?",
     "locked": true
   },
   {
     "id": "INT-04f90a0f",
     "category": "인성·경험",
-    "topic": "강점",
-    "difficulty": "기초",
-    "question": "본인의 가장 큰 강점은 무엇인가요?",
     "locked": true
   },
   {
     "id": "INT-a0949cfe",
     "category": "인성·경험",
-    "topic": "도전 경험",
-    "difficulty": "중급",
-    "question": "지금까지 도전한 목표 중 가장 어려웠던 것은 무엇인가요?",
     "locked": true
   },
   {
     "id": "INT-c2670070",
     "category": "인성·경험",
-    "topic": "실수 대응",
-    "difficulty": "중급",
-    "question": "내 실수를 뒤늦게 알게 되면 어떻게 하시겠어요? 비슷한 경험이 있다면 함께 말씀해 주세요.",
     "locked": true
   },
   {
     "id": "INT-23e58049",
     "category": "인성·경험",
-    "topic": "학습 경험",
-    "difficulty": "기초",
-    "question": "처음 접하는 것을 짧은 시간에 익힌 경험이 있나요?",
     "locked": true
   },
   {
     "id": "INT-d3e8ecc0",
     "category": "인성·경험",
-    "topic": "스트레스 관리",
-    "difficulty": "기초",
-    "question": "스트레스를 받을 때 어떻게 관리하나요?",
-    "steps": "view",
     "locked": true
   },
   {
     "id": "INT-0948580a",
     "category": "인성·경험",
-    "topic": "배치와 근무지",
-    "difficulty": "중급",
-    "question": "원하지 않는 직무나 근무지에 배치되면 어떻게 하시겠어요?",
-    "steps": "view",
     "locked": true
   },
   {
     "id": "INT-03fb95d2",
     "category": "인성·경험",
-    "topic": "팀 역할",
-    "difficulty": "기초",
-    "question": "팀에서 주로 어떤 역할을 맡나요?",
     "locked": true
   },
   {
     "id": "INT-78a03a7b",
     "category": "인성·경험",
-    "topic": "산업 이슈",
-    "difficulty": "중급",
-    "question": "최근 반도체 분야에서 관심 있게 본 이슈는 무엇인가요?",
-    "steps": "view",
     "locked": true
   },
   {
     "id": "INT-e1492f27",
     "category": "인성·경험",
-    "topic": "약점 질문",
-    "difficulty": "고급",
-    "question": "학점이 낮거나 공백 기간이 있는데, 이유가 무엇인가요?",
-    "steps": "view",
     "locked": true
   },
   {
     "id": "INT-4d8c3fff",
     "category": "인성·경험",
-    "topic": "마지막 한마디",
-    "difficulty": "기초",
-    "question": "마지막으로 하고 싶은 말이 있나요?",
     "locked": true
   },
   {
     "id": "INT-0d92dcea",
     "category": "직무 실무",
-    "topic": "알람 대응 시나리오",
     "theory_id": "TH-56e74739",
-    "difficulty": "중급",
-    "question": "담당 장비에서 알람이 울렸습니다. 어떤 순서로 대응하시겠어요?",
-    "interview_answer": "먼저 사람에게 위험한 알람인지 확인합니다. 가스, 화학물질, 전기와 관련되면 대피와 신고가 먼저입니다. 그렇지 않으면 알람 코드와 발생 시각, 그때의 공정 단계를 적고 챔버 안에 웨이퍼가 있는지 확인합니다. 원인을 모른 채 해제부터 누르지 않고, 정해진 대응 절차를 따릅니다. 절차에 없거나 반복되면 엔지니어에게 알리고 해당 로트를 보류한 뒤 조치 내용을 기록합니다.",
-    "follow_up": "리셋했더니 알람이 사라졌습니다. 바로 다시 돌려도 될까요?",
-    "follow_up_answer": "알람이 꺼진 것과 원인이 없어진 것은 다릅니다. 로그에서 원인을 확인하고, 진행 중이던 웨이퍼의 상태와 재가동 조건이 절차에 맞는지 확인한 뒤에 돌립니다.",
-    "key_points": [
-      "안전 먼저",
-      "기록과 웨이퍼 확인",
-      "절차대로 조치",
-      "보고와 보류"
-    ]
+    "locked": true
   },
   {
     "id": "INT-87c49afb",
     "category": "직무 실무",
-    "topic": "인터락과 비상 대응",
-    "difficulty": "중급",
-    "question": "생산이 급한데 인터락 때문에 장비가 멈췄습니다. 잠깐 해제하면 돌아갈 것 같다면 어떻게 하시겠어요?",
     "theory_id": "TH-9d9a8089",
     "locked": true
   },
   {
     "id": "INT-f4ac64e5",
     "category": "직무 실무",
-    "topic": "정비 후 복귀: 시운전과 시즈닝",
-    "difficulty": "고급",
-    "question": "PM을 마친 장비를 생산에 다시 투입하기 전에 무엇을 확인해야 하나요?",
     "theory_id": "TH-60b7bf7f",
     "locked": true
   },
   {
     "id": "INT-4e3403e8",
     "category": "직무 실무",
-    "topic": "예방정비(PM)와 누설 점검",
-    "difficulty": "고급",
-    "question": "챔버 압력이 평소의 도달 압력까지 내려가지 않습니다. 원인을 어떻게 좁히겠어요?",
     "theory_id": "TH-490a07dd",
     "locked": true
   },
   {
     "id": "INT-29022a1f",
     "category": "직무 실무",
-    "topic": "클린룸 규칙과 파티클",
-    "difficulty": "중급",
-    "question": "어느 날부터 특정 장비를 지난 웨이퍼의 파티클이 늘었습니다. 어떻게 접근하겠어요?",
     "theory_id": "TH-6843f2ca",
     "locked": true
   },
   {
     "id": "INT-05a22c9f",
     "category": "직무 실무",
-    "topic": "화학물질과 특수가스 안전",
-    "difficulty": "중급",
-    "question": "작업 중 가스 누출 경보가 울리면 어떻게 행동해야 하나요?",
     "theory_id": "TH-bea378b5",
     "locked": true
   },
   {
     "id": "INT-f0e0fc00",
     "category": "직무 실무",
-    "topic": "SPC 관리도 읽기",
     "theory_id": "TH-d9bed0e1",
-    "difficulty": "중급",
-    "question": "관리 한계를 벗어난 것과 규격을 벗어난 것은 어떻게 다른가요?",
-    "interview_answer": "관리 한계는 공정의 실제 데이터로 계산한 선이고, 규격 한계는 제품이 쓰일 수 있는지를 정한 선입니다. 관리 한계를 벗어나면 평소와 다른 일이 생겼다는 신호이고, 규격을 벗어나면 그 제품이 요구를 만족하지 못한다는 뜻입니다. 그래서 규격 안이어도 관리 한계를 벗어나면 원인을 확인해야 합니다. 반대로 공정이 안정해도 산포가 크면 규격을 벗어난 제품이 나올 수 있습니다.",
-    "follow_up": "규격이 넉넉한데 관리 한계를 규격에 맞춰 넓히면 안 되나요?",
-    "follow_up_answer": "그러면 공정이 변한 것을 늦게 알게 됩니다. 관리 한계는 공정의 평소 흔들림을 나타내야 하며, 공정이 실제로 개선되거나 바뀌었을 때 데이터로 다시 계산합니다.",
-    "key_points": [
-      "공정 데이터",
-      "제품 요구",
-      "이상 신호",
-      "따로 관리"
-    ]
+    "locked": true
   },
   {
     "id": "INT-34822b79",
     "category": "직무 실무",
-    "topic": "품질 용어와 지표 (Cpk · DPPM · Excursion)",
-    "difficulty": "중급",
-    "question": "Cp와 Cpk의 차이를 설명해 주세요.",
     "theory_id": "TH-9d3a6f05",
     "locked": true
   },
   {
     "id": "INT-66c0d79e",
     "category": "직무 실무",
-    "topic": "Excursion 대응: Hold · 영향 범위 · 처분",
-    "difficulty": "고급",
-    "question": "측정값이 갑자기 크게 벗어난 로트가 나왔습니다. 품질 담당이라면 무엇부터 하겠어요?",
     "theory_id": "TH-7d4000b6",
     "locked": true
   },
   {
     "id": "INT-7c6fbcfd",
     "category": "직무 실무",
-    "topic": "측정을 믿는 법 (Gauge R&R)",
-    "difficulty": "중급",
-    "question": "측정값이 이상할 때, 공정이 아니라 측정의 문제인지 어떻게 확인하겠어요?",
     "theory_id": "TH-1886d83d",
     "locked": true
   },
   {
     "id": "INT-94150931",
     "category": "직무 실무",
-    "topic": "공통점 분석: 어느 장비가 범인인가",
-    "difficulty": "고급",
-    "question": "불량이 늘었을 때 원인 장비를 어떻게 좁혀 가겠어요?",
     "theory_id": "TH-09e5f6b8",
     "locked": true
   },
   {
     "id": "INT-3a24088e",
     "category": "직무 실무",
-    "topic": "고객 불량 대응: RMA와 8D 보고서",
-    "difficulty": "고급",
-    "question": "고객이 불량 칩을 돌려보냈습니다. 어떤 순서로 대응하겠어요?",
     "theory_id": "TH-181dccb7",
     "locked": true
   },
   {
     "id": "INT-87031b5c",
     "category": "직무 실무",
-    "topic": "타이밍 클로저와 STA 읽기",
     "theory_id": "TH-270a97fe",
-    "difficulty": "고급",
-    "question": "셋업 위반과 홀드 위반은 각각 어떻게 해결하나요?",
-    "interview_answer": "셋업 위반은 데이터가 다음 클록 에지보다 늦게 도착하는 문제입니다. 경로의 논리를 줄이거나 나누고, 셀 크기와 배치를 조정해 지연을 줄이며, 필요하면 클록 스큐를 활용합니다. 홀드 위반은 데이터가 너무 빨리 바뀌어 같은 에지에 잡은 값이 깨지는 문제입니다. 짧은 경로에 버퍼 같은 지연을 넣어 해결합니다. 클록 주파수를 낮추면 셋업은 나아지지만 홀드는 대부분 그대로입니다.",
-    "follow_up": "홀드 위반이 남은 채 칩을 만들면 어떻게 되나요?",
-    "follow_up_answer": "주파수를 낮춰도 고칠 수 없어 칩이 오동작할 수 있습니다. 그래서 여러 전압·온도 조건에서 홀드를 확인하고 테이프아웃 전에 반드시 없앱니다.",
-    "key_points": [
-      "도착이 늦음",
-      "너무 빨리 바뀜",
-      "지연 줄이기와 늘리기",
-      "주파수의 영향"
-    ]
+    "locked": true
   },
   {
     "id": "INT-dc6ff858",
     "category": "직무 실무",
-    "topic": "클록과 타이밍 기초",
-    "difficulty": "고급",
-    "question": "서로 다른 클록을 쓰는 블록 사이에서 신호를 넘길 때 무엇을 주의해야 하나요?",
     "theory_id": "TH-0d974c8b",
     "locked": true
   },
   {
     "id": "INT-a7e3d60b",
     "category": "직무 실무",
-    "topic": "설계 검증 기초",
-    "difficulty": "중급",
-    "question": "검증이 충분하다고 어떻게 판단하나요?",
     "theory_id": "TH-4b96e006",
     "locked": true
   },
   {
     "id": "INT-51a6256a",
     "category": "직무 실무",
-    "topic": "전력 설계 (IR drop · 전력 게이팅)",
-    "difficulty": "중급",
-    "question": "칩의 전력을 줄이는 방법을 설명해 주세요.",
     "theory_id": "TH-5dd99a9c",
     "locked": true
   },
   {
     "id": "INT-1e48ae82",
     "category": "직무 실무",
-    "topic": "설계 규칙(DRC/LVS)과 DFM",
-    "difficulty": "기초",
-    "question": "DRC와 LVS는 각각 무엇을 확인하나요?",
     "theory_id": "TH-9041ae29",
     "locked": true
   },
   {
     "id": "INT-24ce76ff",
     "category": "직무 실무",
-    "topic": "스캔 체인과 ATPG",
-    "difficulty": "중급",
-    "question": "칩에 스캔 체인을 넣는 이유는 무엇인가요?",
     "theory_id": "TH-51c10225",
     "locked": true
   }

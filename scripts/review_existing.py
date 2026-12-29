@@ -125,7 +125,7 @@ def run_kind(kind, limit, theories, log):
     draft_path = g.draft_q_path if kind == "quiz" else g.draft_i_path
     live = g.load_json_list(live_path)
     queued = {d.get("replaces") for d in g.load_json_list(draft_path) if d.get("replaces")}
-    pool = [x for x in live if isinstance(x, dict) and x.get("id") not in queued and not already_checked(x, log, kind)]
+    pool = [x for x in live if isinstance(x, dict) and not x.get("locked") and x.get("id") not in queued and not already_checked(x, log, kind)]
     todo = pool[:limit]
     label = "객관식" if kind == "quiz" else "면접"
     print(f"[{label}] 정식 {len(live)}개 중 아직 점검 안 한 문항 {len(pool)}개 → 이번에 {len(todo)}개 점검 (대기열 {len(queued)}개·기록된 문항·새 형식 문항은 제외)")

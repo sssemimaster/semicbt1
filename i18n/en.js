@@ -10109,7 +10109,6 @@ Object.assign(window.I18N_EN, {
 });
 Object.assign(window.I18N_EN, {
   "자기소개": "Self-introduction",
-  "성장 과정이 아니라, 이 직무에 왜 맞는 사람인지를 짧게 정리할 수 있는지 봅니다.": "Not your life story: whether you can say briefly why you suit this role.",
   "도전 경험": "Taking on a challenge",
   "실수 대응": "Handling a mistake",
   "학습 경험": "Learning something new",
@@ -10129,15 +10128,15 @@ Object.assign(window.I18N_EN, {
   "생각을 한 문장으로": "Your view in one sentence",
   "그렇게 생각하는 근거": "Why you think so",
   "실제로 할 일": "What you would actually do",
-  "회사 칭찬이 아니라, 이 일을 알고 골랐는지를 봅니다.": "This checks whether you chose the role knowing what it involves, not whether you can praise the company.",
   "기간 중 새로 올라오는 유료 콘텐츠도 포함돼요. 기초 이론·문제·전공 면접·단어장은 이용권 없이 무료예요.": "Paid content added during your pass is included. Basic theory, questions, major interview questions and the glossary are free without a pass.",
   "기본 이론·문제·단어장·전공 면접·오답 노트는 로그인 없이 쓸 수 있어요. 무료 맛보기도 로그인 없이 볼 수 있고, 이용권은 로그인이 필요해요. 구글 이름·이메일·프로필 사진과 학습 기록만 저장해요.": "Basic theory, questions, glossary, major interview questions and the mistake note work without logging in. Free previews need no login either; a pass needs one. Only your Google name, email, profile photo and study records are saved.",
-  "이 질문의 답안은 이용권으로 열려요": "A pass opens the answer to this question",
-  "답안은 이용권으로 열려요": "A pass opens the answer",
-  "이 질문 연습하며 답안 보기": "Practice this question and see the answer",
-  "답안을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요": "Couldn't load the answer. Please try again in a moment",
-  "면접 답안 {0}문항은 이용권으로 열려요": "A pass opens {0} interview answers",
-  "면접 답안": "Interview answers",
   "직무 실무 · 인성·경험": "Job practice · Personality",
-  "모범 답안·꼬리 질문·핵심어 점검": "Model answers, follow-ups, key-point check"
+  "질문·모범 답안·꼬리 질문·핵심어 점검": "Questions, model answers, follow-ups, key-point check",
+  "면접 질문·답안": "Interview Q&A",
+  "직무 실무·인성·경험은 이용권이 있어야 열려요": "Job practice and personality need a pass",
+  "이용권 보기 →": "See passes →",
+  "위 4개 분야를 섞어서": "Mix the four areas above",
+  "직무 실무·인성·경험 {0}문항은 이용권으로 열려요": "A pass opens {0} job-practice and personality questions",
+  "질문을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요": "Couldn't load the questions. Please try again in a moment",
+  "이용권 확인 중이에요. 잠시 뒤 다시 눌러 주세요": "Checking your pass. Please try again in a moment"
 });

@@ -1764,7 +1764,6 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
 .iv-paid svg { width: .72rem; height: .72rem; }
 .iv-locknote { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .75rem; margin: -.5rem 0 1.25rem; padding: .7rem .9rem; border: 1px solid rgba(180,83,9,.35); border-radius: .75rem; font-size: .78rem; text-align: left; color: #475569; } .iv-locknote.hidden { display: none; }
 .iv-locknote em { flex: none; font-style: normal; font-weight: 800; color: #b45309; } html.dark .iv-locknote { color: #cbd5e1; border-color: rgba(245,185,66,.35); } html.dark .iv-locknote em { color: #f5b942; }
-#iExpBox.locked .iv-ans, #iExpBox.locked #iFollow { display: none; }
 /* 사업자 정보: 모바일에서는 접어 두고, 펼치면 한 줄씩 보여 준다. 데스크톱에서는 항상 펼쳐 둔다 */
 .biz-sum { list-style: none; display: inline-flex; align-items: center; gap: .3rem; } .biz-sum::-webkit-details-marker { display: none; }
 .biz-sum::after { content: '▾'; font-size: 10px; transition: transform .2s; } #bizBox[open] .biz-sum::after { transform: rotate(180deg); }
@@ -2361,7 +2360,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <span><b class="text-sm text-slate-800 dark:text-white">모의고사 모드</b><br><span class="text-xs text-slate-400 dark:text-slate-500">문항당 90초 타이머 · 풀이 중 정답 비공개 · 마지막에 채점</span></span>
           <input type="checkbox" id="examToggle" class="sr-only" onchange="updateSetupHint()"><span class="sw"></span>
         </label>
-        <button onclick="startSession()" class="w-full pbtn font-bold py-3.5 rounded-xl shadow-md text-[15px]">시작하기 →</button>
+        <button id="setupStart" onclick="startSession()" class="w-full pbtn font-bold py-3.5 rounded-xl shadow-md text-[15px]">시작하기 →</button>
       </div>
     </div>
 
@@ -2405,8 +2404,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           </div>
           <div class="m-dock iv-dock"><button id="iRevealBtn" onclick="revealInterview()">답변 마치고 확인하기</button></div>
           <div id="iExpBox" class="hidden">
-            <div id="iLock"></div><section class="iv-ans"><div class="iv-h"><h3>핵심어 점검</h3><span id="iTime"></span></div><p class="iv-hint">답변에 넣은 핵심어 고르기 <b id="iHitN">0/4</b></p><div id="iKeywords"></div></section>
-            <section class="iv-ans"><div id="iIntent" class="iv-intent hidden"><b>질문의 의도</b><p></p></div><h3>모범 답안</h3><p id="iAnsText"></p></section>
+            <section><div class="iv-h"><h3>핵심어 점검</h3><span id="iTime"></span></div><p class="iv-hint">답변에 넣은 핵심어 고르기 <b id="iHitN">0/4</b></p><div id="iKeywords"></div></section>
+            <section><div id="iIntent" class="iv-intent hidden"><b>질문의 의도</b><p></p></div><h3>모범 답안</h3><p id="iAnsText"></p></section>
             <section id="iFollow" class="hidden"><h3>꼬리 질문</h3><p id="iFollowQ"></p><button type="button" class="iv-fb" onclick="this.parentNode.classList.add('open')">답한 뒤 확인하기</button><p id="iFollowA"></p></section>
             <section><h3>내 답변 평가</h3><div id="iRate" class="iv-rate" role="group" aria-label="내 답변 표시"><button type="button" data-v="1" aria-pressed="false" onclick="ivRate(1)">다시 연습</button><button type="button" data-v="2" aria-pressed="false" onclick="ivRate(2)">말할 수 있음</button></div></section>
             <div class="m-dock iv-dock two"><button onclick="openReportModal()">제보</button><button id="iNextBtn">다음 질문</button></div>
