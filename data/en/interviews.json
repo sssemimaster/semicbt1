@@ -2014,5 +2014,313 @@
 "Mobility",
 "Notch"
 ]
+},
+{
+"id": "INT-31477cca",
+"_h": "deb1c15c",
+"question": "Explain the difference between conductors, semiconductors and insulators using energy bands.",
+"follow_up": "What happens to the resistance of a metal and of a semiconductor as temperature rises?",
+"follow_up_answer": "In a metal the number of carriers stays the same while scattering by lattice vibration increases, so resistance rises. In an intrinsic semiconductor the number of excited electrons grows sharply, so resistance falls.",
+"interview_answer": "They differ in the band gap between the filled valence band and the empty conduction band. In a conductor the bands overlap or a band is only partly filled, so electrons move right away. In an insulator the gap is large and almost no electrons reach the conduction band at room temperature. A semiconductor has a small gap, about 1.1 eV for silicon, so heat, light or doping can change the number of carriers greatly.",
+"key_points": [
+"Band gap",
+"Band overlap and filling",
+"Controlling carrier number",
+"Temperature dependence"
+]
+},
+{
+"id": "INT-5e514a0a",
+"_h": "f189a7ad",
+"question": "How are n-type and p-type semiconductors made, and how do they differ?",
+"follow_up": "Does an n-type semiconductor carry a net negative charge?",
+"follow_up_answer": "No. The donor atoms that gave up electrons remain as positive ions, so the material as a whole is electrically neutral.",
+"interview_answer": "Each silicon atom forms four bonds. Adding a group V element such as phosphorus or arsenic leaves one extra electron that is easily freed, giving n-type material with electrons as majority carriers. Adding a group III element such as boron leaves one bond missing, giving p-type material with holes as majority carriers. Setting resistivity through doping concentration is the starting point of semiconductor devices.",
+"key_points": [
+"Donor and acceptor",
+"Majority carriers",
+"Resistivity control",
+"Charge neutrality"
+]
+},
+{
+"id": "INT-269a7264",
+"_h": "5db21eb2",
+"question": "What happens when forward and reverse voltages are applied to a PN junction?",
+"follow_up": "What happens to the junction capacitance under reverse bias?",
+"follow_up_answer": "A wider depletion region is like moving two plates apart, so capacitance decreases.",
+"interview_answer": "Forward bias puts positive voltage on the p side and negative on the n side. The built-in barrier drops and the depletion region narrows, so majority carriers cross over and current rises exponentially with voltage. Reverse bias raises the barrier and widens the depletion region, blocking majority carriers. Only a very small leakage current from minority carriers flows.",
+"key_points": [
+"Barrier height",
+"Depletion width",
+"Majority and minority carriers",
+"Rectification"
+]
+},
+{
+"id": "INT-1cda500b",
+"_h": "b11db77a",
+"question": "Explain the difference between Zener breakdown and avalanche breakdown.",
+"follow_up": "Is the device always destroyed when breakdown occurs?",
+"follow_up_answer": "No. Breakdown itself can be reversible. Damage comes from heat when the current is not limited. A Zener diode uses this region to hold a voltage steady.",
+"interview_answer": "In both, current rises sharply once reverse voltage passes a certain value. Zener breakdown happens when heavy doping makes the depletion region thin and electrons tunnel across the band gap, at a relatively low voltage. Avalanche breakdown happens when light doping makes the region wide and accelerated carriers strike atoms, creating electron-hole pairs in a chain reaction, at a higher voltage.",
+"key_points": [
+"Tunneling",
+"Impact ionization",
+"Doping and voltage",
+"Current limiting"
+]
+},
+{
+"id": "INT-d2201e64",
+"_h": "5389cc9a",
+"question": "What is the difference between a Schottky contact and an ohmic contact?",
+"follow_up": "Why does contact resistance matter more as features shrink?",
+"follow_up_answer": "A smaller contact area means higher contact resistance. Even if channel resistance falls, the contact can limit the current.",
+"interview_answer": "It is how the energy barrier acts where metal meets semiconductor. A Schottky contact rectifies, passing current well in one direction. An ohmic contact has low resistance both ways and current proportional to voltage. Device electrodes need ohmic contacts, so the contact region is heavily doped to make the barrier thin enough for tunneling, and silicide is used.",
+"key_points": [
+"Energy barrier",
+"Rectifying versus linear",
+"Heavy doping and tunneling",
+"Contact area"
+]
+},
+{
+"id": "INT-d007417e",
+"_h": "0122608b",
+"question": "What kinds of leakage current does a MOSFET have, and how is each reduced?",
+"follow_up": "Which of these does DIBL affect?",
+"follow_up_answer": "Drain voltage lowers the barrier at the source side, the threshold voltage drops, and subthreshold leakage increases.",
+"interview_answer": "There are four main kinds. Subthreshold leakage flows below threshold and is reduced by raising the threshold voltage or strengthening gate control of the channel. Gate leakage is tunneling through the oxide, so a high-k dielectric allows a physically thicker film. Junction leakage is reverse current between drain and body, managed through the doping profile. GIDL comes from a strong field where the gate overlaps the drain, so the overlap and drain doping are tuned to lower the field.",
+"key_points": [
+"Subthreshold",
+"Gate tunneling",
+"Junction leakage",
+"GIDL"
+]
+},
+{
+"id": "INT-ab6533c2",
+"_h": "a2905015",
+"question": "Why does current keep flowing after pinch-off has cut the channel?",
+"follow_up": "In practice current still rises slightly in saturation. Why?",
+"follow_up_answer": "A higher drain voltage moves the pinch-off point toward the source and shortens the effective channel. This is channel length modulation.",
+"interview_answer": "Pinch-off means the inversion layer vanishes at the drain end, not that the path for current is blocked. Electrons reaching the end of the channel are swept quickly across the depletion region to the drain by a strong field. The channel between source and pinch-off point sets the current, so it stays nearly constant, or saturated, as drain voltage rises.",
+"key_points": [
+"Inversion layer at the drain end",
+"Field in the depletion region",
+"What sets the current",
+"Channel length modulation"
+]
+},
+{
+"id": "INT-55f58801",
+"_h": "aa5a25f5",
+"question": "Explain how a CMOS inverter works and why it uses little power.",
+"follow_up": "What is the switching power proportional to?",
+"follow_up_answer": "To load capacitance, the square of supply voltage and switching rate, so lowering voltage helps a lot. There is also a brief current while both devices are on during a transition.",
+"interview_answer": "A PMOS sits on the supply side and an NMOS on the ground side, with both gates tied to the input. A low input turns on the PMOS and pulls the output high; a high input turns on the NMOS and pulls it low. In either state one of them is off, so there is no path from supply to ground and only leakage flows at rest. Power is used mainly when the output switches.",
+"key_points": [
+"PMOS and NMOS placement",
+"Complementary action",
+"Static power",
+"Dynamic power"
+]
+},
+{
+"id": "INT-ada7ed82",
+"_h": "9085cbcf",
+"question": "In NAND, what improves and what gets worse going from SLC to TLC and QLC?",
+"follow_up": "How is the reduced margin made up?",
+"follow_up_answer": "With error-correcting codes, programming in small voltage steps with verification, using part of the memory as an SLC cache, and spreading wear evenly across cells.",
+"interview_answer": "Bits per cell rise from one to three to four, so capacity per area grows and cost per bit falls. But the threshold voltage states to tell apart grow from 2 to 8 to 16, leaving less margin between them. Programming and reading get slower, and endurance and retention margin shrink.",
+"key_points": [
+"Cost per bit",
+"Number of voltage states",
+"Speed and endurance",
+"Error correction"
+]
+},
+{
+"id": "INT-14fc15ba",
+"_h": "8529e877",
+"question": "What is the difference between floating gate and charge trap flash (CTF)?",
+"follow_up": "What is the weakness of CTF?",
+"follow_up_answer": "Trapped charge can escape over time or spread sideways along the nitride, which can hurt retention. It is managed through trap properties and the film stack.",
+"interview_answer": "It is where the charge is held. Floating gate stores it in conductive polysilicon; CTF stores it in traps in insulating silicon nitride. In an insulator the charge stays in place, so one oxide defect does not drain all of it and interference between cells is lower. The simpler structure suits vertical stacking in 3D NAND.",
+"key_points": [
+"Conducting or insulating storage layer",
+"Leakage path",
+"Cell interference",
+"Charge migration and retention"
+]
+},
+{
+"id": "INT-54de2b15",
+"_h": "bb7f4f8d",
+"question": "Explain the difference between a BJT and a MOSFET.",
+"follow_up": "How does an IGBT relate to the two?",
+"follow_up_answer": "It is a power device that is voltage-controlled at the input like a MOSFET and carries large current at the output like a BJT.",
+"interview_answer": "A BJT is current-controlled: a small base current sets the collector current, and both electrons and holes take part. A MOSFET is voltage-controlled: a gate voltage across an insulator opens or closes the channel, and one type of carrier conducts. Because the gate draws almost no DC current and the device scales well, MOSFETs became the core of digital ICs, while BJTs are used where drive current and amplification matter.",
+"key_points": [
+"Current or voltage control",
+"Carrier types",
+"Integration and power",
+"Uses"
+]
+},
+{
+"id": "INT-a1a21d55",
+"_h": "9c2689c2",
+"question": "Explain the difference between LPCVD and PECVD and where each is used.",
+"follow_up": "Why does PECVD nitride differ in quality from LPCVD nitride?",
+"follow_up_answer": "At low temperature more hydrogen from the precursors stays in the film and the film is less dense. On the other hand, plasma conditions let you tune its stress.",
+"interview_answer": "They differ in where the reaction energy comes from. LPCVD drives the reaction thermally at low pressure and gives good uniformity, step coverage and film quality, but many processes run at about 600 degrees Celsius or higher. PECVD uses plasma to deposit at around 400 degrees or below. So PECVD is used for dielectrics and passivation after metal wiring, and LPCVD for front-end films such as nitride or polysilicon that can take heat.",
+"key_points": [
+"Heat or plasma",
+"Process temperature",
+"Film quality and step coverage",
+"Before or after wiring"
+]
+},
+{
+"id": "INT-b6954d39",
+"_h": "fb9ec781",
+"question": "Explain the difference between CCP and ICP plasma sources.",
+"follow_up": "What is gained by controlling density and ion energy separately?",
+"follow_up_answer": "You can keep the etch rate while lowering ion impact, which makes it easier to raise selectivity and reduce damage. CCP can also separate them to a degree with two power sources at different frequencies.",
+"interview_answer": "CCP makes plasma by applying RF voltage between two facing electrodes. It gives high ion energy and moderate density, so it is widely used to etch strongly bonded dielectrics such as oxide. ICP drives RF current through a coil and makes plasma with the induced electric field. Its density is high, and a separate wafer bias controls ion energy independently, so it is widely used for silicon and metal etch.",
+"key_points": [
+"How power is coupled",
+"Plasma density",
+"Ion energy",
+"What is etched"
+]
+},
+{
+"id": "INT-986e8c32",
+"_h": "f32212b0",
+"question": "What is plasma and why is it used in semiconductor processing?",
+"follow_up": "Electron temperature is very high, so why does the wafer not melt?",
+"follow_up_answer": "Process plasma is a low-pressure, non-equilibrium state: only the light electrons carry high energy, while gas and ions are far cooler. Ion bombardment still adds heat, so the wafer is cooled.",
+"interview_answer": "It is a state in which part of a gas has split into ions and electrons while staying neutral overall. With an electric field in vacuum, accelerated electrons collide with gas and create ions and radicals. Radicals react readily, and ions can be accelerated in a direction by the field. This allows deposition without much heat, near-vertical etching, sputtering and resist stripping.",
+"key_points": [
+"Ions, electrons, radicals",
+"Electron collisions",
+"Low-temperature processing",
+"Directionality"
+]
+},
+{
+"id": "INT-b08e71d9",
+"_h": "9e719139",
+"question": "Why is vacuum needed in semiconductor processing?",
+"follow_up": "Why are pumps used in two stages to reach high vacuum?",
+"follow_up_answer": "High-vacuum pumps such as turbo pumps cannot work directly from atmospheric pressure. A dry pump first lowers the pressure, then the high-vacuum pump takes over.",
+"interview_answer": "First, it keeps oxygen, moisture and particles in air from mixing into films or oxidizing surfaces. Second, with fewer gas molecules the mean free path is long, so ions and atoms travel where intended without colliding. Third, low pressure makes stable plasma easier and lets reaction by-products be removed quickly.",
+"key_points": [
+"Contamination control",
+"Mean free path",
+"Plasma and by-products",
+"Roughing and high-vacuum pumps"
+]
+},
+{
+"id": "INT-205387f4",
+"_h": "7ec11ee8",
+"question": "Why is CMP needed and how does it remove material?",
+"follow_up": "What does the removal rate depend on?",
+"follow_up_answer": "Basically it is proportional to pressure and relative speed (Preston equation). Slurry composition, pad condition and pattern density also matter.",
+"interview_answer": "Repeated deposition and etching leave height differences on the surface. These exceed lithography focus margin and can break or leave metal in upper wiring, so the surface must be flattened. In CMP, chemicals in the slurry soften the surface and abrasive particles and the pad remove it mechanically. Planarizing STI oxide and clearing excess copper in damascene are typical uses.",
+"key_points": [
+"Planarization",
+"Lithography focus",
+"Chemical and mechanical action",
+"Pressure and speed"
+]
+},
+{
+"id": "INT-31769875",
+"_h": "86b303b6",
+"question": "Compare diffusion and ion implantation as ways of adding dopants.",
+"follow_up": "Why keep the anneal after implantation short?",
+"follow_up_answer": "Long heating lets dopants diffuse and deepens shallow junctions. A short high-temperature step such as RTP activates them while limiting diffusion.",
+"interview_answer": "Diffusion lets dopants soak in down a concentration gradient at high temperature. Damage is small, but dopants also spread sideways, and concentration and depth are hard to set separately. Ion implantation accelerates ions into the wafer, with energy setting depth and dose setting amount. It can use resist as a mask at low temperature and suits fine devices, but it damages the crystal, so annealing repairs it and activates the dopants.",
+"key_points": [
+"Thermal diffusion versus implantation",
+"Depth and dose control",
+"Lateral spread",
+"Damage and anneal"
+]
+},
+{
+"id": "INT-a943731a",
+"_h": "e0195201",
+"question": "What is channeling in ion implantation and how is it prevented?",
+"follow_up": "What side effect does tilted implantation have?",
+"follow_up_answer": "Gate or resist structures shade one side, so less dopant arrives there. Rotating the wafer and splitting the implant reduces this shadowing.",
+"interview_answer": "Silicon is a crystal, so along certain directions there are open paths between atoms. Ions entering along them collide less, go deeper than expected and leave a long tail in the depth profile. The wafer is usually tilted by about 7 degrees and rotated, or ions are implanted through a thin oxide to scatter their direction. Making the surface amorphous first is another way.",
+"key_points": [
+"Crystal channels",
+"Deep tail",
+"Tilt, oxide, amorphization",
+"Shadowing"
+]
+},
+{
+"id": "INT-49c41fc5",
+"_h": "1fa209e3",
+"question": "Why is a post-exposure bake (PEB) done?",
+"follow_up": "How can the reflection itself be reduced?",
+"follow_up_answer": "A bottom anti-reflective coating (BARC) under the resist cuts the light returning from the substrate.",
+"interview_answer": "When exposure light overlaps light reflected from the substrate, intensity varies periodically through the resist depth and the sidewall comes out wavy after development. Heat in PEB diffuses the photoactive species a little and smooths the boundary. In chemically amplified resists, acid created by exposure drives the reaction during PEB to complete the latent image, so PEB temperature and time strongly affect linewidth.",
+"key_points": [
+"Standing waves",
+"Smoothing by diffusion",
+"Acid-catalyzed reaction",
+"Anti-reflective coating"
+]
+},
+{
+"id": "INT-35fb680c",
+"_h": "23db2cce",
+"question": "Explain the difference between MR-MUF and TC-NCF in HBM stacking.",
+"follow_up": "Why does heat become a bigger problem as the stack gets taller?",
+"follow_up_answer": "There are more layers producing heat and a longer path for heat from the bottom to escape. The thermal conductivity of the gap material, dummy bumps and die thickness matter more, and hybrid bonding is also considered.",
+"interview_answer": "TC-NCF places an insulating film between chips and bonds them layer by layer with heat and pressure. Pressing helps control the warpage of thin dies, but repeating it per layer lowers throughput. MR-MUF stacks the chips, heats them all at once to join the bumps, then fills the gaps with a liquid molding compound. It favors throughput and heat dissipation, but warpage and void-free filling must be managed.",
+"key_points": [
+"Layer by layer or all at once",
+"Warpage",
+"Throughput and heat",
+"Stack height and heat"
+]
+},
+{
+"id": "INT-dabbbc8d",
+"_h": "93f692e5",
+"question": "How does EUV lithography differ from ArF immersion?",
+"follow_up": "Why are stochastic defects a problem in EUV?",
+"follow_up_answer": "Each photon carries more energy, so fewer photons arrive for the same dose. Fluctuation in photon count shows up as line edge roughness and broken or bridged patterns.",
+"interview_answer": "The wavelength drops from 193 nm to 13.5 nm, so finer patterns print in one pass and layers that needed several exposures take fewer steps. Most materials absorb EUV, so multilayer mirrors replace lenses, the mask is reflective and the tool is kept in vacuum. Immersion raises the numerical aperture of lenses by filling water, a completely different setup.",
+"key_points": [
+"Wavelength and resolution",
+"Reflective optics",
+"Vacuum",
+"Photon count and stochastics"
+]
+},
+{
+"id": "INT-496c9963",
+"_h": "06f4fb47",
+"question": "Explain why CXL draws attention in the memory industry.",
+"follow_up": "Does CXL memory replace HBM or DDR?",
+"follow_up_answer": "It complements them more than replaces them. Its latency is longer than directly attached DDR and it is not meant to match HBM bandwidth, so it is seen as a tier that adds large capacity.",
+"interview_answer": "CXL is a standard that runs over the PCIe physical layer and connects CPUs, accelerators and memory devices while keeping caches coherent. Server memory is tied to the number of DDR channels and slots on the CPU, but a CXL memory expander adds capacity and bandwidth beyond them. Pooling lets several servers share memory, which reduces idle capacity.",
+"key_points": [
+"Cache-coherent link",
+"Capacity and bandwidth expansion",
+"Memory pooling",
+"Latency and tiers"
+]
 }
 ]
