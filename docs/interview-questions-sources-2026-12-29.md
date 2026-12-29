@@ -56,3 +56,22 @@
 - Gauge R&R: 반복성과 재현성 구분
 - 압력 상승: 내부에 갇힌 기체 언급 추가
 - 비동기 FIFO(주소 → 읽기·쓰기 포인터), 스캔(한두 클록), 전압 효과 표현
+
+## 직무 실무 12문항 추가 (공정 6 · 설비 3 · 테스트·패키지 3)
+
+질문·답안 원문은 비공개 저장소에 두고, 여기에는 주제와 확인에 쓴 자료만 적는다. 면접 기출을 옮긴 것이 아니라 직접 쓴 문항이다. 답안의 일반적인 공학 설명 가운데 아래 자료에 직접 적혀 있지 않은 부분은 교과 지식에 따른 서술이다.
+
+| 주제 | 확인한 내용 | 자료 |
+|---|---|---|
+| 식각 후 CD 이탈 | ADI·AEI와 식각 편차의 정의 | 미국 특허 7306746, 8255838, 7319067 |
+| 웨이퍼 내 균일도 | 가스 중앙·가장자리 분배, 온도 구역, 포커스 링 침식 | https://sst.semiconductor-digest.com/2016/08/evolution-of-across-wafer-uniformity-control-in-plasma-etch/ , https://par.nsf.gov/servlets/purl/10337227 , 미국 특허 12027345 |
+| 웨이퍼 맵 패턴 | 패턴 분류와 패턴별 원인 후보 | https://arxiv.org/pdf/2303.11632 , https://arxiv.org/pdf/2006.13824 |
+| 실험계획법(DOE) | 요인 설계, 무작위화, 중심점의 목적 | https://itl.nist.gov/div898/handbook/pri/section7/pri7.htm , https://itl.nist.gov/div898/handbook/pri/section3/pri337.htm |
+| 노광 공정 윈도우 | FEM, Bossung 곡선, 초점 심도·노광 여유 | https://www.iue.tuwien.ac.at/phd/kirchauer/node41.html , 미국 특허 10101674, 7642019 |
+| CMP 디싱·에로전 | 정의, 패턴 밀도 의존, 더미 패턴 | 미국 특허 7774726, 7380220 |
+| RF 반사파 | 정합기, 챔버 증착의 영향, 더미 로드 | https://mtl.mit.edu/pipermail/labnetwork/2013-May/000915.html , 미국 특허 10854427 |
+| ESC 헬륨 누설 | 뒷면 냉각, 실링 면, 뒷면 이물 | 미국 특허 11260498, 6628503 , https://mtl.mit.edu/pipermail/labnetwork/2018-February/003009.html |
+| 장비 지표 (MTBF·MTTR) | SEMI E10·E79의 지표 체계 | https://store-us.semi.org/products/e01000-semi-e10-specification-for-definition-and-measurement-of-equipment-reliability-availability-and-maintainability-ram-and-utilization , https://semi.org/en/products-services/standards/step/equipment-performance-metrics |
+| 프로브 테스트 수율 | 접촉 저항, 세정, 재검사 | https://semiengineering.com/managing-wafer-retest , https://semiengineering.com/cleaning-up-during-ic-test |
+| 패키지 휨 | 열팽창 차이, 충전재와 점도 | https://semiengineering.com/controlling-warpage-in-advanced-packages , 미국 특허 10269771 |
+| 신뢰성 가속 시험 | HTOL·온도 사이클·HAST가 거는 스트레스 | https://www.ti.com/quality-reliability/reliability/testing.html , https://ti.com/support-quality/reliability/reliability-testing.html |
