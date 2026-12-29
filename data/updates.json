@@ -4,12 +4,14 @@
     "ko": [
       "웨이퍼 새기기 개편 (과목별 회로 무늬, 노광·식각·배선 연출, 단계별 웨이퍼 빛깔)",
       "학습 기록 화면 신설 (달력, 하루 상세, 최근 12주 학습량, 완성 웨이퍼 모음)",
-      "오늘 새기기 전에 연속 일수가 끊겨 보이던 문제 수정"
+      "오늘 새기기 전에 연속 일수가 끊겨 보이던 문제 수정",
+      "‘숲속의 반도체공장’ 7·10레벨 건물의 가림·어긋난 배치 수정"
     ],
     "en": [
       "Rebuilt wafer engraving (circuits by subject, exposure–etch–metal animation, stage colors)",
       "New study log (calendar, daily details, last 12 weeks, finished wafers)",
-      "Fixed streaks looking broken before today's engraving"
+      "Fixed streaks looking broken before today's engraving",
+      "Forest Chip Works: fixed hidden parts and misplaced art on level 7 and 10 buildings"
     ]
   },
   {
