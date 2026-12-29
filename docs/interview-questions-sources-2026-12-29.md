@@ -75,3 +75,28 @@
 | 프로브 테스트 수율 | 접촉 저항, 세정, 재검사 | https://semiengineering.com/managing-wafer-retest , https://semiengineering.com/cleaning-up-during-ic-test |
 | 패키지 휨 | 열팽창 차이, 충전재와 점도 | https://semiengineering.com/controlling-warpage-in-advanced-packages , 미국 특허 10269771 |
 | 신뢰성 가속 시험 | HTOL·온도 사이클·HAST가 거는 스트레스 | https://www.ti.com/quality-reliability/reliability/testing.html , https://ti.com/support-quality/reliability/reliability-testing.html |
+
+## 34문항 추가 (기초 5 · 소자 6 · 8대 공정 8 · 첨단 3 · 직무 실무 5 · 인성·경험 7)
+
+### 질문 주제를 고른 근거
+
+국내 반도체 면접 후기·멘토 답변·취업 준비 글에서 반복해 나온 주제와 기존 196문항을 비교해 빠진 것을 골랐다. 일부 글은 취업 준비 업체나 모음 사이트의 것이라 실제 출제 여부를 확인할 수 없다. 문항과 답안은 원문을 옮기지 않고 직접 썼다.
+
+- 후기·답변: https://www.catch.co.kr/News/RecruitNews/296883 , https://www.catch.co.kr/News/RecruitNews/296934 , https://community.linkareer.com/employment_data/5861567 , https://community.linkareer.com/employment_data/4198205 , https://community.linkareer.com/employment_data/5013893 , https://community.linkareer.com/mentor-qna/4218198
+- 그 밖: comento.kr 의 삼성전자 공정·설비기술, SK하이닉스 양산기술 질문답변, saramin·jobkorea 의 DB하이텍 면접 후기, ecareer.co.kr, gooinjob.com, ohmyinterview.work, jobplanet.co.kr, Glassdoor(Applied Materials, Micron)
+
+### 사실 확인에 쓴 자료
+
+검색 결과에 보이는 부분으로 확인했다. 표에 없는 문항(에너지 밴드, 도핑, PN 접합, 항복, 접촉, 누설, 핀치오프, CMOS, BJT, NAND 비트 수, 진공, 플라즈마, CMP, 확산, 장비 정비·매칭·판단·균일도)은 교과 지식에 따른 서술이며 별도 문헌 대조를 하지 않았다. 인성·경험의 답변 예시는 지어낸 예시임을 (예시)로 표시했다.
+
+| 주제 | 확인한 내용 | 자료 |
+|---|---|---|
+| MR-MUF·TC-NCF | 접합 방식, 방열·생산성·휨의 차이 | https://news.skhynix.com/en/?p=1917 , https://wccftech.com/sk-hynix-advanced-packaging-technologies-intel-emib-next-gen-hbm-memory/ |
+| LPCVD·PECVD | 에너지원, 온도, 막 속 수소, 단차 피복성 | https://inst.eecs.berkeley.edu/~ee143/sp10/lectures/Lec12m.FilmDeposition.pdf , https://ece.umd.edu/class/enee416/GroupActivities/LPCVD-PECVD%20Presentation.pdf , 미국 특허 6500772, 5013690 |
+| CCP·ICP | 밀도·이온 에너지와 독립 조절, 식각 대상 | 미국 특허 9287096, 9607853, 7771562 , https://arxiv.org/pdf/2311.00715 |
+| 채널링 | 7도 기울임, 산화막 통과, 선비정질화, 그림자 효과 | https://inst.eecs.berkeley.edu/~ee143/fa16/lectures/Lecture07-Ion%20Implantation.pdf , 미국 특허 6777251, 4877962 |
+| 정재파·PEB | 정재파 원인, PEB와 BARC | 미국 특허 6998226, 7070911 |
+| CTF | 저장층 재료와 장단점 | https://www.techtarget.com/searchstorage/tip/Charge-trap-technology-advantages-for-3D-NAND-flash-drives , https://en.wikipedia.org/wiki/Charge_trap_flash |
+| CXL | PCIe 기반, 장치 유형, 확장·풀링 | https://lenovopress.lenovo.com/lp2146.pdf , https://semiconductor.samsung.com/newsroom/tech-blog/expanding-the-limits-of-memory-bandwidth-and-density-samsungs-cxl-dram-memory-expander/ , https://arxiv.org/pdf/2306.11227 |
+| FDC·APC | 정의와 센서 데이터 감시 | 미국 특허 7477960, 7010382, 5859964 |
+| EUV | 파장, 반사 광학계, 진공, 확률적 결함 | https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography , https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12695894/ |
