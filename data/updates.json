@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-30",
+    "ko": [
+      "‘숲속의 반도체공장’ 동물 친구들이 서로 응원을 주고받는 대화 추가 (설정에서 끄기 가능)"
+    ],
+    "en": [
+      "Forest Chip Works: animal friends cheer each other on in little conversations (can be turned off in settings)"
+    ]
+  },
+  {
     "date": "2026-12-29",
     "ko": [
       "‘숲속의 반도체공장’ 다시 접속했을 때 시작되지 않던 오류 수정",

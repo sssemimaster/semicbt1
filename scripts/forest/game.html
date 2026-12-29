@@ -94,6 +94,10 @@ b,em,small,i,h2{font-weight:400;font-style:normal}
 #cv{z-index:0}
 #sec{position:relative;margin-top:4u}#sec i{width:18u;height:18u;background:var(--spark) center/contain no-repeat}
 .view #hud{opacity:0!important;pointer-events:none}.view #hud>*{pointer-events:none!important}.view #zlock{visibility:hidden}
+#say{position:fixed;left:0;top:0;z-index:1;pointer-events:none;transform:translate(-50%,calc(-100% - 6u));box-sizing:border-box;max-width:min(182u,76vw);width:max-content;display:grid;padding:5u 8u 4u;background:#fff8e6;border:2u solid #5a3428;border-radius:7u;color:#4a2a20;line-height:1.35;text-align:center;word-break:keep-all;box-shadow:0 2u 0 rgba(40,20,20,.28);visibility:hidden}
+#say.on{visibility:visible}
+#say span{grid-area:1/1;text-align:left}#say span:first-child{visibility:hidden}
+#say:after{content:'';position:absolute;top:100%;left:var(--tail,50%);width:6u;height:6u;background:#fff8e6;border:solid #5a3428;border-width:0 2u 2u 0;transform:translate(-50%,-55%) rotate(45deg)}
 #zlock{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:1;pointer-events:none;height:auto;min-height:30u;padding:0 8u 1u 3u;white-space:nowrap;display:none}
 #zone{position:fixed;left:50%;top:26%;transform:translate(-50%,10u) scale(.86);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.3,1.7,.5,1);z-index:6;pointer-events:none;height:auto;display:block;text-align:center;white-space:nowrap;padding:4u 18u 6u}
 #zone.on{opacity:1;transform:translate(-50%,0) scale(1)}
@@ -119,6 +123,7 @@ b,em,small,i,h2{font-weight:400;font-style:normal}
 <section id="sheet" role="dialog"><div id="face"></div><div id="in"></div><div id="plate"></div><button id="x" data-a="shut" aria-label="닫기"></button></section>
 <div class="chip" id="toast"></div>
 <div class="chip" id="zlock"></div>
+<div id="say"><span></span><span></span></div>
 <div class="chip" id="zone"></div>
 <div id="title"><img id="logo" alt="숲속의 반도체공장"><div><button class="b" id="go">시작</button><a href="https://semicarve.com" target="_blank" rel="noopener" id="brand">반도체새김</a></div></div>
 <script>
@@ -249,7 +254,7 @@ const SAY={mouse:['치즈도 칩도 반듯하게','얇을수록 살살 다루기
 /* ---------- 저장 ---------- */
 const KEY='semicarve-forest-v1';
 const zero=()=>Object.fromEntries(Object.keys(ITEM).map(k=>[k,0]));
-const fresh=()=>({v:1,coin:30,xp:0,lv:1,inv:zero(),tot:zero(),b:{},wh:{lv:1,up:0},br:{lv:0,up:0},ord:[],oid:1,del:0,delw:0,delo:0,delm:0,delk:0,epd:0,delf:0,imh:0,adj:0,cpe:0,delmt:0,cln:0,rep:0,delg:0,cut:0,mld:0,srt:0,delx:0,aln:0,pet:0,stamp:0,sp:null,sec:{},qd:[],last:Date.now(),set:{mus:1,sfx:1,sky:0},seen:0});
+const fresh=()=>({v:1,coin:30,xp:0,lv:1,inv:zero(),tot:zero(),b:{},wh:{lv:1,up:0},br:{lv:0,up:0},ord:[],oid:1,del:0,delw:0,delo:0,delm:0,delk:0,epd:0,delf:0,imh:0,adj:0,cpe:0,delmt:0,cln:0,rep:0,delg:0,cut:0,mld:0,srt:0,delx:0,aln:0,pet:0,stamp:0,sp:null,sec:{},qd:[],last:Date.now(),set:{talk:1,mus:1,sfx:1,sky:0},seen:0});
 let G=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){const f=fresh();G=Object.assign(fresh(),s);for(const k of['inv','tot','set','br'])G[k]=Object.assign(f[k],s[k]);
   // 1장만 있던 때의 저장은 할 일을 번호로 세었음
@@ -551,6 +556,7 @@ const ROAM={};for(const[ks,ns]of[[['coat','scan','dev'],['CO','P2','P4','SC','DV
 function goTo(a,n){a.path=route(a.at,n).slice(1);}
 function walk(a,dt){
   if(a.hop>0){a.hop-=dt;return;}
+  if(a.talk)return;
   if(!a.path.length){a.f=0;a.wait-=dt;if(a.wait<=0){
     if(a.at==='WH'&&a.carry){a.carry=0;spark(a.x,a.y-20,5);goTo(a,a.home);a.wait=.5;return;}
     if(a.b==='coat'&&a.at===a.home&&G.b.coat.q){a.wait=1;return;}   // 햄스터는 도포 중에 쳇바퀴를 지킴
@@ -567,7 +573,7 @@ function drawA(a){
   if(a.dir==='l')flip(n,x,Math.round(y));else spr(n,x,Math.round(y));
 }
 const cat={x:206,y:398,m:0,t:4,f:0,tx:206,ty:398,hop:0};
-function catStep(dt,t){cat.t-=dt;if(cat.hop>0)cat.hop-=dt;if(cat.m===0){cat.f=Math.floor(t*.9)%5===0?1:0;if(cat.t<=0){const p=[[206,398],[268,392],[176,366],[300,474],[140,404],[216,496],[262,300]][Math.random()*7|0];cat.tx=p[0];cat.ty=p[1];cat.m=1;}}
+function catStep(dt,t){cat.t-=dt;if(cat.hop>0)cat.hop-=dt;if(cat.talk){cat.f=0;return;}if(cat.m===0){cat.f=Math.floor(t*.9)%5===0?1:0;if(cat.t<=0){const p=[[206,398],[268,392],[176,366],[300,474],[140,404],[216,496],[262,300]][Math.random()*7|0];cat.tx=p[0];cat.ty=p[1];cat.m=1;}}
   else{const dx=cat.tx-cat.x,dy=cat.ty-cat.y,d=Math.hypot(dx,dy);if(d<1){cat.m=0;cat.t=9+Math.random()*16;}else{cat.x+=dx/d*16*dt;cat.y+=dy/d*16*dt;cat.l=dx<0;cat.f=2+Math.floor(t*6)%2;}}}
 const birds=[];
 const boat={x:104,y:606,st:'in',t:0};
@@ -1486,6 +1492,7 @@ function openBook(){open(()=>{const ON=[1,G.br.lv,G.b.furnace.lv,G.b.dev.lv,G.b.
 function openSet(){if(ON_SITE)acctSdk().catch(()=>{});open(()=>[`<h2>${ic('gear')}${T('설정')}</h2>
 <div class="card row"><div class="g">${T('음악')}</div><button class="tog ${G.set.mus?'on':''}" data-a="set:mus" aria-label="${T('음악')}"></button></div>
 <div class="card row"><div class="g">${T('효과음')}</div><button class="tog ${G.set.sfx?'on':''}" data-a="set:sfx" aria-label="${T('효과음')}"></button></div>
+<div class="card row"><div class="g">${T('친구들 대화')}</div><button class="tog ${G.set.talk?'on':''}" data-a="set:talk" aria-label="${T('친구들 대화')}"></button></div>
 <div class="card"><div class="row"><div class="g">${T('하늘')}</div><div class="seg">${['흐름','낮','노을','밤'].map((s,i)=>`<button class="${G.set.sky===i?'on':''}" data-a="sky:${i}">${T(s)}</button>`).join('')}</div></div></div>
 <div class="card row"><div class="g">${T('감상 모드')}<br><span class="sub">${T('창을 숨기고 마을 둘러보기')}</span></div><button class="b teal" data-a="view">${T('보기')}</button></div>
 ${acctCard()}${ownerCard()}
@@ -1549,6 +1556,7 @@ function sfx(k){
   else if(k==='secret'){[76,81,83,88,93].forEach((m,i)=>{tone(hz(m),t+i*.11,1.3,.11,o);tone(hz(m),t+i*.11,1.8,.09,rv);});}
   else if(k==='wish'){[96,93,91,88].forEach((m,i)=>tone(hz(m),t+i*.13,.9,.05,rv));}
   else if(k==='whale'){tone(196,t,1.6,.16,rv,{a:.5,slide:294,type:'triangle'});tone(294,t+1.2,1.8,.13,rv,{a:.4,slide:220,type:'triangle'});tone(392,t+.6,1.4,.05,o,{a:.5,slide:440});}
+  else if(k==='chat'){tone(hz(84),t,.09,.05,o);tone(hz(91),t+.07,.1,.04,o);}
   else if(k==='no'){tone(180,t,.12,.24,o,{type:'triangle',slide:130});}
   else tone(520,t,.05,.16,o,{type:'triangle',slide:360});
 }
@@ -1693,6 +1701,57 @@ function openSecrets(){open(()=>[`<h2>${ic('book')}${T('숲의 비밀')}<em>${se
 /* ---------- 감상 모드: 창을 치우고 마을을 천천히 둘러봄 ---------- */
 function viewOn(){shut();view={t:0,d:1};cam.tx=null;cam.vx=cam.vy=0;document.body.classList.add('view');toast(T('화면을 누르면 돌아감'),'leaf');sfx('secret');}
 function viewOff(){view=null;document.body.classList.remove('view');sfx('tap');}
+/* ---------- 친구들 대화: 가까이 있는 두 동물이 마주 보고 응원을 주고받음 ---------- */
+const TALK={"gen":[["자소서 또 고쳐 썼어|t","몇 번째야?","일곱 번째…","그만큼 네 얘기가 선명해졌겠다|h"],["나 오늘도 떨어졌어|t","한 번의 결과가 너를 다 말해 주진 않아","…고마워|h"],["너의 앞날, 내가 응원하고 있어|h","갑자기? …고마워|h","나도 네 덕에 버텼거든|s"],["면접에서 말이 꼬였어|t","그래도 끝까지 대답했잖아|n","…그건 그래","다음엔 더 잘할 거야|p"],["다들 앞서가는 것 같아|t","웨이퍼도 한 장씩 차례로 가","내 차례도 오는 거지?","그럼. 꼭 와|h"],["공부할 게 너무 많아|t","오늘은 하나만 제대로 하자","하나면 할 만하다!|p"],["처음부터 잘하는 사람 있을까?","새 공정도 처음엔 수율이 낮대","그래서 계속 고쳐 가는 거구나|s"],["칩 하나에 공정이 수백 번이래|s","네 하루하루도 그렇게 쌓이는 중이야","와… 그 말 좀 멋있다|h"],["밥은 먹었어?","아직…","같이 먹자. 빈속엔 아무것도 안 외워져|p"],["나 잘하고 있는 걸까|t","어제보다 한 줄 더 알잖아","한 줄도 괜찮아?","그럼. 한 줄씩 새기는 거야|h"],["오늘은 다 그만두고 싶었어|t","그런데도 여기 왔네|n","…응","그거면 오늘은 충분해|h"],["합격하면 뭐 하고 싶어?","가족이랑 맛있는 거 먹을래","좋다. 그날 꼭 올 거야|h"],["네가 옆에 있어서 든든해|h","나야말로. 같이 가자|p"],["내세울 게 없는 것 같아|t","해 본 것부터 적어 보자","생각보다… 많네?|s","거 봐!|p"],["모의면접 해 줄래?","좋아. 자기소개부터!","저, 저는…!|t","벌써 잘하는데?|h"],["쉬는 게 불안해|t","장비도 정비 시간이 있잖아","맞다. 안 하면 고장 나지","그러니까 좀 쉬어|h"],["너무 늦은 건 아닐까|t","해가 늦게 드는 골짜기에도 꽃은 펴","…너 시인이야?|s"],["네 말 듣고 다시 해 볼래","응. 천천히 해|h"],["원서 냈어!|p","우와, 용기 냈네|s","손이 아직도 떨려","잘 다녀오라고 빌어 줄게|h"]],"night":[["아직 안 자?","한 단원만 더…","내일의 너한테도 조금 남겨 줘|h"],["별 예쁘다|s","소원 빌자","무슨 소원?","네가 가고 싶은 곳에 가는 거|h"]],"morning":[["좋은 아침! 오늘 시험이지?","응, 떨려|t","떨린다는 건 준비했다는 거야|h"],["오늘은 뭐 할 거야?","어제 틀린 거 다시 보기","그게 제일 좋은 공부야|s"]],"job":{"quarry":[["돌멩이가 어떻게 칩이 돼?","아주 여러 번 다듬어지면","우리도 다듬어지는 중이네|s"]],"refinery":[["돌멩이가 어떻게 칩이 돼?","아주 여러 번 다듬어지면","우리도 다듬어지는 중이네|s"]],"tower":[["잉곳은 왜 천천히 자라?","서두르면 결정이 흐트러지거든","그럼 나도 천천히 자랄래|h"]],"workshop":[["닦은 웨이퍼에 내 얼굴이 보여|s","어때, 괜찮은 얼굴이야?","응. 열심히 한 얼굴|h"]],"wash":[["다음 공정 전엔 꼭 씻어야 해","마음도?","오늘 속상한 건 흘려보내자|h"]],"furnace":[["산화막은 기다려야 자라","실력도?","응. 안 보여도 두꺼워지고 있어|h"]],"coat":[["빛을 쪼여도 바로는 안 보여","현상해야 나타나지","네 노력도 곧 드러날 거야|s"]],"scan":[["빛을 쪼여도 바로는 안 보여","현상해야 나타나지","네 노력도 곧 드러날 거야|s"]],"dev":[["빛을 쪼여도 바로는 안 보여","현상해야 나타나지","네 노력도 곧 드러날 거야|s"]],"etch":[["필요 없는 걸 깎아야 모양이 나와","걱정도 좀 깎아 낼까?","싹 식각해 버려!|p"]],"ash":[["필요 없는 걸 깎아야 모양이 나와","걱정도 좀 깎아 낼까?","싹 식각해 버려!|p"]],"seed":[["선이 하나만 끊겨도 신호가 안 가","그래서 서로 연락해야 하는구나","힘들면 나한테 연결해|h"]],"plate":[["선이 하나만 끊겨도 신호가 안 가","그래서 서로 연락해야 하는구나","힘들면 나한테 연결해|h"]],"cmp":[["선이 하나만 끊겨도 신호가 안 가","그래서 서로 연락해야 하는구나","힘들면 나한테 연결해|h"]],"burn":[["여기 칩은 고쳐서 다시 쓰기도 해","한 번 불합격이어도?","그럼. 고치면 돼|h"]],"probe":[["여기 칩은 고쳐서 다시 쓰기도 해","한 번 불합격이어도?","그럼. 고치면 돼|h"]],"repair":[["여기 칩은 고쳐서 다시 쓰기도 해","한 번 불합격이어도?","그럼. 고치면 돼|h"]],"saw":[["마지막 검사 통과!|p","여기까지 오느라 고생했어","너도 끝까지 올 거야|h"]],"bond":[["마지막 검사 통과!|p","여기까지 오느라 고생했어","너도 끝까지 올 거야|h"]],"mold":[["마지막 검사 통과!|p","여기까지 오느라 고생했어","너도 끝까지 올 거야|h"]],"final":[["마지막 검사 통과!|p","여기까지 오느라 고생했어","너도 끝까지 올 거야|h"]],"dock":[["오늘 배에 뭐 실었어?","칩 한 상자랑 네 행운","내 것도 있어?","제일 위에 실었지|h"]]},"cat":[["나 사실 좀 무서워|t","냐아","…옆에 있어 주는 거야?","고롱고롱|h"],["나 오늘 열심히 했다?|s","냐!","칭찬해 주는 거지? 고마워|h"]]};
+let talk=null,talkWait=6,talkSeen=[];
+/* 걸어가도 되는 곧은 길인지: 물과 건물을 지나지 않음 */
+const clearWay=(x0,y0,x1,y1)=>{for(let i=0;i<=8;i++){const x=x0+(x1-x0)*i/8|0,y=y0+(y1-y0)*i/8|0;if(w32[y*W+x]||ORDER.some(k=>Math.abs(B[k].x-x)<40&&y>B[k].y-70&&y<B[k].y+4))return false;}return true;};
+const onScreen=a=>a.x>cam.x+22&&a.x<cam.x+vw-22&&a.y>cam.y+110&&a.y<cam.y+vh-60&&a.y<fogY()-20;
+function talkPick(pool){const fresh=pool.filter(c=>!talkSeen.includes(c[0])),l=fresh.length?fresh:pool;const c=l[Math.random()*l.length|0];talkSeen.push(c[0]);if(talkSeen.length>16)talkSeen.shift();return c;}
+function talkStart(){
+  const who=A.filter(a=>!a.in&&!a.carry&&a.hop<=0&&!(a.who==='hamster'&&G.b.coat&&G.b.coat.q)&&onScreen(a));
+  const all=onScreen(cat)?[...who,cat]:who;let best=null,bd=96;
+  for(const a of who)for(const b of all){if(a===b)continue;const d=Math.hypot(a.x-b.x,a.y-b.y),side=b.x>=a.x?-1:1,tx=b.x+side*26,ty=b.y+2,near=d<=44&&d>=14;
+    if(d<bd&&(near||clearWay(a.x,a.y,tx,ty))){bd=d;best={a,b,tx,ty,near};}}
+  if(!best){
+    /* 가까운 짝이 없으면 고양이가 친구 곁으로 찾아감 */
+    const near=who.filter(q=>Math.hypot(q.x-cat.x,q.y-cat.y)<220),f=near[Math.random()*near.length|0];if(f&&cat.m===0){const tx=f.x+(cat.x>f.x?28:-28),ty=f.y+2;let dry=true;for(let i=1;i<=10;i++)if(w32[(cat.y+(ty-cat.y)*i/10|0)*W+(cat.x+(tx-cat.x)*i/10|0)])dry=false;if(dry){cat.tx=tx;cat.ty=ty;cat.m=1;}}
+    return false;}
+  const{a,b,tx,ty,near}=best,nt=nightness(),p=phase(),r=Math.random(),job=TALK.job[a.b];
+  const pool=b===cat?TALK.cat:r<.3&&job?job:r<.55&&nt>.4?TALK.night:r<.55&&(p<.12||p>.96)?TALK.morning:TALK.gen;
+  talk={a,b,lines:talkPick(pool),i:-1,t:0,st:near?'talk':'go',tx,ty,home:[a.x,a.y]};a.talk=b.talk=1;return true;
+}
+function talkEnd(){if(!talk)return;const{a,b}=talk;a.talk=b.talk=0;talk=null;talkWait=14+Math.random()*16;$('say').classList.remove('on');}
+const turnTo=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y;if(a===cat)cat.l=dx<0;else a.dir=Math.abs(dx)>Math.abs(dy)*.7?(dx>0?'r':'l'):dy>0?'d':'u';a.f=0;};
+function stride(a,x,y,dt){const dx=x-a.x,dy=y-a.y,d=Math.hypot(dx,dy),v=22*dt;if(d<=v){a.x=x;a.y=y;a.f=0;return true;}a.x+=dx/d*v;a.y+=dy/d*v;a.dir=Math.abs(dx)>Math.abs(dy)*.8?(dx>0?'r':'l'):dy>0?'d':'u';a.ft+=dt*7;a.f=[1,0,3,0][Math.floor(a.ft)%4];return false;}
+function talkReact(a,k){
+  if(k==='h'){a.say=Date.now()+1700;sfx('heart');}
+  else if(k==='p'){a.hop=.7;spark(a.x,a.y-30,6,['#ffe892','#ffffff','#ffd0dc']);}
+  else if(k==='s')spark(a.x,a.y-30,12,['#ffe892','#ffffff','#cfe4ff']);
+  else if(k==='t')spark(a.x+(a.dir==='l'?-5:5),a.y-24,4,['#8cd0f8','#d8f4ff']);
+  else a.hop=.35;
+}
+function talkStep(dt){
+  const el=$('say');
+  if(!G.set.talk){talkEnd();return;}
+  if(!talk){talkWait-=dt;if(talkWait<=0&&started&&!rev&&!cur)if(!talkStart())talkWait=2.5;return;}
+  const k=talk,{a,b}=k;
+  /* 일이 생기거나 화면에서 벗어나면 그만둠 */
+  if(a.carry||b.carry||rev||(a.x<cam.x-30||a.x>cam.x+vw+30||a.y<cam.y-20||a.y>cam.y+vh+40)){talkEnd();return;}
+  if(k.st==='go'){turnTo(b,a);if(stride(a,k.tx,k.ty,dt))k.st='talk';el.classList.remove('on');return;}
+  if(k.st==='back'){if(stride(a,k.home[0],k.home[1],dt))talkEnd();return;}
+  turnTo(a,b);turnTo(b,a);
+  k.t-=dt;
+  if(k.i<0||k.t<=0){k.i++;if(k.i>=k.lines.length){el.classList.remove('on');b.talk=0;if(Math.hypot(a.x-k.home[0],a.y-k.home[1])>2)k.st='back';else talkEnd();return;}
+    const[s,r]=k.lines[k.i].split('|');k.s=T(s);k.r=r;k.done=0;k.n=0;k.dur=k.t=2+k.s.length*(LANG==='en'?.045:.085);sfx('chat');el.lastChild.textContent='';}
+  const age=k.dur-k.t,n=Math.min(k.s.length,Math.ceil(age*24)),sp=k.i%2?b:a,li=k.i%2?a:b;
+  if(n!==k.n){k.n=n;el.firstChild.textContent=k.s;el.lastChild.textContent=k.s.slice(0,n);}
+  if(k.r&&!k.done&&age>Math.min(1.4,k.dur*.55)){k.done=1;talkReact(li,k.r);}
+  if(cur){el.classList.remove('on');return;}
+  el.classList.add('on');
+  const u=S/dpr,px=(sp.x-cam.x)*u,half=el.offsetWidth/2,x=clamp(px,half+6,DW/dpr-half-6),y=(sp.y-cam.y-(sp===cat?22:36))*u;
+  el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--tail',clamp(px-x+half,12,half*2-12)+'px');
+}
 /* ---------- 조작 ---------- */
 const ptr=new Map();let pinch=null,moved=0,down=null;
 const toW=(x,y)=>[cam.x+x*dpr/S,cam.y+y*dpr/S];
@@ -1746,7 +1805,7 @@ function frame(ms){
   if(G.br.up&&now>=G.br.up){G.br.up=0;G.br.lv=1;sfx('up');toast(T('다리 개통 · 레일 운행'),'bridge');for(const[x,y]of RAILS[0].pole)spark(x,y-30,9);spark(BR.x,BR.y,26);xp(15);trip('wash');redraw();save();}
   if(G.br.up&&Math.random()<dt*2){spark(BR.x+(Math.random()-.5)*36,BR.y+Math.random()*50,4,['#ffe8b0','#c8b090']);if(vis(BR.x,BR.y,30,60))sfx('hammer');}
   if(G.wh.up&&now>=G.wh.up){G.wh.up=0;G.wh.lv++;sfx('up');toast(T('창고 Lv {0}',G.wh.lv),'box');spark(WH.x,WH.y-40,24);xp(6);redraw();save();}
-  zoneStep(dt);dreamStep(dt,t);for(const a of A)walk(a,dt);catStep(dt,t);railStep(dt);boatStep(dt);birdStep(dt);
+  zoneStep(dt);dreamStep(dt,t);talkStep(dt);for(const a of A)walk(a,dt);catStep(dt,t);railStep(dt);boatStep(dt);birdStep(dt);
   if(cam.tx!==null){const k=1-Math.exp(-dt*6);cam.x+=(cam.tx-cam.x)*k;cam.y+=(cam.ty-cam.y)*k;if(Math.abs(cam.tx-cam.x)+Math.abs(cam.ty-cam.y)<.3)cam.tx=null;bound();}
   else if(!ptr.size&&(Math.abs(cam.vx)>2||Math.abs(cam.vy)>2)){cam.x+=cam.vx*dt;cam.y+=cam.vy*dt;const k=Math.exp(-dt*5);cam.vx*=k;cam.vy*=k;bound();}
   if(!started&&!CALM){cam.y=clamp(170+Math.sin(t*.12)*70,0,H-DH/S);bound();}
