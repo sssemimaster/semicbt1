@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-29",
+    "ko": [
+      "웨이퍼 새기기 개편 (과목별 회로 무늬, 노광·식각·배선 연출, 단계별 웨이퍼 빛깔)",
+      "학습 기록 화면 신설 (달력, 하루 상세, 최근 12주 학습량, 완성 웨이퍼 모음)",
+      "오늘 새기기 전에 연속 일수가 끊겨 보이던 문제 수정"
+    ],
+    "en": [
+      "Rebuilt wafer engraving (circuits by subject, exposure–etch–metal animation, stage colors)",
+      "New study log (calendar, daily details, last 12 weeks, finished wafers)",
+      "Fixed streaks looking broken before today's engraving"
+    ]
+  },
+  {
     "date": "2026-12-28",
     "ko": [
       "직무 지도 개편 (입체 지도, 직무 이름으로 찾는 목록, 직무 상세 창)",
