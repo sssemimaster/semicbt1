@@ -825,7 +825,7 @@
       const c = returnCtx; if (!c) return;
       const p = prevNav(); if (p && p.v === c.view) history.back(); else navTo(c.view);
     }
-    const RETURN_LABEL = { 'view-quiz': '풀던 문제로 돌아가기', 'view-interview': '풀던 면접으로 돌아가기', 'view-result': '결과로 돌아가기', 'view-exam': '시험으로 돌아가기', 'view-note': '오답 노트로 돌아가기', 'view-search': '검색 결과로 돌아가기', 'view-careers': '직무 지도로 돌아가기', 'view-flow': '한눈에 보기로 돌아가기', 'view-lab': '체험으로 돌아가기', 'view-glossary': '단어장으로 돌아가기', 'view-path': '학습 코스로 돌아가기', 'view-roadmap': '전공 로드맵으로 돌아가기', 'view-formula': '수식 암기로 돌아가기' };
+    const RETURN_LABEL = { 'view-log': '학습 기록으로 돌아가기', 'view-quiz': '풀던 문제로 돌아가기', 'view-interview': '풀던 면접으로 돌아가기', 'view-result': '결과로 돌아가기', 'view-exam': '시험으로 돌아가기', 'view-note': '오답 노트로 돌아가기', 'view-search': '검색 결과로 돌아가기', 'view-careers': '직무 지도로 돌아가기', 'view-flow': '한눈에 보기로 돌아가기', 'view-lab': '체험으로 돌아가기', 'view-glossary': '단어장으로 돌아가기', 'view-path': '학습 코스로 돌아가기', 'view-roadmap': '전공 로드맵으로 돌아가기', 'view-formula': '수식 암기로 돌아가기' };
     // 이론을 읽을 때 글을 가리지 않게: 아래로 스크롤하면 숨고, 위로 올리면 다시 나타난다. ✕를 누르면 ↩ 아이콘만 남는다(다음에도 기억).
     let retMini = false; try { retMini = localStorage.getItem('semiCbtRetMini') === '1'; } catch (e) {}
     function returnMini(on) { retMini = !!on; try { localStorage.setItem('semiCbtRetMini', on ? '1' : '0'); } catch (e) {} updateReturnBtn(); }
@@ -843,7 +843,7 @@
     // 게임 페이지로 나갔다가 뒤로 오면 미니게임 화면이 다시 열리게 주소를 남긴다
     function mgLeave() { try { history.replaceState(history.state, '', `${APP_BASE}?games=1`); } catch (e) {} }
     function applyState(viewId, state) {
-      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula', 'view-board', 'view-game'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula', 'view-board', 'view-game', 'view-log'].forEach(id => document.getElementById(id).classList.add('hidden'));
       const vEl = document.getElementById(viewId); vEl.classList.remove('hidden'); currentViewId = viewId; vEl.classList.remove('view-enter'); void vEl.offsetWidth; vEl.classList.add('view-enter');
       if (viewId !== 'view-exam') stopExamTimer();
       if (viewId !== 'view-learning') returnCtx = null;
@@ -863,6 +863,7 @@
       if (viewId !== 'view-guide' && !(viewId === 'view-lobby' && document.getElementById('onbM'))) guideStop();   // 홈을 다시 그리는 중에는 떠 있는 첫 방문 안내를 닫지 않는다
       if (viewId === 'view-guide') enterGuide();
       if (viewId === 'view-subjects') renderHomeSubjects();
+      if (viewId === 'view-log') enterLog();
       if (viewId === 'view-menu') renderMenu();
       if (viewId === 'view-board') enterBoard();
       if (viewId === 'view-roadmap') enterRoadmap(); else delete learnState.rm;
@@ -2191,17 +2192,17 @@
       
     }
     // =====================================================
-    // 한 달(출석 30일) = 웨이퍼 한 장. 패턴 레벨은 3단계: 기초(기본 빛깔) → 푸른 웨이퍼(10일~) → 프리즘 웨이퍼(20일~).
-    // 단계가 오르면 웨이퍼 테두리 빛이 푸른빛, 무지갯빛으로 바뀌고, 회로선이 조금 가늘어진다. 30일을 채우면 다음 달 새 웨이퍼가 열린다.
+    // 웨이퍼 한 장 = 출석 30일. 칩(다이) 하나가 하루이고, 회로선 색은 그날 가장 많이 공부한 과목이다.
+    // 단계는 셋: 기초 → 푸른 웨이퍼(10일~, 테두리 푸른빛) → 프리즘 웨이퍼(20일~, 테두리 무지갯빛). 30일을 채우면 다음 출석부터 새 웨이퍼.
     // =====================================================
     const STAGES = [['Seed Wafer', '기초 웨이퍼'], ['Blue Wafer', '푸른 웨이퍼'], ['Prism Wafer', '프리즘 웨이퍼']];
     const stageOf = (dm) => dm >= 20 ? 3 : dm >= 10 ? 2 : 1;
-    const LINE_W3 = [2.1, 1.7, 1.4];   // 단계가 오를수록 회로선이 조금 가늘어진다
     function waferInfo(N) {
       const m = N === 0 ? 0 : Math.floor((N - 1) / 30), dm = N - m * 30, level = stageOf(dm);
       const next = dm >= 30 ? '다음 출석에 새 웨이퍼' : dm < 10 ? `${10 - dm}일 후 푸른 웨이퍼` : dm < 20 ? `${20 - dm}일 후 프리즘 웨이퍼` : `${30 - dm}일 후 웨이퍼 완성`;
       return { m, dm, level, name: STAGES[level - 1], next, collected: Math.floor(N / 30) };
     }
+    const LINE_W3 = [2.1, 1.7, 1.4];   // 단계가 오를수록 회로선이 조금 가늘어진다
     function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
     // 웨이퍼 위의 칩(다이) 격자 + 각 칩에 새겨질 회로 (중심부부터 바깥으로, 위치는 달마다 달라짐). lines[0] 이 기본 회로, 뒤쪽 선은 공정이 미세해질수록 추가로 새겨진다
     const _cellCache = {};
@@ -2231,7 +2232,6 @@
     const LOG_KEY = 'semiCbtDayLog';
     const CATS = [{ s: '기초 이론', d: '#22d3ee', l: '#0891b2' }, { s: '소자', d: '#34d399', l: '#059669' }, { s: '8대 공정', d: '#a78bfa', l: '#7c3aed' }, { s: '차세대', d: '#f472b6', l: '#db2777' }];
     let dayLog = {}; try { dayLog = JSON.parse(localStorage.getItem(LOG_KEY)) || {}; } catch (e) {}
-    const isDark = () => document.documentElement.classList.contains('dark');
     function saveLog() { const ks = Object.keys(dayLog).sort(); while (ks.length > 400) delete dayLog[ks.shift()]; try { localStorage.setItem(LOG_KEY, JSON.stringify(dayLog)); } catch (e) {} }
     function catIdx(name) { name = String(name || ''); const i = RING_CATS.findIndex(c => c[0] === name); if (i >= 0) return i; return /기초/.test(name) ? 0 : /소자/.test(name) ? 1 : /공정/.test(name) ? 2 : /차세대|첨단/.test(name) ? 3 : -1; }
     function logStudy(kind, cat, label) {
@@ -2245,24 +2245,33 @@
     // 그날 가장 많이 공부한 과목 (기록이 없으면 null, 과목을 알 수 없으면 -1)
     function dayMain(date) {
       const e = dayLog[date]; if (!e) return null; let best = -1, bw = 0;
-      Object.entries(e.w).forEach(([k, w]) => { if (+k >= 0 && w > bw) { bw = w; best = +k; } });
+      Object.entries(e.w || {}).forEach(([k, w]) => { if (+k >= 0 && w > bw) { bw = w; best = +k; } });
       return best;
     }
-    function dayCol(date, dk, u) { const m = dayMain(date); return m === null ? `url(#prism${u || ''})` : m < 0 ? '#94a3b8' : CATS[m][dk ? 'd' : 'l']; }
-    const dayLabel = (s) => { const [y, m, d] = s.split('-').map(Number), w = ['일', '월', '화', '수', '목', '금', '토'][new Date(y, m - 1, d).getDay()]; return `${m}/${d} (${w})`; };
-    function daySummary(date) {
-      const e = dayLog[date]; if (!e) return null;
-      const p = []; if (e.th.length) p.push(`이론 ${e.th.length}`); if (e.q) p.push(`문제 ${e.q}`); if (e.iv) p.push(`면접 ${e.iv}`);
-      return { text: p.join(' · ') || '기록 없음', th: e.th, qt: Object.entries(e.qt).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${n}`), main: dayMain(date) };
-    }
-    function streakNow() { const s = new Set(attendDays), d = new Date(); let n = 0; while (s.has(dateStr(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
+    const dayAmt = (e) => e ? (e.th || []).length * 2 + (e.q || 0) + (e.iv || 0) : 0;   // 학습량: 이론 2 · 문제 1 · 면접 1
+    const dayLv = (date) => { const n = dayAmt(dayLog[date]); return n >= 16 ? 3 : n >= 8 ? 2 : 1; };
+    const dParse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+    const dFmt = (s, o) => dParse(s).toLocaleDateString(window.LANG === 'en' ? 'en-US' : 'ko-KR', o);
+    const dMd = (s) => s.slice(5).split('-').map(Number).join('/');
+    const dShift = (s, n) => { const d = dParse(s); d.setDate(d.getDate() + n); return dateStr(d); };
+    // 오늘 아직 새기지 않았어도 어제까지 이어졌으면 연속은 살아 있다
+    function streakNow() { const s = new Set(attendDays); let d = dateStr(), n = 0; if (!s.has(d)) d = dShift(d, -1); while (s.has(d)) { n++; d = dShift(d, -1); } return n; }
+    function streakBest() { let best = 0, n = 0, prev = ''; attendDays.slice().sort().forEach(d => { if (d === prev) return; n = prev && dShift(prev, 1) === d ? n + 1 : 1; best = Math.max(best, n); prev = d; }); return best; }
 
-    // info: waferInfo() 결과. o.lvl: 패턴 레벨(기본 info.level) / o.fresh: 막 붙는 단계(2·3) / o.earned: 새겨 둔 칸 수(기본 info.dm) / o.u: id 꼬리표 / o.sel: 선택된 칸 / o.still: 깜빡임 없음 / o.days: 칸마다 연결된 날짜
+    let _gid = 0;
+    const isDark = () => document.documentElement.classList.contains('dark');
+    function dayCol(date, dk, u) { const m = dayMain(date); return m === null ? `url(#prism${u || ''})` : m < 0 ? '#94a3b8' : CATS[m][dk ? 'd' : 'l']; }
+    // 하루 한 칸을 크게: 웨이퍼의 그 칸에 새겨진 회로와 같은 선. 아직 새기지 않은 오늘은 점수만큼만 그려진다
+    function dayDie(date, prog) {
+      const a = lgOfDate(date), n = waferInfo(attendDays.length), m = a ? a.m : n.dm === 30 ? n.m + 1 : n.m, c = waferCells(m)[a ? a.i : n.dm % 30], dk = isDark(), k = dayMain(date), cl = a ? (k === null || k < 0 ? '#94a3b8' : CATS[k][dk ? 'd' : 'l']) : dk ? '#67e8f9' : '#4f46e5', bg = `<path d="${c.d}" fill="none" stroke="${dk ? '#64748b' : '#8da0b8'}" stroke-opacity="${dk ? .5 : .8}" stroke-width=".8"/>`;
+      return `<svg class="die" viewBox="${c.cx - 12.5} ${c.cy - 12.5} 25 25" aria-hidden="true"><rect class="p" x="${c.cx - 12}" y="${c.cy - 12}" width="24" height="24" rx="2.4"/>${a ? `<rect x="${c.cx - 12}" y="${c.cy - 12}" width="24" height="24" rx="2.4" fill="${cl}" fill-opacity=".12"/><path class="gl" d="${c.d}" stroke="${cl}"/><path class="ln" d="${c.d}" stroke="${cl}"/><circle cx="${c.end[0]}" cy="${c.end[1]}" r="1.5" fill="${cl}"/>` : bg + (prog ? `<path class="ln" d="${c.d}" pathLength="100" stroke-dasharray="${Math.round(prog * 100)} 100" stroke="${cl}"/>` : '')}</svg>`;
+    }
+    // info: waferInfo() 결과. o.lvl: 패턴 레벨(기본 info.level) / o.fresh: 막 붙는 단계(2·3) / o.earned: 새겨 둔 칸 수(기본 info.dm) / o.u: id 꼬리표 / o.sel: 선택된 칸 / o.still: 깜빡임 없음 / o.days: 칸마다 연결된 날짜 / o.prog: 다음 칸의 회로선이 그려진 정도(0~1) / o.mini: 작은 그림
     function waferSVG(info, o = {}) {
-      const u = o.u || '', earned = o.earned != null ? o.earned : info.dm, cells = waferCells(info.m), lvl = o.lvl != null ? o.lvl : info.level, dk = isDark();
+      const u = o.u || '_' + (++_gid), earned = o.earned != null ? o.earned : info.dm, cells = waferCells(info.m), lvl = o.lvl != null ? o.lvl : info.level, dk = isDark();
       const days = o.days || attendDays.slice(info.m * 30, info.m * 30 + 30), col = (i) => dayCol(days[i], dk, u), nl = lvl, lw = LINE_W3[lvl - 1], gf = o.lite ? '' : ` filter="url(#glow${u})"`;
       const max = Math.max(1, ...RING_CATS.map(([k2]) => (stats.cats[k2] || { t: 0 }).t));
-      let h = `<svg id="waferSvg${u}" viewBox="-163 -163 326 326" class="w-full h-full" role="img" aria-label="나의 학습 웨이퍼 ${STAGES[lvl - 1][1]} 단계 ${earned}/30"><defs>
+      let h = `<svg viewBox="-163 -163 326 326" class="w-full h-full" role="img" aria-label="나의 학습 웨이퍼 ${STAGES[lvl - 1][1]} 단계 ${earned}/30"><defs>
         <radialGradient id="wBase${u}" cx="35%" cy="30%" r="85%">${dk ? '<stop offset="0" stop-color="#3d4968"/><stop offset=".55" stop-color="#1b2542"/><stop offset="1" stop-color="#0b1122"/>' : '<stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dbe3ee"/><stop offset="1" stop-color="#a3b3c9"/>'}</radialGradient>
         <linearGradient id="prism${u}" gradientUnits="userSpaceOnUse" x1="-120" y1="-120" x2="120" y2="120">${dk ? '<stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/>' : '<stop offset="0" stop-color="#0891b2"/><stop offset=".5" stop-color="#6d28d9"/><stop offset="1" stop-color="#db2777"/>'}</linearGradient>
         <linearGradient id="blue${u}" gradientUnits="userSpaceOnUse" x1="-130" y1="-130" x2="130" y2="130">${dk ? '<stop offset="0" stop-color="#bae6fd"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#3b82f6"/>' : '<stop offset="0" stop-color="#38bdf8"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#2563eb"/>'}</linearGradient>
@@ -2277,19 +2286,20 @@
       }
       cells.forEach((c, i) => { h += `<rect x="${c.cx - 12}" y="${c.cy - 12}" width="24" height="24" rx="2" ${i < earned ? `fill="${col(i)}" fill-opacity="${dk ? .1 : .13}"` : `fill="${dk ? 'rgba(255,255,255,.015)' : 'rgba(255,255,255,.4)'}"`} stroke="${dk ? 'rgba(148,163,184,.16)' : 'rgba(71,85,105,.22)'}" stroke-width=".6"/>`; });
       for (let i = earned; i < 30 && i < cells.length; i++) h += `<path d="${cells[i].d}" fill="none" stroke="${dk ? '#64748b' : '#8da0b8'}" stroke-opacity="${dk ? .38 : .85}" stroke-width="1"/>`;
+      if (o.prog && cells[earned]) { const c = cells[earned], ac = dk ? '#67e8f9' : '#4f46e5'; h += `<g class="wf-nx${o.prog >= 1 ? ' full' : ''}"><rect x="${c.cx - 12}" y="${c.cy - 12}" width="24" height="24" rx="2" fill="${ac}" fill-opacity=".1" stroke="${ac}" stroke-opacity=".55" stroke-width=".9"/><path d="${c.d}" pathLength="100" stroke-dasharray="${Math.round(o.prog * 100)} 100" fill="none" stroke="${ac}" stroke-width="1.7" stroke-linejoin="round"/></g>`; }
       if (lvl >= 3) for (let i = 0; i < earned - 1; i++) { const a = cells[i].end, b = cells[i + 1].start; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 70) continue; h += `<path d="M${a[0]} ${a[1]} H${b[0]} V${b[1]}" fill="none" stroke="${col(i)}" stroke-opacity=".5" stroke-width=".9" stroke-dasharray="2 2"/>`; }
       for (let i = 0; i < earned && i < cells.length; i++) {
         const c = cells[i], cl = col(i);
         h += `<path ${i === earned - 1 && !o.still ? 'class="wafer-latest"' : ''} d="${c.d}" fill="none" stroke="${cl}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"${gf}/>`
-          + `<circle cx="${c.end[0]}" cy="${c.end[1]}" r="${Math.max(1.2, lw * .9).toFixed(1)}" fill="${cl}"/>`;
+          + `<circle class="dw" cx="${c.end[0]}" cy="${c.end[1]}" r="${Math.max(1.2, lw * .9).toFixed(1)}" fill="${cl}"/>`;
       }
-      if (o.sel != null && cells[o.sel]) { const c = cells[o.sel]; h += `<rect id="wfSel${u}" x="${c.cx - 14}" y="${c.cy - 14}" width="28" height="28" rx="3" fill="none" stroke="${dk ? '#fff' : '#0f172a'}" stroke-width="1.8"/>`; }
-      h += `<circle cx="0" cy="140" r="7" fill="${dk ? '#0b1226' : '#f1f5fb'}"/><g id="waferFx${u}" style="pointer-events:none"></g></svg>`;
-      return { svg: h, cells, earned };
+      if (o.sel != null && cells[o.sel]) { const c = cells[o.sel]; h += `<rect x="${c.cx - 14}" y="${c.cy - 14}" width="28" height="28" rx="3" fill="none" stroke="${dk ? '#fff' : '#0f172a'}" stroke-width="1.8"/>`; }
+      h += `<circle class="nt" cx="0" cy="140" r="7" fill="${dk ? '#0b1226' : '#f1f5fb'}"/>${o.fx ? `<g id="waferFx${u}" style="pointer-events:none"></g>` : ''}</svg>`;
+      return h;
     }
     // 눌린 위치에서 가장 가까운 새긴 칸 번호 (칸이 작아도 눌리도록 가까운 칸을 고른다)
     function pickCell(ev, wrap, m, earned) {
-      const svg = wrap && wrap.querySelector('svg'); if (!svg || !ev || ev.clientX == null) return null;
+      const svg = wrap && wrap.querySelector('svg'); if (!svg || !ev || ev.clientX == null || (!ev.clientX && !ev.clientY)) return null;
       const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * 326 - 163, y = (ev.clientY - r.top) / r.height * 326 - 163;
       const cells = waferCells(m); let best = null, bd = 20;
       for (let i = 0; i < earned && i < cells.length; i++) { const dd = Math.hypot(cells[i].cx - x, cells[i].cy - y); if (dd < bd) { bd = dd; best = i; } }
@@ -2307,17 +2317,19 @@
       }
       openSetup('quiz');
     }
+    // 30일을 10일씩 세 토막으로 나눈 단계 막대
+    const wfSteps = (dm) => `<div class="wf-steps" aria-hidden="true">${[0, 10, 20].map((a, i) => `<i class="s${i + 1}"><u style="width:${Math.max(0, Math.min(1, (dm - a) / 10)) * 100}%"></u></i>`).join('')}</div>`;
     function renderWaferPanel() {
       const panel = document.getElementById('waferPanel'); if (!panel) return;
-      const N = attendDays.length, info = waferInfo(N), t = todayData(), doneToday = attendDays.includes(dateStr()), ready = t.pts >= DAILY_GOAL;
-      const { svg } = waferSVG(info);
-      const btn = doneToday ? `<button disabled class="wf-btn bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-300 cursor-default">✅ 오늘의 회로를 새겼어요</button>`
-        : ready ? `<button onclick="attendToday()" class="wf-btn pbtn shadow-lg hover:opacity-90 transition">✨ 오늘의 회로 새기기</button>`
-        : `<button onclick="homeGo()" class="wf-btn hm-skip pbtn shadow-lg hover:opacity-90 transition">오늘 이어서 학습하기 →</button>`;
-      const st = streakNow(), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)), tk = dateStr();
-      const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dateStr(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)); return `<span class="${attendDays.includes(d) ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
-      const sc = Math.min(DAILY_GOAL, t.pts);
-      const how = doneToday || ready ? '' : `<p class="wf-how"><b>${DAILY_GOAL}점을 채우면 오늘의 회로가 새겨져요</b><span>문제 +1 · 면접 문항 +1 · 이론 읽기 +2</span></p>`;
+      const N = attendDays.length, base = waferInfo(N), t = todayData(), tk = dateStr(), doneToday = attendDays.includes(tk), ready = t.pts >= DAILY_GOAL, sc = Math.min(DAILY_GOAL, t.pts);
+      // 웨이퍼를 다 채운 다음 날부터는 새 웨이퍼를 보여 준다
+      const info = base.dm === 30 && !doneToday ? { ...base, m: base.m + 1, dm: 0, level: 1, name: STAGES[0], next: '10일 후 푸른 웨이퍼' } : base;
+      const btn = doneToday ? `<p class="wf-done">오늘의 회로 새김 완료</p>`
+        : ready ? `<button type="button" onclick="attendToday()" class="wf-btn pbtn hm-dup">오늘의 회로 새기기</button>`
+        : `<button type="button" onclick="homeGo()" class="wf-btn hm-skip pbtn">오늘 이어서 학습하기</button>`;
+      const st = streakNow(), now = new Date(), mon = dateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)));
+      const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dShift(mon, i), on = attendDays.includes(d); return `<span class="${on ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
+      const how = doneToday || ready ? '' : `<p class="wf-how"><b>${DAILY_GOAL}점 달성 시 오늘의 회로 새기기</b><span>문제 +1 · 면접 문항 +1 · 이론 읽기 +2</span></p>`;
       // 휴대폰 홈의 네 버튼 그림: 단어 카드 · 트랜지스터 단면 · 정답 체크 · 말풍선 (색은 index.html의 .hw-art)
       const wi = (d) => `<svg class="hw-art" viewBox="0 0 120 50" aria-hidden="true">${d}</svg>`;
       const art = [
@@ -2331,156 +2343,151 @@
       const cn = [[24.5, 35, 0], [75.5, 35, 1], [24.5, 103, 2], [75.5, 103, 3]].map(([x, y, k]) => { const nx = 50 + (x < 50 ? -1 : 1) * 19.8, ny = 69 + (y < 69 ? -1 : 1) * 19.8, d = `M${x} ${y}C${x} ${y + (ny - y) * .6} ${nx + (x < 50 ? -6 : 6)} ${ny - (ny - y) * .45} ${nx} ${ny}`;
         return `<path class="ln k${k}" d="${d}"/><path class="fl k${k}" d="${d}"/><circle class="nd k${k}" cx="${nx}" cy="${ny}" r="1.3"/>`; }).join('');
       panel.innerHTML = `<div class="hm-card${ready && !doneToday ? ' hm-ready' : ''} rounded-2xl bg-white/80 border border-slate-200 shadow-sm dark:shadow-none dark:bg-white/[.04] dark:border-white/10 p-5 sm:p-6 h-full flex flex-col">
-        <div class="flex justify-between items-start gap-3">
-          <div><p class="text-[11px] tracking-[.02em] text-indigo-600 dark:text-cyan-300 font-bold">이번 달 · 웨이퍼 #${info.m + 1}</p><p class="text-sm font-bold mt-1">${info.name[1]}</p></div>
-          <p class="shrink-0 text-right leading-none"><span id="waferDays" class="font-display text-3xl font-bold">${info.dm}</span><span class="text-slate-400 text-sm font-bold"> / 30</span><span class="block text-[10px] text-slate-400 mt-1">이번 달 출석일수</span></p>
-        </div>
+        <div class="wf-top"><div><p class="wf-no">웨이퍼 #${info.m + 1}</p><p class="wf-nm">${info.name[1]}</p></div><p class="wf-ct"><b id="waferDays">${info.dm}</b><span>/ 30</span></p>${wfSteps(info.dm)}<p class="wf-nx">${info.next}</p></div>
         <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 138" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
         ${win(0, 'glOpenView()', '단어장', '10개씩 외우기')}${win(1, "navTo('view-learning',{level:'home'})", '이론 백과사전', '개념 읽기')}
-        <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="새긴 패턴을 눌러 날짜별 학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${svg}</div>
+        <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${waferSVG(info, { prog: doneToday ? 0 : sc / DAILY_GOAL })}</div>
+        ${ready && !doneToday ? '<button type="button" class="wf-go pbtn" onclick="attendToday()">오늘의 회로 새기기</button>' : ''}
         ${win(2, "openSetup('quiz')", '문제 풀이', '과목별 풀이')}${win(3, "openSetup('interview')", '면접 연습', '직무 질문 답하기')}
         </div></div>
         <div class="wf-week" aria-label="이번 주 출석">${week}</div>
-        <p class="wf-meta">총 ${N}일${st > 1 ? ` · 🔥 ${st}일 연속` : ''}</p>
+        <p class="wf-meta"><span>${st > 1 ? `<b>${st}일 연속</b>` : ''}<span>총 ${N}일</span></span><button type="button" onclick="openWaferLog()">학습 기록 보기</button></p>
         <div class="hm-sc hm-only" aria-label="오늘 학습 점수 ${sc} / ${DAILY_GOAL}"><span>오늘 학습 점수</span><b>${sc}<small> / ${DAILY_GOAL}</small></b><div class="hm-sg">${Array.from({ length: DAILY_GOAL }, (_, i) => `<i class="${i < sc ? 'on' : ''}"></i>`).join('')}</div></div>
         ${how ? how.replace('class="wf-how"', 'class="wf-how hm-only"') : ''}
         <div class="wf-info">${how}${btn}</div></div></div>`;
     }
 
-    // ---------- 날짜별 기록 보기 ----------
-    // 열 때·달을 바꿀 때만 전체를 그리고, 칸을 고를 때는 선택 표시와 상세 영역만 바꾼다 (웨이퍼 SVG를 다시 그리지 않아 가볍다)
-    let wl = null;
-    const dayParts = (s) => { const [y, m, d] = s.split('-').map(Number); return [`${m}/${d}`, ['일', '월', '화', '수', '목', '금', '토'][new Date(y, m - 1, d).getDay()]]; };
-    const wlW = (e) => CATS.map((c, i) => (e && e.w && e.w[i]) || 0);
-    function wlBar(w, dk) { return w.reduce((a, b) => a + b, 0) ? `<div class="wl-bar">${w.map((v, i) => v ? `<i style="flex:${v};background:${CATS[i][dk ? 'd' : 'l']}"></i>` : '').join('')}</div>` : ''; }
-    function wlColor() { if (!wl || wl.sel == null) return ''; const mm = dayMain(dayOfCell(wl.m, wl.sel)); return mm !== null && mm >= 0 ? CATS[mm][isDark() ? 'd' : 'l'] : ''; }
-    function wlTile(i, date, dk) {
-      const e = dayLog[date], mm = dayMain(date), [md, wk] = dayParts(date), hex = mm !== null && mm >= 0 ? CATS[mm][dk ? 'd' : 'l'] : null;
-      const n = e ? e.th.length * 2 + e.q + e.iv : 0, a = n >= 8 ? '70' : n >= 4 ? '48' : '28', ic = e ? `${e.th.length ? '📖' : ''}${e.q ? '✏️' : ''}${e.iv ? '🎤' : ''}` : '';
-      return `<button type="button" class="wl-t${i === wl.sel ? ' on' : ''}${e ? '' : ' old'}" data-i="${i}" ${hex ? `style="background:${hex}${a}"` : ''} aria-label="DAY ${wl.m * 30 + i + 1}, ${md} ${wk}요일"><b>${md}</b><small>${wk}</small><em>${ic}</em></button>`;
-    }
-    // 그날 과목 비율 (넓은 화면에서만 보임)
-    function wlDayShare(e) {
-      const w = wlW(e), tot = w.reduce((a, b) => a + b, 0), dk = isDark(); if (!tot) return '';
-      return `<div class="wl-dbar"><p>그날 공부한 과목 비율</p>${wlBar(w, dk)}<div class="wl-dlg">${w.map((v, i) => v ? `<span><i style="background:${CATS[i][dk ? 'd' : 'l']}"></i>${CATS[i].s} <b>${Math.round(v / tot * 100)}%</b></span>` : '').join('')}</div></div>`;
-    }
-    function wlDetail() {
-      if (wl.sel == null) return `<p class="wl-hint">아직 새긴 날이 없어요. 오늘의 학습을 마치고 첫 회로를 새겨 보세요.</p>`;
-      const date = dayOfCell(wl.m, wl.sel), e = date ? dayLog[date] : null, mm = date ? dayMain(date) : null, hasC = mm !== null && mm >= 0, [md, wk] = date ? dayParts(date) : ['', ''];
-      let h = `<div class="wl-det-h"><span class="wl-dot ${hasC ? '' : 'prism'}"></span><b>DAY ${wl.m * 30 + wl.sel + 1}</b><span>${md} (${wk})</span>${hasC ? `<em>${CATS[mm].s} 중심</em>` : ''}</div>`;
-      if (!e) return h + `<p class="wl-hint">학습 기록 기능이 생기기 전에 새긴 칸이라 자세한 내용이 남아 있지 않아요.</p>`;
-      h += `<div class="wl-kpi"><div>📖<b>${e.th.length}</b><small>이론</small></div><div>✏️<b>${e.q}</b><small>문제</small></div><div>🎤<b>${e.iv}</b><small>면접</small></div></div>`;
-      h += wlDayShare(e);
-      const qt = Object.entries(e.qt).sort((a, b) => b[1] - a[1]);
-      if (e.th.length || qt.length) h += `<div class="wl-chips">${e.th.map(t => `<span class="wl-chip">📖 ${escH(t)}</span>`).join('')}${qt.map(([t, n]) => `<span class="wl-chip">✏️ ${escH(t)}<b>×${n}</b></span>`).join('')}</div>`;
-      return h;
-    }
+    // ---------- 학습 기록 화면: 웨이퍼·달력에서 날짜를 고르면 그날 공부한 내용이 나온다 ----------
+    let lg = null;
+    const lgOfDate = (d) => { const i = attendDays.indexOf(d); return i < 0 ? null : { m: Math.floor(i / 30), i: i % 30, n: i + 1 }; };
     function openWaferLog(ev) {
-      const info = waferInfo(attendDays.length), wrap = ev && ev.currentTarget && ev.currentTarget.classList && ev.currentTarget.classList.contains('wf-svg') ? ev.currentTarget : null;
-      wl = { m: info.m, sel: wrap ? pickCell(ev, wrap, info.m, info.dm) : null, earned: 0, opener: document.activeElement };
-      let o = document.getElementById('wfLog');
-      if (!o) {
-        o = document.createElement('div'); o.id = 'wfLog'; o.className = 'wl'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', '날짜별 학습 기록');
-        o.addEventListener('click', (e) => {
-          if (e.target === o) return closeWaferLog();
-          const t = e.target.closest && e.target.closest('.wl-t'); if (t) return wlSelect(+t.dataset.i);
-          const w = e.target.closest && e.target.closest('#wlW'); if (w && wl) { const i = pickCell(e, w, wl.m, wl.earned); if (i != null) wlSelect(i, { type: 'wafer' }); }
-        });
-        document.body.appendChild(o);
+      const info = waferInfo(attendDays.length), wrap = ev && ev.currentTarget && ev.currentTarget.classList && ev.currentTarget.classList.contains('wf-svg') ? ev.currentTarget : null, full = info.dm === 30 && !attendDays.includes(dateStr()), i = wrap && !full ? pickCell(ev, wrap, info.m, info.dm) : null;   // 다 채운 다음 날엔 홈에 빈 새 웨이퍼가 떠 있다
+      lgSet(i != null ? dayOfCell(info.m, i) : null); navTo('view-log');
+    }
+    // 고른 날에 맞춰 웨이퍼와 달력을 함께 옮긴다. 고른 날이 없으면 오늘(기록이 있을 때) 또는 마지막으로 공부한 날
+    function lgSet(date) {
+      const tk = dateStr(), last = [attendDays[attendDays.length - 1], ...Object.keys(dayLog)].filter(Boolean).sort().pop(), d = date || (last && last < tk ? last : tk), a = lgOfDate(d);
+      lg = { sel: d, m: a ? a.m : lg ? lg.m : waferInfo(attendDays.length).m, ym: d.slice(0, 7), pick: lg ? lg.pick : 'w' };
+    }
+    function enterLog() { if (!lg) lgSet(null); renderLog(); }
+    function renderLog() {
+      const box = document.getElementById('lgBody'); if (!box) return;
+      const kpi = (v, u, k) => `<div><b data-noi18n>${v}<i>${window.LANG === 'en' ? (u === '일' ? 'd' : '') : u}</i></b><span>${k}</span></div>`, info = waferInfo(attendDays.length);
+      box.innerHTML = `<div class="lg-kpi">${kpi(streakNow(), '일', '현재 연속')}${kpi(streakBest(), '일', '최장 연속')}${kpi(attendDays.length, '일', '새긴 날')}${kpi(info.collected, '장', '완성 웨이퍼')}</div>
+        <div class="lg-tabs" role="group" aria-label="날짜 고르는 방식"><button type="button" data-p="w">웨이퍼</button><button type="button" data-p="c">달력</button></div>
+        <div class="lg-main"><section class="lg-w" id="lgW"></section><section class="lg-c" id="lgC"></section><section class="lg-d" id="lgD" aria-live="polite"></section></div>
+        <section class="lg-wk" id="lgWk"></section>`;
+      lgTabs(); lgWafer(); lgCal(); lgDay(); lgWeeks();
+    }
+    function lgTabs() { document.querySelectorAll('.lg-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === lg.pick)); document.getElementById('lgBody').dataset.p = lg.pick; }
+    const lgNav = (t, act, prev, next, pl, nl) => `<div class="lg-nav"><button type="button" data-${act}="-1" ${prev ? '' : 'disabled'} aria-label="${pl}"></button><h3>${t}</h3><button type="button" data-${act}="1" ${next ? '' : 'disabled'} aria-label="${nl}"></button></div>`;
+    function lgWafer() {
+      const cur = waferInfo(attendDays.length), info = lg.m === cur.m ? cur : waferInfo((lg.m + 1) * 30), a = lgOfDate(lg.sel), days = attendDays.slice(lg.m * 30, lg.m * 30 + 30), md = dMd;
+      const mini = cur.m > 0 ? `<div class="lg-col" role="group" aria-label="웨이퍼 고르기">${Array.from({ length: cur.m + 1 }, (_, m) => `<button type="button" data-wm="${m}" aria-pressed="${m === lg.m}">${waferSVG(m === cur.m ? cur : waferInfo((m + 1) * 30), { still: true, lite: true })}<span>#${m + 1}</span></button>`).join('')}</div>` : '';
+      document.getElementById('lgW').innerHTML = `${lgNav(`웨이퍼 #${lg.m + 1}`, 'wd', lg.m > 0, lg.m < cur.m, '이전 웨이퍼', '다음 웨이퍼')}<p class="lg-sub">${info.name[1]} · ${info.dm}/30${days.length ? ` · ${md(days[0])} – ${md(days[days.length - 1])}` : ''}</p>
+        <div class="lg-wv" id="lgWv">${waferSVG(info, { sel: a && a.m === lg.m ? a.i : null, still: true })}</div>${mini}`;
+    }
+    function lgCal() {
+      const tk = dateStr(), [y, m] = lg.ym.split('-').map(Number), first = new Date(y, m - 1, 1), nd = new Date(y, m, 0).getDate(), all = [...attendDays, ...Object.keys(dayLog), tk].sort(), att = new Set(attendDays), sum = { a: 0, th: 0, q: 0, iv: 0 };
+      let h = Array.from({ length: first.getDay() }, () => '<i></i>').join('');
+      for (let d = 1; d <= nd; d++) {
+        const k = `${lg.ym}-${pad2(d)}`, e = dayLog[k], on = att.has(k), st = !on && dayAmt(e) > 0;
+        if (on) sum.a++; if (e) { sum.th += (e.th || []).length; sum.q += e.q || 0; sum.iv += e.iv || 0; }
+        h += `<button type="button" data-day="${k}" class="${on ? 'on v' + dayLv(k) : st ? 'st' : ''}${k === tk ? ' now' : ''}" aria-pressed="${k === lg.sel}" ${k > tk ? 'disabled' : ''} aria-label="${dFmt(k, { month: 'long', day: 'numeric' })}"><b>${d}</b></button>`;
       }
-      renderWaferLog(); requestAnimationFrame(() => o.classList.add('on'));
+      document.getElementById('lgC').innerHTML = `${lgNav(dFmt(lg.ym + '-01', { year: 'numeric', month: 'long' }), 'md', lg.ym > all[0].slice(0, 7), lg.ym < tk.slice(0, 7), '이전 달', '다음 달')}<p class="lg-sub">새긴 날 ${sum.a} · 이론 ${sum.th} · 문제 ${sum.q} · 면접 ${sum.iv}</p>
+        <div class="lg-dow">${['일', '월', '화', '수', '목', '금', '토'].map(w => `<span>${w}</span>`).join('')}</div><div class="lg-days">${h}</div><p class="lg-key"><span>학습량</span><i class="v1"></i><i class="v2"></i><i class="v3"></i><span class="b">공부만 한 날</span></p>`;
     }
-    function closeWaferLog() { const o = document.getElementById('wfLog'); if (!o) return; o.classList.remove('on'); setTimeout(() => o.remove(), 220); if (wl && wl.opener && wl.opener.focus) try { wl.opener.focus(); } catch (e) {} wl = null; }
-    function wlSelect(i, ev) {
-      const o = document.getElementById('wfLog'); if (!wl || !o) return; wl.sel = i;
-      const c = waferCells(wl.m)[i], r = o.querySelector('#wfSelL'); if (r && c) { r.setAttribute('x', c.cx - 14); r.setAttribute('y', c.cy - 14); }
-      const on = o.querySelector('.wl-t.on'); if (on) on.classList.remove('on'); const t = o.querySelector(`.wl-t[data-i="${i}"]`); if (t) t.classList.add('on');
-      const d = o.querySelector('#wlDet'); if (d) { d.innerHTML = wlDetail(); d.style.setProperty('--c', wlColor() || '#a78bfa'); if (!ev || ev.type !== 'wafer') d.scrollIntoView({ block: 'nearest' }); }
+    const lgTheory = (t) => allTheories.find(x => x.title === t);
+    function lgShare(w) {   // 과목 비율 막대 (심화 이론처럼 네 과목 밖의 학습은 회색)
+      const v = [0, 1, 2, 3, -1].map(i => [i, (w && w[i]) || 0]).filter(x => x[1]), tot = v.reduce((a, x) => a + x[1], 0); if (!tot) return '';
+      return `<div class="lg-bar">${v.map(([i, n]) => `<i class="k${i < 0 ? 'x' : i}" style="flex:${n}"></i>`).join('')}</div><p class="lg-bl">${v.map(([i, n]) => `<span><i class="k${i < 0 ? 'x' : i}"></i>${i < 0 ? '심화·기타' : CATS[i].s} <b>${Math.round(n / tot * 100)}%</b></span>`).join('')}</p>`;
     }
-    function wlCycle(dir) { if (!wl) return; const max = waferInfo(attendDays.length).m; wl.m = Math.max(0, Math.min(max, wl.m + dir)); wl.sel = null; renderWaferLog(); const o = document.getElementById('wfLog'), c = o && o.querySelector('.wl-scroll'); if (c) c.scrollTop = 0; }
-    function renderWaferLog() {
-      const o = document.getElementById('wfLog'); if (!o || !wl) return;
-      const cur = waferInfo(attendDays.length), isCur = wl.m === cur.m, info = isCur ? cur : waferInfo((wl.m + 1) * 30), earned = info.dm, dk = isDark(), days = attendDays.slice(wl.m * 30, wl.m * 30 + 30);
-      if (wl.sel == null || wl.sel >= earned) wl.sel = earned ? earned - 1 : null; wl.earned = earned;
-      const { svg } = waferSVG(info, { u: 'L', sel: wl.sel, still: true, lite: true });
-      const cnt = [0, 0, 0, 0]; let other = 0; days.forEach(d => { const mm = dayMain(d); if (mm !== null && mm >= 0) cnt[mm]++; else other++; });
-      const tot = { th: 0, q: 0, iv: 0 }; days.forEach(d => { const e = dayLog[d]; if (e) { tot.th += e.th.length; tot.q += e.q; tot.iv += e.iv; } });
-      const legend = CATS.map((c, i) => cnt[i] ? `<span class="wl-lg"><i style="background:${c[dk ? 'd' : 'l']}"></i>${c.s} <b>${cnt[i]}</b></span>` : '').join('') + (other ? `<span class="wl-lg"><i class="prism"></i>기록 이전 <b>${other}</b></span>` : '');
-      const nav = cur.m > 0 ? `<div class="wl-nav"><button type="button" onclick="wlCycle(-1)" ${wl.m <= 0 ? 'disabled' : ''} aria-label="이전 달 웨이퍼">‹</button><span>${isCur ? '이번 달 웨이퍼' : `${wl.m + 1}번째 달 웨이퍼 · 완성`}</span><button type="button" onclick="wlCycle(1)" ${isCur ? 'disabled' : ''} aria-label="다음 달 웨이퍼">›</button></div>` : `<div class="wl-nav"><span>이번 달 웨이퍼</span></div>`;
-      o.innerHTML = `<div class="wl-card wl-log"><div class="wl-head"><div class="wl-top"><div><p class="eyebrow">MY WAFER LOG</p><h3>날짜별 학습 기록</h3></div><button type="button" class="wl-x" onclick="closeWaferLog()" aria-label="닫기">✕</button></div>${nav}</div>
-        <div class="wl-scroll"><div class="wl-l"><div class="wl-w" id="wlW">${svg}</div>
-        <div class="wl-stats"><div><b>${earned}</b><small>새긴 날</small></div><div><b>${tot.th}</b><small>📖 이론</small></div><div><b>${tot.q}</b><small>✏️ 문제</small></div><div><b>${tot.iv}</b><small>🎤 면접</small></div></div>
-        ${wlBar(cnt, dk)}<div class="wl-legend">${legend}</div>${cur.collected ? `<p class="wl-lgs">지금까지 수집한 웨이퍼 ${cur.collected}장</p>` : ''}</div>
-        <div class="wl-r">${earned ? `<div class="wl-grid">${days.slice(0, earned).map((d, i) => wlTile(i, d, dk)).join('')}</div>` : ''}
-        <div class="wl-det" id="wlDet" style="--c:${wlColor() || '#a78bfa'}">${wlDetail()}</div></div></div></div>`;
+    function lgDay() {
+      const d = lg.sel, e = dayLog[d], a = lgOfDate(d), tk = d === dateStr(), t = todayData(), k = dayMain(d), box = document.getElementById('lgD');
+      const kn = (n, l) => `<div><b>${n}</b><span>${l}</span></div>`, tag = a ? `${a.n}번째 회로` : tk ? '오늘' : '새기지 않은 날';
+      let h = `<div class="lg-dh">${dayDie(d, tk ? Math.min(1, t.pts / DAILY_GOAL) : 0)}<div><p>${tag}</p><h3>${dFmt(d, { month: 'long', day: 'numeric', weekday: 'long' })}</h3>${k !== null && k >= 0 ? `<em>${CATS[k].s} 중심</em>` : ''}</div></div>`;
+      if (tk && !a) h += `<div class="lg-td"><span>오늘 학습 점수 <b>${Math.min(DAILY_GOAL, t.pts)} / ${DAILY_GOAL}</b></span>${t.pts >= DAILY_GOAL ? '<button type="button" class="pbtn" onclick="attendToday()">오늘의 회로 새기기</button>' : '<button type="button" class="pbtn" onclick="homeGo()">이어서 학습하기</button>'}</div>`;
+      if (e && dayAmt(e)) {
+        const rows = (e.th || []).map(x => { const th = lgTheory(x); return th ? `<button type="button" onclick="openTheory('${jsq(th.id)}')"><span>${escH(x)}</span><i aria-hidden="true"></i></button>` : `<p><span>${escH(x)}</span></p>`; }).join('');
+        const qs = Object.entries(e.qt || {}).sort((p, q) => q[1] - p[1]).map(([x, n]) => `<p><span>${escH(x)}</span><b>${n}문제</b></p>`).join('');
+        h += `<div class="lg-kn">${kn((e.th || []).length, '읽은 이론')}${kn(e.q || 0, '푼 문제')}${kn(e.iv || 0, '면접 문항')}</div>${lgShare(e.w)}${rows ? `<h4>읽은 이론</h4><div class="lg-ls">${rows}</div>` : ''}${qs ? `<h4>문제 주제</h4><div class="lg-ls">${qs}</div>` : ''}`;
+      } else if (a) h += '<p class="lg-no">상세 기록을 남기기 전에 새긴 날</p>'; else if (!tk) h += '<p class="lg-no">이날의 학습 기록 없음</p>';
+      box.innerHTML = h; box.classList.remove('lg-in'); void box.offsetWidth; box.classList.add('lg-in');
     }
-    document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (document.getElementById('wfLog')) closeWaferLog(); });
+    // 최근 12주 학습량
+    function lgWeeks() {
+      const now = new Date(), mon = dateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7))), wk = Array.from({ length: 12 }, (_, i) => { const s = dShift(mon, (i - 11) * 7), w = {}; for (let j = 0; j < 7; j++) { const e = dayLog[dShift(s, j)]; if (e) Object.entries(e.w || {}).forEach(([k, n]) => { w[k] = (w[k] || 0) + n; }); } return { s, w, t: Object.values(w).reduce((a, b) => a + b, 0) }; });
+      const box = document.getElementById('lgWk'), max = Math.max(...wk.map(x => x.t)), tot = {}; box.classList.toggle('hidden', !max); if (!max) return;
+      wk.forEach(x => Object.entries(x.w).forEach(([k, n]) => { tot[k] = (tot[k] || 0) + n; }));
+      box.innerHTML = `<div class="lg-wh"><h3>최근 12주 학습량</h3><p>이번 주 <b>${wk[11].t}</b>지난주 <b>${wk[10].t}</b></p></div>
+        <div class="lg-g">${wk.map((x, i) => `<div class="${i === 11 ? 'now' : ''}" style="--i:${i}"><b>${x.t || ''}</b><div class="c" style="height:${(x.t / max * 100).toFixed(1)}%"></div><span>${i === 11 ? '이번 주' : (11 - i) % 3 ? '' : dMd(x.s)}</span></div>`).join('')}</div>${lgShare(tot)}<p class="lg-nt">학습량 = 이론 2 · 문제 1 · 면접 1</p>`;
+    }
+    document.getElementById('lgBody').addEventListener('click', (e) => {
+      const b = e.target.closest('button'), w = e.target.closest('#lgWv');
+      if (w) { const i = pickCell(e, w, lg.m, lg.m === waferInfo(attendDays.length).m ? waferInfo(attendDays.length).dm : 30); if (i != null) { lgSet(dayOfCell(lg.m, i)); lgWafer(); lgCal(); lgDay(); } return; }
+      if (!b) return; const s = b.dataset;
+      if (s.p) { lg.pick = s.p; lgTabs(); }
+      else if (s.day) { lgSet(s.day); lgWafer(); lgCal(); lgDay(); }
+      else if (s.wm || s.wd) { lg.m = s.wm ? +s.wm : lg.m + +s.wd; lgWafer(); }
+      else if (s.md) { const [y, m] = lg.ym.split('-').map(Number); lg.ym = dateStr(new Date(y, m - 1 + +s.md, 1)).slice(0, 7); lgCal(); }
+    });
 
-    // ---------- 새기는 순간 연출 ----------
-    const tween = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = (t) => { const p = Math.max(0, Math.min(1, (t - t0) / ms)); fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+    // ---------- 새기는 순간 연출: 오늘의 칸으로 다가가 레이저로 회로를 새기고 웨이퍼 전체로 돌아온다 ----------
     function runCeremony(info) {
       return new Promise(async (done) => {
-        const key = dateStr(), dk = isDark(), cells = waferCells(info.m), cell = cells[info.dm - 1], sum = daySummary(key), st = streakNow(), main = dayMain(key);
-        const colr = dayCol(key, dk, 'C'), newMonth = info.dm === 1 && info.m > 0, lvPrev = newMonth ? 3 : stageOf(info.dm - 1 || 1);
-        const ms = { 10: ['BLUE WAFER UNLOCKED', '웨이퍼에 푸른빛이 감돌기 시작했어요'], 20: ['PRISM WAFER UNLOCKED', '프리즘 단계가 열렸어요. 웨이퍼가 무지갯빛으로 빛나요'], 30: ['WAFER COMPLETE', '이번 달 웨이퍼를 완성했어요! 다음 출석부터 새 달 웨이퍼가 열려요'] }[info.dm] || null, big = !!ms;
-        const prevMonth = newMonth ? waferInfo(info.m * 30) : null;
-        const start = newMonth ? waferSVG(prevMonth, { u: 'C', still: true }).svg : waferSVG(info, { u: 'C', earned: info.dm - 1, still: true, lvl: lvPrev }).svg;
+        const key = dateStr(), dk = isDark(), i = info.dm - 1, cell = waferCells(info.m)[i], k = dayMain(key), st = streakNow(), e = dayLog[key], newW = info.dm === 1 && info.m > 0, lv0 = stageOf(info.dm - 1), colr = dayCol(key, dk, 'C');
+        const ms = { 10: '푸른 웨이퍼 단계 도달', 20: '프리즘 웨이퍼 단계 도달', 30: `웨이퍼 #${info.m + 1} 완성` }[info.dm] || '', before = () => waferSVG(info, { u: 'C', earned: i, still: true, lvl: lv0, lite: true, fx: true });
         const o = document.createElement('div'); o.id = 'wfCer'; o.className = 'wfc'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', '오늘의 회로 새기기');
-        o.innerHTML = `<div class="wfc-card"><p class="eyebrow wfc-eb" id="wfcEb">WAFER #${newMonth ? info.m : info.m + 1} · ${STAGES[lvPrev - 1][1]}</p>
-          <div class="wfc-day"><span id="wfcN">DAY ${newMonth ? 30 : info.dm - 1}</span><small>/ 30</small></div>
-          <div class="wfc-w" id="wfcW">${start}</div>
-          <p class="wfc-step" id="wfcStep">${newMonth ? 'NEW WAFER' : 'STEP 01 · 레이저 활성화'}</p>
+        o.innerHTML = `<div class="wfc-card"><p class="wfc-eb" id="wfcEb">웨이퍼 #${newW ? info.m : info.m + 1}</p><p class="wfc-day"><b id="wfcN">${newW ? 30 : i}</b><small>/ 30</small></p>
+          <div class="wfc-w" id="wfcW">${newW ? waferSVG(waferInfo(info.m * 30), { still: true, lite: true }) : before()}</div>
           <div class="wfc-sum" id="wfcSum"></div>
-          <div class="wfc-act"><button type="button" id="wfcOk" class="pbtn wfc-ok" hidden>확인</button></div></div><button type="button" id="wfcSkip" class="wfc-skip">건너뛰기</button>`;
+          <div class="wfc-act" id="wfcAct" hidden><button type="button" class="g">기록 보기</button><button type="button" class="pbtn">확인</button></div></div><button type="button" id="wfcSkip" class="wfc-skip">건너뛰기</button>`;
         document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('on'));
-        let skip = false, finished = false;   // 'animation reduce' OS 설정과 무관하게 연출을 보여 주고, 건너뛰기 버튼은 그대로 둔다
-        const $ = (id) => document.getElementById(id);
-        const tw = (ms2, fn) => new Promise(res => { const t0 = performance.now(); const f = (t) => { const p = skip ? 1 : Math.max(0, Math.min(1, (t - t0) / ms2)); fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
-        $('wfcSkip').onclick = () => { skip = true; $('wfcSkip').hidden = true; };
-        const close = () => { if (!finished) return; document.removeEventListener('keydown', onKey); o.classList.remove('on'); setTimeout(() => { o.remove(); done(); }, 250); };
-        const onKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); if (finished) close(); else skip = true; } };
-        document.addEventListener('keydown', onKey);
-        await tw(500, () => {});
-        if (newMonth) {   // 지난 웨이퍼가 사라지고 새 달의 웨이퍼가 나타난다
-          $('wfcStep').textContent = 'NEW WAFER';
-          const w = $('wfcW'); const nxt = document.createElement('div'); nxt.style.cssText = 'position:absolute;inset:0;opacity:0'; nxt.innerHTML = waferSVG(info, { u: 'N', earned: info.dm - 1, still: true, lvl: 1 }).svg; w.style.position = 'relative'; w.appendChild(nxt);
-          const old = w.firstElementChild;
-          await tw(1500, p => { old.style.opacity = (1 - p).toFixed(3); old.style.transform = `scale(${1 - .06 * p})`; nxt.style.opacity = p.toFixed(3); nxt.style.transform = `scale(${1.06 - .06 * p})`; });
-          w.innerHTML = waferSVG(info, { u: 'C', earned: info.dm - 1, still: true, lvl: 1 }).svg; $('wfcEb').textContent = `WAFER #${info.m + 1} · ${STAGES[0][1]}`; $('wfcN').textContent = `DAY ${info.dm - 1}`;
-          $('wfcStep').textContent = '새 달의 웨이퍼가 열렸어요 · 지난 웨이퍼는 수집됐어요'; await tw(1000, () => {}); $('wfcStep').textContent = 'STEP 01 · 레이저 활성화';
+        // 'animation reduce' OS 설정과 무관하게 연출을 보여 주고, 건너뛰기 버튼은 그대로 둔다
+        const $ = (q) => o.querySelector(q), live = new Set(); let skip = false, finished = false;
+        const run = (el, fr, ms2, ease = 'cubic-bezier(.45,0,.2,1)') => { const a = el.animate(fr, { duration: skip ? 1 : ms2, easing: ease, fill: 'forwards' }); live.add(a); return a.finished.catch(() => {}).then(() => live.delete(a)); };
+        const tw = (ms2, fn) => new Promise(res => { const t0 = performance.now(), f = (t) => { const p = skip ? 1 : Math.max(0, Math.min(1, (t - t0) / ms2)); fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+        const doSkip = () => { skip = true; $('#wfcSkip').hidden = true; live.forEach(a => { try { a.finish(); } catch (x) {} }); };
+        const close = (go) => { if (!finished) return; document.removeEventListener('keydown', onKey); o.classList.remove('on'); setTimeout(() => { o.remove(); done(go); }, 250); };
+        const onKey = (ev) => { if (ev.key === 'Escape' || (ev.key === 'Enter' && !finished)) { ev.preventDefault(); finished ? close() : doSkip(); } };
+        $('#wfcSkip').onclick = doSkip; document.addEventListener('keydown', onKey);
+        const W = $('#wfcW'), buzz = (p) => { try { if (!skip && navigator.vibrate) navigator.vibrate(p); } catch (x) {} };
+        await tw(450, () => {});
+        if (newW) {   // 완성한 웨이퍼를 내보내고 새 웨이퍼를 올린다
+          await run(W, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(-70%)', opacity: 0 }], 650, 'cubic-bezier(.6,0,.9,.5)');
+          W.innerHTML = before(); $('#wfcEb').textContent = `웨이퍼 #${info.m + 1}`; $('#wfcN').textContent = '0';
+          await run(W, [{ transform: 'translateX(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 800, 'cubic-bezier(.1,.6,.2,1)'); await tw(250, () => {});
         }
-        const fx = $('waferFxC'), step = $('wfcStep');
-        fx.innerHTML = `<rect id="cFlash" x="${cell.cx - 12}" y="${cell.cy - 12}" width="24" height="24" rx="2" fill="${colr}" opacity="0"/><path id="cTrace" d="${cell.d}" fill="none" stroke="${colr}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowC)" opacity="0"/><circle id="cLaser" r="0" cx="0" cy="0" fill="#fff" filter="url(#glowC)"/><circle id="cRing" cx="${cell.cx}" cy="${cell.cy}" r="0" fill="none" stroke="${colr}" stroke-width="2" opacity="0"/><g id="cSparks"></g>`;
-        const path = $('cTrace'), laser = $('cLaser'), len = path.getTotalLength(); path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
-        await tw(800, p => { laser.setAttribute('r', 3.4 * p); laser.setAttribute('cx', cell.start[0] * p); laser.setAttribute('cy', cell.start[1] * p); });
-        step.textContent = 'STEP 02 · 회로 각인'; path.setAttribute('opacity', 1);
-        await tw(1500, p => { path.style.strokeDashoffset = len * (1 - p); const pt = path.getPointAtLength(len * p); laser.setAttribute('cx', pt.x); laser.setAttribute('cy', pt.y); });
-        step.textContent = 'STEP 03 · 패턴 활성화';
-        const sp = $('cSparks'), N = 14; sp.innerHTML = Array.from({ length: N }, () => `<circle r="1.8" fill="${colr}" opacity="0"/>`).join('');
-        const dots = [...sp.children]; try { navigator.vibrate && !skip && navigator.vibrate([30, 40, 70]); } catch (e) {}
-        const n = $('wfcN'); n.textContent = `DAY ${info.dm}`; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
-        await tw(1000, p => {
-          laser.setAttribute('r', 3.4 * (1 - p)); path.setAttribute('stroke-width', 2.2 + 2.6 * Math.sin(Math.PI * p));
-          $('cFlash').setAttribute('opacity', (.5 * Math.sin(Math.PI * Math.min(1, p * 1.3))).toFixed(3));
-          const ring = $('cRing'); ring.setAttribute('r', (4 + 80 * p).toFixed(1)); ring.setAttribute('opacity', (1 - p).toFixed(3)); ring.setAttribute('stroke-width', (3 - 2 * p).toFixed(2));
-          dots.forEach((d, i) => { const a = i / N * Math.PI * 2, r = 8 + 52 * p; d.setAttribute('cx', (cell.cx + Math.cos(a) * r).toFixed(1)); d.setAttribute('cy', (cell.cy + Math.sin(a) * r).toFixed(1)); d.setAttribute('opacity', (1 - p).toFixed(3)); });
+        const ox = (cell.cx + 163) / 3.26, oy = (cell.cy + 163) / 3.26, near = `translate(${((50 - ox) * .85).toFixed(1)}%,${((50 - oy) * .85).toFixed(1)}%) scale(2.7)`;
+        W.style.transformOrigin = `${ox}% ${oy}%`; o.classList.add('zoom'); await run(W, [{ transform: 'none' }, { transform: near }], 1000);
+        const fx = $('#waferFxC'); fx.innerHTML = `<rect class="fa" x="${cell.cx - 12}" y="${cell.cy - 12}" width="24" height="24" rx="2" fill="${colr}" opacity="0"/><path class="tg" d="${cell.d}" fill="none" stroke="${colr}" stroke-opacity=".28" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path class="tr" d="${cell.d}" fill="none" stroke="${colr}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle class="ri" cx="${cell.cx}" cy="${cell.cy}" r="0" fill="none" stroke="${colr}" opacity="0"/><g class="sp">${`<circle r=".7" fill="${colr}" opacity="0"/>`.repeat(12)}</g><circle class="lh" r="3.6" fill="${colr}" fill-opacity=".35" opacity="0"/><circle class="la" r="1.5" fill="#fff" stroke="${colr}" stroke-width=".5" opacity="0"/>`;
+        const f = (q) => fx.querySelector(q), tr = f('.tr'), tg = f('.tg'), la = f('.la'), lh = f('.lh'), len = tr.getTotalLength(), dots = [...f('.sp').children];
+        const at = (x, y) => [la, lh].forEach(n => { n.setAttribute('cx', x); n.setAttribute('cy', y); }), dash = (p) => [tr, tg].forEach(n => { n.style.strokeDashoffset = len * (1 - p); });
+        [tr, tg].forEach(n => { n.style.strokeDasharray = len; }); dash(0); at(...cell.start);
+        await tw(350, p => { la.setAttribute('opacity', p); lh.setAttribute('opacity', p); });
+        await tw(1500, p => { dash(p); const pt = tr.getPointAtLength(len * p); at(pt.x, pt.y); lh.setAttribute('r', (3.4 + Math.sin(p * 40) * .7).toFixed(2)); });
+        buzz([30, 40, 70]); const n = $('#wfcN'); n.textContent = info.dm;
+        await tw(750, p => {
+          la.setAttribute('opacity', 1 - p); lh.setAttribute('opacity', 1 - p); f('.fa').setAttribute('opacity', (.42 * Math.sin(Math.PI * Math.min(1, p * 1.2)) + .1 * p).toFixed(3));
+          const r = f('.ri'); r.setAttribute('r', (4 + 30 * p).toFixed(1)); r.setAttribute('opacity', (.8 * (1 - p)).toFixed(3)); r.setAttribute('stroke-width', (1.4 - p).toFixed(2));
+          dots.forEach((d, x) => { const a = x / 12 * Math.PI * 2 + .3, q = 6 + 20 * p; d.setAttribute('cx', (cell.cx + Math.cos(a) * q).toFixed(1)); d.setAttribute('cy', (cell.cy + Math.sin(a) * q).toFixed(1)); d.setAttribute('opacity', (1 - p).toFixed(3)); });
         });
-        $('wfcW').innerHTML = waferSVG(info, { u: 'C', fresh: info.dm === 10 ? 2 : info.dm === 20 ? 3 : 0 }).svg; $('wfcEb').textContent = `WAFER #${info.m + 1} · ${STAGES[info.level - 1][1]}`;
-        step.textContent = ms ? ms[0] : `DAY ${info.dm} COMPLETE`;
-        const chip = (main !== null && main >= 0) ? `<span class="wfc-chip" style="--c:${CATS[main][dk ? 'd' : 'l']}"><i></i>${CATS[main].s} 중심</span>` : '';
-        const facts = [sum && sum.text, st > 1 && `연속 ${st}일째`].filter(Boolean).join(' · ');
-        const th = sum && sum.th[0] ? `<p class="wfc-th">${escH(sum.th.slice(0, 2).join(' · '))}${sum.th.length > 2 ? ` 외 ${sum.th.length - 2}` : ''}</p>` : '';
-        $('wfcSum').innerHTML = `${chip}${facts ? `<p class="wfc-facts">${escH(facts)}</p>` : ''}${th}${ms ? `<p class="wfc-ms">${ms[1]}</p>` : ''}`; $('wfcSum').classList.add('on');
-        if (big) { try { navigator.vibrate && navigator.vibrate([50, 60, 110]); } catch (e) {} confetti(); }
-        $('wfcSkip').hidden = true; const ok = $('wfcOk'); ok.hidden = false; finished = true; ok.onclick = close; ok.focus();
+        await run(W, [{ transform: near }, { transform: 'none' }], 950); o.classList.remove('zoom'); n.classList.add('pop');
+        W.innerHTML = waferSVG(info, { u: 'C', fresh: info.level > lv0 ? info.level : 0 });
+        const facts = [e && e.th.length ? `이론 ${e.th.length}` : '', e && e.q ? `문제 ${e.q}` : '', e && e.iv ? `면접 ${e.iv}` : ''].filter(Boolean).join(' · ');
+        $('#wfcSum').innerHTML = `${ms ? `<p class="m">${ms}</p>` : ''}<p class="t">${k === null || k < 0 ? '오늘의 회로 새김 완료' : `<i style="background:${CATS[k].d}"></i>${CATS[k].s} 중심의 하루`}</p><p>${facts ? `<span>${facts}</span>` : ''}${st > 1 ? `<span>${st}일 연속</span>` : ''}</p>${info.dm < 30 ? `<p class="n">${info.next}</p>` : ''}`;
+        o.classList.add('end'); if (ms) { try { navigator.vibrate && navigator.vibrate([50, 60, 110]); } catch (x) {} if (info.dm === 30) confetti(); }
+        $('#wfcSkip').hidden = true; const act = $('#wfcAct'); act.hidden = false; finished = true; act.firstChild.onclick = () => close('log'); act.lastChild.onclick = () => close(); act.lastChild.focus({ preventScroll: true });
       });
     }
     async function attendToday() {
       if (attendBusy) return; const t = todayData();
       if (attendDays.includes(dateStr()) || t.pts < DAILY_GOAL) return;
-      attendBusy = true; attendDays.push(dateStr()); saveAttend();
-      try { await runCeremony(waferInfo(attendDays.length)); } catch (e) {}
+      attendBusy = true; attendDays.push(dateStr()); saveAttend(); let go;
+      try { go = await runCeremony(waferInfo(attendDays.length)); } catch (e) { const o = document.getElementById('wfCer'); if (o) o.remove(); }
       attendBusy = false; renderWaferPanel(); renderHome(); updateHeaderChip();
+      if (go === 'log') { lgSet(dateStr()); lg.pick = 'w'; if (currentViewId === 'view-log') renderLog(); else navTo('view-log'); } else if (currentViewId === 'view-log') { lgSet(dateStr()); renderLog(); }
     }
     function updateHeaderChip() { const t = `출석 ${attendDays.length}일`; ['navAttendText', 'sbAttendText'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t; }); }
 
@@ -2521,7 +2528,7 @@
       const dl = jparse(localStorage.getItem(LOG_KEY)); if (dl && typeof dl === 'object') dayLog = dl;
       const gs = jparse(localStorage.getItem(GM_KEY)); if (gs && gs.t) { gmState = gmMigrate(gs); if (currentViewId === 'view-glossary' && !gmSess) glRender(); }
       const pp = jparse(localStorage.getItem(PATH_KEY)); if (pp && typeof pp === 'object') { pathState = Object.assign({ pace: 2, read: {}, quiz: {}, plan: null }, pp); if (currentViewId === 'view-path') ptRender(); }
-      if (!attendBusy) { try { renderWaferPanel(); updateHeaderChip(); if (currentViewId === 'view-lobby') renderHome(); } catch (e) {} }
+      if (!attendBusy) { try { renderWaferPanel(); updateHeaderChip(); if (currentViewId === 'view-lobby') renderHome(); if (currentViewId === 'view-log') renderLog(); } catch (e) {} }
     }
     const ACCT_ERR = { 'auth/unauthorized-domain': '이 사이트 주소가 Firebase의 승인된 도메인에 없어요. 관리자 설정이 필요해요.', 'permission-denied': '저장 권한이 없어요. Firestore 보안 규칙 설정이 필요해요.', 'auth/network-request-failed': '네트워크 연결을 확인해 주세요.', 'unavailable': '네트워크 연결을 확인해 주세요.', 'auth/operation-not-allowed': '구글 로그인이 아직 켜져 있지 않아요. 관리자 설정이 필요해요.' };
     const acctErr = (e) => ACCT_ERR[e && e.code] || ('동기화에 실패했어요' + (e && e.code ? ` (${e.code})` : ''));
@@ -2811,8 +2818,8 @@
     }
     idle(acctInit, 3000);
     function updateNav() {
-      const v = currentViewId, map = { 'view-lobby': 'home', 'view-game': 'game', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': currentMode === 'interview' ? 'interview' : 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-board': 'board', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
-      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'note', 'subjects', 'board', 'game'].includes(map[v])))));
+      const v = currentViewId, map = { 'view-lobby': 'home', 'view-game': 'game', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': currentMode === 'interview' ? 'interview' : 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-board': 'board', 'view-log': 'log', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
+      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'note', 'subjects', 'board', 'game', 'log'].includes(map[v])))));
       document.querySelectorAll('.nav-grp').forEach(g => g.firstElementChild.classList.toggle('active', !!g.querySelector('.nav-it.active')));
       document.body.dataset.view = v; document.body.dataset.lvl = learnState.level;   // 모바일 화면 조정용 (하단 탭 숨김, 이론 머리글 숨김)
     }
@@ -2848,7 +2855,6 @@
       el('mnLang').textContent = window.LANG === 'en' ? '한국어' : 'English';
       el('mnPwa').classList.toggle('hidden', !installEvt);
     }
-    function mnWafer() { navTo('view-lobby'); setTimeout(() => document.getElementById('waferPanel').scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }
     function renderHome() {
       const el = (id) => document.getElementById(id); if (!el('homeSubjects')) return;
       const T = stats.total, pct = T.t ? Math.round(T.r / T.t * 100) : 0, wc = allQuizData.filter(q => wrongNotes[q.id]).length, t = todayData();
