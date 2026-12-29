@@ -2655,5 +2655,76 @@
     "category": "직무 실무",
     "theory_id": "TH-51c10225",
     "locked": true
+  },
+  {
+    "id": "INT-b7153270",
+    "category": "직무 실무",
+    "theory_id": "TH-b2865de3",
+    "locked": true
+  },
+  {
+    "id": "INT-52d0eb94",
+    "category": "직무 실무",
+    "theory_id": "TH-543f9c26",
+    "locked": true
+  },
+  {
+    "id": "INT-a67f1140",
+    "category": "직무 실무",
+    "theory_id": "TH-5a3e7f53",
+    "locked": true
+  },
+  {
+    "id": "INT-f8973488",
+    "category": "직무 실무",
+    "locked": true
+  },
+  {
+    "id": "INT-4dc34b1c",
+    "category": "직무 실무",
+    "theory_id": "TH-48959d30",
+    "locked": true
+  },
+  {
+    "id": "INT-b97617ae",
+    "category": "직무 실무",
+    "theory_id": "TH-e9cf52fa",
+    "locked": true
+  },
+  {
+    "id": "INT-c4f50bdc",
+    "category": "직무 실무",
+    "theory_id": "TH-f680dfa8",
+    "locked": true
+  },
+  {
+    "id": "INT-dc2d2592",
+    "category": "직무 실무",
+    "theory_id": "TH-543f9c26",
+    "locked": true
+  },
+  {
+    "id": "INT-7f80d2c5",
+    "category": "직무 실무",
+    "theory_id": "TH-23d511ae",
+    "locked": true
+  },
+  {
+    "id": "INT-9fde7232",
+    "category": "직무 실무",
+    "theory_id": "TH-10b2d1a1",
+    "locked": true
+  },
+  {
+    "id": "INT-850b40fa",
+    "category": "직무 실무",
+    "theory_id": "TH-011",
+    "locked": true
+  },
+  {
+    "id": "INT-be37c84f",
+    "category": "직무 실무",
+    "theory_id": "TH-0b90ca09",
+    "locked": true
   }
 ]

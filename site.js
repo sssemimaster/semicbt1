@@ -1676,7 +1676,7 @@
     // 문제 유형: 전체 / 계산 문제만 (문제 풀이에서만 고른다)
     let setupType = 'all';
     const TYPE_CHIPS = [['all', '전체 문제', '개념과 계산을 섞어서'], ['calc', '계산 문제', '수식으로 값 구하기 · 계산기 필요']];
-    const IV_CHIPS = [['직무 실무', '직무 실무', '설비 · 품질 · 설계 현장'], ['인성·경험', '인성·경험', '지원 동기 · 협업 · 문제 해결']];
+    const IV_CHIPS = [['직무 실무', '직무 실무', '공정 · 설비 · 품질 · 설계 · 패키지'], ['인성·경험', '인성·경험', '지원 동기 · 협업 · 문제 해결']];
     const setupData = () => currentMode !== 'quiz' ? (setupType === 'again' ? ivOpenList().filter(q => ivGet()[q.id]?.[0] === 1) : ivOpenList()) : setupType === 'calc' ? allQuizData.filter(q => q.type === 'calc') : allQuizData;
     function setupPool() {
       const subs = [...setupSubs];
