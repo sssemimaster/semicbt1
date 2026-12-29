@@ -1644,7 +1644,7 @@
     // 문제 유형: 전체 / 계산 문제만 (문제 풀이에서만 고른다)
     let setupType = 'all';
     const TYPE_CHIPS = [['all', '전체 문제', '개념과 계산을 섞어서'], ['calc', '계산 문제', '수식으로 값 구하기 · 계산기 필요']];
-    const IV_CHIP = ['인성·경험', '인성·경험', '지원 동기 · 협업 · 문제 해결'];
+    const IV_CHIPS = [['직무 실무', '직무 실무', '설비 · 품질 · 설계 현장'], ['인성·경험', '인성·경험', '지원 동기 · 협업 · 문제 해결']];
     const setupData = () => currentMode !== 'quiz' ? (setupType === 'again' ? allInterviewData.filter(q => ivGet()[q.id]?.[0] === 1) : allInterviewData) : setupType === 'calc' ? allQuizData.filter(q => q.type === 'calc') : allQuizData;
     function setupPool() {
       const subs = [...setupSubs];
@@ -1665,7 +1665,7 @@
       document.getElementById('typeRow').classList.toggle('hidden', !types.length);
       document.getElementById('countLabel').textContent = types.length ? '03 · 문항 수' : '02 · 문항 수';
       document.getElementById('typeChips').innerHTML = types.map(([v, name, sub]) => `<button data-type="${v}" aria-pressed="${setupType === v}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${setupType === v ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold text-indigo-600 dark:text-cyan-300">${v === 'calc' ? allQuizData.filter(q => q.type === 'calc').length : v === 'again' ? again : quiz ? allQuizData.length : allInterviewData.length}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1" style="word-break:keep-all">${sub}</span></button>`).join('');
-      document.getElementById('subjectChips').innerHTML = (quiz ? SUBJECT_CHIPS : [...SUBJECT_CHIPS, IV_CHIP]).map(([v, name, sub]) => { const c = v === 'ALL' ? data.length : data.filter(q => q.category && q.category.includes(v)).length;
+      document.getElementById('subjectChips').innerHTML = (quiz ? SUBJECT_CHIPS : [...SUBJECT_CHIPS, ...IV_CHIPS]).map(([v, name, sub]) => { const c = v === 'ALL' ? data.length : data.filter(q => q.category && q.category.includes(v)).length;
         return `<button data-sub="${v}" aria-pressed="${v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v)}" class="chip text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] ${(v === 'ALL' ? setupSubs.size === 0 : setupSubs.has(v)) ? 'chip-on' : ''}"><span class="flex items-center justify-between"><b class="text-sm text-slate-900 dark:text-white">${name}</b><span class="font-mono text-xs font-bold ${c ? 'text-indigo-600 dark:text-cyan-300' : 'text-slate-400'}">${c}</span></span><span class="block text-xs text-slate-400 dark:text-slate-500 mt-1">${sub}</span></button>`; }).join('');
       document.getElementById('countChips').innerHTML = COUNT_OPTIONS[currentMode].map(c => `<button data-cnt="${c}" class="chip py-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0a1020] text-center ${String(c) === cnt ? 'chip-on' : ''}"><span class="font-display text-2xl font-bold text-slate-900 dark:text-white">${c}</span><span class="block text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">${unit}\u200b</span></button>`).join('');
     }
@@ -1768,7 +1768,8 @@
     const ivWho = (q) => q.category === '인성·경험' ? 2 : (currentIndex + 1) % 2;
     const IV_WHO = ['실무 면접관', '기술 면접관', '인사 면접관'];
     // 말하는 순서 안내: 기준 시간(1분)을 세 토막으로 나눠 지금 어디쯤인지 짚어 준다
-    const ivSteps = (q) => q.category === '인성·경험' ? [['상황', '언제, 어떤 일이었는지'], ['행동', '내가 한 일과 이유'], ['결과', '달라진 점과 배운 점']] : [['결론', '핵심을 한 문장으로'], ['이유', '원리와 근거'], ['예시', '공정·수치·사례']];
+    const IV_STEPS = { intro: [['한 줄 소개', '어떤 사람인지'], ['대표 경험', '근거가 되는 한 가지'], ['직무 연결', '입사 후 할 일']], view: [['결론', '생각을 한 문장으로'], ['이유', '그렇게 생각하는 근거'], ['행동', '실제로 할 일']] };
+    const ivSteps = (q) => IV_STEPS[q.steps] || (q.category === '인성·경험' ? [['상황', '언제, 어떤 일이었는지'], ['행동', '내가 한 일과 이유'], ['결과', '달라진 점과 배운 점']] : [['결론', '핵심을 한 문장으로'], ['이유', '원리와 근거'], ['예시', '공정·수치·사례']]);
     function ivFinishTyping() { if (!ivTyping) return false; const t = ivTyping; ivClear(); t.done(); return true; }
     function ivAsk(i) {
       const title = document.getElementById('iTitle'), full = String(i.question || '');

@@ -2194,5 +2194,397 @@
 "What you want to do",
 "About 30 seconds"
 ]
+},
+{
+"id": "INT-257f39ae",
+"_h": "9e5cf69c",
+"question": "Please introduce yourself in one minute.",
+"follow_up": "In the experience you just mentioned, what exactly did you do yourself?",
+"follow_up_answer": "Separate what the team did from what you did. Answer with actions, for example, \"Three of us shared the measurements, and I decided the order of conditions and made the record sheet.\"",
+"interview_answer": "(Example · process role) I am someone who does not let a changed result go without finding the reason. In an undergraduate lab, the film thickness came out different under the same conditions, so I spent three weeks changing the sample position and warm-up time one at a time to find the cause. That gave me the habit of changing only one condition at a time and writing it down. I believe this habit fits the work of a process engineer, who reads data and adjusts conditions. After joining, I will first learn the normal state of my process quickly.",
+"key_points": [
+"One line about me",
+"One key experience",
+"Link to the role",
+"About one minute"
+]
+},
+{
+"id": "INT-04f90a0f",
+"_h": "d5e0b778",
+"question": "What is your greatest strength?",
+"follow_up": "Has that strength ever cost you something?",
+"follow_up_answer": "Pick one honest downside of the strength. For example, say that spending too long organizing delayed your start, and that you now fix the time for organizing in advance.",
+"interview_answer": "(Example) My strength is turning scattered information into one table. In a team project, everyone posted experiment values in the chat, they got mixed up, and we ran the same experiment twice. I made a table with four columns (date, condition, result and owner) and asked everyone to fill it in right after each run. We had no duplicate runs after that, and I plotted the report graphs straight from the table. I think this habit helps with shift handovers and history tracking on site.",
+"key_points": [
+"One strength",
+"Evidence in action",
+"What changed",
+"Use in the role"
+]
+},
+{
+"id": "INT-a0949cfe",
+"_h": "f298734f",
+"question": "What is the hardest goal you have taken on so far?",
+"follow_up": "You did not reach the goal. Why do you call it a successful experience?",
+"follow_up_answer": "Do not insist that it was a success. Admit the shortfall, then say what remained and when you would measure the bottleneck if you did it again.",
+"interview_answer": "(Example) In a circuit design contest, we set a goal of doubling the speed of our first version. After two weeks without progress, people in the team suggested lowering the goal. I pulled out the slowest path, confirmed that one multiplier used most of the time, and proposed splitting it into two stages. We reached 1.7 times, short of the goal, but I learned to measure the bottleneck first instead of fixing by feel.",
+"key_points": [
+"Why it was hard",
+"The approach I chose",
+"Result in numbers",
+"What I would change"
+]
+},
+{
+"id": "INT-c2670070",
+"_h": "1fb09613",
+"question": "What would you do if you found your own mistake late? Describe a similar experience if you have one.",
+"follow_up": "What if nobody knows and the effect seems small?",
+"follow_up_answer": "Say that you would still report it. Whether there is an effect is not for you to decide alone, and if the record differs from the facts, the cause cannot be traced later.",
+"interview_answer": "(Example) I would report it right away. In the lab, I found two days later that I had miscalculated a reagent concentration, and a teammate was also using samples made with that solution. I first checked from which sample the error applied, asked them to stop using those, and made new ones. After that, I wrote the formula and values in the notebook and had one other person check them. On site the affected range grows with time, so I think the report has to be even faster.",
+"key_points": [
+"Report at once",
+"Check the affected range",
+"Recovery",
+"Prevent recurrence"
+]
+},
+{
+"id": "INT-23e58049",
+"_h": "a2d3b11b",
+"question": "Have you ever learned something completely new in a short time?",
+"follow_up": "Do you still use what you learned then?",
+"follow_up_answer": "Give one real use. If you no longer use it, say so honestly and add what you kept (code, notes) so you can pick it up again.",
+"interview_answer": "(Example) For a project I had to process measurement data in Python within three weeks, and I had never written code. Instead of reading a grammar book from the start, I split the job into reading files, filtering values and drawing graphs, and learned them one by one. When I got stuck, I showed a senior the code I had tried and asked. After three weeks, a cleanup that took half a day by hand took a few minutes. When I learn a new tool, I will also split the work first.",
+"key_points": [
+"Why I had to learn it",
+"How I learned",
+"How long it took",
+"Result"
+]
+},
+{
+"id": "INT-d3e8ecc0",
+"_h": "71822cae",
+"question": "How do you manage stress?",
+"follow_up": "Has there been a time when that did not work?",
+"follow_up_answer": "Describe one occasion briefly and say whom you told. On site, speaking up early is safer than enduring it alone.",
+"interview_answer": "(Example) First I write down what I can and cannot do right now. When my graduation project deadline and exams overlapped, doing this showed that half of my worries were about things not yet decided. I put the things I could do in time order and asked for help early on what was hard alone. Day to day, I keep my sleep hours and run for 30 minutes three times a week. On shift work, too, I would protect sleep first.",
+"key_points": [
+"The stressful situation",
+"My own method",
+"Steady habits",
+"Asking for help"
+]
+},
+{
+"id": "INT-0948580a",
+"_h": "c5eae086",
+"question": "What would you do if you were placed in a role or location you did not want?",
+"follow_up": "So you are fine with any role?",
+"follow_up_answer": "Say clearly that you are not. Repeat briefly why you chose the role and add one thing you could learn elsewhere. If there is a region you really cannot go to, do not hide it.",
+"interview_answer": "(Example) I would say honestly that the role I applied for is the one I want most. Still, the work on a line is connected, so I think starting anywhere leaves me with knowledge of processes and tools. Once placed, I would first learn that job properly. If I still want the original role later, I would discuss it through the company's set procedure. I checked the work locations before applying and have planned how I would live there.",
+"key_points": [
+"Interest in the role",
+"Willingness to accept",
+"What I would do first",
+"Honest conditions"
+]
+},
+{
+"id": "INT-03fb95d2",
+"_h": "cd910bfc",
+"question": "What role do you usually take in a team?",
+"follow_up": "What if teammates found that routine annoying?",
+"follow_up_answer": "Say that you would explain the purpose rather than insist on the meeting. You can switch to something lighter, such as writing one line each in a shared table.",
+"interview_answer": "(Example) I have often been the one who keeps track of progress. In a four-person design project, everyone thought their part was done, but I found that nobody owned the connections between parts. From then on we met for 20 minutes a week and each said in one line what was done, what was stuck and what came next. We finished integration a week before the deadline. I think you can find and point out the gaps without being the leader.",
+"key_points": [
+"My usual role",
+"A real scene",
+"Change in the team",
+"Flexibility"
+]
+},
+{
+"id": "INT-78a03a7b",
+"_h": "974edb9f",
+"question": "Which recent issue in semiconductors has caught your interest?",
+"follow_up": "What opportunity and risk does that issue bring to our company?",
+"follow_up_answer": "Base each on a fact you checked in the company's products and public material. Say when something is your guess, and do not just repeat a headline.",
+"interview_answer": "(Example) I am interested in the trend of HBM stacking more dies. Stacking more raises capacity, but each die gets thinner and bonding and heat removal get harder. So I understand that packaging processes and inspection decide yield and performance as much as front-end processes do. In process technology, the role I applied for, I think managing thin-wafer warpage and bonding defects with data will matter more.",
+"key_points": [
+"The issue I chose",
+"The technical reason",
+"Link to the company",
+"Effect on the role"
+]
+},
+{
+"id": "INT-e1492f27",
+"_h": "869121f4",
+"question": "Your grades were low, or there is a gap in your record. Why?",
+"follow_up": "If the job does not interest you, won't you slack off again?",
+"follow_up_answer": "Do not get defensive; say what has changed. You chose this role after looking into it, and if you kept a commitment even on dull work, give that example.",
+"interview_answer": "(Example) It is true that my second-year grades were low. I was not sure the major suited me and neglected classes. A process lab in my third year settled my direction, and after that I retook major courses and made weekly review notes. My major GPA in the last two semesters rose clearly. I started late, but I hope you will see that once I decide, I keep at it.",
+"key_points": [
+"Admit the fact",
+"A short reason",
+"What I changed",
+"Evidence now"
+]
+},
+{
+"id": "INT-0d92dcea",
+"_h": "2c30fe5f",
+"question": "An alarm goes off on your tool. In what order do you respond?",
+"follow_up": "The alarm disappeared after a reset. Can you run again right away?",
+"follow_up_answer": "A cleared alarm and a removed cause are different things. I check the cause in the log, confirm the state of the wafer that was in process and the restart conditions in the procedure, and only then run.",
+"interview_answer": "First I check whether the alarm means danger to people. If it involves gas, chemicals or electricity, evacuating and reporting come first. If not, I note the alarm code, the time and the process step, and check whether a wafer is in the chamber. I do not press clear without knowing the cause; I follow the set response procedure. If it is not covered or keeps coming back, I tell the engineer, hold the lot and record what was done.",
+"key_points": [
+"Safety first",
+"Record and check the wafer",
+"Follow the procedure",
+"Report and hold"
+]
+},
+{
+"id": "INT-87c49afb",
+"_h": "237b8be1",
+"question": "Production is urgent and an interlock has stopped the tool. Bypassing it briefly would likely get it running. What do you do?",
+"follow_up": "What if it is almost certainly a false trip from a bad sensor?",
+"follow_up_answer": "I would not make that call alone. Whether the sensor is faulty or the condition is really dangerous has to be checked with another measurement, and if it is faulty, the sensor is replaced or handled through an approved procedure.",
+"interview_answer": "I would not bypass it. An interlock stops the tool when a condition such as an open door, pressure, cooling water or gas becomes dangerous. Bypassing it can hurt people or damage the tool and wafers. I would check which interlock tripped and tell the engineer in charge at once. Even when a bypass is truly needed for maintenance, I understand it requires approval, a record and a check that it was restored. For the urgent volume, I would look at moving it to another tool.",
+"key_points": [
+"No bypass",
+"Check the tripped condition",
+"Report and approval",
+"Another way"
+]
+},
+{
+"id": "INT-f4ac64e5",
+"_h": "a36e9492",
+"question": "What must you check before returning a tool to production after PM?",
+"follow_up": "Why is seasoning needed?",
+"follow_up_answer": "A wall that was cleaned or replaced during PM has a different surface, so radical loss and film deposition differ from usual. Dummy runs stabilize the wall so the first wafers do not drift.",
+"interview_answer": "A tool that powers on is not the same as a tool that gives the same result, so I check in order. First the assembly, leaks and base pressure, then basic functions such as gas flow, temperature and RF. Next, seasoning brings the chamber wall close to its production state. Finally, I run test wafers, measure particles, etch rate or thickness and uniformity, and release the tool only if they are within limits. If anything is out, I fix the cause and repeat from that check.",
+"key_points": [
+"Leaks and basic functions",
+"Seasoning",
+"Test wafer measurement",
+"Pass or fail"
+]
+},
+{
+"id": "INT-4e3403e8",
+"_h": "243010c9",
+"question": "The chamber no longer pumps down to its usual base pressure. How do you narrow down the cause?",
+"follow_up": "What if it still leaks after you replace the O-ring?",
+"follow_up_answer": "I look for particles or scratches in the groove, a twisted seating, and fasteners that are loose or tightened on one side only. Another joint that was not touched may be the cause, so I widen the helium test.",
+"interview_answer": "First I check that the gauge is right and whether anything was opened recently. I isolate the chamber from the pump and watch how the pressure rises. A steady rise suggests a leak; a fast rise that keeps flattening suggests outgassing, such as moisture. For a leak, I start with helium leak detection on the flanges and O-rings just taken apart. If the chamber is fine, I check the pump, lines and valves by closing them off section by section.",
+"key_points": [
+"Rate-of-rise curve",
+"Leak vs outgassing",
+"Helium leak test",
+"Isolate by section"
+]
+},
+{
+"id": "INT-29022a1f",
+"_h": "b5dd27fc",
+"question": "Since a certain day, wafers that pass through one tool show more particles. How do you approach it?",
+"follow_up": "What if test wafers are clean and only product wafers show it?",
+"follow_up_answer": "I look at what only product has: the film, the pattern and the process time. It may be deposits that flake only in long runs or contamination carried from an earlier step, so I check inspection results before and after.",
+"interview_answer": "First I measure again to confirm the increase is real and hold the affected lots. I find when it started and look at changes around then, such as PM, part replacement or a recipe change. Whether the wafer map shows an edge, a certain direction or a random pattern narrows the suspects to transfer, chamber parts or gas. Comparing a wafer that was only transferred with one that was processed tells me at which step it forms, and after the fix I confirm with test wafers.",
+"key_points": [
+"Re-measure and hold",
+"When it changed",
+"Map pattern",
+"Separate the steps"
+]
+},
+{
+"id": "INT-05a22c9f",
+"_h": "93b3d674",
+"question": "A gas leak alarm sounds while you are working. What should you do?",
+"follow_up": "What if that tool often raises false alarms?",
+"follow_up_answer": "I still treat it as a real leak and evacuate. Repeated false alarms call for a formal detector inspection, not for ignoring the alarm.",
+"interview_answer": "I evacuate at once and do not stay to find the cause. Some process gases are toxic, flammable or pyrophoric, and some cannot be judged by smell. I leave by the set route, warn people nearby and report the location and situation to the emergency contact. Shutting off and checking the gas is done by trained staff with protective equipment. I go back only after it is confirmed safe and the all-clear is given.",
+"key_points": [
+"Evacuate at once",
+"Warn and report",
+"Trained staff act",
+"Return after all-clear"
+]
+},
+{
+"id": "INT-f0e0fc00",
+"_h": "e0697c2f",
+"question": "How does going outside the control limits differ from going outside the specification?",
+"follow_up": "If the spec is generous, why not widen the control limits to match it?",
+"follow_up_answer": "Then you learn late that the process has changed. Control limits should reflect the usual variation of the process, and they are recalculated from data when the process is really improved or changed.",
+"interview_answer": "Control limits are lines calculated from the process's own data, while specification limits decide whether the product can be used. Crossing a control limit signals that something unusual happened; crossing a spec limit means the product fails the requirement. So a point inside spec but outside the control limits still needs its cause checked. Conversely, a stable process with wide variation can still produce out-of-spec parts.",
+"key_points": [
+"Process data",
+"Product requirement",
+"Abnormal signal",
+"Managed separately"
+]
+},
+{
+"id": "INT-34822b79",
+"_h": "e219c89b",
+"question": "Explain the difference between Cp and Cpk.",
+"follow_up": "What should you check before trusting a Cpk value?",
+"follow_up_answer": "Whether the process is in control, the shape of the distribution and the sample size. Large measurement variation inflates the spread, so I also check the measurement system.",
+"interview_answer": "Both show how small the process variation is compared with the specification. Cp is the spec width divided by six sigma, so it looks only at spread, not at where the mean sits. Cpk is the distance from the mean to the nearer spec limit divided by three sigma, so it includes the off-center shift. They are equal when the mean is centered, and Cpk falls as the mean drifts. If Cp is high but Cpk is low, center the mean before reducing spread.",
+"key_points": [
+"Spread",
+"Off-center mean",
+"Six and three sigma",
+"What to improve"
+]
+},
+{
+"id": "INT-66c0d79e",
+"_h": "61dc7e61",
+"question": "A lot suddenly shows measurements far out of range. As the quality engineer, what do you do first?",
+"follow_up": "What if there are too many lots in the range to measure them all?",
+"follow_up_answer": "I sample from the middle of the time order to narrow the boundary. I also check whether the problem sits in one chamber or slot, and record the basis of the decision and the remaining risk for approval.",
+"interview_answer": "Stopping the spread comes before root cause analysis. I hold the lot and stop runs on the suspect tool. After re-measuring to confirm it is real, I take as the affected range every lot that went through the tool since the last known good point. I measure lots in that range and decide on release, rework or scrap. Then I find and fix the cause and add a monitor that would catch it earlier.",
+"key_points": [
+"Hold and stop",
+"Confirm the fact",
+"Affected range",
+"Disposition and prevention"
+]
+},
+{
+"id": "INT-7c6fbcfd",
+"_h": "f206b3f5",
+"question": "When a measurement looks odd, how do you check whether it is the measurement rather than the process?",
+"follow_up": "If you keep getting the same value, is it accurate?",
+"follow_up_answer": "No. A tool can repeat well and still be off from the true value by a fixed amount. Precision is checked by repeat measurements and accuracy with a reference sample.",
+"interview_answer": "I measure the same sample again under the same conditions and see whether the value repeats. I measure a reference sample with a known value to see whether the tool is biased, and compare with another metrology tool if possible. How much values change with operator or tool is examined with Gauge R&R. I also check whether the site, recipe or calibration date changed. I act on the process only after the measurement is confirmed.",
+"key_points": [
+"Repeat measurement",
+"Reference sample",
+"Tool-to-tool check",
+"Precision vs accuracy"
+]
+},
+{
+"id": "INT-94150931",
+"_h": "8cc83cca",
+"question": "Defects have increased. How do you narrow down the guilty tool?",
+"follow_up": "If two tools are always used in the same combination, how do you separate them?",
+"follow_up_answer": "History alone cannot separate them. I run a split that sends some wafers through a different combination, or compare each tool's sensor records and standalone test results.",
+"interview_answer": "I gather the process history of bad and good lots and look for tools and chambers that concentrate only in the bad ones. I look at the time window as well as the tool name. The overlap may be chance, so I check whether that process could produce this defect pattern and look for changes at the same time in FDC records. Finally, I split wafers between the suspect chamber and another to see whether it reproduces.",
+"key_points": [
+"Bad vs good lots",
+"Time window",
+"Filter out chance",
+"Split run"
+]
+},
+{
+"id": "INT-3a24088e",
+"_h": "ec94b6ce",
+"question": "A customer returns a failed chip. In what order do you respond?",
+"follow_up": "What if the part tests normal on our side?",
+"follow_up_answer": "I do not close it as normal right away. I check the customer's voltage, temperature and operating sequence again, test under those conditions and review whether our test misses something.",
+"interview_answer": "First I confirm the symptom the customer saw and the use conditions, and see whether it reproduces in our test. I trace the production history by lot number and, even before the cause is fully known, contain the stock and shipments that carry the same risk. Analysis starts with non-destructive methods such as visual inspection and X-ray, with cross-sections when needed. Once the cause is confirmed, I apply a fix, verify its effect and report to the customer in 8D form.",
+"key_points": [
+"Reproduce the symptom",
+"Trace history",
+"Interim containment",
+"Non-destructive first"
+]
+},
+{
+"id": "INT-87031b5c",
+"_h": "5d9f6b36",
+"question": "How do you fix a setup violation and a hold violation?",
+"follow_up": "What happens if a chip is built with a hold violation left in it?",
+"follow_up_answer": "Lowering the frequency cannot fix it, so the chip may malfunction. That is why hold is checked across voltage and temperature corners and removed before tape-out.",
+"interview_answer": "A setup violation means data arrives too late for the next clock edge. I shorten or split the logic on the path, adjust cell sizes and placement to cut delay, and use clock skew if needed. A hold violation means data changes too soon and corrupts the value captured on the same edge. I fix it by adding delay, such as buffers, on the short path. Lowering the clock frequency helps setup but usually leaves hold unchanged.",
+"key_points": [
+"Arrives too late",
+"Changes too soon",
+"Cut or add delay",
+"Effect of frequency"
+]
+},
+{
+"id": "INT-dc6ff858",
+"_h": "870b45dc",
+"question": "What should you watch for when passing signals between blocks on different clocks?",
+"follow_up": "Does a synchronizer remove metastability completely?",
+"follow_up_answer": "No. It makes the chance of it reaching the next stage very small. With fast clocks or high reliability targets, more stages are added to secure the mean time between failures.",
+"interview_answer": "The signal changes regardless of the receiving clock, so a flip-flop can linger between 0 and 1, which is metastability. A single-bit control signal is usually synchronized through two flip-flops on the receiving clock. When several bits cross at once, they can arrive at different times, so a handshake or an asynchronous FIFO is used. FIFO pointers cross in Gray code, which changes one bit at a time. A CDC tool checks for missed places.",
+"key_points": [
+"Metastability",
+"Two-flop synchronizer",
+"Handshake and FIFO",
+"CDC check"
+]
+},
+{
+"id": "INT-a7e3d60b",
+"_h": "352454d6",
+"question": "How do you decide that verification is enough?",
+"follow_up": "Isn't 100% code coverage enough?",
+"follow_up_answer": "It only means each piece of code ran once; it does not say the results were right or that nothing is missing. A feature that was never implemented has no code and never shows up in coverage.",
+"interview_answer": "Proving there are no bugs is hard, so the criteria are set at the start. I draw the features and corner cases to check from the spec into a verification plan and use functional coverage to see that they were really exercised. Code coverage finds parts never executed. I look at whether the rate of new bugs has fallen and at what is still open. I do not finish on a single number, and high-risk features get their own review.",
+"key_points": [
+"Verification plan",
+"Functional coverage",
+"Code coverage",
+"Bug trend"
+]
+},
+{
+"id": "INT-51a6256a",
+"_h": "236805f7",
+"question": "Explain ways to reduce a chip's power.",
+"follow_up": "What new things must you handle once you use power gating?",
+"follow_up_answer": "Isolation cells keep the outputs of an off block from disturbing other circuits, and values that must survive are kept in retention registers. Inrush current and wake-up time at power-on also have to be designed.",
+"interview_answer": "I approach it as dynamic power, used when signals switch, and leakage, which flows even when idle. Dynamic power scales with activity, capacitance, voltage squared and frequency, so lowering voltage has the largest effect. Clock gating stops the clock of unused circuits. Leakage is reduced by using high-threshold cells on paths that can afford to be slow and by cutting power to long-idle blocks with power gating.",
+"key_points": [
+"Dynamic power",
+"Leakage power",
+"Clock gating",
+"Power gating"
+]
+},
+{
+"id": "INT-1e48ae82",
+"_h": "8867c1dd",
+"question": "What do DRC and LVS each check?",
+"follow_up": "If a chip passes both DRC and LVS, will it work?",
+"follow_up_answer": "Not necessarily. Timing, voltage drop, signal interference, reliability and functional errors need their own verification.",
+"interview_answer": "DRC checks that the layout follows the foundry's design rules, such as wire width and spacing, overlap between layers and density. Breaking them can cause opens or shorts in manufacturing. LVS checks that the circuit extracted from the layout matches the intended schematic or netlist, finding missing or wrong connections. One asks whether it can be made, the other whether it was drawn right.",
+"key_points": [
+"Design rules",
+"Manufacturability",
+"Circuit match",
+"Further checks"
+]
+},
+{
+"id": "INT-24ce76ff",
+"_h": "aaa99017",
+"question": "Why are scan chains put into a chip?",
+"follow_up": "If coverage is high, are all defective chips caught?",
+"follow_up_answer": "No. Coverage is a ratio under a chosen fault model. Defects outside the model, or failures that appear only at certain voltages or temperatures, can slip through, so other tests are run too.",
+"interview_answer": "The flip-flops inside a chip cannot be set or read directly from outside, which makes manufacturing defects hard to find. Scan design links them into long shift registers during test, so values can be shifted in, the logic run once and the results shifted out. ATPG tools generate patterns that expose stuck-at and delay faults. The cost is extra area, routing and test time, so chains are split and compression is used.",
+"key_points": [
+"Control and observe",
+"Shift register",
+"Test patterns",
+"Area and test time"
+]
 }
 ]
