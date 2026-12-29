@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-29",
+    "ko": [
+      "‘숲속의 반도체공장’ 7·10레벨 건물의 가림·어긋난 배치 수정"
+    ],
+    "en": [
+      "Forest Chip Works: fixed hidden parts and misplaced art on level 7 and 10 buildings"
+    ]
+  },
+  {
     "date": "2026-12-28",
     "ko": [
       "직무 지도 개편 (입체 지도, 직무 이름으로 찾는 목록, 직무 상세 창)",
