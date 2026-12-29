@@ -2192,8 +2192,8 @@
       
     }
     // =====================================================
-    // 웨이퍼 한 장 = 출석 30일. 칩(다이) 하나가 하루이고, 무늬는 그날 가장 많이 공부한 과목, 촘촘함은 학습량이다.
-    // 단계는 셋: 기초(은빛) → 푸른 웨이퍼(10일~, 산화막의 푸른빛) → 프리즘 웨이퍼(20일~, 회절 무지갯빛). 30일을 채우면 다음 출석부터 새 웨이퍼.
+    // 웨이퍼 한 장 = 출석 30일. 칩(다이) 하나가 하루이고, 회로선 색은 그날 가장 많이 공부한 과목이다.
+    // 단계는 셋: 기초 → 푸른 웨이퍼(10일~, 테두리 푸른빛) → 프리즘 웨이퍼(20일~, 테두리 무지갯빛). 30일을 채우면 다음 출석부터 새 웨이퍼.
     // =====================================================
     const STAGES = [['Seed Wafer', '기초 웨이퍼'], ['Blue Wafer', '푸른 웨이퍼'], ['Prism Wafer', '프리즘 웨이퍼']];
     const stageOf = (dm) => dm >= 20 ? 3 : dm >= 10 ? 2 : 1;
@@ -2202,19 +2202,35 @@
       const next = dm >= 30 ? '다음 출석에 새 웨이퍼' : dm < 10 ? `${10 - dm}일 후 푸른 웨이퍼` : dm < 20 ? `${20 - dm}일 후 프리즘 웨이퍼` : `${30 - dm}일 후 웨이퍼 완성`;
       return { m, dm, level, name: STAGES[level - 1], next, collected: Math.floor(N / 30) };
     }
-    // 다이 배치: 한 줄에 3·5·7·7·5·3칸 = 30칸. 가운데부터 바깥으로 돌며 새기고, 도는 시작 위치는 웨이퍼마다 다르다
-    const DIE = { px: 37, py: 42, w: 35, h: 40 }, _cellCache = {};
+    const LINE_W3 = [2.1, 1.7, 1.4];   // 단계가 오를수록 회로선이 조금 가늘어진다
+    function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    // 웨이퍼 위의 칩(다이) 격자 + 각 칩에 새겨질 회로 (중심부부터 바깥으로, 위치는 달마다 달라짐). lines[0] 이 기본 회로, 뒤쪽 선은 공정이 미세해질수록 추가로 새겨진다
+    const _cellCache = {};
     function waferCells(m) {
       if (_cellCache[m]) return _cellCache[m];
-      const a = [];
-      [1, 2, 3, 3, 2, 1].forEach((n, r) => { for (let c = -n; c <= n; c++) { const cx = c * DIE.px, cy = (r - 2.5) * DIE.py; a.push({ cx, cy, k: Math.floor(Math.hypot(cx, cy) / 48) * 10 + (Math.atan2(cy, cx) + Math.PI * 2 + 1.6 - m * .9 % 6.28 + 6.28) % 6.283 }); } });
-      return (_cellCache[m] = a.sort((p, q) => p.k - q.k));
+      const rnd = mulberry(7 + m * 13), S = 26, cells = [];
+      for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const cx = i * S, cy = j * S, r = Math.hypot(cx, cy); if (r <= 112) cells.push({ cx, cy, r }); }
+      const order = cells.map(c => ({ c, k: c.r + rnd() * 22 })).sort((a, b) => a.k - b.k).map(x => x.c);
+      order.forEach((c, idx) => {
+        const r2 = mulberry(1000 + m * 97 + idx * 31), x0 = c.cx - 9, y0 = c.cy + Math.round(r2() * 14 - 7);
+        let x = x0, y = y0, d = `M${x} ${y}`; const steps = 2 + Math.floor(r2() * 2);
+        for (let k = 0; k < steps; k++) {
+          x = Math.min(c.cx + 9, x + Math.round(6 + r2() * 5)); d += ` H${x}`;
+          y = Math.max(c.cy - 9, Math.min(c.cy + 9, y + Math.round((r2() * 2 - 1) * 12))); d += ` V${y}`;
+        }
+        c.start = [x0, y0]; c.end = [x, y]; c.d = d;
+      });
+      return (_cellCache[m] = order);
     }
     const dayOfCell = (m, i) => attendDays[m * 30 + i];
     const RING_CATS = [['반도체 기초 이론', '#22d3ee'], ['반도체 소자', '#34d399'], ['반도체 8대 공정', '#a78bfa'], ['차세대 첨단 기술', '#f472b6']];
+    function arcPath(r, a0, a1) {
+      const pt = (a) => [r * Math.cos(a * Math.PI / 180), r * Math.sin(a * Math.PI / 180)];
+      const [x0, y0] = pt(a0), [x1, y1] = pt(a1); return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+    }
     // ---------- 날짜별 학습 기록 ----------
     const LOG_KEY = 'semiCbtDayLog';
-    const CATS = [{ s: '기초 이론' }, { s: '소자' }, { s: '8대 공정' }, { s: '차세대' }];   // 색은 index.html 의 --d0 ~ --d3
+    const CATS = [{ s: '기초 이론', d: '#22d3ee', l: '#0891b2' }, { s: '소자', d: '#34d399', l: '#059669' }, { s: '8대 공정', d: '#a78bfa', l: '#7c3aed' }, { s: '차세대', d: '#f472b6', l: '#db2777' }];
     let dayLog = {}; try { dayLog = JSON.parse(localStorage.getItem(LOG_KEY)) || {}; } catch (e) {}
     function saveLog() { const ks = Object.keys(dayLog).sort(); while (ks.length > 400) delete dayLog[ks.shift()]; try { localStorage.setItem(LOG_KEY, JSON.stringify(dayLog)); } catch (e) {} }
     function catIdx(name) { name = String(name || ''); const i = RING_CATS.findIndex(c => c[0] === name); if (i >= 0) return i; return /기초/.test(name) ? 0 : /소자/.test(name) ? 1 : /공정/.test(name) ? 2 : /차세대|첨단/.test(name) ? 3 : -1; }
@@ -2232,7 +2248,6 @@
       Object.entries(e.w || {}).forEach(([k, w]) => { if (+k >= 0 && w > bw) { bw = w; best = +k; } });
       return best;
     }
-    const dayKind = (date) => { const m = dayMain(date); return m === null || m < 0 ? 'x' : m; };
     const dayAmt = (e) => e ? (e.th || []).length * 2 + (e.q || 0) + (e.iv || 0) : 0;   // 학습량: 이론 2 · 문제 1 · 면접 1
     const dayLv = (date) => { const n = dayAmt(dayLog[date]); return n >= 16 ? 3 : n >= 8 ? 2 : 1; };
     const dParse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -2243,58 +2258,50 @@
     function streakNow() { const s = new Set(attendDays); let d = dateStr(), n = 0; if (!s.has(d)) d = dShift(d, -1); while (s.has(d)) { n++; d = dShift(d, -1); } return n; }
     function streakBest() { let best = 0, n = 0, prev = ''; attendDays.slice().sort().forEach(d => { if (d === prev) return; n = prev && dShift(prev, 1) === d ? n + 1 : 1; best = Math.max(best, n); prev = d; }); return best; }
 
-    // ----- 다이 그림(35×40): 실제 칩처럼 블록을 나눈 평면도. 큰 블록의 가는 선 무늬가 과목을 나타낸다
-    //       (기초 이론=결정 격자, 소자=핀과 게이트, 8대 공정=겹배선, 차세대=칩렛, 기록 없음=셀 배열). 학습량이 많을수록 블록이 채워지고 밝다 -----
-    const DIE_PLAN = [
-      [[0, 0, 20, 21], [21.4, 0, 9.2, 9.8], [21.4, 11.2, 9.2, 9.8], [0, 22.4, 9.3, 13.2], [10.7, 22.4, 9.3, 13.2], [21.4, 22.4, 9.2, 13.2]],
-      [[0, 14.6, 20, 21], [0, 0, 9.3, 13.2], [10.7, 0, 9.3, 13.2], [21.4, 0, 9.2, 17.1], [21.4, 18.5, 9.2, 17.1]],
-      [[10.6, 0, 20, 21], [0, 0, 9.2, 21], [0, 22.4, 14.6, 13.2], [16, 22.4, 14.6, 13.2]],
-      [[10.6, 14.6, 20, 21], [0, 14.6, 9.2, 9.8], [0, 25.8, 9.2, 9.8], [0, 0, 14.6, 13.2], [16, 0, 14.6, 13.2]]];
-    const _dieCache = {};
-    function dieArt(kind, lv, v) {
-      const key = kind + '|' + lv + '|' + v; if (_dieCache[key]) return _dieCache[key];
-      const n1 = (n) => +n.toFixed(2), box = (x, y, w, h) => `M${n1(x)} ${n1(y)}h${n1(w)}v${n1(h)}h${n1(-w)}z`, seg = (x, y, X, Y) => `M${n1(x)} ${n1(y)}L${n1(X)} ${n1(Y)}`;
-      const P = DIE_PLAN[v].map(([x, y, w, h]) => [x + 2.2, y + 2.2, w, h]), B = [], T = [], M = [];
-      P.forEach(([x, y, w, h], i) => {
-        B.push(box(x, y, w, h)); if (!i || i > [1, 3, 9][lv - 1]) return;
-        for (let q = 1.3; q < h - .4; q += 1.3) T.push(seg(x + .6, y + q, x + w - .6, y + q)); T.push(seg(x + w / 2, y + .6, x + w / 2, y + h - .6));
-      });
-      const [x, y, W, H] = P[0];
-      if (kind === 0) for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) { const a = x + 1 + c * 3 + (r % 2 ? 1.5 : 0), b = y + 1.5 + r * 3.6; if (r < 5) { if (r % 2 || c) M.push(seg(a, b, a - 1.5, b + 3.6)); if (!(r % 2) || c < 5) M.push(seg(a, b, a + 1.5, b + 3.6)); } }
-      else if (kind === 1) { for (let q = 1.6; q < H; q += 1.8) T.push(seg(x + .8, y + q, x + W - .8, y + q)); for (let i = 0; i < 6; i++) { const a = x + 1.7 + i * 3.1; M.push(box(a, y + 1, 1.1, H - 2)); } }
-      else if (kind === 2) for (let i = 0; i < 8; i++) { const a = x + 1 + i * 2.2, b = y + H - 1 - i * 2.2; M.push(`M${n1(a)} ${n1(y + 1)}V${n1(b)}H${n1(x + W - 1)}`); }
-      else if (kind === 3) { M.push(box(x + 6.4, y + 1.2, 7.2, H - 2.4)); for (let q = 3; q < H - 2; q += 1.8) T.push(seg(x + 7.2, y + q, x + 12.8, y + q)); for (let i = 0; i < 4; i++) [1, 14.8].forEach(d => { M.push(box(x + d, y + 1.2 + i * 4.75, 4.2, 4.1)); M.push(seg(x + d, y + 3.2 + i * 4.75, x + d + 4.2, y + 3.2 + i * 4.75)); }); }
-      else { for (let q = 2; q < W; q += 2) T.push(seg(x + q, y + .8, x + q, y + H - .8)); for (let q = 2; q < H; q += 2) T.push(seg(x + .8, y + q, x + W - .8, y + q)); }
-      return (_dieCache[key] = `<path class="e" d="${box(.9, .9, 33.2, 38.2)}"/><path class="bk" d="${B.join('')}"/><path class="t" d="${T.join('')}"/><path class="m" d="${M.join('')}"/>`);
-    }
-    const dieV = (date) => String(date).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) % 4;
-    // 단계별 빛깔: 은빛 → 푸른빛 → 프리즘. 웨이퍼 전체에 한 번 걸리는 색이라 칩마다 조금씩 다르게 비친다
-    const WF_TONE = [['#e4e9f5', '#aab6d2', '#7c89ab'], ['#a9d3ff', '#5f8ff5', '#5557dc'], ['#8fe0f0', '#7f9dff', '#b08af0', '#f0a3c0']];
     let _gid = 0;
-    const wfGrad = (id, lvl, box) => `<linearGradient id="${id}" ${box ? 'x1="0" y1="0" x2="1" y2="1"' : 'gradientUnits="userSpaceOnUse" x1="-115" y1="-125" x2="115" y2="125"'}>${WF_TONE[lvl - 1].map((c, i, a) => `<stop offset="${(i / (a.length - 1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
-    const wfLvOf = (date) => { const i = attendDays.indexOf(date), cur = waferInfo(attendDays.length); return i < 0 ? 1 : Math.floor(i / 30) < cur.m ? 3 : cur.level; };   // 그 날이 든 웨이퍼의 지금 단계
-    function dayDie(date, cls) { const id = 'dg' + (++_gid); return `<svg class="die ${cls || ''}" viewBox="0 0 35 40" aria-hidden="true"><defs>${wfGrad(id, wfLvOf(date), 1)}</defs><rect class="b" width="35" height="40" rx="1.2" fill="url(#${id})"/>${dieArt(dayKind(date), dayLv(date), dieV(date))}</svg>`; }
-
-    // info: waferInfo() 결과. o.earned: 새겨 둔 칸 수 / o.lvl: 단계 / o.prog: 다음 칸이 차오른 정도(0~1) / o.sel: 고른 칸 / o.fresh: 방금 오른 단계 / o.pop: 방금 새긴 칸 / o.mini: 작은 그림(무늬 없이 색만)
-    function waferHTML(info, o = {}) {
-      const earned = o.earned != null ? o.earned : info.dm, lvl = o.lvl != null ? o.lvl : info.level, cells = waferCells(info.m), id = 'wg' + (++_gid), rc = (c, cls, more = '') => `<rect class="${cls}" x="${c.cx - 17.5}" y="${c.cy - 20}" width="35" height="40" rx="1.2"${more}/>`;
-      let h = `<defs>${wfGrad(id, lvl)}</defs>`;
-      if (!o.mini) { let e = ''; for (let r = -4; r < 4; r++) for (let c = -4; c <= 4; c++) { const n = [1, 2, 3, 3, 2, 1][r + 3]; if (n !== undefined && Math.abs(c) <= n) continue; e += `M${c * 37 - 17.5} ${(r + .5) * 42 - 20}h35v40h-35z`; } h += `<path class="ed" d="${e}"/>`; }
-      cells.forEach((c, i) => {
-        if (i < earned) { const d = dayOfCell(info.m, i), lv = dayLv(d); h += `<g class="dw v${lv}${o.pop === i ? ' pop' : ''}">${rc(c, 'b', ` fill="url(#${id})"`)}${o.mini ? '' : `<g transform="translate(${c.cx - 17.5} ${c.cy - 20})">${dieArt(dayKind(d), lv, dieV(d))}</g>`}</g>`; return; }
-        h += rc(c, 'd0');
-        if (i === earned && o.prog != null) h += `<g class="nx${o.prog >= 1 ? ' full' : ''}"><rect class="np" x="${c.cx - 17.5}" y="${c.cy + 20 - 40 * o.prog}" width="35" height="${40 * o.prog}" rx="1.2" fill="url(#${id})"/>${rc(c, 'nb')}</g>`;
-      });
-      if (o.sel != null && cells[o.sel]) h += `<rect class="sl" x="${cells[o.sel].cx - 19}" y="${cells[o.sel].cy - 21.5}" width="38" height="43" rx="2.6"/>`;
-      return `<div class="wv s${lvl}${o.fresh ? ' fresh' : ''}${o.mini ? ' mini' : ''}"><div class="wv-d"><i class="wv-b"></i><i class="wv-f"></i></div><svg viewBox="-150 -150 300 300" role="img" aria-label="나의 학습 웨이퍼 ${STAGES[lvl - 1][1]} 단계 ${earned}/30">${h}</svg>${o.mini ? '' : '<div class="wv-o"><i class="wv-g"></i></div>'}</div>`;
+    const isDark = () => document.documentElement.classList.contains('dark');
+    function dayCol(date, dk, u) { const m = dayMain(date); return m === null ? `url(#prism${u || ''})` : m < 0 ? '#94a3b8' : CATS[m][dk ? 'd' : 'l']; }
+    // 하루 한 칸을 크게: 웨이퍼의 그 칸에 새겨진 회로와 같은 선. 아직 새기지 않은 오늘은 점수만큼만 그려진다
+    function dayDie(date, prog) {
+      const a = lgOfDate(date), n = waferInfo(attendDays.length), m = a ? a.m : n.dm === 30 ? n.m + 1 : n.m, c = waferCells(m)[a ? a.i : n.dm % 30], dk = isDark(), k = dayMain(date), cl = a ? (k === null || k < 0 ? '#94a3b8' : CATS[k][dk ? 'd' : 'l']) : dk ? '#67e8f9' : '#4f46e5', bg = `<path d="${c.d}" fill="none" stroke="${dk ? '#64748b' : '#8da0b8'}" stroke-opacity="${dk ? .5 : .8}" stroke-width=".8"/>`;
+      return `<svg class="die" viewBox="${c.cx - 12.5} ${c.cy - 12.5} 25 25" aria-hidden="true"><rect class="p" x="${c.cx - 12}" y="${c.cy - 12}" width="24" height="24" rx="2.4"/>${a ? `<rect x="${c.cx - 12}" y="${c.cy - 12}" width="24" height="24" rx="2.4" fill="${cl}" fill-opacity=".12"/><path class="gl" d="${c.d}" stroke="${cl}"/><path class="ln" d="${c.d}" stroke="${cl}"/><circle cx="${c.end[0]}" cy="${c.end[1]}" r="1.5" fill="${cl}"/>` : bg + (prog ? `<path class="ln" d="${c.d}" pathLength="100" stroke-dasharray="${Math.round(prog * 100)} 100" stroke="${cl}"/>` : '')}</svg>`;
     }
-    // 보는 각도가 바뀌면 빛이 미끄러지듯, 스크롤과 마우스 위치에 맞춰 반사광을 옮긴다
-    (() => { let q = 0, mx = 0; const go = () => { q = 0; const a = Math.max(-26, Math.min(26, (window.scrollY % 900) / 900 * 40 - 12 + mx)).toFixed(1); document.querySelectorAll('.wv-g').forEach(n => { n.style.transform = `translateX(${a}%)`; }); }, ask = () => { if (!q) q = requestAnimationFrame(go); };
-      window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || !document.querySelector('.wv-g')) return; mx = (e.clientX / window.innerWidth - .5) * 44; ask(); }, { passive: true }); })();
+    // info: waferInfo() 결과. o.lvl: 패턴 레벨(기본 info.level) / o.fresh: 막 붙는 단계(2·3) / o.earned: 새겨 둔 칸 수(기본 info.dm) / o.u: id 꼬리표 / o.sel: 선택된 칸 / o.still: 깜빡임 없음 / o.days: 칸마다 연결된 날짜 / o.prog: 다음 칸의 회로선이 그려진 정도(0~1) / o.mini: 작은 그림
+    function waferSVG(info, o = {}) {
+      const u = o.u || '_' + (++_gid), earned = o.earned != null ? o.earned : info.dm, cells = waferCells(info.m), lvl = o.lvl != null ? o.lvl : info.level, dk = isDark();
+      const days = o.days || attendDays.slice(info.m * 30, info.m * 30 + 30), col = (i) => dayCol(days[i], dk, u), nl = lvl, lw = LINE_W3[lvl - 1], gf = o.lite ? '' : ` filter="url(#glow${u})"`;
+      const max = Math.max(1, ...RING_CATS.map(([k2]) => (stats.cats[k2] || { t: 0 }).t));
+      let h = `<svg viewBox="-163 -163 326 326" class="w-full h-full" role="img" aria-label="나의 학습 웨이퍼 ${STAGES[lvl - 1][1]} 단계 ${earned}/30"><defs>
+        <radialGradient id="wBase${u}" cx="35%" cy="30%" r="85%">${dk ? '<stop offset="0" stop-color="#3d4968"/><stop offset=".55" stop-color="#1b2542"/><stop offset="1" stop-color="#0b1122"/>' : '<stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dbe3ee"/><stop offset="1" stop-color="#a3b3c9"/>'}</radialGradient>
+        <linearGradient id="prism${u}" gradientUnits="userSpaceOnUse" x1="-120" y1="-120" x2="120" y2="120">${dk ? '<stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/>' : '<stop offset="0" stop-color="#0891b2"/><stop offset=".5" stop-color="#6d28d9"/><stop offset="1" stop-color="#db2777"/>'}</linearGradient>
+        <linearGradient id="blue${u}" gradientUnits="userSpaceOnUse" x1="-130" y1="-130" x2="130" y2="130">${dk ? '<stop offset="0" stop-color="#bae6fd"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#3b82f6"/>' : '<stop offset="0" stop-color="#38bdf8"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#2563eb"/>'}</linearGradient>
+        <linearGradient id="rainbow${u}" gradientUnits="userSpaceOnUse" x1="-130" y1="-130" x2="130" y2="130">${dk ? '<stop offset="0" stop-color="#67e8f9"/><stop offset=".25" stop-color="#6ee7b7"/><stop offset=".5" stop-color="#fcd34d"/><stop offset=".75" stop-color="#fda4af"/><stop offset="1" stop-color="#c4b5fd"/>' : '<stop offset="0" stop-color="#06b6d4"/><stop offset=".25" stop-color="#10b981"/><stop offset=".5" stop-color="#f59e0b"/><stop offset=".75" stop-color="#f43f5e"/><stop offset="1" stop-color="#a78bfa"/>'}</linearGradient>
+        <clipPath id="wClip${u}"><circle r="138"/></clipPath><linearGradient id="sheenG${u}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${dk ? .13 : .7}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <filter id="glow${u}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+      RING_CATS.forEach(([k2, c], i) => { const op = (.2 + .8 * ((stats.cats[k2] || { t: 0 }).t / max)).toFixed(2); h += `<path d="${arcPath(155, -90 + i * 360 / RING_CATS.length + 5, -90 + (i + 1) * 360 / RING_CATS.length - 5)}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="4" stroke-linecap="round"/>`; });
+      h += `<circle r="140" fill="url(#wBase${u})" stroke="#94a3b8" stroke-opacity=".5"/><circle r="134" fill="none" stroke="${dk ? '#fff' : '#64748b'}" stroke-opacity="${dk ? .06 : .18}"/>`;
+      if (lvl >= 2) {   // 2단계: 푸른빛 / 3단계: 무지갯빛 (테두리 빛 + 안쪽 가는 선). 막 바뀐 날은 서서히 나타난다
+        const g = lvl >= 3 ? `url(#rainbow${u})` : `url(#blue${u})`;
+        h += `<g class="${o.fresh === lvl ? 'wf-pop' : ''}"><circle r="124" fill="none" stroke="${g}" stroke-opacity="${lvl >= 3 ? .5 : .4}" stroke-width=".8"/><circle r="140" fill="none" stroke="${g}" stroke-width="${lvl >= 3 ? 2.4 : 2}"${gf}/>${lvl >= 3 ? `<circle r="147" fill="none" stroke="${g}" stroke-opacity=".3" stroke-width=".7"/>` : ''}</g>`;
+      }
+      cells.forEach((c, i) => { h += `<rect x="${c.cx - 12}" y="${c.cy - 12}" width="24" height="24" rx="2" ${i < earned ? `fill="${col(i)}" fill-opacity="${dk ? .1 : .13}"` : `fill="${dk ? 'rgba(255,255,255,.015)' : 'rgba(255,255,255,.4)'}"`} stroke="${dk ? 'rgba(148,163,184,.16)' : 'rgba(71,85,105,.22)'}" stroke-width=".6"/>`; });
+      for (let i = earned; i < 30 && i < cells.length; i++) h += `<path d="${cells[i].d}" fill="none" stroke="${dk ? '#64748b' : '#8da0b8'}" stroke-opacity="${dk ? .38 : .85}" stroke-width="1"/>`;
+      if (o.prog && cells[earned]) { const c = cells[earned], ac = dk ? '#67e8f9' : '#4f46e5'; h += `<g class="wf-nx${o.prog >= 1 ? ' full' : ''}"><rect x="${c.cx - 12}" y="${c.cy - 12}" width="24" height="24" rx="2" fill="${ac}" fill-opacity=".1" stroke="${ac}" stroke-opacity=".55" stroke-width=".9"/><path d="${c.d}" pathLength="100" stroke-dasharray="${Math.round(o.prog * 100)} 100" fill="none" stroke="${ac}" stroke-width="1.7" stroke-linejoin="round"/></g>`; }
+      if (lvl >= 3) for (let i = 0; i < earned - 1; i++) { const a = cells[i].end, b = cells[i + 1].start; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 70) continue; h += `<path d="M${a[0]} ${a[1]} H${b[0]} V${b[1]}" fill="none" stroke="${col(i)}" stroke-opacity=".5" stroke-width=".9" stroke-dasharray="2 2"/>`; }
+      for (let i = 0; i < earned && i < cells.length; i++) {
+        const c = cells[i], cl = col(i);
+        h += `<path ${i === earned - 1 && !o.still ? 'class="wafer-latest"' : ''} d="${c.d}" fill="none" stroke="${cl}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"${gf}/>`
+          + `<circle class="dw" cx="${c.end[0]}" cy="${c.end[1]}" r="${Math.max(1.2, lw * .9).toFixed(1)}" fill="${cl}"/>`;
+      }
+      if (o.sel != null && cells[o.sel]) { const c = cells[o.sel]; h += `<rect x="${c.cx - 14}" y="${c.cy - 14}" width="28" height="28" rx="3" fill="none" stroke="${dk ? '#fff' : '#0f172a'}" stroke-width="1.8"/>`; }
+      h += `<circle class="nt" cx="0" cy="140" r="7" fill="${dk ? '#0b1226' : '#f1f5fb'}"/>${o.fx ? `<g id="waferFx${u}" style="pointer-events:none"></g>` : ''}</svg>`;
+      return h;
+    }
     // 눌린 위치에서 가장 가까운 새긴 칸 번호 (칸이 작아도 눌리도록 가까운 칸을 고른다)
     function pickCell(ev, wrap, m, earned) {
-      if (!wrap || !ev || ev.clientX == null || (!ev.clientX && !ev.clientY)) return null;
-      const r = wrap.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * 300 - 150, y = (ev.clientY - r.top) / r.height * 300 - 150, cells = waferCells(m); let best = null, bd = 34;
+      const svg = wrap && wrap.querySelector('svg'); if (!svg || !ev || ev.clientX == null || (!ev.clientX && !ev.clientY)) return null;
+      const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * 326 - 163, y = (ev.clientY - r.top) / r.height * 326 - 163;
+      const cells = waferCells(m); let best = null, bd = 20;
       for (let i = 0; i < earned && i < cells.length; i++) { const dd = Math.hypot(cells[i].cx - x, cells[i].cy - y); if (dd < bd) { bd = dd; best = i; } }
       return best;
     }
@@ -2321,7 +2328,7 @@
         : ready ? `<button type="button" onclick="attendToday()" class="wf-btn pbtn hm-dup">오늘의 회로 새기기</button>`
         : `<button type="button" onclick="homeGo()" class="wf-btn hm-skip pbtn">오늘 이어서 학습하기</button>`;
       const st = streakNow(), now = new Date(), mon = dateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)));
-      const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dShift(mon, i), on = attendDays.includes(d); return `<span class="${on ? 'on' : ''}${d === tk ? ' now' : ''}">${on ? dayDie(d) : '<i></i>'}${w}</span>`; }).join('');
+      const week = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => { const d = dShift(mon, i), on = attendDays.includes(d); return `<span class="${on ? 'on' : ''}${d === tk ? ' now' : ''}"><i></i>${w}</span>`; }).join('');
       const how = doneToday || ready ? '' : `<p class="wf-how"><b>${DAILY_GOAL}점 달성 시 오늘의 회로 새기기</b><span>문제 +1 · 면접 문항 +1 · 이론 읽기 +2</span></p>`;
       // 휴대폰 홈의 네 버튼 그림: 단어 카드 · 트랜지스터 단면 · 정답 체크 · 말풍선 (색은 index.html의 .hw-art)
       const wi = (d) => `<svg class="hw-art" viewBox="0 0 120 50" aria-hidden="true">${d}</svg>`;
@@ -2339,7 +2346,7 @@
         <div class="wf-top"><div><p class="wf-no">웨이퍼 #${info.m + 1}</p><p class="wf-nm">${info.name[1]}</p></div><p class="wf-ct"><b id="waferDays">${info.dm}</b><span>/ 30</span></p>${wfSteps(info.dm)}<p class="wf-nx">${info.next}</p></div>
         <div class="wf-body flex-1"><div class="hw"><div class="hw-g"><svg class="hw-cn" viewBox="0 0 100 138" preserveAspectRatio="none" aria-hidden="true">${cn}</svg>
         ${win(0, 'glOpenView()', '단어장', '10개씩 외우기')}${win(1, "navTo('view-learning',{level:'home'})", '이론 백과사전', '개념 읽기')}
-        <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${waferHTML(info, { prog: doneToday ? null : sc / DAILY_GOAL })}</div>
+        <div class="wf-svg relative mx-auto my-3 w-full max-w-[230px] aspect-square wf-open" role="button" tabindex="0" aria-label="학습 기록 보기" onclick="openWaferLog(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaferLog()}">${waferSVG(info, { prog: doneToday ? 0 : sc / DAILY_GOAL })}</div>
         ${ready && !doneToday ? '<button type="button" class="wf-go pbtn" onclick="attendToday()">오늘의 회로 새기기</button>' : ''}
         ${win(2, "openSetup('quiz')", '문제 풀이', '과목별 풀이')}${win(3, "openSetup('interview')", '면접 연습', '직무 질문 답하기')}
         </div></div>
@@ -2376,9 +2383,9 @@
     const lgNav = (t, act, prev, next, pl, nl) => `<div class="lg-nav"><button type="button" data-${act}="-1" ${prev ? '' : 'disabled'} aria-label="${pl}"></button><h3>${t}</h3><button type="button" data-${act}="1" ${next ? '' : 'disabled'} aria-label="${nl}"></button></div>`;
     function lgWafer() {
       const cur = waferInfo(attendDays.length), info = lg.m === cur.m ? cur : waferInfo((lg.m + 1) * 30), a = lgOfDate(lg.sel), days = attendDays.slice(lg.m * 30, lg.m * 30 + 30), md = dMd;
-      const mini = cur.m > 0 ? `<div class="lg-col" role="group" aria-label="웨이퍼 고르기">${Array.from({ length: cur.m + 1 }, (_, m) => `<button type="button" data-wm="${m}" aria-pressed="${m === lg.m}">${waferHTML(m === cur.m ? cur : waferInfo((m + 1) * 30), { mini: true })}<span>#${m + 1}</span></button>`).join('')}</div>` : '';
+      const mini = cur.m > 0 ? `<div class="lg-col" role="group" aria-label="웨이퍼 고르기">${Array.from({ length: cur.m + 1 }, (_, m) => `<button type="button" data-wm="${m}" aria-pressed="${m === lg.m}">${waferSVG(m === cur.m ? cur : waferInfo((m + 1) * 30), { still: true, lite: true })}<span>#${m + 1}</span></button>`).join('')}</div>` : '';
       document.getElementById('lgW').innerHTML = `${lgNav(`웨이퍼 #${lg.m + 1}`, 'wd', lg.m > 0, lg.m < cur.m, '이전 웨이퍼', '다음 웨이퍼')}<p class="lg-sub">${info.name[1]} · ${info.dm}/30${days.length ? ` · ${md(days[0])} – ${md(days[days.length - 1])}` : ''}</p>
-        <div class="lg-wv" id="lgWv">${waferHTML(info, { sel: a && a.m === lg.m ? a.i : null })}</div>${mini}`;
+        <div class="lg-wv" id="lgWv">${waferSVG(info, { sel: a && a.m === lg.m ? a.i : null, still: true })}</div>${mini}`;
     }
     function lgCal() {
       const tk = dateStr(), [y, m] = lg.ym.split('-').map(Number), first = new Date(y, m - 1, 1), nd = new Date(y, m, 0).getDate(), all = [...attendDays, ...Object.keys(dayLog), tk].sort(), att = new Set(attendDays), sum = { a: 0, th: 0, q: 0, iv: 0 };
@@ -2399,7 +2406,7 @@
     function lgDay() {
       const d = lg.sel, e = dayLog[d], a = lgOfDate(d), tk = d === dateStr(), t = todayData(), k = dayMain(d), box = document.getElementById('lgD');
       const kn = (n, l) => `<div><b>${n}</b><span>${l}</span></div>`, tag = a ? `${a.n}번째 회로` : tk ? '오늘' : '새기지 않은 날';
-      let h = `<div class="lg-dh">${a ? dayDie(d, 'big') : `<svg class="die big no" viewBox="0 0 35 40" aria-hidden="true"><rect x=".6" y=".6" width="33.8" height="38.8" rx="1.4"/>${tk ? `<rect class="np" y="${40 - 40 * Math.min(1, t.pts / DAILY_GOAL)}" width="35" height="${40 * Math.min(1, t.pts / DAILY_GOAL)}" rx="1.4"/>` : ''}</svg>`}<div><p>${tag}</p><h3>${dFmt(d, { month: 'long', day: 'numeric', weekday: 'long' })}</h3>${k !== null && k >= 0 ? `<em>${CATS[k].s} 중심</em>` : ''}</div></div>`;
+      let h = `<div class="lg-dh">${dayDie(d, tk ? Math.min(1, t.pts / DAILY_GOAL) : 0)}<div><p>${tag}</p><h3>${dFmt(d, { month: 'long', day: 'numeric', weekday: 'long' })}</h3>${k !== null && k >= 0 ? `<em>${CATS[k].s} 중심</em>` : ''}</div></div>`;
       if (tk && !a) h += `<div class="lg-td"><span>오늘 학습 점수 <b>${Math.min(DAILY_GOAL, t.pts)} / ${DAILY_GOAL}</b></span>${t.pts >= DAILY_GOAL ? '<button type="button" class="pbtn" onclick="attendToday()">오늘의 회로 새기기</button>' : '<button type="button" class="pbtn" onclick="homeGo()">이어서 학습하기</button>'}</div>`;
       if (e && dayAmt(e)) {
         const rows = (e.th || []).map(x => { const th = lgTheory(x); return th ? `<button type="button" onclick="openTheory('${jsq(th.id)}')"><span>${escH(x)}</span><i aria-hidden="true"></i></button>` : `<p><span>${escH(x)}</span></p>`; }).join('');
@@ -2408,13 +2415,13 @@
       } else if (a) h += '<p class="lg-no">상세 기록을 남기기 전에 새긴 날</p>'; else if (!tk) h += '<p class="lg-no">이날의 학습 기록 없음</p>';
       box.innerHTML = h; box.classList.remove('lg-in'); void box.offsetWidth; box.classList.add('lg-in');
     }
-    // 최근 12주 학습량: 과목별로 쌓은 막대
+    // 최근 12주 학습량
     function lgWeeks() {
       const now = new Date(), mon = dateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7))), wk = Array.from({ length: 12 }, (_, i) => { const s = dShift(mon, (i - 11) * 7), w = {}; for (let j = 0; j < 7; j++) { const e = dayLog[dShift(s, j)]; if (e) Object.entries(e.w || {}).forEach(([k, n]) => { w[k] = (w[k] || 0) + n; }); } return { s, w, t: Object.values(w).reduce((a, b) => a + b, 0) }; });
       const box = document.getElementById('lgWk'), max = Math.max(...wk.map(x => x.t)), tot = {}; box.classList.toggle('hidden', !max); if (!max) return;
       wk.forEach(x => Object.entries(x.w).forEach(([k, n]) => { tot[k] = (tot[k] || 0) + n; }));
       box.innerHTML = `<div class="lg-wh"><h3>최근 12주 학습량</h3><p>이번 주 <b>${wk[11].t}</b>지난주 <b>${wk[10].t}</b></p></div>
-        <div class="lg-g">${wk.map((x, i) => `<div class="${i === 11 ? 'now' : ''}" style="--i:${i}"><b>${x.t || ''}</b><div class="c" style="height:${(x.t / max * 100).toFixed(1)}%">${[-1, 3, 2, 1, 0].filter(k => x.w[k]).map(k => `<i class="k${k < 0 ? 'x' : k}" style="flex:${x.w[k]}"></i>`).join('')}</div><span>${i === 11 ? '이번 주' : (11 - i) % 3 ? '' : dMd(x.s)}</span></div>`).join('')}</div>${lgShare(tot)}<p class="lg-nt">학습량 = 이론 2 · 문제 1 · 면접 1</p>`;
+        <div class="lg-g">${wk.map((x, i) => `<div class="${i === 11 ? 'now' : ''}" style="--i:${i}"><b>${x.t || ''}</b><div class="c" style="height:${(x.t / max * 100).toFixed(1)}%"></div><span>${i === 11 ? '이번 주' : (11 - i) % 3 ? '' : dMd(x.s)}</span></div>`).join('')}</div>${lgShare(tot)}<p class="lg-nt">학습량 = 이론 2 · 문제 1 · 면접 1</p>`;
     }
     document.getElementById('lgBody').addEventListener('click', (e) => {
       const b = e.target.closest('button'), w = e.target.closest('#lgWv');
@@ -2426,47 +2433,50 @@
       else if (s.md) { const [y, m] = lg.ym.split('-').map(Number); lg.ym = dateStr(new Date(y, m - 1 + +s.md, 1)).slice(0, 7); lgCal(); }
     });
 
-    // ---------- 새기는 순간 연출: 웨이퍼에서 오늘의 칸으로 확대 → 노광 → 식각 → 배선 → 웨이퍼로 돌아옴 ----------
+    // ---------- 새기는 순간 연출: 오늘의 칸으로 다가가 레이저로 회로를 새기고 웨이퍼 전체로 돌아온다 ----------
     function runCeremony(info) {
       return new Promise(async (done) => {
-        const key = dateStr(), i = info.dm - 1, cell = waferCells(info.m)[i], kind = dayKind(key), lv = dayLv(key), v = dieV(key), st = streakNow(), e = dayLog[key], newW = info.dm === 1 && info.m > 0;
-        const ms = { 10: '푸른 웨이퍼 단계 도달', 20: '프리즘 웨이퍼 단계 도달', 30: `웨이퍼 #${info.m + 1} 완성` }[info.dm] || '', lv0 = stageOf(info.dm - 1), art = dieArt(kind, lv, v), before = waferHTML(info, { earned: i, lvl: lv0 });
+        const key = dateStr(), dk = isDark(), i = info.dm - 1, cell = waferCells(info.m)[i], k = dayMain(key), st = streakNow(), e = dayLog[key], newW = info.dm === 1 && info.m > 0, lv0 = stageOf(info.dm - 1), colr = dayCol(key, dk, 'C');
+        const ms = { 10: '푸른 웨이퍼 단계 도달', 20: '프리즘 웨이퍼 단계 도달', 30: `웨이퍼 #${info.m + 1} 완성` }[info.dm] || '', before = () => waferSVG(info, { u: 'C', earned: i, still: true, lvl: lv0, lite: true, fx: true });
         const o = document.createElement('div'); o.id = 'wfCer'; o.className = 'wfc'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', '오늘의 회로 새기기');
-        const svg = (cls, inner) => `<svg class="die ${cls}" viewBox="0 0 35 40" aria-hidden="true">${inner}</svg>`;
         o.innerHTML = `<div class="wfc-card"><p class="wfc-eb" id="wfcEb">웨이퍼 #${newW ? info.m : info.m + 1}</p><p class="wfc-day"><b id="wfcN">${newW ? 30 : i}</b><small>/ 30</small></p>
-          <div class="wfc-s"><div class="wfc-w" id="wfcW">${newW ? waferHTML(waferInfo(info.m * 30)) : before}</div>
-          <div class="wfc-die" id="wfcD">${svg('x0', '<rect class="b" width="35" height="40" rx="1.2"/>')}${svg('x1', art)}${svg('x2', `<defs>${wfGrad('cg2', info.level, 1)}</defs><rect class="b" width="35" height="40" rx="1.2" fill="url(#cg2)"/>${art}`)}${svg('x3', `<defs>${wfGrad('cg3', info.level, 1)}</defs><rect class="b" width="35" height="40" rx="1.2" fill="url(#cg3)"/>${art}`)}<i class="slit"></i><i class="ion"></i></div></div>
-          <ol class="wfc-p"><li>노광</li><li>식각</li><li>배선</li></ol><div class="wfc-sum" id="wfcSum"></div>
+          <div class="wfc-w" id="wfcW">${newW ? waferSVG(waferInfo(info.m * 30), { still: true, lite: true }) : before()}</div>
+          <div class="wfc-sum" id="wfcSum"></div>
           <div class="wfc-act" id="wfcAct" hidden><button type="button" class="g">기록 보기</button><button type="button" class="pbtn">확인</button></div></div><button type="button" id="wfcSkip" class="wfc-skip">건너뛰기</button>`;
         document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('on'));
         // 'animation reduce' OS 설정과 무관하게 연출을 보여 주고, 건너뛰기 버튼은 그대로 둔다
         const $ = (q) => o.querySelector(q), live = new Set(); let skip = false, finished = false;
         const run = (el, fr, ms2, ease = 'cubic-bezier(.45,0,.2,1)') => { const a = el.animate(fr, { duration: skip ? 1 : ms2, easing: ease, fill: 'forwards' }); live.add(a); return a.finished.catch(() => {}).then(() => live.delete(a)); };
-        const wait = (t) => run(o, [{ outline: '0' }, { outline: '0' }], t), step = (n) => o.querySelectorAll('.wfc-p li').forEach((l, x) => { l.classList.toggle('on', x === n); l.classList.toggle('ok', x < n); });
+        const tw = (ms2, fn) => new Promise(res => { const t0 = performance.now(), f = (t) => { const p = skip ? 1 : Math.max(0, Math.min(1, (t - t0) / ms2)); fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
         const doSkip = () => { skip = true; $('#wfcSkip').hidden = true; live.forEach(a => { try { a.finish(); } catch (x) {} }); };
         const close = (go) => { if (!finished) return; document.removeEventListener('keydown', onKey); o.classList.remove('on'); setTimeout(() => { o.remove(); done(go); }, 250); };
         const onKey = (ev) => { if (ev.key === 'Escape' || (ev.key === 'Enter' && !finished)) { ev.preventDefault(); finished ? close() : doSkip(); } };
         $('#wfcSkip').onclick = doSkip; document.addEventListener('keydown', onKey);
-        const W = $('#wfcW'), D = $('#wfcD'), buzz = (p) => { try { if (!skip && navigator.vibrate) navigator.vibrate(p); } catch (x) {} };
-        await wait(500);
+        const W = $('#wfcW'), buzz = (p) => { try { if (!skip && navigator.vibrate) navigator.vibrate(p); } catch (x) {} };
+        await tw(450, () => {});
         if (newW) {   // 완성한 웨이퍼를 내보내고 새 웨이퍼를 올린다
-          await run(W, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(-115%) rotate(-28deg)', opacity: 0 }], 800, 'cubic-bezier(.6,0,.9,.5)');
-          W.innerHTML = before; $('#wfcEb').textContent = `웨이퍼 #${info.m + 1}`; $('#wfcN').textContent = '0';
-          await run(W, [{ transform: 'translateX(115%) rotate(28deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 900, 'cubic-bezier(.1,.6,.2,1)'); await wait(250);
+          await run(W, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(-70%)', opacity: 0 }], 650, 'cubic-bezier(.6,0,.9,.5)');
+          W.innerHTML = before(); $('#wfcEb').textContent = `웨이퍼 #${info.m + 1}`; $('#wfcN').textContent = '0';
+          await run(W, [{ transform: 'translateX(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 800, 'cubic-bezier(.1,.6,.2,1)'); await tw(250, () => {});
         }
-        const ox = (cell.cx + 150) / 3, oy = (cell.cy + 150) / 3, big = `translate(${(50 - ox).toFixed(1)}%,${(50 - oy).toFixed(1)}%) scale(5.2)`;   // 오늘의 칸이 화면 가운데로 오게 확대
-        W.style.transformOrigin = `${ox}% ${oy}%`; D.style.visibility = 'visible';
-        await Promise.all([run(W, [{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .55 }, { transform: big, opacity: 0 }], 950), run(D, [{ transform: 'scale(.16)', opacity: 0 }, { opacity: 0, offset: .4 }, { transform: 'none', opacity: 1 }], 950)]);
-        const wipe = [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }];
-        step(0); await Promise.all([run($('.x1'), wipe, 1150, 'linear'), run($('.slit'), [{ top: '0%', opacity: 1 }, { opacity: 1, offset: .95 }, { top: '100%', opacity: 0 }], 1150, 'linear')]);
-        step(1); $('.ion').classList.add('on'); buzz(25); await Promise.all([run($('.x2'), [{ opacity: 0 }, { opacity: 1 }], 1050), run($('.x1'), [{ opacity: 1 }, { opacity: 0 }], 1050)]); $('.ion').classList.remove('on');
-        step(2); await run($('.x3'), [{ clipPath: 'inset(0 100% 0 0)', filter: 'brightness(1.5)' }, { clipPath: 'inset(0 0% 0 0)', filter: 'brightness(1)' }], 1050); step(3); buzz([30, 40, 70]);
-        await run(D, [{ transform: 'none' }, { transform: 'scale(1.05)' }, { transform: 'none' }], 320);
-        W.innerHTML = waferHTML(info, { fresh: info.level > lv0, pop: i }); const n = $('#wfcN'); n.textContent = info.dm; n.classList.add('pop');
-        await Promise.all([run(D, [{ transform: 'none', opacity: 1 }, { opacity: 0, offset: .6 }, { transform: 'scale(.16)', opacity: 0 }], 900), run(W, [{ transform: big, opacity: 0 }, { opacity: 1, offset: .45 }, { transform: 'none', opacity: 1 }], 900)]);
-        if ($('.wv-g')) run($('.wv-g'), [{ transform: 'translateX(-45%)' }, { transform: 'translateX(45%)' }], 1500);
+        const ox = (cell.cx + 163) / 3.26, oy = (cell.cy + 163) / 3.26, near = `translate(${((50 - ox) * .85).toFixed(1)}%,${((50 - oy) * .85).toFixed(1)}%) scale(2.7)`;
+        W.style.transformOrigin = `${ox}% ${oy}%`; o.classList.add('zoom'); await run(W, [{ transform: 'none' }, { transform: near }], 1000);
+        const fx = $('#waferFxC'); fx.innerHTML = `<rect class="fa" x="${cell.cx - 12}" y="${cell.cy - 12}" width="24" height="24" rx="2" fill="${colr}" opacity="0"/><path class="tg" d="${cell.d}" fill="none" stroke="${colr}" stroke-opacity=".28" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path class="tr" d="${cell.d}" fill="none" stroke="${colr}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle class="ri" cx="${cell.cx}" cy="${cell.cy}" r="0" fill="none" stroke="${colr}" opacity="0"/><g class="sp">${`<circle r=".7" fill="${colr}" opacity="0"/>`.repeat(12)}</g><circle class="lh" r="3.6" fill="${colr}" fill-opacity=".35" opacity="0"/><circle class="la" r="1.5" fill="#fff" stroke="${colr}" stroke-width=".5" opacity="0"/>`;
+        const f = (q) => fx.querySelector(q), tr = f('.tr'), tg = f('.tg'), la = f('.la'), lh = f('.lh'), len = tr.getTotalLength(), dots = [...f('.sp').children];
+        const at = (x, y) => [la, lh].forEach(n => { n.setAttribute('cx', x); n.setAttribute('cy', y); }), dash = (p) => [tr, tg].forEach(n => { n.style.strokeDashoffset = len * (1 - p); });
+        [tr, tg].forEach(n => { n.style.strokeDasharray = len; }); dash(0); at(...cell.start);
+        await tw(350, p => { la.setAttribute('opacity', p); lh.setAttribute('opacity', p); });
+        await tw(1500, p => { dash(p); const pt = tr.getPointAtLength(len * p); at(pt.x, pt.y); lh.setAttribute('r', (3.4 + Math.sin(p * 40) * .7).toFixed(2)); });
+        buzz([30, 40, 70]); const n = $('#wfcN'); n.textContent = info.dm;
+        await tw(750, p => {
+          la.setAttribute('opacity', 1 - p); lh.setAttribute('opacity', 1 - p); f('.fa').setAttribute('opacity', (.42 * Math.sin(Math.PI * Math.min(1, p * 1.2)) + .1 * p).toFixed(3));
+          const r = f('.ri'); r.setAttribute('r', (4 + 30 * p).toFixed(1)); r.setAttribute('opacity', (.8 * (1 - p)).toFixed(3)); r.setAttribute('stroke-width', (1.4 - p).toFixed(2));
+          dots.forEach((d, x) => { const a = x / 12 * Math.PI * 2 + .3, q = 6 + 20 * p; d.setAttribute('cx', (cell.cx + Math.cos(a) * q).toFixed(1)); d.setAttribute('cy', (cell.cy + Math.sin(a) * q).toFixed(1)); d.setAttribute('opacity', (1 - p).toFixed(3)); });
+        });
+        await run(W, [{ transform: near }, { transform: 'none' }], 950); o.classList.remove('zoom'); n.classList.add('pop');
+        W.innerHTML = waferSVG(info, { u: 'C', fresh: info.level > lv0 ? info.level : 0 });
         const facts = [e && e.th.length ? `이론 ${e.th.length}` : '', e && e.q ? `문제 ${e.q}` : '', e && e.iv ? `면접 ${e.iv}` : ''].filter(Boolean).join(' · ');
-        $('#wfcSum').innerHTML = `${ms ? `<p class="m">${ms}</p>` : ''}<p class="t">${kind === 'x' ? '오늘의 회로 새김 완료' : `${CATS[kind].s} 중심의 하루`}</p><p>${facts ? `<span>${facts}</span>` : ''}${st > 1 ? `<span>${st}일 연속</span>` : ''}</p>${info.dm < 30 ? `<p class="n">${info.next}</p>` : ''}`;
+        $('#wfcSum').innerHTML = `${ms ? `<p class="m">${ms}</p>` : ''}<p class="t">${k === null || k < 0 ? '오늘의 회로 새김 완료' : `<i style="background:${CATS[k].d}"></i>${CATS[k].s} 중심의 하루`}</p><p>${facts ? `<span>${facts}</span>` : ''}${st > 1 ? `<span>${st}일 연속</span>` : ''}</p>${info.dm < 30 ? `<p class="n">${info.next}</p>` : ''}`;
         o.classList.add('end'); if (ms) { try { navigator.vibrate && navigator.vibrate([50, 60, 110]); } catch (x) {} if (info.dm === 30) confetti(); }
         $('#wfcSkip').hidden = true; const act = $('#wfcAct'); act.hidden = false; finished = true; act.firstChild.onclick = () => close('log'); act.lastChild.onclick = () => close(); act.lastChild.focus({ preventScroll: true });
       });
