@@ -909,36 +909,66 @@ function drawRail(R,t){
 let shade=[];
 function initShade(){for(let i=0;i<3;i++){const w=150+i*40,h=80+i*16,a=mk(w,h),g=a.getContext('2d');g.fillStyle='#1c3050';for(let j=0;j<9;j++){const x=w*(.2+.6*vn(j*3.3,i*7)),y=h*(.35+.3*vn(j*5.1,i*3+9)),r=h*(.2+.14*vn(j*2.2,i));for(let yy=-r;yy<r;yy++){const q=Math.sqrt(r*r-yy*yy)*1.7;g.fillRect(Math.round(x-q),Math.round(y+yy),Math.round(q*2),1);}}shade.push(a);}}
 const bubbles=[];
-/* 도트 뭉게구름 네 가지 */
-let PUFF=null;
-function mkPuff(w,h,seed){
-  const a=mk(w,h),g=a.getContext('2d'),r=i=>{const v=Math.sin(seed*91.7+i*37.3)*43758.5;return v-Math.floor(v);};
-  const bl=[[.5,.6,.3],[.24,.68,.2],[.77,.67,.21],[.37,.43,.2],[.64,.46,.18]].map(([x,y,s],i)=>[x*w+(r(i)-.5)*6,y*h+(r(i+9)-.5)*5,s*w*(.9+r(i+18)*.22)]);
-  const inside=(x,y)=>bl.some(([bx,by,br])=>(x-bx)**2+((y-by)/.78)**2<=br*br);
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!inside(x,y))continue;
-    let col='#eef4fd';
-    if(!inside(x-1,y)||!inside(x+1,y)||!inside(x,y-1)||!inside(x,y+1))col='#a9bcdc';
-    else if(!inside(x,y+4))col='#c9d8ef';else if(!inside(x,y+9))col='#dde8f8';else if(!inside(x+2,y-4))col='#ffffff';
-    else if(bl.some(([bx,by,br],i)=>{const d=Math.hypot(x-bx,(y-by)/.78);return i>2&&y<by&&d<br-1&&d>br-3;}))col='#ffffff';
-    g.fillStyle=col;g.fillRect(x,y,1,1);}
-  return a;
-}
+/* 구름: 둥근 덩어리를 뒤에서 앞으로 쌓아 도트 뭉게구름을 그리고, 줄지어 겹쳐 구름바다를 만듦 */
+const CA=.8,CBASE=[210,223,247],TONE=[[166,182,230],[188,204,240],[216,229,250],[241,247,255],[255,255,255]],BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 const hsh=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v);};
+let CLOUD=null;
+/* bl: [x,y,r] 덩어리, fadeAt부터 아래는 바탕색으로 녹아듦 */
+function puffImg(w,h,bl,fadeAt){
+  const a=mk(w,h),g=a.getContext('2d'),d=g.createImageData(w,h),p=d.data;
+  bl.sort((m,n)=>m[1]-n[1]);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=-9,rim=0;
+    for(const[bx,by,r]of bl){const nx=(x+.5-bx)/r,ny=(y+.5-by)/r,d2=nx*nx+ny*ny;if(d2>=1)continue;v=.56-nx*.3-ny*.62+Math.sqrt(1-d2)*.28;rim=(1-Math.sqrt(d2))*r;}
+    if(v===-9)continue;
+    const k=clamp(Math.floor(v*4.1+(BAYER[(y&3)*4+(x&3)]/16-.5)*.55),0,4),f=clamp((y-fadeAt)/12,0,1),al=clamp((fadeAt+20-y)/10,0,1);
+    if(al<=0)continue;const i=(y*w+x)*4;
+    for(let j=0;j<3;j++)p[i+j]=Math.round(TONE[k][j]*(1-f)+CBASE[j]*f);
+    p[i+3]=Math.round(al*(rim<1&&y<fadeAt?215:255));}
+  g.putImageData(d,0,0);return a;
+}
+function mkClouds(){
+  /* 큰 구름 다섯 가지와 작은 구름 세 가지 */
+  const big=[0,1,2,3,4].map(n=>{const j=(i,m)=>(hsh(n*13+i,m)-.5);
+    return puffImg(120,72,[[20,46,13],[36,36,17],[60,28,22],[84,35,18],[101,46,13],[48,45,18],[73,44,19]].map(([x,y,r],i)=>[x+j(i,1)*9,y+j(i,2)*8,r+j(i,3)*7]),40);});
+  const small=[0,1,2].map(n=>puffImg(56,34,[[14,22,8],[25,16,11],[39,20,9],[30,23,10]].map(([x,y,r],i)=>[x+hsh(n,i)*5-2,y+hsh(i,n+9)*3,r+hsh(n+5,i)*3-1]),17));
+  /* 걷힐 때 쓰는 부드러운 지우개 */
+  const soft=mk(96,96),s=soft.getContext('2d'),gr=s.createRadialGradient(48,48,6,48,48,48);gr.addColorStop(0,'#000');gr.addColorStop(.6,'rgba(0,0,0,.9)');gr.addColorStop(1,'rgba(0,0,0,0)');s.fillStyle=gr;s.fillRect(0,0,96,96);
+  const lay=mk(8,8);return{big,small,soft,lay,g:lay.getContext('2d')};
+}
 /* 연출 중인 줄이 얼마나 걷혔는지(0~1). 위쪽부터 차례로 */
-const open01=y=>clamp((rev.t-.9-(y-rev.from)/(rev.to-rev.from)*.7)/1.5,0,1);
+const open01=y=>clamp((rev.t-.9-(Math.max(y,rev.from)-rev.from)/(rev.to-rev.from)*.7)/1.5,0,1);
 function fog(t){
-  const Y=fogY(),lo=rev?Math.min(Y,rev.from):Y;if(lo>cam.y+vh+30)return;
-  if(!PUFF)PUFF=[1,2,3,4].map(i=>mkPuff(72,46,i));
-  const G_=22,end=Math.min(H+24,cam.y+vh+40),x0=Math.floor(cam.x),band=y=>rev&&y>=rev.from&&y<rev.to;
-  c.fillStyle='#e6eefa';
-  if(Y<end)c.fillRect(x0,Y+14,vw+2,end-Y);
-  if(rev)for(let y=rev.from+14;y<Math.min(rev.to,end,Y);y+=G_){c.globalAlpha=1-open01(y);c.fillRect(x0,y,vw+2,G_);}
-  for(let r=Math.ceil(Math.max(lo,cam.y-40)/G_);r*G_<end;r++){const y=r*G_,p=band(y)?open01(y):y>=Y?0:1;if(p>=1)continue;
-    c.globalAlpha=1-p*p;
-    for(let i=-1;i<=W/46+1;i++){const h=hsh(r,i),x=Math.round(i*46+(r%2)*23+h*16-8+(CALM?0:Math.sin(t*.35+h*30)*5)),dir=x<cam.x+vw/2?-1:1,q=x+Math.round(dir*p*p*(vw*.8+60));
-      if(q>cam.x-40&&q<cam.x+vw+40)c.drawImage(PUFF[h*397&3],q-36,y-23+Math.round(hsh(i,r)*6));}}
-  c.globalAlpha=1;
-  if(rev&&rev.t>1)for(let i=0;i<40;i++){const k=(rev.t-1-hsh(i,3)*1.8)/.7;if(k<0||k>1)continue;const x=Math.round(cam.x+hsh(i,1)*vw),y=Math.round(rev.from+hsh(i,2)*Math.min(rev.to-rev.from,vh*.8)),s=Math.round(1+Math.sin(k*Math.PI)*2);
+  const Y=fogY(),x0=Math.floor(cam.x),y0=Math.floor(cam.y),w=vw+2,h=vh+2,near=y=>y-40<y0+h;
+  if(!near(Y)&&!(rev&&near(rev.from)))return;
+  if(!CLOUD)CLOUD=mkClouds();const C=CLOUD,g=C.g,lay=C.lay;
+  if(lay.width!==w||lay.height!==h){lay.width=w;lay.height=h;}
+  g.imageSmoothingEnabled=false;g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,w,h);
+  const W=vw+160;
+  /* top부터 bot까지의 구름바다. 줄마다 천천히 다른 속도로 흐름 */
+  const region=(top,bot)=>{if(!near(top))return;
+    const fy=top+20-y0,fh=Math.min(h,(bot<1e8?bot-24:bot)-y0)-fy;
+    if(fh>0){g.fillStyle='rgb('+CBASE+')';g.fillRect(0,fy,w,fh);}
+    for(let k=Math.max(0,Math.floor((y0-72-top)/25));;k++){const ry=top-22+k*25;if(ry>y0+h||ry>bot-52)break;
+      const move=CALM?0:t*(k%2?2.4:-1.8),step=66,first=Math.floor((x0-120-move)/step);
+      for(let i=first;i*step+move<x0+w+20;i++){const r=hsh(i,k),px=Math.round(i*step+(k%2)*33+r*22-30+move-x0),py=Math.round(ry+hsh(k,i)*10-5+(CALM?0:Math.sin(t*.6+i*1.7+k)*1.5)-y0);
+        g.drawImage(C.big[Math.floor(hsh(i+31,k)*5)],px,py);}}
+    /* 경계 위를 떠다니는 작은 구름 */
+    for(let i=0;i<4;i++){const px=Math.round((((i*83+hsh(i,11)*50+(CALM?0:t*(i%2?4:-3))-x0)%W)+W)%W)-60,py=Math.round(top-36-hsh(i,12)*22+(CALM?0:Math.sin(t*.7+i*2)*2)-y0);
+      g.globalAlpha=.75;g.drawImage(C.small[i%3],px,py);g.globalAlpha=1;}};
+  if(rev){region(rev.from,rev.to+(rev.to>=Y?40:0));
+    /* 덩어리마다 구멍이 번지며 흩어짐 */
+    g.globalCompositeOperation='destination-out';
+    for(let y=rev.from-30,r=0;y<Math.min(rev.to+20,y0+h+40);y+=30,r++){if(y<y0-60)continue;const p=open01(y);if(p<=0)continue;
+      for(let i=-1;i*44<w+44;i++){const R=Math.round(p*(44+hsh(r,i)*30));if(R>2)g.drawImage(C.soft,Math.round(i*44+hsh(i,r)*30+(r%2)*22)-R,Math.round(y+hsh(r+5,i)*20-y0)-R,R*2,R*2);}
+      g.globalAlpha=p*p*p;g.fillRect(0,y-y0,w,30);g.globalAlpha=1;}
+    g.globalCompositeOperation='source-over';}
+  if(Y<1e8)region(Y,1e9);
+  c.globalAlpha=CA;c.drawImage(lay,x0,y0);c.globalAlpha=1;
+  if(!rev)return;
+  /* 옆으로 밀려나는 작은 구름과 반짝임 */
+  for(let i=0;i<10;i++){const by=rev.from+hsh(i,21)*Math.min(rev.to-rev.from,vh*.8),p=open01(by);if(p<=0||p>=1)continue;
+    const dir=i%2?1:-1,px=x0+vw/2-28+dir*(8+hsh(i,22)*30+p*p*(vw*.7));c.globalAlpha=CA*(1-p);c.drawImage(C.small[i%3],Math.round(px),Math.round(by-14-p*8));}
+  if(rev.t>1)for(let i=0;i<40;i++){const k=(rev.t-1-hsh(i,3)*1.8)/.7;if(k<0||k>1)continue;const x=Math.round(cam.x+hsh(i,1)*vw),y=Math.round(rev.from+hsh(i,2)*Math.min(rev.to-rev.from,vh*.8)),s=Math.round(1+Math.sin(k*Math.PI)*2);
     c.globalAlpha=Math.sin(k*Math.PI);c.fillStyle='#f8cc5c';c.fillRect(x-s,y,s*2+1,1);c.fillRect(x,y-s,1,s*2+1);c.fillStyle='#fffbe0';c.fillRect(x,y,1,1);}
   c.globalAlpha=1;
 }
