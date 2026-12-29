@@ -349,6 +349,24 @@ def icon(n):
     elif n=='steam':
         for (x,y,r) in ((7,14,4.6),(15,15,4.8),(11,9,5.4),(17,9,3.4)): q=s.ell(x,y,r,r); s.put(q,[(150,172,206),(186,204,226),(222,234,244),(255,255,255)],2.8-(s.Y-y)*.28-(s.X-x)*.1)
         s.edge(s.a[...,3]>0)
+    elif n=='car':
+        b=s.poly([(2,17),(2,13),(5,12),(8,7),(16,7),(19,12),(22,13),(22,17)]); s.put(b,'red',4.6-(s.Y-7)*.2-(s.X-2)*.04); s.edge(b)
+        w=s.poly([(7,12),(9,9),(11,9),(11,12)])|s.rect(13,9,3,3)|s.poly([(16,9),(17,12),(16,12)]); s.flat(w,(196,232,248))
+        for cx in (7,17):
+            t=s.ell(cx,17.5,3.2,3.2); s.flat(t,OUT); s.flat(s.ell(cx,17.5,1.4,1.4),(220,226,236))
+        s.flat(s.rect(20,13,2,2),(255,236,150))
+    elif n=='phone':
+        q=s.poly([(7,2),(16,2),(17,3),(17,20),(16,21),(7,21),(6,20),(6,3)]); s.put(q,'teal',4.4-(s.X-6)*.15); s.edge(q)
+        sc=s.rect(8,5,8,12); s.flat(sc,(200,236,250)); s.flat(s.line([(9,11),(13,7)],1),(255,255,255))
+        s.flat(s.rect(10,3,4,1),OUT); s.flat(s.rect(11,19,2,1),(240,244,250))
+    elif n=='server':
+        q=s.rect(4,3,16,18); s.put(q,'steel',4.6-(s.X-4)*.14); s.edge(q)
+        for k in range(3):
+            y=5+k*5; s.flat(s.rect(6,y,12,4),(52,60,92)); s.flat(s.rect(7,y+1,2,2),(132,240,168) if k!=1 else (255,214,110)); s.flat(s.rect(11,y+1,6,1),(128,140,178))
+    elif n=='stamp':
+        d=np.hypot(s.X-11.5,s.Y-11.5); q=d<=9.6; s.put(q,'red',4.2-(s.X+s.Y-23)*.07); s.edge(q)
+        s.flat((d<=7.6)&(d>6.2),(255,236,214))
+        st=s.poly([(11.5,6),(13,10),(17,10),(14,13),(15.5,17),(11.5,14.5),(7.5,17),(9,13),(6,10),(10,10)]); s.flat(st,(255,236,214))
     elif n=='coin':
         q=s.ell(11.5,11.5,9,9); s.put(q,'gold',4.8-(s.X-11)*.13-(s.Y-11)*.13); i=s.ell(11.5,11.5,6.6,6.6); s.put(i,'gold',3.6-(s.X-11)*.12-(s.Y-11)*.12); s.edge(q)
         l=s.poly([(8,15),(8,10),(12,7),(16,7),(16,11),(13,15)]); s.put(l,'gold',5.6); s.flat(s.line([(8,16),(15,8)],1),R['gold'][1])
@@ -372,7 +390,7 @@ def icon(n):
     elif n=='check':
         q=s.line([(5,12),(10,17),(19,6)],4); s.put(q,'gold',5); s.edge(q)
     return s
-ICONS=['chp','wbd','fbd','pkg','fin','blade','bondw','bondf','mold','gift','bin','tsw','gdw','heat','needle','fuse','sd','cup','mtl','target','drop','disc','ip','anl','dfc','dfp','dfa','beam','rtp','layer','etd','etw','circ','plasma','ash','resist','latent','pat','prdrop','mask','clean','oxd','oxw','bridge','o2','steam','quartz','poly','ingot','wafer','coin','leaf','boat','box','hammer','gear','book','heart','lock','check']
+ICONS=['chp','wbd','fbd','pkg','fin','blade','bondw','bondf','mold','gift','bin','tsw','gdw','heat','needle','fuse','sd','cup','mtl','target','drop','disc','ip','anl','dfc','dfp','dfa','beam','rtp','layer','etd','etw','circ','plasma','ash','resist','latent','pat','prdrop','mask','clean','oxd','oxw','bridge','o2','steam','quartz','poly','ingot','wafer','coin','leaf','boat','box','hammer','gear','book','heart','lock','check','car','phone','server','stamp']
 if __name__=='__main__':
     sh=Image.new("RGBA",(320,440),(112,178,74,255))
     for j,k in enumerate(K):

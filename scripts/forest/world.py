@@ -163,15 +163,33 @@ for i,(a,b,c,r,f) in enumerate([(1,10,7,'leaf',None),(2,12,8,'leaf','pink'),(3,9
 add('rock0',rock(1,10,7)); add('rock1',rock(2,7,5)); add('wrock0',rock(4,13,9)); add('wrock1',rock(5,8,6)); add('wrock2',rock(8,16,11,'rock')); add('stump',stump()); add('fern',fern())
 def addb(n,o,ax,ay):
     c=o.crop(); SP[n]=(c,ax-c.ox,ay-c.oy); return c
-for t_ in (1,2,3):
-    addb(f'quarry{t_}',bld.quarry(t_),75,108); addb(f'refinery{t_}',bld.refinery(t_),68,126); o=bld.tower(t_); c=addb(f'tower{t_}',o,60,154); 
-    addb(f'workshop{t_}',bld.workshop(t_),64,115); addb(f'warehouse{t_}',bld.warehouse(t_),54,90)
-fo=bld.tower(1).front; addb('towerfront',fo,60,154)
-for t_ in (1,2,3): addb(f'wash{t_}',bld.wash(t_),66,115); addb(f'furnace{t_}',bld.furnace(t_),74,159)
-import bld2
-for t_ in (1,2,3):
-    addb(f'scan{t_}',bld.scan(t_),62,171)
-    for n_,f_ in bld2.ALL.items(): o=f_(t_); addb(f'{n_}{t_}',o,o.ax,o.ay)
+import bld2, stages, stagekit
+# 2단계(Lv4~6)는 기본 그림, 1·3·4단계는 stages
+addb('quarry2',bld.quarry(1),75,108); addb('refinery2',bld.refinery(1),68,126); addb('tower2',bld.tower(1),60,154)
+addb('workshop2',bld.workshop(1),64,115); addb('warehouse2',bld.warehouse(1),54,90); addb('towerfront',bld.tower(1).front,60,154)
+addb('wash2',bld.wash(1),66,115); addb('furnace2',bld.furnace(1),74,159); addb('scan2',bld.scan(1),62,171)
+for n_,f_ in bld2.ALL.items(): o=f_(1); addb(f'{n_}2',o,o.ax,o.ay)
+LIT1={}; FOOT={}
+# 가운데 작업 창의 불빛 (기준점 기준)
+CORE=dict(quarry=[[-11,-39,26],[12,-39,26]],tower=[[0,-46,46]],wash=[[42,-17,38]],furnace=[[0,-59,54],[0,-9,24]],scan=[[0,-61,64]],coat=[[10,-23,48]],dev=[[-10,-23,48]],
+  etch=[[0,-34,46]],ash=[[0,-26,38]],imp=[[74,-30,34],[-73,-26,30]],anneal=[[0,-22,36]],depo=[[0,-28,36]],seed=[[0,-28,38]],plate=[[0,-24,50]],cmp=[[16,-34,40]],
+  burn=[[0,-66,40],[0,-10,34]],probe=[[0,-44,60]],repair=[[0,-88,40]],saw=[[0,-28,38]],bond=[[0,-28,38]],mold=[[0,-28,38]],final=[[0,-28,38]])
+def lights(n,o,ax,ay):
+    """밤에 켜지는 창들을 묶어 빛 위치를 뽑음"""
+    from scipy import ndimage
+    lab,num=ndimage.label(ndimage.binary_dilation(o.g[...,3]>0,iterations=4))
+    out=list(CORE.get(n,[])); found=[]
+    for i in range(1,num+1):
+        ys,xs=np.where(lab==i)
+        if len(xs)>90: found.append((len(xs),int(xs.mean())-ax,int(ys.mean())-ay,int(np.clip(np.sqrt(len(xs))*1.3,14,40))))
+    for _,x,y,r in sorted(found,reverse=True):
+        if len(out)<8 and all(np.hypot(x-a,y-b)>18 for a,b,_r in out): out.append([x,y,r])
+    return out
+for n_ in stages.ALL:
+    for st_ in (1,3,4):
+        o=stages.make(n_,st_); name=f'{n_}{st_}'; c_=addb(name,o,stagekit.CX,stagekit.BASE)
+        LIT1[name]=lights(n_,o,stagekit.CX,stagekit.BASE)
+        xs=np.where((o.a[stagekit.BASE-8:stagekit.BASE+4,:,3]>0).any(0))[0]; FOOT[name]=[int(xs.min())-stagekit.CX,int(xs.max()-xs.min())]
 addb('pond',bld.pond(),27,20)
 for k_ in range(6): SP[f'hw{k_}']=(bld.hwheel(k_),21,22); SP[f'hh{k_}']=(bld.hhub(k_),21,22)
 addb('pole',bld.pole(),10,46); addb('oht1',bld.oht(True),13,6); addb('oht0',bld.oht(False),13,6)
@@ -268,8 +286,52 @@ def bed(seed=3):
     return b.crop()
 land.sprites(add,SP)
 add('logs',logs()); add('bench',bench()); add('bed',bed())
+# 도장 기념탑(고객사 특별 주문)과 조수 병아리
+def monument(st):
+    m=S(72,80); cx=36; K=stagekit
+    def box(x,y,w,h,ramp,t): q=m.rect(x,y,w,h); m.put(q,ramp,np.where(m.Y==y,t+1.2,t)-(m.X-x)/max(w,1)*1.2); m.edge(q)
+    if st==1: box(cx-14,66,28,8,'stone',4); box(cx-10,54,20,12,'stone',4.4); base=54
+    elif st==2: box(cx-19,66,38,8,'stone',4); box(cx-14,58,28,8,'stone',4.4); box(cx-10,44,20,14,'cream',4.4); K.trim(m,cx-12,42,24,h=4); base=42
+    else:
+        q=m.ell(cx-.5,68,28,9); m.put(q,'stone',4.6-(m.X-4)/40); m.edge(q)
+        w=m.ell(cx-.5,66,23,6); m.put(w,'blue',np.where((m.X+m.Y*3)%9<2,5.6,3.8)); m.edge(w,R['stone'][1])
+        box(cx-9,48,18,18,'stone',4.6); K.trim(m,cx-12,46,24,h=4)
+        for x in (cx-18,cx+17):
+            for k,(dx,dy) in enumerate(((0,0),(0,-3),(1,-5),(1 if x>cx else -1,-7),(-1,-2))):
+                m.flat(m.rect(x+dx,60+dy,2,2),R['glass'][6])
+        base=46
+    if st==1:
+        d=np.hypot(m.X-cx+.5,m.Y-(base-11)); q=d<=11; m.put(q,'gold',5-(m.X-cx+m.Y-base+11)*.12,glow=False); m.edge(q)
+        m.put((d<=7.6)&(d>6.2),'gold',2.6); K.star(m,cx,base-11,6)
+    else:
+        r=13 if st==2 else 14; y=base-r-3
+        box(cx-3,y+r-2,6,base-(y+r-2),'gold',4)
+        chip=m.rect(cx-r+2,y-r+2,2*r-4,2*r-4)
+        for k in range(4):
+            a=cx-r+5+k*((2*r-11)//3)
+            for pin in (m.rect(a,y-r-1,2,3),m.rect(a,y+r-2,2,3),m.rect(cx-r-1,y-r+5+k*((2*r-11)//3),3,2),m.rect(cx+r-2,y-r+5+k*((2*r-11)//3),3,2)): m.put(pin,'steel',5); m.edge(pin)
+        m.put(chip,'gold',4.6-(m.X-cx+m.Y-y)*.08); m.edge(chip)
+        core=m.rect(cx-r+6,y-r+6,2*r-12,2*r-12); m.put(core,'slate',2.6-(m.X-cx+m.Y-y)*.05); m.edge(core); K.star(m,cx,y,7)
+    if st>=2:
+        for sx,c in ((-1,'red'),(1,'teal')):
+            x=cx+sx*(19 if st==2 else 25); p=m.rect(x,34,2,32 if st==2 else 30); m.put(p,'wood',3); m.edge(p)
+            f=m.poly([(x+(2 if sx>0 else 0),35),(x+(12 if sx>0 else -10),39),(x+(2 if sx>0 else 0),44)]); m.put(f,c,4.2); m.edge(f)
+    if st==3: K.star(m,cx,9,7); [K.spark(m,x,y) for x,y in ((14,20),(58,18),(10,46),(62,50))]
+    for i,x in enumerate(range(cx-(12,17,22)[st-1],cx+(13,18,23)[st-1],7)):
+        y=75 if st<3 else 77; q=m.ell(x,y-1,2.6,2.2); m.put(q,['red','pink','violet','gold'][i%4],4.4); m.edge(q); m.px(x,y-1,R['gold'][6])
+    return m
+def chick(f):
+    k=S(18,18); b=k.ell(8.5,11,5.6,4.8); k.put(b,'amber',5.2-(k.X-5)*.18-(k.Y-9)*.2)
+    h=k.ell(9.5,7-f,4.6,4.4); k.put(h,'amber',5.6-(k.X-7)*.16-(k.Y-5+f)*.18); k.edge(b|h)
+    hat=k.ell(9.5,4.6-f,4.4,3)&(k.Y<5-f); k.put(hat,'teal',4.6); k.edge(hat); brim=k.rect(5,5-f,10,1); k.flat(brim,R['teal'][2])
+    k.flat(k.rect(9,7-f,1,2),OUT); k.flat(k.rect(12,7-f,1,2),OUT)
+    k.flat(k.rect(13,9-f,3,2),R['fire'][2]); k.flat(k.rect(6,11,3,2),R['amber'][2])
+    for x in ((6,10) if f==0 else (7,11)): k.flat(k.rect(x,15,1,2),R['fire'][1]); k.flat(k.rect(x,17,2,1),R['fire'][1])
+    return k
+for i in (1,2,3): add('mon%d'%i,monument(i),36,76)
+for f in (0,1): add('chick%d'%f,chick(f),8,17)
 # ---------- 아틀라스 ----------
-def pack(items,Wt=1024):
+def pack(items,Wt=2048):
     items=sorted(items,key=lambda k:-k[1].h); x=y=rh=0; pos={}
     for n,o in items:
         if x+o.w+1>Wt: x=0;y+=rh+1;rh=0
@@ -285,5 +347,5 @@ for n,v in []:
 im,pos=pack(items); im.save('atlas.png'); s.img().save('base.png')
 sizes={n:o for n,o in items}
 J={n:[*pos[n],sizes[n].w,sizes[n].h,*( (SP[n][1],SP[n][2]) if n in SP else (SP[n[:-2]][1],SP[n[:-2]][2]))] for n,_ in items}
-json.dump(dict(W=W,H=H,sp=J,trees=[[round(x),round(y),k] for x,y,k in TR],bush=[[round(x),round(y),k] for x,y,k in BU],wrock=WR,signs=SIGNS,lily=LY,deco=DECO,riv=[[round(float(a[0]),1),round(float(a[1]),1),round(float(b),1)] for a,b in zip(C[::3],Wd[::3])]),open('world.json','w'),separators=(',',':'),default=int)
+json.dump(dict(W=W,H=H,sp=J,lit=LIT1,foot=FOOT,trees=[[round(x),round(y),k] for x,y,k in TR],bush=[[round(x),round(y),k] for x,y,k in BU],wrock=WR,signs=SIGNS,lily=LY,deco=DECO,riv=[[round(float(a[0]),1),round(float(a[1]),1),round(float(b),1)] for a,b in zip(C[::3],Wd[::3])]),open('world.json','w'),separators=(',',':'),default=int)
 print(len(TR),len(BU),im.size)
