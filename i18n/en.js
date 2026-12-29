@@ -10104,5 +10104,6 @@ Object.assign(window.I18N_EN, {
   "기초 이론 중심": "Mostly basics",
   "소자 중심": "Mostly devices",
   "8대 공정 중심": "Mostly processes",
-  "차세대 중심": "Mostly next-gen"
+  "차세대 중심": "Mostly next-gen",
+  "학습량": "Amount"
 });
