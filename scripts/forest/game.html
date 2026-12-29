@@ -88,6 +88,11 @@ b,em,small,i,h2{font-weight:400;font-style:normal}
 #strip{height:9u;border:1u solid #2b1a24;margin-top:2u;position:relative}#strip i{position:absolute;top:-3u;width:4u;height:13u;margin-left:-2u;background:#fff;border:1u solid #2b1a24}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 84u);transform:translate(-50%,-8u);opacity:0;transition:.25s;z-index:6;pointer-events:none;height:auto;min-height:32u;padding:0 8u 1u 3u}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+#zlock{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:1;pointer-events:none;height:auto;min-height:30u;padding:0 8u 1u 3u;white-space:nowrap;display:none}
+#zone{position:fixed;left:50%;top:26%;transform:translate(-50%,10u) scale(.86);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.3,1.7,.5,1);z-index:6;pointer-events:none;height:auto;display:block;text-align:center;white-space:nowrap;padding:4u 18u 6u}
+#zone.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#zone small{display:block;font-size:.82em;color:#f8cc5c}
+#zone b{display:block;font-size:1.5em;font-weight:400;margin:2u 0}
 #title{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 9vh) 0 calc(env(safe-area-inset-bottom) + 9vh);transition:opacity .5s;background:linear-gradient(180deg,rgba(24,44,52,.42),rgba(24,44,52,0) 45%,rgba(24,44,52,0) 60%,rgba(24,44,52,.5))}
 #title.off{opacity:0;pointer-events:none}
 #logo{display:block;max-width:96vw}
@@ -106,6 +111,8 @@ b,em,small,i,h2{font-weight:400;font-style:normal}
 <div id="veil"></div>
 <section id="sheet" role="dialog"><div id="face"></div><div id="in"></div><div id="plate"></div><button id="x" data-a="shut" aria-label="닫기"></button></section>
 <div class="chip" id="toast"></div>
+<div class="chip" id="zlock"></div>
+<div class="chip" id="zone"></div>
 <div id="title"><img id="logo" alt="숲속의 반도체공장"><div><button class="b" id="go">시작</button><a href="https://semicarve.com" target="_blank" rel="noopener" id="brand">반도체새김</a></div></div>
 <script>
 'use strict';
@@ -244,6 +251,13 @@ const inI=k=>{const a=B[k].in[0];return Array.isArray(a)?a.reduce((p,q)=>G.inv[q
 const outOf=k=>MODES[k]?G.b[k].mode:B[k].out,inN=k=>{const n=B[k].in[1];return n.length?n[tier(G.b[k].lv)]:n;};
 const avail=k=>{const i=ORDER.indexOf(k);return!i||!!(k==='wash'?G.br.lv:G.b[ORDER[i-1]].lv);};
 let dead=false;
+/* ---------- 아직 못 연 구역은 구름으로 덮음 ---------- */
+/* 구역마다 첫 건물과 윗 경계. 첫 건물을 지을 수 있게 되면 열림 */
+const GATE=['quarry','wash','coat','etch','imp','seed','burn','saw'],ZY=[0,636,895,1200,1578,1975,2336,2812];
+const WAIT=['','다리 정비 후','산화로 완공 후','현상소 완공 후','애싱소 완공 후','증착소 완공 후','연마소 완공 후','리페어 공방 완공 후'];
+const zones=()=>{let n=1;while(n<8&&(avail(GATE[n])||G.b[GATE[n]].lv))n++;return n;};
+const fogY=()=>{const n=zones();return n<8?ZY[n]:1e9;};
+let rev=null;
 /* ---------- 계정 연동(semicarve.com 에서만)과 운영자 기능 ----------
    사이트의 구글 로그인과 계정 문서(users/{uid})를 그대로 씀. 운영자인지는 서버가 정함 */
 const FB='https://www.gstatic.com/firebasejs/10.12.2/',API='https://semicbt-api.semicarve.workers.dev',SKEY='semicarve-forest-sync';
@@ -895,6 +909,83 @@ function drawRail(R,t){
 let shade=[];
 function initShade(){for(let i=0;i<3;i++){const w=150+i*40,h=80+i*16,a=mk(w,h),g=a.getContext('2d');g.fillStyle='#1c3050';for(let j=0;j<9;j++){const x=w*(.2+.6*vn(j*3.3,i*7)),y=h*(.35+.3*vn(j*5.1,i*3+9)),r=h*(.2+.14*vn(j*2.2,i));for(let yy=-r;yy<r;yy++){const q=Math.sqrt(r*r-yy*yy)*1.7;g.fillRect(Math.round(x-q),Math.round(y+yy),Math.round(q*2),1);}}shade.push(a);}}
 const bubbles=[];
+/* 구름: 둥근 덩어리를 뒤에서 앞으로 쌓아 도트 뭉게구름을 그리고, 줄지어 겹쳐 구름바다를 만듦 */
+const CA=.8,CBASE=[210,223,247],TONE=[[166,182,230],[188,204,240],[216,229,250],[241,247,255],[255,255,255]],BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const hsh=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v);};
+let CLOUD=null;
+/* bl: [x,y,r] 덩어리, fadeAt부터 아래는 바탕색으로 녹아듦 */
+function puffImg(w,h,bl,fadeAt){
+  const a=mk(w,h),g=a.getContext('2d'),d=g.createImageData(w,h),p=d.data;
+  bl.sort((m,n)=>m[1]-n[1]);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=-9,rim=0;
+    for(const[bx,by,r]of bl){const nx=(x+.5-bx)/r,ny=(y+.5-by)/r,d2=nx*nx+ny*ny;if(d2>=1)continue;v=.56-nx*.3-ny*.62+Math.sqrt(1-d2)*.28;rim=(1-Math.sqrt(d2))*r;}
+    if(v===-9)continue;
+    const k=clamp(Math.floor(v*4.1+(BAYER[(y&3)*4+(x&3)]/16-.5)*.55),0,4),f=clamp((y-fadeAt)/12,0,1),al=clamp((fadeAt+20-y)/10,0,1);
+    if(al<=0)continue;const i=(y*w+x)*4;
+    for(let j=0;j<3;j++)p[i+j]=Math.round(TONE[k][j]*(1-f)+CBASE[j]*f);
+    p[i+3]=Math.round(al*(rim<1&&y<fadeAt?215:255));}
+  g.putImageData(d,0,0);return a;
+}
+function mkClouds(){
+  /* 큰 구름 다섯 가지와 작은 구름 세 가지 */
+  const big=[0,1,2,3,4].map(n=>{const j=(i,m)=>(hsh(n*13+i,m)-.5);
+    return puffImg(120,72,[[20,46,13],[36,36,17],[60,28,22],[84,35,18],[101,46,13],[48,45,18],[73,44,19]].map(([x,y,r],i)=>[x+j(i,1)*9,y+j(i,2)*8,r+j(i,3)*7]),40);});
+  const small=[0,1,2].map(n=>puffImg(56,34,[[14,22,8],[25,16,11],[39,20,9],[30,23,10]].map(([x,y,r],i)=>[x+hsh(n,i)*5-2,y+hsh(i,n+9)*3,r+hsh(n+5,i)*3-1]),17));
+  /* 걷힐 때 쓰는 부드러운 지우개 */
+  const soft=mk(96,96),s=soft.getContext('2d'),gr=s.createRadialGradient(48,48,6,48,48,48);gr.addColorStop(0,'#000');gr.addColorStop(.6,'rgba(0,0,0,.9)');gr.addColorStop(1,'rgba(0,0,0,0)');s.fillStyle=gr;s.fillRect(0,0,96,96);
+  const lay=mk(8,8);return{big,small,soft,lay,g:lay.getContext('2d')};
+}
+/* 연출 중인 줄이 얼마나 걷혔는지(0~1). 위쪽부터 차례로 */
+const open01=y=>clamp((rev.t-.9-(Math.max(y,rev.from)-rev.from)/(rev.to-rev.from)*.7)/1.5,0,1);
+function fog(t){
+  const Y=fogY(),x0=Math.floor(cam.x),y0=Math.floor(cam.y),w=vw+2,h=vh+2,near=y=>y-40<y0+h;
+  if(!near(Y)&&!(rev&&near(rev.from)))return;
+  if(!CLOUD)CLOUD=mkClouds();const C=CLOUD,g=C.g,lay=C.lay;
+  if(lay.width!==w||lay.height!==h){lay.width=w;lay.height=h;}
+  g.imageSmoothingEnabled=false;g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,w,h);
+  const W=vw+160;
+  /* top부터 bot까지의 구름바다. 줄마다 천천히 다른 속도로 흐름 */
+  const region=(top,bot)=>{if(!near(top))return;
+    const fy=top+20-y0,fh=Math.min(h,(bot<1e8?bot-24:bot)-y0)-fy;
+    if(fh>0){g.fillStyle='rgb('+CBASE+')';g.fillRect(0,fy,w,fh);}
+    for(let k=Math.max(0,Math.floor((y0-72-top)/25));;k++){const ry=top-22+k*25;if(ry>y0+h||ry>bot-52)break;
+      const move=CALM?0:t*(k%2?2.4:-1.8),step=66,first=Math.floor((x0-120-move)/step);
+      for(let i=first;i*step+move<x0+w+20;i++){const r=hsh(i,k),px=Math.round(i*step+(k%2)*33+r*22-30+move-x0),py=Math.round(ry+hsh(k,i)*10-5+(CALM?0:Math.sin(t*.6+i*1.7+k)*1.5)-y0);
+        g.drawImage(C.big[Math.floor(hsh(i+31,k)*5)],px,py);}}
+    /* 경계 위를 떠다니는 작은 구름 */
+    for(let i=0;i<4;i++){const px=Math.round((((i*83+hsh(i,11)*50+(CALM?0:t*(i%2?4:-3))-x0)%W)+W)%W)-60,py=Math.round(top-36-hsh(i,12)*22+(CALM?0:Math.sin(t*.7+i*2)*2)-y0);
+      g.globalAlpha=.75;g.drawImage(C.small[i%3],px,py);g.globalAlpha=1;}};
+  if(rev){region(rev.from,rev.to+(rev.to>=Y?40:0));
+    /* 덩어리마다 구멍이 번지며 흩어짐 */
+    g.globalCompositeOperation='destination-out';
+    for(let y=rev.from-30,r=0;y<Math.min(rev.to+20,y0+h+40);y+=30,r++){if(y<y0-60)continue;const p=open01(y);if(p<=0)continue;
+      for(let i=-1;i*44<w+44;i++){const R=Math.round(p*(44+hsh(r,i)*30));if(R>2)g.drawImage(C.soft,Math.round(i*44+hsh(i,r)*30+(r%2)*22)-R,Math.round(y+hsh(r+5,i)*20-y0)-R,R*2,R*2);}
+      g.globalAlpha=p*p*p;g.fillRect(0,y-y0,w,30);g.globalAlpha=1;}
+    g.globalCompositeOperation='source-over';}
+  if(Y<1e8)region(Y,1e9);
+  c.globalAlpha=CA;c.drawImage(lay,x0,y0);c.globalAlpha=1;
+  if(!rev)return;
+  /* 옆으로 밀려나는 작은 구름과 반짝임 */
+  for(let i=0;i<10;i++){const by=rev.from+hsh(i,21)*Math.min(rev.to-rev.from,vh*.8),p=open01(by);if(p<=0||p>=1)continue;
+    const dir=i%2?1:-1,px=x0+vw/2-28+dir*(8+hsh(i,22)*30+p*p*(vw*.7));c.globalAlpha=CA*(1-p);c.drawImage(C.small[i%3],Math.round(px),Math.round(by-14-p*8));}
+  if(rev.t>1)for(let i=0;i<40;i++){const k=(rev.t-1-hsh(i,3)*1.8)/.7;if(k<0||k>1)continue;const x=Math.round(cam.x+hsh(i,1)*vw),y=Math.round(rev.from+hsh(i,2)*Math.min(rev.to-rev.from,vh*.8)),s=Math.round(1+Math.sin(k*Math.PI)*2);
+    c.globalAlpha=Math.sin(k*Math.PI);c.fillStyle='#f8cc5c';c.fillRect(x-s,y,s*2+1,1);c.fillRect(x,y-s,1,s*2+1);c.fillStyle='#fffbe0';c.fillRect(x,y,1,1);}
+  c.globalAlpha=1;
+}
+/* 구역 a부터 b 앞까지 구름이 걷힘 */
+function reveal(a,b){rev={from:ZY[a],to:b<8?ZY[b]:H,t:0,i:b-1,on:0};look(240,ZY[b-1]+DH/S*.22);}
+const zoneText=n=>T('{0} · {1} 개방',T(CH[n][0]),T(WAIT[n]));
+function zoneStep(dt){
+  const n=zones(),lab=$('zlock'),ban=$('zone');
+  if(G.zone===undefined||n<G.zone)G.zone=n;
+  if(n>G.zone&&started&&!cur&&!rev){reveal(G.zone,n);G.zone=n;save();}
+  if(rev){rev.t+=dt;
+    if(rev.t>1&&!rev.on){rev.on=1;ban.innerHTML=`<small></small><b></b><span></span>`;ban.children[0].textContent=T('새 구역 개방');ban.children[1].textContent=T(CH[rev.i][0]);ban.children[2].textContent=T(CH[rev.i][1]);ban.classList.add('on');sfx('up');buzz(20);}
+    if(rev.t>4.2){rev=null;ban.classList.remove('on');}}
+  const top=n<8?(ZY[n]+44-cam.y)*S/dpr:-1;
+  if(started&&!rev&&n<8&&top>110&&top<innerHeight-120){if(lab.dataset.n!=n){lab.dataset.n=n;lab.innerHTML=ic('lock','s')+'<span></span>';lab.lastChild.textContent=zoneText(n);}lab.style.display='flex';lab.style.top=Math.round(top)+'px';}
+  else lab.style.display='none';
+}
 function draw(t,dt){
   const ix=Math.floor(cam.x),iy=Math.floor(cam.y);cv.style.transform=`translate(${-(Math.round((cam.x-ix)*S))/dpr}px,${-(Math.round((cam.y-iy)*S))/dpr}px)`;
   c.setTransform(1,0,0,1,-ix,-iy);c.imageSmoothingEnabled=false;water(t);
@@ -928,15 +1019,16 @@ function draw(t,dt){
   const p=phase(),col=skyCol(p),dark=1-(col[0]+col[1]+col[2])/765,nt=clamp((dark-.2)/.27,0,1);
   if(!CALM&&nt<.9){c.globalAlpha=.13*(1-nt);for(let i=0;i<3;i++){const a=shade[i];c.drawImage(a,Math.round(((i*230+t*5)%(W+260))-220),120+i*230);}c.globalAlpha=1;}
   parts(dt,t,nt);
+  fog(t);const fy=fogY();
   if(dark>.012){
     lx.setTransform(1,0,0,1,-ix,-iy);lx.globalCompositeOperation='source-over';lx.globalAlpha=1;lx.fillStyle=`rgb(${col.map(v=>v|0)})`;lx.fillRect(ix,iy,vw,vh);
-    if(nt>0){lx.globalCompositeOperation='lighter';const L=(x,y,r,a=1)=>{if(!vis(x,y+r,r,r*2))return;lx.globalAlpha=clamp(nt*a*(.92+.08*Math.sin(t*3+x)),0,1);lx.drawImage(rad,Math.round(x-r),Math.round(y-r),r*2,r*2);};
+    if(nt>0){lx.globalCompositeOperation='lighter';const L=(x,y,r,a=1)=>{if(y>fy+20||!vis(x,y+r,r,r*2))return;lx.globalAlpha=clamp(nt*a*(.92+.08*Math.sin(t*3+x)),0,1);lx.drawImage(rad,Math.round(x-r),Math.round(y-r),r*2,r*2);};
       for(const k of[...ORDER,'warehouse']){const D=k==='warehouse'?WH:B[k],n=k==='warehouse'?'warehouse'+stage(G.wh.lv):bspr(k);if(n==='lot'||n==='site')continue;if(WD.lit[n]){for(const[a,b,r]of WD.lit[n])L(D.x+a,D.y+b,r*1.8,1);continue;}const ax={wash:[66,115],furnace:[74,159],quarry:[75,108],refinery:[68,126],tower:[60,154],workshop:[64,115],warehouse:[54,90]}[k]||[0,0];for(const[a,b,r]of LIT[k])L(D.x-ax[0]+a,D.y-ax[1]+b,r*1.8,1);}
       for(const s of STA)if(s[3]===3)L(s[0]+(s[2]==='lampR'?6:0),s[1]-28,72,1);L(boat.x+33,by-38,34,.9);L(236,344,52,.45);L(66,3240,90,1);L(SHIP[0]-40,SHIP[1]-44,56,.9);if(G.delx)L(232,2960,60,.8);if(monLv())L(MON.x,MON.y-30,44,.6);for(const a of A)L(a.x,a.y-12,20,.35);}
     lx.globalAlpha=1;c.globalCompositeOperation='multiply';c.drawImage(lc,ix,iy);
-    if(nt>.1){c.globalCompositeOperation='lighter';for(const s of STA)if(s[3]===3&&vis(s[0],s[1],30,50)){c.globalAlpha=nt*.5;c.drawImage(rad,s[0]-15+(s[2]==='lampR'?5:0),s[1]-43,30,30);}c.globalAlpha=1;}c.globalCompositeOperation='source-over';
+    if(nt>.1){c.globalCompositeOperation='lighter';for(const s of STA)if(s[3]===3&&s[1]<fy&&vis(s[0],s[1],30,50)){c.globalAlpha=nt*.5;c.drawImage(rad,s[0]-15+(s[2]==='lampR'?5:0),s[1]-43,30,30);}c.globalAlpha=1;}c.globalCompositeOperation='source-over';
   }
-  if(nt>.2){for(let i=0;i<34;i++){const x=(i*97+Math.sin(t*.35+i*1.7)*16)%W,y=170+(i*151)%660+Math.sin(t*.5+i)*10,a=Math.sin(t*1.6+i*2.3);if(a>.1&&vis(x,y,4,4)){c.globalAlpha=nt*a;c.fillStyle='#e8ff9a';c.fillRect(Math.round(x),Math.round(y),1,1);c.globalAlpha=nt*a*.35;c.fillRect(Math.round(x)-1,Math.round(y),3,1);c.fillRect(Math.round(x),Math.round(y)-1,1,3);}}c.globalAlpha=1;}
+  if(nt>.2){for(let i=0;i<34;i++){const x=(i*97+Math.sin(t*.35+i*1.7)*16)%W,y=170+(i*151)%660+Math.sin(t*.5+i)*10,a=Math.sin(t*1.6+i*2.3);if(a>.1&&y<fy&&vis(x,y,4,4)){c.globalAlpha=nt*a;c.fillStyle='#e8ff9a';c.fillRect(Math.round(x),Math.round(y),1,1);c.globalAlpha=nt*a*.35;c.fillRect(Math.round(x)-1,Math.round(y),3,1);c.fillRect(Math.round(x),Math.round(y)-1,1,3);}}c.globalAlpha=1;}
   marks(t);
 }
 /* 은행잎, 눈, 꽃잎, 협곡의 먼지 */
@@ -963,7 +1055,7 @@ function marks(t){
   const mmss=s=>{s=Math.max(0,Math.ceil(s));return s>=HOUR?(s/HOUR|0)+':'+String((s%HOUR)/60|0).padStart(2,'0'):(s/60|0)+':'+String(s%60).padStart(2,'0');};
   const bubble=(x,y,ic,n,dim)=>{const b=Math.round(Math.sin(t*2.6+x)*1.4);x=Math.round(x);y=Math.round(y+b);c.drawImage(bub,x-16,y-36);c.globalAlpha=dim?.55:1;spr('i_'+ic,x,y-21);c.globalAlpha=1;if(dim){c.fillStyle='#2c1e2e';c.fillRect(x+4,y-14,9,9);c.fillStyle='#7cb84a';c.fillRect(x+5,y-13,7,7);c.fillStyle='#fff';c.fillRect(x+8,y-12,1,5);c.fillRect(x+6,y-10,5,1);}else if(n>1)num(n,x+10,y-14);};
   const TOP={quarry:96,refinery:88,tower:150,workshop:98,wash:116,furnace:158,scan:178,};
-  ORDER.forEach((k,i)=>{const D=B[k],b=G.b[k];if(!vis(D.x,D.y+20,60,220))return;const top=D.y-(b.lv?(stage(b.lv)===2&&(TOP[k]||(k==='repair'&&176)))||SP[bspr(k)][5]+3:b.up?60:34);
+  const cover=rev&&rev.t<2.2?rev.from:fogY();ORDER.forEach((k,i)=>{const D=B[k],b=G.b[k];if(D.y>cover||!vis(D.x,D.y+20,60,220))return;const top=D.y-(b.lv?(stage(b.lv)===2&&(TOP[k]||(k==='repair'&&176)))||SP[bspr(k)][5]+3:b.up?60:34);
     if(b.up){const tot=(b.lv?UPT[b.lv]:D.build);bar(D.x,top-6,clamp(1-(b.up-now)/1000/tot,0,1),mmss((b.up-now)/1000));if(Math.random()<.03){spark(D.x+(Math.random()-.5)*50,D.y-14-Math.random()*30,4,['#ffe8b0','#c8b090']);if(vis(D.x,D.y,10,10))sfx('hammer');}if(!b.lv)return;}
     if(!b.lv){if(avail(k)){bubble(D.x,top+8,'hammer');place(D.x,top+8,()=>openB(k));}else spr('i_lock',D.x,D.y-14);return;}
     const y=top-(b.up?20:0);
@@ -1069,7 +1161,7 @@ function shut(){cur=null;sheet.classList.remove('on');$('veil').classList.remove
 function redraw(force){if(!cur)return;const[h,after]=cur();if(force||h!==sig){sig=h;const s=inn.scrollTop,m=/^<h2>([\s\S]*?)<\/h2>/.exec(h);$('plate').innerHTML=m[1];inn.innerHTML=h.slice(m[0].length);inn.scrollTop=s;}if(after)after();}
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,v]=b.dataset.a.split(':');ACT[a](v,b);});
 let sure=0;
-const ACT={shut,collect:k=>collect(k),load:k=>load(k),build:k=>build(k),mode:m=>setMode(m),align:()=>align(),endpoint:()=>endpoint(),shoot:()=>shoot(),dose:()=>dose(),stopcmp:()=>stopCmp(),clean:()=>cleanTip(),fuse:v=>fuse(v),cutline:()=>cutLine(),press:()=>press(),grade:v=>grade(+v),end:()=>openEnd(),deliver:v=>deliver(+v),tab:v=>{shipTab=+v;sfx('tap');redraw();},sp:v=>sendDay(+v),spw:()=>sendWeek(),skip:v=>{const i=G.ord.findIndex(o=>o.id===+v);if(i>=0){G.ord[i].at=Date.now()+30e3;sfx('tap');redraw();}},
+const ACT={shut,rev:v=>{const i=+v;shut();sfx('tap');if(i)reveal(i,i+1);else look(240,300);},collect:k=>collect(k),load:k=>load(k),build:k=>build(k),mode:m=>setMode(m),align:()=>align(),endpoint:()=>endpoint(),shoot:()=>shoot(),dose:()=>dose(),stopcmp:()=>stopCmp(),clean:()=>cleanTip(),fuse:v=>fuse(v),cutline:()=>cutLine(),press:()=>press(),grade:v=>grade(+v),end:()=>openEnd(),deliver:v=>deliver(+v),tab:v=>{shipTab=+v;sfx('tap');redraw();},sp:v=>sendDay(+v),spw:()=>sendWeek(),skip:v=>{const i=G.ord.findIndex(o=>o.id===+v);if(i>=0){G.ord[i].at=Date.now()+30e3;sfx('tap');redraw();}},
   auto:k=>{G.b[k].auto^=1;sfx('tap');redraw();},haul:k=>{G.b[k].haul^=1;sfx('tap');redraw();},sell:v=>{const[i,m]=v.split('*'),n=m==='a'?G.inv[i]:Math.min(+m,G.inv[i]);if(n){G.inv[i]-=n;gain(n*val(i));sfx('coin');redraw();}},
   set:k=>{G.set[k]^=1;audioSet();sfx('tap');redraw();},sky:v=>{G.set.sky=+v;sfx('tap');redraw();},claim:claim,go:k=>{shut();goTarget(k);},
   login:()=>login(),logout:()=>logout(),finish:()=>finish(),spd:v=>{G.set.spd=+v;sfx('tap');redraw();save();},
@@ -1378,8 +1470,8 @@ function clientHtml(){
 }
 function openShip(){open(()=>[`<h2>${ic('boat')}${T('납품')}</h2><div class="seg tabs">${['마을 주문','고객사 주문'].map((n,i)=>`<button class="${shipTab===i?'on':''}" data-a="tab:${i}">${T(n)}${i&&spReady()?' ●':''}</button>`).join('')}</div>`+(shipTab?clientHtml():villageHtml()),
   ()=>sheet.querySelectorAll('[data-t]').forEach(e=>e.textContent=tm((+e.dataset.t-Date.now())/1000))]);}
-function openBook(){open(()=>{const ON=[1,G.br.lv,G.b.furnace.lv,G.b.dev.lv,G.b.imp.lv,G.b.seed.lv,G.b.burn.lv,G.b.saw.lv],WAIT=['','다리 정비 후','산화로 완공 후','현상소 완공 후','애싱소 완공 후','증착소 완공 후','연마소 완공 후','리페어 공방 완공 후'];
-  return[`<h2>${ic('book')}${T('8대 공정')}</h2>`+CH.map((h,i)=>`<div class="card row ${ON[i]?'on':''}">${ic(ON[i]?['wafer','oxw','pat','circ','ip','mtl','gdw','fin'][i]:'lock')}<div class="g">${i+1}. ${T(h[0])}<br><span class="sub">${T(h[1])}</span></div><span class="sub">${ON[i]?T((i<7?ON[i+1]:G.delx)?'완료':'진행 중'):T(WAIT[i])}</span></div>`).join('')+(G.delx?`<div class="btns"><button class="b gold" data-a="end">${T('완주 기록')}</button></div>`:`<p class="sub" style="margin-top:8px">${T('앞 공정의 웨이퍼가 다음 공정의 재료가 됨. 마지막은 패키징과 출하')}</p>`)];});}
+function openBook(){open(()=>{const ON=[1,G.br.lv,G.b.furnace.lv,G.b.dev.lv,G.b.imp.lv,G.b.seed.lv,G.b.burn.lv,G.b.saw.lv];
+  return[`<h2>${ic('book')}${T('8대 공정')}</h2>`+CH.map((h,i)=>`<div class="card row ${ON[i]?'on':''}" ${ON[i]?`data-a="rev:${i}"`:''}>${ic(ON[i]?['wafer','oxw','pat','circ','ip','mtl','gdw','fin'][i]:'lock')}<div class="g">${i+1}. ${T(h[0])}<br><span class="sub">${T(h[1])}</span></div><span class="sub">${ON[i]?T((i<7?ON[i+1]:G.delx)?'완료':'진행 중'):T(WAIT[i])}</span></div>`).join('')+`<p class="sub" style="margin-top:8px">${T('열린 구역을 누르면 개방 연출 다시 보기')}</p>`+(G.delx?`<div class="btns"><button class="b gold" data-a="end">${T('완주 기록')}</button></div>`:`<p class="sub" style="margin-top:8px">${T('앞 공정의 웨이퍼가 다음 공정의 재료가 됨. 마지막은 패키징과 출하')}</p>`)];});}
 function openSet(){if(ON_SITE)acctSdk().catch(()=>{});open(()=>[`<h2>${ic('gear')}${T('설정')}</h2>
 <div class="card row"><div class="g">${T('음악')}</div><button class="tog ${G.set.mus?'on':''}" data-a="set:mus" aria-label="${T('음악')}"></button></div>
 <div class="card row"><div class="g">${T('효과음')}</div><button class="tog ${G.set.sfx?'on':''}" data-a="set:sfx" aria-label="${T('효과음')}"></button></div>
@@ -1465,6 +1557,7 @@ function solidAt(n,dx,dy){const s=SP[n];let m=masks[n];if(!m){const t=mk(s[2],s[
   for(const[a,b]of[[0,0],[-4,0],[4,0],[0,-4],[0,4]]){const px=Math.round(dx+s[4]+a),py=Math.round(dy+s[5]+b);if(px>=0&&py>=0&&px<s[2]&&py<s[3]&&m[(py*s[2]+px)*4+3]>40)return true;}return false;}
 function tap(x,y){
   for(const b of bubbles)if(Math.abs(x-b.x)<19&&y>b.y-40&&y<b.y+5)return b.f();
+  if(y>fogY()){sfx('no');return toast(zoneText(zones()),'lock');}
   let best=null,bd=17;for(const a of[...A,cat]){const d=Math.hypot(x-a.x,y-(a.y-12));if(d<bd){bd=d;best=a;}}if(best)return pet(best);
   const hit=(n,bx,by)=>{const s=SP[n];return x>bx-s[4]&&x<bx-s[4]+s[2]&&y>by-s[5]&&y<by-s[5]+s[3];};
   if(monLv()&&hit('mon'+monLv(),MON.x,MON.y)&&solidAt('mon'+monLv(),x-MON.x,y-MON.y)){shipTab=1;return openShip();}
@@ -1493,10 +1586,10 @@ function frame(ms){
   const real=Math.min(12*HOUR,(now-G.last)/1000);const extra=started?dt*(spd()-1):0;
   if(extra>0){for(const o of[G.br,G.wh,...ORDER.map(k=>G.b[k])])if(o.up)o.up-=extra*1000;for(const o of G.ord)if(o.at)o.at-=extra*1000;}
   if(real+extra>0){let r=Math.max(0,real)+extra;while(r>0){const d=Math.min(1,r);for(const k of ORDER)step(k,d,now-(r-d)*1000);r-=d;}G.last=now;}
-  if(G.br.up&&now>=G.br.up){G.br.up=0;G.br.lv=1;sfx('up');toast(T('다리 개통 · 레일 운행'),'bridge');for(const[x,y]of RAILS[0].pole)spark(x,y-30,9);spark(BR.x,BR.y,26);xp(15);look(300,620);trip('wash');redraw();save();}
+  if(G.br.up&&now>=G.br.up){G.br.up=0;G.br.lv=1;sfx('up');toast(T('다리 개통 · 레일 운행'),'bridge');for(const[x,y]of RAILS[0].pole)spark(x,y-30,9);spark(BR.x,BR.y,26);xp(15);trip('wash');redraw();save();}
   if(G.br.up&&Math.random()<dt*2){spark(BR.x+(Math.random()-.5)*36,BR.y+Math.random()*50,4,['#ffe8b0','#c8b090']);if(vis(BR.x,BR.y,30,60))sfx('hammer');}
   if(G.wh.up&&now>=G.wh.up){G.wh.up=0;G.wh.lv++;sfx('up');toast(T('창고 Lv {0}',G.wh.lv),'box');spark(WH.x,WH.y-40,24);xp(6);redraw();save();}
-  for(const a of A)walk(a,dt);catStep(dt,t);railStep(dt);boatStep(dt);birdStep(dt);
+  zoneStep(dt);for(const a of A)walk(a,dt);catStep(dt,t);railStep(dt);boatStep(dt);birdStep(dt);
   if(cam.tx!==null){const k=1-Math.exp(-dt*6);cam.x+=(cam.tx-cam.x)*k;cam.y+=(cam.ty-cam.y)*k;if(Math.abs(cam.tx-cam.x)+Math.abs(cam.ty-cam.y)<.3)cam.tx=null;bound();}
   else if(!ptr.size&&(Math.abs(cam.vx)>2||Math.abs(cam.vy)>2)){cam.x+=cam.vx*dt;cam.y+=cam.vy*dt;const k=Math.exp(-dt*5);cam.vx*=k;cam.vy*=k;bound();}
   if(!started&&!CALM){cam.y=clamp(170+Math.sin(t*.12)*70,0,H-DH/S);bound();}

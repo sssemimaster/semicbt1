@@ -2,10 +2,12 @@
   {
     "date": "2026-12-29",
     "ko": [
+      "‘숲속의 반도체공장’ 아직 못 연 구역의 구름 덮개와 구역 개방 연출 추가",
       "‘숲속의 반도체공장’ 건물을 가리던 레일·케이블카와 뒤에 숨던 증축 탑 정리",
       "‘숲속의 반도체공장’ 7·10레벨 건물의 가림·어긋난 배치 수정"
     ],
     "en": [
+      "Forest Chip Works: clouds over locked areas and an unlock scene when a new area opens",
       "Forest Chip Works: removed rails and cable cars crossing buildings, and half-hidden towers on level 7 and 10 buildings",
       "Forest Chip Works: fixed hidden parts and misplaced art on level 7 and 10 buildings"
     ]
