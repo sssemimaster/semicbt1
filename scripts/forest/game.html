@@ -136,6 +136,8 @@ const LANG=(()=>{
 const EN={{EN}};
 const T=(s,...a)=>{let r=LANG==='en'&&EN[s]!==undefined?EN[s]:s;a.forEach((v,i)=>r=r.split('{'+i+'}').join(v));return r;};
 const $=id=>document.getElementById(id),HOUR=3600,clamp=(v,a,b)=>v<a?a:v>b?b:v;
+/* 자리를 비운 동안의 계산(away)이 읽으므로 맨 앞에 둠 */
+const rnd=n=>{const v=Math.sin(n*12.9898+4.1414)*43758.5453;return v-Math.floor(v);};
 const ON_SITE=/(^|\.)semicarve\.com$/.test(location.hostname);
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(const k in UI)if(k!=='logo')document.documentElement.style.setProperty('--'+k,`url(${UI[k]})`);
@@ -1293,7 +1295,6 @@ function burnDraw(){
 }
 /* 웨이퍼 맵: 칩을 한 줄씩 오가며 검사. 도중에 탐침이 더러워지면 멀쩡한 칩까지 불량으로 찍힘 */
 const DIES=(()=>{const a=[];for(let j=0;j<8;j++){const row=[];for(let i=0;i<10;i++)if(Math.hypot((i-4.5)/5,(j-3.5)/4)<=1)row.push([i,j]);if(j%2)row.reverse();a.push(...row);}return a;})();
-const rnd=n=>{const v=Math.sin(n*12.9898+4.1414)*43758.5453;return v-Math.floor(v);};
 function dirtyAt(b){return .25+.3*rnd(b.jn+1);}
 function mapDraw(){
   const e=$('wmc');if(!e)return;const g=e.getContext('2d'),b=G.b.probe,R=(a,c2,w,h,q)=>{g.fillStyle=q;g.fillRect(a,c2,w,h);};

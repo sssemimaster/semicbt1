@@ -227,6 +227,35 @@ async def check(browser, base, lang, width, dark):
     return fails
 
 
+async def check_forest(browser, base):
+    """숲속의 반도체공장: 모든 건물을 돌리다가 3시간 뒤에 다시 들어와도 '시작'이 되는지 본다."""
+    ctx = await browser.new_context(viewport={"width": 390, "height": 760}, service_workers="block")
+    pg = await ctx.new_page()
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+
+    async def route(r):
+        if r.request.url.startswith((base, "data:", "blob:")):
+            await r.continue_()
+        else:
+            await r.abort()
+    await pg.route("**/*", route)
+    await ctx.add_init_script("""(()=>{const K='semicarve-forest-v1';if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');
+const b={};for(const k of 'quarry refinery tower workshop wash furnace coat scan dev etch ash imp anneal depo seed plate cmp burn probe repair saw bond mold final'.split(' '))b[k]={lv:3,q:5,out:0,auto:1,haul:1,t:0};
+localStorage.setItem(K,JSON.stringify({v:1,lv:20,coin:999,b,br:{lv:1,up:0},last:Date.now()-3*3600*1000,seen:1}));})()""")
+    await pg.goto(f"{base}/game/forest/")
+    await pg.wait_for_timeout(1500)
+    await pg.click("#go")
+    await pg.wait_for_timeout(500)
+    started = await pg.evaluate("document.getElementById('title').classList.contains('off')")
+    await ctx.close()
+    fails = [f"[숲속의 반도체공장] {e}" for e in errs]
+    if not started:
+        fails.append("[숲속의 반도체공장] 저장 기록이 있으면 시작되지 않음")
+    print("숲속의 반도체공장: 이어 하기 확인")
+    return fails
+
+
 async def main():
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory="."))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -236,6 +265,7 @@ async def main():
         b = await p.chromium.launch()
         for args in [("ko", 390, False), ("ko", 1280, True), ("en", 390, True)]:
             fails += await check(b, base, *args)
+        fails += await check_forest(b, base)
         await b.close()
     srv.shutdown()
     for f in fails:
