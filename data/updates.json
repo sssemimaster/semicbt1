@@ -2,10 +2,14 @@
   {
     "date": "2026-12-30",
     "ko": [
-      "미니게임 ‘먼지에 묻힌 팹’ 추가 (세정실·포토실·식각실 보스전, 계정 연동)"
+      "미니게임 ‘먼지에 묻힌 팹’ 추가 (세정실·포토실·식각실 보스전, 계정 연동)",
+      "‘숲속의 반도체공장’ 구역 테마별 운반 레일과 Lv1~5 증축(속도·2호차·자동 하역·자동 공급), 알람 조치 추가",
+      "‘숲속의 반도체공장’ 동물 친구들이 서로 응원을 주고받는 대화 추가 (설정에서 끄기 가능)"
     ],
     "en": [
-      "New mini game: Fab in the Dust (boss fights in the clean, photo and etch zones, with account sync)"
+      "New mini game: Fab in the Dust (boss fights in the clean, photo and etch zones, with account sync)",
+      "Forest Chip Works: themed transport rails in each area, upgrades to Lv 5 (speed, second car, auto unload and supply) and alarms to clear",
+      "Forest Chip Works: animal friends cheer each other on in little conversations (can be turned off in settings)"
     ]
   },
   {

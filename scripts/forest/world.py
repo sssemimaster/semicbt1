@@ -129,6 +129,8 @@ def dens(x,y):
 OLD=json.load(open('layout.json')); TR=[(x,y,k) for x,y,k in OLD['trees'] if y<land.Y0-4]; BU=[(x,y,k) for x,y,k in OLD['bush'] if y<land.Y0-4]
 RAILBOX=[(92,866,350,930),(280,1000,304,1064),(204,1070,230,1134),(270,1494,300,1560),(194,1866,222,1934)]
 T2,B2,LY,WR2,DECO=land.plant(random.Random(303),LD,RAILBOX); TR+=T2; BU+=B2
+# 2구역 천장 레일 아래는 빈터: 기둥과 나무가 엉키지 않게
+TR,BU=[[t for t in L if not(92<t[0]<352 and 846<t[1]<958)] for L in (TR,BU)]
 WR=[(150,600,'wrock0'),(166,607,'wrock1'),(318,590,'wrock0'),(402,280,'wrock1'),(60,612,'wrock1'),(424,214,'wrock1'),(372,186,'wrock0'),(424,176,'wrock2'),(376,168,'wrock1')]+WR2
 # 그림자 굽기
 def shadow(x,y,rx,ry,f=(.70,.74,.84)):
