@@ -41,6 +41,13 @@ s = s.replace(LINK, f"<style>{face}</style>").replace(
     "<title>먼지에 묻힌 팹 | 반도체새김</title>\n"
     '<meta name="description" content="먼지에 묻힌 반도체 공장을 구역별로 되살리는 도트 보스전 미니게임">\n'
     '<link rel="canonical" href="https://semicarve.com/game/dust/">\n'
+    '<meta property="og:type" content="website"><meta property="og:site_name" content="반도체 새김">\n'
+    '<meta property="og:url" content="https://semicarve.com/game/dust/">\n'
+    '<meta property="og:title" content="먼지에 묻힌 팹 | 반도체 새김">\n'
+    '<meta property="og:description" content="먼지에 묻힌 반도체 공장을 되살리는 도트 보스전">\n'
+    '<meta property="og:image" content="https://semicarve.com/game/thumbs/dust-share.jpg">\n'
+    '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+    '<meta name="twitter:card" content="summary_large_image">\n'
     '<link rel="icon" href="/favicon.ico">\n<meta name="theme-color" content="#0c0a10">',
 )
 s = s.replace("const h=window.claude&&window.claude.hot,", "const h=null,")
