@@ -1,0 +1,26 @@
+# 먼지에 묻힌 팹 참고 자료와 출처
+
+게임 `game/dust/index.html`(원본 `scripts/dust/game.html`)을 만들며 참고한 자료. 확인일 2026-12-29 ~ 2026-12-30. 문장은 직접 다시 씀.
+보스, 정화 웨이퍼, 근무 상황, 수율 수치, 이야기 속 메일·채팅·자기소개서는 모두 지어낸 내용이며 실제 인물·회사와 관계없음.
+구역의 방 구조, 조명 색, 감광액·플라즈마의 색, 보스의 약점은 놀이 요소이며 실제 설비와 다름.
+
+## 연출 참고
+
+| 무엇 | 사용한 내용 | 출처 |
+|---|---|---|
+| 타이탄 소울 설계 글 | 조용한 이동과 전투의 대비, 정해진 공격 방식, 체력 막대보다 약점이 드러나는 순간 | https://gamedeveloper.com/design/game-design-deep-dive-one-hit-kills-in-i-titan-souls-i- |
+| 타이탄 소울 보스 공략 | 보스가 스스로의 공격으로 약점을 드러내는 방식의 예 | https://www.gamerevolution.com/?p=67599 |
+
+그림, 소리, 보스 디자인, 이야기는 새로 만든 것이며 위 게임의 그림이나 소리는 쓰지 않음. 실제 플레이 영상은 보지 않음.
+
+## 설정에 쓴 사실
+
+| 장면 | 사용한 내용 | 출처 |
+|---|---|---|
+| 통합관제실 | 전력·용수·공조·가스 설비를 한곳에서 감시하는 시설 감시 제어(FMCS) | https://www.rockwellautomation.com/en-dk/industries/semiconductor.html |
+| 통합관제실 | 가스 누출 상시 감지 | https://www.honeywell.com/us/en/insights/articles/gas-detection-for-semiconductor-manufacturing-plants |
+| 제전봉 | 정전기로 달라붙는 입자를 이온으로 중화해 막는 바형 제전기 | https://www.keyence.com/products/static/applications/foreign-particle-adhesion.jsp · https://www.terrauniversal.com/blog/grounding-isnt-enough-static-control |
+| 포토실 | 노란 조명, 노광·현상 순서, 스핀 코팅, 빛을 받아 성질이 바뀌는 감광액 | `docs/forest-fab-sources.md`의 도포소·노란 조명·노광탑 항목 |
+| 식각실 | 고주파 13.56 MHz, 가스 분사판(샤워헤드)과 전극 사이의 플라즈마 | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9484190 · https://patents.google.com/patent/US4579618 |
+
+특허는 검색 결과의 발췌로 확인함. 감광액이 빛을 받아 단단해지는 것은 네거티브 감광액의 성질이며, 게임에서는 굳는 모습을 과장함.
