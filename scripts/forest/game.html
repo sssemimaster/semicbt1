@@ -555,7 +555,7 @@ let bub;
 function initBubble(){bub=mk(32,36);const g=bub.getContext('2d');const f=(col,o)=>{g.fillStyle=col;g.fillRect(4-o,1-o+1,24+o*2,28+o*2-1);g.fillRect(2-o,4-o,28+o*2,22+o*2);g.fillRect(3-o,3-o,26+o*2,24+o*2);};f('#2c1e2e',1);f('#fffaf0',0);g.fillStyle='#e8d8c0';g.fillRect(4,27,24,2);g.fillStyle='#2c1e2e';for(let i=0;i<6;i++)g.fillRect(11+i,30+i-1,10-i*2,1);g.fillStyle='#fffaf0';for(let i=0;i<4;i++)g.fillRect(13+i,28+i,6-i*2,1);}
 
 /* ---------- 직원 ---------- */
-const N={Q:[96,224],QP:[180,247],J1:[236,250],R:[296,260],PT:[236,298],PL:[182,350],PR:[290,350],PB:[236,396],M:[170,394],TW:[104,396],J2:[247,440],WS:[324,472],J3:[250,484],JB:[192,508],WH:[122,522],D:[182,542],BR:[254,520],BS:[256,640],S1:[256,722],WA:[362,730],S2:[248,756],FU:[124,797],P1:[238,876],P2:[198,1004],CO:[108,1016],P3:[214,1062],P4:[250,1122],HL:[330,1140],SC:[333,1082],P5:[257,1186],DV:[130,1196],C1:[258,1234],C2:[258,1344],EC:[120,1354],C3:[256,1402],C4:[256,1478],C5:[266,1574],AS:[352,1582],D1:[258,1662],D2:[248,1716],IM:[130,1732],D3:[244,1756],D4:[300,1784],AN:[370,1788],D5:[240,1922],DE:[150,1932],L1:[241,1968],L2:[241,2040],L3:[241,2130],LS:[178,2131],MS:[112,2148],L4:[241,2160],MP:[352,2176],L5:[241,2300],L6:[240,2324],MC:[150,2334],T1:[248,2380],T2:[240,2440],T3:[229,2514],EB:[122,2522],T4:[241,2588],T5:[300,2624],EP:[366,2624],T6:[264,2642],T7:[290,2676],T8:[250,2734],K1:[350,2714],K2:[410,2713],K3:[436,2770],K4:[430,2850],K5:[422,3000],KS:[332,3006],K6:[240,3022],KB:[120,3026],K7:[236,3120],K8:[236,3194],KM:[140,3190],KF:[352,3196],K9:[275,3236],KP:[275,3326],ER:[132,2762],ST:[234,190],UP:[233,66]};
+const N={Q:[96,224],QP:[180,247],J1:[236,250],R:[296,260],PT:[236,298],PL:[182,350],PR:[290,350],PB:[236,396],M:[170,394],TW:[104,396],J2:[247,440],WS:[324,472],J3:[250,484],JB:[192,508],WH:[122,522],D:[182,542],BR:[254,520],BS:[256,640],S1:[256,722],WA:[362,730],S2:[248,756],FU:[124,797],P1:[238,876],P2:[198,1004],CO:[108,1016],P3:[214,1062],P4:[250,1122],HL:[330,1140],SC:[333,1082],P5:[257,1186],DV:[130,1196],C1:[258,1234],C2:[258,1344],EC:[120,1354],C3:[256,1402],C4:[256,1478],C5:[266,1574],AS:[352,1582],D1:[258,1662],D2:[248,1716],IM:[130,1732],D3:[244,1756],D4:[300,1784],AN:[370,1788],D5:[240,1922],DE:[150,1932],L1:[241,1968],L2:[241,2040],L3:[241,2130],LS:[178,2131],MS:[112,2148],L4:[241,2160],MP:[352,2176],L5:[241,2300],L6:[240,2324],MC:[150,2334],T1:[250,2380],T2:[250,2440],T3:[248,2514],EB:[122,2522],T4:[250,2590],T5:[300,2624],EP:[366,2624],T6:[250,2640],T7:[262,2680],T8:[248,2730],K1:[350,2714],K2:[410,2713],K3:[436,2770],K4:[430,2850],K5:[422,3000],KS:[332,3006],K6:[240,3022],KB:[120,3026],K7:[236,3120],K8:[236,3194],KM:[140,3190],KF:[352,3196],K9:[275,3236],KP:[275,3326],ER:[132,2762],ST:[234,190],UP:[233,66]};
 const ED='Q-QP QP-J1 J1-R J1-PT PT-PL PT-PR PL-PB PR-PB PL-M PB-M M-TW PB-J2 J2-WS J2-J3 J3-JB JB-WH JB-D J3-BR BR-BS BS-S1 S1-WA S1-S2 S2-FU S2-P1 P1-P2 P2-CO P2-P3 P3-P4 P4-HL HL-SC P4-P5 P5-DV P5-C1 C1-C2 C2-EC C2-C3 C3-C4 C4-C5 C5-AS C5-D1 D1-D2 D2-IM D2-D3 D3-D4 D4-AN D3-D5 D5-DE D5-L1 L1-L2 L2-L3 L3-LS LS-MS L3-L4 L4-MP L4-L5 L5-L6 L6-MC L6-T1 T1-T2 T2-T3 T3-EB T3-T4 T4-T5 T5-EP T4-T6 T6-T7 T7-T8 T8-ER T7-K1 K1-K2 K2-K3 K3-K4 K4-K5 K5-KS KS-K6 K6-KB K6-K7 K7-K8 K8-KM K8-KF K8-K9 K9-KP J1-ST ST-UP'.split(' ').map(e=>e.split('-'));
 const NB={};for(const[a,b]of ED){(NB[a]=NB[a]||[]).push(b);(NB[b]=NB[b]||[]).push(a);}
 function route(a,b){const pr={[a]:null},q=[a];while(q.length){const u=q.shift();if(u===b)break;for(const v of NB[u])if(!(v in pr)){pr[v]=u;q.push(v);}}const r=[];let u=b;while(u){r.unshift(u);u=pr[u];}return r;}
@@ -597,7 +597,10 @@ function boatStep(dt){
 /* ---------- 그리기 ---------- */
 let STA=[];
 function initScene(){
-  STA=[...WD.trees.map(a=>[...a,1]),...WD.bush.map(a=>[...a,0]),...WD.wrock.map(a=>[...a,2]),[182,318,'lamp',3],[290,318,'lamp',3],[276,448,'lamp',3],[166,536,'lamp',3],[150,300,'fence',0],[362,262,'fence',0],[166,232,'logs',0],[152,344,'bench',0],[292,414,'bench',0],[36,272,'logs',0],[62,426,'bed',0],[196,268,'bed',0],[274,668,'lamp',3],[326,752,'lamp',3],[40,800,'logs',0],[188,812,'bench',0],[124,846,'bed',0],[322,514,'bed',0],...WD.deco.map(a=>[...a,a[2].startsWith('lamp')?3:0])].sort((a,b)=>a[1]-b[1]);
+  STA=[...WD.trees.map(a=>[...a,1]),...WD.bush.map(a=>[...a,0]),...WD.wrock.map(a=>[...a,2]),[182,318,'lamp',3],[290,318,'lamp',3],[276,448,'lamp',3],[166,536,'lamp',3],[150,300,'fence',0],[362,262,'fence',0],[166,232,'logs',0],[152,344,'bench',0],[292,414,'bench',0],[36,272,'logs',0],[62,426,'bed',0],[196,268,'bed',0],[274,668,'lamp',3],[326,752,'lamp',3],[40,800,'logs',0],[170,814,'bench',0],[124,846,'bed',0],[322,514,'bed',0],...WD.deco.map(a=>[...a,a[2].startsWith('lamp')?3:0])].sort((a,b)=>a[1]-b[1]);
+  /* 선로가 지나는 자리의 나무와 소품은 비켜 놓음(0은 치움) */
+  const MOVE={'184,290':[186,326],'117,439':[117,466],'186,449':[188,474],'150,300':0,'196,268':0,'152,344':[180,368],'273,1893':[290,1893],'280,1796':[292,1810],'268,1733':[288,1736],'319,2765':[319,2788]};
+  STA=STA.flatMap(s=>{const m=MOVE[s[0]+','+s[1]];return m===0?[]:m?[[m[0],m[1],s[2],s[3]]]:[s];}).sort((a,b)=>a[1]-b[1]);
   for(const k of ORDER)if(G.b[k].lv)hire(k,B[k].who,HOME[k]);hire('dock','otter','D');
 }
 const vis=(x,y,w,h)=>x+w>cam.x&&x-w<cam.x+vw&&y>cam.y-4&&y-h<cam.y+vh;
@@ -884,25 +887,31 @@ const RAILS=[
   /* 협곡을 건너는 케이블카. 기둥은 [x, 바닥 y] */
   {k:'rope',on:()=>G.b.dev.lv,p:[[292,1006],[232,1078],[229,1284],[284,1500]],st:[[292,1062],[232,1134],[229,1340],[284,1556]],s:0,q:[],hold:0},
   /* 눈길의 썰매, 온천 마을의 손수레 */
-  {k:'sled',on:()=>G.b.imp.lv,p:[[312,1586],[270,1604],[252,1716],[176,1736],[250,1724],[300,1791],[338,1793],[300,1791],[242,1810],[236,1920],[186,1936]],s:0,q:[],hold:0},
+  {k:'sled',on:()=>G.b.imp.lv,p:[[300,1600],[262,1600],[262,1730],[184,1730],[262,1730],[262,1786],[340,1786],[262,1786],[262,1930],[200,1930]],s:0,q:[],hold:0},
   {k:'rope',on:()=>G.b.seed.lv,p:[[240,1886],[196,2078]],st:[[240,1942],[196,2134]],s:0,q:[],hold:0},
-  {k:'raft',on:()=>G.b.plate.lv,p:[[180,2178],[182,2208],[330,2208],[200,2208],[198,2254]],s:0,q:[],hold:0},
-  {k:'hcart',on:()=>G.b.burn.lv,p:[[206,2336],[240,2330],[248,2380],[240,2440],[229,2512],[176,2526],[229,2518],[239,2588],[330,2630],[264,2646],[288,2680],[250,2734],[186,2764]],s:0,q:[],hold:0},
-  {k:'hcart',on:()=>G.b.saw.lv,p:[[186,2764],[250,2736],[292,2692],[350,2716],[410,2714],[436,2770],[430,2850],[422,2996],[388,3010]],s:0,q:[],hold:0},
+  {k:'raft',on:()=>G.b.plate.lv,p:[[180,2184],[180,2212],[330,2212],[180,2212],[180,2248]],s:0,q:[],hold:0},
+  {k:'hcart',on:()=>G.b.burn.lv,p:[[206,2336],[232,2336],[232,2526],[180,2526],[232,2526],[232,2620],[336,2620],[232,2620],[232,2756],[184,2756]],s:0,q:[],hold:0},
+  {k:'hcart',on:()=>G.b.saw.lv,p:[[184,2756],[232,2756],[232,2716],[424,2716],[424,3008],[388,3008]],s:0,q:[],hold:0},
   /* 꼬마 기차 */
   {k:'train',on:()=>G.b.bond.lv,p:[[330,3054],[170,3054],[46,3054],[46,3216],[150,3216],[352,3216]],s:0,q:[],hold:0},
   /* 채석장 광차: 채석장에서 공방까지 흙길을 따라감 */
-  {k:'mine',on:()=>G.b.refinery.lv,p:[[96,232],[180,254],[236,256],[296,266],[236,256],[236,300],[182,350],[170,394],[104,400],[170,394],[236,396],[247,440],[324,476],[247,440],[256,504]],s:0,q:[],hold:0}];
+  {k:'mine',on:()=>G.b.refinery.lv,p:[[146,230],[146,258],[296,258],[146,258],[146,396],[104,396],[254,396],[254,476],[328,476],[254,476],[254,508]],s:0,q:[],hold:0}];
 const SHIP=[372,3372];
 const BATH=[[288,2476,'bath_capy',0],[326,2472,'bath_mon',2],[308,2464,'bath_capy',4],[392,2448,'bath_mon',1]];
-const STOP={quarry:[9,'0','3'],refinery:[9,'3','8'],tower:[9,'8','12'],workshop:[9,'12','14'],wash:[0,6,188],furnace:[0,188,330],coat:[1,2,'2'],scan:[1,'2','3'],dev:[2,'0','1'],etch:[2,'1','2'],ash:[2,'2','3'],imp:[3,'0','3'],anneal:[3,'3','6'],depo:[3,'6','10'],seed:[4,'0','1'],plate:[5,'0','2'],cmp:[5,'2','4'],burn:[6,'0','5'],probe:[6,'5','8'],repair:[6,'8','12'],saw:[7,'0','8'],bond:[8,'0','1'],mold:[8,'1','4'],final:[8,'4','5']};
+const STOP={quarry:[9,'0','2'],refinery:[9,'2','5'],tower:[9,'5','8'],workshop:[9,'8','10'],wash:[0,6,188],furnace:[0,188,330],coat:[1,2,'2'],scan:[1,'2','3'],dev:[2,'0','1'],etch:[2,'1','2'],ash:[2,'2','3'],imp:[3,'0','3'],anneal:[3,'3','6'],depo:[3,'6','9'],seed:[4,'0','1'],plate:[5,'0','2'],cmp:[5,'2','4'],burn:[6,'0','3'],probe:[6,'3','6'],repair:[6,'6','9'],saw:[7,'0','5'],bond:[8,'0','1'],mold:[8,'1','4'],final:[8,'4','5']};
+/* 바닥 선로의 모서리를 둥글림. 갈림목(두 번 지나는 점)은 그대로. at은 원래 점의 새 번호 */
+for(const R of RAILS){const P=R.p,soft=R.k&&R.k!=='rope'&&R.k!=='train',out=[],at=[];
+  P.forEach((q,i)=>{const a=P[i-1],b=P[i+1];
+    if(soft&&a&&b&&P.filter(o=>o[0]===q[0]&&o[1]===q[1]).length===1){const lu=Math.hypot(q[0]-a[0],q[1]-a[1]),lv=Math.hypot(b[0]-q[0],b[1]-q[1]),r=Math.min(14,lu/2,lv/2),
+        s=[q[0]-(q[0]-a[0])/lu*r,q[1]-(q[1]-a[1])/lu*r],e=[q[0]+(b[0]-q[0])/lv*r,q[1]+(b[1]-q[1])/lv*r];
+      if(Math.abs((q[0]-a[0])*(b[1]-q[1])-(q[1]-a[1])*(b[0]-q[0]))>1){for(let k=0;k<=6;k++){const f=k/6,m=1-f;if(k===3)at[i]=out.length;out.push([m*m*s[0]+2*f*m*q[0]+f*f*e[0],m*m*s[1]+2*f*m*q[1]+f*f*e[1]]);}return;}}
+    at[i]=out.length;out.push(q);});
+  R.p=out;R.at=at;}
 /* 따옴표 숫자는 꺾이는 점의 번호. 거리로 바꿔 둠 */
-for(const k in STOP){const q=STOP[k],P=RAILS[q[0]].p,at=n=>{let s=0;for(let i=1;i<=n;i++)s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return s;};for(const i of[1,2])if(typeof q[i]==='string')q[i]=at(+q[i]);}
+for(const k in STOP){const q=STOP[k],P=RAILS[q[0]].p,at=n=>{let s=0;for(let i=1;i<=n;i++)s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return s;};for(const i of[1,2])if(typeof q[i]==='string')q[i]=at(RAILS[q[0]].at[+q[i]]);}
 const railAt=(R,s)=>{const P=R.p,len=i=>Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);let i=1;while(i<P.length-1&&s>=len(i))s-=len(i++);const a=P[i-1],b=P[i],f=s/len(i);return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];};
 RAILS.forEach((R,n)=>{const P=R.p;R.len=0;for(let i=1;i<P.length;i++)R.len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
   R.L=LINE.find(L=>L.R.includes(n));R.K=Object.keys(STOP).filter(k=>STOP[k][0]===n);
-  /* 정류장: 운반차가 서는 자리 */
-  R.st2=[];for(const k of R.K)for(const s of[STOP[k][1],STOP[k][2]]){const p=railAt(R,s);if(!R.st2.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<14))R.st2.push(p);}
   R.v=[0,1].map(i=>({s:i?R.len:R.s,job:null,hold:0,idle:1+i*3+Math.random()*4,hoist:0,low:0,fl:false,err:0}));});
 const carts=R=>R.v.slice(0,lnLv(R.L)>=3?2:1);
 function trip(k){const q=STOP[k];if(!q)return;const R=RAILS[q[0]];if(R.on()&&R.q.length<3)R.q.push([q[1],q[2]]);}
@@ -943,8 +952,6 @@ function drawTracks(t){
 /* Lv4부터 선로를 따라 빛이 흐름 */
 function glide(R,t){const lv=lnLv(R.L);if(lv<4)return;const col=LNCOL[lv-1];
   along(R,30,(x,y,ux,uy,f,l)=>{const yy=R.k==='rope'?y+4*f*(1-f)*Math.min(9,l*.045):R.k?y-2:y;c.globalAlpha=.35;px(x-2,yy-2,col,5,5);c.globalAlpha=1;px(x-1,yy-1,col,3,3);px(x,yy,'#ffffff');},t*(lv>=5?44:26));}
-/* 정류장 신호등: Lv2부터 */
-function signal(x,y,lv,t){const on=Math.floor(t*2+x)%2,col=LNCOL[lv-1];px(x-3,y-1,'rgba(24,40,52,.3)',8,2);px(x,y-10,'#2c1e2e',3,10);px(x-3,y-19,'#2c1e2e',9,10);px(x-2,y-18,col,7,8);px(x-2,y-18,'#ffffff',3,2);if(on){c.globalAlpha=.3;px(x-5,y-21,col,13,14);c.globalAlpha=1;}else px(x-2,y-12,'rgba(44,30,46,.3)',7,2);}
 /* 운반차 위 깃발(색이 레벨), Lv4 경광등, Lv5 금관 */
 function trim(x,top,lv,t){
   if(lv<2)return;const col=LNCOL[lv-1],w=Math.round(Math.sin(t*6+x*.1));
@@ -968,6 +975,7 @@ function drawRope(R,t){
 function rider(R,v,t){
   const[a,b]=railAt(R,v.s),mv=v.job&&v.hold<=0&&!v.err,x=Math.round(a),y=Math.round(b)+(R.k==='raft'?Math.round(Math.sin(t*1.8)*.8):mv?Math.floor(t*9)%2:0),q=railAt(R,v.s-3),lv=lnLv(R.L),full=v.job&&v.job.full,mine=R.k==='mine';
   const n=mine?'cart':R.k+(full?1:0),top=y-SP[n][5];
+  if(R.k==='raft'){c.save();c.beginPath();c.rect(0,y-60,227,90);c.rect(256,y-60,224,90);c.clip();}   // 다리 밑으로 지나감
   c.fillStyle=R.k==='raft'?'rgba(12,60,84,.3)':'rgba(24,40,62,.24)';c.fillRect(x-(R.k==='train'?32:mine?13:17),y-2,R.k==='train'?66:mine?28:36,4);
   if(mv&&Math.abs(q[0]-a)>.5)v.fl=(q[0]>a)!==(v.job.to<v.s);
   if(mine&&!full){const s=SP.cart,cut=8;c.drawImage(atlas,s[0],s[1]+cut,s[2],s[3]-cut,x-s[4],y-s[5]+cut,s[2],s[3]-cut);}
@@ -975,6 +983,7 @@ function rider(R,v,t){
   trim(x,top+(mine&&!full?8:2),lv,t);
   if(v.hold>0&&v.job!==undefined&&!v.err&&R.k!=='train')lift(x,top+6,v);
   if(mv&&Math.random()<.25)add(R.k==='raft'?{k:'px',x:x+(Math.random()-.5)*36,y:y+2,vx:0,vy:3,life:.6,col:'#e8fbf8',s:2}:{k:'px',x:x-14+Math.random()*8,y:y-1,vx:(Math.random()-.5)*14,vy:-10,g:50,life:.4,col:R.k==='sled'?'#ffffff':'#e8dcc4',s:1});
+  if(R.k==='raft')c.restore();
 }
 function drawRail(R,t){
   if(R.k==='rope')return drawRope(R,t);if(R.k)return glide(R,t);
@@ -1134,7 +1143,7 @@ function draw(t,dt){
   dyn.push([WH.y,()=>{c.fillStyle='rgba(22,42,50,.26)';const ft=WD.foot['warehouse'+stage(G.wh.lv)];c.fillRect(WH.x+(ft?ft[0]+4:-40),WH.y-3,ft?ft[1]+4:94,7);spr('warehouse'+stage(G.wh.lv),WH.x,WH.y);}]);
   dyn.push([372,()=>{c.drawImage(pc,236-SP.fountain[4],372-SP.fountain[5]);spr('fountain',236,372);}]);
   dyn.push([boat.y,()=>{if(boat.st==='back')flip('boat',Math.round(boat.x),by);else spr('boat',Math.round(boat.x),by);if(boat.st==='load'||boat.st==='out'){spr('i_box',Math.round(boat.x)+16,by-18);}}]);
-  if(!G.br.lv)dyn.push([528,()=>spr('barrier',256,528)]);for(const R of RAILS)if(R.on()){for(const[x,y]of R.pole||[])dyn.push([y,()=>spr('pole',x,y)]);for(const[x,y]of R.st||[])dyn.push([y,()=>spr('pylon',x,y)]);if(R.k&&R.k!=='rope')for(const v of carts(R))dyn.push([railAt(R,v.s)[1],()=>rider(R,v,t)]);const lv=lnLv(R.L);if(lv>=2)for(const[x,y]of R.st2)if(vis(x,y,30,30))dyn.push([y+(R.k?1:30),()=>signal(Math.round(x)+(x>W/2?-19:17),Math.round(y)+(R.k?0:30),lv,t)]);}
+  if(!G.br.lv)dyn.push([528,()=>spr('barrier',256,528)]);for(const R of RAILS)if(R.on()){for(const[x,y]of R.pole||[])dyn.push([y,()=>spr('pole',x,y)]);for(const[x,y]of R.st||[])dyn.push([y,()=>spr('pylon',x,y)]);if(R.k&&R.k!=='rope')for(const v of carts(R))dyn.push([railAt(R,v.s)[1],()=>rider(R,v,t)]);}
   WD.signs.forEach(([x,y],i)=>dyn.push([y,()=>{spr('sign',x,y);num(i+4,x,y-27,'#fff3d8');}]));
   for(const a of A)if(!a.in)dyn.push([a.x>228&&a.x<254&&a.y>2178&&a.y<2230?2230:a.y,()=>drawA(a)]);dyn.push([2209.5,()=>spr('archb',241,2228)]);ORDER.forEach((k,i)=>{if(G.b[k].lv<8)return;const D=B[k],p=t*.5+i*1.7,x=Math.round(D.x-34+Math.sin(p)*11),y=D.y+9;if(!vis(x,y,20,30))return;dyn.push([y,()=>{c.fillStyle='rgba(24,40,52,.28)';c.fillRect(x-4,y-1,9,3);(Math.cos(p)<0?flip:spr)('chick'+(Math.floor(t*4+i)%2),x,y);}]);});if(monLv())dyn.push([MON.y,()=>spr('mon'+monLv(),MON.x,MON.y)]);dyn.push([3366,()=>{c.fillStyle='rgba(12,60,96,.3)';c.fillRect(SHIP[0]-54,SHIP[1]-4,118,7);spr('ship',SHIP[0],SHIP[1]+Math.round(Math.sin(t*1.1)*1.2));}]);if(G.delx)dyn.push([2998,()=>spr('trophy',232,2998)]);for(const[x,y,n,o]of BATH)dyn.push([y,()=>spr(n,x,y+Math.round(Math.sin(t*1.3+o)*.8))]);
   dyn.push([cat.y,()=>{const y=Math.round(cat.y-(cat.hop>0?Math.abs(Math.sin(cat.hop*9))*4:0));c.fillStyle='rgba(24,40,52,.25)';c.fillRect(Math.round(cat.x)-6,Math.round(cat.y)-1,13,2);(cat.l?flip:spr)('cat'+cat.f,Math.round(cat.x),y);}]);
