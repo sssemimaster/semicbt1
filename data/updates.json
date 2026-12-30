@@ -2,7 +2,7 @@
   {
     "date": "2026-12-30",
     "ko": [
-      "‘Dust of Mind’ 배선실·CMP실 보스 공격 추가, 배선실 처치 장면 단축, 검사실 처치 장면 화면 수정",
+      "‘Dust of Mind’ 배선실 처치 장면 단축, 검사실 처치 장면 화면 수정",
       "‘먼지에 묻힌 팹’ 이름 ‘Dust of Mind’로 변경",
       "‘Dust of Mind’ 이야기 전면 개편 (날짜가 붙은 기억, 새 인물, 새 결말)",
       "‘먼지에 묻힌 팹’ 게임 공유 버튼과 링크 미리보기 추가",
@@ -16,7 +16,7 @@
       "‘숲속의 반도체공장’ 동물 친구들이 서로 응원을 주고받는 대화 추가 (설정에서 끄기 가능)"
     ],
     "en": [
-      "Dust of Mind: new boss attacks in the wiring and CMP rooms, shorter wiring-room finish, test-room finish now framed on the boss",
+      "Dust of Mind: shorter wiring-room finish, test-room finish now framed on the boss",
       "‘Fab in the Dust’ renamed to ‘Dust of Mind’",
       "‘Dust of Mind’ story rewritten (dated memories, new characters, new ending)",
       "Share button and link preview for ‘Fab in the Dust’",
