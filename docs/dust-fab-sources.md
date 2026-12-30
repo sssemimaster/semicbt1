@@ -22,5 +22,6 @@
 | 제전봉 | 정전기로 달라붙는 입자를 이온으로 중화해 막는 바형 제전기 | https://www.keyence.com/products/static/applications/foreign-particle-adhesion.jsp · https://www.terrauniversal.com/blog/grounding-isnt-enough-static-control |
 | 포토실 | 노란 조명, 노광·현상 순서, 스핀 코팅, 빛을 받아 성질이 바뀌는 감광액 | `docs/forest-fab-sources.md`의 도포소·노란 조명·노광탑 항목 |
 | 식각실 | 고주파 13.56 MHz, 가스 분사판(샤워헤드)과 전극 사이의 플라즈마 | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9484190 · https://patents.google.com/patent/US4579618 |
+| 배선실 | 절연막에 홈을 파고 구리를 채우는 다마신 배선, 구리 배선의 일렉트로마이그레이션 | https://en.wikipedia.org/wiki/Copper_interconnects · https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6010960 |
 
-특허는 검색 결과의 발췌로 확인함. 감광액이 빛을 받아 단단해지는 것은 네거티브 감광액의 성질이며, 게임에서는 굳는 모습을 과장함.
+특허는 검색 결과의 발췌로 확인함. 감광액이 빛을 받아 단단해지는 것은 네거티브 감광액의 성질이며, 게임에서는 굳는 모습을 과장함. 배선실의 뱀이 지나간 홈에 구리가 남는 것은 홈을 구리로 채우는 배선 방식에서 따온 것이며, 단자·차단기·합선은 놀이 요소임.
