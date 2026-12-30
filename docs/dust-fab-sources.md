@@ -10,6 +10,8 @@
 |---|---|---|
 | 타이탄 소울 설계 글 | 조용한 이동과 전투의 대비, 정해진 공격 방식, 체력 막대보다 약점이 드러나는 순간 | https://gamedeveloper.com/design/game-design-deep-dive-one-hit-kills-in-i-titan-souls-i- |
 | 타이탄 소울 보스 공략 | 보스가 스스로의 공격으로 약점을 드러내는 방식의 예 | https://www.gamerevolution.com/?p=67599 |
+| 영화 에이리언(1979) 해설 | 도입부에서 빈 공간을 천천히 훑고, 정체를 늦게 드러내 긴장을 키우는 방식 | https://www.deepfocusreview.com/definitives/alien · https://www.bfi.org.uk/features/alien-40-ridley-scott-sigourney-weaver |
+| 8번 출구 해설 | 늘 보던 장소의 작은 변화를 알아차리게 해 불안을 만드는 방식, CCTV 관찰 게임의 흐름 | https://adrianhon.substack.com/p/the-exit-8 · https://www.gameindustry.com/?p=155086 |
 
 그림, 소리, 보스 디자인, 이야기는 새로 만든 것이며 위 게임의 그림이나 소리는 쓰지 않음. 실제 플레이 영상은 보지 않음.
 

@@ -3,10 +3,12 @@
     "date": "2026-12-30",
     "ko": [
       "‘먼지에 묻힌 팹’ 4구역 배선실, 5구역 CMP실 추가 (보스 구리 뱀·연마판 거신, 기억 2개)",
+      "‘먼지에 묻힌 팹’ 도입부 개편 (야간 공장 전경, 정시 점검, 정전 장면)",
       "미니게임 ‘먼지에 묻힌 팹’ 추가 (세정실·포토실·식각실 보스전, 계정 연동)"
     ],
     "en": [
       "Fab in the Dust: zone 4 wiring room and zone 5 CMP room (Copper Serpent and Platen Colossus, two memories)",
+      "Fab in the Dust: reworked opening (the fab at night, the hourly check, the blackout)",
       "New mini game: Fab in the Dust (boss fights in the clean, photo and etch zones, with account sync)"
     ]
   },
