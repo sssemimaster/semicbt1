@@ -1,0 +1,867 @@
+{
+ "asof": "2026-12",
+ "types": [
+  {
+   "id": "fabless",
+   "jobs": [
+    "rtl",
+    "dv",
+    "pd",
+    "analog",
+    "fw",
+    "sales"
+   ],
+   "ko": {
+    "d": "공장 없이 칩을 설계해 자기 이름으로 파는 회사. 제조는 파운드리, 조립과 테스트는 OSAT에 맡긴다.",
+    "f": [
+     [
+      "고객",
+      "스마트폰·자동차·서버를 만드는 회사"
+     ],
+     [
+      "수익",
+      "자기 브랜드 칩의 판매"
+     ],
+     [
+      "맡기는 일",
+      "웨이퍼 제조, 조립, 테스트"
+     ],
+     [
+      "일의 호흡",
+      "칩 하나를 1~3년 단위 프로젝트로 개발"
+     ]
+    ],
+    "diff": [
+     [
+      "test",
+      "직접 라인을 돌리지 않고, 테스트 조건을 정해 OSAT에 맡기고 결과를 분석"
+     ],
+     [
+      "qa",
+      "외주사의 공정과 품질을 점검하는 비중이 큼"
+     ]
+    ],
+    "fit": "회로와 코드로 일하고 싶고, 제품 하나를 처음부터 끝까지 맡아 보고 싶은 사람",
+    "chk": "주력 제품이 실제로 양산 중인지, 어느 파운드리를 쓰는지, 최근 매출과 투자 현황",
+    "co": [
+     [
+      "LX세미콘",
+      "디스플레이 구동칩(DDI)"
+     ],
+     [
+      "텔레칩스",
+      "차량 인포테인먼트용 칩"
+     ],
+     [
+      "넥스트칩",
+      "차량 카메라용 반도체"
+     ],
+     [
+      "파두",
+      "데이터센터용 SSD 컨트롤러"
+     ],
+     [
+      "리벨리온",
+      "AI 추론용 NPU"
+     ],
+     [
+      "퓨리오사AI",
+      "AI 추론용 NPU"
+     ],
+     [
+      "제주반도체",
+      "모바일·IoT용 저전력 메모리"
+     ]
+    ]
+   },
+   "en": {
+    "d": "Designs chips without a factory and sells them under its own name. Foundries make the wafers and OSATs assemble and test.",
+    "f": [
+     [
+      "Customers",
+      "Makers of phones, cars and servers"
+     ],
+     [
+      "Revenue",
+      "Selling its own branded chips"
+     ],
+     [
+      "Outsourced",
+      "Wafer manufacturing, assembly, test"
+     ],
+     [
+      "Pace",
+      "One chip is a project of one to three years"
+     ]
+    ],
+    "diff": [
+     [
+      "test",
+      "Defines test conditions and analyzes results while an OSAT runs the floor"
+     ],
+     [
+      "qa",
+      "Auditing outside manufacturers is a large part of the work"
+     ]
+    ],
+    "fit": "People who want to work with circuits and code and follow one product from start to finish",
+    "chk": "Whether the main product is in volume production, which foundry it uses, and recent revenue and funding",
+    "co": [
+     [
+      "NVIDIA",
+      "GPUs and AI accelerators"
+     ],
+     [
+      "Qualcomm",
+      "Mobile processors and modems"
+     ],
+     [
+      "Broadcom",
+      "Networking and custom AI chips"
+     ],
+     [
+      "AMD",
+      "CPUs and GPUs"
+     ],
+     [
+      "MediaTek",
+      "Mobile and connectivity chips"
+     ],
+     [
+      "Marvell",
+      "Data infrastructure chips"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dsp",
+   "jobs": [
+    "pd",
+    "rtl",
+    "dft",
+    "dv",
+    "sales"
+   ],
+   "ko": {
+    "d": "고객이 설계한 칩을 특정 파운드리 공정에 맞는 도면으로 완성해 생산까지 이어 주는 회사.",
+    "f": [
+     [
+      "고객",
+      "팹리스와 자체 칩을 만드는 IT·자동차 회사"
+     ],
+     [
+      "수익",
+      "설계 용역비와 양산 물량에서 나오는 매출"
+     ],
+     [
+      "맡기는 일",
+      "웨이퍼 제조, 조립, 테스트"
+     ],
+     [
+      "일의 호흡",
+      "고객 과제 단위. 여러 과제가 동시에 진행"
+     ]
+    ],
+    "diff": [
+     [
+      "pd",
+      "여러 고객의 칩을 다루므로 짧은 기간에 많은 과제를 경험"
+     ],
+     [
+      "rtl",
+      "새로 설계하기보다 고객 설계와 IP를 합치고 다듬는 일이 많음"
+     ]
+    ],
+    "fit": "다양한 칩과 최신 공정을 빠르게 경험하고 싶은 사람",
+    "chk": "어느 파운드리의 협력사인지, 맡는 공정 세대, 설계 일부인지 양산까지 맡는지",
+    "co": [
+     [
+      "에이디테크놀로지",
+      "삼성 파운드리 협력사(DSP). 서버·AI용 주문형 칩"
+     ],
+     [
+      "세미파이브",
+      "삼성 파운드리 협력사(DSP). 설계부터 양산까지"
+     ],
+     [
+      "가온칩스",
+      "삼성 파운드리 협력사(DSP). 주문형 반도체 설계"
+     ],
+     [
+      "코아시아세미",
+      "삼성 파운드리 협력사(DSP)"
+     ]
+    ]
+   },
+   "en": {
+    "d": "Turns a customer’s design into a layout that fits a specific foundry process and carries it through to production.",
+    "f": [
+     [
+      "Customers",
+      "Fabless firms, and IT or car makers building their own chips"
+     ],
+     [
+      "Revenue",
+      "Design service fees plus volume production"
+     ],
+     [
+      "Outsourced",
+      "Wafer manufacturing, assembly, test"
+     ],
+     [
+      "Pace",
+      "By customer project, several at once"
+     ]
+    ],
+    "diff": [
+     [
+      "pd",
+      "Handles chips from many customers, so you see many projects in a short time"
+     ],
+     [
+      "rtl",
+      "More work integrating and refining customer designs and IP than designing from scratch"
+     ]
+    ],
+    "fit": "People who want to experience many chips and the latest processes quickly",
+    "chk": "Which foundry it partners with, which process nodes it handles, and whether it covers production",
+    "co": [
+     [
+      "Alchip",
+      "Custom AI and HPC chips"
+     ],
+     [
+      "Global Unichip (GUC)",
+      "Custom chips on TSMC processes"
+     ],
+     [
+      "Faraday Technology",
+      "Custom chips and IP"
+     ],
+     [
+      "Socionext",
+      "Custom SoCs"
+     ],
+     [
+      "SemiFive",
+      "Custom chips on Samsung Foundry"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "foundry",
+   "jobs": [
+    "pe",
+    "eq",
+    "pi",
+    "yield",
+    "pdk",
+    "sales"
+   ],
+   "ko": {
+    "d": "다른 회사가 설계한 칩을 위탁받아 만드는 회사. 공정 기술과 수율이 곧 상품이다.",
+    "f": [
+     [
+      "고객",
+      "팹리스, 디자인하우스, 자체 칩을 만드는 회사"
+     ],
+     [
+      "수익",
+      "웨이퍼 위탁 생산비"
+     ],
+     [
+      "맡기는 일",
+      "조립·테스트는 OSAT에 맡기거나 일부를 직접 함"
+     ],
+     [
+      "일의 호흡",
+      "라인은 24시간. 고객과 제품 종류가 많음"
+     ]
+    ],
+    "diff": [
+     [
+      "pi",
+      "여러 고객이 함께 쓰는 표준 공정을 만들고 고객별 요구를 조정"
+     ],
+     [
+      "pe",
+      "품종이 많아 조건 관리와 고객 대응 비중이 큼"
+     ]
+    ],
+    "fit": "공정을 깊게 다루면서 다양한 고객 제품을 접하고 싶은 사람",
+    "chk": "첨단 공정인지 전력·아날로그 특화 공정인지, 웨이퍼 크기(8인치·12인치), 주요 고객 분야",
+    "co": [
+     [
+      "삼성전자 파운드리사업부",
+      "첨단 로직 공정 위탁 생산"
+     ],
+     [
+      "DB하이텍",
+      "8인치 전력·아날로그 반도체 위탁 생산"
+     ],
+     [
+      "SK키파운드리",
+      "8인치 전력·아날로그 반도체 위탁 생산"
+     ]
+    ]
+   },
+   "en": {
+    "d": "Manufactures chips designed by other companies. Process technology and yield are the product.",
+    "f": [
+     [
+      "Customers",
+      "Fabless firms, design houses and companies making their own chips"
+     ],
+     [
+      "Revenue",
+      "Fees for wafer manufacturing"
+     ],
+     [
+      "Outsourced",
+      "Assembly and test go to OSATs, or partly stay in-house"
+     ],
+     [
+      "Pace",
+      "The line runs 24 hours with many customers and products"
+     ]
+    ],
+    "diff": [
+     [
+      "pi",
+      "Builds a standard process many customers share and tunes it to each need"
+     ],
+     [
+      "pe",
+      "Many product types mean more condition control and customer response"
+     ]
+    ],
+    "fit": "People who want depth in process and variety in products",
+    "chk": "Leading-edge or specialty process, wafer size (200 mm or 300 mm), and main customer fields",
+    "co": [
+     [
+      "TSMC",
+      "The largest foundry, leading-edge logic"
+     ],
+     [
+      "Samsung Foundry",
+      "Leading-edge logic"
+     ],
+     [
+      "GlobalFoundries",
+      "Specialty and RF processes"
+     ],
+     [
+      "UMC",
+      "Mature-node processes"
+     ],
+     [
+      "SMIC",
+      "China’s largest foundry"
+     ],
+     [
+      "Tower Semiconductor",
+      "Analog and RF processes"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "idm",
+   "jobs": [
+    "pe",
+    "eq",
+    "devdev",
+    "pi",
+    "pkgmfg",
+    "prodeng"
+   ],
+   "ko": {
+    "d": "설계, 제조, 후공정을 한 회사 안에서 하는 회사. 국내에서는 메모리 회사가 대표적이다.",
+    "f": [
+     [
+      "고객",
+      "서버·스마트폰·PC·자동차 회사"
+     ],
+     [
+      "수익",
+      "자기 제품(메모리 등)의 판매"
+     ],
+     [
+      "맡기는 일",
+      "장비와 소재 공급, 후공정 일부"
+     ],
+     [
+      "일의 호흡",
+      "라인은 24시간. 같은 제품을 대량으로 만들고 세대를 빠르게 바꿈"
+     ]
+    ],
+    "diff": [
+     [
+      "pe",
+      "한 공정을 깊게 맡고, 작은 개선도 물량이 커서 효과가 큼"
+     ],
+     [
+      "devdev",
+      "설계·공정·패키지 담당이 같은 회사라 세대 개발을 함께 진행"
+     ]
+    ],
+    "fit": "큰 조직에서 한 분야를 깊게 파고, 다른 직무로 옮길 기회도 두고 싶은 사람",
+    "chk": "지원하는 사업부와 근무지, 직무 이름(회사마다 다름), 교대 여부",
+    "co": [
+     [
+      "삼성전자 DS부문",
+      "메모리·시스템 반도체·파운드리"
+     ],
+     [
+      "SK하이닉스",
+      "DRAM·HBM·NAND 메모리"
+     ]
+    ]
+   },
+   "en": {
+    "d": "Does design, manufacturing and back-end inside one company. Memory makers are the typical example.",
+    "f": [
+     [
+      "Customers",
+      "Makers of servers, phones, PCs and cars"
+     ],
+     [
+      "Revenue",
+      "Selling its own products such as memory"
+     ],
+     [
+      "Outsourced",
+      "Equipment and materials, and part of the back-end"
+     ],
+     [
+      "Pace",
+      "The line runs 24 hours, making few products in huge volume with fast generation changes"
+     ]
+    ],
+    "diff": [
+     [
+      "pe",
+      "Goes deep on one step; small gains matter because volume is huge"
+     ],
+     [
+      "devdev",
+      "Design, process and package teams sit in one company and develop each generation together"
+     ]
+    ],
+    "fit": "People who want depth in a large organization and room to move between roles",
+    "chk": "Division and site, job title (it differs by company), and whether there is shift work",
+    "co": [
+     [
+      "Samsung Electronics",
+      "Memory, logic and foundry"
+     ],
+     [
+      "SK hynix",
+      "DRAM, HBM and NAND"
+     ],
+     [
+      "Micron",
+      "DRAM and NAND"
+     ],
+     [
+      "Intel",
+      "Processors, and foundry services"
+     ],
+     [
+      "Texas Instruments",
+      "Analog chips"
+     ],
+     [
+      "Infineon",
+      "Power and automotive chips"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "equip",
+   "jobs": [
+    "cs",
+    "install",
+    "fae",
+    "eqrd",
+    "sales"
+   ],
+   "ko": {
+    "d": "노광, 증착, 식각, 검사 같은 제조 장비를 만들어 팔고, 고객 라인에서 설치와 정비를 이어 가는 회사.",
+    "f": [
+     [
+      "고객",
+      "메모리·파운드리·OSAT의 생산 라인"
+     ],
+     [
+      "수익",
+      "장비 판매, 부품과 유지보수"
+     ],
+     [
+      "맡기는 일",
+      "부품 가공과 일부 조립"
+     ],
+     [
+      "일의 호흡",
+      "고객의 투자와 라인 일정에 맞춰 움직임"
+     ]
+    ],
+    "diff": [
+     [
+      "cs",
+      "근무지가 회사가 아니라 고객 라인인 경우가 많음"
+     ],
+     [
+      "eqrd",
+      "외국계 한국 법인은 설치·정비·기술지원이, 국내 장비사는 설계·개발까지 채용의 폭이 넓은 편"
+     ]
+    ],
+    "fit": "기계가 움직이는 원리를 좋아하고 현장에서 문제를 푸는 일이 맞는 사람",
+    "chk": "근무지와 교대·당직 여부, 출장 빈도, 담당 장비가 쓰이는 공정",
+    "co": [
+     [
+      "세메스",
+      "세정·포토 트랙·식각 장비"
+     ],
+     [
+      "원익IPS",
+      "증착(PECVD·ALD) 장비"
+     ],
+     [
+      "주성엔지니어링",
+      "증착(ALD) 장비"
+     ],
+     [
+      "유진테크",
+      "증착(LPCVD·ALD) 장비"
+     ],
+     [
+      "테스",
+      "증착(PECVD) 장비"
+     ],
+     [
+      "피에스케이",
+      "감광막 제거·세정 장비"
+     ],
+     [
+      "한미반도체",
+      "HBM용 TC 본더"
+     ],
+     [
+      "이오테크닉스",
+      "레이저 가공·마킹 장비"
+     ]
+    ]
+   },
+   "en": {
+    "d": "Builds and sells tools for lithography, deposition, etching and inspection, then installs and services them at customer lines.",
+    "f": [
+     [
+      "Customers",
+      "Production lines at memory makers, foundries and OSATs"
+     ],
+     [
+      "Revenue",
+      "Tool sales, parts and maintenance"
+     ],
+     [
+      "Outsourced",
+      "Parts machining and some assembly"
+     ],
+     [
+      "Pace",
+      "Follows customer investment and line schedules"
+     ]
+    ],
+    "diff": [
+     [
+      "cs",
+      "You often work at the customer’s line rather than your own office"
+     ],
+     [
+      "eqrd",
+      "Regional offices of global makers hire mostly for service and support; headquarters hire for design"
+     ]
+    ],
+    "fit": "People who like how machines work and enjoy solving problems on site",
+    "chk": "Work site, shift or on-call duty, travel, and which process step the tool serves",
+    "co": [
+     [
+      "ASML",
+      "Lithography scanners"
+     ],
+     [
+      "Applied Materials",
+      "Deposition, implant, CMP and more"
+     ],
+     [
+      "Lam Research",
+      "Etch and deposition"
+     ],
+     [
+      "Tokyo Electron",
+      "Coater/developer, etch, deposition"
+     ],
+     [
+      "KLA",
+      "Inspection and metrology"
+     ],
+     [
+      "Advantest",
+      "Test systems"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "material",
+   "jobs": [
+    "matrd",
+    "matqa",
+    "ehs",
+    "sales"
+   ],
+   "ko": {
+    "d": "웨이퍼, 감광액, 특수 가스, 식각액, 전구체처럼 칩을 만드는 데 쓰이는 재료를 만드는 회사.",
+    "f": [
+     [
+      "고객",
+      "칩을 만드는 회사의 공정·구매 부서"
+     ],
+     [
+      "수익",
+      "고객 라인이 도는 만큼 이어지는 재료 판매"
+     ],
+     [
+      "맡기는 일",
+      "원료 조달"
+     ],
+     [
+      "일의 호흡",
+      "승인까지 오래 걸리지만, 승인되면 오래 공급"
+     ]
+    ],
+    "diff": [
+     [
+      "matrd",
+      "성능만큼 순도와 매번 같은 품질이 중요"
+     ],
+     [
+      "ehs",
+      "위험 물질을 직접 만들어 공장 안전의 비중이 큼"
+     ]
+    ],
+    "fit": "화학과 재료 전공을 그대로 살리고 싶은 사람",
+    "chk": "반도체용 매출 비중, 어느 공정에 들어가는 재료인지, 공장 위치",
+    "co": [
+     [
+      "SK실트론",
+      "실리콘 웨이퍼. 2026년 7월 두산이 인수 계약"
+     ],
+     [
+      "솔브레인",
+      "식각액·전구체·연마제"
+     ],
+     [
+      "동진쎄미켐",
+      "감광액(포토레지스트)"
+     ],
+     [
+      "한솔케미칼",
+      "과산화수소·전구체"
+     ],
+     [
+      "원익머트리얼즈",
+      "특수 가스"
+     ],
+     [
+      "디엔에프",
+      "증착용 전구체"
+     ]
+    ]
+   },
+   "en": {
+    "d": "Makes the materials used in chips: wafers, photoresist, specialty gases, etchants and precursors.",
+    "f": [
+     [
+      "Customers",
+      "Process and purchasing teams at chip makers"
+     ],
+     [
+      "Revenue",
+      "Material sales that continue as long as the line runs"
+     ],
+     [
+      "Outsourced",
+      "Raw material sourcing"
+     ],
+     [
+      "Pace",
+      "Approval takes long, but supply then lasts for years"
+     ]
+    ],
+    "diff": [
+     [
+      "matrd",
+      "Purity and batch-to-batch consistency matter as much as performance"
+     ],
+     [
+      "ehs",
+      "Plants make hazardous materials, so plant safety carries more weight"
+     ]
+    ],
+    "fit": "People who want to use a chemistry or materials major directly",
+    "chk": "Share of sales from semiconductors, which process step the material serves, and plant location",
+    "co": [
+     [
+      "Shin-Etsu",
+      "Silicon wafers and photoresist"
+     ],
+     [
+      "SUMCO",
+      "Silicon wafers"
+     ],
+     [
+      "JSR",
+      "Photoresist"
+     ],
+     [
+      "Entegris",
+      "Filters and specialty chemicals"
+     ],
+     [
+      "Merck (EMD Electronics)",
+      "Specialty materials"
+     ],
+     [
+      "Linde",
+      "Industrial and specialty gases"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "osat",
+   "jobs": [
+    "pkgmfg",
+    "test",
+    "eq",
+    "pkgdev",
+    "qa"
+   ],
+   "ko": {
+    "d": "완성된 웨이퍼를 받아 자르고, 조립하고, 시험해 제품으로 내보내는 후공정 전문 회사.",
+    "f": [
+     [
+      "고객",
+      "팹리스, 파운드리, 메모리 회사"
+     ],
+     [
+      "수익",
+      "조립과 테스트 대행비"
+     ],
+     [
+      "맡기는 일",
+      "장비와 기판·소재 공급"
+     ],
+     [
+      "일의 호흡",
+      "라인은 24시간. 고객별로 품종이 자주 바뀜"
+     ]
+    ],
+    "diff": [
+     [
+      "test",
+      "웨이퍼 테스트만 전문으로 하는 회사도 있어 업무 범위가 다름"
+     ],
+     [
+      "pkgdev",
+      "고객이 정한 규격 안에서 구조와 공정을 함께 맞춤"
+     ]
+    ],
+    "fit": "제품이 완성되는 현장에서 빠르게 실무를 익히고 싶은 사람",
+    "chk": "메모리와 시스템 반도체 중 주력, 조립과 테스트 중 주력, 공장 위치와 교대 여부",
+    "co": [
+     [
+      "하나마이크론",
+      "메모리 패키징·테스트"
+     ],
+     [
+      "SFA반도체",
+      "메모리 패키징·테스트"
+     ],
+     [
+      "네패스",
+      "웨이퍼 레벨 패키징"
+     ],
+     [
+      "두산테스나",
+      "시스템 반도체 웨이퍼 테스트"
+     ],
+     [
+      "앰코테크놀로지코리아",
+      "시스템 반도체 패키징·테스트"
+     ],
+     [
+      "LB세미콘",
+      "구동칩·전력칩 후공정(범프·테스트)"
+     ]
+    ]
+   },
+   "en": {
+    "d": "Back-end specialists that receive finished wafers, cut, assemble and test them, and ship products.",
+    "f": [
+     [
+      "Customers",
+      "Fabless firms, foundries and memory makers"
+     ],
+     [
+      "Revenue",
+      "Fees for assembly and test"
+     ],
+     [
+      "Outsourced",
+      "Equipment, substrates and materials"
+     ],
+     [
+      "Pace",
+      "The line runs 24 hours and product mix changes often"
+     ]
+    ],
+    "diff": [
+     [
+      "test",
+      "Some companies do only wafer test, so the scope differs"
+     ],
+     [
+      "pkgdev",
+      "Structure and process are fitted within the customer’s spec"
+     ]
+    ],
+    "fit": "People who want to learn fast where products are finished",
+    "chk": "Memory or logic focus, assembly or test focus, plant location and shift work",
+    "co": [
+     [
+      "ASE",
+      "The largest OSAT"
+     ],
+     [
+      "Amkor",
+      "Advanced packaging and test"
+     ],
+     [
+      "JCET",
+      "Assembly and test in China"
+     ],
+     [
+      "Powertech Technology",
+      "Memory packaging and test"
+     ]
+    ]
+   }
+  }
+ ]
+}

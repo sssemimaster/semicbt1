@@ -7,7 +7,7 @@ SRC = {
     'questions': ['question', 'options', 'explanation', 'answer'],
     'interviews': ['question', 'follow_up', 'follow_up_answer', 'interview_answer', 'key_points'],
     'glossary': ['t', 'd', 'e', 'u'],
-    'careers': ['name', 'one', 'todo', 'flow', 'know', 'ask'],
+    'careers': ['name', 'one', 'todo', 'flow', 'know', 'ask', 'more'],
     'majors': ['name', 'alias', 'why'],
 }
 

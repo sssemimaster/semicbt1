@@ -1,7 +1,7 @@
 [
   {
     "id": "pe",
-    "_h": "3e1623da",
+    "_h": "f0bc3ce3",
     "name": "Process Engineer (Manufacturing)",
     "one": "Manages and improves process conditions so each step on the high-volume line runs stably at the required quality.",
     "todo": [
@@ -18,11 +18,37 @@
     "ask": [
       "Explain what you check first when changing a process condition.",
       "How do you verify the effect of a condition change on yield?"
-    ]
+    ],
+    "more": {
+      "names": "Process Engineer · Manufacturing Process Engineer",
+      "work": "Mostly days, with some shift or on-call duty depending on line and seniority",
+      "kpi": [
+        "Process capability (Cpk)",
+        "Yield",
+        "Excursion rate"
+      ],
+      "tools": "SPC system · JMP · Python · Thickness and CD metrology",
+      "case": "When a thickness chart drifts to one side",
+      "steps": [
+        "Compare with other chambers of the same tool to narrow the scope",
+        "Overlay gas flow, temperature and part hours to pick likely causes",
+        "Confirm with split wafers, then change the recipe"
+      ],
+      "good": "Results of a change come back quickly as numbers",
+      "hard": "The line never stops, so urgent calls are common",
+      "prep": [
+        "Write up a lab course where you changed one variable at a time to find a cause",
+        "Learn basic statistics and plot variation in Python or JMP"
+      ],
+      "vs": [
+        "Process development creates new conditions; manufacturing keeps them giving the same result every day",
+        "Equipment engineers own tool condition; process engineers own the wafer result"
+      ]
+    }
   },
   {
     "id": "eq",
-    "_h": "573e44fe",
+    "_h": "a2fb6dec",
     "name": "Equipment Engineer",
     "one": "Maintains tools so they run to spec without stopping, and pushes their performance higher.",
     "todo": [
@@ -39,11 +65,85 @@
     "ask": [
       "Walk through, step by step, how you narrow down the cause when the same alarm keeps repeating.",
       "What metrics do you watch to raise tool uptime?"
-    ]
+    ],
+    "more": {
+      "names": "Equipment Engineer · Maintenance Engineer",
+      "work": "More shift work early on; improvement projects and day work grow with seniority",
+      "kpi": [
+        "Tool uptime",
+        "Mean time between failures (MTBF)",
+        "Mean time to repair (MTTR)"
+      ],
+      "tools": "Tool logs · FDC · Leak detector · Circuit and piping drawings",
+      "case": "When an etcher keeps stopping on the same alarm",
+      "steps": [
+        "Check sensor values at the alarm time and the latest maintenance record",
+        "Test pressure, power and transfer separately to find the faulty side",
+        "Replace the part, confirm with a test wafer and return the tool to production"
+      ],
+      "good": "You see your repair work at once and build deep tool knowledge",
+      "hard": "Long hours in the cleanroom and night calls",
+      "prep": [
+        "Mechanical and electrical basics and reading drawings",
+        "Hands-on repair or modification of club or lab equipment"
+      ],
+      "vs": [
+        "Equipment engineers look after many tools in their own fab; field service looks after one maker’s tools at many customers",
+        "Process engineers manage the recipe; equipment engineers manage the tool condition behind it"
+      ]
+    }
+  },
+  {
+    "id": "op",
+    "_h": "c96b094e",
+    "name": "Manufacturing Operator and Technician",
+    "one": "Runs tools by set standards and keeps wafer flow and tool condition on track on the floor",
+    "todo": [
+      "Loads lots as directed by MES and checks their progress.",
+      "Checks tool alarms first and takes the actions written in the standard procedure.",
+      "Helps with periodic checks and part replacement and records the work.",
+      "Hands over tool condition and open items to the next shift."
+    ],
+    "flow": "Runs the line in the order set by production control. Anything outside the procedure goes to equipment and process engineers, and their fix is brought back into production.",
+    "know": [
+      "Cleanroom rules and particles",
+      "MES and equipment states",
+      "Standard procedures and change control",
+      "Shifts and handover"
+    ],
+    "ask": [
+      "What would you do if an alarm not covered by the procedure appeared?",
+      "What do you think is needed to reduce mistakes on shift work?"
+    ],
+    "more": {
+      "names": "Manufacturing Operator · Maintenance Technician",
+      "work": "Shift work is the norm because the line runs 24 hours",
+      "kpi": [
+        "Output",
+        "Handling errors",
+        "Queue time"
+      ],
+      "tools": "MES screens · Standard operating procedures (SOP) · Shift log",
+      "case": "When a tool is idle right after shift change",
+      "steps": [
+        "Check the shift log and MES for why it stopped",
+        "Do only what the SOP allows and call an engineer for anything outside it",
+        "Record the time and action in the log"
+      ],
+      "good": "Many openings have low degree requirements, and you see the line up close",
+      "hard": "Your body has to adapt to shifts and cleanroom suits",
+      "prep": [
+        "Examples of following safety rules and fixed steps",
+        "Habits and fitness that suit shift work"
+      ],
+      "vs": [
+        "Operators run the line by set procedures; equipment engineers find causes the procedures do not cover"
+      ]
+    }
   },
   {
     "id": "yield",
-    "_h": "ddb2ab02",
+    "_h": "9ab9b2db",
     "name": "Yield Engineer",
     "one": "Monitors the share of good chips coming off each wafer (yield), finds out why yield drops, and brings it back up.",
     "todo": [
@@ -61,11 +161,37 @@
     "ask": [
       "When yield suddenly drops, in what order do you narrow down the cause?",
       "If two process conditions changed at the same time, how do you separate their effects?"
-    ]
+    ],
+    "more": {
+      "names": "Yield Engineer · Yield Enhancement Engineer",
+      "work": "Mostly days; a sudden yield drop pulls several teams together",
+      "kpi": [
+        "Yield",
+        "Defect density",
+        "Time to root cause"
+      ],
+      "tools": "Wafer map tools · SQL · Python · JMP",
+      "case": "When only edge dies fail",
+      "steps": [
+        "Overlay fail maps to find the repeating shape and start date",
+        "List the tools that failing lots have in common",
+        "Split wafers between suspect and normal tools to confirm the cause"
+      ],
+      "good": "The satisfaction of finding one cause in scattered data",
+      "hard": "Many teams are involved, so conclusions take time",
+      "prep": [
+        "Practice joining and filtering data with SQL and Python",
+        "Study how process order relates to failure patterns"
+      ],
+      "vs": [
+        "Process engineers go deep on one step; yield engineers look across all of them",
+        "Failure analysis works with physical evidence; yield works with statistical evidence"
+      ]
+    }
   },
   {
     "id": "pc",
-    "_h": "386a90bb",
+    "_h": "1d88012b",
     "name": "Production Planning & Control",
     "one": "Plans when and how many wafers to start and how fast to move them through each step, balancing delivery dates and line efficiency.",
     "todo": [
@@ -83,11 +209,36 @@
     "ask": [
       "Where do you look first when cycle time gets longer?",
       "Explain why raising tool utilization can actually increase wait time."
-    ]
+    ],
+    "more": {
+      "names": "Production Planner · Manufacturing Control Engineer",
+      "work": "Mostly days, with emergency response when the line needs it",
+      "kpi": [
+        "Turnaround time (TAT)",
+        "Work in process (WIP)",
+        "On-time delivery"
+      ],
+      "tools": "MES · Simulation tools · Excel · SQL · Python",
+      "case": "When two bottleneck tools go into maintenance together",
+      "steps": [
+        "Estimate how much piles up before them and when later steps run dry",
+        "Reorder urgent lots and adjust wafer starts",
+        "Share delivery impact with sales and set a recovery plan"
+      ],
+      "good": "You make decisions while seeing the whole fab move",
+      "hard": "Every team’s demands collide here",
+      "prep": [
+        "Queueing and inventory theory from industrial engineering",
+        "Experience setting priorities and persuading a team"
+      ],
+      "vs": [
+        "Production control decides what to make first; smart factory builds the system that carries it out"
+      ]
+    }
   },
   {
     "id": "procdev",
-    "_h": "b693223e",
+    "_h": "00ceb58a",
     "name": "Process Development Engineer",
     "one": "Develops individual unit processes such as lithography, etching and thin films to meet the needs of new devices.",
     "todo": [
@@ -106,11 +257,37 @@
     "ask": [
       "Explain why it's hard to hit etch rate and selectivity at the same time.",
       "Why can process conditions set in the R&D lab behave differently in volume production?"
-    ]
+    ],
+    "more": {
+      "names": "Process Development Engineer · R&D Process Engineer",
+      "work": "Mostly days, paced by test wafer schedules",
+      "kpi": [
+        "Hitting target thickness and CD",
+        "Uniformity",
+        "Process window"
+      ],
+      "tools": "DOE · Thickness and composition analysis · SEM and TEM images",
+      "case": "When a film must fill a narrow gap in a new structure",
+      "steps": [
+        "Choose deposition methods and precursors and plan the experiment",
+        "Use cross-section images to rule out conditions that leave voids",
+        "Find a repeatable condition and try it in the full flow with integration"
+      ],
+      "good": "You work on problems without an answer yet",
+      "hard": "Many experiments fail and results take time",
+      "prep": [
+        "Research where you designed and analyzed experiments yourself",
+        "Courses on thin films, plasma and surface reactions"
+      ],
+      "vs": [
+        "Development finds conditions that work once; manufacturing finds ones that keep working",
+        "Development owns one unit process; integration owns the links between them"
+      ]
+    }
   },
   {
     "id": "devdev",
-    "_h": "99d221f1",
+    "_h": "c584c2fc",
     "name": "Device Engineer",
     "one": "Designs the structure and materials of devices such as transistors and memory cells to meet speed, power and density targets.",
     "todo": [
@@ -129,11 +306,37 @@
     "ask": [
       "Explain why leakage current grows as transistors shrink, and how structure can reduce it.",
       "What do you gain and what do you lose by lowering the threshold voltage?"
-    ]
+    ],
+    "more": {
+      "names": "Device Engineer",
+      "work": "Research and development, mostly days",
+      "kpi": [
+        "Threshold voltage and drive current spread",
+        "Leakage",
+        "Reliability lifetime"
+      ],
+      "tools": "Parametric testers · TCAD · Python · JMP",
+      "case": "When leakage current exceeds the target",
+      "steps": [
+        "Measure across temperature and voltage to tell which kind of leakage it is",
+        "Choose what to change between doping profile and gate structure",
+        "Compare how much speed the change costs"
+      ],
+      "good": "Physics turns directly into product performance",
+      "hard": "Changing one variable moves other characteristics too",
+      "prep": [
+        "Study semiconductor physics and devices down to what each equation means",
+        "Research where you interpreted measurement data yourself"
+      ],
+      "vs": [
+        "Device engineers set electrical targets; integration sets the sequence that reaches them",
+        "Device work centers on real measurements; TCAD centers on calculation and models"
+      ]
+    }
   },
   {
     "id": "pi",
-    "_h": "a1880d12",
+    "_h": "fc9b64d6",
     "name": "Process Integration (PI) Engineer",
     "one": "Chains hundreds of unit processes in the right order to build the process flow that completes a device from start to finish.",
     "todo": [
@@ -152,11 +355,37 @@
     "ask": [
       "Give an example of a change that boosts device performance but could hurt yield.",
       "When you change one step's conditions, how do you find the later steps it affects?"
-    ]
+    ],
+    "more": {
+      "names": "Process Integration Engineer",
+      "work": "Mostly days; busiest when test wafers come out",
+      "kpi": [
+        "Test wafer yield",
+        "Number of steps",
+        "Overlay margin"
+      ],
+      "tools": "Process flow tools · Cross-section images · Electrical data",
+      "case": "When asked to change a thickness early in the flow",
+      "steps": [
+        "List every later step that meets that layer and check the effect",
+        "Run splits to see whether etch time and overlay margin hold",
+        "Adopt it only after checking device characteristics and yield"
+      ],
+      "good": "You get the widest view of how a chip is completed",
+      "hard": "Coordinating with every process owner means many meetings",
+      "prep": [
+        "Organize the eight processes by how they affect each other, not just by order",
+        "Projects where you combined several people’s results into one"
+      ],
+      "vs": [
+        "Development needs depth; integration needs breadth",
+        "Integration plans the flow before it runs; yield studies the result after"
+      ]
+    }
   },
   {
     "id": "tcad",
-    "_h": "a8b09b06",
+    "_h": "aafaee29",
     "name": "TCAD & Modeling Engineer",
     "one": "Predicts device and process outcomes with computer simulation, and turns measurements into models designers can use.",
     "todo": [
@@ -175,11 +404,85 @@
     "ask": [
       "When simulation and measurement disagree, what do you suspect first?",
       "Which experiments can simulation replace, and which can't it?"
-    ]
+    ],
+    "more": {
+      "names": "TCAD Engineer · Device Modeling Engineer",
+      "work": "Mostly days, largely desk-based computing",
+      "kpi": [
+        "Gap between model and measurement",
+        "Experiments saved"
+      ],
+      "tools": "TCAD · SPICE · Python · C++",
+      "case": "When calculated current is higher than measured",
+      "steps": [
+        "Check that doping and dimensions match the real structure",
+        "Fit physical parameters such as mobility to the data",
+        "Verify on devices of other sizes before release"
+      ],
+      "good": "You go deep into devices without entering the cleanroom",
+      "hard": "A wrong model affects the whole design team",
+      "prep": [
+        "Numerical analysis and semiconductor physics",
+        "A project comparing simulation with experiment"
+      ],
+      "vs": [
+        "Device engineers build and measure; TCAD predicts before building",
+        "Modeling makes device models; PDK packages them into a design kit"
+      ]
+    }
+  },
+  {
+    "id": "pdk",
+    "_h": "fec1c833",
+    "name": "PDK and Foundation IP Engineer",
+    "one": "Builds the design kit (PDK), standard cells and IP that let customers design chips on a process",
+    "todo": [
+      "Packages device models, design rules and standard cells into one design kit and releases it.",
+      "Creates and verifies design rule check (DRC) and layout-versus-schematic (LVS) files.",
+      "Designs foundation IP such as memory and I/O for many customers to use.",
+      "Answers customer design teams and tells process causes from design causes."
+    ],
+    "flow": "Takes device characteristics from device development and modeling, and the basis for design rules from integration. The kit is used by circuit and physical designers at fabless companies and design houses.",
+    "know": [
+      "Design rules (DRC, LVS) and DFM",
+      "Chip design flow",
+      "Transistors",
+      "Scripting (Python, Tcl)"
+    ],
+    "ask": [
+      "What goes wrong when design rules are too loose, and when they are too strict?",
+      "Explain why a foundry needs people who understand circuits."
+    ],
+    "more": {
+      "names": "PDK Engineer · Foundation IP Engineer · Design Enablement",
+      "work": "Mostly days, released to match customer schedules and process versions",
+      "kpi": [
+        "PDK release schedule",
+        "Model accuracy",
+        "Time to resolve customer questions"
+      ],
+      "tools": "EDA tools · SPICE · Python · SKILL · Tcl",
+      "case": "When releasing a design kit for a new process version",
+      "steps": [
+        "Check that device models, design rules and standard cells share one version",
+        "Run a test circuit from design through verification",
+        "Summarize the changes for customer design teams"
+      ],
+      "good": "You come to understand both process and design",
+      "hard": "The work is less visible and version control is demanding",
+      "prep": [
+        "Circuit design tools and scripting",
+        "A project linking process knowledge to design rules"
+      ],
+      "vs": [
+        "Circuit designers make a product chip; PDK and IP teams make building blocks many customers use",
+        "PDK supports design tools; tool-maker applications support equipment processes"
+      ]
+    }
   },
   {
     "id": "mask",
-    "_h": "975095e9",
+    "_h": "54308ff6",
     "name": "Photomask Design & Manufacturing",
     "one": "Converts circuit design data into mask data the exposure tool can use, and builds the pattern on a glass plate without defects.",
     "todo": [
@@ -198,11 +501,36 @@
     "ask": [
       "Explain why a single mask defect can turn into defects across an entire wafer.",
       "Explain why OPC is needed."
-    ]
+    ],
+    "more": {
+      "names": "Mask Engineer · OPC Engineer",
+      "work": "Design and data work is mostly days; mask shops often run shifts",
+      "kpi": [
+        "Mask defects",
+        "CD and placement accuracy",
+        "Turnaround"
+      ],
+      "tools": "OPC software · E-beam writer · Mask inspection tools",
+      "case": "When every die on a wafer has a defect at the same spot",
+      "steps": [
+        "Convert the repeating position to mask coordinates",
+        "Inspect the mask to tell particles from pattern defects",
+        "Clean or repair it, or remake it if that fails"
+      ],
+      "good": "You work where design meets process",
+      "hard": "One tiny defect has a very large effect",
+      "prep": [
+        "Optics (diffraction, interference) and how lithography works",
+        "Experience with a layout tool"
+      ],
+      "vs": [
+        "Physical design makes the chip drawing; mask engineers make the plate that prints it with light"
+      ]
+    }
   },
   {
     "id": "pkgdev",
-    "_h": "9244f51c",
+    "_h": "5fbb3986",
     "name": "Package Development Engineer",
     "one": "Designs and validates package structures that mount and connect the chip to a substrate, exchange signals and power with the outside world, and shed heat.",
     "todo": [
@@ -221,11 +549,37 @@
     "ask": [
       "Explain how the thermal expansion mismatch between chip and substrate causes warpage and cracks.",
       "How does package structure affect signal speed?"
-    ]
+    ],
+    "more": {
+      "names": "Package Development Engineer",
+      "work": "Mostly days, working with customers and suppliers around prototypes",
+      "kpi": [
+        "Warpage",
+        "Thermal resistance",
+        "Reliability test results"
+      ],
+      "tools": "Thermal and stress simulation · X-ray and acoustic inspection · CAD",
+      "case": "When joints crack after temperature cycling",
+      "steps": [
+        "Locate the crack in cross-section",
+        "Calculate stress using each material’s thermal expansion",
+        "Change substrate thickness or molding material and test again"
+      ],
+      "good": "Mechanics, materials and electronics all come into play",
+      "hard": "Each test takes long, so schedules are tight",
+      "prep": [
+        "Mechanics of materials, heat transfer and simulation tools",
+        "A project where you compared and chose materials"
+      ],
+      "vs": [
+        "Development decides the structure; manufacturing builds it every day",
+        "Advanced packaging focuses on joining chips to each other"
+      ]
+    }
   },
   {
     "id": "adv",
-    "_h": "3f2ab6be",
+    "_h": "03c60f33",
     "name": "Advanced Packaging Engineer (2.5D, 3D, HBM)",
     "one": "Develops packages that link multiple chips side by side (2.5D) or stacked (3D) so they work like one high-performance system.",
     "todo": [
@@ -244,11 +598,36 @@
     "ask": [
       "Explain the structural reason HBM delivers higher bandwidth than conventional memory.",
       "What gets harder the more chips you stack?"
-    ]
+    ],
+    "more": {
+      "names": "Advanced Packaging Engineer (2.5D, 3D, HBM)",
+      "work": "Mostly days, often under customer-driven schedules",
+      "kpi": [
+        "Stacking yield",
+        "Bond defects",
+        "Warpage and temperature"
+      ],
+      "tools": "TSV and bonding tools · X-ray inspection · Thermal simulation",
+      "case": "When a taller stack fails at the middle layers",
+      "steps": [
+        "See whether failures cluster at certain layers or edges",
+        "Check die warpage together with bonding temperature and pressure",
+        "Change die thickness or fill material and stack again"
+      ],
+      "good": "A field where investment has grown with AI memory",
+      "hard": "You need to know both front-end and back-end processes",
+      "prep": [
+        "Practice explaining TSV, bonding and heat as one story",
+        "Experiments with materials or joining"
+      ],
+      "vs": [
+        "Package development centers on chip-to-substrate; advanced packaging centers on chip-to-chip"
+      ]
+    }
   },
   {
     "id": "pkgmfg",
-    "_h": "ed986a82",
+    "_h": "d6689ffe",
     "name": "Package Manufacturing Engineer",
     "one": "Runs the assembly steps — cutting, attaching, connecting and sealing chips — stably in volume and raises yield.",
     "todo": [
@@ -266,11 +645,37 @@
     "ask": [
       "Explain the difference between wire bonding and flip chip and how you'd choose between them.",
       "Where do you look first when post-assembly defects rise?"
-    ]
+    ],
+    "more": {
+      "names": "Packaging Process Engineer · Assembly Engineer",
+      "work": "Mostly days, with some shift or on-call duty",
+      "kpi": [
+        "Assembly yield",
+        "Units per hour",
+        "Defect rate (ppm)"
+      ],
+      "tools": "SPC · Vision inspection · Wire pull and shear testers",
+      "case": "When non-stick wire bonds suddenly rise",
+      "steps": [
+        "See whether failures cluster on a tool or material lot",
+        "Check pad contamination and bonding conditions separately",
+        "Fix the condition and confirm strength with a pull test"
+      ],
+      "good": "You see products being finished with your own eyes",
+      "hard": "Many product types make conditions complex to manage",
+      "prep": [
+        "Learn the assembly sequence and names of defects",
+        "Experience comparing defect rates with statistics"
+      ],
+      "vs": [
+        "Front-end process engineers handle wafers; packaging engineers handle separated dies",
+        "Packaging builds the product; test screens it"
+      ]
+    }
   },
   {
     "id": "test",
-    "_h": "7c4affac",
+    "_h": "d42b2e8b",
     "name": "Test Engineer",
     "one": "Uses test equipment and programs to screen whether finished wafers and chips work to spec, and cuts test time and cost.",
     "todo": [
@@ -289,11 +694,37 @@
     "ask": [
       "Explain how to cut test time while keeping defect coverage.",
       "When the same chip gives different results on different testers, what do you check?"
-    ]
+    ],
+    "more": {
+      "names": "Test Engineer · ATE Engineer",
+      "work": "Mostly days; test floor support may involve shifts",
+      "kpi": [
+        "Test time",
+        "Retest rate",
+        "Customer defects (DPPM)"
+      ],
+      "tools": "ATE · C/C++ · Python · Probe cards",
+      "case": "When the same chip gives different results on each tester",
+      "steps": [
+        "Measure a reference chip on several testers to quantify the gap",
+        "Check contact resistance, temperature and supply in order",
+        "Adjust program margins and calibration, then compare again"
+      ],
+      "good": "You handle both code and hardware",
+      "hard": "Missed defects hurt customers; strict limits hurt yield",
+      "prep": [
+        "Measurement and circuit basics, plus C or Python",
+        "Experience setting a limit from a data distribution"
+      ],
+      "vs": [
+        "DFT puts test circuits inside the chip; test engineers use them to test it",
+        "PE improves the product during development; test focuses on screening efficiently in volume"
+      ]
+    }
   },
   {
     "id": "fa",
-    "_h": "9944d10f",
+    "_h": "ea89ec8a",
     "name": "Failure Analysis (FA) Engineer",
     "one": "Opens up failed chips or wafers and uncovers, with physical evidence, where and why the failure happened.",
     "todo": [
@@ -312,11 +743,36 @@
     "ask": [
       "Explain the steps for tracing an electrically failing chip to its physical cause.",
       "When would you use SEM and when TEM?"
-    ]
+    ],
+    "more": {
+      "names": "Failure Analysis Engineer",
+      "work": "Mostly days; urgent customer failures bring tight deadlines",
+      "kpi": [
+        "Analysis turnaround",
+        "Root cause rate"
+      ],
+      "tools": "FIB · SEM and TEM · Emission and thermal microscopy · Composition analysis",
+      "case": "When a dead chip comes back from a customer",
+      "steps": [
+        "Reproduce the same symptom electrically first",
+        "Find the spot that emits heat or light to narrow the location",
+        "Cut there, view the cross-section and link it to process history"
+      ],
+      "good": "You reach conclusions from visible evidence",
+      "hard": "Once a sample is cut there is no going back",
+      "prep": [
+        "Hands-on electron microscopy and materials analysis",
+        "Writing reports that lead from observation to cause"
+      ],
+      "vs": [
+        "FA follows one chip to the end; yield looks at trends over thousands of wafers",
+        "Metrology measures whether things are normal; FA explains why they broke"
+      ]
+    }
   },
   {
     "id": "rel",
-    "_h": "1c3db221",
+    "_h": "76c29924",
     "name": "Reliability Engineer",
     "one": "Confirms ahead of time, under harsh test conditions, that chips will keep working without failure for a set period under set conditions.",
     "todo": [
@@ -335,11 +791,37 @@
     "ask": [
       "Explain why accelerated tests can confirm years of lifetime in a short time.",
       "What kinds of failures can show up in temperature-cycling tests?"
-    ]
+    ],
+    "more": {
+      "names": "Reliability Engineer",
+      "work": "Mostly days; tests run for weeks to months",
+      "kpi": [
+        "Predicted lifetime",
+        "Qualification pass rate",
+        "Failure rate (FIT)"
+      ],
+      "tools": "Temperature and humidity chambers · Weibull statistics · JEDEC standards",
+      "case": "When a few chips fail early in a life test",
+      "steps": [
+        "Use the failure-time distribution to tell early failures from wear-out",
+        "Confirm the location with failure analysis",
+        "Repeat the test on samples with the cause fixed"
+      ],
+      "good": "You build the evidence that products last",
+      "hard": "Results arrive slowly, so there is a lot of waiting",
+      "prep": [
+        "Probability, statistics and lifetime distributions",
+        "Why temperature and voltage shorten lifetime"
+      ],
+      "vs": [
+        "Reliability looks at what happens over time; QA looks at what ships now",
+        "Test checks every chip briefly; reliability tests a few for a long time"
+      ]
+    }
   },
   {
     "id": "qa",
-    "_h": "e6863ce4",
+    "_h": "b7104b42",
     "name": "Quality Assurance (QA) Engineer",
     "one": "Checks that processes, materials and products meet quality standards, and manages problems all the way through root cause and prevention.",
     "todo": [
@@ -358,11 +840,37 @@
     "ask": [
       "Why might customers still see defects even when process data is within spec?",
       "When a defect is found, in what order do you handle containment, root-cause investigation and prevention?"
-    ]
+    ],
+    "more": {
+      "names": "Quality Engineer · Quality Assurance Engineer",
+      "work": "Mostly days, with customer contact and some travel",
+      "kpi": [
+        "Customer defects (DPPM)",
+        "Response time",
+        "Repeat issues"
+      ],
+      "tools": "SPC · 8D reports · JMP · Excel · Python",
+      "case": "When a process problem surfaces just before shipment",
+      "steps": [
+        "Define the affected lots and stop shipment",
+        "Gather extra measurements to judge whether they can ship",
+        "Record the decision and reason, and fix the rule that let it happen"
+      ],
+      "good": "The last place that decides whether product ships",
+      "hard": "You must defend decisions that clash with production",
+      "prep": [
+        "Basic statistics and quality tools (8D, 5-Why)",
+        "Experience persuading others with evidence"
+      ],
+      "vs": [
+        "PE completes the product; QA looks at risk from the customer’s side",
+        "Reliability runs the tests; QA decides using the results"
+      ]
+    }
   },
   {
     "id": "metro",
-    "_h": "58112d4c",
+    "_h": "bcac1916",
     "name": "Metrology & Materials Analysis Engineer",
     "one": "Measures thickness, line width and defects on the wafer and analyzes material structure and composition to confirm processes and materials came out as intended.",
     "todo": [
@@ -381,11 +889,85 @@
     "ask": [
       "Explain why a measured value can differ from the real one.",
       "Why use methods that don't cut the wafer when measuring thickness?"
-    ]
+    ],
+    "more": {
+      "names": "Metrology Engineer · Inspection Engineer",
+      "work": "Mostly days; in-line support may involve shifts",
+      "kpi": [
+        "Measurement repeatability",
+        "Defect capture rate",
+        "Measurement time"
+      ],
+      "tools": "CD-SEM · Ellipsometer · XRD and XPS · Optical inspection",
+      "case": "When two tools measure the same wafer differently",
+      "steps": [
+        "Measure the same spot repeatedly to separate tool and operator error",
+        "Use a reference sample to see which one is right",
+        "Match conditions and set a tolerance"
+      ],
+      "good": "You turn every process result into numbers",
+      "hard": "You are asked first whether it is the process or the measurement",
+      "prep": [
+        "How optical, X-ray and electron-beam measurement works",
+        "Experiments where you examined error and repeatability"
+      ],
+      "vs": [
+        "Metrology looks fast without cutting the wafer; FA cuts it and looks deep"
+      ]
+    }
+  },
+  {
+    "id": "prodeng",
+    "_h": "7db565e9",
+    "name": "Product Engineer (PE)",
+    "one": "Builds test conditions to check that a new chip works as intended and brings the product to a level ready for volume",
+    "todo": [
+      "Designs wafer and package test conditions from the product spec.",
+      "Analyzes speed, power and failure distributions of prototypes to find weak points.",
+      "Tells whether a failure came from design or process and fixes it together with them.",
+      "Sets the test items and limits to hand over to volume production."
+    ],
+    "flow": "Receives prototypes from the design center and process integration, verifies them and returns the results to both. Test and manufacturing engineers take over the finished test conditions, and QA judges shipment.",
+    "know": [
+      "EDS test flow",
+      "Yield",
+      "Memory operation",
+      "Statistics and programming"
+    ],
+    "ask": [
+      "A prototype fails only at a certain temperature. In what order would you look for the cause?",
+      "Explain what improves and what worsens when you add test items."
+    ],
+    "more": {
+      "names": "Product Engineer",
+      "work": "Mostly days; busiest near the end of development",
+      "kpi": [
+        "Product yield",
+        "Speed bin distribution",
+        "Development schedule"
+      ],
+      "tools": "Testers · C · Python · Fail bit maps",
+      "case": "When a prototype fails only at high speed",
+      "steps": [
+        "Vary voltage and temperature to map where it fails",
+        "Use failing cell locations to separate design from process causes",
+        "Fix it with design and process teams and check on the next prototype"
+      ],
+      "good": "You meet design, device and process teams all at once",
+      "hard": "You are called first wherever the cause lies",
+      "prep": [
+        "Device and circuit basics and data analysis",
+        "Experience chasing a stubborn problem to the end"
+      ],
+      "vs": [
+        "PE asks why it fails; test asks how fast failures can be screened",
+        "PE completes the product; QA judges from the customer’s side whether to ship"
+      ]
+    }
   },
   {
     "id": "facility",
-    "_h": "507bf04e",
+    "_h": "51fbaa7e",
     "name": "Fab Facilities Engineer (Utilities)",
     "one": "Designs the foundations a fab runs on — cleanroom air, power, cooling water and ultrapure water — and supplies them without interruption, 24 hours a day.",
     "todo": [
@@ -404,11 +986,37 @@
     "ask": [
       "Explain why cleanroom temperature, humidity and vibration are controlled so strictly.",
       "What facilities does a fab need to protect itself during a power outage?"
-    ]
+    ],
+    "more": {
+      "names": "Facilities Engineer · Utility Engineer",
+      "work": "Operations run shifts; design and expansion are mostly days",
+      "kpi": [
+        "Supply downtime",
+        "Temperature and humidity deviation",
+        "Energy use"
+      ],
+      "tools": "Central monitoring · P&ID drawings · Power system diagrams",
+      "case": "When cooling water temperature creeps up",
+      "steps": [
+        "Find which pump or cooling tower it started from",
+        "Switch to standby equipment to keep supply going",
+        "Fix the cause and tell the line which tools and times were affected"
+      ],
+      "good": "You support the whole site and learn a wide range of systems",
+      "hard": "Invisible when all is well, heavy pressure in an incident",
+      "prep": [
+        "Heat, fluid and electrical systems courses",
+        "Relevant engineering licenses (electrical, HVAC, plant systems)"
+      ],
+      "vs": [
+        "Facilities bring water, power and air to the tool; equipment engineers own the tool",
+        "Facilities handle water, power and HVAC; gas and chemical teams handle specialty materials"
+      ]
+    }
   },
   {
     "id": "gas",
-    "_h": "eb11be63",
+    "_h": "9926b624",
     "name": "Gas & Chemical Engineer",
     "one": "Stores the specialty gases and chemicals used in processing safely and delivers them to the tools at the required purity.",
     "todo": [
@@ -427,11 +1035,36 @@
     "ask": [
       "How do you prepare for leaks when handling toxic or flammable gases?",
       "What happens to the process when gas purity drops?"
-    ]
+    ],
+    "more": {
+      "names": "Gas and Chemical Engineer",
+      "work": "Supply operations often run shifts",
+      "kpi": [
+        "Supply purity",
+        "Leak incidents",
+        "Pressure stability"
+      ],
+      "tools": "Gas cabinets · Leak detectors · P&ID · Safety data sheets (SDS)",
+      "case": "When a gas detector alarms",
+      "steps": [
+        "Confirm automatic shutoff and evacuate people first",
+        "Match the detector location with piping to narrow the leaking section",
+        "Repair, leak-test and check purity before restoring supply"
+      ],
+      "good": "Chemistry knowledge applies directly to safety and quality",
+      "hard": "A small mistake can become a serious accident",
+      "prep": [
+        "Chemical engineering fluids and piping, and chemical safety",
+        "Licenses in gas, chemical or hazardous materials"
+      ],
+      "vs": [
+        "Gas and chemical teams run the supply; EHS sets standards and checks"
+      ]
+    }
   },
   {
     "id": "ehs",
-    "_h": "2402951a",
+    "_h": "c06ff546",
     "name": "Environment, Health & Safety (EHS)",
     "one": "Prevents accidents, keeps the plant compliant and manages environmental impact in a factory full of hazardous gases, chemicals and equipment.",
     "todo": [
@@ -451,11 +1084,36 @@
     "ask": [
       "When bringing in a new chemical, what's the first thing to check from a safety standpoint?",
       "Explain why near misses are recorded and shared."
-    ]
+    ],
+    "more": {
+      "names": "EHS Engineer (Environment, Health and Safety)",
+      "work": "Mostly days, with emergency response for incidents and inspections",
+      "kpi": [
+        "Incidents and near misses",
+        "Action closure rate",
+        "Emission compliance"
+      ],
+      "tools": "Risk assessment · Process safety management (PSM) · Work permits",
+      "case": "When a near miss is reported during maintenance",
+      "steps": [
+        "Stop the same work and record exactly what happened",
+        "Find the missing step between lockout and protective gear",
+        "Fix the procedure and share it with other lines"
+      ],
+      "good": "A clear purpose: protecting people",
+      "hard": "You often have to ask the floor to accept inconvenience",
+      "prep": [
+        "Safety, chemical safety or environmental engineering licenses",
+        "Experience finding and applying regulations"
+      ],
+      "vs": [
+        "EHS sets rules for all work; gas and chemical teams operate the supply equipment"
+      ]
+    }
   },
   {
     "id": "install",
-    "_h": "27c0ce30",
+    "_h": "42b299c9",
     "name": "Equipment Installation & Setup Engineer",
     "one": "Brings new tools into a customer's fab, assembles and hooks them up, and gets them ready for first operation.",
     "todo": [
@@ -474,11 +1132,36 @@
     "ask": [
       "If you can't pull vacuum during installation, what do you check and in what order?",
       "What do you verify in an acceptance test?"
-    ]
+    ],
+    "more": {
+      "names": "Installation Engineer · Upgrade and Relocation Engineer",
+      "work": "Follows customer move-in dates, with travel and long assignments",
+      "kpi": [
+        "Installation time",
+        "Acceptance test pass",
+        "Rework"
+      ],
+      "tools": "Torque wrenches · Levels · Leak detectors · Install manuals",
+      "case": "When a newly installed tool cannot reach target vacuum",
+      "steps": [
+        "Leak-check pipe joints and door seals in order",
+        "Refit the most recently assembled parts first",
+        "Record the pump-down curve and review it with the customer"
+      ],
+      "good": "You see a tool come alive from an empty space",
+      "hard": "Schedules depend on the customer and you move around a lot",
+      "prep": [
+        "Hands-on mechanical assembly and wiring",
+        "Experience following an English manual"
+      ],
+      "vs": [
+        "Installation runs until first operation; field service takes over after that"
+      ]
+    }
   },
   {
     "id": "fae",
-    "_h": "f26d9d55",
+    "_h": "1fe2456b",
     "name": "Applications Engineer (Technical Support)",
     "one": "Helps a tool reach target performance in the customer's process by tuning process conditions and interpreting results.",
     "todo": [
@@ -497,11 +1180,37 @@
     "ask": [
       "Explain why the same tool gives different results at different customers.",
       "When a customer complains, how do you tell a tool problem from a process problem?"
-    ]
+    ],
+    "more": {
+      "names": "Applications Engineer · Process Engineer (tool maker)",
+      "work": "Demos in your own lab, problem solving at customer lines; some openings ask for a master’s degree",
+      "kpi": [
+        "Evaluation pass rate",
+        "Uniformity target",
+        "Time to resolution"
+      ],
+      "tools": "DOE · Metrology · Process recipes · Presentations",
+      "case": "When uniformity misses the target in a customer evaluation",
+      "steps": [
+        "Separate the effects of gas ratio, pressure and temperature by experiment",
+        "Check that the better condition did not hurt other properties",
+        "Propose the condition to the customer with evidence"
+      ],
+      "good": "You work with process, tools and customers",
+      "hard": "The customer’s schedule and needs come first",
+      "prep": [
+        "Process experiments and design of experiments",
+        "Writing and presenting in English"
+      ],
+      "vs": [
+        "Applications improve results; field service keeps tools running",
+        "Development tunes for the product at a chip maker; applications tune for the tool"
+      ]
+    }
   },
   {
     "id": "eqrd",
-    "_h": "cf4b314f",
+    "_h": "e5eaa1a9",
     "name": "Equipment R&D Engineer",
     "one": "Designs and develops the structure, controls and software of tools that enable next-generation processes.",
     "todo": [
@@ -520,11 +1229,36 @@
     "ask": [
       "What design factors do you look at to improve uniformity inside a chamber?",
       "Why do you need process knowledge to develop equipment?"
-    ]
+    ],
+    "more": {
+      "names": "Equipment R&D Engineer (Mechanical, Electrical, Controls, Software)",
+      "work": "Mostly days; busy during prototype builds and customer evaluations",
+      "kpi": [
+        "Prototype evaluation",
+        "Cost",
+        "Failure rate"
+      ],
+      "tools": "3D CAD · Thermal and flow simulation · PLC · C++ and C#",
+      "case": "When the edge of a new chamber runs cold",
+      "steps": [
+        "Use simulation to find where heat escapes",
+        "Compare designs with different heater layouts and materials",
+        "Measure the prototype and check it against simulation"
+      ],
+      "good": "A tool you designed goes onto a production line",
+      "hard": "Development is long and depends on customer evaluation",
+      "prep": [
+        "Go deep in one of mechanical, electrical or controls",
+        "A project from design through build and test"
+      ],
+      "vs": [
+        "R&D creates new tools; installation sets them up at the customer"
+      ]
+    }
   },
   {
     "id": "matrd",
-    "_h": "d6f66f0f",
+    "_h": "719e37b7",
     "name": "Materials R&D Scientist",
     "one": "Researches the composition and synthesis of process materials such as photoresists, gases, chemicals and slurries, and develops them to perform in customer processes.",
     "todo": [
@@ -543,11 +1277,37 @@
     "ask": [
       "Explain why trace impurities in a material can lead to device failures.",
       "What evaluations does a new material go through before it's used in a customer's process?"
-    ]
+    ],
+    "more": {
+      "names": "Materials R&D Scientist (resists, precursors, etchants, slurries)",
+      "work": "Mostly days; synthesis and analysis are a large part of the work",
+      "kpi": [
+        "Purity",
+        "Customer evaluation pass",
+        "Development time"
+      ],
+      "tools": "GC, HPLC, NMR · ICP-MS · Synthesis equipment",
+      "case": "When metal impurities in a new precursor exceed the limit",
+      "steps": [
+        "Separate raw material, reaction and purification to find where it entered",
+        "Change purification and confirm by trace analysis",
+        "Check that purity holds at production scale"
+      ],
+      "good": "Chemistry majors use their field most directly",
+      "hard": "Customer approval can take years",
+      "prep": [
+        "Organic, inorganic or polymer synthesis and analysis labs",
+        "Experience explaining results from your lab notebook"
+      ],
+      "vs": [
+        "R&D creates a new formula; quality makes every batch the same",
+        "Materials R&D finds the material; process development finds how to use it"
+      ]
+    }
   },
   {
     "id": "matqa",
-    "_h": "a864f2bd",
+    "_h": "38e8da29",
     "name": "Materials Quality & Technical Sales",
     "one": "Manages the quality of supplied materials and handles customer evaluations and technical questions to get the material adopted.",
     "todo": [
@@ -566,11 +1326,37 @@
     "ask": [
       "When material properties vary slightly from lot to lot, how does that affect the customer's process and how do you respond?",
       "Walk through the stages a new material goes through to win customer qualification."
-    ]
+    ],
+    "more": {
+      "names": "Materials Quality Engineer · Technical Sales",
+      "work": "Mostly days, with customer visits and travel",
+      "kpi": [
+        "Lot-to-lot variation",
+        "Customer claims",
+        "Approval schedule"
+      ],
+      "tools": "ICP-MS · Particle counters · SPC · 8D reports",
+      "case": "When a customer says defects rose with a recent lot",
+      "steps": [
+        "Re-analyze retained samples for any difference",
+        "Look for changes in raw material and production history",
+        "Send a replacement lot and reply with a written plan"
+      ],
+      "good": "You learn both technology and sales",
+      "hard": "You mediate between customer and production",
+      "prep": [
+        "Analytical chemistry and statistics",
+        "Experience explaining hard topics to different audiences"
+      ],
+      "vs": [
+        "Chip-maker QA owns the chip; materials quality owns what the chip is made with",
+        "Technical sales centers on evaluation and approval; general sales on contracts and volume"
+      ]
+    }
   },
   {
     "id": "arch",
-    "_h": "568fc754",
+    "_h": "7fc7c3ff",
     "name": "System Architect",
     "one": "Defines what a chip must do and sets its overall structure — how it splits into blocks and at what performance, power and size.",
     "todo": [
@@ -589,11 +1375,37 @@
     "ask": [
       "Explain why memory bandwidth can become the bottleneck when compute is sufficient but real performance falls short.",
       "How do you judge the trade-off between performance and power?"
-    ]
+    ],
+    "more": {
+      "names": "SoC Architect · System Architect",
+      "work": "Mostly days; more master’s, PhD and experienced hires than entry-level",
+      "kpi": [
+        "Target performance",
+        "Performance per watt",
+        "Die area"
+      ],
+      "tools": "C++ and SystemC performance models · Python · Benchmarks",
+      "case": "When adding compute units does not raise speed",
+      "steps": [
+        "Use a performance model to split compute from data movement time",
+        "Compare memory bandwidth and buffer sizes",
+        "Weigh added area and power before fixing the structure"
+      ],
+      "good": "You set the direction of the chip first",
+      "hard": "It needs broad knowledge, and results come years later",
+      "prep": [
+        "Computer architecture, operating systems and C++",
+        "A project comparing designs with a simple performance model"
+      ],
+      "vs": [
+        "Architecture decides what to build; RTL decides how it behaves",
+        "Product planning captures market needs; architecture finds a structure that meets them"
+      ]
+    }
   },
   {
     "id": "analog",
-    "_h": "48a9e349",
+    "_h": "53ef05d7",
     "name": "Analog Circuit Designer",
     "one": "Designs, at the transistor level, circuits that handle continuous signals such as voltage and current (amplifiers, power supplies, data converters and more).",
     "todo": [
@@ -612,11 +1424,37 @@
     "ask": [
       "How do you design for the same performance across process, voltage and temperature variation?",
       "Explain how tiny differences between transistors (mismatch) affect a circuit."
-    ]
+    ],
+    "more": {
+      "names": "Analog Circuit Design Engineer",
+      "work": "Mostly days; busy before tape-out",
+      "kpi": [
+        "Gain, bandwidth and noise specs",
+        "Power",
+        "Area"
+      ],
+      "tools": "Cadence Virtuoso · SPICE · Oscilloscopes",
+      "case": "When simulation looks fine but the reference voltage drifts on silicon",
+      "steps": [
+        "Measure across temperature and supply to narrow the conditions",
+        "Recalculate with wiring resistance and device matching included",
+        "Fix the layout for the next prototype"
+      ],
+      "good": "Expertise deepens with experience",
+      "hard": "It takes long to learn, and many openings want a master’s degree",
+      "prep": [
+        "Electronic circuits and device physics",
+        "Experience designing and measuring an amplifier or LDO"
+      ],
+      "vs": [
+        "Analog designs continuous voltages; digital designs sequences of 0s and 1s",
+        "Analog layout is drawn largely by hand, paired with the circuit designer"
+      ]
+    }
   },
   {
     "id": "rtl",
-    "_h": "0da33245",
+    "_h": "b1af0cc2",
     "name": "Digital Design Engineer (RTL)",
     "one": "Designs compute blocks (CPUs, controllers, etc.) by describing in a hardware description language (RTL) how they behave every clock cycle.",
     "todo": [
@@ -635,11 +1473,38 @@
     "ask": [
       "What are setup and hold violations, and how do you fix them?",
       "Explain why signals can get corrupted between two blocks on different clocks."
-    ]
+    ],
+    "more": {
+      "names": "RTL Design Engineer · Digital Design Engineer",
+      "work": "Mostly days; busy before tape-out",
+      "kpi": [
+        "Clock target",
+        "Area",
+        "Power",
+        "Open bugs"
+      ],
+      "tools": "Verilog and SystemVerilog · Synthesis · FPGA · Git",
+      "case": "When synthesis misses the target clock",
+      "steps": [
+        "Find which calculation is the slowest path",
+        "Split it and insert a register",
+        "Check with verification that the added latency is safe"
+      ],
+      "good": "The behavior you imagine becomes hardware",
+      "hard": "Very hard to fix once the chip is made",
+      "prep": [
+        "Digital logic and computer architecture",
+        "A Verilog project you ran on an FPGA"
+      ],
+      "vs": [
+        "RTL builds it; verification finds where it is wrong",
+        "RTL writes the circuit; firmware writes the code that drives it"
+      ]
+    }
   },
   {
     "id": "dv",
-    "_h": "ec5efab4",
+    "_h": "fd21415d",
     "name": "Design Verification (DV) Engineer",
     "one": "Builds test environments (testbenches) to confirm by simulation, before the chip is made, that the design works to spec.",
     "todo": [
@@ -658,11 +1523,37 @@
     "ask": [
       "What's your criterion for deciding verification is done?",
       "Explain why not finding bugs doesn't mean there are none."
-    ]
+    ],
+    "more": {
+      "names": "Design Verification Engineer",
+      "work": "Mostly days; busiest before tape-out",
+      "kpi": [
+        "Coverage",
+        "Bugs found",
+        "Regression pass rate"
+      ],
+      "tools": "SystemVerilog and UVM · Simulators · Waveform viewers · Python",
+      "case": "When a random test fails only once in a while",
+      "steps": [
+        "Rerun with the same seed to reproduce it",
+        "Trace the waveform back to the first wrong moment",
+        "Write the smallest reproducer, hand it to the designer and add it to the tests"
+      ],
+      "good": "Every bug you find makes the product better",
+      "hard": "It is hard to be sure you are done",
+      "prep": [
+        "SystemVerilog and object-oriented programming",
+        "Building a testbench for a small block"
+      ],
+      "vs": [
+        "Designers build it one way; verification doubts every case",
+        "Verification checks the design before it is made; test checks the real chip after"
+      ]
+    }
   },
   {
     "id": "pd",
-    "_h": "854664d0",
+    "_h": "e07a4da2",
     "name": "Physical Design Engineer (Layout)",
     "one": "Turns logic circuits into actual positions and wiring on the chip, producing the final layout that meets area, speed and power targets.",
     "todo": [
@@ -681,11 +1572,37 @@
     "ask": [
       "How does longer wiring affect speed?",
       "Why are design rules necessary?"
-    ]
+    ],
+    "more": {
+      "names": "Physical Design Engineer · Place and Route · Layout Engineer",
+      "work": "Mostly days; tools often run overnight near deadlines",
+      "kpi": [
+        "Timing slack",
+        "IR drop",
+        "Design rule violations"
+      ],
+      "tools": "Innovus and ICC2 · PrimeTime · Calibre · Tcl",
+      "case": "When timing violations remain right before the deadline",
+      "steps": [
+        "Group the violating paths by cause",
+        "Fix them with the smallest change among cell size, buffers and placement",
+        "Recheck design rules and voltage drop"
+      ],
+      "good": "You create the moment a chip takes physical shape",
+      "hard": "Long tool runs and strong deadline pressure",
+      "prep": [
+        "Digital circuits, timing concepts, and Tcl or Python",
+        "Placing a small block with open-source tools"
+      ],
+      "vs": [
+        "RTL sets the logic; physical design sets position and wiring",
+        "Mask engineers turn the final layout from physical design into a plate"
+      ]
+    }
   },
   {
     "id": "dft",
-    "_h": "96e948ba",
+    "_h": "401b0af1",
     "name": "DFT Engineer",
     "one": "Builds test structures into the design up front so defects in manufactured chips are easy to find with testing.",
     "todo": [
@@ -704,11 +1621,37 @@
     "ask": [
       "How do you check a chip's internal state through external pins?",
       "What burden do DFT circuits place on area and performance?"
-    ]
+    ],
+    "more": {
+      "names": "DFT Engineer",
+      "work": "Mostly days; busy late in design and right after first silicon",
+      "kpi": [
+        "Fault coverage",
+        "Test time",
+        "Added area"
+      ],
+      "tools": "Scan and ATPG tools · MBIST · Tcl · Verilog",
+      "case": "When coverage falls slightly short of target",
+      "steps": [
+        "Find the blocks where undetected faults cluster",
+        "Add observation points or more patterns",
+        "Compare how much area and test time grew"
+      ],
+      "good": "A rare skill that links design and test",
+      "hard": "Few learning materials, so much is learned on the job",
+      "prep": [
+        "Digital logic and flip-flop structures",
+        "Adding a scan chain to a small circuit yourself"
+      ],
+      "vs": [
+        "DFT makes testing possible; test engineers do the testing",
+        "Verification looks for design mistakes; DFT prepares to catch manufacturing defects"
+      ]
+    }
   },
   {
     "id": "fw",
-    "_h": "b285e8d1",
+    "_h": "5e7c244a",
     "name": "Firmware & Embedded Software Engineer",
     "one": "Writes the software that runs on the processor inside the chip and controls the hardware.",
     "todo": [
@@ -727,11 +1670,37 @@
     "ask": [
       "Explain how you tell a hardware bug from a software bug.",
       "How do interrupts differ from polling?"
-    ]
+    ],
+    "more": {
+      "names": "Firmware Engineer · Embedded Software Engineer",
+      "work": "Mostly days; busy right after first silicon",
+      "kpi": [
+        "Read and write performance",
+        "Bugs",
+        "Power"
+      ],
+      "tools": "C/C++ · JTAG debugger · Logic analyzer · Git",
+      "case": "When a storage device will not boot after a sudden power cut",
+      "steps": [
+        "Check the log for the step where it stopped",
+        "Reproduce it by varying the moment of power loss",
+        "Fix the recovery order and add it to repeated tests"
+      ],
+      "good": "You write the software closest to the hardware",
+      "hard": "Hard to tell whether circuit or code is at fault",
+      "prep": [
+        "C, operating systems and data structures",
+        "Implementing interrupts and communication on a dev board"
+      ],
+      "vs": [
+        "Firmware runs inside the chip; smart factory systems run the fab",
+        "Firmware can be updated; a circuit is hard to change once made"
+      ]
+    }
   },
   {
     "id": "sf",
-    "_h": "8a1919c5",
+    "_h": "8531d64a",
     "name": "Smart Factory & Automation Software Engineer",
     "one": "Builds systems that link the factory's tools, material handling and production flow through software so it runs automatically.",
     "todo": [
@@ -750,11 +1719,37 @@
     "ask": [
       "How do you avoid losing in-progress lot information when communication with a tool drops?",
       "Explain why an error in an automation rule can lead to mass defects."
-    ]
+    ],
+    "more": {
+      "names": "Factory Automation Engineer · MES Engineer",
+      "work": "Mostly days; outages are covered around the clock",
+      "kpi": [
+        "System downtime",
+        "Automation rate",
+        "Transport time"
+      ],
+      "tools": "C#, Java, C++ · SQL · SECS/GEM · Message queues",
+      "case": "When a tool reports lot complete but the lot does not move on",
+      "steps": [
+        "Find the missing message in the communication log",
+        "Check whether the tool or the system stopped",
+        "Fix the resend rule and test the same case"
+      ],
+      "good": "One line of code moves the whole factory",
+      "hard": "Any stop becomes production loss at once",
+      "prep": [
+        "Programming and databases",
+        "A project communicating with equipment or sensors"
+      ],
+      "vs": [
+        "Smart factory writes the programs that run production; IT infrastructure runs the servers and network under them",
+        "Smart factory executes; data analysis builds the basis for decisions"
+      ]
+    }
   },
   {
     "id": "data",
-    "_h": "ccaabf12",
+    "_h": "a24b80e0",
     "name": "Data & AI Analyst",
     "one": "Gathers process, equipment and quality data to detect anomalies and find causes and directions for improvement.",
     "todo": [
@@ -773,11 +1768,37 @@
     "ask": [
       "Why might a highly accurate defect-prediction model still go unused on the floor?",
       "How do you approach a situation with lots of data but very rare defects?"
-    ]
+    ],
+    "more": {
+      "names": "Data Scientist · Manufacturing AI Engineer",
+      "work": "Analysis and development, mostly days",
+      "kpi": [
+        "Prediction accuracy",
+        "Inspections saved",
+        "Models in use"
+      ],
+      "tools": "Python · SQL · Machine learning libraries · Visualization",
+      "case": "When a prediction model suddenly stops matching",
+      "steps": [
+        "Check when the input data distribution changed",
+        "Match it with maintenance or recipe changes",
+        "Retrain on new data and add a monitoring rule"
+      ],
+      "good": "You work with huge amounts of real data",
+      "hard": "Cleaning data takes longer than modeling",
+      "prep": [
+        "Statistics, machine learning basics and SQL",
+        "A project where you understood process terms and analyzed data"
+      ],
+      "vs": [
+        "Yield engineers confirm causes in the process; data scientists build models and tools",
+        "Data analysis finds what to do; smart factory makes it happen automatically"
+      ]
+    }
   },
   {
     "id": "itinfra",
-    "_h": "dd07c291",
+    "_h": "683f235e",
     "name": "IT Infrastructure & AMHS Engineer",
     "one": "Reliably operates servers, networks, storage and the automated material handling system (AMHS) that moves wafers around the fab.",
     "todo": [
@@ -796,11 +1817,37 @@
     "ask": [
       "What happens to production when the material handling system stops?",
       "Explain how servers are made redundant."
-    ]
+    ],
+    "more": {
+      "names": "IT Infrastructure Engineer · AMHS Engineer",
+      "work": "Operations often have shifts or on-call duty",
+      "kpi": [
+        "System availability",
+        "Recovery time",
+        "Transport queue time"
+      ],
+      "tools": "Linux · Network gear · Virtualization and cloud · Monitoring",
+      "case": "When automated transport slows in one zone",
+      "steps": [
+        "Check vehicles, rails and network for the blockage",
+        "Reroute to keep material flowing",
+        "Fix the cause and add a monitoring rule"
+      ],
+      "good": "You run very large systems yourself",
+      "hard": "Failures can strike at any hour",
+      "prep": [
+        "Linux, networking and databases",
+        "Building and running your own server"
+      ],
+      "vs": [
+        "IT infrastructure is the base; smart factory builds production programs on top",
+        "Infrastructure keeps it running; security keeps it from leaking"
+      ]
+    }
   },
   {
     "id": "sec",
-    "_h": "a69663b7",
+    "_h": "85152b43",
     "name": "Security Engineer",
     "one": "Protects core technology such as design data, process information and factory control systems, and reviews the chip's own security features.",
     "todo": [
@@ -819,11 +1866,36 @@
     "ask": [
       "Explain why the factory equipment network is kept separate from the regular office network.",
       "Why review a chip's security features at the design stage?"
-    ]
+    ],
+    "more": {
+      "names": "Information Security Engineer · OT Security",
+      "work": "Mostly days; incident response is around the clock",
+      "kpi": [
+        "Detection and response time",
+        "Vulnerability fixes",
+        "Policy violations"
+      ],
+      "tools": "SIEM · Firewalls · Access control · Vulnerability scanners",
+      "case": "When someone about to leave opens far more drawings than usual",
+      "steps": [
+        "Use access logs to confirm scope and time",
+        "Reduce access by set procedure and notify the right team",
+        "Check for leakage and tighten the rules"
+      ],
+      "good": "You protect critical technology",
+      "hard": "People often tell you it is inconvenient",
+      "prep": [
+        "Networks, operating systems and security basics",
+        "Security certifications or competition experience"
+      ],
+      "vs": [
+        "Security blocks and watches; infrastructure builds and runs"
+      ]
+    }
   },
   {
     "id": "sales",
-    "_h": "68d11c16",
+    "_h": "0ad55ada",
     "name": "Sales & Marketing",
     "one": "Analyzes markets and customers, proposes products, and negotiates volume, price and delivery to turn them into revenue.",
     "todo": [
@@ -842,11 +1914,36 @@
     "ask": [
       "Explain why the semiconductor market cycles between booms and busts.",
       "How do you close the gap between what customers want and what your product offers?"
-    ]
+    ],
+    "more": {
+      "names": "Sales and Marketing",
+      "work": "Mostly days, with meetings across time zones and business travel",
+      "kpi": [
+        "Revenue",
+        "Orders",
+        "Delivery satisfaction"
+      ],
+      "tools": "Market data · ERP and CRM · Excel · English",
+      "case": "When a customer suddenly asks for more volume next quarter",
+      "steps": [
+        "Check available quantity and timing with production control",
+        "Set priorities against other customers’ orders",
+        "Propose a split delivery schedule and terms"
+      ],
+      "good": "You know the market and customers first",
+      "hard": "The mood swings with the business cycle",
+      "prep": [
+        "English and following industry trends",
+        "Experience proposing and persuading with numbers"
+      ],
+      "vs": [
+        "Sales handles products sold now; planning handles what to make next"
+      ]
+    }
   },
   {
     "id": "plan",
-    "_h": "67c3b153",
+    "_h": "88cc6fb6",
     "name": "Product Planning & Applications Engineering",
     "one": "Defines the chip specs customers and the market want, and provides technical support so customers can use the chip well in their own products.",
     "todo": [
@@ -865,11 +1962,37 @@
     "ask": [
       "How do you set specs when customer requirements conflict?",
       "When a chip doesn't deliver the expected performance in a customer's product, where do you look first?"
-    ]
+    ],
+    "more": {
+      "names": "Product Planner · Application Engineer",
+      "work": "Mostly days, with customer meetings and travel",
+      "kpi": [
+        "Design wins",
+        "Launch schedule",
+        "Customer evaluation pass"
+      ],
+      "tools": "Market research · System boards · Performance tools",
+      "case": "When memory underperforms in a customer’s server",
+      "steps": [
+        "Rebuild the same system and reproduce it",
+        "Tell settings problems from product problems",
+        "Guide the customer’s settings and feed it into the next product"
+      ],
+      "good": "You see both technology and market",
+      "hard": "Many people take part, so alignment takes time",
+      "prep": [
+        "Computer architecture and market trends",
+        "Turning user needs into a specification"
+      ],
+      "vs": [
+        "Planning sets what is needed; architecture sets what structure can do it",
+        "Planning defines the product; sales sells it"
+      ]
+    }
   },
   {
     "id": "patent",
-    "_h": "e5b367f8",
+    "_h": "1986e7d2",
     "name": "Patent Engineer",
     "one": "Protects the company's technology with patents and makes sure it doesn't infringe other companies' patents.",
     "todo": [
@@ -888,11 +2011,36 @@
     "ask": [
       "What's the difference between a good invention and a simple improvement?",
       "Explain why patent disputes are so common in semiconductors."
-    ]
+    ],
+    "more": {
+      "names": "Patent Engineer · In-house Patent Attorney",
+      "work": "Mostly days",
+      "kpi": [
+        "Grants",
+        "Share of key patents",
+        "Dispute outcomes"
+      ],
+      "tools": "Patent databases · Claim charts · English",
+      "case": "When a competitor’s product seems to use our patent",
+      "steps": [
+        "Compare each claim element with the product",
+        "Ask the analysis lab to confirm the structure",
+        "Organize the evidence and decide on talks or litigation"
+      ],
+      "good": "You read new technology more widely than anyone",
+      "hard": "You must read both technical and legal documents",
+      "prep": [
+        "Your major plus patent search practice",
+        "Patent bar study or IP courses"
+      ],
+      "vs": [
+        "The analysis lab produces the chip-structure evidence used in patent work"
+      ]
+    }
   },
   {
     "id": "admin",
-    "_h": "3a3607eb",
+    "_h": "0806cb56",
     "name": "Business Support (Finance, Procurement, HR)",
     "one": "Manages money, purchasing and people to keep the company running.",
     "todo": [
@@ -911,11 +2059,36 @@
     "ask": [
       "Explain why capital investment in the chip business is so large and takes so long to pay back.",
       "Why keep multiple material suppliers?"
-    ]
+    ],
+    "more": {
+      "names": "Finance, Procurement, HR",
+      "work": "Mostly days; busy at closing and hiring seasons",
+      "kpi": [
+        "Budget execution",
+        "Cost savings",
+        "Hiring fill rate"
+      ],
+      "tools": "ERP · Excel · Contracts · Data visualization",
+      "case": "When a key part has only one supplier",
+      "steps": [
+        "Calculate which tools would stop and for how long",
+        "Evaluate alternatives with quality and equipment teams",
+        "Adjust stock levels and contract terms"
+      ],
+      "good": "You learn how the whole company works",
+      "hard": "You must learn technical vocabulary",
+      "prep": [
+        "Job basics such as accounting, statistics or labor law",
+        "A basic grasp of chip processes and industry structure"
+      ],
+      "vs": [
+        "Administration works inside the company; sales faces customers outside"
+      ]
+    }
   },
   {
     "id": "cs",
-    "_h": "6f72e86d",
+    "_h": "7c603de6",
     "name": "Field Service Engineer",
     "one": "Works for an equipment maker inside customers' fabs, installing tools and handling maintenance and breakdowns.",
     "todo": [
@@ -931,6 +2104,32 @@
     ],
     "ask": [
       "Explain what you'd do in the first 30 minutes when a tool goes down in a customer's fab."
-    ]
+    ],
+    "more": {
+      "names": "Field Service Engineer (FSE) · Customer Engineer",
+      "work": "Matches the customer line; shifts, on-call or day work vary by company and team",
+      "kpi": [
+        "Tool uptime",
+        "Response time",
+        "Repeat visits"
+      ],
+      "tools": "Tool logs · Diagnostic software · Circuit drawings · Spare parts",
+      "case": "When a tool stops at the customer site before dawn",
+      "steps": [
+        "Read the log at the moment it stopped and apply a quick fix",
+        "Decide whether a part must be replaced and give a time estimate",
+        "Write up the cause and how to prevent it"
+      ],
+      "good": "Many entry-level openings, and you learn tools fast",
+      "hard": "Calls and on-site work can make life irregular",
+      "prep": [
+        "Mechanical and electrical basics plus troubleshooting experience",
+        "Practice explaining a situation to customers, and basic English"
+      ],
+      "vs": [
+        "Equipment engineers belong to the chip maker and FSEs to the tool maker, but they work at the same tool",
+        "Field service handles breakdowns; applications handles process results"
+      ]
+    }
   }
 ]
