@@ -9861,7 +9861,6 @@ Object.assign(window.I18N_EN, {
   "얼룩 씻어 내기와 칩·팹 부품 도감 20종": "Wash off the grime and collect 20 chips and fab parts",
   "숲속의 반도체공장": "Forest Chip Works",
   "웨이퍼를 만들며 키우는 숲속 공장": "Grow a forest fab, one wafer at a time",
-  "먼지에 묻힌 팹": "Fab in the Dust",
   "폐허가 된 공장을 되살리는 도트 보스전": "Pixel boss fights in a ruined fab",
   "공장 부수기 · 웨이퍼 세정": "Fab Smash · Wafer Wash",
   "공장 부수기 · 웨이퍼 세정 ›": "Fab Smash · Wafer Wash ›",

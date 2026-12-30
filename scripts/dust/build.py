@@ -1,4 +1,4 @@
-"""먼지에 묻힌 팹(game/dust/index.html) 조립.
+"""Dust of Mind(game/dust/index.html) 조립.
 
 python scripts/dust/build.py
 필요한 것: pip install fonttools brotli, 그리고 글꼴(npm pack galmuri@2.40.3 을 풀고 dist 폴더를 환경 변수 GALMURI 로 지정)
@@ -30,7 +30,7 @@ def font(name):
 
 
 LINK = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">'
-TITLE = "<title>먼지에 묻힌 팹</title>"
+TITLE = "<title>Dust of Mind</title>"
 assert LINK in s and TITLE in s
 face = "".join(
     f"@font-face{{font-family:{fam};font-weight:{w};src:url({font(file)}) format('woff2')}}"
@@ -38,12 +38,12 @@ face = "".join(
 )
 s = s.replace(LINK, f"<style>{face}</style>").replace(
     TITLE,
-    "<title>먼지에 묻힌 팹 | 반도체새김</title>\n"
+    "<title>Dust of Mind | 반도체새김</title>\n"
     '<meta name="description" content="먼지에 묻힌 반도체 공장을 구역별로 되살리는 도트 보스전 미니게임">\n'
     '<link rel="canonical" href="https://semicarve.com/game/dust/">\n'
     '<meta property="og:type" content="website"><meta property="og:site_name" content="반도체 새김">\n'
     '<meta property="og:url" content="https://semicarve.com/game/dust/">\n'
-    '<meta property="og:title" content="먼지에 묻힌 팹 | 반도체 새김">\n'
+    '<meta property="og:title" content="Dust of Mind | 반도체 새김">\n'
     '<meta property="og:description" content="먼지에 묻힌 반도체 공장을 되살리는 도트 보스전">\n'
     '<meta property="og:image" content="https://semicarve.com/game/thumbs/dust-share.jpg">\n'
     '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
