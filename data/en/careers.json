@@ -1,7 +1,7 @@
 [
   {
     "id": "pe",
-    "_h": "f0bc3ce3",
+    "_h": "0efa5588",
     "name": "Process Engineer (Manufacturing)",
     "one": "Manages and improves process conditions so each step on the high-volume line runs stably at the required quality.",
     "todo": [
@@ -48,7 +48,7 @@
   },
   {
     "id": "eq",
-    "_h": "a2fb6dec",
+    "_h": "d924807b",
     "name": "Equipment Engineer",
     "one": "Maintains tools so they run to spec without stopping, and pushes their performance higher.",
     "todo": [
@@ -143,7 +143,7 @@
   },
   {
     "id": "yield",
-    "_h": "9ab9b2db",
+    "_h": "bea0fcde",
     "name": "Yield Engineer",
     "one": "Monitors the share of good chips coming off each wafer (yield), finds out why yield drops, and brings it back up.",
     "todo": [
@@ -191,7 +191,7 @@
   },
   {
     "id": "pc",
-    "_h": "1d88012b",
+    "_h": "ece4d136",
     "name": "Production Planning & Control",
     "one": "Plans when and how many wafers to start and how fast to move them through each step, balancing delivery dates and line efficiency.",
     "todo": [
@@ -238,7 +238,7 @@
   },
   {
     "id": "procdev",
-    "_h": "00ceb58a",
+    "_h": "2714d28d",
     "name": "Process Development Engineer",
     "one": "Develops individual unit processes such as lithography, etching and thin films to meet the needs of new devices.",
     "todo": [
@@ -287,7 +287,7 @@
   },
   {
     "id": "devdev",
-    "_h": "c584c2fc",
+    "_h": "a7ab2931",
     "name": "Device Engineer",
     "one": "Designs the structure and materials of devices such as transistors and memory cells to meet speed, power and density targets.",
     "todo": [
@@ -336,7 +336,7 @@
   },
   {
     "id": "pi",
-    "_h": "fc9b64d6",
+    "_h": "0d1b924d",
     "name": "Process Integration (PI) Engineer",
     "one": "Chains hundreds of unit processes in the right order to build the process flow that completes a device from start to finish.",
     "todo": [
@@ -385,7 +385,7 @@
   },
   {
     "id": "tcad",
-    "_h": "aafaee29",
+    "_h": "024d4288",
     "name": "TCAD & Modeling Engineer",
     "one": "Predicts device and process outcomes with computer simulation, and turns measurements into models designers can use.",
     "todo": [
@@ -433,7 +433,7 @@
   },
   {
     "id": "pdk",
-    "_h": "fec1c833",
+    "_h": "f8c3ba64",
     "name": "PDK and Foundation IP Engineer",
     "one": "Builds the design kit (PDK), standard cells and IP that let customers design chips on a process",
     "todo": [
@@ -482,7 +482,7 @@
   },
   {
     "id": "mask",
-    "_h": "54308ff6",
+    "_h": "473f8559",
     "name": "Photomask Design & Manufacturing",
     "one": "Converts circuit design data into mask data the exposure tool can use, and builds the pattern on a glass plate without defects.",
     "todo": [
@@ -530,7 +530,7 @@
   },
   {
     "id": "pkgdev",
-    "_h": "5fbb3986",
+    "_h": "1a9b2857",
     "name": "Package Development Engineer",
     "one": "Designs and validates package structures that mount and connect the chip to a substrate, exchange signals and power with the outside world, and shed heat.",
     "todo": [
@@ -579,7 +579,7 @@
   },
   {
     "id": "adv",
-    "_h": "03c60f33",
+    "_h": "321969bd",
     "name": "Advanced Packaging Engineer (2.5D, 3D, HBM)",
     "one": "Develops packages that link multiple chips side by side (2.5D) or stacked (3D) so they work like one high-performance system.",
     "todo": [
@@ -627,7 +627,7 @@
   },
   {
     "id": "pkgmfg",
-    "_h": "d6689ffe",
+    "_h": "a110aad0",
     "name": "Package Manufacturing Engineer",
     "one": "Runs the assembly steps — cutting, attaching, connecting and sealing chips — stably in volume and raises yield.",
     "todo": [
@@ -675,7 +675,7 @@
   },
   {
     "id": "test",
-    "_h": "d42b2e8b",
+    "_h": "e4d2adce",
     "name": "Test Engineer",
     "one": "Uses test equipment and programs to screen whether finished wafers and chips work to spec, and cuts test time and cost.",
     "todo": [
@@ -724,7 +724,7 @@
   },
   {
     "id": "fa",
-    "_h": "ea89ec8a",
+    "_h": "56b01665",
     "name": "Failure Analysis (FA) Engineer",
     "one": "Opens up failed chips or wafers and uncovers, with physical evidence, where and why the failure happened.",
     "todo": [
@@ -772,7 +772,7 @@
   },
   {
     "id": "rel",
-    "_h": "76c29924",
+    "_h": "76b4d423",
     "name": "Reliability Engineer",
     "one": "Confirms ahead of time, under harsh test conditions, that chips will keep working without failure for a set period under set conditions.",
     "todo": [
@@ -821,7 +821,7 @@
   },
   {
     "id": "qa",
-    "_h": "b7104b42",
+    "_h": "68db342d",
     "name": "Quality Assurance (QA) Engineer",
     "one": "Checks that processes, materials and products meet quality standards, and manages problems all the way through root cause and prevention.",
     "todo": [
@@ -870,7 +870,7 @@
   },
   {
     "id": "metro",
-    "_h": "bcac1916",
+    "_h": "f833114f",
     "name": "Metrology & Materials Analysis Engineer",
     "one": "Measures thickness, line width and defects on the wafer and analyzes material structure and composition to confirm processes and materials came out as intended.",
     "todo": [
@@ -918,7 +918,7 @@
   },
   {
     "id": "prodeng",
-    "_h": "7db565e9",
+    "_h": "9fedfad0",
     "name": "Product Engineer (PE)",
     "one": "Builds test conditions to check that a new chip works as intended and brings the product to a level ready for volume",
     "todo": [
@@ -967,7 +967,7 @@
   },
   {
     "id": "facility",
-    "_h": "51fbaa7e",
+    "_h": "b7fe3f23",
     "name": "Fab Facilities Engineer (Utilities)",
     "one": "Designs the foundations a fab runs on — cleanroom air, power, cooling water and ultrapure water — and supplies them without interruption, 24 hours a day.",
     "todo": [
@@ -1016,7 +1016,7 @@
   },
   {
     "id": "gas",
-    "_h": "9926b624",
+    "_h": "974a7419",
     "name": "Gas & Chemical Engineer",
     "one": "Stores the specialty gases and chemicals used in processing safely and delivers them to the tools at the required purity.",
     "todo": [
@@ -1064,7 +1064,7 @@
   },
   {
     "id": "ehs",
-    "_h": "c06ff546",
+    "_h": "5253ba43",
     "name": "Environment, Health & Safety (EHS)",
     "one": "Prevents accidents, keeps the plant compliant and manages environmental impact in a factory full of hazardous gases, chemicals and equipment.",
     "todo": [
@@ -1113,7 +1113,7 @@
   },
   {
     "id": "install",
-    "_h": "42b299c9",
+    "_h": "3881b56e",
     "name": "Equipment Installation & Setup Engineer",
     "one": "Brings new tools into a customer's fab, assembles and hooks them up, and gets them ready for first operation.",
     "todo": [
@@ -1356,7 +1356,7 @@
   },
   {
     "id": "arch",
-    "_h": "7fc7c3ff",
+    "_h": "d1dc3ff7",
     "name": "System Architect",
     "one": "Defines what a chip must do and sets its overall structure — how it splits into blocks and at what performance, power and size.",
     "todo": [
@@ -1405,7 +1405,7 @@
   },
   {
     "id": "analog",
-    "_h": "53ef05d7",
+    "_h": "1ba37594",
     "name": "Analog Circuit Designer",
     "one": "Designs, at the transistor level, circuits that handle continuous signals such as voltage and current (amplifiers, power supplies, data converters and more).",
     "todo": [
@@ -1454,7 +1454,7 @@
   },
   {
     "id": "rtl",
-    "_h": "b1af0cc2",
+    "_h": "c9ab72b1",
     "name": "Digital Design Engineer (RTL)",
     "one": "Designs compute blocks (CPUs, controllers, etc.) by describing in a hardware description language (RTL) how they behave every clock cycle.",
     "todo": [
@@ -1504,7 +1504,7 @@
   },
   {
     "id": "dv",
-    "_h": "fd21415d",
+    "_h": "6a01a863",
     "name": "Design Verification (DV) Engineer",
     "one": "Builds test environments (testbenches) to confirm by simulation, before the chip is made, that the design works to spec.",
     "todo": [
@@ -1651,7 +1651,7 @@
   },
   {
     "id": "fw",
-    "_h": "5e7c244a",
+    "_h": "6035644d",
     "name": "Firmware & Embedded Software Engineer",
     "one": "Writes the software that runs on the processor inside the chip and controls the hardware.",
     "todo": [
@@ -1700,7 +1700,7 @@
   },
   {
     "id": "sf",
-    "_h": "8531d64a",
+    "_h": "dabbaccf",
     "name": "Smart Factory & Automation Software Engineer",
     "one": "Builds systems that link the factory's tools, material handling and production flow through software so it runs automatically.",
     "todo": [
@@ -1749,7 +1749,7 @@
   },
   {
     "id": "data",
-    "_h": "a24b80e0",
+    "_h": "b179b2a7",
     "name": "Data & AI Analyst",
     "one": "Gathers process, equipment and quality data to detect anomalies and find causes and directions for improvement.",
     "todo": [
@@ -1798,7 +1798,7 @@
   },
   {
     "id": "itinfra",
-    "_h": "683f235e",
+    "_h": "5d0ed22c",
     "name": "IT Infrastructure & AMHS Engineer",
     "one": "Reliably operates servers, networks, storage and the automated material handling system (AMHS) that moves wafers around the fab.",
     "todo": [
@@ -1895,7 +1895,7 @@
   },
   {
     "id": "sales",
-    "_h": "0ad55ada",
+    "_h": "ac17ca99",
     "name": "Sales & Marketing",
     "one": "Analyzes markets and customers, proposes products, and negotiates volume, price and delivery to turn them into revenue.",
     "todo": [
@@ -1943,7 +1943,7 @@
   },
   {
     "id": "plan",
-    "_h": "88cc6fb6",
+    "_h": "cc8fad9a",
     "name": "Product Planning & Applications Engineering",
     "one": "Defines the chip specs customers and the market want, and provides technical support so customers can use the chip well in their own products.",
     "todo": [
@@ -2040,7 +2040,7 @@
   },
   {
     "id": "admin",
-    "_h": "0806cb56",
+    "_h": "39f75dfa",
     "name": "Business Support (Finance, Procurement, HR)",
     "one": "Manages money, purchasing and people to keep the company running.",
     "todo": [

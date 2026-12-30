@@ -18,7 +18,9 @@
 - 공정·설비 직무의 교대: https://linkareer.com/stem-community/stem-samsung-mentor/6017185 , https://community.linkareer.com/STEM_mentoring/5271148 , comento.kr 삼성전자 설비기술 질문답변
 - 장비사 필드서비스의 교대(회사마다 답이 다름): comento.kr 램리서치코리아 질문답변, https://sozai.app/transcript/semiconductor-equipment-engineer-growth-interview/
 
-## 회사별 주력 분야 (2026년 12월 기준)
+## 화면에 쓰지 않은 자료 (회사별 주력 분야)
+
+사이트는 일반적인 정보만 전달한다는 운영자 방침에 따라 직무 지도에서 특정 회사 이름과 회사별 정보(대표 회사 목록, 회사별 공고 직무명, 회사별 자료 링크 표시)를 모두 뺐다. 아래는 작업 중 읽은 자료의 기록이며 화면 문구에는 쓰지 않는다. 직무별 참고 자료 주소는 `data/careers.json` 의 `sources` 에 남아 있고 화면에는 보이지 않는다.
 
 | 유형 | 자료 |
 |---|---|
@@ -27,10 +29,7 @@
 | 파운드리 | https://m.ddaily.co.kr/page/view/2026050609514917415 , https://www.ddaily.co.kr/page/view/2026012715395826965 |
 | 장비사 | https://winspec.co.kr/community/freeboard/139527887 , https://magazine.hankyung.com/business/article/202605283444b , https://www.fnnews.com/news/202604280848082686 |
 | 소재사 | https://alphasquare.co.kr/home/theme-factor?theme-id=152 , https://jasoseol.com/companies/1949/insights , https://thevc.kr/wonikmaterials |
-| SK실트론 매각 계약(2026-07-31) | https://khan.co.kr/article/202607311911001 |
 | OSAT | https://linkareer.com/stem-community/stem-employment/6831318 , https://winspec.co.kr/community/lecture/131612403 |
-
-영어 화면에 나오는 해외 회사(NVIDIA, TSMC, ASML 등)의 주력 분야는 널리 알려진 사업 범위로 적었고 따로 대조하지 않았다.
 
 ## 대조하지 않은 것
 

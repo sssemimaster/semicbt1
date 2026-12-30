@@ -42,37 +42,7 @@
      ]
     ],
     "fit": "회로와 코드로 일하고 싶고, 제품 하나를 처음부터 끝까지 맡아 보고 싶은 사람",
-    "chk": "주력 제품이 실제로 양산 중인지, 어느 파운드리를 쓰는지, 최근 매출과 투자 현황",
-    "co": [
-     [
-      "LX세미콘",
-      "디스플레이 구동칩(DDI)"
-     ],
-     [
-      "텔레칩스",
-      "차량 인포테인먼트용 칩"
-     ],
-     [
-      "넥스트칩",
-      "차량 카메라용 반도체"
-     ],
-     [
-      "파두",
-      "데이터센터용 SSD 컨트롤러"
-     ],
-     [
-      "리벨리온",
-      "AI 추론용 NPU"
-     ],
-     [
-      "퓨리오사AI",
-      "AI 추론용 NPU"
-     ],
-     [
-      "제주반도체",
-      "모바일·IoT용 저전력 메모리"
-     ]
-    ]
+    "chk": "주력 제품이 실제로 양산 중인지, 어느 파운드리를 쓰는지, 최근 매출과 투자 현황"
    },
    "en": {
     "d": "Designs chips without a factory and sells them under its own name. Foundries make the wafers and OSATs assemble and test.",
@@ -105,33 +75,7 @@
      ]
     ],
     "fit": "People who want to work with circuits and code and follow one product from start to finish",
-    "chk": "Whether the main product is in volume production, which foundry it uses, and recent revenue and funding",
-    "co": [
-     [
-      "NVIDIA",
-      "GPUs and AI accelerators"
-     ],
-     [
-      "Qualcomm",
-      "Mobile processors and modems"
-     ],
-     [
-      "Broadcom",
-      "Networking and custom AI chips"
-     ],
-     [
-      "AMD",
-      "CPUs and GPUs"
-     ],
-     [
-      "MediaTek",
-      "Mobile and connectivity chips"
-     ],
-     [
-      "Marvell",
-      "Data infrastructure chips"
-     ]
-    ]
+    "chk": "Whether the main product is in volume production, which foundry it uses, and recent revenue and funding"
    }
   },
   {
@@ -174,25 +118,7 @@
      ]
     ],
     "fit": "다양한 칩과 최신 공정을 빠르게 경험하고 싶은 사람",
-    "chk": "어느 파운드리의 협력사인지, 맡는 공정 세대, 설계 일부인지 양산까지 맡는지",
-    "co": [
-     [
-      "에이디테크놀로지",
-      "삼성 파운드리 협력사(DSP). 서버·AI용 주문형 칩"
-     ],
-     [
-      "세미파이브",
-      "삼성 파운드리 협력사(DSP). 설계부터 양산까지"
-     ],
-     [
-      "가온칩스",
-      "삼성 파운드리 협력사(DSP). 주문형 반도체 설계"
-     ],
-     [
-      "코아시아세미",
-      "삼성 파운드리 협력사(DSP)"
-     ]
-    ]
+    "chk": "어느 파운드리의 협력사인지, 맡는 공정 세대, 설계 일부인지 양산까지 맡는지"
    },
    "en": {
     "d": "Turns a customer’s design into a layout that fits a specific foundry process and carries it through to production.",
@@ -225,29 +151,7 @@
      ]
     ],
     "fit": "People who want to experience many chips and the latest processes quickly",
-    "chk": "Which foundry it partners with, which process nodes it handles, and whether it covers production",
-    "co": [
-     [
-      "Alchip",
-      "Custom AI and HPC chips"
-     ],
-     [
-      "Global Unichip (GUC)",
-      "Custom chips on TSMC processes"
-     ],
-     [
-      "Faraday Technology",
-      "Custom chips and IP"
-     ],
-     [
-      "Socionext",
-      "Custom SoCs"
-     ],
-     [
-      "SemiFive",
-      "Custom chips on Samsung Foundry"
-     ]
-    ]
+    "chk": "Which foundry it partners with, which process nodes it handles, and whether it covers production"
    }
   },
   {
@@ -291,21 +195,7 @@
      ]
     ],
     "fit": "공정을 깊게 다루면서 다양한 고객 제품을 접하고 싶은 사람",
-    "chk": "첨단 공정인지 전력·아날로그 특화 공정인지, 웨이퍼 크기(8인치·12인치), 주요 고객 분야",
-    "co": [
-     [
-      "삼성전자 파운드리사업부",
-      "첨단 로직 공정 위탁 생산"
-     ],
-     [
-      "DB하이텍",
-      "8인치 전력·아날로그 반도체 위탁 생산"
-     ],
-     [
-      "SK키파운드리",
-      "8인치 전력·아날로그 반도체 위탁 생산"
-     ]
-    ]
+    "chk": "첨단 공정인지 전력·아날로그 특화 공정인지, 웨이퍼 크기(8인치·12인치), 주요 고객 분야"
    },
    "en": {
     "d": "Manufactures chips designed by other companies. Process technology and yield are the product.",
@@ -338,33 +228,7 @@
      ]
     ],
     "fit": "People who want depth in process and variety in products",
-    "chk": "Leading-edge or specialty process, wafer size (200 mm or 300 mm), and main customer fields",
-    "co": [
-     [
-      "TSMC",
-      "The largest foundry, leading-edge logic"
-     ],
-     [
-      "Samsung Foundry",
-      "Leading-edge logic"
-     ],
-     [
-      "GlobalFoundries",
-      "Specialty and RF processes"
-     ],
-     [
-      "UMC",
-      "Mature-node processes"
-     ],
-     [
-      "SMIC",
-      "China’s largest foundry"
-     ],
-     [
-      "Tower Semiconductor",
-      "Analog and RF processes"
-     ]
-    ]
+    "chk": "Leading-edge or specialty process, wafer size (200 mm or 300 mm), and main customer fields"
    }
   },
   {
@@ -408,17 +272,7 @@
      ]
     ],
     "fit": "큰 조직에서 한 분야를 깊게 파고, 다른 직무로 옮길 기회도 두고 싶은 사람",
-    "chk": "지원하는 사업부와 근무지, 직무 이름(회사마다 다름), 교대 여부",
-    "co": [
-     [
-      "삼성전자 DS부문",
-      "메모리·시스템 반도체·파운드리"
-     ],
-     [
-      "SK하이닉스",
-      "DRAM·HBM·NAND 메모리"
-     ]
-    ]
+    "chk": "지원하는 사업부와 근무지, 직무 이름(회사마다 다름), 교대 여부"
    },
    "en": {
     "d": "Does design, manufacturing and back-end inside one company. Memory makers are the typical example.",
@@ -451,33 +305,7 @@
      ]
     ],
     "fit": "People who want depth in a large organization and room to move between roles",
-    "chk": "Division and site, job title (it differs by company), and whether there is shift work",
-    "co": [
-     [
-      "Samsung Electronics",
-      "Memory, logic and foundry"
-     ],
-     [
-      "SK hynix",
-      "DRAM, HBM and NAND"
-     ],
-     [
-      "Micron",
-      "DRAM and NAND"
-     ],
-     [
-      "Intel",
-      "Processors, and foundry services"
-     ],
-     [
-      "Texas Instruments",
-      "Analog chips"
-     ],
-     [
-      "Infineon",
-      "Power and automotive chips"
-     ]
-    ]
+    "chk": "Division and site, job title (it differs by company), and whether there is shift work"
    }
   },
   {
@@ -520,41 +348,7 @@
      ]
     ],
     "fit": "기계가 움직이는 원리를 좋아하고 현장에서 문제를 푸는 일이 맞는 사람",
-    "chk": "근무지와 교대·당직 여부, 출장 빈도, 담당 장비가 쓰이는 공정",
-    "co": [
-     [
-      "세메스",
-      "세정·포토 트랙·식각 장비"
-     ],
-     [
-      "원익IPS",
-      "증착(PECVD·ALD) 장비"
-     ],
-     [
-      "주성엔지니어링",
-      "증착(ALD) 장비"
-     ],
-     [
-      "유진테크",
-      "증착(LPCVD·ALD) 장비"
-     ],
-     [
-      "테스",
-      "증착(PECVD) 장비"
-     ],
-     [
-      "피에스케이",
-      "감광막 제거·세정 장비"
-     ],
-     [
-      "한미반도체",
-      "HBM용 TC 본더"
-     ],
-     [
-      "이오테크닉스",
-      "레이저 가공·마킹 장비"
-     ]
-    ]
+    "chk": "근무지와 교대·당직 여부, 출장 빈도, 담당 장비가 쓰이는 공정"
    },
    "en": {
     "d": "Builds and sells tools for lithography, deposition, etching and inspection, then installs and services them at customer lines.",
@@ -587,33 +381,7 @@
      ]
     ],
     "fit": "People who like how machines work and enjoy solving problems on site",
-    "chk": "Work site, shift or on-call duty, travel, and which process step the tool serves",
-    "co": [
-     [
-      "ASML",
-      "Lithography scanners"
-     ],
-     [
-      "Applied Materials",
-      "Deposition, implant, CMP and more"
-     ],
-     [
-      "Lam Research",
-      "Etch and deposition"
-     ],
-     [
-      "Tokyo Electron",
-      "Coater/developer, etch, deposition"
-     ],
-     [
-      "KLA",
-      "Inspection and metrology"
-     ],
-     [
-      "Advantest",
-      "Test systems"
-     ]
-    ]
+    "chk": "Work site, shift or on-call duty, travel, and which process step the tool serves"
    }
   },
   {
@@ -655,33 +423,7 @@
      ]
     ],
     "fit": "화학과 재료 전공을 그대로 살리고 싶은 사람",
-    "chk": "반도체용 매출 비중, 어느 공정에 들어가는 재료인지, 공장 위치",
-    "co": [
-     [
-      "SK실트론",
-      "실리콘 웨이퍼. 2026년 7월 두산이 인수 계약"
-     ],
-     [
-      "솔브레인",
-      "식각액·전구체·연마제"
-     ],
-     [
-      "동진쎄미켐",
-      "감광액(포토레지스트)"
-     ],
-     [
-      "한솔케미칼",
-      "과산화수소·전구체"
-     ],
-     [
-      "원익머트리얼즈",
-      "특수 가스"
-     ],
-     [
-      "디엔에프",
-      "증착용 전구체"
-     ]
-    ]
+    "chk": "반도체용 매출 비중, 어느 공정에 들어가는 재료인지, 공장 위치"
    },
    "en": {
     "d": "Makes the materials used in chips: wafers, photoresist, specialty gases, etchants and precursors.",
@@ -714,33 +456,7 @@
      ]
     ],
     "fit": "People who want to use a chemistry or materials major directly",
-    "chk": "Share of sales from semiconductors, which process step the material serves, and plant location",
-    "co": [
-     [
-      "Shin-Etsu",
-      "Silicon wafers and photoresist"
-     ],
-     [
-      "SUMCO",
-      "Silicon wafers"
-     ],
-     [
-      "JSR",
-      "Photoresist"
-     ],
-     [
-      "Entegris",
-      "Filters and specialty chemicals"
-     ],
-     [
-      "Merck (EMD Electronics)",
-      "Specialty materials"
-     ],
-     [
-      "Linde",
-      "Industrial and specialty gases"
-     ]
-    ]
+    "chk": "Share of sales from semiconductors, which process step the material serves, and plant location"
    }
   },
   {
@@ -783,33 +499,7 @@
      ]
     ],
     "fit": "제품이 완성되는 현장에서 빠르게 실무를 익히고 싶은 사람",
-    "chk": "메모리와 시스템 반도체 중 주력, 조립과 테스트 중 주력, 공장 위치와 교대 여부",
-    "co": [
-     [
-      "하나마이크론",
-      "메모리 패키징·테스트"
-     ],
-     [
-      "SFA반도체",
-      "메모리 패키징·테스트"
-     ],
-     [
-      "네패스",
-      "웨이퍼 레벨 패키징"
-     ],
-     [
-      "두산테스나",
-      "시스템 반도체 웨이퍼 테스트"
-     ],
-     [
-      "앰코테크놀로지코리아",
-      "시스템 반도체 패키징·테스트"
-     ],
-     [
-      "LB세미콘",
-      "구동칩·전력칩 후공정(범프·테스트)"
-     ]
-    ]
+    "chk": "메모리와 시스템 반도체 중 주력, 조립과 테스트 중 주력, 공장 위치와 교대 여부"
    },
    "en": {
     "d": "Back-end specialists that receive finished wafers, cut, assemble and test them, and ship products.",
@@ -842,25 +532,7 @@
      ]
     ],
     "fit": "People who want to learn fast where products are finished",
-    "chk": "Memory or logic focus, assembly or test focus, plant location and shift work",
-    "co": [
-     [
-      "ASE",
-      "The largest OSAT"
-     ],
-     [
-      "Amkor",
-      "Advanced packaging and test"
-     ],
-     [
-      "JCET",
-      "Assembly and test in China"
-     ],
-     [
-      "Powertech Technology",
-      "Memory packaging and test"
-     ]
-    ]
+    "chk": "Memory or logic focus, assembly or test focus, plant location and shift work"
    }
   }
  ]
