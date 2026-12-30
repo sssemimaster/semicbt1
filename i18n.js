@@ -20,7 +20,7 @@
   window.setLang = function (l) { try { localStorage.setItem('lang', l); } catch (e) {} var u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString()); };
   window.T = function (s) { return s; };
   // 영어 데이터(data/en/*.json)를 한국어 원본 위에 덮어씌우기. 원본이 바뀌어(해시 불일치) 번역이 낡았으면 원본을 그대로 쓴다.
-  var SRC = { theories: ['title', 'content'], questions: ['question', 'options', 'explanation', 'answer'], interviews: ['question', 'follow_up', 'follow_up_answer', 'interview_answer', 'key_points'], glossary: ['t', 'd', 'e', 'u'], careers: ['name', 'one', 'todo', 'flow', 'know', 'ask'], majors: ['name', 'alias', 'why'] };
+  var SRC = { theories: ['title', 'content'], questions: ['question', 'options', 'explanation', 'answer'], interviews: ['question', 'follow_up', 'follow_up_answer', 'interview_answer', 'key_points'], glossary: ['t', 'd', 'e', 'u'], careers: ['name', 'one', 'todo', 'flow', 'know', 'ask', 'more'], majors: ['name', 'alias', 'why'] };
   function hash(x, kind) {
     var s = JSON.stringify(SRC[kind].map(function (f) { return x[f] === undefined ? null : x[f]; })), h = 0x811c9dc5;
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
@@ -36,7 +36,7 @@
       // 제목·용어 이름은 다른 데이터와 이어 주는 열쇠라 한국어로 두고, 화면 글자만 사전으로 바꾼다
       if (kind === 'theories') { if (e.title) add[x.title] = e.title; (x.tags || []).forEach(function (t, i) { if (e.tags && e.tags[i]) { add[t] = e.tags[i]; add['#' + t] = '#' + e.tags[i]; } }); if (e.content) y.content = e.content; y.title_en = e.title; }
       else if (kind === 'glossary') { if (e.t) add[x.t] = e.t; ['d', 'e', 'u'].forEach(function (f) { if (e[f] != null) y[f] = e[f]; }); y.t_en = e.t; if (e.t && x.en && String(x.en).toLowerCase() === String(e.t).toLowerCase()) y.en = ''; }
-      else if (kind === 'careers') { ['name', 'one', 'todo', 'flow', 'ask'].forEach(function (f) { if (e[f] != null) y[f] = e[f]; }); if (Array.isArray(e.know) && Array.isArray(x.know)) y.know = x.know.map(function (k, i) { var o = {}; for (var f in k) o[f] = k[f]; if (e.know[i]) o.label = e.know[i]; return o; }); }
+      else if (kind === 'careers') { ['name', 'one', 'todo', 'flow', 'ask', 'more'].forEach(function (f) { if (e[f] != null) y[f] = e[f]; }); if (Array.isArray(e.know) && Array.isArray(x.know)) y.know = x.know.map(function (k, i) { var o = {}; for (var f in k) o[f] = k[f]; if (e.know[i]) o.label = e.know[i]; return o; }); }
       else for (var g in e) if (g !== 'id' && g !== 'k' && g[0] !== '_') y[g] = e[g];
       return y;
     });
@@ -49,7 +49,7 @@
   // 사전은 영어일 때만 받는다(한국어 사용자는 추가 다운로드 없음). 그려지기 전에 있어야 깜빡임이 없어 동기로 불러온다.
   // 이론 정적 페이지(theory/<id>/)에서도 찾도록 이 파일이 있는 곳을 기준으로 주소를 만든다.
   var BASE = ''; try { BASE = document.currentScript.src.replace(/i18n\.js.*$/, ''); } catch (e) {}
-  document.write('<script src="' + BASE + 'i18n/en.js?v=75"><\/script>');
+  document.write('<script src="' + BASE + 'i18n/en.js?v=76"><\/script>');
 
   var HAN = /[가-힣ㄱ-ㆎ]/;
   var NUM = /[-−]?\d+(?:[.,]\d+)*(?:×10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/g;

@@ -46,7 +46,8 @@ Keep section label tags like [핵심 개념] translated as [Key concept], [정�
 [변수 영향] as [Effect of variables], [동작 원리] as [How it works], [실무 이슈] as [In practice], [개선 방법] as [How to improve],
 [암기 포인트] as [Remember], and similar bracketed labels in the same style.""",
     'careers': """Translate this job-role card from a semiconductor career map for readers outside Korea.
-Keys: name (an English job title as used in the global industry), one, todo (list, same count), flow, know (list of short skill labels, same count), ask (list, same count).
+Keys: name (an English job title as used in the global industry), one, todo (list, same count), flow, know (list of short skill labels, same count), ask (list, same count),
+more (object: keep the same keys; lists keep the same count. names = common English job titles, not Korean company job names; tools and kpi stay short).
 Phrase Korea-specific references (Korean companies, Korean hiring customs, "reading English manuals") for a global audience.""",
     'majors': """Translate this university major entry for readers outside Korea. Keys: name (the usual English name of the major),
 alias (list of common English names/abbreviations people might search for; count may differ), why (one or two sentences).
@@ -60,7 +61,7 @@ FIELDS = {
     'interviews': ['question', 'follow_up', 'follow_up_answer', 'interview_answer', 'key_points'],
     'theories': ['title', 'tags', 'content'],
     'glossary': ['t', 'd', 'e', 'u'],
-    'careers': ['name', 'one', 'todo', 'flow', 'know', 'ask'],
+    'careers': ['name', 'one', 'todo', 'flow', 'know', 'ask', 'more'],
     'majors': ['name', 'alias', 'why'],
 }
 
@@ -98,6 +99,9 @@ def ask(kind, src):
                 ok = ok and isinstance(out.get('key_points'), list)
             if kind == 'careers':
                 ok = ok and all(isinstance(out.get(f), list) and len(out[f]) == len(payload[f]) for f in ('todo', 'know', 'ask') if f in payload)
+                if 'more' in payload:
+                    a, b = payload['more'], out.get('more')
+                    ok = ok and isinstance(b, dict) and all(k in b and (not isinstance(v, list) or (isinstance(b[k], list) and len(b[k]) == len(v))) for k, v in a.items())
             if kind == 'theories':
                 import re
                 ids = lambda s: re.findall(r'\{\{diagram:([^|}]+)', s or '')
