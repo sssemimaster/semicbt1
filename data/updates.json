@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-30",
+    "ko": [
+      "미니게임 ‘먼지에 묻힌 팹’ 추가 (세정실·포토실·식각실 보스전, 계정 연동)"
+    ],
+    "en": [
+      "New mini game: Fab in the Dust (boss fights in the clean, photo and etch zones, with account sync)"
+    ]
+  },
+  {
     "date": "2026-12-29",
     "ko": [
       "‘숲속의 반도체공장’ 다시 접속했을 때 시작되지 않던 오류 수정",

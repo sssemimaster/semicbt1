@@ -256,6 +256,32 @@ localStorage.setItem(K,JSON.stringify({v:1,lv:20,coin:999,b,br:{lv:1,up:0},last:
     return fails
 
 
+async def check_dust(browser, base):
+    """먼지에 묻힌 팹: 처음 시작, 이어 하기, 구역 바로 가기가 오류 없이 되는지 본다."""
+    fails = []
+    for tag, seed in [("처음", ""), ("이어 하기", "localStorage.setItem('fabdust.clr','3');localStorage.setItem('fabdust.intro2','1');")]:
+        ctx = await browser.new_context(viewport={"width": 390, "height": 760}, service_workers="block")
+        pg = await ctx.new_page()
+        pg.on("pageerror", lambda e: fails.append(f"[먼지에 묻힌 팹 {tag}] {str(e)[:200]}"))
+
+        async def route(r):
+            if r.request.url.startswith((base, "data:", "blob:")):
+                await r.continue_()
+            else:
+                await r.abort()
+        await pg.route("**/*", route)
+        await ctx.add_init_script(f"try{{{seed}}}catch(e){{}}")
+        await pg.goto(f"{base}/game/dust/?lang=ko")
+        await pg.wait_for_function("!document.getElementById('go').disabled", timeout=30000)
+        await pg.click("#go")
+        await pg.wait_for_timeout(1800)
+        if await pg.evaluate("document.getElementById('title').classList.contains('on')"):
+            fails.append(f"[먼지에 묻힌 팹 {tag}] 시작되지 않음")
+        await ctx.close()
+    print("먼지에 묻힌 팹: 시작·이어 하기 확인")
+    return fails
+
+
 async def main():
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory="."))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -266,6 +292,7 @@ async def main():
         for args in [("ko", 390, False), ("ko", 1280, True), ("en", 390, True)]:
             fails += await check(b, base, *args)
         fails += await check_forest(b, base)
+        fails += await check_dust(b, base)
         await b.close()
     srv.shutdown()
     for f in fails:

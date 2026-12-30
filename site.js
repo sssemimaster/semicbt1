@@ -2542,6 +2542,7 @@
     // 설정값(firebase-config.js)이 없으면 아무것도 보이지 않고, 지금처럼 이 기기에만 저장된다.
     // 로그인하면 출석·학습 기록·오답 노트·통계·즐겨찾기가 계정에 저장돼 기기가 바뀌어도 이어진다.
     // =====================================================
+    const GAME_KEYS = ['semicarve-forest-v1', 'semicarve-dust-v1'];
     const SYNC_KEYS = ['semiCbtWafer', 'semiCbtDayLog', 'semiCbtWrong', 'semiCbtStats', 'semiCbtStarred', 'semiCbtPath', 'semiCbtGloss', 'semiCbtIv'];
     const _lsSet = Storage.prototype.setItem;
     let acct = { user: null, ready: false, busy: false, last: 0, err: '' }, fb = null, pushTimer = null;
@@ -2583,8 +2584,8 @@
       try {
         await fbStore();
         const ref = fb.doc(fb.db, 'users', acct.user.uid), snap = await fb.getDoc(ref), cloud = snap.exists() ? (snap.data().data || {}) : {};
-        // 미니게임 '숲속의 반도체공장' 저장은 게임 화면이 직접 맞춘다. 여기서는 그대로 둔다.
-        let localChanged = false, remoteChanged = !snap.exists(); const out = cloud['semicarve-forest-v1'] ? { 'semicarve-forest-v1': cloud['semicarve-forest-v1'] } : {};
+        // 미니게임(숲속의 반도체공장, 먼지에 묻힌 팹) 저장은 게임 화면이 직접 맞춘다. 여기서는 그대로 둔다.
+        let localChanged = false, remoteChanged = !snap.exists(); const out = {}; GAME_KEYS.forEach((k) => { if (cloud[k]) out[k] = cloud[k]; });
         SYNC_KEYS.forEach((k) => {
           const lraw = localStorage.getItem(k), l = jparse(lraw), r = jparse(cloud[k]); const m = l == null ? r : r == null ? l : MERGE[k](l, r); if (m == null) return;
           const s = JSON.stringify(m); out[k] = s; if (s !== lraw) { _lsSet.call(localStorage, k, s); localChanged = true; } if (s !== cloud[k]) remoteChanged = true;
@@ -2817,7 +2818,7 @@
       if (!fb) return; await syncNow();   // 평소엔 묻지 않고 로그아웃만 한다. 공용 기기는 '로그아웃하고 이 기기 기록 지우기'를 쓴다.
       try { await fb.U.signOut(fb.auth); } catch (e) {}
       hintSet(false);
-      if (wipe) { SYNC_KEYS.concat([TODAY_KEY, 'semicarve-forest-v1', 'semicarve-forest-v1-backup', 'semicarve-forest-sync']).forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} }); starredIds = []; wrongNotes = {}; stats = { cats: {}, topics: {}, total: { r: 0, t: 0 } }; attendDays = []; dayLog = {}; reloadFromStorage(); }
+      if (wipe) { SYNC_KEYS.concat([TODAY_KEY, 'semicarve-forest-v1', 'semicarve-forest-v1-backup', 'semicarve-forest-sync', 'fabdust.clr', 'fabdust.rst', 'fabdust.intro2', 'fabdust.t0', 'fabdust.t1', 'fabdust.t2', 'fabdust.t3', 'fabdust.t4', 'fabdust.t5', 'semicarve-dust-sync']).forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} }); starredIds = []; wrongNotes = {}; stats = { cats: {}, topics: {}, total: { r: 0, t: 0 } }; attendDays = []; dayLog = {}; reloadFromStorage(); }
       closeAcct();
     }
     async function acctDelete() {
