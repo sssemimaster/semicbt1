@@ -13,6 +13,8 @@
 | 영화 에이리언(1979) 해설 | 도입부에서 빈 공간을 천천히 훑고, 정체를 늦게 드러내 긴장을 키우는 방식 | https://www.deepfocusreview.com/definitives/alien · https://www.bfi.org.uk/features/alien-40-ridley-scott-sigourney-weaver |
 | 8번 출구 해설 | 늘 보던 장소의 작은 변화를 알아차리게 해 불안을 만드는 방식, CCTV 관찰 게임의 흐름 | https://adrianhon.substack.com/p/the-exit-8 · https://www.gameindustry.com/?p=155086 |
 
+마지막 이야기(중심원, 결말)는 새로 찾아 쓴 외부 자료 없이 직접 구성함.
+
 그림, 소리, 보스 디자인, 이야기는 새로 만든 것이며 위 게임의 그림이나 소리는 쓰지 않음. 실제 플레이 영상은 보지 않음.
 
 ## 설정에 쓴 사실
