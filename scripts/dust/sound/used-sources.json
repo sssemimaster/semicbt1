@@ -1,0 +1,625 @@
+[
+{
+"소리": "freesound/bee-1",
+"원본": {
+"from": "fsd50k/eval/94920.wav",
+"cut": [
+2.9,
+7.9
+],
+"page": "https://freesound.org/s/94920/",
+"by": "higginsdj",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "freesound/drip-2",
+"원본": {
+"from": "fsd50k/dev/259499.wav",
+"page": "https://freesound.org/s/259499/",
+"by": "Spring_Tide",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "freesound/drip-3",
+"원본": {
+"from": "fsd50k/dev/433887.wav",
+"cut": [
+1.5,
+6.5
+],
+"page": "https://freesound.org/s/433887/",
+"by": "jodybruchon",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "freesound/fridge-1",
+"원본": {
+"from": "fsd50k/dev/413566.wav",
+"page": "https://freesound.org/s/413566/",
+"by": "p0lter",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "freesound/fridge-3",
+"원본": {
+"from": "fsd50k/dev/433860.wav",
+"page": "https://freesound.org/s/433860/",
+"by": "jodybruchon",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "freesound/frying_sizzle-1",
+"원본": {
+"from": "fsd50k/dev/137258.wav"
+}
+},
+{
+"소리": "freesound/gate-2",
+"원본": {
+"from": "fsd50k/dev/399449.wav",
+"page": "https://freesound.org/s/399449/",
+"by": "celadon_noise",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "freesound/generator-1",
+"원본": {
+"from": "fsd50k/eval/406110.wav",
+"page": "https://freesound.org/s/406110/",
+"by": "Yin_Yang_Jake007",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "freesound/generator-2",
+"원본": {
+"from": "fsd50k/dev/367175.wav",
+"page": "https://freesound.org/s/367175/",
+"by": "DiscoveryME",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "freesound/porcelain-1",
+"원본": {
+"from": "fsd50k/dev/322404.wav"
+}
+},
+{
+"소리": "freesound/porcelain-2",
+"원본": {
+"from": "fsd50k/dev/322406.wav"
+}
+},
+{
+"소리": "freesound/porcelain-3",
+"원본": {
+"from": "fsd50k/dev/51161.wav"
+}
+},
+{
+"소리": "freesound/porcelain-4",
+"원본": {
+"from": "fsd50k/dev/377044.wav"
+}
+},
+{
+"소리": "freesound/tire_skid-1",
+"원본": {
+"from": "fsd50k/eval/233557.wav",
+"page": "https://freesound.org/s/233557/",
+"by": "waveplay",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "freesound/tire_skid-2",
+"원본": {
+"from": "fsd50k/eval/233558.wav",
+"page": "https://freesound.org/s/233558/",
+"by": "waveplay",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "freesound/traffic-1",
+"원본": {
+"from": "fsd50k/dev/319184.wav",
+"page": "https://freesound.org/s/319184/",
+"by": "jjjeahh",
+"license": "CC0 1.0"
+}
+},
+{
+"소리": "opengameart/bird-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 4.wav"
+}
+},
+{
+"소리": "opengameart/bird-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 5.wav"
+}
+},
+{
+"소리": "opengameart/breath-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/80-cc0-creature-sfx/80-CC0-creature-SFX_0/breath.ogg"
+}
+},
+{
+"소리": "opengameart/breath-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/80-cc0-creture-sfx-2/80-CC0-creature-sfx-2/breath_02.ogg"
+}
+},
+{
+"소리": "opengameart/breath-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/breathing-tired/breathing tired.wav"
+}
+},
+{
+"소리": "opengameart/camera-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/202-more-sound-effects/MoreSounds/Camera/Camera_03.wav"
+}
+},
+{
+"소리": "opengameart/camera-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/202-more-sound-effects/MoreSounds/Camera/Camera_01.wav"
+}
+},
+{
+"소리": "opengameart/camera-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/202-more-sound-effects/MoreSounds/Camera/Camera_02.wav"
+}
+},
+{
+"소리": "opengameart/dishes-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/cutlery-sounds/drop_cutlery_01.ogg"
+}
+},
+{
+"소리": "opengameart/dishes-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/dishes_04.ogg"
+}
+},
+{
+"소리": "opengameart/dishes-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/dishes_01.ogg"
+}
+},
+{
+"소리": "opengameart/dishes-4",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/dishes_03.ogg"
+}
+},
+{
+"소리": "opengameart/drill-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/68-workshop-sounds/workshop/workshop/workshop - drill short 1.wav"
+}
+},
+{
+"소리": "opengameart/drill-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/68-workshop-sounds/workshop/workshop/workshop - drill short 2.wav"
+}
+},
+{
+"소리": "opengameart/eat-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-8/crunch-sounds-cucumber/crunch_5_0.ogg"
+}
+},
+{
+"소리": "opengameart/electric-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-12/spell-sounds/electricspell.ogg"
+}
+},
+{
+"소리": "opengameart/ground_slam-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/slam_03.ogg"
+}
+},
+{
+"소리": "opengameart/ground_slam-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/slam_07.ogg"
+}
+},
+{
+"소리": "opengameart/ground_slam-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/slam_04.ogg"
+}
+},
+{
+"소리": "opengameart/ground_slam-4",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/slam_02.ogg"
+}
+},
+{
+"소리": "opengameart/heartbeat-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/heartbeat-sounds/heartbeat_fast_0.wav"
+}
+},
+{
+"소리": "opengameart/hiss-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-12/steam-release-sounds/steam_hisses/steam hisses - Marker #1.wav"
+}
+},
+{
+"소리": "opengameart/hiss-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-12/steam-release-sounds/steam_hisses/steam hisses - Marker #2.wav"
+}
+},
+{
+"소리": "opengameart/hiss-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-12/steam-release-sounds/steam_hisses/steam hisses - Marker #3.wav"
+}
+},
+{
+"소리": "opengameart/hiss-4",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-12/steam-release-sounds/steam_hisses/steam hisses - Marker #4.wav"
+}
+},
+{
+"소리": "opengameart/ice-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Ice Spell Impact 3_s06.wav"
+}
+},
+{
+"소리": "opengameart/ice-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Ice Spell Impact 1_s06.wav"
+}
+},
+{
+"소리": "opengameart/ice-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Ice Spell Impact 4_s06.wav"
+}
+},
+{
+"소리": "opengameart/ice-4",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Ice Spell Impact 5_s06.wav"
+}
+},
+{
+"소리": "opengameart/leaves-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-6/various-sound-effects-0/rustling_of_the_weeds.wav"
+}
+},
+{
+"소리": "opengameart/leaves-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-12/20-rustles-dry-leaves/qubodup-rustle/rustle/rustle08.flac"
+}
+},
+{
+"소리": "opengameart/leaves-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-12/20-rustles-dry-leaves/qubodup-rustle/rustle/rustle02.flac"
+}
+},
+{
+"소리": "opengameart/lever-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/sfx-circuit-breaker/Circuit Breaker/switch on.wav"
+}
+},
+{
+"소리": "opengameart/lever-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/sfx-circuit-breaker/Circuit Breaker/switch off.wav"
+}
+},
+{
+"소리": "opengameart/ocean_wave-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/beach-ocean-waves/wave_01_cc0-18363__jasinski__alkaibeach.flac"
+}
+},
+{
+"소리": "opengameart/page_turn-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/10-book-page-flips/book_flips_-_starninjas/book_flip.6.ogg"
+}
+},
+{
+"소리": "opengameart/page_turn-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/10-book-page-flips/book_flips_-_starninjas/book_flip.4.ogg"
+}
+},
+{
+"소리": "opengameart/page_turn-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/10-book-page-flips/book_flips_-_starninjas/book_flip.8.ogg"
+}
+},
+{
+"소리": "opengameart/paper-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Sound - 1.wav"
+}
+},
+{
+"소리": "opengameart/paper-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Ripped - 1.wav"
+}
+},
+{
+"소리": "opengameart/paper-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/various-paper-sound-effects/sounds_6/WAV/Paper Sound - 3.wav"
+}
+},
+{
+"소리": "opengameart/paper-4",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/paper_01.ogg"
+}
+},
+{
+"소리": "opengameart/paper-5",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/paper_02.ogg"
+}
+},
+{
+"소리": "opengameart/pencil-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/pencil-sounds/pencil/ogg/pencil_write.ogg"
+}
+},
+{
+"소리": "opengameart/phone_ring-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/sound-effects-pack/Owlish Media Sound Effects/Technology/Phonering-otherend.wav"
+}
+},
+{
+"소리": "opengameart/pop-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/3-pop-sounds/3pops/3pops/pop3.ogg"
+}
+},
+{
+"소리": "opengameart/pop-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/3-pop-sounds/3pops/3pops/pop1.ogg"
+}
+},
+{
+"소리": "opengameart/pour-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/fantasy-sound-effects-tinysized-sfx/tinysized/sfx-cc0/water-pour-01.wav"
+}
+},
+{
+"소리": "opengameart/rain-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/30-cc0-sfx-loops/sfx_loops/rain.ogg"
+}
+},
+{
+"소리": "opengameart/roar-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/monster-or-beast-sounds/monsters_or_beasts/Monsters or Beasts/Beast Growl 2.wav"
+}
+},
+{
+"소리": "opengameart/roar-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/monster-or-beast-sounds/monsters_or_beasts/Monsters or Beasts/Beast Growl 3.wav"
+}
+},
+{
+"소리": "opengameart/roar-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/monster-or-beast-sounds/monsters_or_beasts/Monsters or Beasts/Beast Growl 5.wav"
+}
+},
+{
+"소리": "opengameart/sawing-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/30-cc0-sfx-loops/sfx_loops/saw.ogg"
+}
+},
+{
+"소리": "opengameart/sawing-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/fantasy-sound-effects-tinysized-sfx/tinysized/sfx-cc0/handsaw-sawing-wood-01.wav"
+}
+},
+{
+"소리": "opengameart/splash-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-12/6-short-water-splashes/ezwa-water_splash/ezwa-water_splash/water_splash-04.flac"
+}
+},
+{
+"소리": "opengameart/splash-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-12/tiny-naval-battle-sounds-set/qubodup-NavalBattleSoundSet-cc0_0/qubodup-NavalBattleSoundSet-cc0/Splash.wav"
+}
+},
+{
+"소리": "opengameart/splash-5",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-sfx/100-CC0-SFX_0/splash_02.ogg"
+}
+},
+{
+"소리": "opengameart/spray-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/fantasy-sound-effects-tinysized-sfx/tinysized/sfx-cc0/compressed-air-spray-01.wav"
+}
+},
+{
+"소리": "opengameart/spray-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/fantasy-sound-effects-tinysized-sfx/tinysized/sfx-cc0/compressed-air-spray-02.wav"
+}
+},
+{
+"소리": "opengameart/squish-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-3/squish-sounds-effects/squish_05.mp3"
+}
+},
+{
+"소리": "opengameart/squish-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/creature_slime_04.ogg"
+}
+},
+{
+"소리": "opengameart/squish-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-3/squish-sounds-effects/squish_06.mp3"
+}
+},
+{
+"소리": "opengameart/squish-4",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-3/squish-sounds-effects/squish_01_0.mp3"
+}
+},
+{
+"소리": "opengameart/squish-5",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-3/squish-sounds-effects/squish_03.mp3"
+}
+},
+{
+"소리": "opengameart/thunder-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/100-cc0-sfx-2/sfx_100_v2/sfx100v2_thunder_01.ogg"
+}
+},
+{
+"소리": "opengameart/typewriter-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-3/typewriter-sounds/typewriter2.wav"
+}
+},
+{
+"소리": "opengameart/typewriter-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-3/typewriter-sounds/typewriter3.wav"
+}
+},
+{
+"소리": "opengameart/typewriter-4",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-3/typewriter-sounds/typewriter4.wav"
+}
+},
+{
+"소리": "opengameart/unlock-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/100-cc0-sfx-2/sfx_100_v2/sfx100v2_lock_open_01.ogg"
+}
+},
+{
+"소리": "opengameart/water_flow-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/loop_water_03.ogg"
+}
+},
+{
+"소리": "opengameart/whoosh-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/100-cc0-sfx-2/sfx_100_v2/sfx100v2_air_01.ogg"
+}
+},
+{
+"소리": "opengameart/whoosh-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-3/air-whoosh/whoosh2_0.wav"
+}
+},
+{
+"소리": "opengameart/wind-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-11/wind/wind/wind/Wind2.ogg"
+}
+},
+{
+"소리": "opengameart/wind-4",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-12/wind1/wind2.wav"
+}
+},
+{
+"소리": "opengameart/wing_flap-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/dragon-flap-0/dragonflap.wav"
+}
+},
+{
+"소리": "opengameart/wing_flap-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-6/various-sound-effects-0/snd_flap.wav"
+}
+},
+{
+"소리": "opengameart/wood_chop-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-3/tree-chop-fall-thud/chop-tree-fall.ogg"
+}
+},
+{
+"소리": "opengameart/wood_chop-2",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/wood_hit_01.ogg"
+}
+},
+{
+"소리": "opengameart/wood_chop-3",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_wood_hit_02.ogg"
+}
+},
+{
+"소리": "opengameart/wood_chop-4",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-10/100-cc0-metal-and-wood-sfx/100-CC0-wood-metal-SFX/wood_hit_04.ogg"
+}
+},
+{
+"소리": "opengameart/zombie-1",
+"원본": {
+"from": "zuujis-cc0/opengameart-sound-effect-9/zombie-noises-and-moans/zombienoises/zombienoise1.ogg"
+}
+}
+]
