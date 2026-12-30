@@ -10,6 +10,8 @@
 |---|---|---|
 | 타이탄 소울 설계 글 | 조용한 이동과 전투의 대비, 정해진 공격 방식, 체력 막대보다 약점이 드러나는 순간 | https://gamedeveloper.com/design/game-design-deep-dive-one-hit-kills-in-i-titan-souls-i- |
 | 타이탄 소울 보스 공략 | 보스가 스스로의 공격으로 약점을 드러내는 방식의 예 | https://www.gamerevolution.com/?p=67599 |
+| 영화 에이리언(1979) 해설 | 도입부에서 빈 공간을 천천히 훑고, 정체를 늦게 드러내 긴장을 키우는 방식 | https://www.deepfocusreview.com/definitives/alien · https://www.bfi.org.uk/features/alien-40-ridley-scott-sigourney-weaver |
+| 8번 출구 해설 | 늘 보던 장소의 작은 변화를 알아차리게 해 불안을 만드는 방식, CCTV 관찰 게임의 흐름 | https://adrianhon.substack.com/p/the-exit-8 · https://www.gameindustry.com/?p=155086 |
 
 그림, 소리, 보스 디자인, 이야기는 새로 만든 것이며 위 게임의 그림이나 소리는 쓰지 않음. 실제 플레이 영상은 보지 않음.
 
@@ -22,5 +24,7 @@
 | 제전봉 | 정전기로 달라붙는 입자를 이온으로 중화해 막는 바형 제전기 | https://www.keyence.com/products/static/applications/foreign-particle-adhesion.jsp · https://www.terrauniversal.com/blog/grounding-isnt-enough-static-control |
 | 포토실 | 노란 조명, 노광·현상 순서, 스핀 코팅, 빛을 받아 성질이 바뀌는 감광액 | `docs/forest-fab-sources.md`의 도포소·노란 조명·노광탑 항목 |
 | 식각실 | 고주파 13.56 MHz, 가스 분사판(샤워헤드)과 전극 사이의 플라즈마 | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9484190 · https://patents.google.com/patent/US4579618 |
+| 배선실 | 절연막에 홈을 파고 구리를 채우는 다마신 배선, 구리 배선의 일렉트로마이그레이션 | https://en.wikipedia.org/wiki/Copper_interconnects · https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6010960 |
+| CMP실 | 회전하는 판 위의 연마 패드, 웨이퍼를 눌러 붙이는 헤드, 패드에 공급되는 연마액, 다이아몬드 원판으로 패드를 고르는 컨디셔너 | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6821190 · https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12293917 · https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7025663 |
 
-특허는 검색 결과의 발췌로 확인함. 감광액이 빛을 받아 단단해지는 것은 네거티브 감광액의 성질이며, 게임에서는 굳는 모습을 과장함.
+특허는 검색 결과의 발췌로 확인함. 감광액이 빛을 받아 단단해지는 것은 네거티브 감광액의 성질이며, 게임에서는 굳는 모습을 과장함. 배선실의 뱀이 지나간 홈에 구리가 남는 것은 홈을 구리로 채우는 배선 방식에서 따온 것이며, 단자·합선·녹슨 뱀은 놀이 요소임. CMP실에서 연마액이 판과 함께 돌고, 연마액이 있어야 갈리는 규칙은 실제 연마 방식에서 따온 것이며, 판을 닦는 원판 손과 가장자리의 열, 껍질이 갈리는 보스는 놀이 요소임.
