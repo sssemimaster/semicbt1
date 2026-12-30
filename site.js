@@ -98,48 +98,42 @@
     // 건물 모양과 회사 유형은 여기(코드)에 있고, 직무 내용은 data/careers.json (검수소에서 등재한 것만) 에서 읽는다.
     const CAREER_G = 440;
     const CAREER_BLD = [
-      { id: 'design', name: '설계센터', x: 40, w: 160, h: 320, z: 1, tag: 'top', no: 1, win: 'glass', one: '칩의 설계도를 그리는 곳이에요. 무엇을 할지 정하고, 회로로 옮기고, 맞게 동작하는지 확인해요.',
+      { id: 'design', name: '설계센터', x: 40, w: 160, h: 320, z: 1, tag: 'top', no: 1, win: 'glass', one: '칩의 설계도를 그리는 곳. 무엇을 할지 정하고, 회로로 옮기고, 맞게 동작하는지 확인한다.',
         parts: [{ dx: 78, dy: -42, w: 4, h: 42 }, { dx: 60, dy: -14, w: 40, h: 14 }] },
-      { id: 'rnd', name: 'R&D센터', x: 215, w: 170, h: 225, z: 1, tag: 'top', win: 'grid', one: '새로운 공정과 소자를 미리 만들어 보고, 설계도를 노광용 원판(포토마스크)으로 만드는 곳이에요. 여기서 완성된 공정과 마스크가 FAB로 넘어가요.',
+      { id: 'rnd', name: 'R&D센터', x: 215, w: 170, h: 225, z: 1, tag: 'top', win: 'grid', one: '새 공정과 소자를 먼저 만들어 보는 곳. 설계 키트와 포토마스크도 여기서 만들고, 완성된 공정은 FAB로 넘어간다.',
         parts: [{ dx: 35, dy: -26, w: 100, h: 26 }] },
-      { id: 'fab', name: 'FAB (웨이퍼 제조)', short: 'FAB · 웨이퍼 제조', x: 215, w: 360, h: 125, z: 2, tag: 'bottom', no: 2, win: 'plain', one: '웨이퍼 위에 회로를 실제로 만드는 클린룸이에요. 공정 구역이 순서대로 이어지고, 웨이퍼는 이 안을 수십 번 돌며 층을 쌓아요.',
+      { id: 'fab', name: 'FAB (웨이퍼 제조)', short: 'FAB · 웨이퍼 제조', x: 215, w: 360, h: 125, z: 2, tag: 'bottom', no: 2, win: 'plain', one: '웨이퍼 위에 회로를 만드는 클린룸. 웨이퍼는 공정 구역을 수십 번 돌며 층을 쌓는다.',
         parts: [{ dx: 0, dy: -36, w: 360, h: 36, k: 'saw' }, { dx: 40, dy: -92, w: 16, h: 56 }, { dx: 100, dy: -92, w: 16, h: 56 }, { dx: 160, dy: -92, w: 16, h: 56 }],
         bays: ['포토', '식각', '박막(증착)', '확산·이온주입', 'CMP·세정', '계측·검사'] },
-      { id: 'hq', name: '본사 사무동', x: 540, w: 200, h: 345, z: 0, tag: 'top', win: 'grid', one: '팔고, 기획하고, 지키고, 운영하는 조직이 모여 있어요.', parts: [] },
-      { id: 'sub', name: '서브팹·유틸리티', short: '서브팹 · 유틸리티', x: 590, w: 130, h: 85, z: 2, tag: 'bottom', win: 'plain', one: '팹이 숨 쉬게 하는 곳이에요. 공기, 초순수, 전력, 가스와 화학물질을 만들고 나눠 줘요.',
+      { id: 'hq', name: '본사 사무동', x: 540, w: 200, h: 345, z: 0, tag: 'top', win: 'grid', one: '팔고, 기획하고, 지키고, 운영하는 조직이 모인 곳.', parts: [] },
+      { id: 'sub', name: '서브팹·유틸리티', short: '서브팹 · 유틸리티', x: 590, w: 130, h: 85, z: 2, tag: 'bottom', win: 'plain', one: '팹에 공기, 초순수, 전력, 가스와 화학물질을 공급하는 곳.',
         parts: [{ dx: 14, dy: -34, w: 38, h: 34, k: 'tower' }, { dx: 70, dy: -34, w: 38, h: 34, k: 'tower' }] },
-      { id: 'pkg', name: '후공정동', short: '후공정 · 패키징·테스트', x: 735, w: 150, h: 125, z: 2, tag: 'bottom', no: 3, win: 'band', one: '웨이퍼를 잘라 칩으로 만들고, 포장하고, 제대로 동작하는지 걸러 내요.', parts: [] },
-      { id: 'supply', name: '장비·소재 구역', short: '장비 · 소재 구역', x: 900, w: 165, h: 95, z: 2, tag: 'bottom', win: 'plain', one: 'FAB 안으로 들어가는 장비와 재료를 만드는 회사들의 영역이에요. 장비는 FAB에 들어가 설치되고 정비돼요.',
+      { id: 'pkg', name: '후공정동', short: '후공정 · 패키징·테스트', x: 735, w: 150, h: 125, z: 2, tag: 'bottom', no: 3, win: 'band', one: '웨이퍼를 잘라 칩으로 만들고, 조립하고, 제대로 동작하는지 걸러 내는 곳.', parts: [] },
+      { id: 'supply', name: '장비·소재 구역', short: '장비 · 소재 구역', x: 900, w: 165, h: 95, z: 2, tag: 'bottom', win: 'plain', one: 'FAB에 들어가는 장비와 재료를 만드는 회사들의 구역. 장비는 고객의 FAB에서 설치되고 정비된다.',
         parts: [{ dx: 125, dy: -130, w: 6, h: 130 }, { dx: 57, dy: -130, w: 80, h: 6 }, { dx: 63, dy: -124, w: 2, h: 40 }] },
-      { id: 'it', name: 'IT·데이터센터', x: 895, w: 150, h: 240, z: 1, tag: 'top', win: 'led', one: '팹의 두뇌예요. 설비를 자동으로 돌리고, 쏟아지는 데이터를 분석하고, 시스템을 지켜요.', parts: [] },
-      { id: 'lab', name: '분석·품질 랩', x: 1080, w: 160, h: 300, z: 1, tag: 'top', win: 'grid', one: '왜 불량이 났는지 밝히고, 오래 써도 괜찮은지 검증하고, 품질 기준을 지켜요.',
+      { id: 'it', name: 'IT·데이터센터', x: 895, w: 150, h: 240, z: 1, tag: 'top', win: 'led', one: '설비를 자동으로 돌리고, 쏟아지는 데이터를 분석하고, 시스템을 지키는 곳.', parts: [] },
+      { id: 'lab', name: '분석·품질 랩', x: 1080, w: 160, h: 300, z: 1, tag: 'top', win: 'grid', one: '제품을 완성하고, 불량의 이유를 밝히고, 오래 써도 괜찮은지 확인하는 곳.',
         parts: [{ dx: 25, dy: -34, w: 110, h: 34, k: 'dome' }] }
     ];
-    // 회사 유형 + 국내 대표 회사 예시(ex). 예시는 일부일 뿐이고 순서는 순위와 무관하다.
+    // 회사 유형. has = 그 유형에 있는 건물, core = 그중 중심 건물, tag = 다른 회사의 건물이지만 일이 이어지는 곳(꼬리표 글자), at = 그곳에 나가서 일하는 직무, mx = 비교표의 [설계, 제조, 후공정] (2 직접 · 1 일부 · 0 안 함)
+    // 자세한 설명은 data/career_types.json 에 있다. 특정 회사 이름이나 회사별 정보는 넣지 않는다(운영자 방침).
     const CAREER_TYPES = [
-      { id: 'all', label: '전체', blurb: '칩 하나가 태어나는 단지 전체예요. 회사 유형을 고르면 그 유형에 있는 건물에 파란 테두리가 생겨요. 어느 유형이든 직무 이름은 같아요.', has: null },
-      { id: 'fabless', label: '팹리스', blurb: '설계만 하고 제조와 후공정은 맡겨요. 그래서 설계 중심의 건물에만 파란 테두리가 생겨요.', say: '설계만 하고 제조와 후공정은 맡겨요.', has: ['design', 'lab', 'it', 'hq'],
-        ex: ['LX세미콘', '텔레칩스', '넥스트칩', '파두', '리벨리온', '퓨리오사AI'],
-        ex_en: ['NVIDIA', 'Qualcomm', 'Broadcom', 'AMD', 'MediaTek', 'Marvell'] },
-      { id: 'foundry', label: '파운드리', blurb: '남이 설계한 칩을 위탁 생산해요. 설계센터는 빠지고 공정 개발과 FAB가 중심이에요.', has: ['rnd', 'fab', 'sub', 'lab', 'it', 'hq'],
-        ex: ['삼성전자 파운드리사업부', 'DB하이텍', 'SK키파운드리'], note: '삼성전자는 메모리와 파운드리를 함께 운영해요.',
-        ex_en: ['TSMC', 'Samsung Foundry', 'GlobalFoundries', 'UMC', 'Intel Foundry', 'SMIC'], note_en: 'Samsung runs memory and foundry businesses side by side, and Intel designs its own chips while also offering foundry services.' },
-      { id: 'idm', label: '메모리·IDM', blurb: '설계부터 제조, 후공정까지 한 회사가 해요. 이 유형에서만 ①→②→③ 줄무늬가 움직여요. 장비·소재 구역만 외부 회사의 영역이에요.', say: '설계부터 제조, 후공정까지 한 회사가 해요. 장비·소재 구역만 외부 회사의 영역이에요.', has: ['design', 'rnd', 'fab', 'sub', 'pkg', 'lab', 'it', 'hq'],
-        ex: ['삼성전자 DS부문', 'SK하이닉스'],
-        ex_en: ['Samsung Electronics', 'SK hynix', 'Micron', 'Intel', 'Texas Instruments', 'Infineon'] },
-      { id: 'equip', label: '장비사', blurb: '제조 장비를 만들어 팔고, 고객의 FAB에 들어가 설치와 정비를 해요.', has: ['supply', 'fab'],
-        ex: ['세메스', '원익IPS', '주성엔지니어링', '유진테크', '테스', '피에스케이', '한미반도체', '이오테크닉스'],
-        ex_en: ['ASML', 'Applied Materials', 'Lam Research', 'Tokyo Electron', 'KLA', 'Advantest'] },
-      { id: 'material', label: '소재사', blurb: '웨이퍼, 가스, 화학물질 같은 재료를 만들어 FAB와 서브팹에 공급해요.', has: ['supply', 'sub'],
-        ex: ['SK실트론', '솔브레인', '동진쎄미켐', '한솔케미칼', '원익머트리얼즈', '디엔에프'],
-        ex_en: ['Shin-Etsu', 'SUMCO', 'JSR', 'Entegris', 'Merck (EMD Electronics)', 'Linde'] },
-      { id: 'osat', label: 'OSAT', blurb: '칩의 조립(패키징)과 테스트를 맡는 회사예요.', has: ['pkg', 'lab', 'it', 'hq'],
-        ex: ['하나마이크론', 'SFA반도체', '두산테스나', '네패스', '앰코테크놀로지코리아'],
-        ex_en: ['ASE', 'Amkor', 'JCET', 'Powertech Technology'] }
+      { id: 'all', label: '전체', blurb: '칩 하나가 태어나는 단지 전체. 회사 유형을 고르면 그 회사에 있는 건물이 켜진다.', has: null },
+      { id: 'fabless', label: '팹리스', blurb: '설계만 하고 제조와 후공정은 맡기는 회사.', has: ['design', 'lab', 'it', 'hq'], core: ['design'], tag: { fab: '위탁', pkg: '위탁' }, mx: [2, 0, 0], who: '완제품 회사' },
+      { id: 'dsp', label: '디자인하우스', blurb: '고객의 설계를 파운드리 공정에 맞는 도면으로 완성해 생산까지 이어 주는 회사.', has: ['design', 'it', 'hq'], core: ['design'], tag: { fab: '파운드리', pkg: '위탁' }, mx: [1, 0, 0], who: '팹리스·IT 회사' },
+      { id: 'foundry', label: '파운드리', blurb: '다른 회사가 설계한 칩을 위탁받아 만드는 회사.', has: ['rnd', 'fab', 'sub', 'lab', 'it', 'hq'], core: ['fab', 'rnd'], tag: { design: '고객사', pkg: '일부 직접' }, mx: [0, 2, 1], who: '팹리스' },
+      { id: 'idm', label: '메모리·IDM', blurb: '설계부터 제조, 후공정까지 한 회사가 하는 회사.', has: ['design', 'rnd', 'fab', 'sub', 'pkg', 'lab', 'it', 'hq'], core: ['design', 'rnd', 'fab', 'pkg'], tag: { supply: '협력사' }, mx: [2, 2, 2], who: '완제품 회사' },
+      { id: 'equip', label: '장비사', blurb: '제조 장비를 만들어 팔고, 고객의 FAB에서 설치와 정비를 하는 회사.', has: ['supply', 'hq'], core: ['supply'], tag: { fab: '고객사 근무', pkg: '고객사' }, at: { fab: ['install', 'cs', 'fae'], pkg: ['install', 'cs', 'fae'] }, mx: '제조 장비 공급', who: '칩을 만드는 회사' },
+      { id: 'material', label: '소재사', blurb: '웨이퍼, 감광액, 가스 같은 재료를 만들어 FAB에 공급하는 회사.', has: ['supply', 'hq'], core: ['supply'], tag: { fab: '고객사', sub: '납품' }, at: { fab: ['matqa'], sub: ['matqa'] }, mx: '재료 공급', who: '칩을 만드는 회사' },
+      { id: 'osat', label: 'OSAT', blurb: '칩의 조립(패키징)과 테스트를 맡는 회사.', has: ['pkg', 'lab', 'it', 'hq'], core: ['pkg'], tag: { fab: '고객사' }, mx: [0, 0, 2], who: '팹리스·파운드리·메모리' }
     ];
     const careerType = () => CAREER_TYPES.find(t => t.id === careerState.type) || CAREER_TYPES[0];
-    const careerInType = (id) => { const ty = careerType(); return !!ty.has && ty.has.indexOf(id) >= 0; };
-    let careerState = { sel: 'fab', type: 'all', job: null, view: 'map' };
+    // 고른 유형에서 건물의 역할: core 중심 · also 함께 있음 · tag 다른 회사(일이 이어짐) · off 없음 · '' 유형을 고르지 않음
+    const careerRole = (id) => { const t = careerType(); return !t.has ? '' : t.core.includes(id) ? 'core' : t.has.includes(id) ? 'also' : t.tag && t.tag[id] ? 'tag' : 'off'; };
+    const careerHas = (j, tid) => { if (j.types) return j.types.includes(tid); const t = CAREER_TYPES.find(x => x.id === tid); return !!(t && t.has && t.has.includes(j.building)); };
+    // pv: 지도 아래(PC는 오른쪽) 칸에 무엇을 보여 주나 — type 회사 유형 설명 · bld 건물의 직무
+    let careerState = { sel: 'fab', type: 'all', job: null, view: 'map', pv: 'type' };
+    let careerInfo = null, careerTab = 0;
     let careersData = null, careersLoad = null, careersFailed = false, careerBuilt = false;
 
     // 직무 데이터는 이 화면(또는 이론 아래 '쓰이는 직무')을 처음 열 때 한 번만 받는다.
@@ -148,8 +142,10 @@
       careersFailed = false;
       const enC = window.LANG === 'en' ? fetch(`${ROOT}data/en/careers.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
       careersLoad = Promise.all([fetch(`${ROOT}data/careers.json`, { cache: 'no-cache' })
-        .then(r => { if (r.status === 404) return []; if (!r.ok) throw new Error('http ' + r.status); return r.json(); }), enC])
-        .then(([a, en]) => {
+        .then(r => { if (r.status === 404) return []; if (!r.ok) throw new Error('http ' + r.status); return r.json(); }), enC,
+        fetch(`${ROOT}data/career_types.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)])
+        .then(([a, en, ti]) => {
+          careerInfo = {}; ((ti && ti.types) || []).forEach(t => { careerInfo[t.id] = { jobs: t.jobs, ...(window.LANG === 'en' ? t.en : t.ko) }; });
           if (en && Array.isArray(a)) a = window.i18nOverlay(a, en, 'careers');
           careersData = (Array.isArray(a) ? a : []).filter(j => j && j.id && j.building && j.name)
             .map((j, i) => ({ ...j, _i: i })).sort((x, y) => ((x.order == null ? 1e9 : x.order) - (y.order == null ? 1e9 : y.order)) || (x._i - y._i));
@@ -181,7 +177,7 @@
     function openCareerJob(id) {
       loadCareers().then(() => {
         const j = (careersData || []).find(x => x.id === id); if (!j) return;
-        careerState = { ...careerState, sel: j.building, job: j.id, type: 'all' };
+        careerState = { ...careerState, sel: j.building, job: j.id, type: 'all', pv: 'bld' };
         navTo('view-careers'); csOpenSheet(j.id);
       });
     }
@@ -269,40 +265,48 @@
       Object.values(CI_BLD).forEach(b => { h += ciBase(b.plot, 0, 'pl'); });
       h += ciBase([29, 18, 7, 7], 0, 'pk') + line([8, -1], [8, 26], 'rd') + line([19, -1], [19, 26], 'rd') + line([28, -1], [28, 26], 'rd') + line([-1, 8], [37, 8], 'rd') + line([19, 17], [37, 17], 'rd') + line([-1, 17], [8, 17], 'rd');
       const order = Object.keys(CI_BLD).sort((a, b) => { const p = CI_BLD[a].plot, q = CI_BLD[b].plot; return (p[0] + p[1] + (p[2] + p[3]) / 2) - (q[0] + q[1] + (q[2] + q[3]) / 2); });
-      h += order.map((id, i) => `<g class="bd" data-b="${id}" style="--i:${i}">${ciBase(CI_BLD[id].plot, 0, 'hit')}${CI_BLD[id].draw()}</g>`).join('');
+      h += order.map((id, i) => `<g class="bd" data-b="${id}" style="--i:${i}">${ciBase(CI_BLD[id].plot, 0, 'hit')}<g class="up">${CI_BLD[id].draw()}</g></g>`).join('');
       h += [[30.500, 19.500], [33, 19], [35, 21], [31.500, 22.500], [34, 24], [30, 24.2]].map(p => tree(...p)).join('') + [[-.8, 7.400], [7.500, 25.700], [18.500, 25.800], [36.800, 17.400]].map(p => tree(p[0], p[1], 4)).join('');
       // 칩의 여정: 설계 → FAB → 후공정 지붕을 잇는 길
       const roof = (id, dz = 0) => ciP(...CI_BLD[id].at, CI_BLD[id].top - 1.6 + dz), arc = (a, b, up) => { const m = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - up]; return `Q${m.map(n => n.toFixed(1)).join(' ')} ${b.map(n => n.toFixed(1)).join(' ')}`; };
       const A = roof('design'), B = roof('fab'), C = roof('pkg'), J = `M${A.map(n => n.toFixed(1)).join(' ')}${arc(A, B, 34)}${arc(B, C, 46)}`;
       const slow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       h += `<g class="jn"><path class="jl" d="${J}"/>${[A, B, C].map(p => `<circle class="jo" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4"/>`).join('')}${slow ? '' : `<g class="jc"><rect x="-6" y="-6" width="12" height="12" rx="2.500"/><path d="M-9 -2.500h3M-9 2.500h3M6 -2.500h3M6 2.500h3M-2.500 -9v3M2.500 -9v3M-2.500 6v3M2.500 6v3"/><animateMotion dur="7s" repeatCount="indefinite" path="${J}" keyPoints="0;.5;.5;1;1" keyTimes="0;.4;.52;.92;1" calcMode="spline" keySplines=".4 0 .3 1;0 0 1 1;.4 0 .3 1;0 0 1 1"/></g>`}</g>`;
-      const lb = CAREER_BLD.map(b => { const c = CI_BLD[b.id], p = ciP(...c.at, c.top); return `<button type="button" class="ci-lb" data-b="${b.id}" style="left:${(p[0] / CI.W * 100).toFixed(2)}%;top:${(p[1] / CI.H * 100).toFixed(2)}%">${b.no ? `<i>${b.no}</i>` : ''}<span>${escH(CI_SHORT[b.id] || b.name)}</span></button>`; }).join('');
+      // --y 지붕 위 자리, --g 바닥 자리(그 유형에 없는 건물은 이름표가 바닥으로 내려간다)
+      const lb = CAREER_BLD.map(b => { const c = CI_BLD[b.id], p = ciP(...c.at, c.top), q = c.plot, g = ciP(q[0] + q[2] / 2 - .8, q[1] + q[3] / 2 - .8), pc = (v, m) => (v / m * 100).toFixed(2) + '%'; return `<button type="button" class="ci-lb" data-b="${b.id}" style="--x:${pc(p[0], CI.W)};--y:${pc(p[1], CI.H)};--gx:${pc(g[0], CI.W)};--g:${pc(g[1], CI.H)}">${b.no ? `<i>${b.no}</i>` : ''}<span>${escH(CI_SHORT[b.id] || b.name)}</span><em></em></button>`; }).join('');
       st.innerHTML = `<svg class="ci" viewBox="0 0 ${CI.W} ${CI.H}" aria-hidden="true">${h}</svg>${lb}`;
       careerEls = Array.from(st.querySelectorAll('.bd,.ci-lb'));
       st.addEventListener('click', e => { const n = e.target.closest('[data-b]'); if (n) selectCareerBuilding(n.dataset.b); });
       careerBuilt = true;
     }
     const CI_SHORT = window.LANG === 'en' ? { design: 'Design', rnd: 'R&D', fab: 'FAB', hq: 'HQ', sub: 'Subfab', pkg: 'Back-end', supply: 'Suppliers', it: 'IT', lab: 'Lab' } : { fab: 'FAB', pkg: '후공정동', sub: '서브팹', supply: '장비·소재', it: 'IT센터', lab: '분석 랩', hq: '본사' };
-    // 고른 건물(lit)은 색을 채우고, 회사 유형을 고르면 그 유형에 없는 건물은 흐려진다(dim). 유형이 설계·FAB·후공정을 다 가지면 칩의 여정이 진해진다
+    // 유형을 고르면 있는 건물은 불이 켜지고(core 진하게 · also 연하게), 없는 건물은 바닥 자리만 남는다. 건물을 누르면 그 건물(lit)이 떠오른다
     function paintCareerStage() {
       if (!careerEls) return;
-      const typed = careerType().has !== null;
+      const ty = careerType(), typed = ty.has !== null, bl = careerState.pv === 'bld';
       careerEls.forEach(n => {
-        const id = n.dataset.b, on = id === careerState.sel, mem = typed && careerInType(id);
-        n.classList.toggle('lit', on); n.classList.toggle('mem', mem); n.classList.toggle('dim', typed && !mem);
-        if (n.tagName === 'BUTTON') n.setAttribute('aria-pressed', on);
+        const id = n.dataset.b, on = bl && id === careerState.sel, r = careerRole(id);
+        n.dataset.role = r; n.classList.toggle('lit', on);
+        if (n.tagName === 'BUTTON') { n.setAttribute('aria-pressed', on); n.querySelector('em').textContent = r === 'tag' ? ty.tag[id] : ''; }
       });
-      document.getElementById('cStage').classList.toggle('jy', !typed || ['design', 'fab', 'pkg'].every(careerInType));
+      const st = document.getElementById('cStage'); st.classList.toggle('typed', typed);
+      st.classList.toggle('jy', !typed || ['design', 'fab', 'pkg'].every(b => careerRole(b) === 'core'));
+      clearTimeout(careerLbT); careerLbT = setTimeout(careerLbFit, 380);
+      const lg = document.getElementById('cLegend'); if (!lg) return;
+      const n = (r) => CAREER_BLD.filter(b => careerRole(b.id) === r).length;
+      lg.innerHTML = typed ? [['core', '중심 건물'], ['also', '함께 있는 건물'], ['tag', '다른 회사의 건물'], ['off', '없는 건물']].filter(x => n(x[0])).map(x => `<span class="${x[0]}">${x[1]}</span>`).join('') : '';
+    }
+    // 바닥 이름표가 다른 이름표와 겹치면 숨긴다 (건물 자리는 그대로 누를 수 있다)
+    let careerLbT = 0;
+    function careerLbFit() {
+      const all = Array.from(document.querySelectorAll('#cStage .ci-lb')); all.forEach(n => n.classList.remove('hd'));
+      const rc = all.map(n => n.getBoundingClientRect()), off = (n) => n.dataset.role === 'off' && !n.classList.contains('lit');
+      all.forEach((n, i) => { if (off(n) && all.some((m, k) => k !== i && !off(m) && rc[i].left < rc[k].right + 3 && rc[i].right > rc[k].left - 3 && rc[i].top < rc[k].bottom + 1 && rc[i].bottom > rc[k].top - 1)) n.classList.add('hd'); });
     }
     function renderCareerTypes() {
       const box = document.getElementById('cTypes'); if (!box) return;
       box.innerHTML = CAREER_TYPES.map(t => `<button type="button" onclick="pickCareerType('${t.id}')" aria-pressed="${careerState.type === t.id}">${t.label}</button>`).join('');
-      const ty = careerType(), info = document.getElementById('cTypeInfo'), enX = window.LANG === 'en' && ty.ex_en;
-      info.classList.toggle('hidden', !ty.has);
-      if (ty.has) {
-        const list = enX ? ty.ex_en : ty.ex, note = enX ? ty.note_en : ty.note;
-        info.innerHTML = `<p>${escH(ty.say || ty.blurb)}</p>${list ? `<div class="ct-ex"><b>${enX ? 'Examples' : '국내 예시'}</b>${list.map(x => `<span>${escH(x)}</span>`).join('')}</div><small>${enX ? `Well-known examples only, in no particular order. Business scope differs by company.${note ? ' ' + escH(note) : ''}` : `대표 예시이며 순서는 순위와 무관. 회사마다 사업 범위가 다름.${note ? ' ' + escH(note) : ''}`}</small>` : ''}`;
-      }
+      const ty = careerType(); document.getElementById('cTypeInfo').textContent = ty.has ? ty.blurb : '회사 유형을 고르면 그 회사에 있는 건물에 불이 켜진다.';
       renderCareerChips();
     }
     // 이름표에 '내 전공에 맞는 직무가 있는 건물' 별표를 단다
@@ -310,28 +314,58 @@
       document.querySelectorAll('#cStage .ci-lb').forEach(n => n.classList.toggle('star', cmBld(n.dataset.b)));
       if (careerState.view === 'list') renderCareerList();
     }
-    function pickCareerType(id) { careerState.type = id; const has = careerType().has; if (has && !has.includes(careerState.sel)) careerState.sel = has[0]; paintCareerStage(); renderCareerTypes(); renderCareerPanels(); }
+    function pickCareerType(id) {
+      careerState.type = id; careerState.pv = 'type';
+      const st = document.getElementById('cStage'); if (st) { st.classList.remove('pop'); void st.offsetWidth; st.classList.add('pop'); }
+      paintCareerStage(); renderCareerTypes(); renderCareerPanels(true);
+    }
+    function careerBack() { careerState.pv = 'type'; paintCareerStage(); renderCareerPanels(true); }
     function selectCareerBuilding(id) {
-      careerState.sel = id; careerState.job = null;
+      careerState.sel = id; careerState.job = null; careerState.pv = 'bld';
       paintCareerStage(); renderCareerPanels(true);
       const n = document.getElementById('cPanel'); if (!n || window.innerWidth >= 1024) return;
       const over = n.getBoundingClientRect().top - window.innerHeight * .62; if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });   // 지도는 그대로 보이게 두고, 직무가 화면 밖일 때만 조금 올린다
     }
     function selectCareerJob(id) { careerState.job = id; csOpenSheet(id); }
     const careerRow = (j, sub) => `<button type="button" class="cp-job" onclick="selectCareerJob('${jsq(j.id)}')"><span><b>${escH(j.name)}${cmTag(j.id)}</b><small>${escH(sub || j.one)}</small></span><i aria-hidden="true"></i></button>`;
+    // 회사 유형 비교표 (전체를 골랐을 때)
+    function careerCompareHtml() {
+      const dot = (v) => `<i class="m${v}">${['안 함', '일부', '직접'][v]}</i>`;
+      return `<div class="cp-th"><h3>회사 유형 비교</h3><p>같은 칩도 여러 회사의 손을 거친다. 어디까지 직접 하느냐로 유형이 나뉜다.</p></div>
+        <div class="cp-tb" role="table" aria-label="회사 유형 비교"><div role="row" class="hd"><span role="columnheader">유형</span><span role="columnheader">설계</span><span role="columnheader">제조</span><span role="columnheader">후공정</span></div>${CAREER_TYPES.filter(t => t.has).map(t => `<button type="button" role="row" onclick="pickCareerType('${t.id}')"><span role="cell"><b>${t.label}</b><small>고객 <u>${t.who}</u></small></span>${Array.isArray(t.mx) ? t.mx.map(v => `<span role="cell">${dot(v)}</span>`).join('') : `<span role="cell" class="sp">${t.mx}</span>`}</button>`).join('')}</div>
+        <p class="cp-hint">유형을 누르면 지도에 그 회사의 건물이 켜지고, 건물을 누르면 직무가 나온다.</p>`;
+    }
+    const careerJobName = (id) => { const j = (careersData || []).find(x => x.id === id); return j ? j.name : ''; };
+    function careerTypeHtml(ty) {
+      const t = careerInfo && careerInfo[ty.id];
+      if (!t) return `<div class="cp-th"><h3>${ty.label}</h3><p>${ty.blurb}</p></div>${careersData === null ? '<p class="cp-msg">불러오는 중…</p>' : ''}`;
+      const jb = (id, body) => `<button type="button" onclick="selectCareerJob('${jsq(id)}')"><b>${escH(careerJobName(id))}${body ? '' : cmTag(id)}</b>${body ? `<span>${escH(body)}</span>` : ''}</button>`;
+      return `<div class="cp-th"><h3>${ty.label}</h3><p>${escH(t.d)}</p></div>
+        <dl class="cp-f">${t.f.map(([k, v]) => `<div><dt>${escH(k)}</dt><dd>${escH(v)}</dd></div>`).join('')}</dl>
+        <section class="cp-s"><h4>중심이 되는 직무</h4><div class="cp-jc">${t.jobs.filter(careerJobName).map(id => jb(id)).join('')}</div></section>
+        <section class="cp-s"><h4>같은 직무, 다른 점</h4><div class="cp-df">${t.diff.filter(x => careerJobName(x[0])).map(x => jb(x[0], x[1])).join('')}</div></section>
+        <section class="cp-s"><h4>맞는 사람</h4><p>${escH(t.fit)}</p></section>
+        <section class="cp-s"><h4>지원 전 확인할 것</h4><p>${escH(t.chk)}</p></section>`;
+    }
     function renderCareerPanels(swap) {
       const box = document.getElementById('cPanel'); if (!box) return;
-      const b = careerBld(careerState.sel), jobs = careerJobs(b.id), ready = careersData !== null, ty = careerType();
-      let jl;
-      if (!ready) jl = '<p class="cp-msg">불러오는 중…</p>';
-      else if (careersFailed) jl = '<p class="cp-msg">직무 정보를 불러오지 못했어요.</p><button type="button" onclick="retryCareers()" class="cp-retry">다시 시도</button>';
-      else if (!jobs.length) jl = `<p class="cp-msg">${(careersData || []).length ? '이 건물의 직무는 아직 검수 중이에요.' : '직무 백과는 지금 준비 중이에요. 검수를 마친 직무부터 차례로 열려요.'}</p>`;
-      else jl = jobs.map(j => careerRow(j)).join('');
-      box.innerHTML = `<div class="cp-h">${careerMini(b.id)}<div><p>${b.no ? `칩의 여정 ${b.no}단계` : '지원 조직'}</p><h3>${escH(b.name)}</h3></div></div>
-        <p class="cp-one">${escH(b.one)}</p>
-        ${ty.has && !careerInType(b.id) ? `<p class="cp-no">${escH(ty.label)}에는 이 건물이 없어요 (다른 회사의 일이에요)</p>` : ''}
-        ${b.bays ? `<div class="cp-bay">${b.bays.map(x => `<span>${escH(x)}</span>`).join('')}</div>` : ''}
-        <div class="cp-jobs">${jl}</div>`;
+      const b = careerBld(careerState.sel), ready = careersData !== null, ty = careerType(), role = careerRole(b.id);
+      let h;
+      if (careerState.pv === 'type') h = ty.has ? careerTypeHtml(ty) : careerCompareHtml();
+      else {
+        const jobs = careerJobs(b.id), mine = ty.has ? jobs.filter(j => careerHas(j, ty.id)) : jobs, here = ((ty.at && ty.at[b.id]) || []).map(id => (careersData || []).find(j => j.id === id)).filter(Boolean), rest = jobs.filter(j => !mine.includes(j)), rows = (a) => `<div class="cp-jobs">${a.map(j => careerRow(j)).join('')}</div>`;
+        let jl;
+        if (!ready) jl = '<p class="cp-msg">불러오는 중…</p>';
+        else if (careersFailed) jl = '<p class="cp-msg">직무 정보를 불러오지 못했어요.</p><button type="button" onclick="retryCareers()" class="cp-retry">다시 시도</button>';
+        else if (!jobs.length) jl = `<p class="cp-msg">${(careersData || []).length ? '이 건물의 직무는 아직 검수 중이에요.' : '직무 백과는 지금 준비 중이에요. 검수를 마친 직무부터 차례로 열려요.'}</p>`;
+        else jl = (here.length ? `<p class="cp-rt">이곳에 나와 일하는 직무</p>${rows(here)}` : '') + (mine.length ? rows(mine) : '') + (rest.length ? `<p class="cp-rt">다른 회사 유형의 직무</p>${rows(rest)}` : '');
+        const note = !ty.has ? '' : role === 'off' ? `<p class="cp-no">${T(ty.label)}: <span>이 건물이 없는 유형</span></p>` : role === 'tag' ? `<p class="cp-no">${T(ty.label)}: <span>다른 회사의 건물</span> (<span>${ty.tag[b.id]}</span>)</p>` : '';
+        h = `<button type="button" class="cp-bk" onclick="careerBack()"><i aria-hidden="true"></i><span>${ty.has ? ty.label : '회사 유형 비교'}</span></button>
+          <div class="cp-h">${careerMini(b.id)}<div><p>${b.no ? `칩의 여정 ${b.no}단계` : '지원 조직'}</p><h3>${escH(b.name)}</h3></div></div>
+          <p class="cp-one">${escH(b.one)}</p>${note}
+          ${b.bays ? `<div class="cp-bay">${b.bays.map(x => `<span>${escH(x)}</span>`).join('')}</div>` : ''}${jl}`;
+      }
+      box.innerHTML = h;
       if (swap) { box.classList.remove('cp-in'); void box.offsetWidth; box.classList.add('cp-in'); }
     }
     // 목록으로 보기: 직무 이름을 이미 아는 사람은 지도 대신 여기서 찾는다
@@ -343,7 +377,7 @@
     }
     function renderCareerList() {
       const box = document.getElementById('cList'); if (!box) return;
-      const q = document.getElementById('cFind').value.trim().toLowerCase(), hit = (j) => !q || [j.name, j.one, ...(j.todo || []), ...(j.know || []).map(k => k.label || k)].some(x => String(x).toLowerCase().includes(q));
+      const q = document.getElementById('cFind').value.trim().toLowerCase(), hit = (j) => !q || [j.name, j.one, ...(j.todo || []), ...(j.know || []).map(k => k.label || k), ...(j.more ? [j.more.names, j.more.tools] : [])].some(x => String(x).toLowerCase().includes(q));
       if (!careersData) { box.innerHTML = '<p class="cp-msg">불러오는 중…</p>'; return; }
       const h = CAREER_BLD.map(b => { const js = careerJobs(b.id).filter(hit); return js.length ? `<section><h3>${careerMini(b.id)}<span>${escH(b.name)}</span><em>${js.length}</em></h3><div class="cp-jobs">${js.map(j => careerRow(j)).join('')}</div></section>` : ''; }).join('');
       box.innerHTML = h || '<p class="cp-msg">맞는 직무가 없어요. 다른 낱말로 찾아보세요.</p>';
@@ -385,7 +419,7 @@
     }
     function cmGo(jid) {
       const j = (careersData || []).find(x => x.id === jid); if (!j) return;
-      careerState.sel = j.building; careerState.job = j.id;
+      careerState.sel = j.building; careerState.job = j.id; careerState.pv = 'bld';
       paintCareerStage(); renderCareerChips(); renderCareerPanels(); csOpenSheet(j.id);
     }
     function cmMore() { cmWide = !cmWide; cmRender(); }
@@ -408,13 +442,13 @@
         <p class="cm-why">${escH(m.why)}</p>
         <div class="cm-lab">★ 잘 맞는 직무 ${m.core.length}개 · 눌러서 보기</div><div class="cm-jobs">${m.core.map(x => chip(x, true)).join('')}</div>
         ${m.also.length ? `<button type="button" class="cm-more" onclick="cmMore()">${cmWide ? '▲ 접기' : `▼ 넓게 보면 가능한 직무 ${m.also.length}개`}</button>${cmWide ? `<div class="cm-jobs">${m.also.map(x => chip(x, false)).join('')}</div>` : ''}` : ''}
-        <p class="cm-foot">삼성전자 DS·SK하이닉스 신입 직무기술서와 장비·소재사 공고의 지원 전공을 참고해 정리했어요. 같은 직무도 회사와 해마다 달라질 수 있으니 실제 공고를 꼭 확인해 보세요.</p></div>`;
+        <p class="cm-foot">반도체 업계의 신입 직무 소개와 채용 공고에 적힌 지원 전공을 참고해 정리했어요. 같은 직무도 회사와 해마다 달라질 수 있으니 실제 공고를 꼭 확인해 보세요.</p></div>`;
     }
     function retryCareers() { careersFailed = false; careersData = null; renderCareerPanels(); loadCareers().then(() => { if (currentViewId === 'view-careers') { renderCareerPanels(); renderCareerChips(); } }); }
 
     function careerDetailHtml(j) {
       const b = careerBld(j.building), sec = (t, body) => body ? `<section class="jd-s"><h4>${t}</h4>${body}</section>` : '';
-      const owners = CAREER_TYPES.filter(t => t.has && t.has.indexOf(j.building) >= 0).map(t => `<span>${t.label}</span>`).join('');
+      const owners = CAREER_TYPES.filter(t => t.has && careerHas(j, t.id)).map(t => `<span>${t.label}</span>`).join('');
       const know = (j.know || []).map(k => {
         const lab = escH(k.label || k), ref = careerTheoryRef(k.theory_hint);
         if (!ref) return `<span class="jd-k">${lab}</span>`;
@@ -427,19 +461,30 @@
         const t = allTheories.find(x => x.id === ref.id), n = t ? Math.min(2, matchItems(ivOpenList(), t.title).length) : 0;
         if (n) { iv = `<button type="button" onclick="startMiniInterview('${jsq(t.title)}')" class="jd-iv"><span><b>관련 면접 문항 연습</b><small>${escH(t.title)} · ${n}문항</small></span><i aria-hidden="true"></i></button>`; break; }
       }
-      const src = (j.sources || []).filter(s => s && /^https?:\/\//.test(s.url || '')).map(s => `<li><a href="${escH(s.url)}" target="_blank" rel="noopener noreferrer">${escH(s.title || s.url)}</a></li>`).join('');
-      const sib = careerJobs(j.building).filter(x => x.id !== j.id);
-      return `<div class="jd">
-          <header class="jd-h">${careerMini(b.id)}<h3>${escH(j.name)}</h3></header>
+      const sib = careerJobs(j.building).filter(x => x.id !== j.id), m = j.more, li = (a) => a.map(x => `<li>${escH(x)}</li>`).join('');
+      const vs = m ? (j.vs || []).map((id, i) => careerJobName(id) && m.vs[i] ? `<button type="button" onclick="csSwap('${jsq(id)}')"><b>${escH(careerJobName(id))}</b><span>${escH(m.vs[i])}</span></button>` : '').join('') : '';
+      const deep = (j.links || []).map(g => {
+        const [k, id] = g.split(':'), t = k === 'th' && allTheories.find(x => x.id === id), row = (nm, kind, lock) => `<button type="button" data-go="${g}" class="jd-k go"><span>${escH(nm)}<small>${kind}</small></span>${lock ? pmLk(lock) : ''}<em>${k === 'th' ? '읽기' : '해 보기'}</em></button>`;
+        return t ? row(t.title, t.premium ? '심화 이론' : '기초 이론', t.premium ? t.id : '') : k === 'lab' && LABS[id] ? row(LABS[id].title, '장비 체험', 'lab-' + id) : k === 'jx' && EXP_JX[id] ? row(EXP_JX[id].t, EXP_JX[id].tag, JX_PAID[id] || '') : '';
+      }).join('');
+      const work = sec('하는 일', `<ol class="jd-do">${li(j.todo || [])}</ol>`) + (m ? sec('실무 장면', `<div class="jd-cs"><b>${escH(m.case)}</b><ol>${li(m.steps)}</ol></div>`) : '') + sec('앞뒤 직무와의 협업', `<p class="jd-p">${escH(j.flow)}</p>`)
+        + (m ? sec('일을 재는 숫자', `<div class="jd-ch">${m.kpi.map(x => `<span>${escH(x)}</span>`).join('')}</div>`) + sec('쓰는 도구', `<p class="jd-p">${escH(m.tools)}</p>`) : '');
+      const comp = m ? sec('맞는 점과 힘든 점', `<dl class="jd-gh"><div><dt>맞는 점</dt><dd>${escH(m.good)}</dd></div><div><dt>힘든 점</dt><dd>${escH(m.hard)}</dd></div></dl>`) + sec('비슷한 직무와의 차이', vs && `<div class="jd-vs">${vs}</div>`) : '';
+      const sibs = sib.length ? sec('같은 건물의 다른 직무', `<div class="jd-sib">${sib.map(x => `<button type="button" onclick="csSwap('${jsq(x.id)}')">${escH(x.name)}</button>`).join('')}</div>`) : '';
+      const prep = sec('알아야 할 지식', know && `<div class="jd-ks">${know}</div>`) + (m ? sec('준비하면 좋은 것', `<ul class="jd-pr">${li(m.prep)}</ul>`) : '') + sec('직무에 가까운 글과 체험', deep && `<div class="jd-ks">${deep}</div>`) + sec('면접에서 묻는 것', (j.ask || []).map(x => `<p class="jd-q">${escH(x)}</p>`).join('') + iv);
+      const tabs = m ? [['업무', work], ['비교', comp + sibs], ['준비', prep]] : null;
+      return `<div class="jd" data-t="${m ? careerTab : ''}">
+          <header class="jd-h">${careerMini(b.id)}<h3>${escH(j.name)}${cmTag(j.id)}</h3></header>
           <p class="jd-one">${escH(j.one)}</p>
-          <div class="jd-ty"><b>이 직무가 있는 회사</b>${owners}</div>
-          ${sec('하는 일', `<ol class="jd-do">${(j.todo || []).map(x => `<li>${escH(x)}</li>`).join('')}</ol>`)}
-          ${sec('앞뒤 직무와의 협업', `<p class="jd-p">${escH(j.flow)}</p>`)}
-          ${sec('알아야 할 지식', know && `<div class="jd-ks">${know}</div>`)}
-          ${sec('면접에서 묻는 것', (j.ask || []).map(x => `<p class="jd-q">${escH(x)}</p>`).join('') + iv)}
-          ${sib.length ? sec('같은 건물의 다른 직무', `<div class="jd-sib">${sib.map(x => `<button type="button" onclick="csSwap('${jsq(x.id)}')">${escH(x.name)}</button>`).join('')}</div>`) : ''}
-          <footer class="jd-f">${src ? `<b>참고한 자료</b><ul>${src}</ul>` : ''}<p>회사마다 직무 이름과 업무 범위는 다를 수 있어요. 여기 적힌 내용은 여러 곳에서 공통으로 쓰이는 일반적인 설명이에요. AI로 정리하고 사이트에서 검수한 내용이에요.</p></footer>
+          <dl class="jd-fx"><div><dt>있는 회사</dt><dd class="jd-ty">${owners}</dd></div>${m ? `<div><dt>근무</dt><dd>${escH(m.work)}</dd></div><div><dt>공고 이름</dt><dd>${escH(m.names)}</dd></div>` : ''}</dl>
+          ${tabs ? `<div class="jd-tb" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" aria-selected="${i === careerTab}" onclick="careerTabSet(${i})">${t[0]}</button>`).join('')}</div>${tabs.map((t, i) => `<div class="jd-pn" role="tabpanel" data-i="${i}">${t[1]}</div>`).join('')}` : work + sibs + prep}
+          <footer class="jd-f"><p>회사마다 직무 이름, 업무 범위, 근무 형태가 다르므로 지원할 때는 공고를 확인해야 한다. 실무 장면은 이해를 돕기 위한 예시다. AI로 정리하고 사이트에서 검수한 내용.</p></footer>
         </div>`;
+    }
+    function careerTabSet(i) {
+      careerTab = i; const d = document.querySelector('#cSheetBody .jd'); if (!d) return; d.dataset.t = i;
+      d.querySelectorAll('.jd-tb button').forEach((b, k) => b.setAttribute('aria-selected', k === i));
+      const box = document.getElementById('cSheetBody'), tb = d.querySelector('.jd-tb'); if (box.scrollTop > tb.offsetTop) box.scrollTop = tb.offsetTop;
     }
     // 이론 화면 아래: 이 이론의 지식이 쓰이는 직무
     function appendTheoryCareers(t, card) {
@@ -3749,7 +3794,7 @@
       const b = e.target.closest && e.target.closest('[data-go]'); if (!b) return;
       const i = b.dataset.go.indexOf(':'), k = b.dataset.go.slice(0, i), id = b.dataset.go.slice(i + 1); e.preventDefault();
       if (k === 'lab' && LABS[id]) labOpen(id); else if (k === 'jx' && EXP_JX[id]) jxOpen(id); else if (k === 'th') openTheory(id);
-      else if (k === 'map') { careerState.type = id; careerState.view = 'map'; navTo('view-careers'); }
+      else if (k === 'map') { careerState.type = id; careerState.view = 'map'; careerState.pv = 'type'; navTo('view-careers'); }
     });
     // 목록 카드: 무료 맛보기 / 이용권 / 이용 중 표시와 마지막 점수 (기록은 이 기기에만 저장돼요)
     function jxMarkProgress() {
@@ -4036,7 +4081,7 @@
       const tyBtns = CAREER_TYPES.map(t => `<button type="button" class="gd-tyb${t.id === 'all' ? ' on' : ''}" data-t="${t.id}" aria-pressed="${t.id === 'all'}" onclick="gdSkType('${t.id}')">${t.label}</button>`).join('');
       const skyHTML = `<div class="gd-cm gd-rv" style="--i:1"><div class="gd-tys" role="group">${tyBtns}</div>
 <div class="gd-sky"><div class="gd-skw"><svg viewBox="0 -100 1280 570" class="gd-skv" aria-hidden="true"><defs>${skyDefs}</defs><rect class="gd-gr" x="0" y="${SG}" width="1280" height="30"/><line class="gd-grl" x1="0" y1="${SG}" x2="1280" y2="${SG}"/>${skyB}</svg><div class="gd-skt" id="gdSkT"><b></b><small></small></div></div>
-<div class="gd-ski"><div class="gd-skl"><small>회사 유형</small><b id="gdTyN">·</b><p id="gdTyD"></p><p class="gd-tye" id="gdTyE"></p></div><div class="gd-skr"><small>건물</small><b id="gdBn">·</b><p id="gdBd"></p><span class="gd-sj" id="gdSj"></span></div></div></div></div>`;
+<div class="gd-ski"><div class="gd-skl"><small>회사 유형</small><b id="gdTyN">·</b><p id="gdTyD"></p></div><div class="gd-skr"><small>건물</small><b id="gdBn">·</b><p id="gdBd"></p><span class="gd-sj" id="gdSj"></span></div></div></div></div>`;
       return `<div class="gd-root">
 <section class="gd-ch gd-hero" id="gd-c0"><i class="gd-orb a"></i><i class="gd-orb b"></i><div class="gd-dies" aria-hidden="true"></div>
 <div class="gd-hin"><p class="gd-eb gd-rv">처음이어도 괜찮아요</p>
@@ -4163,8 +4208,7 @@ ${skyHTML}
       r.querySelectorAll('.gd-bd').forEach(g => { const id = g.dataset.b, inn = !has || has.indexOf(id) >= 0; g.classList.toggle('in', !!has && inn); g.classList.toggle('dim', !inn); g.classList.toggle('sp', id === ctx.skSpot); });
       r.querySelectorAll('.gd-tyb').forEach(b => { const on = b.dataset.t === ty.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       const set = (id, v) => { const e = r.querySelector('#' + id); if (e) e.textContent = v; };
-      const exL = en && ty.ex_en ? ty.ex_en : ty.ex;
-      set('gdTyN', ty.label); set('gdTyD', ty.blurb); set('gdTyE', exL ? (en ? 'Examples: ' : '국내 예시: ') + exL.slice(0, 4).join(' · ') : '');
+      set('gdTyN', ty.label); set('gdTyD', ty.blurb);
       const b = CAREER_BLD.find(x => x.id === ctx.skSpot) || CAREER_BLD[0];
       set('gdBn', b.name); set('gdBd', b.one);
       const jobs = careersData ? careersData.filter(j => j.building === b.id) : [];
