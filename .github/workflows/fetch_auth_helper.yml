@@ -1,0 +1,46 @@
+name: Fetch Firebase Auth Helper
+
+# 로그인 도우미 파일을 우리 도메인(semicarve.com/__/auth/)에 둡니다. (AI 호출 없음)
+# 브라우저가 서드파티 저장소를 막아도 페이지 이동 방식 로그인이 되게 하려는 것입니다.
+# 출처: 우리 Firebase 프로젝트(semicarve-ffc24.firebaseapp.com). 안내: https://firebase.google.com/docs/auth/web/redirect-best-practices
+# 처음 병합할 때 한 번 실행되고, 파일을 새로 받고 싶으면 Actions 탭에서 수동 실행합니다.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fetch_auth_helper.yml']
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Download helper files
+      run: |
+        set -euo pipefail
+        base=https://semicarve-ffc24.firebaseapp.com/__
+        mkdir -p __/auth __/firebase
+        get() { curl -fsS --retry 3 "$base/$1" -o "__/$2"; test -s "__/$2"; }
+        # handler, iframe 은 GitHub Pages 가 HTML 로 내보내도록 .html 을 붙여 저장한다. (주소는 확장자 없이 그대로 열린다)
+        get auth/handler        auth/handler.html
+        get auth/handler.js     auth/handler.js
+        get auth/experiments.js auth/experiments.js
+        get auth/iframe         auth/iframe.html
+        get auth/iframe.js      auth/iframe.js
+        get firebase/init.json  firebase/init.json
+        python3 -c "import json; assert json.load(open('__/firebase/init.json'))['projectId'] == 'semicarve-ffc24'"
+
+    - name: Commit and push
+      run: |
+        git config user.name 'github-actions[bot]'
+        git config user.email 'github-actions[bot]@users.noreply.github.com'
+        git add __
+        git diff --staged --quiet && { echo "변경 사항 없음"; exit 0; }
+        git commit -m "Update Firebase auth helper files"
+        git pull --rebase
+        git push
