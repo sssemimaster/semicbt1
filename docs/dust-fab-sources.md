@@ -12,8 +12,11 @@
 | 타이탄 소울 보스 공략 | 보스가 스스로의 공격으로 약점을 드러내는 방식의 예 | https://www.gamerevolution.com/?p=67599 |
 | 영화 에이리언(1979) 해설 | 도입부에서 빈 공간을 천천히 훑고, 정체를 늦게 드러내 긴장을 키우는 방식 | https://www.deepfocusreview.com/definitives/alien · https://www.bfi.org.uk/features/alien-40-ridley-scott-sigourney-weaver |
 | 8번 출구 해설 | 늘 보던 장소의 작은 변화를 알아차리게 해 불안을 만드는 방식, CCTV 관찰 게임의 흐름 | https://adrianhon.substack.com/p/the-exit-8 · https://www.gameindustry.com/?p=155086 |
+| 투 더 문 해설 | 한 사람의 지난 일을 시점을 옮겨 가며 보여 주고, 앞에서 본 사물의 뜻을 뒤에서 알게 하는 구성 | https://nintendowire.com/news/2020/01/15/review-to-the-moon-on-switch/ · https://www.gamespot.com/to-the-moon/reviews/to-the-moon-review-6346555/ |
+| 셀레스트 서사 해설 | 이겨야 할 상대가 자신의 일부이고, 쓰러뜨리는 대신 받아들이는 결말 | https://media.gdcvault.com/gdc2023/GNR/Will+Farhat+Game+Narrative+Review.pdf · https://issuu.com/levelstorymag/docs/005_-_celeste_final/15 |
+| 오모리 서사 해설 | 숨긴 사실을 작은 단서로 먼저 보여 주고, 마지막 싸움이 자신과의 싸움이 되는 구성 | https://media.gdcvault.com/gdc2024/GNR/Papers/PhamKelsey_UniversityOfSiliconValley_GNR2024.pdf · https://media.gdcvault.com/gdc2024/GNR/Papers/Douglas+Kuras+-+Game+Narrative+Review+-+OMORI.pdf |
 
-마지막 이야기(중심원, 결말)는 새로 찾아 쓴 외부 자료 없이 직접 구성함.
+마지막 이야기의 인물, 사건, 대사는 직접 씀. 위 세 게임은 검색 결과의 발췌와 해설로 구성 방식만 참고했고, 장면이나 문장은 쓰지 않음. (2026-12-30 확인)
 
 그림, 소리, 보스 디자인, 이야기는 새로 만든 것이며 위 게임의 그림이나 소리는 쓰지 않음. 실제 플레이 영상은 보지 않음.
 
