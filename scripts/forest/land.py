@@ -100,6 +100,16 @@ def paint(s,rng,dist,cr,PMold):
     for p,w in P: pd=np.minimum(pd,dist(cr(p),w))
     pd=pd+(n8-.5)*6+(n5-.5)*3
     PM=(pd<0)&~CL&(Y>Y0-40)
+    PM0=PM    # 나무를 심는 자리 계산은 옛 길 모양 그대로 (바꾸면 전체 배치가 섞인다)
+    # 벚꽃 마을 길: 선로 옆으로 곧게 나란히
+    OLD={(240,2320),(230,2512),(244,2590),(290,2676),(296,2690),(410,2712)}
+    Q=[(p,w) for p,w in P if p[0] not in OLD]+[([(240,2320),(250,2358),(250,2500),(250,2640),(260,2678),(282,2698),(306,2700)],8.5),
+       ([(250,2512),(180,2520),(122,2518)],8),([(250,2590),(262,2620),(300,2624),(368,2622)],8),([(250,2674),(248,2728),(232,2756),(180,2760),(130,2760)],8),
+       ([(282,2698),(340,2698),(400,2698),(430,2712),(442,2752),(442,2850),(442,2950),(432,2996),(420,3000)],8)]
+    pd=np.full((HH,W),1e9)
+    for p,w in Q: pd=np.minimum(pd,dist(cr(p),w))
+    pd=pd+(n8-.5)*6+(n5-.5)*3
+    PM=(pd<0)&~CL&(Y>Y0-40)
     zone=np.where(Bm==0,1,Bm)
     ins=np.clip((pd+3.5)/3.5,0,1)
     for k,(r,b) in {1:('sand',2.9),2:('clay',4.0),3:('snow',1.7),4:('sand',3.4)}.items():
@@ -233,7 +243,7 @@ def paint(s,rng,dist,cr,PMold):
     s.put(ice,'glass',np.clip(4.4+(n20-.5)*1.6-np.where(((X+Y*2)%37)<3,-1.2,0)-(((X*1.0-372)/66)**2+((Y-1878)/23)**2)*.8,2.6,6))
     for pts in ([(330,1872),(352,1880),(370,1876),(396,1888)],[(352,1880),(348,1892)],[(384,1862),(396,1872),(420,1870)]): s.flat(s.line(pts,1)&ice,(236,248,252)); s.flat(np.roll(s.line(pts,1),1,0)&ice,R['glass'][3])
     blk|=ice
-    return dict(WAT=WAT,WATER=WATER,PM=PM,CL=CL,B=Bm,blk=blk,new=new,bea=bea)
+    return dict(WAT=WAT,WATER=WATER,PM=PM0,PM2=PM,CL=CL,B=Bm,blk=blk,new=new,bea=bea)
 
 # ---------- 놓을 물건 ----------
 def snowpine(seed,h): return pine(seed,h,'spine')
@@ -505,7 +515,13 @@ def plant(rng,LD,rail):
     LY=[(60,2208,'lily1'),(34,2186,'lily0'),(320,2240,'lily1'),(400,2252,'lily0'),(440,2222,'lily1'),(290,2262,'lily0'),(200,2098,'lily1'),(388,1174,'lily0'),(424,1182,'lily1'),(452,2140,'lily0')]
     WR=[(330,1402,'rk1'),(404,1340,'rk0'),(196,1440,'rk1'),(96,1466,'rk0'),(366,1388,'rk1'),(306,2084,'rock0'),(440,2264,'wrock1'),(70,2178,'rock1')]
     D+=[(228,1000,'lamp'),(286,1160,'lamp'),(176,1206,'lamp'),(166,1030,'bench'),(62,1024,'logs'),(300,1080,'fence'),(400,1090,'fence'),(224,1330,'lampT'),(292,1336,'lampT'),(226,1412,'lampT'),(286,1476,'lampT'),(296,1590,'barrel'),(408,1574,'barrel'),(420,1580,'barrel'),
-        (282,1640,'lampS'),(214,1748,'lampS'),(276,1890,'lampS'),(438,1784,'lampS'),(214,1960,'lampS'),(294,1900,'snowman'),(56,1926,'icecube'),(74,1932,'icecube'),(64,1920,'icecube'),(276,1734,'logs'),
+        (282,1640,'lampS'),(214,1776,'lampS'),(276,1890,'lampS'),(438,1784,'lampS'),(214,1974,'lampS'),(294,1900,'snowman'),(56,1926,'icecube'),(74,1932,'icecube'),(64,1920,'icecube'),(276,1734,'logs'),
         (222,2042,'lamp'),(260,2042,'lamp'),(438,2184,'lamp'),(260,2312,'lamp'),(48,2146,'fence'),(270,2330,'bench'),(420,2130,'barrel'),
-        (262,2452,'lampR'),(210,2544,'lampR'),(268,2574,'lampR'),(304,2640,'lampR'),(206,2776,'lampR'),(330,2716,'lampR'),(274,2520,'bench'),(420,2486,'pbush'),(396,2880,'lampP'),(454,2952,'lampP'),(256,3078,'lampP'),(214,3164,'lampP'),(440,3166,'lampP'),(252,3240,'lampP'),(300,3346,'lampP'),(442,3040,'parasol'),(30,2960,'parasol'),(24,3240,'castle'),(448,3098,'ball'),(66,3236,'towel'),(226,2962,'cratep'),(424,3130,'cratep'),(438,3136,'cratep'),(66,3338,'light'),(420,3238,'boatp'),(248,2420,'gate')]
+        (268,2452,'lampR'),(204,2502,'lampR'),(268,2574,'lampR'),(296,2600,'lampR'),(206,2784,'lampR'),(336,2744,'lampR'),(274,2520,'bench'),(420,2486,'pbush'),(396,2880,'lampP'),(454,2952,'lampP'),(256,3078,'lampP'),(214,3164,'lampP'),(440,3166,'lampP'),(252,3240,'lampP'),(300,3346,'lampP'),(442,3040,'parasol'),(30,2960,'parasol'),(24,3240,'castle'),(448,3098,'ball'),(66,3236,'towel'),(226,2962,'cratep'),(424,3130,'cratep'),(438,3136,'cratep'),(66,3338,'light'),(420,3238,'boatp'),(248,2420,'gate')]
+    # 새로 편 길 위에 올라앉는 나무·덤불은 옮기거나 뺀다
+    new=LD['PM2']&~PM
+    def on(x,y,r):
+        xi,yi=int(x),int(y); return 0<=xi<W and 0<=yi<HH and new[max(0,yi-3):yi+3,max(0,xi-r):xi+r].any()
+    TR=[(292,2550,k) if (round(x),round(y))==(256,2546) else (x,y,k) for x,y,k in TR]
+    TR=[t for t in TR if not on(t[0],t[1],7)]; BU=[t for t in BU if not on(t[0],t[1],6)]
     return [(x,y,k) for x,y,k in TR],BU,LY,WR,D
