@@ -32,6 +32,7 @@ STEPS = [
     ("site.js", r"('jx\.js\?v=)\d+", lambda: ver("jx.js")),
     ("site.js", r"(biz-info\.js\?v=)\d+", lambda: ver("biz-info.js")),
     ("site.js", r"(const FIG_V = )\d+", lambda: ver("figs.js", "figs-adv.js", "i18n/en-figs.js", "i18n/en-figs-adv.js")),
+    ("site.js", r"(const PARTS_V = )\d+", lambda: ver("parts/parts.js", "parts/etch.js", "parts/parts.css")),
     ("i18n.js", r"(i18n/en\.js\?v=)\d+", lambda: ver("i18n/en.js")),
     ("index.html", r'(src="site\.js\?v=)\d+', lambda: ver("site.js")),
     ("index.html", r'(src="i18n\.js\?v=)\d+', lambda: ver("i18n.js")),

@@ -10293,5 +10293,12 @@ Object.assign(window.I18N_EN, {
 "3점 중 2점이 같은 쪽 2σ 밖": "2 of 3 points beyond 2σ on the same side",
 "5점 중 4점이 같은 쪽 1σ 밖": "4 of 5 points beyond 1σ on the same side",
 "연속 8점이 중심선 한쪽": "8 points in a row on one side of center",
-"연속 6점이 계속 오르거나 내림": "6 points in a row rising or falling"
+"연속 6점이 계속 오르거나 내림": "6 points in a row rising or falling",
+"분해 도감": "Teardown atlas",
+"장비와 소자의 안쪽 구조": "Inside tools and devices",
+"3D로 펼쳐 보는 장비와 소자, 부품마다 원리와 고장 정리": "Tools and devices in 3D, with principles and faults for each part",
+"식각 챔버 무료": "Etch chamber free",
+"장비·소자·패키지를 3D로 분해": "Tools, devices and packages in 3D",
+"장비부터 소자까지, 안쪽을 열어 보는 반도체": "Open up tools and devices (text in Korean)",
+"분해 도감으로 돌아가기": "Back to the teardown atlas"
 });
