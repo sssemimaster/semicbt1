@@ -4148,12 +4148,12 @@
         ['formula', ['수식 암기', 'Formulas'], ['자주 쓰는 수식 정리', 'Organize common formulas']],
         ['quiz', ['문제', 'Quiz'], ['이해 확인', 'Check understanding']]]]
     ];
-    // ---- 첫 장면: 홈의 학습 웨이퍼(waferCells)를 비스듬히 눕혀 회로를 한 칸씩 새긴다 ----
+    // ---- 첫 장면: 홈의 학습 웨이퍼(waferCells)를 정면에서 보며 회로를 한 칸씩 새긴다 ----
     //  바탕(빈 웨이퍼)과 새긴 회로를 따로 그려 두고 매 프레임에는 겹쳐 찍기만 한다. 화면 밖이면 멈춘다
     function gdWafer(cv, still) {
       const g = cv.getContext('2d'); if (!g) return null;
       const mk = () => document.createElement('canvas'), base = mk(), acc = mk(), bg = base.getContext('2d'), ag = acc.getContext('2d');
-      const TILT = .6, PERS = .16, STEP = 78, HOLD = 7000, FADE = 700, U = 140, HALF = 12, dk = isDark();
+      const STEP = 78, HOLD = 7000, FADE = 700, U = 140, HALF = 12, dk = isDark();
       const PR = dk ? [[103, 232, 249], [167, 139, 250], [244, 114, 182]] : [[8, 145, 178], [109, 40, 217], [219, 39, 119]];   // 홈 웨이퍼의 프리즘 색
       const tint = (t, a) => { const k = Math.max(0, Math.min(.999, t)) * 2, i = k | 0, f = k - i, A = PR[i], B = PR[i + 1]; return `rgba(${A.map((v, n) => Math.round(v + (B[n] - v) * f)).join(',')},${a})`; };
       const rows = {}; waferCells(0).forEach((c) => (rows[c.cy] = rows[c.cy] || []).push(c));
@@ -4164,7 +4164,7 @@
       }));
       const TOTAL = cells.length * STEP, h2 = HALF / U;
       let W = 0, H = 0, cx = 0, cy = 0, R = 0, raf = 0, clock = 0, last = 0, done = 0, spin = 0;
-      const P = (u, v) => { const k = 1 / (1 - v * PERS); return [cx + u * R * k, cy + v * R * TILT * k]; };
+      const P = (u, v) => [cx + u * R, cy + v * R];
       const trace = (c, pts) => { c.beginPath(); pts.forEach((p, i) => { const q = P(p[0], p[1]); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); };
       const box = (d) => [[d.u - h2, d.v - h2], [d.u + h2, d.v - h2], [d.u + h2, d.v + h2], [d.u - h2, d.v + h2]];
       const ring = (r, a0, a1, n) => { const p = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; p.push([Math.cos(a) * r, Math.sin(a) * r]); } return p; };
@@ -4176,13 +4176,13 @@
         const e = d.pts[d.pts.length - 1], q = P(e[0], e[1]); c.beginPath(); c.arc(q[0], q[1], R * .014, 0, 7); c.fillStyle = tint(d.t, 1); c.fill();
       }
       function drawBase() {
-        const sh = bg.createRadialGradient(cx, cy + R * .34, R * .2, cx, cy + R * .34, R * 1.25); sh.addColorStop(0, dk ? 'rgba(56,189,248,.28)' : 'rgba(79,70,229,.26)'); sh.addColorStop(1, 'rgba(79,70,229,0)');
-        bg.save(); bg.translate(0, cy + R * .34); bg.scale(1, .42); bg.translate(0, -(cy + R * .34)); bg.fillStyle = sh; bg.fillRect(cx - R * 1.4, cy - R * 1.4, R * 2.8, R * 3.4); bg.restore();
-        const rim = ring(1, 0, Math.PI * 2, 96);
-        bg.save(); bg.translate(0, R * .05); trace(bg, rim); bg.fillStyle = dk ? '#1a2550' : '#8fa1bd'; bg.fill(); bg.restore();
+        const sh = bg.createRadialGradient(cx, cy + R * .06, R * .8, cx, cy + R * .06, R * 1.22); sh.addColorStop(0, dk ? 'rgba(56,189,248,.34)' : 'rgba(79,70,229,.3)'); sh.addColorStop(1, 'rgba(79,70,229,0)');
+        bg.fillStyle = sh; bg.fillRect(0, 0, W, H);
+        const rim = ring(1, 0, Math.PI * 2, 128);
         const gr = bg.createRadialGradient(cx - R * .35, cy - R * .4, R * .05, cx, cy, R * 1.15);
         (dk ? [[0, '#3d4968'], [.55, '#1b2542'], [1, '#0b1122']] : [[0, '#ffffff'], [.55, '#dbe3ee'], [1, '#a3b3c9']]).forEach((s) => gr.addColorStop(s[0], s[1]));
         trace(bg, rim); bg.fillStyle = gr; bg.fill(); bg.lineWidth = 1.2; bg.strokeStyle = dk ? 'rgba(170,190,255,.55)' : 'rgba(255,255,255,.95)'; bg.stroke();
+        bg.beginPath(); bg.arc(cx, cy + R, R * .045, 0, 7); bg.fillStyle = dk ? '#0b1226' : '#f1f3ff'; bg.fill();   // 방향을 맞추는 노치
         trace(bg, ring(.957, 0, Math.PI * 2, 96)); bg.lineWidth = 1; bg.strokeStyle = dk ? 'rgba(255,255,255,.08)' : 'rgba(100,116,139,.22)'; bg.stroke();
         cells.forEach((d) => { trace(bg, box(d)); bg.closePath(); bg.fillStyle = dk ? 'rgba(255,255,255,.02)' : 'rgba(255,255,255,.42)'; bg.fill(); bg.strokeStyle = dk ? 'rgba(148,163,184,.2)' : 'rgba(71,85,105,.2)'; bg.stroke(); trace(bg, d.pts); bg.strokeStyle = dk ? 'rgba(148,163,184,.2)' : 'rgba(120,140,170,.45)'; bg.stroke(); });
       }
@@ -4191,7 +4191,7 @@
         const dpr = Math.min(1.75, window.devicePixelRatio || 1);
         W = w; H = h; [cv, base, acc].forEach((c) => { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); });
         [g, bg, ag].forEach((c) => c.setTransform(dpr, 0, 0, dpr, 0, 0));
-        R = Math.min(w * .4, h * .62); cx = w * .5; cy = h * .5;
+        R = Math.min(w * .4, h * .42); cx = w * .5; cy = h * .5;
         drawBase(); for (let i = 0; i < done; i++) lit(ag, cells[i]);
         return true;
       }
@@ -4272,7 +4272,7 @@
       const stat = (k, ko, en) => `<li><b data-stat="${k}">0</b><span>${L(ko, en)}</span></li>`;
       const hero = `<section class="gd-ch gd-hero" id="gd-c0"><i class="gd-orb a" aria-hidden="true"></i><i class="gd-orb b" aria-hidden="true"></i><canvas class="gd-cv" aria-hidden="true"></canvas>
 <div class="gd-hin"><p class="gd-eb">${L('처음이어도 괜찮아요', 'New to chips? Start here')}</p>
-<h1 class="gd-h1"><span style="--i:0"><i>${L('비전공자도', 'Chip study that')}</i></span><span style="--i:1"><i class="gd-grad">${L('이해할 수 있는', 'non-majors')}</i></span><span style="--i:2"><i>${L('반도체 학습공간', 'can follow')}</i></span></h1>
+<h1 class="gd-h1"><span style="--i:0"><i>${L('우리만의 작은', 'Our own little')}</i></span><span style="--i:1"><i class="gd-grad">${L('반도체 학습공간', 'chip study space')}</i></span></h1>
 <p class="gd-lead">${L('개념은 그림으로 이해하고, 장비는 직접 조작하고, 직무는 미리 겪어 보는 곳', 'See the concepts, operate the tools and try the jobs before you apply')}</p></div>
 <div class="gd-act"><div class="gd-cta"><button type="button" class="gd-btn" onclick="gdDo('home')">${L('무료로 시작', 'Start free')}</button><button type="button" class="gd-btn ghost" onclick="guideGo(1)">${L('둘러보기', 'Take a tour')}</button></div>
 <ul class="gd-stats">${stat('theory', '이론 글', 'Articles')}${stat('items', '문제·면접', 'Questions')}${stat('lab', '장비 체험', 'Equipment labs')}${stat('jx', '직무 체험', 'Job practices')}</ul></div></section>`;
