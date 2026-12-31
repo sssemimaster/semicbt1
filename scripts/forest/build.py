@@ -10,7 +10,7 @@ from PIL import Image
 from fontTools import subset
 from fontTools.ttLib import TTFont
 s=open('game.html').read(); en=open('en.json').read()
-JS={'LABCORE':open('lab_core.js').read().split("if(typeof module")[0],'LAB':open('lab.js').read(),'WOODS':open('woods.js').read()}
+JS={'LABCORE':open('lab_core.js').read().split("if(typeof module")[0],'LAB':open('lab.js').read(),'WOODS':open('woods.js').read(),'FRIENDS':open('friends.js').read()}
 for k,v in JS.items(): assert '{{'+k+'}}' in s; s=s.replace('{{'+k+'}}',v)
 SRC=s
 def img(p):
@@ -29,7 +29,7 @@ HEAD='''<title>숲속의 반도체공장 | 반도체새김</title>
 s=s.replace('<title>숲속의 반도체공장</title>',HEAD)
 open('../../game/forest/index.html','w').write(s); print('index',len(s.encode()))
 # 번역 빠진 문구 찾기
-E=json.loads(en); src=open('game.html').read()+JS['LAB']+JS['WOODS']
+E=json.loads(en); src=open('game.html').read()+JS['LAB']+JS['WOODS']+JS['FRIENDS']
 # 새 파일은 따옴표 안의 한글 문구를 모두 확인
-extra=set(re.findall(r"'([^'\n]*[가-힣][^'\n]*)'",re.sub(r'/\*.*?\*/','',JS['LAB']+JS['LABCORE']+JS['WOODS'],flags=re.S)))
+extra=set(re.findall(r"'([^'\n]*[가-힣][^'\n]*)'",re.sub(r'/\*.*?\*/','',JS['LAB']+JS['LABCORE']+JS['WOODS']+JS['FRIENDS'],flags=re.S)))
 ko=set(re.findall(r"T\('([^']*[가-힣][^']*)'",src))|{m for m in re.findall(r"(?:n|s|memo|tt):'([^']*[가-힣][^']*)'",src)}|{m for m in re.findall(r"cnt\('\w+','([^']+)'",src)}; print('no EN:',[k for k in ko|extra if k not in E and '<' not in k and '${' not in k])

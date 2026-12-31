@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 from kit import *
 import chars
-import art_woods
+import art_woods, art_deco
 
 W,H=264,200
 def c3(c): return tuple(int(max(0,min(255,v))) for v in c)
@@ -423,7 +423,7 @@ def build():
         items[n]=(o,int(x0),int(y0))
     for n,o in (('train',train(True)),('balloon',balloon()),('satellite',satellite()),('probe',probe()),('lantern',lantern())): items[n]=(o,0,0)
     for i,f in enumerate(CARDS): items['card%d'%i]=(f(),0,0)
-    items.update(art_woods.items())
+    items.update(art_woods.items()); items.update(art_deco.items())
     # 아틀라스
     Wt=528; x=y=rh=0; pos={}
     for n,(o,ox,oy) in sorted(items.items(),key=lambda k:-k[1][0].h):

@@ -271,9 +271,9 @@ function dexHtml(){
     info=`<div class="row">${icon(pick,d?'':'sil')}<div class="g">${d?T(D.n):'???'}${D.legend?` <b>${T('전설')}</b>`:''}<br><span class="sub">${d?T(D.m):T('아직 만나지 못함')}</span><br><span class="sub">${where}${d?' · '+T('모은 수 {0}',d.n):''}${d&&D.fish&&d.max?' · '+T('최고 {0}cm',d.max):''}</span></div></div>`;}
   return`<div class="card on"><div class="row"><div class="g">${T('도감 {0}/{1}',n,ALL)}</div><span class="sub">${n<ALL?T('{0}종 더 모으면 선물',5-n%5):T('모두 모음')}</span></div><div class="meter"><i style="width:${n/ALL*100}%"></i></div></div><div class="card">${info}</div><p class="sub" style="margin:6px 0 2px">${T('물고기')}</p>${grid(FISH)}<p class="sub" style="margin:6px 0 2px">${T('숲에서 주운 것')}</p>${grid(HERB)}`;
 }
-function openW(){open(()=>[`<h2>${ic('leaf')}${T('숲 생활')}</h2><div class="seg tabs">${['가방','도감'].map((n,i)=>`<button class="${tab===i?'on':''}" data-a="wtab:${i}">${T(n)}</button>`).join('')}</div>`+(tab?dexHtml():bagHtml())]);}
+function openW(i){if(i!=null)tab=i;else FRIENDS.reset();open(()=>[`<h2>${ic('leaf')}${T('숲 생활')}</h2><div class="seg tabs">${['가방','도감','친구','꾸미기'].map((n,i)=>`<button class="${tab===i?'on':''}" data-a="wtab:${i}">${T(n)}</button>`).join('')}</div>`+[bagHtml,dexHtml,FRIENDS.html,FRIENDS.decoHtml][tab]()]);}
 Object.assign(ACT,{
-  wtab:v=>{tab=+v;sfx('tap');redraw();inn.scrollTop=0;},
+  wtab:v=>{tab=+v;FRIENDS.reset();sfx('tap');redraw();inn.scrollTop=0;},
   wpick:v=>{pick=v;sfx('tap');redraw();},
   wsell:v=>{const keys=v==='*'?Object.keys(st().bag):[v];let n=0;for(const k of keys)if(BY[k]&&st().bag[k]>0){n+=price(k)*st().bag[k];delete st().bag[k];}if(n){G.coin+=n;hud();sfx('coin');toast(`+${fmt(n)}`,'coin');save();}redraw();}
 });
@@ -283,9 +283,9 @@ function init(){
   for(const n of['pointerup','pointercancel','pointerleave'])e.addEventListener(n,up);
   e.addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(!b)return;sfx('tap');b.dataset.f==='again'?again():quit();});
   $('fx').onclick=quit;addEventListener('keydown',ev=>{if(F&&ev.code==='Space'&&!ev.repeat)down();});addEventListener('keyup',ev=>{if(ev.code==='Space')up();});
-  $('bWoods').onclick=openW;$('bWoods').querySelector('i').outerHTML=icon('bungeo','sm');
+  $('bWoods').onclick=()=>openW();$('bWoods').querySelector('i').outerHTML=icon('bungeo','sm');
 }
 /* 점검용 */
 const refill=()=>{for(let i=0;i<4;i++)fill();};
-return{tick,water,push,over,tap,step,fishing,init,openW,give,icon,BY,FISH,HERB,dexN,refill,castAt:z=>{const s=spots.find(s=>s.z===z)||{x:200,y:ZY[z]+200,z,p:0};if(!spots.includes(s))spots.push(s);cast(s);},spots:()=>spots,herbs:()=>herbs,state:()=>F&&F.s,peek:()=>F&&{s:F.s,warn:F.warn,dash:F.dash,ten:F.ten,prog:F.prog}};
+return{tick,water,push,over,tap,step,fishing,init,openW,give,icon,BY,FISH,HERB,ZH,price,dexN,refill,castAt:z=>{const s=spots.find(s=>s.z===z)||{x:200,y:ZY[z]+200,z,p:0};if(!spots.includes(s))spots.push(s);cast(s);},spots:()=>spots,herbs:()=>herbs,state:()=>F&&F.s,peek:()=>F&&{s:F.s,warn:F.warn,dash:F.dash,ten:F.ten,prog:F.prog}};
 })();
