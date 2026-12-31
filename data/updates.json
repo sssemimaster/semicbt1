@@ -2,6 +2,7 @@
   {
     "date": "2026-12-31",
     "ko": [
+      "사이트 가이드 새 단장: 메뉴 배치도, 목적별 시작 순서, 무료·이용권 범위 정리",
       "사이트 전체 속도 개선: 가이드 화면 스크롤 끊김 해소, 재방문 시 첫 화면 표시 단축, 화면 밖 애니메이션 정지",
       "전공 로드맵 어두운 화면에서 과목 칸 뒤로 선이 비치던 문제, PC에서 스크롤할 때 수식이 떨리던 문제 수정",
       "직무 체험에 ‘공정·설비 직무’ 추가: 식각 레시피 개발, 노광 조건 잡기, 장비 파형 진단 (과제 19개, 무작위 실전 포함)",
@@ -23,6 +24,7 @@
       "‘Dust of Mind’ 마지막 보스 연출·음향 강화 (등장, 전투, 화면 끄기, 마무리 장면)"
     ],
     "en": [
+      "New site guide: a map of the menu, where to start by goal, and what is free or in the pass",
       "Faster site: smoother scrolling in the guide, quicker start on repeat visits, off-screen animations paused",
       "Major roadmap: fixed lines showing through course boxes in dark mode and formulas shaking while scrolling on PC",
       "Job practice: new Process & equipment role with etch recipe development, exposure setup and equipment trace diagnosis (19 tasks, random mode included)",
