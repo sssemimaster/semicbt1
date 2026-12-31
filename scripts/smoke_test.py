@@ -147,21 +147,30 @@ async def check(browser, base, lang, width, dark):
         fails.extend(f"[{tag}] 로드맵 {c['id']}: 공개 파일에 유료 내용이 있거나 맛보기 내용이 없음" for c in s["c"] if (set(c) - {"id"} != set()) != (c["id"] in taste))
         if "m" in s and isinstance(s["m"], list) != any(c["id"] in tops for c in s["c"]):
             fails.append(f"[{tag}] 로드맵 {name}: '헷갈리기 쉬운 점' 공개 여부가 맛보기 규칙과 다름")
+        if isinstance(s.get("w"), dict) != any(c["id"] in tops for c in s["c"]):
+            fails.append(f"[{tag}] 로드맵 {name}: '쓰임 심화' 공개 여부가 맛보기 규칙과 다름")
     await pg.evaluate("navTo('view-roadmap')")
     await pg.wait_for_timeout(800)
     locks = """(()=>{const b=[...document.querySelectorAll('#rmSheet.on .rm-panel, .rm-side .rm-panel')].pop();
         return b?[b.querySelectorAll('.rm-pass').length,b.querySelectorAll('.rm-pass .go').length,b.querySelectorAll('.rm-cc').length,+((b.querySelector('.rm-pass h4')||{}).textContent||'').replace(/\\D/g,'')]:null})()"""
-    await pg.evaluate("window.__tk=0;apiJson=async(p)=>{if(p!=='/content/track')return {status:404,body:{}};window.__tk++;const t=await (await fetch('data/track.json')).json(),c={},m={};Object.entries(t.subjects).forEach(([k,s])=>{s.c.forEach(x=>c[x.id]=x.n?x:{n:['검사용','test'],d:['검사용','test'],u:['검사용','test']});if(s.m)m[k]=Array.isArray(s.m)?s.m:['검사용','test']});return {status:200,body:{body:JSON.stringify({c,m})}}}")
+    await pg.evaluate("window.__tk=0;apiJson=async(p)=>{if(p!=='/content/track')return {status:404,body:{}};window.__tk++;const t=await (await fetch('data/track.json')).json(),c={},m={},w={},z=[[['검사용','test'],['검사용','test']]];Object.entries(t.subjects).forEach(([k,s])=>{s.c.forEach(x=>c[x.id]=x.n?x:{n:['검사용','test'],d:['검사용','test'],u:['검사용','test']});if(s.m)m[k]=Array.isArray(s.m)?s.m:['검사용','test'];w[k]=typeof s.w==='object'?s.w:{e:z,t:z,j:z}});return {status:200,body:{body:JSON.stringify({c,m,w})}}}")
     await pg.evaluate("rmOpenSheet(RM.majors.find(x=>x.id===(localStorage.getItem('semiCbtTrackMajor')||'chem')).subjects[0][0])")
     await pg.wait_for_timeout(300)
     off = await pg.evaluate(locks)
     if not off or off[0] != 1 or off[1] != 1 or not off[3] or await pg.evaluate("window.__tk"):
         fails.append(f"[{tag}] 로드맵: 이용권 없는 과목 창의 잠금이 이상함 {off}")
+    uses = """(()=>{const c=(t)=>{const e=document.querySelector('#rmSheet.on [data-ptab="'+t+'"], .rm-side [data-ptab="'+t+'"]');e&&e.click()},b=()=>[...document.querySelectorAll('#rmSheet.on .rm-panel, .rm-side .rm-panel')].pop();
+        c('u');const r=[b().querySelectorAll('.rm-pass').length,b().querySelectorAll('.rm-dp li').length];c('c');return r})()"""
+    if await pg.evaluate(uses) != [1, 0]:
+        fails.append(f"[{tag}] 로드맵: 이용권 없는 '쓰임' 탭에 잠금이 없거나 유료 내용이 보임")
     await pg.evaluate("window.__acct=[acct.user,PRM.loaded];acct.user={uid:'smoke',displayName:'smoke'};PRM.loaded=true;PRM.unlocked.add('track');window.RM.gate()")
     await pg.wait_for_timeout(500)
     on = await pg.evaluate(locks)
     if not on or on[0] or on[2] != off[2] + off[3]:   # 열린 개수 + 잠겨 있던 개수
         fails.append(f"[{tag}] 로드맵: 이용권이 있는데 해설이 열리지 않음 {on}")
+    opened = await pg.evaluate(uses)
+    if opened[0] or not opened[1]:
+        fails.append(f"[{tag}] 로드맵: 이용권이 있는데 '쓰임' 심화가 열리지 않음 {opened}")
     await pg.evaluate("[acct.user,PRM.loaded]=window.__acct;PRM.unlocked.delete('track');window.RM.gate()")
     await pg.wait_for_timeout(300)
     again = await pg.evaluate(locks)
