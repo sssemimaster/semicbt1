@@ -3790,8 +3790,8 @@
         .catch(fail);
     }
     // ===== 분해 도감: 화면과 무료 항목은 parts/ 에, 유료 모델·글은 서버(권한 확인 후)에 있다 =====
-    const PARTS_V = 7429905805;
-    const PARTS_PAID = [['icp', 'ICP 식각 챔버'], ['pecvd', 'PECVD 챔버'], ['pvd', '스퍼터링(PVD) 챔버'], ['ion', '이온 주입기'], ['euv', 'EUV 노광기'], ['furn', '수직 확산로'], ['cmp', 'CMP 장비'], ['sem', 'CD-SEM'], ['turbo', '터보펌프'], ['mfc', 'MFC'], ['probe', '프로브 카드'], ['finfet', 'FinFET'], ['gaa', 'GAA 나노시트 트랜지스터'], ['dram', 'DRAM 셀'], ['nand', '3D NAND'], ['cis', '이미지 센서'], ['sic', 'SiC 전력 MOSFET'], ['pkg', 'HBM 2.5D 패키지'], ['foup', 'FOUP']];
+    const PARTS_V = 2476914078;
+    const PARTS_PAID = [['icp', 'ICP 식각 챔버'], ['pecvd', 'PECVD 챔버'], ['pvd', '스퍼터링(PVD) 챔버'], ['ion', '이온 주입기'], ['euv', 'EUV 노광기'], ['furn', '수직 확산로'], ['cmp', 'CMP 장비'], ['sem', 'CD-SEM'], ['grow', '잉곳 성장로'], ['scrub', '스크러버'], ['turbo', '터보펌프'], ['mfc', 'MFC'], ['probe', '프로브 카드'], ['mask', '포토마스크·펠리클'], ['dry', '드라이 펌프'], ['match', 'RF 매칭 박스'], ['mosfet', '평면 MOSFET'], ['finfet', 'FinFET'], ['gaa', 'GAA 나노시트 트랜지스터'], ['inv', 'CMOS 인버터'], ['beol', '구리 배선층'], ['dram', 'DRAM 셀'], ['nand', '3D NAND'], ['cis', '이미지 센서'], ['sic', 'SiC 전력 MOSFET'], ['wb', '와이어 본딩 패키지'], ['pkg', 'HBM 2.5D 패키지'], ['foup', 'FOUP'], ['oht', 'OHT·로드 포트']];
     let partsLoading = null; const partsLoads = {};
     function partsLoad() {
       if (window.PARTS && window.PARTS.ready) return Promise.resolve();
@@ -3914,7 +3914,7 @@
     const expJxFor = (t) => t ? Object.keys(EXP_JX).filter(k => EXP_JX[k].th.includes(t.id)) : [];
     const expGoBtn = (go, title, sub, cls = 'exp-b') => `<button type="button" class="${cls}" data-go="${escH(go)}"><b>${escH(T(title))}</b><span>${escH(T(sub))}</span></button>`;
     // 분해 도감 ← 이론 글: 글 id → 물건 id. 잠긴 물건은 이름만 보인다(글이 한국어뿐이라 영어 화면에서는 달지 않는다)
-    const PARTS_TH = { 'TH-38867': 'etch', 'TH-bf6c60f4': 'etch', 'TH-007': 'etch', 'TH-543f9c26': 'etch', 'TH-a749ea08': 'pecvd', 'TH-a9bbdb24': 'pecvd', 'TH-b2358c1b': 'pvd', 'TH-dd4a160d': 'cmp', 'TH-e9cf52fa': 'cmp', 'TH-005': 'furn', 'TH-170e1b81': 'furn', 'TH-131b1f3a': 'furn', 'TH-2e93cdde': 'furn', 'TH-bb1a3ed9': 'furn', 'TH-b74a53b7': 'gaa', 'TH-c78add93': 'nand', 'TH-2db3a428': 'nand', 'TH-8f8e019c': 'pkg', 'TH-8529cc0e': 'pkg', 'TH-5f46b72f': 'pkg', 'TH-68082ffe': 'foup', 'TH-86dd9980': 'turbo', 'TH-8f966f95': 'ion', 'TH-394c37e8': 'ion', 'TH-8fee3eb5': 'euv', 'TH-3345b97f': 'euv', 'TH-48959d30': 'euv', 'TH-b2865de3': 'sem', 'TH-f680dfa8': 'mfc', 'TH-cc0d3a71': 'probe', 'TH-10b2d1a1': 'probe', 'TH-9956cde7': 'finfet', 'TH-33c30a3e': 'finfet', 'TH-00391f63': 'dram', 'TH-3c816f7a': 'dram' };
+    const PARTS_TH = { 'TH-38867': 'etch', 'TH-bf6c60f4': 'etch', 'TH-007': 'etch', 'TH-543f9c26': 'etch', 'TH-a749ea08': 'pecvd', 'TH-a9bbdb24': 'pecvd', 'TH-b2358c1b': 'pvd', 'TH-dd4a160d': 'cmp', 'TH-e9cf52fa': 'cmp', 'TH-005': 'furn', 'TH-170e1b81': 'furn', 'TH-131b1f3a': 'furn', 'TH-2e93cdde': 'furn', 'TH-bb1a3ed9': 'furn', 'TH-b74a53b7': 'gaa', 'TH-c78add93': 'nand', 'TH-2db3a428': 'nand', 'TH-8f8e019c': 'pkg', 'TH-8529cc0e': 'pkg', 'TH-5f46b72f': 'pkg', 'TH-68082ffe': 'foup', 'TH-86dd9980': 'turbo', 'TH-8f966f95': 'ion', 'TH-394c37e8': 'ion', 'TH-8fee3eb5': 'euv', 'TH-3345b97f': 'euv', 'TH-48959d30': 'euv', 'TH-b2865de3': 'sem', 'TH-f680dfa8': 'mfc', 'TH-cc0d3a71': 'probe', 'TH-10b2d1a1': 'probe', 'TH-9956cde7': 'finfet', 'TH-33c30a3e': 'finfet', 'TH-00391f63': 'dram', 'TH-3c816f7a': 'dram', 'TH-9bb48fbc': 'mosfet', 'TH-e60ec1a1': 'mosfet', 'TH-c1f0b3a7': 'inv', 'TH-875b276d': 'beol', 'TH-009': 'beol', 'TH-6aca4a19': 'grow', 'TH-004': 'grow', 'TH-bea378b5': 'scrub', 'TH-fb4b421d': 'mask', 'TH-006': 'mask', 'TH-d25be160': 'wb', 'TH-011': 'wb' };
     function appendTheoryParts(t, card) {
       const id = t && PARTS_TH[t.id]; if (!id || !card || window.LANG === 'en') return;
       const n = id === 'etch' ? 'CCP 식각 챔버' : (PARTS_PAID.find((x) => x[0] === id) || [])[1]; if (!n) return;
