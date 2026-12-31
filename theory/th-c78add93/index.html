@@ -1798,6 +1798,7 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
 #view-setup #subjectChips .text-xs { word-break: keep-all; }
 .iv-paid svg { width: .72rem; height: .72rem; }
 .iv-locknote { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .75rem; margin: -.5rem 0 1.25rem; padding: .7rem .9rem; border: 1px solid rgba(180,83,9,.35); border-radius: .75rem; font-size: .78rem; text-align: left; color: #475569; } .iv-locknote.hidden { display: none; }
+.iv-locknote { border-top: 3px solid #b45309; background-image: linear-gradient(rgba(14,116,144,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(14,116,144,.07) 1px, transparent 1px); background-size: 22px 22px; } html.dark .iv-locknote { border-top-color: #f5b942; }
 .iv-locknote em { flex: none; font-style: normal; font-weight: 800; color: #b45309; } html.dark .iv-locknote { color: #cbd5e1; border-color: rgba(245,185,66,.35); } html.dark .iv-locknote em { color: #f5b942; }
 /* 사업자 정보: 모바일에서는 접어 두고, 펼치면 한 줄씩 보여 준다. 데스크톱에서는 항상 펼쳐 둔다 */
 .biz-sum { list-style: none; display: inline-flex; align-items: center; gap: .3rem; } .biz-sum::-webkit-details-marker { display: none; }
@@ -2093,6 +2094,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   .pm-lock .pm-sub{margin:.75rem 0 0;font-size:.76rem;opacity:1}
   .pml-ic{display:grid;place-items:center;width:2.8rem;height:2.8rem;margin:0 auto .8rem;border:1px solid var(--line);border-radius:8px;background:var(--amt);color:var(--am);font-size:1.4rem}
   .pml-btns{display:grid;gap:.55rem}
+  /* 작은 잠금 카드: 글 속 잠금 카드를 좁은 창·카드 아래에 맞춘 것(전공 로드맵·수식) */
+  .pm-lock.sm{max-width:none;margin:.9rem 0 0;padding:1.15rem 1rem 1rem} .pm-lock.sm .pml-ic{width:2.4rem;height:2.4rem;margin-bottom:.6rem;font-size:1.15rem} .pm-lock.sm h4{font-size:1rem;margin-bottom:.3rem} .pm-lock.sm p{font-size:.78rem;margin-bottom:.7rem} .pm-lock.sm .pm-price{margin:0 0 .7rem}
   .pm-lock .pm-bundle{margin-top:1rem;padding:.85rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-align:left;display:grid;gap:.5rem}
   .pmb-h{display:flex;align-items:center;gap:.5rem;font-size:.86rem;color:var(--h)} .pmb-h b{font-weight:800} .pmb-h .ic.ln{color:var(--am);font-size:1.15rem}
   .pmb-h span{margin-left:auto;display:inline-flex;align-items:center;gap:.3rem;font:800 .86rem 'Sora',system-ui,sans-serif;color:var(--am)}
