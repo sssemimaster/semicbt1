@@ -145,6 +145,12 @@ button.fr{width:100%;text-align:left;font:inherit;color:inherit}.pt2{width:44u;d
 .catch{display:flex;justify-content:center;margin:2u 0}
 .dex{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3u}.dex button{border:3u solid;border-image:var(--card) 4 fill/3u;padding:1u 0;display:flex;justify-content:center}
 .dex button.on{border-image-source:var(--cardon)}.dex button.no .ic,.ic.sil{filter:brightness(0);opacity:.28}
+/* 종료 확인 창: 아래에서 올라오는 창과 같은 틀·이름판 */
+#exitDlg{background:rgba(14,30,26,.62)}
+#exitDlg .ex-box{width:min(250u,100%);border:9u solid;border-image:var(--panel) 9 fill/9u;padding:0 4u 3u}
+#exitDlg h2{display:inline-block;margin-top:-24u;border:6u solid;border-image:var(--plate) 6 fill/6u;padding:0 6u 1u;font-size:12u;line-height:20u;color:#fff6d8;letter-spacing:1u;text-shadow:1u 0 var(--ol),-1u 0 var(--ol),0 1u var(--ol),0 -1u var(--ol),1u 1u var(--ol)}
+#exitDlg p{margin-top:8u}
+#exitDlg .ex-row{margin-top:12u;gap:6u}#exitDlg .ex-row button{min-height:36u}
 </style>
 </head>
 <body>
@@ -167,6 +173,7 @@ button.fr{width:100%;text-align:left;font:inherit;color:inherit}.pt2{width:44u;d
 <div id="say"><span></span><span></span></div>
 <div class="chip" id="zone"></div>
 <div id="title"><img id="logo" alt="숲속의 반도체공장"><div><button class="b" id="go">시작</button><a href="https://semicarve.com" target="_blank" rel="noopener" id="brand">반도체새김</a></div></div>
+<script src="../exit.js?v=1"></script>
 <script>
 'use strict';
 const WD={{WORLD}},UI={{UI}},IMG={base:'{{BASE}}',atlas:'{{ATLAS}}',life:'{{LIFE}}'},LIFE={{LIFEJ}};
@@ -2028,6 +2035,7 @@ const ld=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerr
   document.querySelectorAll('.ic[data-i]').forEach(e=>e.outerHTML=ic(e.dataset.i));
   initWater();initLight();initBubble();initShade();initScene();initDream();WOODS.init();FRIENDS.init();
   {const a=art(['......o......','.....oYo.....','.....oYo.....','....oYWYo....','oooooYWYooooo','oYYYWWWWWYYYo','.ooYYWWWYYoo.','...oYWWWYo...','...oYYYYYo...','..oYYooYYYo..','..oYo..oYYo..','..oo....ooo..'],{o:'#4a2a18',Y:'#ffd45a',W:'#fff6c0'});document.documentElement.style.setProperty('--spark',`url(${a.toDataURL()})`);$('sec').setAttribute('aria-label',T('숲의 비밀'));}orders();$('coin').textContent=fmt(G.coin);resize(true);addEventListener('resize',()=>resize());look(210,300,true);hud();requestAnimationFrame(frame);
+window.semiExit&&semiExit({cls:{stay:'b',go:'b grey'},note:()=>['진행 상황은 자동 저장됨','Progress is saved automatically']});
 })();
 </script>
 </body>

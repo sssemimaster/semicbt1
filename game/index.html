@@ -152,6 +152,12 @@ ol li.me{background:rgba(103,232,249,.12)}ol li.me b,ol li.me i{color:var(--cy)}
 .seg{display:flex;background:rgba(214,224,255,.1);border-radius:11px;padding:3px}.seg button{height:34px;padding:0 11px;border-radius:9px;font-size:14px;font-weight:600;color:var(--dim)}.seg button.on{background:#fff;color:#0a1020}
 #boot{position:fixed;inset:0;z-index:50;background:#0a1020;display:grid;place-content:center;justify-items:center;gap:18px;font-size:15px;font-weight:500;color:var(--dim);transition:opacity .5s}#boot svg{width:84px;height:84px;animation:sp 2.6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 #veil{position:fixed;inset:0;background:#060a1c;opacity:0;pointer-events:none;transition:opacity .22s;z-index:15}
+/* 종료 확인 창 */
+#exitDlg{background:rgba(5,8,22,.72)}
+#exitDlg .ex-box{background:#0d1430;border-radius:22px;padding:22px 18px 18px;box-shadow:inset 0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.5)}
+#exitDlg .ex-box::before{content:"";display:block;width:44px;height:4px;margin:0 auto 14px;border-radius:2px;background:var(--grad)}
+#exitDlg h2{font-size:20px;font-weight:700;letter-spacing:-.03em}#exitDlg p{margin-top:8px;font-size:13px;color:var(--dim)}
+#exitDlg .ex-row{margin-top:20px;gap:10px}#exitDlg .ex-row button{height:52px;border-radius:14px;font-size:15px}
 </style>
 <div id="result" class="screen">
   <div id="rTop"><div><small>파괴 점수</small><div id="rScore">0</div></div><div id="rGrade"></div></div>
@@ -177,6 +183,7 @@ ol li.me{background:rgba(103,232,249,.12)}ol li.me b,ol li.me i{color:var(--cy)}
 <div id="veil"></div>
 <div id="boot"><svg><use href="#brand"/></svg><span>팹 가동 준비 중</span></div>
 <script src="../vendor/three.min.js"></script>
+<script src="exit.js?v=1"></script>
 <script>
 (()=>{
 /* 언어: 사이트(i18n.js)와 같은 기준. ?lang= → 사이트에서 고른 언어 → 기기 언어(한국어가 아니면 영어) */
@@ -2438,6 +2445,10 @@ uCut.value=999;for(const c of CHUNKS)for(const m of c.ms)m.frustumCulled=false;c
 setTimeout(bakeStep,400);setTimeout(bakeFx,60);initDB();
 requestAnimationFrame(t=>{last=t-16;frame(t);requestAnimationFrame(()=>{const b=$('boot');b.style.opacity=0;setTimeout(()=>b.remove(),520);});});
 window.__game={FXB,RAW,QSET,H,uCut,renderer,punch,slam,startRun,endGame,showResult,setLB,spawn,setQuality,pause,resume,render,POST,OD,odGain,CHUNKS,AIM,get wrecks(){return wrecks},get enemies(){return enemies},get builds(){return builds},get parts(){return PARTS},get total(){return totalParts},get broken(){return broken},get score(){return score},set score(v){score=v},get timeLeft(){return timeLeft},set timeLeft(v){timeLeft=v},get playing(){return playing},get combo(){return combo},set yaw(v){yaw=v;look.at=performance.now()},set pitch(v){pitch=v},get lbState(){return lbState},get LB(){return LB},get uid(){return uid},get pending(){return pending},get q(){return qlevel+'/'+rscale},scene,camera};
+window.semiExit&&semiExit({cls:{stay:'cta',go:'sec'},
+  note:()=>playing?['이번 판 점수는 저장되지 않음',"This round's score is not saved"]:null,
+  pause:()=>{if(!playing)return;const was=paused,m=$('pauseModal');if(!was)pause();m.style.display='none';   // 일시정지 창과 겹치지 않게 숨김
+    return()=>{if(was)m.style.display='flex';else resume();};}});
 })();
 </script>
 </body>

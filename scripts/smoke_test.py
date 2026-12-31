@@ -324,6 +324,41 @@ async def check_dust(browser, base):
     return fails
 
 
+async def check_exit(browser, base):
+    """미니게임: 뒤로가기를 누르면 종료 확인 창이 뜨고, '계속하기'와 '종료'가 되는지 본다."""
+    fails = []
+    for name, path in [("공장 부수기", "game/"), ("웨이퍼 세정", "game/wash/"), ("DRAM 속으로", "game/zoom/"), ("숲속의 반도체공장", "game/forest/"), ("Dust of Mind", "game/dust/")]:
+        ctx = await browser.new_context(viewport={"width": 390, "height": 760}, service_workers="block")
+        pg = await ctx.new_page()
+        pg.on("pageerror", lambda e, n=name: fails.append(f"[{n}] {str(e)[:200]}"))
+
+        async def route(r):
+            if r.request.url.startswith((base, "data:", "blob:")):
+                await r.continue_()
+            else:
+                await r.abort()
+        await pg.route("**/*", route)
+        await pg.goto(f"{base}/{path}?lang=ko")
+        await pg.wait_for_function("!!window.semiExit", timeout=30000)
+        await pg.wait_for_timeout(2000)
+        url = pg.url
+        try:
+            await pg.keyboard.press("Shift")   # 사용자가 한 번 조작한 뒤부터 뒤로가기를 받는다
+            await pg.evaluate("history.back()")
+            await pg.wait_for_selector("#exitDlg", timeout=30000)
+            await pg.click("#exitDlg .ex-stay", timeout=30000)
+            if pg.url != url or await pg.query_selector("#exitDlg"):
+                fails.append(f"[{name}] '계속하기' 뒤에 게임이 그대로가 아님")
+            await pg.evaluate("history.back()")
+            await pg.click("#exitDlg .ex-go", timeout=30000)
+            await pg.wait_for_url(lambda u: "/game/" not in u, timeout=30000)
+        except Exception as e:
+            fails.append(f"[{name}] 뒤로가기 종료 확인 창: {str(e)[:160]}")
+        await ctx.close()
+    print("미니게임 5종: 뒤로가기 종료 확인 창")
+    return fails
+
+
 async def main():
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory="."))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -335,6 +370,7 @@ async def main():
             fails += await check(b, base, *args)
         fails += await check_forest(b, base)
         fails += await check_dust(b, base)
+        fails += await check_exit(b, base)
         await b.close()
     srv.shutdown()
     for f in fails:

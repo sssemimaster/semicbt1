@@ -71,6 +71,13 @@ body.zoomed #view{background:linear-gradient(180deg,rgba(11,17,36,0),rgba(11,17,
 #done p{margin-top:7px;font-size:13px;color:#aab6e0}
 #done a{margin-top:14px;font-size:13px;color:#b9c4ea;text-underline-offset:3px}
 #nogl{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;z-index:9;background:#0b1124}
+/* 종료 확인 창 */
+#exitDlg{background:rgba(5,9,22,.7)}
+#exitDlg .ex-box{background:radial-gradient(120% 75% at 50% 0%,rgba(122,180,255,.2),rgba(122,180,255,0) 70%),#121a36;border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:22px 18px 18px}
+#exitDlg .ex-box::before{content:'';display:block;width:18px;height:18px;margin:2px auto 14px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:linear-gradient(225deg,#cfe6ff,#6ea8ff)}
+#exitDlg h2{font-size:19px;font-weight:800;letter-spacing:-.03em}#exitDlg p{margin-top:8px;font-size:13px;color:#9aa8da}
+#exitDlg .ex-row{margin-top:20px;gap:10px}#exitDlg .ex-row button{height:50px;border-radius:25px;font-size:15px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#eef2ff}
+#exitDlg .ex-row .ex-stay{border-color:#f4f6ff;background:#f4f6ff;color:#10183a}
 </style>
 </head>
 <body>
@@ -100,6 +107,7 @@ body.zoomed #view{background:linear-gradient(180deg,rgba(11,17,36,0),rgba(11,17,
 <div id="dex"><header><h2>도감<span id="dexSub"></span></h2><button class="ib" id="dexClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="grid"></div></div>
 <div id="view"><p id="vHint"></p><h3 id="vName"></h3><p class="d" id="vDesc"></p><dl id="vFacts"></dl><button class="btn" id="vBack">도감으로</button></div>
 <div id="nogl">이 브라우저에서는 그래픽을 표시할 수 없음</div>
+<script src="../exit.js?v=1"></script>
 <script>
 /* 언어: 사이트(i18n.js)와 같은 기준. ?lang= → 사이트에서 고른 언어 → 기기 언어(한국어가 아니면 영어) */
 const LANG=(()=>{
@@ -885,6 +893,7 @@ newWafer();{const t=load('wash_tool');if(t in NEED&&washed>=NEED[t])tool=t;}show
 requestAnimationFrame(frame);
 window.__wash={setTool,openDex,openView,CHIPS,PARTS,partSd,get washed(){return washed},set washed(v){washed=v},get state(){return state},get chip(){return chip},get dex(){return dex},newWafer,setMode,get mode(){return mode},get prog(){return prog_},get specks(){return specks.length},update,render,scrub,
   press(x,y){mouse=true;px=jx=CX+x*R;py=jy=CY+y*R;down=true;},move(x,y){px=CX+x*R;py=CY+y*R;},release(){down=false;}};
+window.semiExit&&semiExit({note:()=>['도감은 저장되고, 씻던 웨이퍼는 처음부터','Your collection is kept; this wafer starts over']});
 })();
 </script>
 </body>

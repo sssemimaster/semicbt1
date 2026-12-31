@@ -57,6 +57,12 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 #drop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity 1.1s;pointer-events:none}#drop.on{opacity:1}#drop h1{font-size:clamp(36px,11vw,64px);line-height:1.3;padding:0 20px 8vh}
 #skip{position:absolute;left:12px;top:10px;height:40px;padding:0 12px;background:#2a2530;font-size:13px}#hud.hub:not(.fin) #hp,#hud.hub #boss,#hud.hub:not(.arm) #br{display:none}#hud.hub #say{top:auto;bottom:max(150px,calc(var(--dk) + 16px))}#title{background:linear-gradient(rgba(18,15,23,.86),rgba(18,15,23,.35) 45%,rgba(18,15,23,.82))}
 @media(hover:hover) and (pointer:fine){.act{opacity:.55}}
+/* 종료 확인 창 */
+#exitDlg{background:rgba(12,10,16,.8)}
+#exitDlg .ex-box{background:#211c28;color:#f0e4cb;padding:24px 18px 18px;box-shadow:inset 0 4px 0 #c4573d}
+#exitDlg h2{font-size:20px;line-height:1.4;text-shadow:2px 2px 0 #120f17}#exitDlg p{margin-top:8px;font-size:14px;color:#b9ad9c}
+#exitDlg .ex-row{margin-top:20px;gap:10px}#exitDlg .ex-row button{height:52px;font-size:16px;background:#3a3342;color:#f0e4cb}
+#exitDlg .ex-row .ex-stay{background:#e3d3b2;color:#26212c}
 </style>
 </head>
 <body>
@@ -87,6 +93,7 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
  </div></div></div>
  <div id="hud2"><div id="sys"><button id="pause" class="notch" aria-label="일시 정지">II</button></div></div>
 </div>
+<script src="../exit.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),CL=(v,a,b)=>v<a?a:v>b?b:v;let WW=760,WH=800,VW=240,VH=420;
@@ -2103,6 +2110,9 @@ function frame(n){const e=Math.min(.06,(n-last)/1000||0);last=n;bgm.dir();
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume()});setTimeout(()=>{load(0);title();const h=null,go=d=>{$('go').disabled=$('go2').disabled=false;labels();if(d&&d.f){if(d.z)load(d.z);begin(d.ph)}else if(d&&d.h)toHub();requestAnimationFrame(frame)};
  if(h&&h.snapshot)h.snapshot(()=>({ph,f:S.fight,z:zone,h:mode==='hub'}));h&&h.ready?h.ready(go):go(h&&h.data)},60);
 
+window.semiExit&&semiExit({cls:{box:'notch',stay:'notch',go:'notch'},
+  note:()=>mode==='play'&&!inHub()&&S&&S.fight?['진행 중인 전투는 저장되지 않음','The fight in progress is not saved']:['정화한 구역까지 저장됨','Cleared zones are saved'],
+  pause:()=>{const was=paused;paused=true;if(AC)AC.suspend();return()=>{paused=was;if(AC&&!was)AC.resume()}}});
 }
 </script>
 </body>
