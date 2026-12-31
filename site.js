@@ -3757,7 +3757,7 @@
     function jxLoad() {
       if (window.JX) return Promise.resolve();
       if (jxLoading) return jxLoading;
-      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=7036766707'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
+      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=2391083877'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
       return jxLoading;
     }
     // 유료 체험 코드는 공개 파일이 아니라 서버(권한 확인 후)에서 받아 실행한다
@@ -3880,7 +3880,7 @@
       jxMarkProgress();
     }
     // 잠긴 체험: 무엇을 하게 되는지 그림과 구성으로 보여 준다
-    function jxLockCard(id) { const m = EXP_JX[id]; return m ? `<div class="jh-lock k-${m.view}">${jxArt(id)}<dl><div><dt>${jW('과제', 'Tasks')}</dt><dd>${m.n}</dd></div><div><dt>${jW('무작위 실전', 'Random mode')}</dt><dd>${m.live || id === 'spc' ? jW('있음', 'Yes') : '-'}</dd></div><div><dt>${jW('면접 정리', 'Interview notes')}</dt><dd>${jW('포함', 'Included')}</dd></div></dl></div>` : ''; }
+    function jxLockCard(id) { const m = EXP_JX[id]; return m ? `<div class="jh-lock k-${m.view}">${jxArt(id)}<dl><div><dt>${jW('과제', 'Tasks')}</dt><dd>${m.n}</dd></div><div><dt>${jW('무작위 실전', 'Random mode')}</dt><dd>${m.live || id === 'spc' ? jW('있음', 'Yes') : '-'}</dd></div><div><dt>${jW('면접 정리', 'Interview notes')}</dt><dd>${jW('포함', 'Included')}</dd></div></dl><ol class="jh-fl">${[jW('업무 의뢰', 'Request'), jW('작업', 'Work'), jW('상사에게 보고', 'Report'), jW('결과와 보고서', 'Outcome')].map((x) => `<li>${x}</li>`).join('')}</ol></div>` : ''; }
     // ===== 이론 ↔ 체험 연결 =====
     // 이론 글 맨 아래에는 '직접 해 보기'(관련 체험) 버튼이, 체험 화면에는 '관련 이론' 버튼이 자동으로 생긴다.
     // 연결은 아래 표 한 곳에서 관리한다. 새 체험이나 이론을 만들면 여기에 한 줄만 적으면 양쪽 버튼이 함께 생긴다.
@@ -4235,7 +4235,7 @@
 <div class="gd-eql"><p>${L('반도체가 만들어지는 순서대로', 'In the order chips are made')} ${n('lab', 'gd-v')}</p><div>${order.map((k) => `<button type="button" onclick="gdDo('lab:${k}')">${escH(short(k))}${FREE_PREVIEW.has('lab-' + k) ? `<i>${L('무료', 'Free')}</i>` : ''}</button>`).join('')}</div></div></div>`;
       const fam = Object.keys(JX_SEC).map((v) => { const S = JX_SEC[v], ids = Object.keys(EXP_JX).filter((k) => EXP_JX[k].view === v), N = ids.reduce((a, k) => a + EXP_JX[k].n, 0), f = ids.find((k) => !JX_PAID[k]);
         return `<article class="gd-jf k-${v} gd-rv"><button type="button" class="tp" onclick="gdDo('jv:${v}')" aria-label="${w(S.t)}">${jxArt(f || ids[0])}</button><div class="bd"><h3>${w(S.t)}</h3><small>${L(`체험 ${ids.length}종 · 과제 ${N}개`, `${ids.length} practices · ${N} tasks`)}</small><p>${w(S.d)}</p><ul>${ids.map((k) => `<li><button type="button" onclick="gdDo('jx:${k}')"><span>${escH(T(EXP_JX[k].t))}</span>${JX_PAID[k] ? '' : `<i>${L('무료', 'Free')}</i>`}</button></li>`).join('')}</ul><p class="jb"><b>${L('이어지는 직무', 'Roles')}</b>${w(S.j)}</p></div></article>`; }).join('');
-      const rw = jxWafer(), jx = `${lb(L('현업의 판단을 과제로 옮긴 직무 체험', 'Job practices built from real decisions'))}<div class="gd-jfs">${fam}</div>
+      const rw = jxWafer(), jx = `${lb(L('의뢰를 받아 작업하고 보고까지 하는 직무 체험', 'Job practices: take a request, do the work, report it'))}<div class="gd-jfs">${fam}</div>
 <button type="button" class="gd-rep gd-rv" onclick="gdDo('jx:rep')"><span class="wv" aria-hidden="true">${rw.svg}</span><span><b>${L('직무 역량 리포트', 'Job skills report')}</b><span>${L(`과제 ${rw.n}개를 마칠 때마다 칩이 하나씩 켜지고, 쌓인 기록으로 강점과 보완할 점, 면접에서 꺼낼 이야기를 정리`, `Each of ${rw.n} tasks lights a chip. Your record turns into strengths, gaps and stories for the interview`)}</span></span>${arrow}</button>`;
 
       const bhBar = `<div class="gd-bar2 gd-rv" data-ko><div><b>분해 도감</b><span>장비와 소자 ${PARTS_PAID.length + 1}종을 3D로 분해해 부품마다 원리와 고장, 면접 질문 정리</span></div>${go('parts', '분해 도감 보기')}</div>`;

@@ -23,7 +23,7 @@
   J.onStop = (f) => { J.dead.push(f); };
   // 기록: 이 기기에만 저장
   J.load = (id) => { try { return JSON.parse(localStorage.getItem('semiJx_' + id) || 'null') || {}; } catch (er) { return {}; } };
-  J.save = (id, o) => { try { localStorage.setItem('semiJx_' + id, JSON.stringify(Object.assign(J.load(id), o))); } catch (er) {} if (o.sc) J.timeout(() => J.noteCard(id), 40); };
+  J.save = (id, o) => { const was = J.load(id).sc || {}; try { localStorage.setItem('semiJx_' + id, JSON.stringify(Object.assign(J.load(id), o))); } catch (er) {} if (o.sc && !(J.deskEnd && J.deskEnd(id, was, o.sc))) J.timeout(() => J.noteCard(id), 40); };
   // 난수(시드 고정): 같은 시드는 같은 장면
   J.rng = (seed) => { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; };
   J.gauss = (r) => { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -36,6 +36,7 @@
     J.stop(); J.c = ctx; J.root = root;
     if (!J.exp[id]) { root.innerHTML = '<div class="jx-load">' + e('체험을 찾지 못했어요.') + '</div>'; return; }
     J.cur = id; root.innerHTML = ''; root.className = 'jx-root';
+    if (J.job && J.job[id]) { J.desk(id, root); return; }
     J.exp[id](root);
   };
   // 머리줄: 태그·제목·보조 버튼
@@ -67,11 +68,11 @@
   const noteText = (t, n) => t + '\n\n' + n.q.map((q) => 'Q. ' + P(q[0]) + '\n' + q[1].map((a) => '- ' + P(a)).join('\n')).join('\n\n') + '\n\n' + W('용어', 'Terms') + '\n' + n.w.map((w) => '- ' + P(w[0]) + ': ' + P(w[1])).join('\n');
   J.noteCard = (id, first) => {
     const n = J.notes[id], root = J.root; if (!n || !root || J.cur !== id) return;
-    root.querySelectorAll('.kx-nt').forEach((x) => x.remove());
+    const host = (J.noteHost && J.noteHost()) || root; host.querySelectorAll('.kx-nt').forEach((x) => x.remove());
     const el = document.createElement('section'); el.className = 'kx-nt';
     el.innerHTML = `<header><h3>${W('면접 정리', 'Interview notes')}</h3><button type="button" class="jx-btn sm" data-cp>${W('정리 복사', 'Copy notes')}</button></header>` + n.q.map((q, k) => `<details${k ? '' : ' open'}><summary>${esc(P(q[0]))}</summary><ol>${q[1].map((a) => `<li>${esc(P(a))}</li>`).join('')}</ol></details>`).join('') +
       `<div class="wd">${n.w.map((w) => `<div><b>${esc(P(w[0]))}</b><span>${esc(P(w[1]))}</span></div>`).join('')}</div><p class="av"><b>${W('감점되기 쉬운 답', 'What costs points')}</b>${esc(P(n.x))}</p><p class="fn">${W('면접에서는 학습용 시뮬레이션으로 연습한 내용이라고 밝힌다. 실무 경험으로 적지 않는다.', 'Say you practised this in a learning simulation. Do not present it as work experience.')}</p>`;
-    root.appendChild(el);
+    host.appendChild(el);
     el.querySelector('[data-cp]').onclick = (ev) => { const b = ev.currentTarget, done = (ok) => { b.textContent = ok ? W('복사됨', 'Copied') : W('복사 실패', 'Could not copy'); J.timeout(() => { b.textContent = W('정리 복사', 'Copy notes'); }, 1600); }; try { navigator.clipboard.writeText(noteText(root.querySelector('.jx-ttl').textContent, n)).then(() => done(true), () => done(false)); } catch (er) { done(false); } };
     if (first) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
@@ -128,6 +129,203 @@ html.dark .jx-root{--jx-bg:#0b1220;--jx-p1:#101a30;--jx-p2:#16223d;--jx-ln:rgba(
 @keyframes jxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes jxBlink{50%{opacity:.35}}
 .lang-en .jx-btn{font-size:.76rem}
+`);
+})();
+/* ===== 근무 화면: 업무함 → 의뢰 → 작업 → 보고 → 결과 =====
+   체험마다 JX.job.<id> 가 있으면 과제 목록은 업무함으로, 과제는 전체 화면 근무 자리로 열린다. 없으면 예전처럼 열린다.
+   job = { r 역할, tm 소속, p 하는 일, day [[시각, 일]], sys [쓰는 화면], w [함께 일하는 곳], sn 화면 이름, o 넘길 것, ld 보고받는 사람, tips [[사람, 말]], quiet 작업 중 말 걸지 않음,
+           t [과제 순서대로 { w 의뢰한 사람, m [의뢰 메시지], d 기한, s 제목(없으면 목록 제목), q 되묻기 [질문, [답, 회신] ×3 (첫 번째가 맞는 답)], e [뒷이야기: 잘됐을 때, 아쉬울 때] }] } */
+(function () {
+  'use strict';
+  const J = window.JX, W = J.W, esc = J.esc, e = J.e, EN = J.W(0, 1) === 1, P = (v) => (Array.isArray(v) ? v[EN ? 1 : 0] : v);
+  J.job = J.job || {};
+  // 짧게 적은 표를 푼다: 글은 '한국어|English', 과제는 [사람, 기한, 의뢰 1, 의뢰 2, 되묻기, 답, 회신, 답, 회신, 답, 회신, 잘됨, 아쉬움, { s 제목, qw 되묻는 사람, e 뒷이야기 하는 사람 }]
+  J.jobs = (id, m, L) => {
+    const z = (s) => s.split('|');
+    J.job[id] = Object.assign({}, m, { r: z(m.r), tm: z(m.tm), p: z(m.p), o: z(m.o), day: m.day.map((d) => [d[0], z(d[1])]), sys: m.sys.map(z), w: m.w.map(z), tips: (m.tips || []).map((t) => [t[0], z(t[1])]),
+      t: L.map((x) => { const o = x[13] || {}; return { w: x[0], d: z(x[1]), m: [z(x[2]), z(x[3])], q: [z(x[4]), [z(x[5]), z(x[6])], [z(x[7]), z(x[8])], [z(x[9]), z(x[10])]], e: [z(x[11]), z(x[12])], s: o.s && z(o.s), qw: o.qw, ew: o.e }; }) });
+  };
+  // 사람: [이름, 하는 일, 그림]. 실제 인물이 아니다
+  const WHO = J.who = {
+    han: [['한 책임', 'Han'], ['공정기술 파트장', 'Process lead'], { b: '#ddd6fe', s: '#f2c9a6', c: '#5b5f97', h: 1, hc: '#2c2f3e', g: 1 }],
+    cha: [['차 선임', 'Cha'], ['포토 공정', 'Lithography'], { b: '#fde2c8', s: '#f5d0b0', c: '#c2683f', h: 2, hc: '#4a3428' }],
+    seo: [['서 책임', 'Seo'], ['설비기술 파트장', 'Equipment lead'], { b: '#cfe3fb', s: '#e9bd98', c: '#3f6d9e', h: 3, hc: '#30343f' }],
+    oh: [['오 반장', 'Oh'], ['생산 현장', 'Shift supervisor'], { b: '#c9ecf7', s: '#e8b993', suit: 1 }],
+    gil: [['길 사원', 'Gil'], ['야간 오퍼레이터', 'Night operator'], { b: '#d8f0e4', s: '#f3cdab', suit: 1, eb: '#5a4334' }],
+    yoon: [['윤 책임', 'Yoon'], ['수율 파트장', 'Yield lead'], { b: '#cdeedd', s: '#f4cfb0', c: '#2f7d62', h: 2, hc: '#2b2b33', g: 1 }],
+    moon: [['문 선임', 'Moon'], ['품질보증', 'Quality assurance'], { b: '#fbe3ea', s: '#f0c4a2', c: '#a34c6b', h: 4, hc: '#3a2c2a' }],
+    bae: [['배 책임', 'Bae'], ['설계 블록 리더', 'Block lead'], { b: '#fde0cc', s: '#eec09b', c: '#8a5a3b', h: 1, hc: '#4d4d55' }],
+    noh: [['노 선임', 'Noh'], ['설계 검증', 'Verification'], { b: '#e3e4ea', s: '#f4ceb0', c: '#4b5563', h: 4, hc: '#241f2b', g: 1 }],
+    min: [['민 대리', 'Min'], ['생산관리', 'Production control'], { b: '#fdf0c4', s: '#f1c7a4', c: '#9a7b1f', h: 3, hc: '#5b3d2c' }],
+  };
+  const HAIR = {
+    1: (c) => `<path d="M13.5 21c-.8-8 4-12.500 10.800-12.500S35.300 13 34.500 21c-1.400-3.400-3-5-5-5.600-3.600 1.200-8 1.200-11.500.2-2 .8-3.400 2.400-4.500 5.400z" fill="${c}"/>`,
+    2: (c) => `<path d="M12.500 33c-2-12 .5-24.500 11.500-24.500S37.500 21 35.500 33c-2.500 1-4.500.5-5-1l3-11c-3-1-6.500-3-8.500-5.500-2 3-6 5-10.500 5.500l3 11c-.5 1.500-2.500 2-5 1z" fill="${c}"/>`,
+    3: (c) => `<path d="M13.300 21.500C11.500 12 17 8 24.500 8.200c5.500 0 9 2 10 6 .4 2.500.4 5 0 7.300-.8-2-1.400-3.600-2.400-5-4.500 1-10-.3-13.600-2.200-2 1.600-3.800 4-5.200 7.200z" fill="${c}"/>`,
+    4: (c) => `<path d="M12.300 28c-1.500-12 3-19.700 11.700-19.700S37.200 16 35.700 28c-1 1.500-2.500 1.300-2.900.2l.7-8c-5.500.6-11.500-1.200-14.300-4.400-1 2-2.500 3.600-4.300 4.600l.6 7.600c-.4 1.200-2.200 1.500-3.200 0z" fill="${c}"/>`,
+  };
+  const eyes = (y) => `<circle cx="20" cy="${y}" r="1.250" fill="#2b2b33"/><circle cx="28" cy="${y}" r="1.250" fill="#2b2b33"/>`;
+  const av = J.av = (k) => {
+    if (k === 'me') return `<span class="dk-av me" aria-hidden="true">${W('나', 'Me')}</span>`;
+    const a = WHO[k][2];
+    return `<svg class="dk-av" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="${a.b}"/>` + (a.suit
+      ? `<path d="M7 47c1-10 7-13.500 17-13.500S40 37 41 47a24 24 0 0 1-34 0z" fill="#fff"/><path d="M24 35v13" stroke="#cbd5e1" stroke-width="1.200"/><path d="M24 7.500C15 7.500 11.500 14 11.500 22S15.500 37 24 37s12.500-7 12.500-15S33 7.500 24 7.500z" fill="#fff" stroke="#cbd5e1"/><rect x="14.500" y="16.500" width="19" height="10" rx="5" fill="${a.s}"/><path d="M14.800 25h18.400v3.500c0 4-4.200 6-9.200 6s-9.200-2-9.200-6z" fill="#dceafa"/><path d="M17.500 18.800q2-1.200 4.200 0M26.300 18.800q2-1.200 4.200 0" stroke="${a.eb || '#3a3029'}" stroke-width="1.300" fill="none" stroke-linecap="round"/>${eyes(21.800)}`
+      : `<path d="M8 45.500C9.500 37 15 34.500 24 34.500S38.500 37 40 45.500a24 24 0 0 1-32 0z" fill="${a.c}"/><path d="M19.500 30h9v5.500q-4.500 4-9 0z" fill="${a.s}"/><path d="M19.500 34.800l4.500 4.200 4.500-4.200 2 1-6.500 7-6.500-7z" fill="#fff" opacity=".9"/><ellipse cx="24" cy="22.500" rx="9.800" ry="11" fill="${a.s}"/>${HAIR[a.h](a.hc)}${eyes(23.500)}<path d="M21.300 28.300q2.700 2 5.400 0" stroke="#a8644a" stroke-width="1.300" fill="none" stroke-linecap="round"/>${a.g ? '<g fill="none" stroke="#3b3f4d" stroke-width="1.100"><rect x="16.300" y="21" width="6.600" height="5.200" rx="2.200"/><rect x="25.100" y="21" width="6.600" height="5.200" rx="2.200"/><path d="M22.900 23h2.200"/></g>' : ''}`) + '</svg>';
+  };
+  // 근무지 그림: 직무 묶음마다 한 장
+  const R = (x, y, w, h, r, f, o) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"${o ? ` opacity="${o}"` : ''}/>`;
+  const SCN = {
+    process: () => `${R(0, 0, 640, 190, 0, 'var(--s1)')}${R(0, 150, 640, 40, 0, 'var(--s2)')}${R(36, 20, 250, 84, 8, 'var(--s3)')}${[52, 112, 172, 232].map((x, k) => R(x, 44, 44, 60, 4, 'var(--s4)') + R(x + 8, 54, 28, 14, 3, 'var(--s5)') + `<circle class="${k === 1 ? 'dk-bl' : ''}" cx="${x + 22}" cy="36" r="4" fill="${k === 1 ? '#f59e0b' : '#34d399'}"/>`).join('')}<path d="M36 30h250" stroke="var(--s5)" stroke-width="3"/><g class="dk-mv">${R(60, 24, 26, 13, 3, 'var(--fa)')}</g>
+      ${R(330, 24, 124, 78, 7, 'var(--s6)')}${R(337, 31, 110, 64, 3, 'var(--s7)')}<path d="M350 38h84v8h-84zM352 46h14l-2 38h-10zM378 46h14l-2 30h-10zM404 46h14l-2 38h-10z" fill="var(--s8)" opacity=".85"/><path d="M344 88h96" stroke="#34d399" stroke-width="3"/>
+      ${R(470, 24, 124, 78, 7, 'var(--s6)')}${R(477, 31, 110, 64, 3, 'var(--s7)')}<path d="M486 84l18-16 16 6 20-28 20 10 20-14" fill="none" stroke="var(--fa)" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"/><path d="M486 52h94" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4"/>
+      ${R(384, 102, 16, 18, 0, 'var(--s5)')}${R(524, 102, 16, 18, 0, 'var(--s5)')}${R(300, 120, 320, 11, 4, 'var(--s9)')}${R(320, 131, 10, 50, 0, 'var(--s9)')}${R(590, 131, 10, 50, 0, 'var(--s9)')}${R(420, 111, 60, 7, 3, 'var(--s5)')}<path d="M308 120v-14h16v14z" fill="var(--fa)"/><path d="M324 109q8 0 8 4t-8 4" fill="none" stroke="var(--fa)" stroke-width="2.500"/>${R(562, 108, 40, 12, 2, 'var(--s8)')}`,
+    field: () => `${R(0, 0, 640, 190, 0, 'var(--s1)')}<path d="M0 0h640v22H0z" fill="var(--s3)"/>${[40, 160, 280, 400, 520].map((x) => R(x, 5, 80, 9, 4, '#fff', .8)).join('')}<path d="M0 34h640" stroke="var(--s5)" stroke-width="5"/><g class="dk-mv">${R(80, 37, 40, 9, 3, 'var(--s6)')}${R(84, 46, 32, 24, 5, 'var(--fa)')}${R(90, 52, 20, 3, 1, '#fff', .7)}${R(90, 58, 20, 3, 1, '#fff', .7)}</g>${R(0, 158, 640, 32, 0, 'var(--s2)')}<path d="M0 170h640M80 158L50 190M200 158l-16 32M320 158v32M440 158l16 32M560 158l30 32" stroke="var(--s3)" stroke-width="1.500"/>
+      ${[[24, 128], [168, 128], [476, 140]].map(([x, w], k) => R(x, 76, w, 86, 7, 'var(--s4)') + R(x + 10, 86, w - 62, 30, 4, 'var(--s7)') + `<path d="M${x + 16} 106l10-8 8 4 10-10 8 6" fill="none" stroke="#34d399" stroke-width="2.500"/>` + R(x + w - 42, 86, 30, 30, 15, 'var(--s5)') + R(x + w - 34, 94, 14, 14, 7, 'var(--s1)') + R(x + 10, 126, w - 20, 4, 2, 'var(--s5)') + R(x + 10, 136, w - 20, 4, 2, 'var(--s5)') + `<path d="M${x + 14} 76V62" stroke="var(--s5)" stroke-width="4"/><g class="${k === 1 ? 'dk-bl' : ''}">${R(x + 9, 48, 10, 14, 3, k === 1 ? '#ef4444' : '#34d399')}</g>`).join('')}
+      <g transform="translate(352 60)"><path d="M12 110l4-62q22-14 44 0l4 62z" fill="#fff" stroke="#cbd5e1" stroke-width="1.500"/><path d="M38 52v56" stroke="#cbd5e1" stroke-width="1.500"/><path d="M38 0C25 0 21 9 21 20s6 21 17 21 17-10 17-21S51 0 38 0z" fill="#fff" stroke="#cbd5e1" stroke-width="1.500"/><rect x="25" y="13" width="26" height="12" rx="6" fill="#eec09b"/><path d="M25 23h26v5c0 6-6 9-13 9s-13-3-13-9z" fill="#dceafa"/><circle cx="33" cy="19" r="1.700" fill="#2b2b33"/><circle cx="43" cy="19" r="1.700" fill="#2b2b33"/><path d="M18 58L4 84l12 6 8-16" fill="#fff" stroke="#cbd5e1" stroke-width="1.500"/>${R(-6, 78, 30, 22, 3, 'var(--s6)')}${R(-3, 81, 24, 16, 2, 'var(--s7)')}</g>`,
+    quality: () => `${R(0, 0, 640, 190, 0, 'var(--s1)')}${R(0, 152, 640, 38, 0, 'var(--s2)')}${R(34, 16, 190, 114, 9, 'var(--s6)')}${R(42, 24, 174, 98, 4, 'var(--s7)')}${(() => { let o = '<circle cx="98" cy="73" r="43" fill="var(--s8)" opacity=".18"/>'; for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const r = Math.hypot(a, b); if (r < 4.7) o += `<rect x="${94.500 + a * 9}" y="${69.500 + b * 9}" width="7.500" height="7.500" rx="1.500" fill="${r > 3.700 && b > -2 ? '#f87171' : '#34d399'}" opacity="${r > 3.700 && b > -2 ? 1 : .55}"/>`; } return o; })()}${[0, 1, 2, 3].map((k) => R(156, 36 + k * 20, [50, 34, 44, 22][k], 9, 3, k ? 'var(--s8)' : '#f87171', k ? .5 : 1)).join('')}
+      ${R(262, 24, 120, 74, 7, 'var(--s6)')}${R(269, 31, 106, 60, 3, 'var(--s7)')}<path d="M276 44h92M276 78h92" stroke="#f87171" stroke-width="1.500" stroke-dasharray="5 4"/><path d="M276 62l12-5 12 8 12-6 12 5 12-10 12-6 12-4 8-7" fill="none" stroke="var(--fa)" stroke-width="3"/>${R(314, 98, 16, 20, 0, 'var(--s5)')}
+      <g transform="translate(424 22)">${R(0, 90, 84, 9, 4, 'var(--s6)')}<path d="M58 90V34q0-14-14-14" fill="none" stroke="var(--s6)" stroke-width="12"/>${R(24, 6, 22, 44, 5, 'var(--s5)')}${R(29, 50, 12, 16, 3, 'var(--s6)')}${R(12, 70, 46, 7, 3, 'var(--fa)')}<path d="M24 6l-6-14 16-4 6 14z" fill="var(--s6)"/></g>
+      ${R(540, 78, 58, 40, 5, 'var(--s4)')}${[0, 1, 2, 3].map((k) => R(547, 84 + k * 8, 44, 4, 2, 'var(--s5)')).join('')}${R(240, 118, 380, 11, 4, 'var(--s9)')}${R(262, 129, 10, 52, 0, 'var(--s9)')}${R(588, 129, 10, 52, 0, 'var(--s9)')}`,
+    design: () => `${R(0, 0, 640, 190, 0, 'var(--s1)')}${R(0, 152, 640, 38, 0, 'var(--s2)')}${R(30, 24, 92, 74, 6, 'var(--s3)')}<path d="M76 24v74M30 60h92" stroke="var(--s1)" stroke-width="4"/>${R(150, 14, 196, 100, 8, 'var(--s6)')}${R(158, 22, 180, 84, 4, '#0f172a')}<path d="M166 38h12V29h12v9h12v-9h12v9h12v-9h12v9h12v-9h12v9h12v-9h12v9h12v-9h12v9h10" fill="none" stroke="#94a3b8" stroke-width="2"/><path d="M166 58h34V48h48v10h82" fill="none" stroke="#34d399" stroke-width="2.500"/><path d="M166 76l4-6h44l4 6-4 6h-44zM218 76l4-6h60l4 6-4 6h-60zM286 76l4-6h40v12h-40z" fill="none" stroke="#fb923c" stroke-width="2"/><path d="M248 26v74" stroke="#f87171" stroke-width="2" stroke-dasharray="4 3"/>${R(166, 90, 60, 5, 2, '#475569')}${R(232, 90, 34, 5, 2, '#475569')}
+      ${R(362, 14, 150, 100, 8, 'var(--s6)')}${R(370, 22, 134, 84, 4, '#0f172a')}${[0, 1, 2, 3, 4, 5, 6].map((k) => R(378 + [0, 8, 8, 16, 16, 8, 0][k], 30 + k * 10, [60, 82, 50, 70, 40, 24, 16][k], 5, 2, ['#c084fc', '#60a5fa', '#94a3b8', '#34d399', '#94a3b8', '#c084fc', '#c084fc'][k])).join('')}<rect class="dk-bl" x="400" y="90" width="4" height="9" fill="#fff"/>
+      ${R(240, 114, 16, 14, 0, 'var(--s5)')}${R(429, 114, 16, 14, 0, 'var(--s5)')}${R(120, 128, 430, 11, 4, 'var(--s9)')}${R(142, 139, 10, 46, 0, 'var(--s9)')}${R(518, 139, 10, 46, 0, 'var(--s9)')}${R(290, 119, 80, 8, 3, 'var(--s5)')}<path d="M560 152c-4-30 2-52 18-66M562 118q-18-4-22-20 18 0 24 12M568 104q12-14 28-12-4 16-26 18" fill="#34d399" stroke="#10b981" stroke-width="3" stroke-linecap="round" fill-opacity=".5"/><path d="M546 146h34l-5 30h-24z" fill="var(--fa)" opacity=".8"/>`,
+  };
+  const scene = (f) => `<svg class="dk-sc" viewBox="0 0 640 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCN[f]()}</svg>`;
+  const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let D = null;
+  const now = () => { const d = new Date(); return J.pad(d.getHours()) + ':' + J.pad(d.getMinutes()); };
+  const bub = (m, same) => `<div class="dk-m${m.w === 'me' ? ' me' : ''}${same ? ' sm' : ''}">${av(m.w)}<div>${m.w === 'me' || same ? '' : `<small><b>${esc(P(WHO[m.w][0]))}</b> ${esc(P(WHO[m.w][1]))}</small>`}<p>${esc(m.t)}</p></div></div>`;
+  const $ = (s) => D && D.el.querySelector(s);
+  const full = (on) => document.body.classList.toggle('jx-full', on);
+  const stepTo = (m) => { D.mode = m; D.el.dataset.m = m; const k = ['ask', 'work', 'report', 'done'].indexOf(m); D.el.querySelectorAll('.dk-st li').forEach((li, i) => { li.className = i < k ? 'ok' : i === k ? 'on' : ''; if (i === k) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); };
+  function chat() {
+    const el = $('.dk-th'); if (!el) return; el.innerHTML = D.msgs.map((m, k) => bub(m, k > 0 && D.msgs[k - 1].w === m.w)).join(''); el.scrollTop = el.scrollHeight;
+    const u = $('.dk-mb u'); u.textContent = D.un || ''; u.hidden = !D.un;
+  }
+  function say(w, t, live) {
+    D.msgs.push({ w, t, at: now() }); const wide = D.el.classList.contains('sh') || D.el.querySelector('.dk-chat').offsetParent !== null;
+    if (live && !wide) { D.un++; const s = document.createElement('button'); s.type = 'button'; s.className = 'dk-toast'; s.innerHTML = av(w) + `<span><b>${esc(P(WHO[w][0]))}</b>${esc(t)}</span>`; s.onclick = () => { s.remove(); sheet(true); }; D.el.querySelectorAll('.dk-toast').forEach((x) => x.remove()); D.el.appendChild(s); J.timeout(() => s.remove(), 6500); }
+    chat();
+  }
+  function sheet(on) { D.el.classList.toggle('sh', on); if (on) { D.un = 0; chat(); } }
+  // 목록(업무함)으로
+  function home() { const { id, host } = D; J.start(id, host, J.c); scrollTo(0, 0); }
+  // 작업 이력 한 줄. 체험이 조치를 할 때마다 부른다(보고서에 시각과 함께 남는다)
+  J.wlog = (t) => { if (!D || D.mode !== 'work') return; const L = D.log[D.log.length - 1], s = Math.round((Date.now() - D.t0) / 1000); if (L && L.t === t) L.n++; else D.log.push({ t, s, n: 1 }); };
+  J.desk = (id, host) => {
+    const job = J.job[id], f = (J.c.exps().find((x) => x.id === id) || {}).view || 'process';
+    host.className = 'jx-root'; host.innerHTML = `<div class="dk dk-${f}" data-m="list"><div class="dk-bar"><button type="button" class="dk-x" data-x><i></i><span>${W('업무함', 'Inbox')}</span></button><b class="dk-t"></b><ol class="dk-st">${[W('의뢰', 'Request'), W('작업', 'Work'), W('보고', 'Report'), W('결과', 'Outcome')].map((x) => `<li><i></i>${x}</li>`).join('')}</ol><button type="button" class="dk-mb" data-mb aria-label="${W('메신저', 'Messages')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><u hidden></u></button></div>
+      <div class="dk-body"><div class="dk-main"><div class="dk-pane"></div><div class="jx-root dk-in"></div><div class="dk-after"></div></div><aside class="dk-chat" aria-label="${W('메신저', 'Messages')}"><header><b>${W('메신저', 'Messages')}</b><button type="button" class="jx-btn sm" data-cl>${W('닫기', 'Close')}</button></header><div class="dk-th" aria-live="polite"></div></aside></div></div>`;
+    D = { id, host, job, f, el: host.firstElementChild, msgs: [], un: 0, log: [], mode: 'list' };
+    J.root = $('.dk-in'); $('[data-x]').onclick = home; $('[data-mb]').onclick = () => sheet(!D.el.classList.contains('sh')); $('[data-cl]').onclick = () => sheet(false);
+    $('.dk-in').addEventListener('click', (ev) => {   // job.auto 인 체험은 누른 단추를 그대로 적는다
+      if (!D || D.mode !== 'work' || !D.job.auto) return; const b = ev.target.closest('button'); if (!b || b.disabled) return;
+      const t = (b.dataset.log || b.innerText || '').split('\n')[0].trim(); if (t.length < 2 || t.length > 34 || !/[가-힣A-Za-z]{2}/.test(t)) return;
+      J.wlog(t);
+    }, true);
+    J.onStop(() => { full(false); D = null; J._it = null; });
+    J.exp[id](J.root);
+  };
+  const tl0 = J.tiles, sub0 = J.sub;
+  J.sub = (t, a, b) => (D ? `<p class="jx-sub"><span>${e(t)}</span></p>` : sub0(t, a, b));
+  J.tiles = (items) => {
+    if (!D) return tl0(items);
+    D.items = items; const job = D.job, n = items.length, d = items.filter((x) => x.sc != null).length, any = d > 0, li = (L) => L.map((x) => `<li>${esc(P(x))}</li>`).join('');
+    return `<div class="dk-home"><section class="dk-seat">${scene(D.f)}<div class="bd"><small>${esc(P(job.tm))}</small><h3>${esc(P(job.r))}</h3><p>${esc(P(job.p))}</p><details${innerWidth > 900 ? ' open' : ''}><summary>${W('이 직무의 하루', 'A day in this job')}</summary><ol class="day">${job.day.map((x) => `<li><time>${x[0]}</time><span>${esc(P(x[1]))}</span></li>`).join('')}</ol><h4>${W('쓰는 화면과 장비', 'Tools you use')}</h4><ul class="tg">${li(job.sys)}</ul><h4>${W('함께 일하는 곳', 'Who you work with')}</h4><ul class="tg">${li(job.w)}</ul></details></div></section>
+      <section class="dk-ib"><header><h3>${W('업무함', 'Inbox')}</h3><span>${W(`${n}건 중 ${d}건 처리`, `${d} of ${n} handled`)}</span></header>${items.map((x, i) => { const t = job.t[i], p = WHO[t.w]; return `<button type="button" class="jx-tile dk-r${x.sc != null ? ' done' : ''}" data-i="${x.i == null ? '' : x.i}" data-k="${x.k || ''}">${av(t.w)}<span class="tt"><small><b>${esc(P(p[0]))}</b><span>${esc(P(p[1]))}</span><time>${esc(P(t.d))}</time></small><strong>${t.s ? esc(P(t.s)) : e(x.t)}</strong><span class="pv">${esc(P(t.m[0]))}</span><em>${x.tag}</em></span>${x.sc != null ? `<i class="gr g${J.grade(x.sc)}">${J.grade(x.sc)}</i>` : `<i class="nw">${W('새 의뢰', 'New')}</i>`}</button>`; }).join('')}
+      ${J.notes[D.id] ? `<button type="button" class="kx-nbtn" data-kxnote ${any ? '' : 'disabled'}><b>${W('면접 정리', 'Interview notes')}</b><span>${any ? W('이 체험으로 답할 수 있는 질문', 'Questions this practice helps you answer') : W('과제를 하나 마치면 열림', 'Opens after your first task')}</span></button>` : ''}</section></div>`;
+  };
+  // 체험 파일이 과제를 열 때 부른다. 근무 화면이 의뢰를 먼저 보여 주고, 시작하면 run 을 부른다
+  J.task = (i, run, facts) => {
+    if (!D || !D.job.t[i]) return false;
+    const again = D.i === i && D.mode === 'done', t = D.job.t[i], it = (D.items || [])[i] || {};
+    Object.assign(D, { i, run, t, facts: facts || [], log: [], pct: null, key: null, un: 0 }); D.title = t.s ? P(t.s) : J.T(it.t || ''); J._pct = null;
+    if (!again) D.msgs = []; $('.dk-t').textContent = D.title; $('.dk-pane').innerHTML = ''; $('.dk-after').innerHTML = ''; J.root.innerHTML = ''; full(true); sheet(false); scrollTo(0, 0);
+    if (again) work(); else ask(); return true;
+  };
+  function ask() {
+    stepTo('ask'); const { t, job } = D, p = WHO[t.w], F = [[W('의뢰', 'From'), `${P(p[0])} · ${P(p[1])}`], [W('받는 사람', 'To'), P(job.r)], [W('기한', 'Due'), P(t.d)], ...D.facts, [W('넘길 것', 'Deliver'), P(t.o || job.o)]];
+    $('.dk-pane').innerHTML = `<div class="dk-ask"><div class="l">${scene(D.f)}<div class="ms"></div></div><div class="dk-wo"><header><small>${W('업무 의뢰서', 'Work request')}</small><h2>${esc(D.title)}</h2></header><dl>${F.map((x) => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><button type="button" class="jx-btn pri" data-st>${W('확인. 작업 시작', 'Got it. Start work')}</button><small class="fn">${W('인물, 장비, 수치는 학습용으로 꾸민 것', 'People, tools and numbers are made up for learning')}</small></div></div>`;
+    const box = $('.ms'), L = t.m.map((m) => P(m)); let k = 0;
+    const add = () => { if (!D || D.mode !== 'ask') return; box.querySelectorAll('.ty').forEach((x) => x.remove()); box.insertAdjacentHTML('beforeend', bub({ w: t.w, t: L[k] }, k++ > 0)); if (k < L.length) { box.insertAdjacentHTML('beforeend', `<div class="dk-m ty sm">${av(t.w)}<div><p><i></i><i></i><i></i></p></div></div>`); J.timeout(add, 900); } };
+    if (calm()) while (k < L.length) add0(); else { box.innerHTML = `<div class="dk-m ty">${av(t.w)}<div><p><i></i><i></i><i></i></p></div></div>`; J.timeout(add, 500); }
+    function add0() { box.insertAdjacentHTML('beforeend', bub({ w: t.w, t: L[k] }, k++ > 0)); }
+    $('[data-st]').onclick = () => { L.forEach((x) => D.msgs.push({ w: t.w, t: x })); D.msgs.push({ w: 'me', t: W('확인했습니다. 바로 시작하겠습니다.', 'Got it. Starting now.') }); work(); };
+  }
+  function work() {
+    stepTo('work'); $('.dk-pane').innerHTML = ''; chat(); D.t0 = Date.now(); scrollTo(0, 0); const run = D.run, i = D.i; run();
+    if (!D.job.quiet) (D.job.tips || []).forEach((x, k) => J.timeout(() => { if (D && D.i === i && D.mode === 'work' && !D.msgs.some((m) => m.t === P(x[1]))) say(x[0], P(x[1]), true); }, 45000 + k * 70000));
+  }
+  const sc0 = J.score; J.score = (p, l) => { J._pct = p; return sc0(p, l); };
+  // 점수가 저장되면 작업이 끝난 것이다: 보고로 넘어간다
+  J.deskEnd = (id, before, after) => {
+    if (!D || D.id !== id || D.mode !== 'work') return false;
+    D.ended = Math.round((Date.now() - D.t0) / 1000); D.mode = 'end';
+    J.timeout(() => { if (!D || D.mode !== 'end') return; D.pct = J._pct == null ? 0 : J._pct; D.key = Object.keys(after).find((k) => before[k] !== after[k]); const rq = J.load(id).rq || {}; if (D.t.q && !rq['t' + D.i]) report(); else done(); }, 0);
+    return true;
+  };
+  function report() {
+    stepTo('report'); const { t, job } = D, w = t.qw || job.ld || t.w, q = t.q, op = q.slice(1).map((x, k) => ({ x, k })), r = J.rng(D.i * 7919 + D.id.charCodeAt(0) * 31 + 5); for (let k = op.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [op[k], op[j]] = [op[j], op[k]]; }
+    scrollTo(0, 0); const mine = W(`‘${D.title}’ 건 작업을 마쳤습니다. 결과를 정리해 보고드립니다.`, `Finished “${D.title}”. Here is my report.`);
+    D.msgs.push({ w: 'me', t: mine }, { w, t: P(q[0]) }); chat();
+    $('.dk-pane').innerHTML = `<div class="dk-rp"><header><small>${W('업무 보고', 'Reporting')}</small><h2>${W(`${P(WHO[w][0])}에게 보고`, `Report to ${P(WHO[w][0])}`)}</h2></header><div class="ms">${bub({ w: 'me', t: mine })}${bub({ w, t: P(q[0]) })}</div><div class="op" role="group" aria-label="${W('답 고르기', 'Choose a reply')}"><small>${W('어떻게 답할지 고르기', 'Choose your reply')}</small>${op.map((o) => `<button type="button" data-o="${o.k}">${esc(P(o.x[0]))}</button>`).join('')}</div></div>`;
+    $('.op').onclick = (ev) => {
+      const b = ev.target.closest('[data-o]'); if (!b) return; const k = +b.dataset.o, x = q[k + 1]; D.ans = k;
+      D.msgs.push({ w: 'me', t: P(x[0]) }, { w, t: P(x[1]) }); const rq = Object.assign({}, J.load(D.id).rq), rn = Object.assign({}, J.load(D.id).rn); if (k === 0) rq['t' + D.i] = 1; if (rn['t' + D.i] == null) rn['t' + D.i] = k === 0 ? 1 : 0; J.save(D.id, { rq, rn }); chat();
+      $('.op').remove(); $('.dk-rp .ms').insertAdjacentHTML('beforeend', bub({ w: 'me', t: P(x[0]) }) + bub({ w, t: P(x[1]) }) + (k ? `<div class="dk-bt"><b>${W('더 나은 답', 'A stronger reply')}</b><p>${esc(P(q[1][0]))}</p></div>` : ''));
+      $('.dk-rp').insertAdjacentHTML('beforeend', `<button type="button" class="jx-btn pri" data-dn>${W('결과 확인', 'See the outcome')}</button>`); $('[data-dn]').onclick = done; $('[data-dn]').scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
+    };
+  }
+  const mmss = (s) => J.pad(Math.floor(s / 60)) + ':' + J.pad(s % 60);
+  function done() {
+    stepTo('done'); const { t, job } = D, good = D.pct >= 75, x = P(t.e[good ? 0 : 1]), w = t.ew || t.w, p = WHO[w], w2 = t.qw || job.ld || t.w; D.msgs.push({ w, t: x }); chat(); scrollTo(0, 0);
+    $('.dk-pane').innerHTML = `<div class="dk-ot ${good ? 'ok' : 'ng'}">${av(w)}<div><small>${W('며칠 뒤, ', 'A few days later, ')}${esc(P(p[0]))}</small><p>${esc(x)}</p></div></div>`;
+    const lg = D.log.slice(-16), th = J.c.theory && J.c.theory((J.c.exps().find((q) => q.id === D.id) || {}).main), rows = [[W('의뢰', 'Request'), `<p>${esc(P(t.m[0]))}</p>`],
+      [W('작업 이력', 'Work log'), lg.length ? `<ol>${lg.map((l) => `<li><time>${mmss(l.s)}</time>${esc(l.t)}${l.n > 1 ? ` <em>×${l.n}</em>` : ''}</li>`).join('')}</ol>` : `<p>-</p>`],
+      [W('결과', 'Result'), `<p>${W('평가', 'Grade')} ${J.grade(D.pct)} (${D.pct}) · ${W('작업 시간', 'Time')} ${mmss(D.ended)}</p>`], ...(t.q ? [[W('질의응답', 'Q&A'), `<p><b>${esc(P(t.q[0]))}</b><br>${esc(P(t.q[1][0]))}</p>`]] : []), [W('후속', 'Follow-up'), `<p>${esc(x)}</p>`]];
+    $('.dk-after').innerHTML = `<section class="dk-dc"><header><div><small>${W('업무 보고서', 'Work report')}</small><h3>${esc(D.title)}</h3><p>${W('작성', 'By')} ${esc(P(job.r))} · ${W('보고', 'To')} ${esc(P(WHO[w2][0]))}</p></div><span class="sp ${good ? 'ok' : 'ng'}">${good ? W('승인', 'Approved') : W('보완', 'Revise')}</span></header><dl>${rows.map((r) => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl><div class="kx-row"><button type="button" class="jx-btn" data-dc>${W('보고서 복사', 'Copy report')}</button>${th ? `<button type="button" class="jx-btn" data-th>${W('관련 이론', 'Theory')}: ${esc(J.T(th.title))}</button>` : ''}<button type="button" class="jx-btn" data-hm>${W('업무함으로', 'Back to inbox')}</button></div></section>`;
+    $('[data-hm]').onclick = home; const b = $('[data-dc]'); if (th) $('[data-th]').onclick = () => J.c.openTheory(th.id);
+    b.onclick = () => { const tx = W('업무 보고서', 'Work report') + ' - ' + D.title + '\n\n' + [...D.el.querySelectorAll('.dk-dc dl>div')].map((q) => '[' + q.querySelector('dt').textContent + ']\n' + q.querySelector('dd').innerText.trim()).join('\n\n') + '\n\n' + W('학습용 시뮬레이션 기록', 'Learning simulation record'), f = (ok) => { b.textContent = ok ? W('복사됨', 'Copied') : W('복사 실패', 'Could not copy'); J.timeout(() => { b.textContent = W('보고서 복사', 'Copy report'); }, 1600); }; try { navigator.clipboard.writeText(tx).then(() => f(true), () => f(false)); } catch (er) { f(false); } };
+    J.noteCard(D.id);
+  }
+  J.noteHost = () => (D && D.mode !== 'list' ? $('.dk-after') : null);
+  J.css('jx-desk', `
+.dk{--fa:#6d28d9;--fb:#f3effe;--s1:#eef1f8;--s2:#dfe4ef;--s3:#d3dbea;--s4:#fff;--s5:#b9c4d8;--s6:#56627c;--s7:#f8fafc;--s8:#8fb0dd;--s9:#c9a98a;--pt-acc:var(--fa);--pt-accbg:var(--fb)}
+.dk-field{--fa:#0369a1;--fb:#e6f4fc;--s1:#eaf5fa;--s2:#d7e8f0;--s3:#c4dbe6}.dk-quality{--fa:#047857;--fb:#e5f7ef;--s1:#ecf6f1;--s2:#d9eae1;--s3:#cbe0d6}.dk-design{--fa:#c2410c;--fb:#fdefe6;--s1:#faf3ec;--s2:#eee2d5;--s3:#dbe8f3}
+html.dark .dk{--fa:#a78bfa;--fb:#251f45;--s1:#182036;--s2:#121829;--s3:#25304b;--s4:#33405f;--s5:#4b5a7d;--s6:#0b1120;--s7:#1d2942;--s8:#6f94c9;--s9:#5e4c40}html.dark .dk-field{--fa:#38bdf8;--fb:#0f2c41}html.dark .dk-quality{--fa:#34d399;--fb:#0d3227}html.dark .dk-design{--fa:#fb923c;--fb:#3a2313}
+.dk-av{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;display:block}.dk-av.me{display:grid;place-items:center;background:var(--fa);color:#fff;font-size:.8rem;font-weight:800}html.dark .dk-av.me{color:#0a1020}
+.dk-sc{display:block;width:100%;height:auto}.dk-bl{animation:jxBlink 1.200s infinite}.dk-mv{animation:dkMv 14s ease-in-out infinite alternate}@keyframes dkMv{to{transform:translateX(130px)}}
+.dk-field .dk-mv{animation-duration:20s}.dk-field .dk-mv{--x:420px;animation-name:dkMv2}@keyframes dkMv2{to{transform:translateX(420px)}}
+.dk-bar,.dk-chat{display:none}
+.dk-home{display:grid;gap:1.4rem;align-items:start}@media(min-width:900px){.dk-home{grid-template-columns:20rem minmax(0,1fr);gap:1.8rem}}
+.dk-seat{border:1px solid var(--pt-line);border-radius:1.2rem;overflow:hidden;background:var(--pt-card)}.dk-seat .bd{padding:1rem 1.1rem 1.1rem}.dk-seat small{font-size:.78rem;font-weight:700;color:var(--fa)}.dk-seat h3{font-size:1.2rem;font-weight:800;letter-spacing:-.02em;color:var(--pt-ink)}.dk-seat p{margin-top:.35rem;font-size:.9rem;line-height:1.7;color:var(--pt-sub)}
+.dk-seat summary{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--pt-line);font-size:.9rem;font-weight:800;cursor:pointer;color:var(--pt-ink)}.dk-seat .day{margin:.6rem 0 0;padding:0;list-style:none}.dk-seat .day li{position:relative;display:grid;grid-template-columns:2.8rem 1fr;gap:.9rem;padding:0 0 .75rem;font-size:.86rem;line-height:1.55;color:var(--pt-sub)}.dk-seat .day time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--pt-ink)}.dk-seat .day li::before{content:'';position:absolute;left:3.120rem;top:.45rem;width:.42rem;height:.42rem;border-radius:50%;background:var(--fa)}.dk-seat .day li:not(:last-child)::after{content:'';position:absolute;left:3.300rem;top:1rem;bottom:-.3rem;width:1px;background:var(--pt-line)}.dk-seat .day span{padding-left:.35rem}
+.dk-seat h4{margin-top:.5rem;font-size:.78rem;font-weight:800;color:var(--pt-mute)}.dk-seat .tg{display:flex;flex-wrap:wrap;gap:.3rem;margin:.35rem 0 .5rem;padding:0;list-style:none}.dk-seat .tg li{padding:.22rem .6rem;border-radius:.5rem;background:var(--pt-soft);font-size:.8rem;font-weight:700;color:var(--pt-sub)}
+.dk-ib header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.5rem}.dk-ib h3{font-size:1.1rem;font-weight:800;color:var(--pt-ink)}.dk-ib header span{font-size:.84rem;font-weight:700;color:var(--pt-mute);font-variant-numeric:tabular-nums}
+.dk-r.jx-tile{width:100%;align-items:flex-start;gap:.85rem;padding:1rem .3rem;border:0;border-top:1px solid var(--pt-line);border-radius:0;background:none}.dk-r.jx-tile:hover{transform:none;box-shadow:none;background:var(--pt-soft)}.dk-r .tt{flex:1;min-width:0;display:block}.dk-r small{display:flex;gap:.35rem;font-size:.8rem;color:var(--pt-mute)}.dk-r small{white-space:nowrap}.dk-r small span{min-width:0;overflow:hidden;text-overflow:ellipsis}.dk-r small b{color:var(--pt-sub);font-weight:800}.dk-r time{margin-left:auto;white-space:nowrap;font-weight:700}.dk-r strong{display:block;margin-top:.1rem;font-size:1.02rem;font-weight:800;line-height:1.4;color:var(--pt-ink)}.dk-r.done strong{color:var(--pt-sub)}.dk-r .pv{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.15rem;font-size:.88rem;line-height:1.6;color:var(--pt-sub)}.dk-r em{display:block;margin-top:.35rem;font-style:normal;font-size:.76rem;font-weight:700;color:var(--pt-mute)}
+.dk-r .gr,.dk-r .nw{flex:none;align-self:center;font-style:normal;font-weight:800}.dk-r .nw{font-size:.76rem;padding:.25rem .55rem;border-radius:.5rem;background:var(--fb);color:var(--fa)}.dk-r .gr{width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font-size:.9rem;color:#fff;background:#94a3b8}.dk-r .gr.gS{background:#d97706}.dk-r .gr.gA{background:#059669}.dk-r .gr.gB{background:#2563eb}
+body.jx-full{background:#eef2f7}html.dark body.jx-full{background:#0a101f}body.jx-full>header,body.jx-full footer,body.jx-full #mTabs,body.jx-full #view-jx-run>.back-link,body.jx-full #jxGuideBtn{display:none!important}body.jx-full{padding-bottom:0!important}body.jx-full main{max-width:none;padding:0}body.jx-full #view-jx-run{max-width:none;animation:none;transform:none}
+body.jx-full .dk-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.9rem;height:3.4rem;padding:0 1rem;padding-top:env(safe-area-inset-top);box-sizing:content-box;background:var(--pt-card);border-bottom:1px solid var(--pt-line)}
+.dk-x{display:inline-flex;align-items:center;gap:.45rem;flex:none;min-height:2.6rem;padding:0 .3rem;border:0;background:none;font:inherit;font-size:.88rem;font-weight:800;color:var(--pt-sub);cursor:pointer}.dk-x i{width:.55rem;height:.55rem;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+.dk-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.98rem;font-weight:800;color:var(--pt-ink)}
+.dk-st{display:flex;gap:1.2rem;margin:0;padding:0;list-style:none;font-size:.82rem;font-weight:700;color:var(--pt-mute)}.dk-st li{display:flex;align-items:center;gap:.4rem}.dk-st i{width:.6rem;height:.6rem;border-radius:50%;border:2px solid var(--pt-mute);opacity:.6}.dk-st .ok i,.dk-st .on i{background:var(--fa);border-color:var(--fa);opacity:1}.dk-st .on{color:var(--pt-ink);font-weight:800}
+.dk-mb{position:relative;display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border:0;border-radius:.8rem;background:var(--pt-soft);color:var(--pt-sub);cursor:pointer}.dk-mb u{position:absolute;top:-.2rem;right:-.2rem;min-width:1.15rem;height:1.15rem;padding:0 .25rem;border-radius:.6rem;background:#dc2626;color:#fff;font-size:.7rem;font-weight:800;line-height:1.15rem;text-align:center;text-decoration:none}.dk-mb u[hidden]{display:none}
+body.jx-full .dk-body{display:block}body.jx-full .dk-main{min-width:0;padding:1rem;width:100%;max-width:84rem;margin:0 auto;box-sizing:border-box}
+body.jx-full .dk-in .jx-hd{display:none}body.jx-full .dk .jx-stage{scroll-margin-top:4.2rem}.dk[data-m=ask] .dk-in,.dk[data-m=report] .dk-in,.dk[data-m=list] .dk-pane{display:none}
+.dk-m{display:flex;gap:.6rem;align-items:flex-start;margin-top:.8rem;animation:jxIn .22s ease-out}.dk-m small{display:block;margin-bottom:.2rem;font-size:.76rem;color:var(--pt-mute)}.dk-m small b{color:var(--pt-sub)}.dk-m p{display:inline-block;margin:0;padding:.65rem .85rem;border-radius:.3rem 1rem 1rem 1rem;background:var(--pt-card);border:1px solid var(--pt-line);font-size:.94rem;line-height:1.65;color:var(--pt-ink)}.dk-m.me{flex-direction:row-reverse}.dk-m.me>div{text-align:right}.dk-m.me p{text-align:left;border-radius:1rem .3rem 1rem 1rem;background:var(--fb);border-color:transparent}.dk-m>div{min-width:0;max-width:34rem}
+.dk-m.ty p{display:inline-flex;gap:.25rem;padding:.85rem}.dk-m.ty i{width:.4rem;height:.4rem;border-radius:50%;background:var(--pt-mute);animation:jxBlink 1s infinite}.dk-m.ty i+i{animation-delay:.2s}.dk-m.ty i+i+i{animation-delay:.4s}
+.dk-ask{display:grid;gap:1.2rem;max-width:66rem;margin:0 auto}@media(min-width:860px){.dk-ask{grid-template-columns:minmax(0,1fr) 22rem;gap:1.6rem;padding-top:1.4rem}}.dk-ask .l>.dk-sc{border-radius:1.2rem}.dk-ask .ms{min-height:9rem;padding-top:.3rem}
+.dk-wo{align-self:start;padding:1.2rem;border-radius:1.2rem;background:var(--pt-card);border:1px solid var(--pt-line);border-top:.35rem solid var(--fa)}.dk-wo header small,.dk-rp header small,.dk-dc header small{font-size:.8rem;font-weight:800;color:var(--fa)}.dk-wo h2,.dk-rp h2{margin:.1rem 0 .7rem;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--pt-ink)}.dk-wo dl{margin:0 0 1rem}.dk-wo dl div{display:grid;grid-template-columns:5.2rem 1fr;gap:.6rem;padding:.5rem 0;border-top:1px solid var(--pt-line);font-size:.9rem;line-height:1.5}.dk-wo dt{font-weight:700;color:var(--pt-mute)}.dk-wo dd{margin:0;font-weight:700;color:var(--pt-ink)}.dk-wo .jx-btn,.dk-rp>.jx-btn{width:100%;min-height:3rem;font-size:.95rem}.dk-wo .fn{display:block;margin-top:.6rem;font-size:.76rem;color:var(--pt-mute)}
+.dk-rp{max-width:44rem;margin:0 auto;padding:1rem 0}.dk-rp .op{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--pt-line)}.dk-rp .op>small{font-size:.82rem;font-weight:700;color:var(--pt-mute)}.dk-rp .op button{display:block;width:100%;margin-top:.55rem;padding:.9rem 1rem;border-radius:1rem;border:1.500px solid var(--pt-line);background:var(--pt-card);text-align:left;font:inherit;font-size:.95rem;font-weight:700;line-height:1.55;color:var(--pt-ink);cursor:pointer}.dk-rp .op button:hover{border-color:var(--fa)}.dk-rp>.jx-btn{margin-top:1.4rem}.dk-bt{margin:1rem 0 0;padding:.8rem 1rem;border-radius:1rem;background:var(--fb);font-size:.92rem;line-height:1.65;color:var(--pt-ink)}.dk-bt b{font-size:.8rem;color:var(--fa)}
+.dk-ot{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:1rem;padding:1.1rem 1.2rem;border-radius:1.2rem;background:var(--jx-okbg);color:var(--pt-ink)}.dk-ot.ng{background:var(--jx-wnbg)}.dk-ot small{font-size:.8rem;font-weight:800;color:var(--jx-okfg)}.dk-ot.ng small{color:var(--jx-wnfg)}.dk-ot p{margin-top:.15rem;font-size:1.02rem;font-weight:700;line-height:1.6}
+.dk-dc{margin-top:1.2rem;padding:1.3rem 1.2rem;border-radius:.4rem;background:var(--pt-card);border:1px solid var(--pt-line);box-shadow:0 10px 30px -22px rgba(15,23,42,.5)}.dk-dc header{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.9rem;border-bottom:2px solid var(--pt-ink)}.dk-dc h3{font-size:1.2rem;font-weight:800;color:var(--pt-ink)}.dk-dc header p{font-size:.84rem;color:var(--pt-mute)}.dk-dc .sp{flex:none;align-self:center;padding:.35rem .7rem;border:2.500px solid #059669;border-radius:.4rem;color:#059669;font-weight:900;font-size:1rem;transform:rotate(-7deg)}.dk-dc .sp.ng{color:#d97706;border-color:#d97706}
+.dk-dc dl{margin:0}.dk-dc dl>div{display:grid;grid-template-columns:5.5rem 1fr;gap:.8rem;padding:.75rem 0;border-bottom:1px solid var(--pt-line);font-size:.92rem;line-height:1.65}.dk-dc dt{font-weight:800;color:var(--pt-ink)}.dk-dc dd{margin:0;color:var(--pt-sub)}.dk-dc ol{margin:0;padding:0;list-style:none;columns:2 14rem;column-gap:1.5rem}.dk-dc li{break-inside:avoid;padding-left:3.4rem;text-indent:-3.4rem}.dk-dc time{display:inline-block;width:3.4rem;text-indent:0;font-variant-numeric:tabular-nums;color:var(--pt-mute)}.dk-dc em{font-style:normal;font-weight:800;color:var(--fa)}@media(max-width:560px){.dk-dc dl>div{grid-template-columns:1fr;gap:.1rem}}
+.dk-toast{position:fixed;left:.7rem;right:.7rem;top:calc(3.900rem + env(safe-area-inset-top));z-index:30;display:flex;gap:.7rem;align-items:center;padding:.7rem .9rem;border:1px solid var(--pt-line);border-radius:1.1rem;background:var(--pt-card);box-shadow:0 14px 34px -14px rgba(15,23,42,.45);text-align:left;font:inherit;color:var(--pt-ink);cursor:pointer;animation:jxIn .25s ease-out}.dk-toast span{font-size:.88rem;line-height:1.5}.dk-toast b{display:block;font-size:.78rem;color:var(--pt-mute)}
+.dk.sh .dk-chat{position:fixed;inset:auto 0 0 0;z-index:40;display:flex;flex-direction:column;max-height:72vh;border-radius:1.3rem 1.3rem 0 0;background:var(--pt-soft);box-shadow:0 -20px 50px -20px rgba(15,23,42,.5);animation:jxIn .2s ease-out}.dk-chat header{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem .5rem;font-size:.95rem;color:var(--pt-ink)}.dk-th{overflow:auto;padding:0 1rem 1.2rem;overscroll-behavior:contain}
+@media(min-width:1200px){body.jx-full .dk[data-m=work] .dk-body,body.jx-full .dk[data-m=done] .dk-body{display:grid;grid-template-columns:minmax(0,1fr) 20rem}body.jx-full .dk[data-m=work] .dk-chat,body.jx-full .dk[data-m=done] .dk-chat{position:sticky;inset:auto;top:3.4rem;height:calc(100vh - 3.4rem);max-height:none;display:flex;flex-direction:column;border-left:1px solid var(--pt-line);border-radius:0;background:var(--pt-soft);box-shadow:none}.dk-chat [data-cl],.dk-mb{display:none}.dk-chat .dk-av{width:2rem;height:2rem}.dk-chat .dk-m p{font-size:.88rem;padding:.55rem .75rem}}
+@media(max-width:760px){.dk-st{gap:.3rem;font-size:0}.dk-st li{gap:0}.dk-bar{gap:.6rem!important}.dk-x span{display:none}.dk-x{width:2.4rem;justify-content:center}body.jx-full .dk-main{padding:.8rem .8rem 3rem}.dk-ask .l>.dk-sc{border-radius:1rem}.dk-ask{gap:1rem}.dk-m p{font-size:.95rem}}
+.dk-m.sm{margin-top:.35rem}.dk-m.sm>.dk-av{visibility:hidden;height:0}
+.dk-th .dk-m{animation:none}
 `);
 })();
 /* ===== 현장 직무 체험 1: 알람 대응 콘솔 ===== */
@@ -298,6 +496,7 @@ JX.reg('alarm', (root) => {
     root.querySelectorAll('.jx-tile').forEach((b) => b.addEventListener('click', () => brief(+b.dataset.i)));
   }
   function brief(i) {
+    if (J.task && J.task(i, () => play(i))) return;
     const s = SC[i];
     root.innerHTML = J.head('현장 직무', '알람 대응 콘솔', `<button class="jx-btn sm" id="alMenu">${e('상황 목록')}</button>`) +
       `<div class="jx-stage"><div class="al-brief"><span class="al-chip ${s.lv === 'emo' ? 'DOWN' : s.lv === 'alm' ? 'HOLD' : 'IDLE'}">${e(s.k)}</span><h3>${e(s.t)}</h3><p>${e(s.brief)}</p><p class="jx-mono" style="font-size:.78rem;color:var(--jx-mu)">${esc(s.tool)} · ${esc(s.clk)}</p><button class="jx-btn pri" id="alGo">${e('콘솔 앞에 앉기')}</button></div></div>`;
@@ -407,6 +606,7 @@ JX.reg('alarm', (root) => {
   }
   function act(a) {
     const s = A.sc.steps[A.i]; if (!s || A.lock) return;
+    J.wlog(T(ACT.find((q) => q[0] === a)[1]));
     A.recs.push([A.i, a]);
     if (s.ok.includes(a)) {
       A.hit = a; A.said = '';
@@ -422,6 +622,7 @@ JX.reg('alarm', (root) => {
   function sendForm() {
     const s = A.sc.steps[A.i], f = s.form; let wrong = 0, miss = 0;
     f.it.forEach((it, k) => { const on = A.form.sel.has(k); if (on && !it[1]) wrong++; if (!on && it[1]) miss++; });
+    J.wlog(T(f.b || '이대로 전하기') + ': ' + f.it.filter((x, k) => A.form.sel.has(k)).map((x) => T(x[0])).join(' · '));
     A.formErr = wrong * 2 + miss * 2; A.form.res = true;
     const okc = f.it.filter((x) => x[1]).length, got = okc - miss;
     const note = wrong || miss ? `${e('맞게 고른 것')} ${okc - miss} / ${okc}${wrong ? ' · ' + e('빼야 할 것을 골랐어요') : ''}` : e('빠짐없이 사실만 골랐어요.');
@@ -538,7 +739,8 @@ JX.reg('wave', (root) => {
     root.innerHTML = h;
     root.querySelectorAll('.jx-tile').forEach((b) => b.addEventListener('click', () => play(+b.dataset.i)));
   }
-  function play(i) {
+  function play(i, go) {
+    if (!go && J.task && J.task(i, () => play(i, 1))) return;
     const c = CASES[i];
     W = { i, c, st: 0, A: null, B: null, cur: null, pts: 0, hints: 0, hintOn: false, done: [], rev: false, sel: null, fb: null, link: null };
     root.innerHTML = J.head('설계 직무', c.t, `<button class="jx-btn sm" id="wvMenu">${e('사례 목록')}</button>`) + `<div class="jx-two"><div><div class="jx-stage" id="wvStage"></div><div class="wv-cd" id="wvCode"></div></div><div class="jx-card" id="wvSide"></div></div>`;
@@ -635,11 +837,12 @@ JX.reg('wave', (root) => {
     const el = document.getElementById('wvSide'); el.innerHTML = h;
     const q = (id) => document.getElementById(id);
     if (q('wvGo')) q('wvGo').onclick = submit1; if (q('wvHint')) q('wvHint').onclick = () => { W.hintOn = true; W.hints++; side(); };
-    el.querySelectorAll('.wv-o').forEach((b) => b.addEventListener('click', () => { const k = +b.dataset.k, qq = W.st === 1 ? c.cause : c.fix; W.sel = k; if (k === qq.a) W.pts += W.st === 1 ? 4 : 2; side(); }));
+    el.querySelectorAll('.wv-o').forEach((b) => b.addEventListener('click', () => { const k = +b.dataset.k, qq = W.st === 1 ? c.cause : c.fix; W.sel = k; J.wlog((W.st === 1 ? J.W('원인: ', 'Cause: ') : J.W('수정안: ', 'Fix: ')) + T(qq.o[k])); if (k === qq.a) W.pts += W.st === 1 ? 4 : 2; side(); }));
     if (q('wvNext')) q('wvNext').onclick = () => { W.st++; W.sel = null; W.fb0 = ''; if (W.st === 2) W.fb0 = ''; code(); side(); };
     if (q('wvAgain')) q('wvAgain').onclick = () => play(W.i); if (q('wvNx')) q('wvNx').onclick = () => play(W.i + 1);
   }
   function submit1() {
+    J.wlog(J.W(`원인 사이클 지목: ${W.A}`, `Cause marked at cycle ${W.A}`));
     const c = W.c, d = Math.abs(W.A - c.bug); let p = d === 0 ? 4 : d === 1 ? 2 : 0; p = Math.max(0, p - (W.hintOn ? 1 : 0)); W.pts += p;
     W.rev = true; W.st = 1; W.sel = null;
     W.fb0 = (d === 0 ? '<b>' + e('정확해요.') + '</b> ' : d === 1 ? '<b>' + e('거의 맞아요.') + '</b> ' + e('원인이 시작된 곳은 사이클') + ' ' + c.bug + e('이에요.') + ' ' : '<b>' + e('아쉬워요.') + '</b> ' + e('원인이 시작된 곳은 사이클') + ' ' + c.bug + e('이에요.') + ' ') + e(c.why1);
@@ -670,7 +873,7 @@ JX.reg('rep', (root) => {
   const ex = J.c.exps(), by = {}, COL = { process: '#a78bfa', field: '#38bdf8', quality: '#34d399', design: '#fb923c' };
   ex.forEach((x) => { const v = Object.values(J.load(x.id).sc || {}); x.v = v; x.done = v.length; x.sum = v.reduce((a, b) => a + b, 0); by[x.id] = x; });
   const cov = (L) => { const n = L.reduce((a, x) => a + x.n, 0); return n ? Math.round(L.reduce((a, x) => a + Math.min(x.sum, x.n * 100), 0) / n) : 0; };
-  const tot = ex.reduce((a, x) => a + x.n, 0), done = ex.reduce((a, x) => a + Math.min(x.done, x.n), 0), cs = CP.map((c) => ({ n: c[0], d: c[1], L: c[2].map((k) => by[k]).filter(Boolean) })).map((c) => Object.assign(c, { s: cov(c.L), t: c.L.some((x) => x.done), av: (() => { const v = c.L.flatMap((x) => x.v); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; })() }));
+  const rn = ex.flatMap((x) => Object.values(J.load(x.id).rn || {})), rk = rn.filter(Boolean).length, tot = ex.reduce((a, x) => a + x.n, 0), done = ex.reduce((a, x) => a + Math.min(x.done, x.n), 0), cs = CP.map((c) => ({ n: c[0], d: c[1], L: c[2].map((k) => by[k]).filter(Boolean) })).map((c) => Object.assign(c, { s: cov(c.L), t: c.L.some((x) => x.done), av: (() => { const v = c.L.flatMap((x) => x.v); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; })() }));
   const pt = (k, r) => { const a = -Math.PI / 2 + k * Math.PI / 3; return [Math.cos(a) * r, Math.sin(a) * r]; };
   const hex = (f) => cs.map((c, k) => pt(k, f(c)).map((v) => v.toFixed(1)).join(',')).join(' ');
   const radar = `<svg viewBox="-150 -125 300 250" role="img" aria-label="${cs.map((c) => c.n + ' ' + c.s).join(', ')}">${[25, 50, 75, 100].map((r) => `<polygon points="${hex(() => r * .85)}" fill="none" stroke="var(--pt-line)" stroke-width="1.2"/>`).join('')}<polygon points="${hex((c) => Math.max(3, c.s * .85))}" fill="var(--pt-acc)" fill-opacity=".22" stroke="var(--pt-acc)" stroke-width="2.4" stroke-linejoin="round"/>${cs.map((c, k) => { const [x, y] = pt(k, 101); return `<text x="${x.toFixed(0)}" y="${(y + (y < -50 ? -2 : y > 50 ? 11 : 4)).toFixed(0)}" text-anchor="${Math.abs(x) < 10 ? 'middle' : x > 0 ? 'start' : 'end'}" font-size="12" font-weight="800" fill="var(--pt-sub)" ${Math.abs(x) > 10 ? `transform="translate(${x > 0 ? -12 : 12} 0)"` : ''}>${c.n}</text>`; }).join('')}</svg>`;
@@ -679,7 +882,7 @@ JX.reg('rep', (root) => {
   const best = cs.filter((c) => c.av != null).sort((a, b) => b.av - a.av)[0];
   const secs = Object.keys(J.c.secs).map((k) => { const L = ex.filter((x) => x.view === k); return { k, t: P(...J.c.secs[k].t), L, s: cov(L) }; });
   root.innerHTML = J.head(W('직무 체험', 'Job practice'), W('내 직무 역량 리포트', 'My job skills report'), done ? `<button class="jx-btn sm" data-cp>${W('요약 복사', 'Copy summary')}</button>` : '') +
-    `<div class="rp-top">${J.c.wafer().svg}<div><h3>${done ? W(`과제 ${tot}개 중 ${done}개 완료`, `${done} of ${tot} tasks done`) : W('아직 완료한 과제 없음', 'No tasks finished yet')}</h3><p>${done ? (best ? W(`지금까지 평균이 가장 높은 역량은 ${best.n}(${best.av}점)`, `Highest average so far: ${best.n} (${best.av})`) : '') : W('과제 하나를 마치면 칩 하나가 켜지고 역량 점수가 쌓인다.', 'Each finished task lights a chip and builds your skill scores.')}</p><div class="rp-jb">${secs.map((s) => `<div><span>${esc(s.t)}</span><i><s style="width:${s.s}%;background:${COL[s.k]}"></s></i><em>${s.s}%</em></div>`).join('')}</div></div></div>
+    `<div class="rp-top">${J.c.wafer().svg}<div><h3>${done ? W(`과제 ${tot}개 중 ${done}개 완료`, `${done} of ${tot} tasks done`) : W('아직 완료한 과제 없음', 'No tasks finished yet')}</h3><p>${done ? (best ? W(`지금까지 평균이 가장 높은 역량은 ${best.n}(${best.av}점)`, `Highest average so far: ${best.n} (${best.av})`) + (rn.length ? '<br>' + W(`보고 자리에서 받은 질문 ${rn.length}개 중 ${rk}개에 첫 답으로 근거를 제시`, `Backed up ${rk} of ${rn.length} questions on the first reply when reporting`) : '') : '') : W('과제 하나를 마치면 칩 하나가 켜지고 역량 점수가 쌓인다.', 'Each finished task lights a chip and builds your skill scores.')}</p><div class="rp-jb">${secs.map((s) => `<div><span>${esc(s.t)}</span><i><s style="width:${s.s}%;background:${COL[s.k]}"></s></i><em>${s.s}%</em></div>`).join('')}</div></div></div>
     <div class="rp-g"><div><h3>${W('역량 지도', 'Skill map')}</h3>${radar}</div><div>${cs.map((c) => `<div class="rp-c"><b>${c.n}<em>${c.s}</em></b><p>${c.d}</p></div>`).join('')}</div></div>
     ${nx ? `<div class="rp-n"><b>${W('다음에 할 체험', 'Do next')}: ${esc(T(nx[1].t))}</b><p>${W(`${nx[0].n} 점수를 올리는 체험. 과제 ${nx[1].n}개 중 ${nx[1].done}개 완료`, `Builds ${nx[0].n.toLowerCase()}. ${nx[1].done} of ${nx[1].n} tasks done`)}</p><button class="jx-btn pri" data-o="${nx[1].id}">${W('바로 시작', 'Start')}</button></div>` : ''}
     <div class="rp-l"><h3>${W('체험별 기록', 'Records')}</h3>${ex.map((x) => `<button type="button" class="r" data-o="${x.id}"><span><b>${esc(T(x.t))}</b><small>${esc(P(...J.c.secs[x.view].t))}</small></span>${x.done ? `<em>${Math.round(x.sum / x.done)}${W('점', '')} · ${Math.min(x.done, x.n)}/${x.n}</em>` : `<em class="z">${W('기록 없음', 'No record')}</em>`}</button>`).join('')}</div>
@@ -719,3 +922,87 @@ JX.notes.wave = {
   w: [[['핸드셰이크', 'Handshake'], ['보냄과 받음을 신호로 확인하는 방식', 'Confirms send and receive with signals']], [['준안정', 'Metastability'], ['플립플롭 출력이 한동안 0과 1로 정해지지 않는 상태', 'A flip-flop output that has not settled']], [['어서션', 'Assertion'], ['지켜야 할 규칙을 코드로 적어 자동 검사하는 문장', 'A rule checked automatically in simulation']]],
   x: ['결과가 틀린 곳의 코드만 고친다는 답. 원인은 더 앞선 사이클에 있는 경우가 많다', 'Patching the code where the output is wrong. The cause is often cycles earlier'],
 };
+/* 무료 체험의 업무 의뢰·되묻기·뒷이야기 */
+JX.jobs && JX.jobs('alarm', {
+  r: '설비 오퍼레이터|Equipment operator', tm: '생산 현장, 식각·증착 구역|Production floor, etch and deposition bay', ld: 'oh', quiet: 1,
+  p: '장비 여러 대를 맡아 로트를 흘리고, 알람이 뜨면 가장 먼저 움직이는 사람|Runs lots on several tools and is the first to act when an alarm goes off',
+  day: [['06:50', '교대 회의. 밤새 멈춘 장비와 홀드 로트 확인|Shift meeting: tools down and lots on hold overnight'], ['07:20', '시작 점검. 압력, 가스, 누설 값을 기준과 비교|Start-up checks against limits'], ['09:00', '로트 투입과 회수, 알람 대응|Load and unload lots, respond to alarms'], ['11:30', '일상 점검과 소모품 확인|Routine inspection and consumables'], ['14:30', '일지 정리 후 다음 교대에 인계|Write the log, hand over']],
+  sys: ['장비 화면|Tool screen', 'MES 단말|MES terminal', '알람 목록|Alarm list', '비상 정지·대피 설비|Emergency stop and exits'], w: ['설비 엔지니어|Equipment engineers', '안전 담당|Safety', '생산관리|Production control'],
+  o: '현장 조치와 상황 보고|On-site action and a status report',
+}, [
+  ['oh', '지금|Now', '가스 캐비닛 쪽에서 경보음이 들린다는 연락이 왔어요. 가까이 있는 사람이 맡아 주세요.|I just heard the gas cabinet alarm is sounding. You are closest, please take it.', '화면은 바로 띄워 드릴게요. 순서를 잘 생각하고 움직이세요.|I will bring the screen up for you. Think about the order before you move.',
+    '농도가 내려가면 바로 들어가서 장비를 봐도 됩니까?|Once the reading drops, can we go straight back in to check the tool?',
+    '아닙니다. 안전 담당이 출입을 허가할 때까지 구역을 막아 두겠습니다.|No. I will keep the area closed until safety clears entry.', '맞아요. 농도가 내려가도 어디서 샜는지는 아직 모릅니다. 출입은 안전 담당이 풉니다.|Right. A falling reading does not tell us where it leaked. Safety reopens the area.',
+    '농도가 기준 아래면 들어가서 새는 곳을 찾아보겠습니다.|If it is under the limit, I will go in and look for the leak.', '한 번 떨어진 값이 다시 오를 수 있어요. 누설 확인은 보호구를 갖춘 담당 인원의 일입니다.|It can climb again. Finding the leak is for trained staff with protective gear.',
+    '창문으로 보고 괜찮아 보이면 한 명만 들어가겠습니다.|If it looks fine through the window, one person will go in.', '가스는 눈으로 판단할 수 없습니다. 혼자 들어가는 것이 가장 위험해요.|You cannot judge gas by eye, and going in alone is the worst option.',
+    '피팅 한 곳이 느슨했던 것으로 확인됐어요. 다친 사람은 없고, 대피 시각과 인원 기록 덕분에 조사가 하루 만에 끝났습니다.|A loose fitting was the cause. Nobody was hurt, and your evacuation time and headcount let the review finish in a day.', '다친 사람은 없었지만 대피가 늦었다는 지적이 나왔어요. 다음 주에 대피 훈련을 다시 합니다.|Nobody was hurt, but the evacuation was judged slow. We are repeating the drill next week.'],
+  ['oh', '지금|Now', 'ETCH-03이 식각하다 섰어요. 웨이퍼 한 장이 챔버 안에 남아 있습니다.|ETCH-03 stopped mid-etch with one wafer still in the chamber.', '담당 엔지니어는 10분쯤 걸린대요. 그동안 현장에서 할 일을 해 주세요.|The engineer is about ten minutes away. Do what the floor should do until then.',
+    '챔버 안 웨이퍼는 어떻게 했습니까?|What did you do with the wafer inside?',
+    '그대로 두고 슬롯 번호와 멈춘 단계를 적어 전달했습니다.|I left it there and passed on the slot number and the step where it stopped.', '좋아요. 몇 초 식각하고 멈췄는지 알아야 살릴지 정할 수 있습니다.|Good. We need to know how long it was etched before deciding whether it can be saved.',
+    '빼서 카세트에 돌려놓았습니다.|I took it out and put it back in the cassette.', '멈춘 상태에서 꺼내면 원인을 볼 단서가 없어지고, 다른 웨이퍼와 섞일 수 있어요.|Removing it destroys evidence and it may get mixed with good wafers.',
+    '남은 시간만큼 더 식각해서 마무리했습니다.|I etched it for the remaining time to finish it.', '멈춘 원인을 모른 채 다시 켠 셈이에요. 이어서 식각할지는 엔지니어가 정합니다.|That restarts the tool without knowing the cause. Resuming is the engineer’s call.',
+    '적어 준 알람 번호와 단계로 전원 쪽 원인을 바로 찾았어요. 12번 웨이퍼도 승인을 받아 추가 식각으로 살렸습니다.|Your alarm code and step pointed straight to the power side. Wafer 12 was saved with an approved extra etch.', '알람 기록이 비어 있어 원인을 찾는 데 반나절이 더 걸렸어요. 12번 웨이퍼는 폐기했습니다.|With gaps in the alarm record, the cause took another half day. Wafer 12 was scrapped.'],
+  ['gil', '새벽 3시 30분까지|By 03:30', '알람이 다섯 개나 떴어요. 저 혼자라 뭐부터 봐야 할지 모르겠습니다.|Five alarms at once. I am alone and not sure where to look first.', '장비는 이미 멈췄어요. 도와주세요.|The tool has already stopped. Please help.',
+    '알람이 다섯 개인데 왜 하나만 보고했습니까?|There were five alarms. Why did you report only one?',
+    '가장 먼저 뜬 알람이 시작이고, 나머지는 그 때문에 따라 뜬 것으로 봤습니다. 목록 전체도 함께 넘겼습니다.|The earliest one started it and the rest followed. I attached the full list as well.', '좋습니다. 시작점을 짚고 근거도 같이 넘겼네요.|Good. You named the starting point and passed on the evidence.',
+    '마지막 알람이 가장 최근이라 그것만 보고했습니다.|I reported the last one because it was the most recent.', '마지막 알람은 대개 결과예요. 시각이 가장 이른 것부터 봅니다.|The last alarm is usually a consequence. Start with the earliest.',
+    '빨간색 알람이 하나라서 그것만 보고했습니다.|Only one was red, so I reported that.', '색은 심각한 정도이지 순서가 아닙니다. 원인은 노란 경고에서 시작되기도 해요.|Colour shows severity, not order. Causes often begin as a yellow warning.',
+    '첫 알람이 가리킨 냉각수 쪽을 바로 봐서 아침 전에 장비가 돌아왔어요. 다음엔 저도 순서대로 읽을게요.|They went straight to the coolant side named by the first alarm, and the tool was back before morning. I will read them in order next time.', '마지막 알람부터 고치느라 같은 알람이 두 번 더 떴어요. 장비는 점심때야 돌아왔습니다.|They fixed the last alarm first and it came back twice. The tool only returned at noon.', { qw: 'seo' }],
+  ['min', '오늘 18시 출하|Ships at 18:00 today', 'PVD-01에 물린 로트가 오늘 나가야 하는 물량이에요. 장비가 멈췄다고 들었습니다.|The lot on PVD-01 has to ship today, and I hear the tool stopped.', '방법이 없을까요? 문 센서만 문제라던데요.|Is there any way? Someone said it is only the door sensor.',
+    '우회했으면 30분이면 끝났을 텐데, 왜 안 했다고 보고하면 됩니까?|A bypass would have taken 30 minutes. How do we explain not doing it?',
+    '도어 인터락은 사람과 진공을 지키는 장치라 승인 없이 풀 수 없고, 납기 영향은 바로 알렸다고 보고하면 됩니다.|The door interlock protects people and vacuum, so it cannot be bypassed without approval, and we flagged the schedule impact at once.', '그렇게 올리겠습니다. 납기는 제가 조정해 볼게요.|I will report it that way and work on the schedule.',
+    '우회 방법을 몰라서 못 했다고 해 주세요.|Say I did not know how to bypass it.', '알면 했다는 뜻이 됩니다. 하면 안 되는 일이라서 안 한 거예요.|That implies you would have. You did not do it because it must not be done.',
+    '다음에는 급하면 우회하겠다고 해 주세요.|Tell them I will bypass it next time if it is urgent.', '급하다는 이유가 붙을수록 사고가 납니다. 승인 절차가 있는 이유예요.|Urgency is exactly when accidents happen. That is why approval exists.',
+    '센서 정렬이 틀어져 있었어요. 두 시간 만에 정상으로 돌아왔고, 고객에게는 출하를 하루 늦춰 양해를 받았습니다.|The sensor was misaligned. It was back in two hours, and the customer accepted a one-day delay.', '결국 출하는 하루 밀렸어요. 멈춘 사실을 늦게 들어서 고객에게 먼저 알리지 못한 것이 아쉽습니다.|We shipped a day late. I heard about the stop too late to warn the customer first.', { qw: 'min' }],
+  ['seo', '오전 9시 투입 전|Before the 09:00 load', '부품 교체는 밤새 끝났고 알람도 지웠습니다. 돌리시면 됩니다.|The part was replaced overnight and the alarm is cleared. Go ahead and run it.', '첫 로트가 L-2210이죠? 저는 다른 장비로 이동합니다.|L-2210 is first, right? I am heading to another tool.',
+    '엔지니어가 돌리라고 했는데 왜 바로 투입하지 않았습니까?|The engineer said to run it. Why not load right away?',
+    '교체 내용, 시험 결과, 홀드 해제 승인을 눈으로 확인한 뒤에 투입했습니다.|I confirmed the repair, the test result and the release approval myself before loading.', '그게 맞아요. 말로 받은 것과 기록으로 확인한 것은 다릅니다.|Exactly. Being told and seeing the record are different things.',
+    '알람이 꺼져 있어서 괜찮다고 봤습니다.|The alarm was off, so I took it as fine.', '알람은 누가 지워도 꺼집니다. 고쳐졌다는 증거는 시험 결과예요.|Anyone can clear an alarm. The test result is the proof it is fixed.',
+    '제가 시험 웨이퍼를 임의로 더 돌려 봤습니다.|I ran a few extra test wafers on my own.', '확인하려는 마음은 좋지만 정해지지 않은 웨이퍼를 돌리면 기록이 꼬여요. 이미 나온 결과부터 봅니다.|Good instinct, but unplanned wafers muddle the record. Read the existing results first.',
+    '첫 로트에서 같은 알람 조짐을 바로 잡아 줘서 웨이퍼 세 장에서 막았어요. 커넥터까지 바꾸고 끝냈습니다.|You caught the alarm returning on the first lot, so it stopped at three wafers. I replaced the connector too.', '첫 로트를 지켜보는 사람이 없어 알람이 다시 난 것을 늦게 알았어요. 한 로트를 전부 다시 확인했습니다.|Nobody was watching the first lot, so the repeat alarm was noticed late and the whole lot had to be rechecked.', { qw: 'oh' }],
+]);
+JX.jobs && JX.jobs('wave', {
+  r: '설계 검증 엔지니어|Design verification engineer', tm: 'SoC 설계, 블록 검증|SoC design, block verification', ld: 'bae',
+  p: '회로가 스펙대로 움직이는지 시뮬레이션으로 확인하고, 틀린 곳을 설계자에게 근거와 함께 돌려주는 사람|Checks in simulation that a block behaves to spec and returns failures to designers with evidence',
+  day: [['09:30', '밤새 돌린 회귀 시험에서 실패한 항목 확인|Review failures from the overnight regression'], ['10:30', '파형을 열어 원인 사이클 추적|Open waveforms, trace the failing cycle'], ['14:00', '설계자와 원인과 수정안 논의|Discuss cause and fix with the designer'], ['16:00', '고친 코드로 다시 시뮬레이션|Re-simulate the fix'], ['18:00', '같은 버그를 잡을 시험 추가 후 회귀 실행|Add a test for the bug, launch regression']],
+  sys: ['파형 뷰어|Waveform viewer', 'RTL 코드|RTL source', '테스트벤치 로그|Testbench log', '버그 추적 시스템|Bug tracker'], w: ['RTL 설계|RTL design', '아키텍처|Architecture', '물리 설계|Physical design'],
+  o: '버그 보고서(원인 사이클, 이유, 수정안)|Bug report: cycle, cause, fix',
+  tips: [['noh', '빨간 선은 틀린 게 드러난 자리예요. 원인은 보통 그보다 앞에 있습니다.|The red line is where it showed up. The cause is usually earlier.'], ['noh', '신호 이름을 누르면 코드에서 그 신호를 만드는 줄이 표시돼요.|Tap a signal name to see the lines that drive it.']],
+}, [
+  ['noh', '오늘 오후 회의 전|Before this afternoon’s meeting', '밤새 돌린 시험에서 하나가 깨졌어요. 보낸 값과 받은 값이 다릅니다.|One test failed overnight. The value received differs from the value sent.', '사이클 6에서 불일치가 났어요. 어디서부터 잘못됐는지 봐 주세요.|The mismatch is at cycle 6. Please find where it starts.',
+    '받는 쪽이 늦게 받아서 생긴 문제 아닌가요? 받는 쪽을 고치면 되지 않습니까?|Is the receiver not just slow? Should they fix it?',
+    '받는 쪽은 늦어도 됩니다. 보내는 쪽이 받아 갈 때까지 값을 유지해야 하는 규칙을 어겼습니다.|The receiver may be slow. The sender broke the rule of holding data until it is accepted.', '맞아요. 규칙을 기준으로 말하면 어느 쪽을 고칠지 다툴 일이 없습니다.|Right. Argue from the protocol and there is no debate over who fixes it.',
+    '네, 받는 쪽이 항상 바로 받게 하면 됩니다.|Yes, make the receiver always accept immediately.', '그러면 받는 쪽이 바쁠 때 값을 잃어요. 잠깐 가려질 뿐입니다.|Then data is lost whenever the receiver is busy. It only hides the bug.',
+    '둘 다 조금씩 고치자고 하겠습니다.|I will suggest both sides change a little.', '원인이 한쪽인데 양쪽을 고치면 새 버그가 생기기 쉬워요.|With one cause, changing both sides invites new bugs.',
+    '보내는 쪽을 고치고 규칙 위반을 잡는 검사문도 넣었어요. 다른 블록에서 같은 버그 두 개가 더 나왔습니다.|We fixed the sender and added an assertion. It found the same bug in two other blocks.', '원인을 다시 확인하느라 수정이 다음 날로 밀렸어요. 사이클과 신호 이름을 함께 적어 주면 빨라집니다.|Rechecking the cause pushed the fix to the next day. Naming the cycle and signal speeds things up.', { s: '보낸 값과 받은 값이 다른 실패|Received value differs from sent value' }],
+  ['noh', '오늘 안|Today', '새로 붙인 블록이 시작 신호를 줘도 꼼짝을 안 해요.|A newly connected block does nothing when we send start.', '블록만 따로 돌리면 잘 됐대요. 전체에 붙이니까 안 됩니다.|They say it works alone. It fails only in the full system.',
+    '블록 혼자서는 잘 됐다는데 왜 이제야 나왔습니까?|It passed on its own. Why did this only appear now?',
+    '단독 시험은 리셋이 풀린 뒤에 start를 줬고, 전체에서는 리셋 중에 start가 왔습니다. 그 순서를 시험하지 않았습니다.|The block test sent start after reset. In the system it arrives during reset, an order nobody tested.', '그 순서를 단독 시험에 넣어 주세요. 다음 블록에도 쓰겠습니다.|Add that order to the block test. We will reuse it.',
+    '전체 환경이 불안정해서 그렇습니다.|The system environment is unstable.', '환경 탓으로 돌리면 실제 칩에서도 똑같이 멈춥니다.|Blame the environment and the real chip will hang the same way.',
+    '블록 코드가 잘못 합쳐진 것 같습니다.|The code was probably merged wrong.', '코드는 같아요. 달라진 건 신호가 들어오는 순서입니다.|The code is the same. What changed is the order of the signals.',
+    '시작 신호를 붙잡아 두도록 고쳤어요. 리셋 순서 시험은 모든 블록의 기본 항목이 됐습니다.|Start is now latched, and reset-order tests became standard for every block.', 'start 폭만 늘렸다가 다른 조건에서 또 멈췄어요. 결국 순서를 다시 고쳤습니다.|Someone only widened start and it hung again elsewhere. We had to fix the ordering after all.', { s: '시작 신호에 반응하지 않는 블록|Block ignores its start signal' }],
+  ['bae', '내일 오전|Tomorrow morning', '카운터 값이 한 번 엉뚱하게 튀었습니다. 수천 번에 한 번이라 다들 넘어가려 해요.|A counter value jumped once. It is one in thousands and people want to ignore it.', '드물다고 넘어갈 일인지, 원인이 있는지 확인해 주세요.|Tell me whether that is safe to ignore or has a real cause.',
+    '수천 번에 한 번이면 그냥 둬도 되지 않습니까?|If it is one in thousands, can we leave it?',
+    '실제 칩은 1초에 수억 번 움직이니 매초 여러 번 틀릴 수 있습니다. 구조를 바꿔야 합니다.|A real chip switches hundreds of millions of times a second, so it could fail many times a second. The structure has to change.', '그 비교가 필요했어요. 바로 고치는 쪽으로 정하겠습니다.|That comparison is what I needed. We will fix it.',
+    '시뮬레이션을 더 돌려서 또 나오면 고치겠습니다.|Run more simulation and fix it if it returns.', '시뮬레이션은 이런 문제를 잘 못 보여 줘요. 한 번 보인 것이 운이 좋은 겁니다.|Simulation rarely shows this. Seeing it once was luck.',
+    '받는 쪽에서 이상한 값이면 무시하게 하겠습니다.|The receiver can ignore odd values.', '틀린 값도 그럴듯한 숫자라 걸러 낼 수 없습니다.|A wrong value still looks like a valid number, so it cannot be filtered.',
+    '그레이 코드로 바꾸고, 클록을 넘는 신호를 전부 점검했어요. 같은 구조가 한 곳 더 있었습니다.|We moved to Gray code and audited every clock crossing. One more had the same flaw.', '비트마다 동기기만 붙였다가 같은 값이 또 튀었어요. 넘기는 방식부터 다시 정했습니다.|Adding a synchronizer per bit did not help and it jumped again. We redesigned the crossing.', { s: '가끔 한 번씩 튀는 카운터 값|A counter value that jumps once in a while' }],
+  ['noh', '오늘 안|Today', '요청을 보냈는데 상태가 대기에서 안 넘어와요. 시간 초과로 끝났습니다.|We sent a request and the state never leaves WAIT. It timed out.', '상대 블록을 빠른 것으로 바꾼 뒤부터예요.|It began after we swapped in a faster partner block.',
+    '일정이 급한데 시간 초과되면 다음 상태로 넘기게 할까요?|We are short on time. Should it just move on after a timeout?',
+    '안 됩니다. 응답을 놓친 채 넘어가면 받지 않은 것을 받았다고 처리합니다. 응답을 붙잡아 두게 고치겠습니다.|No. It would treat a missed reply as received. I will latch the acknowledge instead.', '좋아요. 멈추는 버그보다 조용히 틀리는 버그가 더 무섭습니다.|Good. A silent error is worse than a hang.',
+    '네, 우선 넘기고 나중에 고치겠습니다.|Yes, move on now and fix it later.', '나중에는 왜 넣었는지 아무도 모르게 돼요. 증상만 가려집니다.|Later nobody will remember why. It only masks the symptom.',
+    '상대 블록을 느린 것으로 되돌리자고 하겠습니다.|I will ask to go back to the slower partner.', '상대는 스펙대로 움직였어요. 빨라서 깨진다면 우리 쪽 가정이 틀린 겁니다.|The partner follows the spec. If speed breaks us, our assumption is wrong.',
+    '응답을 붙잡아 두게 고치니 빠른 블록도 느린 블록도 다 통과했어요.|With the reply latched, both fast and slow partners pass.', '시간 초과로 넘기는 코드가 들어갔다가 데이터가 비는 문제로 다시 돌아왔습니다.|A timeout workaround went in and came back as missing data.', { s: '대기 상태에서 멈춘 블록|Block stuck in its wait state' }],
+  ['noh', '내일 오전|Tomorrow morning', '버퍼에서 꺼낸 첫 값이 달라요. 넣은 순서는 맞습니다.|The first value out of the buffer is wrong, though the order in is right.', '가득 차게 쓰는 시험에서만 깨져요.|It fails only in the test that fills it up.',
+    '깊이를 하나 늘리면 바로 통과하던데, 그걸로 끝내면 안 됩니까?|Adding one entry makes it pass. Can we stop there?',
+    '한 칸 뒤에서 같은 일이 생깁니다. 가득 찼다는 신호가 한 사이클 늦는 것을 고쳐야 합니다.|The same thing happens one entry later. The full flag is a cycle late and that must be fixed.', '맞습니다. 통과했다는 것과 고쳤다는 것은 달라요.|Correct. Passing and being fixed are not the same.',
+    '시험을 통과하면 충분하다고 봅니다.|If the test passes, that is enough.', '시험이 다섯 칸만 채워서 그래요. 여섯 칸을 채우면 또 깨집니다.|Only because the test writes five. Write six and it breaks again.',
+    '가득 차지 않게 쓰라고 다른 팀에 알리겠습니다.|I will tell the other team never to fill it.', '가득 차는 것을 막으라고 있는 신호가 full이에요.|Preventing that is precisely what the full flag is for.',
+    'full을 바로 만들게 고치고, 가득 찬 상태에서 쓰고 읽는 시험을 추가했어요.|Full is now generated immediately, and we added tests that write and read at capacity.', '깊이만 늘린 버전이 나갔다가 부하가 큰 시험에서 다시 깨졌어요.|A version with only extra depth went out and failed again under heavy load.', { s: '버퍼에서 나온 첫 값이 다른 실패|Wrong first value out of the buffer' }],
+  ['bae', '오늘 안|Today', '펄스가 스펙보다 길다는 보고가 왔어요. 4사이클이어야 합니다.|A pulse is reported longer than spec. It should be 4 cycles.', '작은 차이지만 이 신호가 아날로그 쪽 스위치를 켭니다.|It is a small gap, but this signal drives an analog switch.',
+    '한 사이클 차이가 그렇게 중요합니까?|Does one cycle really matter?',
+    '스위치가 정해진 시간보다 25% 오래 켜집니다. 받는 쪽이 4사이클에 맞춰 설계돼 있어 스펙대로 고쳐야 합니다.|The switch stays on 25% longer. The receiver was designed for 4 cycles, so we fix it to spec.', '숫자로 말해 주니 바로 판단이 됩니다.|Putting a number on it makes the decision easy.',
+    '한 사이클은 오차 범위라 괜찮습니다.|One cycle is within tolerance.', '디지털 설계에 오차 범위는 없어요. 스펙에 4라고 쓰여 있으면 4입니다.|There is no tolerance here. If the spec says 4, it is 4.',
+    '스펙을 5로 바꾸자고 하겠습니다.|I will ask to change the spec to 5.', '스펙은 여러 팀이 함께 쓰는 약속이에요. 우리 버그에 맞춰 바꿀 수 없습니다.|The spec is shared by several teams. It does not bend to our bug.',
+    '종료 조건을 고치니 4사이클로 맞았어요. 비슷한 카운터 세 곳도 함께 확인했습니다.|Fixing the end condition gave exactly 4 cycles. We checked three similar counters too.', '수정 위치를 잘못 잡아 시작이 한 사이클 늦어졌어요. 다시 고쳐서 넘겼습니다.|The first fix shifted the start by a cycle. It had to be redone.', { s: '스펙보다 긴 펄스|A pulse longer than spec' }],
+]);
