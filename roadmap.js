@@ -733,10 +733,10 @@ html.dark #view-roadmap .rm-ta, html.dark #rmSheet .rm-ta { --c:#d8b48a; --cbg:r
 .rm-line { align-self:center; height:3px; border-radius:3px; background:var(--c); opacity:.4; transition:opacity .15s; } .rm-line.rm-dim { opacity:.14; }
 .rm-node { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; border-radius:.9rem; border:1.5px solid color-mix(in srgb,var(--c) 55%,var(--rm-card)); background:var(--rm-card); color:var(--rm-ink); font-weight:800; line-height:1.25; text-align:center; transition:transform .12s, background-color .15s, border-color .15s; }
 .rm-grid .rm-node { align-self:center; justify-self:center; width:calc(100% - .5rem); max-width:9.5rem; min-height:3.8rem; padding:.4rem .2rem; font-size:.84rem; } html.lang-en .rm-grid .rm-node { padding:.4rem 0; font-size:.69rem; }
-.rm-node:active { transform:scale(.97); } @media (hover:hover) { .rm-node:hover { border-color:var(--c); background:var(--cbg); } }
+.rm-node:active { transform:scale(.97); } @media (hover:hover) { .rm-node:hover { border-color:var(--c); background:linear-gradient(var(--cbg),var(--cbg)) var(--rm-card); } }   /* --cbg 는 다크에서 반투명이라, 뒤의 연결선이 비치지 않게 카드 색을 깐다 */
 .rm-node.on, .rm-node.on:hover { background:var(--c); border-color:var(--c); color:var(--on); } .rm-node.on .rm-cells i { background:color-mix(in srgb,var(--on) 35%,transparent); } .rm-node.on .rm-cells i.f { background:var(--on); }
 .rm-node.rm-dim { border-color:var(--rm-line); color:var(--rm-mute); } .rm-node.rm-dim .rm-cells { opacity:.35; }
-.rm-node.lk { background:var(--cbg); border-style:dashed; border-color:var(--c); } .rm-node .lb { position:absolute; top:-.55rem; left:50%; transform:translateX(-50%); padding:0 .4rem; border-radius:99px; background:var(--rm-ink); color:var(--rm-card); font-size:.66rem; font-weight:800; line-height:1.15rem; white-space:nowrap; }
+.rm-node.lk { background:linear-gradient(var(--cbg),var(--cbg)) var(--rm-card); border-style:dashed; border-color:var(--c); } .rm-node .lb { position:absolute; top:-.55rem; left:50%; transform:translateX(-50%); padding:0 .4rem; border-radius:99px; background:var(--rm-ink); color:var(--rm-card); font-size:.66rem; font-weight:800; line-height:1.15rem; white-space:nowrap; }
 .rm-node .ok { position:absolute; right:.3rem; top:.3rem; width:.95rem; height:.95rem; color:var(--c); } .rm-node.on .ok { color:var(--on); }
 @media (max-width:767px) { .rm-grid { grid-template-columns:repeat(6,7rem); width:max-content; min-width:100%; box-sizing:border-box; } }
 .rm-key .rm-swipe { flex:none; margin-left:auto; white-space:nowrap; } @media (min-width:768px) { .rm-key .rm-swipe { display:none; } }
@@ -809,6 +809,7 @@ body.rm-lock { overflow:hidden; }
 /* 넓은 화면: 지도 옆에 과목 내용을 붙여 둔다. 지도를 가리지 않아 과목을 바꿔 가며 볼 수 있다 */
 @media (min-width:1080px) {
   #view-roadmap { max-width:none; } body.rm-lock { overflow:visible; } .rm-cols { display:grid; grid-template-columns:minmax(0,1fr) 26rem; gap:1.1rem; align-items:start; } .rm-side { position:sticky; top:5rem; }
+  .rm-side .rm-panel, .rm-side .rm-first { will-change:transform; }   /* 옆에 고정된 창을 따로 한 층으로 그린다. 같은 층이면 페이지를 스크롤할 때 글자 자리가 매번 다시 반올림돼 수식이 1px 씩 떨린다 */
   .rm-side .rm-panel { max-width:none; height:calc(100vh - 6.2rem); min-height:30rem; border-radius:1.1rem; border:1px solid var(--rm-line); box-shadow:none; animation:none; } .rm-side .rm-x { width:2.4rem; height:2.4rem; } .rm-side .rm-first { max-height:calc(100vh - 6.2rem); overflow-y:auto; } .rm-map-p .rm-first { display:none; } .rm-side .rm-first { margin-top:0; }
 }
 @media (max-width:767px) { .rm-hero.sm .rm-lead { display:none; } html.lang-en .rm-h em { display:none; } }
@@ -1055,7 +1056,8 @@ body.rm-lock { overflow:hidden; }
   function keepMap(x) {
     const map = root.querySelector('.rm-map'); if (!map) return;
     const key = [major.id, C.sel(), track, proc].join('|'), moved = key !== mapKey, fresh = mapKey.split('|')[0] !== major.id;
-    map.scrollLeft = fresh ? 0 : x; mapKey = key;
+    mapKey = key; if (midQ.matches) return;   // 넓은 화면은 옆으로 넘기지 않는다
+    map.scrollLeft = fresh ? 0 : x;
     if (!moved || !(C.sel() || track || proc >= 0)) return;
     const box = map.getBoundingClientRect(), on = map.querySelector('.rm-node.on') || [...map.querySelectorAll('.rm-node:not(.rm-dim)')].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)[0];
     if (!on) return;

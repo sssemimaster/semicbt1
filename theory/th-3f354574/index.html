@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="../../i18n.js?v=53"></script>
+  <script src="../../i18n.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src 'self' https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -37,10 +37,8 @@
   <script defer src="../../vendor/marked.umd.js"></script>
   <script defer src="../../vendor/purify.min.js"></script>
   
-  <!-- 수식 렌더링 (KaTeX) -->
+  <!-- 수식 모양(KaTeX). 스크립트는 수식이 있는 화면을 열 때 site.js 의 mathLoad 가 불러온다 -->
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css" media="print" onload="this.media='all'">
-  <script defer src="../../vendor/katex/katex.min.js"></script>
-  <script defer src="../../vendor/katex/auto-render.min.js"></script>
 
   <style>
     /* ===== 라이트/다크 색상 토큰 (html.dark 일 때 아래 값으로 바뀜) ===== */
@@ -93,6 +91,7 @@
     /* --- 모션 --- */
     @keyframes viewIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
     @keyframes riseIn { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+    .ani-off, .ani-off *, .ani-off::before, .ani-off::after { animation-play-state: paused !important; }   /* 화면 밖의 움직임은 멈춘다 */
     @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(28px,-22px) scale(1.12); } }
     @keyframes shimmer { to { background-position: 200% 0; } }
     @keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.025); } 100% { transform: scale(1); } }
@@ -1139,7 +1138,7 @@ html.dark #view-path, html.dark #routineBox, html.dark #view-experience, html.da
     .gd-orb { position: absolute; border-radius: 50%; filter: blur(64px); opacity: .22; pointer-events: none; animation: gd-float 9s ease-in-out infinite; }
     .gd-orb.a { width: 18rem; height: 18rem; left: -5rem; top: -6rem; background: #818cf8; } .gd-orb.b { width: 16rem; height: 16rem; right: -4rem; bottom: -5rem; background: #a5b4fc; animation-delay: -4s; }
     html.dark .gd-orb { opacity: .28; }
-    .gd-dies { position: absolute; right: -2rem; bottom: -2.5rem; width: min(640px, 72%); display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; transform: translateY(calc(var(--py, 0) * -1px)) rotate(-8deg); pointer-events: none; }
+    .gd-dies { position: absolute; right: -2rem; bottom: -2.5rem; width: min(640px, 72%); display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; transform: rotate(-8deg); pointer-events: none; }
     .gd-dies i { aspect-ratio: 1; border-radius: 3px; background: var(--gd-acc); opacity: .07; animation: gd-die 3.6s ease-in-out infinite; animation-delay: calc(var(--d) * 80ms); }
     @media (max-width: 640px) { .gd-dies { width: 130%; right: -30%; opacity: .55; } }
     /* 1. 배우기: 선이 그어지며 5단계가 차례로 켜진다 */
@@ -2952,7 +2951,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="../../site.js?v=93"></script>
+  <script src="../../site.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
