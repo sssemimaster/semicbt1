@@ -2,7 +2,10 @@
    site.js 가 #view-jx-run 을 처음 열 때만 이 파일을 불러온다. 체험마다 JX.reg(id, 만드는 함수)로 등록한다. */
 (function () {
   'use strict';
-  const J = window.JX = { exp: {}, cur: null, c: null, timers: [], dead: [] };
+  const J = window.JX = { exp: {}, notes: {}, cur: null, c: null, timers: [], dead: [] };
+  const EN = document.documentElement.classList.contains('lang-en');
+  J.W = (ko, en) => (EN ? en : ko);   // 새 체험은 두 언어를 코드 안에 함께 적는다(유료 내용이 공개 번역 파일에 남지 않게)
+  const W = J.W, P = (v) => (Array.isArray(v) ? v[EN ? 1 : 0] : v);
   J.reg = (id, fn) => { J.exp[id] = fn; };
   // ---------- 도우미 ----------
   const T = (s) => (J.c && J.c.T ? J.c.T(s) : s);
@@ -20,7 +23,7 @@
   J.onStop = (f) => { J.dead.push(f); };
   // 기록: 이 기기에만 저장
   J.load = (id) => { try { return JSON.parse(localStorage.getItem('semiJx_' + id) || 'null') || {}; } catch (er) { return {}; } };
-  J.save = (id, o) => { try { localStorage.setItem('semiJx_' + id, JSON.stringify(Object.assign(J.load(id), o))); } catch (er) {} };
+  J.save = (id, o) => { try { localStorage.setItem('semiJx_' + id, JSON.stringify(Object.assign(J.load(id), o))); } catch (er) {} if (o.sc) J.timeout(() => J.noteCard(id), 40); };
   // 난수(시드 고정): 같은 시드는 같은 장면
   J.rng = (seed) => { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; };
   J.gauss = (r) => { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -39,7 +42,40 @@
   J.head = (tag, title, right) => `<div class="jx-hd"><span class="jx-tag">${e(tag)}</span><h2 class="jx-ttl">${e(title)}</h2><span class="jx-sp"></span>${right || ''}</div>`;
   // 선택 화면: 한 줄 안내 + 완료 수, 그리고 번호 타일
   J.sub = (txt, done, total) => `<p class="jx-sub"><span>${e(txt)}</span><span class="jx-cnt">${done} / ${total}</span></p>`;
-  J.tiles = (items) => `<div class="jx-tiles">${items.map((x) => `<button class="jx-tile${x.sc != null ? ' done' : ''}" data-i="${x.i == null ? '' : x.i}" data-k="${x.k || ''}"><span class="jx-tn">${J.pad(x.n)}</span><span class="jx-tt"><b>${e(x.t)}</b><small>${x.tag}</small></span><span class="jx-ts">${x.sc != null ? `<i class="g${J.grade(x.sc)}">${J.grade(x.sc)}</i>` : '<u></u>'}</span></button>`).join('')}</div>`;
+  J.tiles = (items) => `<div class="jx-tiles">${items.map((x) => `<button class="jx-tile${x.sc != null ? ' done' : ''}" data-i="${x.i == null ? '' : x.i}" data-k="${x.k || ''}"><span class="jx-tn">${J.pad(x.n)}</span><span class="jx-tt"><b>${e(x.t)}</b><small>${x.tag}</small></span><span class="jx-ts">${x.sc != null ? `<i class="g${J.grade(x.sc)}">${J.grade(x.sc)}</i>` : '<u></u>'}</span></button>`).join('')}</div>` + (J.notes[J.cur] ? `<button type="button" class="kx-nbtn" data-kxnote ${items.some((x) => x.sc != null) ? '' : 'disabled'}><b>${W('면접 정리', 'Interview notes')}</b><span>${items.some((x) => x.sc != null) ? W('이 체험으로 답할 수 있는 질문', 'Questions this practice helps you answer') : W('과제를 하나 마치면 열림', 'Opens after your first task')}</span></button>` : '');
+  // ---------- 새 체험이 함께 쓰는 부품 ----------
+  J.lv = (n) => (n ? `<span class="kx-lv" role="img" aria-label="${W('난이도 ' + n, 'Level ' + n)}">${[1, 2, 3].map((k) => `<i class="${k <= n ? 'f' : ''}"></i>`).join('')}</span>` : `<span class="kx-live">${W('무작위 문제', 'Random task')}</span>`);
+  J.brief = (root, o) => {
+    root.innerHTML = J.head(o.tag, o.title, `<button class="jx-btn sm" data-bk>${W('과제 목록', 'Tasks')}</button>`) + `<div class="jx-stage kx-br"><span class="jx-tag">${esc(o.chip)}</span><h3>${esc(o.h)}</h3><p>${esc(o.p)}</p><dl><div><dt>${W('역할', 'Role')}</dt><dd>${esc(o.role)}</dd></div>${(o.facts || []).map((f) => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl><button class="jx-btn pri" data-go2>${esc(o.go)}</button><small>${W('상황과 수치는 학습용으로 단순화한 것', 'Situation and numbers are simplified for learning')}</small></div>`;
+    root.querySelector('[data-bk]').onclick = o.back; root.querySelector('[data-go2]').onclick = o.start;
+  };
+  J.spec = (n, v, lim, ok) => `<div class="kx-s ${ok ? 'ok' : 'ng'}"><span>${n}</span><b>${v}</b><em>${lim}</em></div>`;
+  J.slider = (k, n, v, a, b, st, u, was) => { const d = st < 1 ? 1 : 0; return `<div class="kx-sl" data-k="${k}" data-st="${st}" data-d="${d}"><label for="kx_${k}">${n}</label><output>${(+v).toFixed(d)}<small>${u}</small></output><button type="button" data-d1="-1" aria-label="${n} ${W('내리기', 'down')}">−</button><span class="rg"><input id="kx_${k}" type="range" min="${a}" max="${b}" step="${st}" value="${v}">${was != null && Math.abs(was - v) > 1e-9 ? `<u style="left:calc(${(was - a) / (b - a)} * (100% - 1.2rem) + .6rem)"></u>` : ''}</span><button type="button" data-d1="1" aria-label="${n} ${W('올리기', 'up')}">+</button></div>`; };
+  J.bindSliders = (el, cb) => el.querySelectorAll('.kx-sl').forEach((r) => {
+    const i = r.querySelector('input'), o = r.querySelector('output'), d = +r.dataset.d, put = (end) => { o.firstChild.nodeValue = (+i.value).toFixed(d); cb(r.dataset.k, +i.value, end); };
+    i.oninput = () => put(false); i.onchange = () => put(true);
+    r.querySelectorAll('[data-d1]').forEach((b) => { b.onclick = () => { i.value = +i.value + b.dataset.d1 * r.dataset.st; put(true); }; });
+  });
+  // 점수 기록: 과제별 최고점과 전체 평균
+  J.finish = (id, key, pct, total, unit) => { const sc = Object.assign({}, J.load(id).sc); sc[key] = Math.max(sc[key] || 0, pct); J.save(id, { sc, best: Math.round(Object.values(sc).reduce((a, b) => a + b, 0) / total), unit }); };
+  J.result = (root, o) => {
+    root.innerHTML = J.head(o.tag, o.title, `<button class="jx-btn sm" data-mn>${W('과제 목록', 'Tasks')}</button>`) + `<div class="jx-card kx-res"><div class="tp">${J.score(o.pct, o.unit)}<p>${o.line}</p></div>${o.body}<div class="kx-row"><button class="jx-btn" data-ag>${W('다시 하기', 'Try again')}</button>${o.next ? `<button class="jx-btn pri" data-nx>${W('다음 과제', 'Next task')}</button>` : ''}</div></div>`;
+    root.querySelector('[data-mn]').onclick = o.menu; root.querySelector('[data-ag]').onclick = o.again; const n = root.querySelector('[data-nx]'); if (n) n.onclick = o.next;
+    if (innerWidth < 820) root.scrollIntoView({ block: 'start' });
+  };
+  // ---------- 면접 정리: 체험을 마치면 결과 아래에 붙는다 ----------
+  const noteText = (t, n) => t + '\n\n' + n.q.map((q) => 'Q. ' + P(q[0]) + '\n' + q[1].map((a) => '- ' + P(a)).join('\n')).join('\n\n') + '\n\n' + W('용어', 'Terms') + '\n' + n.w.map((w) => '- ' + P(w[0]) + ': ' + P(w[1])).join('\n');
+  J.noteCard = (id, first) => {
+    const n = J.notes[id], root = J.root; if (!n || !root || J.cur !== id) return;
+    root.querySelectorAll('.kx-nt').forEach((x) => x.remove());
+    const el = document.createElement('section'); el.className = 'kx-nt';
+    el.innerHTML = `<header><h3>${W('면접 정리', 'Interview notes')}</h3><button type="button" class="jx-btn sm" data-cp>${W('정리 복사', 'Copy notes')}</button></header>` + n.q.map((q, k) => `<details${k ? '' : ' open'}><summary>${esc(P(q[0]))}</summary><ol>${q[1].map((a) => `<li>${esc(P(a))}</li>`).join('')}</ol></details>`).join('') +
+      `<div class="wd">${n.w.map((w) => `<div><b>${esc(P(w[0]))}</b><span>${esc(P(w[1]))}</span></div>`).join('')}</div><p class="av"><b>${W('감점되기 쉬운 답', 'What costs points')}</b>${esc(P(n.x))}</p><p class="fn">${W('면접에서는 학습용 시뮬레이션으로 연습한 내용이라고 밝힌다. 실무 경험으로 적지 않는다.', 'Say you practised this in a learning simulation. Do not present it as work experience.')}</p>`;
+    root.appendChild(el);
+    el.querySelector('[data-cp]').onclick = (ev) => { const b = ev.currentTarget, done = (ok) => { b.textContent = ok ? W('복사됨', 'Copied') : W('복사 실패', 'Could not copy'); J.timeout(() => { b.textContent = W('정리 복사', 'Copy notes'); }, 1600); }; try { navigator.clipboard.writeText(noteText(root.querySelector('.jx-ttl').textContent, n)).then(() => done(true), () => done(false)); } catch (er) { done(false); } };
+    if (first) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
+  document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.target.closest('[data-kxnote]'); if (b && J.cur) J.noteCard(J.cur, true); });
   // 결과 화면의 공통 모양
   J.score = (pct, label) => `<div class="jx-grade g${J.grade(pct)}"><b>${J.grade(pct)}</b><span>${pct}${label || '%'}</span></div>`;
   J.css('jx-core', `
@@ -77,6 +113,18 @@ html.dark .jx-root{--jx-bg:#0b1220;--jx-p1:#101a30;--jx-p2:#16223d;--jx-ln:rgba(
 .jx-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
 .jx-toast{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;padding:.6rem .8rem;border-radius:.8rem;font-size:.82rem;line-height:1.5;font-weight:600;z-index:6;animation:jxIn .18s ease-out;border:1px solid var(--jx-ln)}
 .jx-toast.bad{background:var(--jx-bdbg);color:var(--jx-bdfg);border-color:var(--jx-bdln)}.jx-toast.ok{background:var(--jx-okbg);color:var(--jx-okfg);border-color:var(--jx-okln)}.jx-toast.info{background:var(--jx-infbg);color:var(--jx-inffg);border-color:var(--jx-infln)}
+.kx-lv{display:inline-flex;gap:.18rem;vertical-align:middle}.kx-lv i{width:.95rem;height:.32rem;border-radius:.2rem;background:var(--pt-line,#e2e8f0)}.kx-lv i.f{background:var(--pt-acc,#4f46e5)}.kx-live{color:var(--jx-wnfg)}
+.kx-br{padding:1.4rem 1.2rem;display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}.kx-br h3{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}.kx-br p{font-size:.95rem;line-height:1.75;color:var(--jx-sub);max-width:38rem}.kx-br dl{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin:.2rem 0 .4rem}.kx-br dt{font-size:.7rem;font-weight:700;color:var(--jx-mu)}.kx-br dd{font-size:.95rem;font-weight:800;margin:0}.kx-br small{font-size:.74rem;color:var(--jx-mu)}
+.kx-row{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.8rem}.kx-row .jx-btn{min-height:2.6rem}
+.kx-sp{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--jx-ln);border-top:1px solid var(--jx-ln)}.kx-sp .kx-s{grid-column:span 2}.kx-sp .kx-s:nth-child(n+4){grid-column:span 3}@media(min-width:560px){.kx-sp{grid-template-columns:repeat(5,1fr)}.kx-sp .kx-s,.kx-sp .kx-s:nth-child(n+4){grid-column:span 1}}.jx-stage{scroll-margin-top:4rem}.kx-s{padding:.5rem .7rem;background:var(--jx-p1)}.kx-s span{display:block;font-size:.7rem;font-weight:700;color:var(--jx-mu)}.kx-s span::before{content:'';display:inline-block;width:.45rem;height:.45rem;margin-right:.3rem;border-radius:50%;background:var(--jx-ok)}.kx-s.ng span::before{border-radius:.1rem;transform:rotate(45deg);background:var(--jx-bd)}.kx-s b{font-size:1rem;font-variant-numeric:tabular-nums}.kx-s.ng b{color:var(--jx-bd)}.kx-s em{display:block;font-style:normal;font-size:.7rem;color:var(--jx-mu)}
+.kx-tabs{display:flex;gap:1.1rem;margin:-.2rem 0 .7rem;border-bottom:1px solid var(--pt-line)}.kx-tabs button{padding:.45rem 0;font:inherit;font-size:.86rem;font-weight:800;color:var(--pt-mute);border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;margin-bottom:-1px}.kx-tabs [aria-pressed=true]{color:var(--pt-ink);border-color:var(--pt-acc)}
+.kx-sl{display:grid;grid-template-columns:2.4rem 1fr 2.4rem;gap:.1rem .4rem;align-items:center;margin:.55rem 0}.kx-sl label{grid-column:1/3;font-size:.82rem;font-weight:700;color:var(--pt-sub)}.kx-sl output{text-align:right;font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:-3rem}.kx-sl output small{margin-left:.2rem;font-size:.7rem;font-weight:700;color:var(--pt-mute)}.kx-sl button{height:2.4rem;border-radius:.7rem;border:1px solid var(--pt-line);background:var(--pt-card);color:var(--pt-ink);font-size:1.1rem;font-weight:700;cursor:pointer}.kx-sl button:active{background:var(--pt-soft)}.kx-sl .rg{position:relative;display:block}.kx-sl input{width:100%;height:2.2rem;margin:0;accent-color:var(--pt-acc);touch-action:pan-y}.kx-sl .rg u{position:absolute;bottom:.05rem;width:2px;height:.45rem;background:var(--pt-mute)}
+.kx-tip{margin-top:.7rem;padding:.65rem .8rem;border-left:3px solid #f59e0b;background:var(--pt-soft);border-radius:.2rem .7rem .7rem .2rem;font-size:.84rem;line-height:1.65}
+.kx-why{margin-top:.9rem}.kx-why b{font-size:.86rem;font-weight:800}.kx-why p{margin-top:.15rem;font-size:.9rem;line-height:1.75;color:var(--pt-sub)}
+.kx-res .tp{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.kx-res .tp p{flex:1;min-width:12rem;font-size:.9rem;font-weight:700;color:var(--pt-sub)}
+.kx-nbtn{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;margin-top:1rem;padding:.9rem 1rem;border-radius:1rem;border:1px dashed var(--pt-line,#cbd5e1);background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}.kx-nbtn b{flex:none;font-size:.92rem;font-weight:800}.kx-nbtn span{font-size:.78rem;color:var(--pt-mute);text-align:right}.kx-nbtn:not([disabled]):hover{border-color:var(--pt-acc)}.kx-nbtn[disabled]{cursor:default}.kx-nbtn[disabled] b{color:var(--pt-mute)}
+.kx-nt{margin-top:1.2rem;padding:1.1rem 1.1rem 1rem;border:1px solid var(--pt-line);border-radius:1.1rem;background:var(--pt-card);scroll-margin-top:4rem;animation:jxIn .25s ease-out}.kx-nt header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}.kx-nt h3{font-size:1.08rem;font-weight:800}.kx-nt details{border-top:1px solid var(--pt-line)}.kx-nt summary{padding:.8rem 0;font-size:.95rem;font-weight:800;line-height:1.5;cursor:pointer}.kx-nt ol{padding:0 0 .9rem 1.2rem;list-style:decimal;font-size:.9rem;line-height:1.75;color:var(--pt-sub)}.kx-nt li+li{margin-top:.25rem}
+.kx-nt .wd{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem 1.2rem;padding:.9rem 0;border-top:1px solid var(--pt-line)}.kx-nt .wd b{display:block;font-size:.84rem;font-weight:800}.kx-nt .wd span{font-size:.82rem;line-height:1.55;color:var(--pt-sub)}.kx-nt .av{padding:.75rem .9rem;border-radius:.8rem;background:var(--pt-soft);font-size:.86rem;line-height:1.7;color:var(--pt-sub)}.kx-nt .av b{display:block;color:var(--pt-ink)}.kx-nt .fn{margin-top:.7rem;font-size:.76rem;color:var(--pt-mute);line-height:1.6}
 @keyframes jxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes jxBlink{50%{opacity:.35}}
 .lang-en .jx-btn{font-size:.76rem}
@@ -245,7 +293,7 @@ JX.reg('alarm', (root) => {
     A = null; J.timers.forEach((h) => { clearTimeout(h); clearInterval(h); }); J.timers = [];
     const done = Object.keys((J.load('alarm').sc) || {}).length;
     const sc0 = J.load('alarm').sc || {};
-    let h = J.head('현장 직무', '알람 대응 콘솔') + J.sub('알람을 읽고 장비 앞에서 직접 움직여요', done, SC.length) + J.tiles(SC.map((s, i) => ({ i, n: i + 1, t: s.t, tag: `${e(s.k)} · ${e(s.steps.length + '장면')}`, sc: sc0[s.id] })));
+    let h = J.head('현장 직무', '알람 대응 콘솔') + J.sub(J.W('알람을 읽고 장비 앞에서 첫 행동 결정', 'Read the alarm, choose the first action'), done, SC.length) + J.tiles(SC.map((s, i) => ({ i, n: i + 1, t: s.t, tag: `${e(s.k)} · ${e(s.steps.length + '장면')}`, sc: sc0[s.id] })));
     root.innerHTML = h;
     root.querySelectorAll('.jx-tile').forEach((b) => b.addEventListener('click', () => brief(+b.dataset.i)));
   }
@@ -486,7 +534,7 @@ JX.reg('wave', (root) => {
   function menu() {
     W = null; J.timers.forEach((h) => { clearTimeout(h); clearInterval(h); }); J.timers = [];
     const sc = J.load('wave').sc || {};
-    let h = J.head('설계 직무', '파형 디버거') + J.sub('원인이 시작된 사이클을 찾아요', CASES.filter((c) => sc[c.id] != null).length, CASES.length) + J.tiles(CASES.map((c, i) => ({ i, n: i + 1, t: '사례 ' + (i + 1), tag: e(c.k), sc: sc[c.id] })));
+    let h = J.head('설계 직무', '파형 디버거') + J.sub(J.W('원인이 시작된 사이클 찾기', 'Find the cycle where the bug begins'), CASES.filter((c) => sc[c.id] != null).length, CASES.length) + J.tiles(CASES.map((c, i) => ({ i, n: i + 1, t: '사례 ' + (i + 1), tag: e(c.k), sc: sc[c.id] })));
     root.innerHTML = h;
     root.querySelectorAll('.jx-tile').forEach((b) => b.addEventListener('click', () => play(+b.dataset.i)));
   }
@@ -570,7 +618,7 @@ JX.reg('wave', (root) => {
     const c = W.c; let h = `<div class="wv-st">${ST.map((s, k) => `<i class="${k < W.st ? 'ok' : k === W.st ? 'on' : ''}"></i>`).join('')}</div><p class="jx-note" style="margin:0">${e('사례')} ${W.i + 1} / ${CASES.length} · ${e(c.k)}</p>`;
     if (W.st === 0) {
       h += `<p class="jx-note">${e(c.brief)}</p><p class="wv-q">${e('원인이 시작된 사이클은 어디일까요?')}</p><p class="jx-note">${e('파형에서 사이클을 눌러 마커 A로 표시한 뒤 제출해요. 빨간 점선은 테스트벤치가 실패를 알린 곳이에요.')}</p>`;
-      if (W.hintOn) h += `<div class="wv-hint">💡 ${e(c.hint1)}</div>`;
+      if (W.hintOn) h += `<div class="wv-hint">${e(c.hint1)}</div>`;
       h += `<div style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="jx-btn pri" id="wvGo" ${W.A == null ? 'disabled' : ''}>${W.A == null ? e('먼저 사이클을 눌러 주세요') : e('사이클') + ' ' + W.A + ' ' + e('제출')}</button>${W.hintOn ? '' : `<button class="jx-btn" id="wvHint">${e('힌트 (-1점)')}</button>`}</div>`;
       if (W.fb) h += `<div class="wv-fb">${W.fb}</div>`;
     } else if (W.st === 1 || W.st === 2) {
@@ -599,3 +647,75 @@ JX.reg('wave', (root) => {
   }
   menu();
 });
+/* ===== 직무 역량 리포트: 이 기기에 남은 체험 기록으로 강점과 보완할 점을 정리한다 ===== */
+JX.reg('rep', (root) => {
+  const J = window.JX, W = J.W, esc = J.esc, T = J.T, P = J.c.lang;
+  J.css('jx-rep', `
+.rp-top{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;padding:1.3rem;border-radius:1.3rem;background:#111a33;color:#fff}@media(min-width:700px){.rp-top{grid-template-columns:15rem minmax(0,1fr);align-items:center}}.rp-top>svg{display:block;width:100%;max-width:15rem;margin:0 auto}.rp-top h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}.rp-top p{margin-top:.3rem;font-size:.9rem;line-height:1.7;color:#b9c4e6}
+.rp-jb{display:grid;gap:.55rem;margin-top:1rem}.rp-jb div{display:grid;grid-template-columns:7.2rem 1fr 3.2rem;gap:.7rem;align-items:center;font-size:.84rem;font-weight:700}.rp-jb i{display:block;height:.45rem;border-radius:.3rem;background:rgba(255,255,255,.14);overflow:hidden}.rp-jb i s{display:block;height:100%;border-radius:.3rem}.rp-jb em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:#b9c4e6}
+.rp-g{display:grid;gap:1.4rem;margin-top:1.6rem}@media(min-width:760px){.rp-g{grid-template-columns:18rem minmax(0,1fr)}}.rp-g h3,.rp-l h3{font-size:1.1rem;font-weight:800;margin-bottom:.5rem}.rp-g svg{display:block;width:100%;max-width:18rem;margin:0 auto}
+.rp-c{padding:.8rem 0;border-top:1px solid var(--pt-line)}.rp-c:first-of-type{border-top:0}.rp-c b{font-size:.95rem;font-weight:800}.rp-c b em{float:right;font-style:normal;color:var(--pt-acc);font-variant-numeric:tabular-nums}.rp-c p{font-size:.85rem;line-height:1.6;color:var(--pt-sub);margin-top:.1rem}
+.rp-l{margin-top:1.7rem}.rp-l button.r{display:flex;align-items:center;gap:.8rem;width:100%;padding:.8rem .2rem;border:0;border-top:1px solid var(--pt-line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.rp-l .r b{font-size:.94rem;font-weight:800}.rp-l .r small{display:block;font-size:.78rem;color:var(--pt-mute)}.rp-l .r em{margin-left:auto;font-style:normal;font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}.rp-l .r em.z{color:var(--pt-mute);font-weight:700;font-size:.8rem}
+.rp-n{padding:1rem 1.1rem;border-radius:1rem;background:var(--pt-soft);margin-top:1.4rem}.rp-n b{font-weight:800}.rp-n p{margin:.2rem 0 .8rem;font-size:.9rem;line-height:1.7;color:var(--pt-sub)}
+`);
+  // 역량: [이름, 뜻, 관련 체험]
+  const CP = [
+    [W('데이터 해석', 'Reading data'), W('그래프와 맵에서 의미 있는 변화를 골라내기', 'Pick out meaningful change in charts and maps'), ['spc', 'wmap', 'fdc', 'fem', 'wave']],
+    [W('원인 추적', 'Root cause'), W('후보를 좁히고 근거로 확인하기', 'Narrow suspects and confirm with evidence'), ['com', 'wmap', 'fdc', 'vac', 'wave']],
+    [W('조건 최적화', 'Optimization'), W('상충하는 목표 사이에서 여유 있는 조건 찾기', 'Find settings with margin between competing goals'), ['rcp', 'fem', 'eco']],
+    [W('안전과 절차', 'Safety and procedure'), W('위험을 먼저 막고 정해진 순서를 지키기', 'Contain risk first and follow the sequence'), ['alarm', 'vac', 'hld']],
+    [W('기록과 전달', 'Communication'), W('사실만 골라 다음 사람이 움직일 수 있게 전하기', 'Pass on facts the next person can act on'), ['log', 'alarm', 'hld']],
+    [W('손실 줄이기', 'Limiting loss'), W('시간, 웨이퍼, 예산을 아끼며 결정하기', 'Decide while saving time, wafers and budget'), ['spc', 'hld', 'rcp', 'eco', 'fdc']],
+  ];
+  const ex = J.c.exps(), by = {}, COL = { process: '#a78bfa', field: '#38bdf8', quality: '#34d399', design: '#fb923c' };
+  ex.forEach((x) => { const v = Object.values(J.load(x.id).sc || {}); x.v = v; x.done = v.length; x.sum = v.reduce((a, b) => a + b, 0); by[x.id] = x; });
+  const cov = (L) => { const n = L.reduce((a, x) => a + x.n, 0); return n ? Math.round(L.reduce((a, x) => a + Math.min(x.sum, x.n * 100), 0) / n) : 0; };
+  const tot = ex.reduce((a, x) => a + x.n, 0), done = ex.reduce((a, x) => a + Math.min(x.done, x.n), 0), cs = CP.map((c) => ({ n: c[0], d: c[1], L: c[2].map((k) => by[k]).filter(Boolean) })).map((c) => Object.assign(c, { s: cov(c.L), t: c.L.some((x) => x.done), av: (() => { const v = c.L.flatMap((x) => x.v); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; })() }));
+  const pt = (k, r) => { const a = -Math.PI / 2 + k * Math.PI / 3; return [Math.cos(a) * r, Math.sin(a) * r]; };
+  const hex = (f) => cs.map((c, k) => pt(k, f(c)).map((v) => v.toFixed(1)).join(',')).join(' ');
+  const radar = `<svg viewBox="-150 -125 300 250" role="img" aria-label="${cs.map((c) => c.n + ' ' + c.s).join(', ')}">${[25, 50, 75, 100].map((r) => `<polygon points="${hex(() => r * .85)}" fill="none" stroke="var(--pt-line)" stroke-width="1.2"/>`).join('')}<polygon points="${hex((c) => Math.max(3, c.s * .85))}" fill="var(--pt-acc)" fill-opacity=".22" stroke="var(--pt-acc)" stroke-width="2.4" stroke-linejoin="round"/>${cs.map((c, k) => { const [x, y] = pt(k, 101); return `<text x="${x.toFixed(0)}" y="${(y + (y < -50 ? -2 : y > 50 ? 11 : 4)).toFixed(0)}" text-anchor="${Math.abs(x) < 10 ? 'middle' : x > 0 ? 'start' : 'end'}" font-size="12" font-weight="800" fill="var(--pt-sub)" ${Math.abs(x) > 10 ? `transform="translate(${x > 0 ? -12 : 12} 0)"` : ''}>${c.n}</text>`; }).join('')}</svg>`;
+  // 다음에 할 체험: 점수가 가장 낮은 역량에서 아직 다 하지 않은 것
+  const weak = cs.slice().sort((a, b) => a.s - b.s), nx = weak.flatMap((c) => c.L.filter((x) => x.done < x.n).sort((a, b) => (b.open - a.open) || (a.done - b.done)).map((x) => [c, x]))[0];
+  const best = cs.filter((c) => c.av != null).sort((a, b) => b.av - a.av)[0];
+  const secs = Object.keys(J.c.secs).map((k) => { const L = ex.filter((x) => x.view === k); return { k, t: P(...J.c.secs[k].t), L, s: cov(L) }; });
+  root.innerHTML = J.head(W('직무 체험', 'Job practice'), W('내 직무 역량 리포트', 'My job skills report'), done ? `<button class="jx-btn sm" data-cp>${W('요약 복사', 'Copy summary')}</button>` : '') +
+    `<div class="rp-top">${J.c.wafer().svg}<div><h3>${done ? W(`과제 ${tot}개 중 ${done}개 완료`, `${done} of ${tot} tasks done`) : W('아직 완료한 과제 없음', 'No tasks finished yet')}</h3><p>${done ? (best ? W(`지금까지 평균이 가장 높은 역량은 ${best.n}(${best.av}점)`, `Highest average so far: ${best.n} (${best.av})`) : '') : W('과제 하나를 마치면 칩 하나가 켜지고 역량 점수가 쌓인다.', 'Each finished task lights a chip and builds your skill scores.')}</p><div class="rp-jb">${secs.map((s) => `<div><span>${esc(s.t)}</span><i><s style="width:${s.s}%;background:${COL[s.k]}"></s></i><em>${s.s}%</em></div>`).join('')}</div></div></div>
+    <div class="rp-g"><div><h3>${W('역량 지도', 'Skill map')}</h3>${radar}</div><div>${cs.map((c) => `<div class="rp-c"><b>${c.n}<em>${c.s}</em></b><p>${c.d}</p></div>`).join('')}</div></div>
+    ${nx ? `<div class="rp-n"><b>${W('다음에 할 체험', 'Do next')}: ${esc(T(nx[1].t))}</b><p>${W(`${nx[0].n} 점수를 올리는 체험. 과제 ${nx[1].n}개 중 ${nx[1].done}개 완료`, `Builds ${nx[0].n.toLowerCase()}. ${nx[1].done} of ${nx[1].n} tasks done`)}</p><button class="jx-btn pri" data-o="${nx[1].id}">${W('바로 시작', 'Start')}</button></div>` : ''}
+    <div class="rp-l"><h3>${W('체험별 기록', 'Records')}</h3>${ex.map((x) => `<button type="button" class="r" data-o="${x.id}"><span><b>${esc(T(x.t))}</b><small>${esc(P(...J.c.secs[x.view].t))}</small></span>${x.done ? `<em>${Math.round(x.sum / x.done)}${W('점', '')} · ${Math.min(x.done, x.n)}/${x.n}</em>` : `<em class="z">${W('기록 없음', 'No record')}</em>`}</button>`).join('')}</div>
+    <p class="jx-note" style="margin-top:1rem">${W('점수는 완료하지 않은 과제를 0점으로 넣은 평균이다. 기록은 이 기기에만 저장된다. 학습용 시뮬레이션의 결과이며 실제 직무 능력을 인증하지 않는다.', 'Scores average every task, counting unfinished ones as zero. Records stay on this device. They come from a learning simulation and do not certify job ability.')}</p>`;
+  root.querySelectorAll('[data-o]').forEach((b) => { b.onclick = () => J.c.open(b.dataset.o); });
+  const cp = root.querySelector('[data-cp]');
+  if (cp) cp.onclick = () => {
+    const t = W('반도체새김 직무 체험(학습용 시뮬레이션) 기록', 'Semicarve job practice record (learning simulation)') + `\n${W('완료', 'Done')} ${done}/${tot}\n\n` + ex.filter((x) => x.done).map((x) => `- ${T(x.t)}: ${T(x.d)} (${Math.min(x.done, x.n)}/${x.n}, ${W('평균', 'avg')} ${Math.round(x.sum / x.done)})`).join('\n') + '\n\n' + cs.map((c) => `${c.n} ${c.s}`).join(' · ');
+    const f = (ok) => { cp.textContent = ok ? W('복사됨', 'Copied') : W('복사 실패', 'Could not copy'); J.timeout(() => { cp.textContent = W('요약 복사', 'Copy summary'); }, 1600); };
+    try { navigator.clipboard.writeText(t).then(() => f(true), () => f(false)); } catch (er) { f(false); }
+  };
+});
+JX.notes.alarm = {
+  q: [
+    [['설비에 알람이 발생하면 가장 먼저 무엇을 하나요?', 'What do you do first when a tool alarms?'], [
+      ['사람이 위험한 알람인지부터 가른다. 가스와 화학물질이면 대피와 보고가 먼저다', 'Decide first whether people are at risk. For gas or chemicals, evacuate and report'],
+      ['장비 알람이면 해제하기 전에 번호, 시각, 단계, 로트를 기록한다', 'For equipment alarms, record code, time, step and lot before clearing'],
+      ['로트를 홀드해 영향이 번지지 않게 하고 담당자에게 사실만 전한다', 'Hold the lot to stop spread and pass facts to the owner']]],
+    [['선배가 급하다며 인터락을 우회하라고 하면 어떻게 하겠습니까?', 'A senior tells you to bypass an interlock to save time. What do you do?'], [
+      ['우회하지 않는다고 먼저 분명히 말한다', 'State clearly that you will not bypass it'],
+      ['승인 절차가 있다는 사실과 납기 영향을 상급자에게 보고한다', 'Report the approval procedure and the schedule impact to a supervisor'],
+      ['원인을 점검할 담당자를 불러 실제로 문제를 푼다', 'Call the owner so the real cause gets fixed']]],
+  ],
+  w: [[['인터락', 'Interlock'], ['위험 조건에서 장비를 강제로 멈추는 장치', 'Forces the tool to stop in unsafe conditions']], [['홀드', 'Hold'], ['로트가 다음 공정으로 가지 못하게 잡아 두는 조치', 'Keeps a lot from moving on']], [['OCAP', 'OCAP'], ['이상 발생 때 할 일을 정해 둔 절차', 'Out-of-control action plan']]],
+  x: ['알람을 해제하고 다시 돌려 본다는 답. 원인의 기록이 사라지고 같은 일이 반복된다', 'Clearing the alarm and trying again. It erases evidence and invites a repeat'],
+};
+JX.notes.wave = {
+  q: [
+    [['시뮬레이션에서 불일치가 나오면 어떻게 디버깅하나요?', 'How do you debug a simulation mismatch?'], [
+      ['틀린 출력에서 시간을 거슬러 처음 어긋난 사이클을 찾는다', 'Walk back from the wrong output to the first bad cycle'],
+      ['그 순간의 입력과 상태를 보고 어느 코드 줄이 값을 만들었는지 좁힌다', 'Check inputs and state at that moment and find the line that produced the value'],
+      ['고친 뒤 같은 상황이 다시 나오도록 시험을 추가한다', 'After the fix, add a test that reproduces the case']]],
+    [['클록이 다른 두 영역 사이에서 여러 비트를 넘길 때 주의할 점은?', 'What must you watch when passing multiple bits across clock domains?'], [
+      ['비트마다 도착 시간이 달라 중간값이 잡힐 수 있다', 'Bits arrive at different times, so intermediate values can be captured'],
+      ['비트별 동기화만으로는 부족하다. 그레이 코드, 핸드셰이크, 비동기 FIFO를 쓴다', 'Per-bit synchronizers are not enough. Use Gray code, handshake or an async FIFO']]],
+  ],
+  w: [[['핸드셰이크', 'Handshake'], ['보냄과 받음을 신호로 확인하는 방식', 'Confirms send and receive with signals']], [['준안정', 'Metastability'], ['플립플롭 출력이 한동안 0과 1로 정해지지 않는 상태', 'A flip-flop output that has not settled']], [['어서션', 'Assertion'], ['지켜야 할 규칙을 코드로 적어 자동 검사하는 문장', 'A rule checked automatically in simulation']]],
+  x: ['결과가 틀린 곳의 코드만 고친다는 답. 원인은 더 앞선 사이클에 있는 경우가 많다', 'Patching the code where the output is wrong. The cause is often cycles earlier'],
+};
