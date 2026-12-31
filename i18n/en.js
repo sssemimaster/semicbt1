@@ -9162,7 +9162,7 @@ Object.assign(window.I18N_EN, {
 "전공 로드맵": "Major roadmap",
 "로드맵": "Roadmap",
 "내 전공 과목이 반도체 어디에 쓰이는지 눌러 봐요": "See where your major's courses are used in chips",
-"전공 과목이 반도체 어디에 쓰이는지 눌러 보세요. 위에서 전공을 바꿀 수 있어요.": "Tap a course to see where chips use it. You can switch majors above.",
+"과목마다 알아야 할 개념과 반도체에서 쓰이는 자리": "Key concepts for each course and where they show up in chips",
 "전공 로드맵으로 돌아가기": "Back to major roadmap",
 "로드맵을 불러오는 중…": "Loading the roadmap…",
 "로드맵을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.": "Could not load the roadmap. Check your connection and open it again."

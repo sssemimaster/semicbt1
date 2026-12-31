@@ -2588,7 +2588,7 @@
     // 로그인하면 출석·학습 기록·오답 노트·통계·즐겨찾기가 계정에 저장돼 기기가 바뀌어도 이어진다.
     // =====================================================
     const GAME_KEYS = ['semicarve-forest-v1', 'semicarve-dust-v1'];
-    const SYNC_KEYS = ['semiCbtWafer', 'semiCbtDayLog', 'semiCbtWrong', 'semiCbtStats', 'semiCbtStarred', 'semiCbtPath', 'semiCbtGloss', 'semiCbtIv'];
+    const SYNC_KEYS = ['semiCbtWafer', 'semiCbtDayLog', 'semiCbtWrong', 'semiCbtStats', 'semiCbtStarred', 'semiCbtPath', 'semiCbtGloss', 'semiCbtIv', 'semiCbtTrack'];
     const _lsSet = Storage.prototype.setItem;
     let acct = { user: null, ready: false, busy: false, last: 0, err: '' }, fb = null, pushTimer = null;
     Storage.prototype.setItem = function (k, v) { _lsSet.call(this, k, v); if (this === window.localStorage && acct.user && fb && SYNC_KEYS.includes(k)) { clearTimeout(pushTimer); pushTimer = setTimeout(() => syncNow(), 2500); } };
@@ -2599,6 +2599,7 @@
     }
     // 같은 기록이 두 기기에 있을 때 합치는 방법: 출석일·즐겨찾기는 합집합, 오답 노트는 더 최근 것, 날짜별 기록은 항목별로 큰 값, 통계는 문제 수가 더 많은 쪽
     const MERGE = {
+      semiCbtTrack: (a, b) => { const o = Object.assign({}, b.k); Object.entries(a.k || {}).forEach(([k, v]) => { if (!o[k] || v[1] >= o[k][1]) o[k] = v; }); return { k: o }; },   // 전공 로드맵에서 익힌 개념: 더 최근에 바꾼 쪽
       semiCbtIv: (a, b) => { const o = Object.assign({}, b); Object.entries(a).forEach(([k, v]) => { if (!o[k] || v[1] >= o[k][1]) o[k] = v; }); return o; },
       semiCbtWafer: (a, b) => ({ days: [...new Set([...(a.days || []), ...(b.days || [])])].sort() }),
       semiCbtStarred: (a, b) => [...new Set([...(b || []), ...(a || [])])],
@@ -2620,6 +2621,7 @@
       const dl = jparse(localStorage.getItem(LOG_KEY)); if (dl && typeof dl === 'object') dayLog = dl;
       const gs = jparse(localStorage.getItem(GM_KEY)); if (gs && gs.t) { gmState = gmMigrate(gs); if (currentViewId === 'view-glossary' && !gmSess) glRender(); }
       const pp = jparse(localStorage.getItem(PATH_KEY)); if (pp && typeof pp === 'object') { pathState = Object.assign({ pace: 2, read: {}, quiz: {}, plan: null }, pp); if (currentViewId === 'view-path') ptRender(); }
+      if (currentViewId === 'view-roadmap' && window.RM) window.RM.sync();
       if (!attendBusy) { try { renderWaferPanel(); updateHeaderChip(); if (currentViewId === 'view-lobby') renderHome(); if (currentViewId === 'view-log') renderLog(); } catch (e) {} }
     }
     const ACCT_ERR = { 'auth/unauthorized-domain': '이 사이트 주소가 Firebase의 승인된 도메인에 없어요. 관리자 설정이 필요해요.', 'permission-denied': '저장 권한이 없어요. Firestore 보안 규칙 설정이 필요해요.', 'auth/network-request-failed': '네트워크 연결을 확인해 주세요.', 'unavailable': '네트워크 연결을 확인해 주세요.', 'auth/operation-not-allowed': '구글 로그인이 아직 켜져 있지 않아요. 관리자 설정이 필요해요.' };
@@ -3465,7 +3467,7 @@
     function rmLoad() {
       if (window.RM) return Promise.resolve();
       if (rmLoading) return rmLoading;
-      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=10'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
+      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=11'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
       return rmLoading;
     }
     function rmCtx() {
@@ -3477,6 +3479,9 @@
         lock: (id) => pmLk(id),
         labTitle: (k) => (LABS[k] ? T(LABS[k].title) : ''),
         jxTitle: (k) => T((EXP_JX[k] || {}).t || '직무 체험'),
+        root: ROOT, myMajor: () => cmSel,
+        jobs: (m) => Promise.all([cmFetch(), loadCareers()]).then(() => { const x = cmData && cmData.majors.find((v) => v.id === m); return x ? x.core.map((id) => (careersData || []).find((j) => j.id === id)).filter(Boolean).map((j) => ({ id: j.id, name: j.name })) : []; }),
+        openJob: openCareerJob, openFormula: (id) => navTo('view-formula', { rm: undefined, fm: { p: 'card', id } }),
         open: rmOpenSheet, close: rmCloseSheet, openTheory, openLab: labOpen, openJx: jxOpen, practice: rmPractice
       };
     }
