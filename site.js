@@ -890,7 +890,7 @@
     // 게임 페이지로 나갔다가 뒤로 오면 미니게임 화면이 다시 열리게 주소를 남긴다
     function mgLeave() { try { history.replaceState(history.state, '', `${APP_BASE}?games=1`); } catch (e) {} }
     function applyState(viewId, state) {
-      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula', 'view-board', 'view-game', 'view-log'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-process', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula', 'view-board', 'view-game', 'view-log'].forEach(id => document.getElementById(id).classList.add('hidden'));
       const vEl = document.getElementById(viewId); vEl.classList.remove('hidden'); currentViewId = viewId; vEl.classList.remove('view-enter'); void vEl.offsetWidth; vEl.classList.add('view-enter');
       if (viewId !== 'view-exam') stopExamTimer();
       if (viewId !== 'view-learning') returnCtx = null;
@@ -901,7 +901,7 @@
       if (viewId !== 'view-lab') labStop();
       if (viewId !== 'view-jx-run') jxStop();
       if (viewId === 'view-jx-run') enterJx(state);
-      if (viewId === 'view-jx-field' || viewId === 'view-jx-quality' || viewId === 'view-jx-design') jxMarkProgress();
+      if (viewId === 'view-experience' || (viewId.startsWith('view-jx-') && viewId !== 'view-jx-run')) jxHub(viewId);
       if (!(viewId === 'view-lab' || (viewId === 'view-learning' && state && state.level === 'detail'))) { pmGateId = null; pmGateClose(); }   // 유료 화면을 떠나면 잠금 팝업도 닫는다
       if (viewId === 'view-lab') enterLab();
       if (viewId === 'view-flow') enterFlow();
@@ -2913,7 +2913,7 @@
     }
     idle(acctInit, 3000);
     function updateNav() {
-      const v = currentViewId, map = { 'view-lobby': 'home', 'view-game': 'game', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': currentMode === 'interview' ? 'interview' : 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-board': 'board', 'view-log': 'log', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
+      const v = currentViewId, map = { 'view-lobby': 'home', 'view-game': 'game', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-process': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': currentMode === 'interview' ? 'interview' : 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-board': 'board', 'view-log': 'log', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
       document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'note', 'subjects', 'board', 'game', 'log'].includes(map[v])))));
       document.querySelectorAll('.nav-grp').forEach(g => g.firstElementChild.classList.toggle('active', !!g.querySelector('.nav-it.active')));
       document.body.dataset.view = v; document.body.dataset.lvl = learnState.level;   // 모바일 화면 조정용 (하단 탭 숨김, 이론 머리글 숨김)
@@ -3698,11 +3698,13 @@
       currentKeyword = ''; filteredSession = [q]; currentIndex = 0; correctCount = 0; currentMode = 'interview'; ivEnter();
     }
     // ===== 🎮 직무 체험(현장·설계): 화면을 처음 열 때만 jx.js 를 불러온다 =====
-    // 체험 4가지(알람 콘솔·SPC 운영실·파형 디버거·타이밍 ECO)는 #view-jx-run 한 화면을 함께 쓴다.
-    const JX_FIELD = ['alarm', 'vac', 'log'], JX_QUALITY = ['spc', 'wmap', 'com', 'hld'], JX_DESIGN = ['wave', 'eco'];
-    // 탭마다 1개(알람 콘솔·파형 디버거)는 무료 맛보기로 jx.js 에 들어 있고, 나머지는 이용권이 있으면 서버에서 코드를 받는다
-    const JX_PAID = { spc: 'jx-spc', wmap: 'jx-wmap', com: 'jx-com', hld: 'jx-hld', eco: 'jx-eco', vac: 'jx-vac', log: 'jx-log' };
+    // 모든 체험이 #view-jx-run 한 화면을 함께 쓴다. 'rep' 은 체험이 아니라 역량 리포트다(누구나 열림).
+    // 알람 콘솔·파형 디버거는 무료 맛보기로 jx.js 에 들어 있고, 나머지는 이용권이 있으면 서버에서 코드를 받는다
+    const JX_PAID = { spc: 'jx-spc', wmap: 'jx-wmap', com: 'jx-com', hld: 'jx-hld', eco: 'jx-eco', vac: 'jx-vac', log: 'jx-log', rcp: 'jx-rcp', fem: 'jx-fem', fdc: 'jx-fdc' };
     const JX_META = {
+      'jx-rcp': { t: '식각 레시피 개발', d: '시험 웨이퍼로 조건을 찾고 양산 25장으로 검증하는 공정기술 실습' },
+      'jx-fem': { t: '노광 조건 잡기', d: '포커스와 노광량의 공정 창을 찾고 오버레이를 보정하는 포토 실습' },
+      'jx-fdc': { t: '장비 파형 진단', d: '센서 파형에서 원인 부품을 찾아 조치하고 복귀시키는 설비기술 실습' },
       'jx-spc': { t: 'SPC 관리도 운영실', d: '관리도가 실시간으로 자라요. 이상한 점을 잡아 장비를 멈춰요.' },
       'jx-wmap': { t: '웨이퍼 맵 읽기', d: '맵을 넘겨 보고 자료로 원인을 좁혀요.' },
       'jx-com': { t: '범인 장비 찾기', d: '이력 격자에서 후보를 좁히고, 웨이퍼를 나눠 처리하는 실험까지 짜요.' },
@@ -3715,7 +3717,7 @@
     function jxLoad() {
       if (window.JX) return Promise.resolve();
       if (jxLoading) return jxLoading;
-      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=6'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
+      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=7'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
       return jxLoading;
     }
     // 유료 체험 코드는 공개 파일이 아니라 서버(권한 확인 후)에서 받아 실행한다
@@ -3739,29 +3741,81 @@
       const fail = () => { root.innerHTML = '<div class="jx-load">' + escH(T('체험을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.')) + '</div>'; };
       if (pid && !(window.JX && window.JX.exp[id]) && !PRM.unlocked.has(pid)) {   // 열기 전: 잠금 화면 + 잠금 팝업
         if (window.JX) window.JX.stop();
-        root.innerHTML = '<h2 class="page-title text-slate-900 dark:text-white mb-4">' + escH(T((JX_META[pid] || {}).t || '직무 체험')) + '</h2>'; root.appendChild(premiumLock(pid, 'jx')); try { pmGateMaybe(pid, 'jx'); } catch (e) {}
+        root.innerHTML = '<h2 class="page-title text-slate-900 dark:text-white mb-4">' + escH(T((JX_META[pid] || {}).t || '직무 체험')) + '</h2>'; root.insertAdjacentHTML('beforeend', jxLockCard(id)); root.appendChild(premiumLock(pid, 'jx')); try { pmGateMaybe(pid, 'jx'); } catch (e) {}
         return;
       }
       if (!window.JX || (pid && !window.JX.exp[id])) root.innerHTML = '<div class="jx-load">' + escH(T('체험을 불러오는 중…')) + '</div>';
       jxLoad().then(() => (pid ? jxLoadPaid(id) : null))
-        .then(() => { if (currentViewId === 'view-jx-run') window.JX.start(id, root, { T, esc: escH, back: () => goBack(), open: jxOpen, field: JX_FIELD, quality: JX_QUALITY, design: JX_DESIGN }); })
+        .then(() => { if (currentViewId === 'view-jx-run') window.JX.start(id, root, { T, esc: escH, back: () => goBack(), open: jxOpen, exps: () => Object.keys(EXP_JX).map((k) => Object.assign({ id: k, open: !JX_PAID[k] || PRM.unlocked.has(JX_PAID[k]) }, EXP_JX[k])), secs: JX_SEC, lang: jW, wafer: jxWafer, theory: (tid) => allTheories.find((x) => x.id === tid), openTheory }); })
         .catch(fail);
     }
     function jxStop() { if (window.JX) window.JX.stop(); }
+    // ===== 직무 체험 목록 =====
+    const jW = (ko, en) => (document.documentElement.classList.contains('lang-en') ? en : ko);
+    const JX_SEC = {
+      process: { t: ['공정·설비 직무', 'Process & equipment'], d: ['레시피를 찾고, 공정 창을 정하고, 장비의 원인을 짚는 일', 'Find recipes, set process windows, trace equipment faults'], j: ['공정기술, 설비기술, 공정개발, 양산기술', 'Process, equipment, process development, volume engineering'] },
+      field: { t: ['현장 직무', 'Field operations'], d: ['알람에 먼저 대응하고 점검해서 다음 교대로 넘기는 일', 'Respond to alarms, inspect, hand over to the next shift'], j: ['설비 오퍼레이터, 메인트, 장비사 CS 엔지니어', 'Operator, maintenance, customer support engineer'] },
+      quality: { t: ['분석·품질 직무', 'Analysis & quality'], d: ['데이터에서 이상을 찾아 원인과 처분을 정하는 일', 'Find anomalies in data, decide cause and disposition'], j: ['수율, 품질보증, 계측·분석, 데이터 분석', 'Yield, quality assurance, metrology, data analysis'] },
+      design: { t: ['설계 직무', 'Chip design'], d: ['동작과 타이밍을 확인하고 틀린 곳을 고치는 일', 'Check function and timing, fix what is wrong'], j: ['RTL 설계, 설계 검증, 물리 설계, 타이밍', 'RTL, verification, physical design, timing'] },
+    };
+    // 카드 그림: 체험 화면에서 실제로 보는 것을 줄여 그렸다
+    const JX_ART = {
+      rcp: '<path d="M60 34h200v66H60z" fill="currentColor" opacity=".22"/><path d="M60 24h200v10H60z" fill="currentColor" opacity=".55"/><path d="M92 24h26l-4 70h-18zM147 24h26l-5 58h-16zM202 24h26l-4 70h-18z" fill="var(--pt-card)"/><path d="M60 94h200v8H60z" fill="currentColor"/><path class="b" d="M105 6v12M160 6v12M215 6v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+      fem: [0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4, 5, 6, 7].map((c) => { const q = Math.hypot((c - 3.7) / 2.4, (r - 1.4) / 1.3); return `<rect x="${36 + c * 18}" y="${20 + r * 18}" width="15" height="15" rx="3" fill="currentColor" opacity="${q < 1 ? .85 : q < 1.7 ? .35 : .13}"/>`; }).join('')).join('') + '<path d="M204 84Q240 6 288 78M204 62Q242 26 288 58" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M200 48h92" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>',
+      fdc: '<path d="M30 40h34l8-22h120l10 22h88" fill="none" stroke="currentColor" stroke-width="3" opacity=".3"/><path class="d" d="M30 40h34l8-22h30l7 14 7-15 8 13 6-12h62l10 22h88" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="110"/><path d="M30 88h50q8 0 10-14h100q4 14 12 14h88" fill="none" stroke="currentColor" stroke-width="3" opacity=".45"/><path class="w" d="M112 8v96" stroke="currentColor" stroke-width="2"/>',
+      alarm: '<rect x="70" y="18" width="130" height="76" rx="9" fill="currentColor" opacity=".2"/><path d="M84 62l16-10 13 6 14-22 13 16 16-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M84 80h60" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".4"/><g class="b"><circle cx="236" cy="44" r="17" fill="currentColor"/></g><circle cx="236" cy="44" r="25" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/>',
+      vac: '<rect x="112" y="24" width="92" height="58" rx="11" fill="currentColor" opacity=".25"/><path d="M40 52h72M204 52h76M158 82v22" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".5"/><circle cx="78" cy="52" r="12" fill="var(--pt-card)" stroke="currentColor" stroke-width="3"/><path d="M78 52l6-7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="b" d="M238 40l6-13M248 41l13-8M250 50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M230 43v18" stroke="currentColor" stroke-width="4"/>',
+      log: '<rect x="102" y="12" width="116" height="92" rx="9" fill="currentColor" opacity=".18"/><rect x="138" y="6" width="44" height="13" rx="5" fill="currentColor"/><path d="M134 38h66M134 56h66M134 74h40" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".5"/><path d="M116 37l4 4 7-8M116 55l4 4 7-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="w" d="M196 96l34-34 8 8-34 34-11 3z" fill="currentColor"/>',
+      wmap: (() => { let o = '<circle cx="160" cy="56" r="49" fill="currentColor" opacity=".14"/>'; for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const r = Math.hypot(a, b); if (r < 4.6) o += `<rect x="${156 + a * 10}" y="${52 + b * 10}" width="8" height="8" rx="1.6" fill="currentColor" opacity="${r > 3.5 && a > -1 ? .95 : .28}"/>`; } return o; })(),
+      com: [0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4, 5].map((c) => `<rect x="${72 + c * 30}" y="${14 + r * 23}" width="25" height="18" rx="4" fill="currentColor" opacity="${c === 3 ? .9 : .2}"/>`).join('')).join('') + '<path class="b" d="M158 8h33v100h-33z" fill="none" stroke="currentColor" stroke-width="2.4" transform="translate(1 -2)"/>',
+      hld: [0, 1, 2, 3, 4].map((k) => `<rect x="${52 + k * 45}" y="36" width="37" height="44" rx="7" fill="currentColor" opacity="${k === 2 || k === 3 ? .85 : .22}"/>`).join('') + '<path class="w" d="M136 22v72M232 22v72" stroke="currentColor" stroke-width="3" stroke-dasharray="5 5"/>',
+      spc: '<path d="M34 20h252M34 92h252" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" opacity=".6"/><path d="M34 56h252" stroke="currentColor" opacity=".35"/><path d="M40 60l24-12 24 14 24-9 24 10 24-16 24-8 24-9 24-5 24-13" fill="none" stroke="currentColor" stroke-width="2.6"/><circle class="b" cx="256" cy="12" r="6.5" fill="currentColor"/>',
+      wave: '<path d="M30 32h24V14h24v18h24V14h24v18h24V14h24v18h24V14h24v18h24V14h20" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M30 66h64V48h72v18h124" fill="none" stroke="currentColor" stroke-width="2.6" opacity=".6"/><path d="M30 90l6-9h82l6 9-6 9H36zM126 90l6-9h150l6 9-6 9H132z" fill="currentColor" opacity=".25"/><path class="w" d="M124 6v100" stroke="currentColor" stroke-width="2.4"/>',
+      eco: '<path d="M40 40h240" stroke="currentColor" stroke-width="2.4" opacity=".45"/><rect x="34" y="27" width="30" height="26" rx="5" fill="currentColor"/><rect x="256" y="27" width="30" height="26" rx="5" fill="currentColor"/>' + [92, 136, 180, 220].map((x, k) => `<path d="M${x} 28l22 12-22 12z" fill="currentColor" opacity="${k === 2 ? .95 : .5}"/>`).join('') + '<rect x="34" y="76" width="252" height="14" rx="7" fill="currentColor" opacity=".16"/><rect x="34" y="76" width="196" height="14" rx="7" fill="currentColor" opacity=".6"/><path class="b" d="M246 68v30" stroke="currentColor" stroke-width="3"/>',
+    };
+    const jxArt = (id) => `<span class="jh-a" aria-hidden="true"><svg viewBox="20 0 280 112">${JX_ART[id] || ''}</svg></span>`;
+    const jxRec = (id) => { try { return JSON.parse(localStorage.getItem('semiJx_' + id) || 'null') || {}; } catch (e) { return {}; } };
+    const jxDots = (id) => { const v = Object.values(jxRec(id).sc || {}).sort((a, b) => b - a), n = EXP_JX[id].n; return `<span class="jh-d" role="img" aria-label="${jW(`${n}개 중 ${v.length}개 완료`, `${v.length} of ${n} done`)}">${Array.from({ length: n }, (_, k) => `<i class="${v[k] != null ? 'on' + (v[k] < 75 ? ' lo' : '') : ''}"></i>`).join('')}</span>`; };
+    // 리포트 웨이퍼: 과제 하나가 칩 하나
+    function jxWafer(size) {
+      const L = Object.keys(EXP_JX).flatMap((k) => { const v = Object.values(jxRec(k).sc || {}).sort((a, b) => b - a); return Array.from({ length: EXP_JX[k].n }, (_, i) => [EXP_JX[k].view, v[i]]); }), P = [];
+      for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) if (Math.hypot(x, y) < 5.05) P.push([x, y]);
+      const off = Math.floor((P.length - L.length) / 2), C = { process: '#a78bfa', field: '#38bdf8', quality: '#34d399', design: '#fb923c' };
+      return { n: L.length, d: L.filter((q) => q[1] != null).length, svg: `<svg viewBox="-60 -60 120 120" ${size ? `width="${size}"` : ''} aria-hidden="true"><circle r="58" fill="#1b2748" stroke="#3b4a78"/>${P.map((p, k) => { const q = L[k - off]; return `<rect x="${p[0] * 9.6 - 4.2}" y="${p[1] * 9.6 - 4.2}" width="8.4" height="8.4" rx="1.6" fill="${q && q[1] != null ? C[q[0]] : '#33416c'}" opacity="${q ? (q[1] != null ? (q[1] < 75 ? .55 : 1) : .8) : .35}"/>`; }).join('')}</svg>` };
+    }
+    function jxHub(viewId) {
+      const box = document.querySelector('#' + viewId + ' .jh-root'); if (!box) return;
+      const ids = Object.keys(EXP_JX), key = box.dataset.jh, of = (v) => ids.filter((k) => EXP_JX[k].view === v);
+      if (key === 'all') {
+        const w = jxWafer();
+        box.innerHTML = `<button type="button" class="jh-rep" onclick="jxOpen('rep')">${w.svg}<span><b>${jW('내 직무 역량 리포트', 'My job skills report')}</b><span>${w.d ? jW(`과제 ${w.n}개 중 ${w.d}개 완료. 강점과 보완할 점 정리`, `${w.d} of ${w.n} tasks done. Strengths and gaps`) : jW('과제를 마칠 때마다 웨이퍼의 칩이 하나씩 켜짐', 'Each finished task lights one chip on the wafer')}</span></span><em>${jW('보기', 'View')}</em></button>
+          <div class="jh-j">${Object.keys(JX_SEC).map((v) => { const S = JX_SEC[v], L = of(v), n = L.reduce((a, k) => a + EXP_JX[k].n, 0); return `<button type="button" class="jh-t k-${v}" onclick="navTo('view-jx-${v}')"><span class="top"><span class="ar">${jxArt(L[0])}</span><span><b>${escH(jW(...S.t))}</b><small>${jW(`체험 ${L.length}종 · 과제 ${n}개`, `${L.length} practices · ${n} tasks`)}</small></span></span><p>${escH(jW(...S.d))}</p></button>`; }).join('')}
+          <button type="button" class="jh-t k-lab" onclick="navTo('view-equip')"><span class="top"><span class="ar"><span class="jh-a" aria-hidden="true"><svg viewBox="20 0 280 112"><rect x="100" y="18" width="120" height="76" rx="12" fill="currentColor" opacity=".22"/><path d="M116 32h88" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><ellipse class="b" cx="160" cy="54" rx="40" ry="12" fill="currentColor" opacity=".45"/><path d="M122 78h76" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span></span><span><b>${jW('공정 장비 체험', 'Equipment labs')}</b><small>${jW(`장비 ${Object.keys(LABS).length}대`, `${Object.keys(LABS).length} machines`)}</small></span></span><p>${jW('반도체가 만들어지는 순서대로 장비를 직접 조작', 'Operate each tool in the order chips are made')}</p></button></div>`;
+        return;
+      }
+      const S = JX_SEC[key];
+      box.innerHTML = `<p class="jh-pj"><b>${jW('이어지는 채용 직무', 'Related roles')}</b>${escH(jW(...S.j))}</p><div class="jh-c">${of(key).map((k) => { const m = EXP_JX[k]; return `<button type="button" class="jh-e k-${key}" onclick="jxOpen('${k}')">${jxArt(k)}<span class="bd"><b>${escH(T(m.t))}</b><p>${escH(T(m.d))}</p><span class="ft"><span class="jx-lk" style="margin:0" data-jx="${k}"></span>${jxDots(k)}</span></span></button>`; }).join('')}</div>`;
+      jxMarkProgress();
+    }
+    // 잠긴 체험: 무엇을 하게 되는지 그림과 구성으로 보여 준다
+    function jxLockCard(id) { const m = EXP_JX[id]; return m ? `<div class="jh-lock k-${m.view}">${jxArt(id)}<dl><div><dt>${jW('과제', 'Tasks')}</dt><dd>${m.n}</dd></div><div><dt>${jW('무작위 실전', 'Random mode')}</dt><dd>${m.live || id === 'spc' ? jW('있음', 'Yes') : '-'}</dd></div><div><dt>${jW('면접 정리', 'Interview notes')}</dt><dd>${jW('포함', 'Included')}</dd></div></dl></div>` : ''; }
     // ===== 이론 ↔ 체험 연결 =====
     // 이론 글 맨 아래에는 '직접 해 보기'(관련 체험) 버튼이, 체험 화면에는 '관련 이론' 버튼이 자동으로 생긴다.
     // 연결은 아래 표 한 곳에서 관리한다. 새 체험이나 이론을 만들면 여기에 한 줄만 적으면 양쪽 버튼이 함께 생긴다.
     //   글 중간에 특정 장면과 이어 주고 싶으면 본문에 {{try:lab:장비|버튼 글자|설명}} 또는 {{try:jx:체험|버튼 글자|설명}} 한 줄을 쓴다.
     const EXP_JX = {
-      alarm: { t: '알람 대응 콘솔', tag: '현장 직무 체험', d: '알람을 읽고 장비 앞에서 직접 움직여요', view: 'field', main: 'TH-56e74739', th: ['TH-56e74739', 'TH-9d9a8089', 'TH-c7188c38', 'TH-23d511ae', 'TH-846bfcd1'] },
-      vac: { t: '진공 누설 찾기', tag: '현장 직무 체험', d: '설비를 직접 조작해 새는 곳을 찾고 고쳐요', view: 'field', main: 'TH-490a07dd', th: ['TH-490a07dd', 'TH-86dd9980', 'TH-60b7bf7f'] },
-      log: { t: '인수인계 일지 쓰기', tag: '현장 직무 체험', d: '현장을 둘러보고 인수인계 일지를 써요', view: 'field', main: 'TH-2ea0a402', th: ['TH-2ea0a402', 'TH-cdb69a83', 'TH-846bfcd1'] },
-      wmap: { t: '웨이퍼 맵 읽기', tag: '분석·품질 직무 체험', d: '맵을 넘겨 보고 자료로 원인을 좁혀요', view: 'quality', main: 'TH-5a3e7f53', th: ['TH-5a3e7f53', 'TH-a7912602', 'TH-72d11656', 'TH-cc0d3a71', 'TH-7d4000b6', 'TH-09e5f6b8'] },
-      com: { t: '범인 장비 찾기', tag: '분석·품질 직무 체험', d: '이력에서 후보를 좁히고 실험으로 확인해요', view: 'quality', main: 'TH-09e5f6b8', th: ['TH-09e5f6b8', 'TH-72d11656', 'TH-5a3e7f53'] },
-      hld: { t: '이상 로트 처리', tag: '분석·품질 직무 체험', d: '로트를 잡고, 직접 재고, 처분을 정해요', view: 'quality', main: 'TH-7d4000b6', th: ['TH-7d4000b6', 'TH-09e5f6b8', 'TH-d9bed0e1', 'TH-c7188c38'] },
-      spc: { t: 'SPC 관리도 운영실', tag: '분석·품질 직무 체험', d: '관리도에서 이상한 점을 잡아 장비를 멈춰요', view: 'quality', main: 'TH-d9bed0e1', th: ['TH-d9bed0e1', 'TH-72d11656', 'TH-a7912602', 'TH-c7188c38', 'TH-1886d83d', 'TH-7d4000b6'] },
-      wave: { t: '파형 디버거', tag: '설계 직무 체험', d: '파형에서 원인이 시작된 사이클을 찾아요', view: 'design', main: 'TH-37c9d0c1', th: ['TH-37c9d0c1', 'TH-4b96e006', 'TH-0d974c8b', 'TH-71944c8d'] },
-      eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 고쳐요', view: 'design', main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
+      rcp: { t: '식각 레시피 개발', tag: '공정·설비 직무 체험', d: '시험 웨이퍼로 조건을 찾아 양산까지 검증', view: 'process', n: 6, live: 1, main: 'TH-543f9c26', th: ['TH-543f9c26', 'TH-38867', 'TH-b942bbf5', 'TH-bf6c60f4'] },
+      fem: { t: '노광 조건 잡기', tag: '공정·설비 직무 체험', d: '공정 창의 가운데를 찾고 정렬 오차를 보정', view: 'process', n: 6, live: 1, main: 'TH-48959d30', th: ['TH-48959d30', 'TH-3345b97f', 'TH-006'] },
+      fdc: { t: '장비 파형 진단', tag: '공정·설비 직무 체험', d: '센서 파형에서 원인 부품을 찾아 복귀까지', view: 'process', n: 7, live: 1, main: 'TH-c7188c38', th: ['TH-c7188c38', 'TH-60b7bf7f', 'TH-f680dfa8', 'TH-490a07dd'] },
+      alarm: { t: '알람 대응 콘솔', tag: '현장 직무 체험', d: '알람을 읽고 장비 앞에서 하는 첫 행동', view: 'field', n: 5, main: 'TH-56e74739', th: ['TH-56e74739', 'TH-9d9a8089', 'TH-c7188c38', 'TH-23d511ae', 'TH-846bfcd1'] },
+      vac: { t: '진공 누설 찾기', tag: '현장 직무 체험', d: '밸브와 이음매를 조작해 새는 곳 찾기', view: 'field', n: 6, main: 'TH-490a07dd', th: ['TH-490a07dd', 'TH-86dd9980', 'TH-60b7bf7f'] },
+      log: { t: '인수인계 일지 쓰기', tag: '현장 직무 체험', d: '현장을 둘러보고 다음 교대에 넘길 일지 작성', view: 'field', n: 5, main: 'TH-2ea0a402', th: ['TH-2ea0a402', 'TH-cdb69a83', 'TH-846bfcd1'] },
+      wmap: { t: '웨이퍼 맵 읽기', tag: '분석·품질 직무 체험', d: '불량 모양과 자료로 원인 좁히기', view: 'quality', n: 6, main: 'TH-5a3e7f53', th: ['TH-5a3e7f53', 'TH-a7912602', 'TH-72d11656', 'TH-cc0d3a71', 'TH-7d4000b6', 'TH-09e5f6b8'] },
+      com: { t: '범인 장비 찾기', tag: '분석·품질 직무 체험', d: '로트 이력에서 의심 장비를 좁히고 실험으로 확인', view: 'quality', n: 3, main: 'TH-09e5f6b8', th: ['TH-09e5f6b8', 'TH-72d11656', 'TH-5a3e7f53'] },
+      hld: { t: '이상 로트 처리', tag: '분석·품질 직무 체험', d: '의심 로트를 잡고, 재고, 처분을 결정', view: 'quality', n: 3, main: 'TH-7d4000b6', th: ['TH-7d4000b6', 'TH-09e5f6b8', 'TH-d9bed0e1', 'TH-c7188c38'] },
+      spc: { t: 'SPC 관리도 운영실', tag: '분석·품질 직무 체험', d: '관리도에서 이상을 잡아 장비 정지', view: 'quality', n: 3, main: 'TH-d9bed0e1', th: ['TH-d9bed0e1', 'TH-72d11656', 'TH-a7912602', 'TH-c7188c38', 'TH-1886d83d', 'TH-7d4000b6'] },
+      wave: { t: '파형 디버거', tag: '설계 직무 체험', d: '파형에서 원인이 시작된 사이클 찾기', view: 'design', n: 6, main: 'TH-37c9d0c1', th: ['TH-37c9d0c1', 'TH-4b96e006', 'TH-0d974c8b', 'TH-71944c8d'] },
+      eco: { t: '타이밍 ECO 작업대', tag: '설계 직무 체험', d: '타이밍 위반을 예산 안에서 수정', view: 'design', n: 5, live: 1, main: 'TH-270a97fe', th: ['TH-270a97fe', 'TH-0d974c8b', 'TH-cf1ed26d'] }
     };
     // 장비 체험 ← 기초 이론: 이론 제목에 이 말이 들어 있으면 그 장비 체험을 이어 준다. 맞는 게 없으면 대분류(8대 공정 폴더) 기본값을 쓴다.
     const EXP_LAB_TITLE = [[/TC 본|열압착|플립 ?칩|HBM/, ['tcb']], [/이온 주입/, ['ion']], [/CMP|연마/, ['cmp']], [/세정|RCA/, ['wet']], [/ALD|원자층/, ['ald']], [/PECVD|플라즈마 CVD/, ['pecvd']], [/LPCVD|저압/, ['lpcvd']], [/CVD/, ['lpcvd', 'pecvd']], [/전해도금|ECP/, ['ecp']], [/PVD|스퍼터|배리어|시드/, ['pvd']], [/다마신/, ['pvd', 'ecp', 'cmp']], [/프로버|프로브|웨이퍼 테스트|EDS 테스트|EDS 공정/, ['probe']], [/결함 검사|리뷰 SEM/, ['insp']], [/계측|CD-?SEM/, ['met']], [/식각|에치|etch/i, ['etch']], [/노광|스캐너|감광|해상도|포토/, ['photo']], [/산화|퍼니스|Deal/, ['furn']]];

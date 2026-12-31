@@ -2,6 +2,9 @@
   {
     "date": "2026-12-31",
     "ko": [
+      "직무 체험에 ‘공정·설비 직무’ 추가: 식각 레시피 개발, 노광 조건 잡기, 장비 파형 진단 (과제 19개, 무작위 실전 포함)",
+      "직무 체험 12종에 면접 정리 추가, 전체 기록으로 강점과 보완점을 보여 주는 직무 역량 리포트 추가",
+      "직무 체험 목록 새 단장, 타이밍 ECO 작업대에 무작위 실전 추가",
       "미니게임 5종에 뒤로가기 종료 확인 창 추가",
       "전공 로드맵 ‘쓰임’에 과목별 장비·현장, 문제 상황, 직무 추가 (일부 과목 맛보기 공개, 전체는 이용권)",
       "휴대폰 전공 로드맵 과목 지도를 옆으로 넘기는 트랙으로 변경",
@@ -18,6 +21,9 @@
       "‘Dust of Mind’ 마지막 보스 연출·음향 강화 (등장, 전투, 화면 끄기, 마무리 장면)"
     ],
     "en": [
+      "Job practice: new Process & equipment role with etch recipe development, exposure setup and equipment trace diagnosis (19 tasks, random mode included)",
+      "Job practice: interview notes for all 12 practices and a skills report built from your records",
+      "Job practice: redesigned lists, random mode in the timing ECO bench",
       "Mini games: a confirm window when you press Back",
       "Major roadmap Uses: equipment, trouble cases and roles for each course (free preview on some courses, all with a pass)",
       "Major roadmap on phones: the course map is a swipeable track again",

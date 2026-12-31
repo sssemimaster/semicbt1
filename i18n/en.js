@@ -10261,3 +10261,37 @@ Object.assign(window.I18N_EN, {
   "SK하이닉스 뉴스룸, 양산기술 직무 소개": "SK hynix Newsroom, manufacturing technology role",
   "삼성전자 DS 채용, 직무소개": "Samsung DS careers, job introductions"
 });
+/* job practice cards */
+Object.assign(window.I18N_EN, {
+"직무별 업무를 직접 해 보고 결과로 평가받는 실습": "Hands-on tasks for each role, scored by results",
+"공정·설비 직무 체험": "Process & equipment practice",
+"조건을 찾고 장비의 원인을 짚는 엔지니어의 일": "How engineers set conditions and trace equipment faults",
+"설비 앞에서 겪는 상황과 판단": "Situations and decisions at the tool",
+"숫자와 맵에서 이상을 읽고 원인을 좁히는 일": "Read anomalies in numbers and maps, narrow the cause",
+"파형과 타이밍으로 설계를 바로잡는 일": "Fix designs through waveforms and timing",
+"식각 레시피 개발": "Etch recipe development",
+"노광 조건 잡기": "Exposure setup",
+"장비 파형 진단": "Equipment trace diagnosis",
+"시험 웨이퍼로 조건을 찾아 양산까지 검증": "Find the recipe on test wafers, then prove it in volume",
+"공정 창의 가운데를 찾고 정렬 오차를 보정": "Centre the process window and correct overlay",
+"센서 파형에서 원인 부품을 찾아 복귀까지": "Find the failing part from traces and return the tool",
+"시험 웨이퍼로 조건을 찾고 양산 25장으로 검증하는 공정기술 실습": "Process engineering: find a recipe on test wafers and prove it on 25 volume wafers",
+"포커스와 노광량의 공정 창을 찾고 오버레이를 보정하는 포토 실습": "Lithography: find the focus-dose window and correct overlay",
+"센서 파형에서 원인 부품을 찾아 조치하고 복귀시키는 설비기술 실습": "Equipment engineering: find the part behind a trace, repair it, return the tool",
+"알람을 읽고 장비 앞에서 하는 첫 행동": "Read the alarm and take the first action at the tool",
+"밸브와 이음매를 조작해 새는 곳 찾기": "Work valves and joints to find the leak",
+"현장을 둘러보고 다음 교대에 넘길 일지 작성": "Walk the floor and write the handover log",
+"불량 모양과 자료로 원인 좁히기": "Narrow the cause from fail patterns and data",
+"로트 이력에서 의심 장비를 좁히고 실험으로 확인": "Narrow suspect tools from lot history, confirm by experiment",
+"의심 로트를 잡고, 재고, 처분을 결정": "Hold suspect lots, measure, decide disposition",
+"관리도에서 이상을 잡아 장비 정지": "Catch anomalies on control charts and stop the tool",
+"파형에서 원인이 시작된 사이클 찾기": "Find the cycle where the bug begins",
+"타이밍 위반을 예산 안에서 수정": "Fix timing violations within budget",
+"직무 역량 리포트": "Job skills report"
+});
+Object.assign(window.I18N_EN, {
+"3점 중 2점이 같은 쪽 2σ 밖": "2 of 3 points beyond 2σ on the same side",
+"5점 중 4점이 같은 쪽 1σ 밖": "4 of 5 points beyond 1σ on the same side",
+"연속 8점이 중심선 한쪽": "8 points in a row on one side of center",
+"연속 6점이 계속 오르거나 내림": "6 points in a row rising or falling"
+});
