@@ -139,7 +139,7 @@
     ];
     const careerType = () => CAREER_TYPES.find(t => t.id === careerState.type) || CAREER_TYPES[0];
     // 고른 유형에서 건물의 역할: core 중심 · also 함께 있음 · tag 다른 회사(일이 이어짐) · off 없음 · '' 유형을 고르지 않음
-    const careerRole = (id) => { const t = careerType(); return !t.has ? '' : t.core.includes(id) ? 'core' : t.has.includes(id) ? 'also' : t.tag && t.tag[id] ? 'tag' : 'off'; };
+    const careerRole = (id, t = careerType()) => { return !t.has ? '' : t.core.includes(id) ? 'core' : t.has.includes(id) ? 'also' : t.tag && t.tag[id] ? 'tag' : 'off'; };
     const careerHas = (j, tid) => { if (j.types) return j.types.includes(tid); const t = CAREER_TYPES.find(x => x.id === tid); return !!(t && t.has && t.has.includes(j.building)); };
     // pv: 지도 아래(PC는 오른쪽) 칸에 무엇을 보여 주나 — type 회사 유형 설명 · bld 건물의 직무
     let careerState = { sel: 'fab', type: 'all', job: null, view: 'map', pv: 'type' };
@@ -267,8 +267,8 @@
       return `<svg class="ci ci-mini" viewBox="${xs[0] - 4} ${y0} ${xs[1] - xs[0] + 8} ${y1 - y0}" aria-hidden="true">${ciBase(b.plot, 0, 'pl')}<g class="bd lit">${b.draw()}</g></svg>`;
     }
     let careerEls = null;
-    function buildCareerStage() {
-      const st = document.getElementById('cStage'); if (!st) return;
+    // 단지 지도 그림 전체 (직무 지도 화면과 사이트 가이드가 함께 쓴다)
+    function ciCampus() {
       const line = (a, b, c) => { const p = ciP(...a), q = ciP(...b); return `<path class="${c}" d="M${p.map(n => n.toFixed(1)).join(' ')}L${q.map(n => n.toFixed(1)).join(' ')}"/>`; };
       const tree = (x, y, r = 5.5) => { const [a, b] = ciP(x, y); return `<ellipse class="tsh" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" rx="${r}" ry="${(r * .5).toFixed(1)}"/><circle class="tr" cx="${a.toFixed(1)}" cy="${(b - r * 1.2).toFixed(1)}" r="${r}"/>`; };
       let h = ciBox(-1.6, -1.6, 39.2, 28.2, 1.1, -1.1, null, 'gd');
@@ -284,7 +284,11 @@
       h += `<g class="jn"><path class="jl" d="${J}"/>${[A, B, C].map(p => `<circle class="jo" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4"/>`).join('')}${slow ? '' : `<g class="jc"><rect x="-6" y="-6" width="12" height="12" rx="2.500"/><path d="M-9 -2.500h3M-9 2.500h3M6 -2.500h3M6 2.500h3M-2.500 -9v3M2.500 -9v3M-2.500 6v3M2.500 6v3"/><animateMotion dur="7s" repeatCount="indefinite" path="${J}" keyPoints="0;.5;.5;1;1" keyTimes="0;.4;.52;.92;1" calcMode="spline" keySplines=".4 0 .3 1;0 0 1 1;.4 0 .3 1;0 0 1 1"/></g>`}</g>`;
       // --y 지붕 위 자리, --g 바닥 자리(그 유형에 없는 건물은 이름표가 바닥으로 내려간다)
       const lb = CAREER_BLD.map(b => { const c = CI_BLD[b.id], p = ciP(...c.at, c.top), q = c.plot, g = ciP(q[0] + q[2] / 2 - .8, q[1] + q[3] / 2 - .8), pc = (v, m) => (v / m * 100).toFixed(2) + '%'; return `<button type="button" class="ci-lb" data-b="${b.id}" style="--x:${pc(p[0], CI.W)};--y:${pc(p[1], CI.H)};--gx:${pc(g[0], CI.W)};--g:${pc(g[1], CI.H)}">${b.no ? `<i>${b.no}</i>` : ''}<span>${escH(CI_SHORT[b.id] || b.name)}</span><em></em></button>`; }).join('');
-      st.innerHTML = `<svg class="ci" viewBox="0 0 ${CI.W} ${CI.H}" aria-hidden="true">${h}</svg>${lb}`;
+      return `<svg class="ci" viewBox="0 0 ${CI.W} ${CI.H}" aria-hidden="true">${h}</svg>${lb}`;
+    }
+    function buildCareerStage() {
+      const st = document.getElementById('cStage'); if (!st) return;
+      st.innerHTML = ciCampus();
       careerEls = Array.from(st.querySelectorAll('.bd,.ci-lb'));
       st.addEventListener('click', e => { const n = e.target.closest('[data-b]'); if (n) selectCareerBuilding(n.dataset.b); });
       careerBuilt = true;
@@ -301,15 +305,15 @@
       });
       const st = document.getElementById('cStage'); st.classList.toggle('typed', typed);
       st.classList.toggle('jy', !typed || ['design', 'fab', 'pkg'].every(b => careerRole(b) === 'core'));
-      clearTimeout(careerLbT); careerLbT = setTimeout(careerLbFit, 380);
+      clearTimeout(careerLbT); careerLbT = setTimeout(() => careerLbFit(), 380);
       const lg = document.getElementById('cLegend'); if (!lg) return;
       const n = (r) => CAREER_BLD.filter(b => careerRole(b.id) === r).length;
       lg.innerHTML = typed ? [['core', '중심 건물'], ['also', '함께 있는 건물'], ['tag', '다른 회사의 건물'], ['off', '없는 건물']].filter(x => n(x[0])).map(x => `<span class="${x[0]}">${x[1]}</span>`).join('') : '';
     }
     // 바닥 이름표가 다른 이름표와 겹치면 숨긴다 (건물 자리는 그대로 누를 수 있다)
     let careerLbT = 0;
-    function careerLbFit() {
-      const all = Array.from(document.querySelectorAll('#cStage .ci-lb')); all.forEach(n => n.classList.remove('hd'));
+    function careerLbFit(st = document.getElementById('cStage')) {
+      const all = Array.from(st.querySelectorAll('.ci-lb')); all.forEach(n => n.classList.remove('hd'));
       const rc = all.map(n => n.getBoundingClientRect()), off = (n) => n.dataset.role === 'off' && !n.classList.contains('lit');
       all.forEach((n, i) => { if (off(n) && all.some((m, k) => k !== i && !off(m) && rc[i].left < rc[k].right + 3 && rc[i].right > rc[k].left - 3 && rc[i].top < rc[k].bottom + 1 && rc[i].bottom > rc[k].top - 1)) n.classList.add('hd'); });
     }
@@ -4097,11 +4101,10 @@
       navTo('view-quiz'); renderQuiz();
     }
     // =====================================================
-    // 🧭 사이트 가이드: 첫 방문 화면을 겸하는 소개 화면. 웨이퍼 노광 장면 → 장비 · 직무 체험 · 트랜지스터 · 직무 지도 → 구성 배치도 · 순서 · 무료와 이용권
-    //  - 배치도의 구역·칸 이름은 메뉴와 똑같이 맞춘다. 메뉴나 무료 범위가 바뀌면 여기도 같이 고친다
-    //  - 개수는 자료에서 센다(gdCounts). 아직 안 온 자료의 자리는 비워 뒀다가 도착하면 채운다
-    //  - 화면에 보이는 장면만 움직이고(gdLive), 움직임 줄이기 설정이면 완성된 모습으로 보여 준다
-    //  - 문구는 jW(한국어, 영어)로 함께 적는다
+    // 🧭 사이트 가이드: 첫 방문 화면을 겸하는 소개 화면. 장(chapter) 순서는 GD_CH, 문구는 jW(한국어, 영어)
+    //  - 화면 그림은 실제 화면의 것을 함께 쓴다: 웨이퍼 waferSVG · 단지 지도 ciCampus · 직무 체험 JX_SEC/JX_ART · 미니게임 .mg-card · 장비 영상 guide/
+    //  - 배치도의 구역·칸 이름은 메뉴와 똑같이 맞춘다. 메뉴나 무료 범위가 바뀌면 여기도 같이 고친다. 개수는 자료에서 센다(gdCounts)
+    //  - 화면에 보이는 장만 움직이고(gdLive), 움직임 줄이기 설정이면 완성된 모습으로 보여 준다
     // =====================================================
     // 칸: [이동, 이름, 설명, 일부 이용권 여부, 모양, 개수 열쇠]
     const GD_MAP = [
@@ -4109,7 +4112,7 @@
         ['theory', ['이론', 'Theory'], ['8대 공정·소자·첨단 기술 해설', 'Processes, devices and new technology'], 1, 'big', 'theory'],
         ['glossary', ['단어장', 'Glossary'], ['핵심 용어와 뜻', 'Key terms and meanings'], 0, '', 'glossary'],
         ['formula', ['수식 암기', 'Formulas'], ['수식의 의미와 적용', 'What each formula means'], 1, '', 'formula'],
-        ['roadmap', ['로드맵', 'Roadmap'], ['전공 과목과 반도체의 연결', 'How major courses connect to chips'], 1, 'wide', 'majors']]],
+        ['roadmap', ['로드맵', 'Roadmap'], ['전공 과목과 반도체의 연결', 'How major courses connect to chips'], 1, 'wide', 'track']]],
       ['work', ['실전', 'Practice'], [
         ['experience', ['직무 체험', 'Job practice'], ['직무의 판단 연습과 장비 조작', 'Job decisions and equipment operation'], 1, 'big', 'jx'],
         ['quiz', ['문제', 'Quiz'], ['과목별 풀이와 모의고사', 'By subject, plus mock exams'], 0, '', 'quiz'],
@@ -4145,176 +4148,111 @@
         ['formula', ['수식 암기', 'Formulas'], ['자주 쓰는 수식 정리', 'Organize common formulas']],
         ['quiz', ['문제', 'Quiz'], ['이해 확인', 'Check understanding']]]]
     ];
-    // 장비·계기판·건물 그림 (글자 없는 SVG)
-    function gdArt() {
-      // 파형: 칸당 10px, 20칸을 두 번 이어 붙여 왼쪽으로 흘려 보낸다
-      const wv = (y, cells) => { let d = `M0,${cells[0] ? y : y + 14}`, p = cells[0]; for (let i = 0; i < cells.length * 2; i++) { const v = cells[i % cells.length]; if (v !== p) d += `V${v ? y : y + 14}`; d += `h10`; p = v; } return d; };
-      const clk = [], dat = [0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0], q = [0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0];
-      for (let i = 0; i < 20; i++) clk.push(i % 2 ? 0 : 1);
-      const mockAlm = `<span class="gd-log"><span style="--l:0">12:03:41&nbsp; TEMP &nbsp;&nbsp;OK</span><span style="--l:1">12:03:44&nbsp; RF &nbsp;&nbsp;&nbsp;&nbsp;OK</span><span class="al" style="--l:2">12:03:47&nbsp; ALARM &nbsp;CH2 PRESS HIGH</span><span class="q" style="--l:3">12:03:48&nbsp; ACTION ?<i></i></span></span>`;
-      const mockSpc = `<svg viewBox="0 0 200 100" preserveAspectRatio="none" class="gd-spc"><line x1="0" y1="20" x2="200" y2="20" class="ucl"/><line x1="0" y1="80" x2="200" y2="80" class="ucl"/><line x1="0" y1="50" x2="200" y2="50" class="cl"/><polyline class="ln" points="0,52 14,48 28,55 42,46 56,53 70,49 84,57 98,47 112,52 126,44 140,50 154,38 168,24 182,14 196,7"/><circle class="pt" cx="196" cy="7" r="4"/></svg>`;
-      const mockWav = `<svg viewBox="0 0 200 100" preserveAspectRatio="none" class="gd-wav"><g class="gd-wvs"><path d="${wv(10, clk)}"/><path d="${wv(40, dat)}"/><path class="bad" d="${wv(70, q)}"/></g><line x1="132" y1="2" x2="132" y2="98" class="cur"/></svg>`;
-      const mockEco = `<span class="gd-eco"><small>SLACK</small><b class="gd-slack">-0.18</b><small>ns</small><span class="gd-ecop"><i></i><i></i><i></i><i></i></span></span>`;
-
-      // ---- 공정 장비 가동 화면 3종 (식각 · 증착 · 노광). 움직임은 CSS, 진행 값(--p, --l0~3)은 gdEqPaint 가 넣는다 ----
-      const GAPS = [180, 222, 264, 306];
-      const ions = GAPS.map((g, gi) => [0, 1, 2].map(j => `<circle class="gd-ion" cx="${g + (j - 1) * 3}" cy="72" r="2.2" style="--d:${((gi * 3 + j) * .31).toFixed(2)}s"/>`).join('')).join('') + [160, 201, 243, 285, 327].map((x, i) => `<circle class="gd-ion dm" cx="${x}" cy="72" r="1.8" style="--d:${(i * .27 + .12).toFixed(2)}s"/>`).join('');
-      const byp = GAPS.map((g, i) => `<circle class="gd-by" cx="${g}" cy="186" r="2" style="--d:${(i * .55).toFixed(2)}s"/>`).join('');
-      const resist = [146, 188, 230, 272, 314].map(x => `<rect class="gd-rs" x="${x}" y="179" width="26" height="7" rx="1.5"/>`).join('');
-      const trench = GAPS.map(g => `<rect class="gd-tr" x="${g - 8}" y="186" width="16" height="13"/>`).join('');
-      const scEtch = `<svg viewBox="54 0 372 270" class="gd-sv" aria-hidden="true"><defs><radialGradient id="gdPl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f0f9ff"/><stop offset=".3" stop-color="#22d3ee" stop-opacity=".85"/><stop offset=".7" stop-color="#a855f7" stop-opacity=".4"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient></defs><rect class="gd-cw" x="70" y="34" width="340" height="206" rx="16"/><path class="gd-pipe" d="M240 6V44"/><circle class="gd-gas" cx="240" cy="12" r="2.2"/><circle class="gd-gas" cx="240" cy="12" r="2.2" style="--d:.5s"/><circle class="gd-gas" cx="240" cy="12" r="2.2" style="--d:1s"/><rect class="gd-el" x="120" y="44" width="240" height="9" rx="3"/><path class="gd-pipe rf" d="M360 48H424"/><ellipse class="gd-pl2" cx="240" cy="124" rx="124" ry="52" fill="url(#gdPl)"/><ellipse class="gd-pl" cx="240" cy="124" rx="112" ry="44" fill="url(#gdPl)"/>${ions}${byp}<rect class="gd-si" x="140" y="186" width="200" height="14"/>${trench}${resist}<rect class="gd-chk" x="120" y="200" width="240" height="28" rx="5"/></svg>`;
-      const molA = [158, 184, 210, 236, 256].map((x, i) => `<circle class="gd-mol a" cx="${x}" cy="62" r="3.2" style="--d:${(i * .2).toFixed(2)}s"/>`).join('');
-      const molB = [224, 250, 276, 302, 326].map((x, i) => `<circle class="gd-mol b" cx="${x}" cy="62" r="3.2" style="--d:${(1.5 + i * .2).toFixed(2)}s"/>`).join('');
-      const scDep = `<svg viewBox="54 0 372 270" class="gd-sv" aria-hidden="true"><defs></defs><rect class="gd-cw" x="70" y="34" width="340" height="206" rx="16"/><path class="gd-pipe a" d="M190 6V44"/><path class="gd-pipe b" d="M290 6V44"/><rect class="gd-el" x="120" y="44" width="240" height="9" rx="3"/>${molA}${molB}<rect class="gd-si" x="140" y="190" width="200" height="12"/><rect class="gd-ly l0" x="140" y="184" width="200" height="6"/><rect class="gd-ly l1" x="140" y="178" width="200" height="6"/><rect class="gd-ly l2" x="140" y="172" width="200" height="6"/><rect class="gd-ly l3" x="140" y="166" width="200" height="6"/><rect class="gd-chk" x="120" y="202" width="240" height="28" rx="5"/><rect class="gd-heat" x="126" y="234" width="228" height="4" rx="2"/></svg>`;
-      const scLitho = `<svg viewBox="44 0 392 270" class="gd-sv" aria-hidden="true"><defs><radialGradient id="gdSrc"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient><linearGradient id="gdBm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd6fe" stop-opacity=".85"/><stop offset="1" stop-color="#67e8f9" stop-opacity=".25"/></linearGradient><pattern id="gdDie" width="20" height="4" patternUnits="userSpaceOnUse"><rect x="3" width="14" height="4" rx="1" fill="#67e8f9"/></pattern></defs><rect class="gd-cw" x="50" y="6" width="380" height="258" rx="18"/><g class="gd-srg"><circle cx="240" cy="26" r="26" fill="url(#gdSrc)"/><circle cx="240" cy="26" r="6" fill="#fff"/></g><polygon class="gd-bm" points="231,36 249,36 330,84 150,84"/><g class="gd-rt"><rect class="gd-rtb" x="150" y="84" width="180" height="9" rx="2"/>${[162, 186, 206, 232, 254, 278, 302, 318].map(x => `<rect class="gd-rtp" x="${x}" y="84" width="${6 + (x % 3) * 3}" height="9"/>`).join('')}</g><path class="gd-lens" d="M164 108H316L276 154H204Z"/><path class="gd-lensl" d="M184 120H296M200 134H280"/><polygon class="gd-bm" points="226,154 254,154 249,188 231,188"/><ellipse class="gd-spot" cx="240" cy="190" rx="26" ry="5" fill="#e0f2fe"/><g class="gd-wst"><rect class="gd-si" x="90" y="190" width="300" height="10"/><rect class="gd-exp" x="90" y="186" width="300" height="4" fill="url(#gdDie)"/><rect class="gd-chk" x="80" y="200" width="320" height="26" rx="5"/></g></svg>`;
-      return { mockAlm, mockSpc, mockWav, mockEco, scenes: [scEtch, scDep, scLitho] };
-    }
-    function gdSkySvg() {
-      // ---- 직무 지도 스카이라인: 직무 지도 탭의 건물 · 회사 유형 데이터(CAREER_BLD / CAREER_TYPES)를 그대로 쓴다 ----
-      const SG = CAREER_G, SX = { glass: [12, 10, 2, 2, 8, 6], grid: [16, 18, 4, 4, 8, 10], plain: [30, 20, 8, 6, 14, 8], band: [10, 16, 0, 5, 10, 6], led: [8, 8, 2, 2, 4, 4] };
-      const skyDefs = Object.keys(SX).map(k => { const s = SX[k]; return `<pattern id="gdW-${k}" width="${s[0]}" height="${s[1]}" patternUnits="userSpaceOnUse"><rect class="gd-pw" x="${s[2]}" y="${s[3]}" width="${s[4]}" height="${s[5]}" rx="1"/></pattern>`; }).join('');
-      let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-      const skyB = CAREER_BLD.map((b, bi) => ({ b, bi })).sort((a, c) => a.b.z - c.b.z || a.bi - c.bi).map(({ b }) => {
-        const y = SG - b.h, s = SX[b.win] || SX.grid;
-        const parts = (b.parts || []).map(p => {
-          const px = b.x + p.dx, py = y + p.dy;
-          if (p.k === 'saw') { const n = 6, tw = p.w / n; let d = ''; for (let i = 0; i < n; i++) d += `M${px + i * tw},${py + p.h}V${py}L${px + (i + 1) * tw},${py + p.h}Z`; return `<path class="gd-bp" d="${d}"/>`; }
-          if (p.k === 'dome') return `<path class="gd-bp" d="M${px},${py + p.h}A${p.w / 2},${p.h} 0 0 1 ${px + p.w},${py + p.h}Z"/>`;
-          return `<rect class="gd-bp" x="${px}" y="${py}" width="${p.w}" height="${p.h}" rx="${p.k === 'tower' ? 8 : 1}"/>`;
-        }).join('');
-        const x0 = Math.ceil((b.x + 8) / s[0]), x1 = Math.floor((b.x + b.w - 8) / s[0]) - 1, y0 = Math.ceil((y + 12) / s[1]), y1 = Math.floor((SG - 10) / s[1]) - 1;
-        let lit = ''; for (let i = 0; i < 7 && x1 >= x0 && y1 >= y0; i++) { const cx = x0 + Math.floor(rnd() * (x1 - x0 + 1)), cy = y0 + Math.floor(rnd() * (y1 - y0 + 1)); lit += `<rect class="gd-lit" x="${cx * s[0] + s[2]}" y="${cy * s[1] + s[3]}" width="${s[4]}" height="${s[5]}" style="--d:${(rnd() * 3.6).toFixed(2)}s"/>`; }
-        const top = Math.min(y, ...(b.parts || []).map(p => y + p.dy));
-        const smoke = b.id === 'fab' ? [40, 100, 160].map((dx, i) => `<circle class="gd-smk" cx="${b.x + dx + 8}" cy="${y - 92}" r="5" style="--d:${(i * .9).toFixed(1)}s"/>`).join('') : '';
-        return `<g class="gd-bd" data-b="${b.id}" data-l="${((b.x + b.w / 2) / 1280 * 100).toFixed(1)}" data-t="${((top + 100) / 570 * 100).toFixed(1)}" onclick="gdSkPick('${b.id}')">${parts}<rect class="gd-bb" x="${b.x}" y="${y}" width="${b.w}" height="${b.h}" rx="3"/><rect x="${b.x + 6}" y="${y + 10}" width="${b.w - 12}" height="${b.h - 16}" fill="url(#gdW-${b.win})"/>${lit}${smoke}</g>`;
-      }).join('');
-      return `<svg viewBox="0 -100 1280 570" class="gd-skv" aria-hidden="true"><defs>${skyDefs}</defs><rect class="gd-gr" x="0" y="${SG}" width="1280" height="30"/><line class="gd-grl" x1="0" y1="${SG}" x2="1280" y2="${SG}"/>${skyB}</svg>`;
-    }
-    // ---- 첫 장면: 웨이퍼에 다이가 한 칸씩 노광되는 캔버스 ----
-    //  바탕(빈 웨이퍼)과 새겨진 칸을 따로 그려 두고 매 프레임에는 겹쳐 찍기만 한다. 화면 밖이면 멈춘다
+    // ---- 첫 장면: 홈의 학습 웨이퍼(waferCells)를 비스듬히 눕혀 회로를 한 칸씩 새긴다 ----
+    //  바탕(빈 웨이퍼)과 새긴 회로를 따로 그려 두고 매 프레임에는 겹쳐 찍기만 한다. 화면 밖이면 멈춘다
     function gdWafer(cv, still) {
       const g = cv.getContext('2d'); if (!g) return null;
       const mk = () => document.createElement('canvas'), base = mk(), acc = mk(), bg = base.getContext('2d'), ag = acc.getContext('2d');
-      const N = 13, TILT = .56, PERS = .17, STEP = 52, HOLD = 6500, FADE = 700;
-      const dies = [];
-      for (let r = 0, s = 2 / N; r < N; r++) for (let k = 0; k < N; k++) {
-        const c = r % 2 ? N - 1 - k : k, u = -1 + c * s, v = -1 + r * s;   // 한 줄씩 지그재그로 (스텝 앤드 스캔 순서)
-        if ([[u, v], [u + s, v], [u, v + s], [u + s, v + s]].every((q) => Math.hypot(q[0], q[1]) < 1.02)) dies.push({ u: u + s * .06, v: v + s * .06, s: s * .88, t: (u + v + 2 + s) / 4, seed: r * 31 + c * 7, dir: r % 2 });
-      }
-      const TOTAL = dies.length * STEP;
-      let W = 0, H = 0, cx = 0, cy = 0, R = 0, raf = 0, clock = 0, last = 0, done = 0, shift = 0;
+      const TILT = .6, PERS = .16, STEP = 78, HOLD = 7000, FADE = 700, U = 140, HALF = 12, dk = isDark();
+      const PR = dk ? [[103, 232, 249], [167, 139, 250], [244, 114, 182]] : [[8, 145, 178], [109, 40, 217], [219, 39, 119]];   // 홈 웨이퍼의 프리즘 색
+      const tint = (t, a) => { const k = Math.max(0, Math.min(.999, t)) * 2, i = k | 0, f = k - i, A = PR[i], B = PR[i + 1]; return `rgba(${A.map((v, n) => Math.round(v + (B[n] - v) * f)).join(',')},${a})`; };
+      const rows = {}; waferCells(0).forEach((c) => (rows[c.cy] = rows[c.cy] || []).push(c));
+      const cells = Object.keys(rows).map(Number).sort((a, b) => a - b).flatMap((y, i) => rows[y].sort((a, b) => (i % 2 ? b.cx - a.cx : a.cx - b.cx)).map((c) => {
+        const pts = []; let x = 0, y0 = 0;
+        c.d.replace(/M(\S+) (\S+)|H(\S+)|V(\S+)/g, (m, mx, my, h, v) => { if (mx != null) { x = +mx; y0 = +my; } else if (h != null) x = +h; else y0 = +v; pts.push([x / U, y0 / U]); return m; });
+        return { u: c.cx / U, v: c.cy / U, pts, dir: i % 2, t: (c.cx + c.cy + 200) / 400 };
+      }));
+      const TOTAL = cells.length * STEP, h2 = HALF / U;
+      let W = 0, H = 0, cx = 0, cy = 0, R = 0, raf = 0, clock = 0, last = 0, done = 0, spin = 0;
       const P = (u, v) => { const k = 1 / (1 - v * PERS); return [cx + u * R * k, cy + v * R * TILT * k]; };
-      const path = (c, pts) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
-      const quad = (d, v0, v1) => [P(d.u, v0), P(d.u + d.s, v0), P(d.u + d.s, v1), P(d.u, v1)];
-      // 박막 간섭색: 보라 → 파랑 → 청록 → 금색
-      const hue = (t) => (t < .62 ? 272 - t / .62 * 87 : 185 - (t - .62) / .38 * 140) + shift;
+      const trace = (c, pts) => { c.beginPath(); pts.forEach((p, i) => { const q = P(p[0], p[1]); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); };
+      const box = (d) => [[d.u - h2, d.v - h2], [d.u + h2, d.v - h2], [d.u + h2, d.v + h2], [d.u - h2, d.v + h2]];
+      const ring = (r, a0, a1, n) => { const p = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; p.push([Math.cos(a) * r, Math.sin(a) * r]); } return p; };
       function lit(c, d) {
-        const h = hue(d.t), at = (a, b) => P(d.u + d.s * a, d.v + d.s * b), a0 = at(0, 0), a1 = at(1, 1);
-        const gr = c.createLinearGradient(a0[0], a0[1], a1[0], a1[1]);
-        gr.addColorStop(0, `hsla(${h},88%,64%,.62)`); gr.addColorStop(.55, `hsla(${h + 28},85%,48%,.3)`); gr.addColorStop(1, `hsla(${h - 22},90%,58%,.5)`);
-        path(c, quad(d, d.v, d.v + d.s)); c.fillStyle = gr; c.fill(); c.lineWidth = 1; c.strokeStyle = `hsla(${h},92%,78%,.75)`; c.stroke();
-        let z = d.seed * 9301 + 49297; const rnd = () => (z = (z * 9301 + 49297) % 233280) / 233280;
-        const line = (pts) => { c.beginPath(); pts.forEach((p, i) => { const q = at(p[0], p[1]); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.stroke(); };
-        c.strokeStyle = `hsla(${h},100%,88%,.6)`; c.lineWidth = .8;
-        const kind = d.seed % 3;
-        if (kind === 0) for (let i = 1; i < 6; i++) { line([[.12, i / 6], [.44, i / 6]]); line([[.56, i / 6], [.88, i / 6]]); }   // 메모리 배열
-        else if (kind === 1) for (let i = 0; i < 4; i++) { const y = .16 + i * .22, m = .25 + rnd() * .5; line([[.1, y], [m, y], [m, y + .12], [.9, y + .12]]); }   // 로직 배선
-        else for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const x = .14 + i * .27, y = .14 + j * .27, w = .14 + rnd() * .06; line([[x, y], [x + w, y], [x + w, y + w], [x, y + w], [x, y]]); }   // 패드
+        trace(c, box(d)); c.closePath(); c.fillStyle = tint(d.t, dk ? .16 : .12); c.fill(); c.strokeStyle = tint(d.t, .5); c.lineWidth = Math.max(.8, R * .004); c.stroke();
+        c.lineJoin = c.lineCap = 'round'; trace(c, d.pts);
+        c.strokeStyle = tint(d.t, dk ? .28 : .16); c.lineWidth = R * .042; c.stroke();
+        c.strokeStyle = tint(d.t, 1); c.lineWidth = R * .0135; c.stroke();
+        const e = d.pts[d.pts.length - 1], q = P(e[0], e[1]); c.beginPath(); c.arc(q[0], q[1], R * .014, 0, 7); c.fillStyle = tint(d.t, 1); c.fill();
       }
       function drawBase() {
-        const ring = (r, dy) => { const p = []; for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2, q = P(Math.cos(a) * r, Math.sin(a) * r); p.push([q[0], q[1] + dy]); } return p; };
-        path(bg, ring(1.09, R * .055)); bg.fillStyle = '#1b2350'; bg.fill();
-        const gr = bg.createRadialGradient(cx - R * .3, cy - R * .25, R * .05, cx, cy, R * 1.3);
-        gr.addColorStop(0, '#1c2754'); gr.addColorStop(.6, '#0e1534'); gr.addColorStop(1, '#090e24');
-        path(bg, ring(1.09, 0)); bg.fillStyle = gr; bg.fill(); bg.lineWidth = 1.4; bg.strokeStyle = 'rgba(160,180,255,.55)'; bg.stroke();
-        bg.lineWidth = 1; bg.strokeStyle = 'rgba(150,170,230,.2)'; dies.forEach((d) => { path(bg, quad(d, d.v, d.v + d.s)); bg.stroke(); });
+        const sh = bg.createRadialGradient(cx, cy + R * .34, R * .2, cx, cy + R * .34, R * 1.25); sh.addColorStop(0, dk ? 'rgba(56,189,248,.28)' : 'rgba(79,70,229,.26)'); sh.addColorStop(1, 'rgba(79,70,229,0)');
+        bg.save(); bg.translate(0, cy + R * .34); bg.scale(1, .42); bg.translate(0, -(cy + R * .34)); bg.fillStyle = sh; bg.fillRect(cx - R * 1.4, cy - R * 1.4, R * 2.8, R * 3.4); bg.restore();
+        const rim = ring(1, 0, Math.PI * 2, 96);
+        bg.save(); bg.translate(0, R * .05); trace(bg, rim); bg.fillStyle = dk ? '#1a2550' : '#8fa1bd'; bg.fill(); bg.restore();
+        const gr = bg.createRadialGradient(cx - R * .35, cy - R * .4, R * .05, cx, cy, R * 1.15);
+        (dk ? [[0, '#3d4968'], [.55, '#1b2542'], [1, '#0b1122']] : [[0, '#ffffff'], [.55, '#dbe3ee'], [1, '#a3b3c9']]).forEach((s) => gr.addColorStop(s[0], s[1]));
+        trace(bg, rim); bg.fillStyle = gr; bg.fill(); bg.lineWidth = 1.2; bg.strokeStyle = dk ? 'rgba(170,190,255,.55)' : 'rgba(255,255,255,.95)'; bg.stroke();
+        trace(bg, ring(.957, 0, Math.PI * 2, 96)); bg.lineWidth = 1; bg.strokeStyle = dk ? 'rgba(255,255,255,.08)' : 'rgba(100,116,139,.22)'; bg.stroke();
+        cells.forEach((d) => { trace(bg, box(d)); bg.closePath(); bg.fillStyle = dk ? 'rgba(255,255,255,.02)' : 'rgba(255,255,255,.42)'; bg.fill(); bg.strokeStyle = dk ? 'rgba(148,163,184,.2)' : 'rgba(71,85,105,.2)'; bg.stroke(); trace(bg, d.pts); bg.strokeStyle = dk ? 'rgba(148,163,184,.2)' : 'rgba(120,140,170,.45)'; bg.stroke(); });
       }
       function size() {
         const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return false;
-        const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        const dpr = Math.min(1.75, window.devicePixelRatio || 1);
         W = w; H = h; [cv, base, acc].forEach((c) => { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); });
         [g, bg, ag].forEach((c) => c.setTransform(dpr, 0, 0, dpr, 0, 0));
-        const wide = h > 380;
-        cx = w * .5; R = wide ? Math.min(w * .41, h * .6) : Math.min(w * .43, h * .7); cy = wide ? h * .57 : h * .6;
-        drawBase(); for (let i = 0; i < done; i++) lit(ag, dies[i]);
+        R = Math.min(w * .4, h * .62); cx = w * .5; cy = h * .5;
+        drawBase(); for (let i = 0; i < done; i++) lit(ag, cells[i]);
         return true;
       }
-      const stamp = (alpha) => { g.clearRect(0, 0, W, H); g.drawImage(base, 0, 0, W, H); g.globalAlpha = alpha; g.drawImage(acc, 0, 0, W, H); g.globalAlpha = 1; };
-      // 지금 새기는 칸: 빛기둥 + 훑고 지나가는 슬릿
+      const stamp = (a) => {
+        g.clearRect(0, 0, W, H); g.drawImage(base, 0, 0, W, H); g.globalAlpha = a; g.drawImage(acc, 0, 0, W, H); g.globalAlpha = 1;
+        g.lineCap = 'round'; g.lineWidth = Math.max(2, R * .017);   // 과목 네 가지를 뜻하는 바깥 고리
+        RING_CATS.forEach(([, c], i) => { const a0 = spin + i * Math.PI / 2 + .1; trace(g, ring(1.13, a0, a0 + Math.PI / 2 - .2, 20)); g.strokeStyle = c; g.globalAlpha = dk ? .8 : .7; g.stroke(); }); g.globalAlpha = 1;
+      };
+      // 지금 새기는 칸: 위에서 내려온 빛 + 회로를 따라가는 끝점
       function beam(d, p) {
-        const fwd = !d.dir, v = fwd ? d.v + d.s * p : d.v + d.s * (1 - p);
-        g.save(); path(g, quad(d, fwd ? d.v : v, fwd ? v : d.v + d.s)); g.clip(); lit(g, d); g.restore();
-        const l = P(d.u, v), r = P(d.u + d.s, v), mx = (l[0] + r[0]) / 2, top = Math.max(0, l[1] - H * .7), sx = cx + (mx - cx) * .25;
-        g.globalCompositeOperation = 'lighter';
-        const bm = g.createLinearGradient(0, top, 0, l[1]); bm.addColorStop(0, 'rgba(167,139,250,0)'); bm.addColorStop(.75, 'rgba(147,160,255,.16)'); bm.addColorStop(1, 'rgba(165,243,252,.6)');
-        path(g, [[sx - 3, top], [sx + 3, top], r, l]); g.fillStyle = bm; g.fill();
-        const gl = g.createRadialGradient(mx, l[1], 0, mx, l[1], R * .2); gl.addColorStop(0, 'rgba(224,250,255,.75)'); gl.addColorStop(.35, 'rgba(103,232,249,.28)'); gl.addColorStop(1, 'rgba(103,232,249,0)');
-        g.fillStyle = gl; g.beginPath(); g.arc(mx, l[1], R * .2, 0, Math.PI * 2); g.fill();
-        g.strokeStyle = '#ecfeff'; g.lineWidth = 2; g.beginPath(); g.moveTo(l[0] - 2, l[1]); g.lineTo(r[0] + 2, r[1]); g.stroke();
-        g.globalCompositeOperation = 'source-over';
+        const n = d.pts.length - 1, k = p * n, i = Math.min(n - 1, k | 0), f = k - i, A = d.pts[i], B = d.pts[i + 1], e = [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f], q = P(e[0], e[1]);
+        g.lineJoin = g.lineCap = 'round'; trace(g, d.pts.slice(0, i + 1).concat([e])); g.strokeStyle = tint(d.t, 1); g.lineWidth = R * .0135; g.stroke();
+        const top = Math.max(0, q[1] - H * .75), sx = cx + (q[0] - cx) * .55, C = dk ? '165,243,252' : '99,102,241', w = R * .05;
+        const bm = g.createLinearGradient(0, top, 0, q[1]); bm.addColorStop(0, `rgba(${C},0)`); bm.addColorStop(.7, `rgba(${C},${dk ? .14 : .1})`); bm.addColorStop(1, `rgba(${C},${dk ? .7 : .55})`);
+        g.beginPath(); g.moveTo(sx - 2, top); g.lineTo(sx + 2, top); g.lineTo(q[0] + w * .5, q[1]); g.lineTo(q[0] - w * .5, q[1]); g.closePath(); g.fillStyle = bm; g.fill();
+        const gl = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], R * .17); gl.addColorStop(0, dk ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,1)'); gl.addColorStop(.18, `rgba(${C},.6)`); gl.addColorStop(1, `rgba(${C},0)`);
+        g.fillStyle = gl; g.beginPath(); g.arc(q[0], q[1], R * .17, 0, 7); g.fill();
       }
       function sheen(q) {
+        g.save(); trace(g, ring(1, 0, Math.PI * 2, 48)); g.clip();
         const x = cx - R * 1.9 + q * R * 3.8, gr = g.createLinearGradient(x - R * .5, cy - R * .4, x + R * .5, cy + R * .4);
-        gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(236,254,255,.34)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-        g.globalCompositeOperation = 'source-atop'; g.fillStyle = gr; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+        gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, `rgba(255,255,255,${dk ? .26 : .75})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
       }
       function frame(t) {
         raf = requestAnimationFrame(frame);
         if (last && t - last < 31) return;   // 초당 30장이면 충분
-        clock += last ? Math.min(80, t - last) : 0; last = t;
-        if (clock > TOTAL + HOLD + FADE) { clock = 0; done = 0; shift = (shift + 40) % 120; ag.clearRect(0, 0, W, H); }
-        const n = Math.min(dies.length, Math.floor(clock / STEP));
-        while (done < n) lit(ag, dies[done++]);
-        if (clock < TOTAL) { stamp(1); if (done < dies.length) beam(dies[done], (clock % STEP) / STEP); return; }
+        const dt = last ? Math.min(80, t - last) : 0; last = t; clock += dt; spin += dt * .00012;
+        if (clock > TOTAL + HOLD + FADE) { clock = 0; done = 0; ag.clearRect(0, 0, W, H); }
+        const n = Math.min(cells.length, Math.floor(clock / STEP));
+        while (done < n) lit(ag, cells[done++]);
+        if (clock < TOTAL) { stamp(1); if (done < cells.length) beam(cells[done], (clock % STEP) / STEP); return; }
         const el = clock - TOTAL;
         stamp(el > HOLD ? Math.max(0, 1 - (el - HOLD) / FADE) : 1);
-        if (el % 3200 < 1400) sheen((el % 3200) / 1400);
+        if (el % 3400 < 1500) sheen((el % 3400) / 1500);
       }
-      const full = () => { while (done < dies.length) lit(ag, dies[done++]); stamp(1); };
+      const full = () => { while (done < cells.length) lit(ag, cells[done++]); spin = -.6; stamp(1); };
       return {
         start() { if (raf) return; if (!W && !size()) return; if (still) { full(); return; } last = 0; raf = requestAnimationFrame(frame); },
         stop() { if (raf) cancelAnimationFrame(raf); raf = 0; },
         resize() { if (cv.clientWidth === W && cv.clientHeight === H) return; if (size()) { if (still) full(); else stamp(1); } }
       };
     }
-    // ---- 트랜지스터 단면: 만드는 순서대로 층이 올라가고 마지막에 전류가 흐른다 ----
-    const GD_FET = [
-      [['기판', 'Substrate'], ['p형 실리콘 웨이퍼', 'A p-type silicon wafer']],
-      [['게이트 산화막', 'Gate oxide'], ['기판 위에 얇은 절연막 형성', 'A thin insulating film on the substrate']],
-      [['게이트 전극', 'Gate electrode'], ['폴리실리콘 증착 후 패터닝', 'Polysilicon deposited, then patterned']],
-      [['소스·드레인', 'Source and drain'], ['게이트를 마스크 삼아 n형 불순물 주입', 'n-type implant using the gate as a mask']],
-      [['동작', 'Operation'], ['게이트 전압이 문턱전압을 넘으면 채널 형성, 드레인 전압으로 전자 이동', 'Above threshold a channel forms, and the drain voltage moves electrons through it']]
-    ];
-    function gdFetSvg() {
-      const t = (x, y, s, cls) => `<text x="${x}" y="${y}" text-anchor="middle" class="${cls || 'gd-ft'}">${escH(s)}</text>`;
-      const imp = [78, 100, 122, 278, 300, 322].map((x, i) => `<path class="gd-imp" d="M${x} 62v30m-4-6 4 6 4-6" style="--d:${(i % 3) * .18}s"/>`).join('');
-      const e = [0, 1, 2, 3, 4].map((i) => `<circle class="gd-ele" cx="134" cy="145" r="3" style="--d:${(i * .32).toFixed(2)}s"/>`).join('');
-      return `<svg viewBox="0 0 400 250" class="gd-fetsv" aria-hidden="true">
-<rect class="gd-sub" x="30" y="140" width="340" height="90" rx="6"/>${t(200, 208, jW('p형 실리콘 기판', 'p-type silicon'))}
-<g class="gd-f4"><path class="gd-np" d="M50 140H146V168Q146 184 130 184H66Q50 184 50 168Z"/><path class="gd-np" d="M254 140H350V168Q350 184 334 184H270Q254 184 254 168Z"/>${t(92, 168, jW('n+ 소스', 'n+ source'), 'gd-ftd')}${t(308, 168, jW('n+ 드레인', 'n+ drain'), 'gd-ftd')}</g>
-<g class="gd-imps">${imp}</g>
-<g class="gd-f2"><rect class="gd-ox" x="140" y="129" width="120" height="11"/></g>
-<g class="gd-f3"><rect class="gd-gt" x="140" y="84" width="120" height="45" rx="4"/>${t(200, 112, jW('게이트', 'Gate'), 'gd-ftd')}</g>
-<g class="gd-f5"><rect class="gd-chn" x="146" y="141" width="108" height="8" rx="3"/>${e}<path class="gd-wire" d="M200 84V52M82 140V104M318 140V104"/><rect class="gd-met" x="68" y="96" width="28" height="10" rx="2"/><rect class="gd-met" x="304" y="96" width="28" height="10" rx="2"/>${t(200, 42, 'VG > Vth')}${t(82, 86, 'S')}${t(318, 86, 'D')}</g></svg>`;
-    }
-    function gdFetSet(i) {
-      const c = gdCtx; if (!c) return; c.fet = i;
-      const f = c.root.querySelector('.gd-fet'); if (!f) return;
-      f.dataset.step = i + 1;
-      f.querySelectorAll('.gd-fsteps button').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'step' : 'false'));
-    }
 
-    const GD_SEC = [[1, ['장비', 'Equipment']], [2, ['직무 체험', 'Job practice']], [3, ['이론', 'Theory']], [4, ['직무 지도', 'Career map']], [5, ['사이트 구성', 'Site map']], [8, ['무료와 이용권', 'Free and pass']]];
-    const GD_TICK = [['산화', 'Oxidation'], ['포토', 'Lithography'], ['식각', 'Etch'], ['증착', 'Deposition'], ['이온주입', 'Implantation'], ['CMP', 'CMP'], ['금속배선', 'Metallization'], ['세정', 'Cleaning'], ['패키징', 'Packaging'], ['테스트', 'Test'], ['EUV', 'EUV'], ['HBM', 'HBM'], ['GAA', 'GAA']];
-    // 장비 화면: r 은 계기판 [이름, 진행값(0~1) → 표시 값]
-    const GD_EQ = [
-      { t: ['식각', 'Etch'], n: ['플라즈마 식각 (RIE)', 'Plasma etch (RIE)'], d: ['플라즈마 속 이온이 웨이퍼에 충돌. 마스크로 가리지 않은 곳만 깎여 회로의 홈 형성.', 'Ions from the plasma hit the wafer. Only the unmasked areas are etched, forming trenches.'],
-        r: [[['RF 전력', 'RF power'], (p) => Math.round(300 * Math.min(1, p * 6)) + ' W'], [['압력', 'Pressure'], () => '20 mTorr'], [['식각 깊이', 'Etch depth'], (p) => Math.round(120 * p) + ' nm']] },
-      { t: ['증착', 'Deposition'], n: ['원자층 증착 (ALD)', 'Atomic layer deposition (ALD)'], d: ['두 가지 원료를 번갈아 공급. 원자층 단위로 얇은 막이 쌓임.', 'Two precursors are fed in turn, and a thin film builds up one atomic layer at a time.'],
-        r: [[['증착 온도', 'Temperature'], () => '300 °C'], [['반복 횟수', 'Cycles'], (p) => Math.round(40 * p)], [['막 두께', 'Thickness'], (p) => (2.4 * p).toFixed(1) + ' nm']] },
-      { t: ['노광', 'Exposure'], n: ['ArF 노광 스캐너', 'ArF scanner'], d: ['마스크의 회로를 빛으로 웨이퍼에 전사. 마스크와 웨이퍼가 서로 반대로 움직이며 스캔.', 'Light transfers the mask pattern to the wafer while mask and wafer scan in opposite directions.'],
-        r: [[['파장', 'Wavelength'], () => '193 nm'], [['레이저 반복률', 'Pulse rate'], () => '6 kHz'], [['노광 진행', 'Progress'], (p) => Math.round(100 * p) + ' %']] }
+    const GD_CH = [['소개', 'Intro'], ['배우기', 'Learn'], ['새기기', 'Engrave'], ['직접 해 보기', 'Try it'], ['직무 지도', 'Career map'], ['한눈에 보기', 'Overview'], ['이용 범위', 'Free and pass'], ['시작', 'Start']];
+    // 01 배우기: 개념 하나(문턱 전압)를 다섯 화면에서 만난다. 문구는 실제 단어장·수식 카드·문제(Q-68c007ba)·면접(INT-e398a291)에서 가져왔다
+    const GD_LOOP = [
+      ['theory', '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>', ['이론', 'Theory'], ['그림으로 이해', 'Understand with figures'], ['단면 그림과 그래프로 원리를 먼저 잡고, 정의 → 직관 → 구성 순서로 깊어지는 글.', 'Cross-sections and graphs first, then each article deepens from definition to intuition to structure.'], 'th:TH-d16eb481', ['이 이론 읽기', 'Read this article']],
+      ['glossary', '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/>', ['단어장', 'Glossary'], ['가려 놓고 떠올리기', 'Recall it from memory'], ['뜻을 가리고 떠올린 뒤 뒤집어 확인. 헷갈린 단어는 복습 날짜에 맞춰 다시 등장.', 'Recall the meaning, then flip the card. Terms you mix up come back on their review day.'], 'glossary', ['단어장 열기', 'Open the glossary']],
+      ['formula', '<path d="M17 8V5.5H7l5.5 6.5L7 18.5h10V16"/>', ['수식 암기', 'Formulas'], ['뜻으로 외우기', 'Memorize by meaning'], ['빈칸 채우기, 방향 감각, 상황으로 찾기, 말하기. 항마다 하는 일을 알고 외우는 네 가지 연습.', 'Fill in blanks, sense direction, match situations, explain aloud: four drills on what each term does.'], 'fm:vth', ['이 수식 열기', 'Open this formula']],
+      ['quiz', '<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>', ['문제', 'Quiz'], ['바로 채점', 'Checked at once'], ['고르는 즉시 정답과 해설, 보기마다 틀린 이유까지 확인. 틀린 문제는 오답노트로 이동.', 'Get the answer, the reasoning and why each option is wrong. Missed items go to your review notes.'], 'quiz', ['문제 풀기', 'Start a quiz']],
+      ['iv', '<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.1-4.2A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>', ['면접', 'Interview'], ['말로 설명', 'Say it aloud'], ['내 말로 답한 뒤 핵심어가 들어갔는지 점검. 꼬리 질문까지 이어지는 연습.', 'Answer in your own words, check the key words, then take the follow-up question.'], 'interview', ['면접 연습하기', 'Practice interview']]
     ];
+    // 03 장비: 장비 체험 화면을 그대로 녹화한 짧은 영상 (guide/). 글자가 나오는 장비는 한국어·영어판이 따로 있다
+    const GD_LAB = [
+      ['photo', 1, ['노광', 'Lithography'], ['노광 장비 (스캐너)', 'Lithography scanner'], ['레티클과 웨이퍼를 반대로 움직이며 회로를 한 샷씩 축소 인쇄', 'Reticle and wafer scan in opposite directions, printing the pattern shot by shot'], ['광원', '렌즈', '노광량', '초점', '정렬'], ['Source', 'Lens', 'Dose', 'Focus', 'Alignment'], ['선폭과 정렬 오차', 'Line width and overlay error']],
+      ['etch', 0, ['식각', 'Etch'], ['플라즈마 식각 장비 (RIE)', 'Plasma etcher (RIE)'], ['플라즈마의 이온과 라디칼로 마스크가 가리지 않은 곳만 제거', 'Ions and radicals from the plasma remove only what the mask leaves open'], ['가스', '압력', '소스 파워', '바이어스 파워', '시간'], ['Gas', 'Pressure', 'Source power', 'Bias power', 'Time'], ['식각 깊이와 옆벽 모양', 'Etch depth and sidewall shape']],
+      ['ald', 1, ['증착', 'Deposition'], ['원자층 증착 장비 (ALD)', 'Atomic layer deposition (ALD)'], ['전구체와 반응 가스를 번갈아 넣어 원자층 단위로 막을 성장', 'Precursor and reactant alternate to grow the film one atomic layer at a time'], ['온도', '전구체 펄스', '퍼지', '사이클 수'], ['Temperature', 'Precursor pulse', 'Purge', 'Cycles'], ['막 두께와 바닥까지 덮인 정도', 'Thickness and step coverage']],
+      ['pvd', 1, ['금속 배선', 'Metal'], ['스퍼터링 장비 (PVD)', 'Sputtering tool (PVD)'], ['아르곤 이온이 타깃을 때려 튀어나온 금속 원자가 웨이퍼에 부착', 'Argon ions strike the target and the ejected metal atoms land on the wafer'], ['타깃 금속', 'Ar 압력', '전력', '바이어스', '시간'], ['Target metal', 'Ar pressure', 'Power', 'Bias', 'Time'], ['막 두께와 구멍 바닥 덮임', 'Thickness and bottom coverage']]
+    ];
+    const GD_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     let gdCtx = null;
     const gdReduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     function guideOpen() { try { localStorage.setItem('semiCbtIntroSeen', '1'); } catch (e) { } navTo('view-guide'); }
@@ -4323,84 +4261,96 @@
       const L = (ko, en) => escH(jW(ko, en));
       const w = (p) => escH(jW(p[0], p[1]));
       const n = (k, cls) => `<em class="${cls || 'gd-n'}" data-n="${k}"></em>`;
-      const arrow = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-      const art = gdArt();
-      const hd = (no, k, title, sub) => `<div class="gd-hd gd-rv">${no ? `<p class="gd-k"><b>${no}</b>${escH(k)}</p>` : ''}<h2>${escH(title)}</h2>${sub ? `<p>${escH(sub)}</p>` : ''}</div>`;
-      const sec = (i, head, body) => `<section class="gd-sec" id="gd-c${i}">${head}${body}</section>`;
-      const more = (go, ko, en) => `<p class="gd-more gd-rv"><button type="button" onclick="gdDo('${go}')"><span>${L(ko, en)}</span>${arrow}</button></p>`;
+      const I = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+      const arrow = GD_ARROW;
+      const hd = (no, title, sub) => `<div class="gd-hd gd-rv">${no ? `<p class="gd-k">${no}</p>` : ''}<h2>${title}</h2>${sub ? `<p class="gd-p">${sub}</p>` : ''}</div>`;
+      const sec = (i, head, body, cls) => `<section class="gd-ch${cls || ''}" id="gd-c${i}">${head}${body}</section>`;
+      const go = (a, t) => `<button type="button" class="gd-go" onclick="gdDo('${a}')"><span>${t}</span>${arrow}</button>`;
+      const lb = (t) => `<p class="gd-lb gd-rv">${t}</p>`;
 
-      // 첫 장면
+      // 0. 소개
       const stat = (k, ko, en) => `<li><b data-stat="${k}">0</b><span>${L(ko, en)}</span></li>`;
-      const tick = GD_TICK.map((t) => `<span>${w(t)}</span>`).join('');
-      const hero = `<section class="gd-hero" id="gd-c0"><i class="gd-glow" aria-hidden="true"></i><canvas class="gd-cv" aria-hidden="true"></canvas>
-<div class="gd-hin"><p class="gd-eb"><i aria-hidden="true"></i>${L('반도체를 새기다', 'Engrave semiconductors')}</p>
+      const hero = `<section class="gd-ch gd-hero" id="gd-c0"><i class="gd-orb a" aria-hidden="true"></i><i class="gd-orb b" aria-hidden="true"></i><canvas class="gd-cv" aria-hidden="true"></canvas>
+<div class="gd-hin"><p class="gd-eb">${L('처음이어도 괜찮아요', 'New to chips? Start here')}</p>
 <h1 class="gd-h1"><span style="--i:0"><i>${L('비전공자도', 'Chip study that')}</i></span><span style="--i:1"><i class="gd-grad">${L('이해할 수 있는', 'non-majors')}</i></span><span style="--i:2"><i>${L('반도체 학습공간', 'can follow')}</i></span></h1>
-<p class="gd-lead">${L('이론부터 문제, 면접, 장비 조작과 직무 판단까지 한곳에서', 'Theory, quizzes, interviews, equipment and job practice in one place')}</p></div>
-<div class="gd-act"><div class="gd-cta"><button type="button" class="gd-c1" onclick="gdDo('home')"><span>${L('무료로 시작', 'Start free')}</span>${arrow}</button><button type="button" class="gd-c2" onclick="guideGo(1)">${L('둘러보기', 'Take a tour')}</button></div>
-<p class="gd-free">${L('로그인 없이 바로 이용', 'No sign-in needed')}<span>${L('무료 이론', 'Free theory')} ${n('theoryFree', 'gd-v')}</span></p>
-<ul class="gd-stats">${stat('theory', '이론 글', 'Articles')}${stat('items', '문제·면접', 'Questions')}${stat('lab', '장비 체험', 'Equipment labs')}${stat('jx', '직무 체험', 'Job practices')}</ul></div></section>
-<div class="gd-tick" aria-hidden="true"><div>${tick}${tick}</div></div>
-<nav class="gd-nav" aria-label="${L('가이드 목차', 'Guide contents')}">${GD_SEC.map(([i, s]) => `<button type="button" onclick="guideGo(${i})">${w(s)}</button>`).join('')}</nav>`;
+<p class="gd-lead">${L('개념은 그림으로 이해하고, 장비는 직접 조작하고, 직무는 미리 겪어 보는 곳', 'See the concepts, operate the tools and try the jobs before you apply')}</p></div>
+<div class="gd-act"><div class="gd-cta"><button type="button" class="gd-btn" onclick="gdDo('home')">${L('무료로 시작', 'Start free')}</button><button type="button" class="gd-btn ghost" onclick="guideGo(1)">${L('둘러보기', 'Take a tour')}</button></div>
+<ul class="gd-stats">${stat('theory', '이론 글', 'Articles')}${stat('items', '문제·면접', 'Questions')}${stat('lab', '장비 체험', 'Equipment labs')}${stat('jx', '직무 체험', 'Job practices')}</ul></div></section>`;
 
-      // 01 장비
-      const eq = `<div class="gd-eq gd-rv"><div class="gd-eqbar"><span class="gd-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="gd-eqtabs" role="tablist">${GD_EQ.map((e, i) => `<button type="button" role="tab" data-eq="${i}" class="${i ? '' : 'on'}" aria-selected="${!i}" onclick="gdEqPick(${i})">${w(e.t)}<i></i></button>`).join('')}</div></div>
-<div class="gd-eqm"><div class="gd-eqsc">${art.scenes.map((s, i) => `<div class="gd-sc${i ? '' : ' on'}" data-eq="${i}">${s}</div>`).join('')}</div>
-<div class="gd-eqi">${GD_EQ.map((e, i) => `<div class="gd-ip${i ? '' : ' on'}" data-eq="${i}"><span class="gd-livetag"><i></i>LIVE</span><b class="gd-it">${w(e.n)}</b><p>${w(e.d)}</p><ul class="gd-rd">${e.r.map((x) => `<li><span>${w(x[0])}</span><b data-v>${x[1](0)}</b></li>`).join('')}</ul></div>`).join('')}</div></div></div>`;
+      // 1. 배우기
+      const sub = (a, b) => `<i>${a}</i><sub>${b}</sub>`;
+      const stage = [
+        `<div class="gd-vt"><svg viewBox="0 0 560 250" class="gd-vsv" role="img" aria-label="${L('게이트 전압에 따라 채널이 생기는 모습과 전류 그래프', 'Channel forming with gate voltage, and the current curve')}">
+<g><rect class="v-sub" x="16" y="128" width="310" height="96" rx="8"/><path class="v-n" d="M34 128h78v22q0 18-18 18H52q-18 0-18-18zM230 128h78v22q0 18-18 18h-42q-18 0-18-18z"/><rect class="v-ox" x="104" y="118" width="134" height="10"/><rect class="v-gate" x="104" y="80" width="134" height="38" rx="5"/><rect class="v-ch" x="112" y="129" width="118" height="9" rx="4"/><g class="v-es">${[0, 1, 2, 3, 4, 5].map((i) => `<circle class="v-e" cx="100" cy="133.500" r="3.200" style="--d:${(i * .3).toFixed(1)}s"/>`).join('')}</g>
+<path class="v-w" d="M171 80V48M66 128V104M276 128V104"/><text x="171" y="38" class="v-t">V<tspan dy="3" font-size="10">G</tspan></text><text x="66" y="96" class="v-t">${L('소스', 'Source')}</text><text x="276" y="96" class="v-t">${L('드레인', 'Drain')}</text><text x="171" y="104" class="v-ti">${L('게이트', 'Gate')}</text><text x="171" y="204" class="v-t mu">${L('p형 실리콘', 'p-type silicon')}</text></g>
+<g><path class="v-ax" d="M376 40V206H544"/><path class="v-cv" id="gdVcv"/><path class="v-th" d="M446 206V52"/><text x="446" y="224" class="v-t ac">V<tspan dy="3" font-size="10">th</tspan></text><text x="538" y="224" class="v-t mu">V<tspan dy="3" font-size="10">G</tspan></text><text x="394" y="50" class="v-t mu">I<tspan dy="3" font-size="10">D</tspan></text><circle class="v-pt" id="gdVpt" r="6"/></g></svg>
+<label class="gd-vr"><span>${L('게이트 전압', 'Gate voltage')}</span><input type="range" min="0" max="120" value="20" id="gdVg" oninput="gdVth(this.value/100,1)" aria-label="${L('게이트 전압', 'Gate voltage')}"><b id="gdVv">0.20 V</b></label><p class="gd-vs" id="gdVs"></p></div>`,
+        `<div class="gd-fc"><div class="gd-fcard"><div class="fr"><small>${L('소자·메모리', 'Devices & memory')}</small><b>${L('문턱 전압', 'Threshold voltage')}</b><span>threshold voltage, Vth</span></div><div class="bk"><small>${L('뜻', 'Meaning')}</small><p>${L('트랜지스터가 켜지기 시작하는 최소한의 게이트 전압이다.', 'The minimum gate voltage at which a transistor starts to turn on.')}</p><small>${L('이어지는 용어', 'Related terms')}</small><span class="tg"><em>${L('게이트', 'Gate')}</em><em>${L('서브스레숄드 스윙', 'Subthreshold swing')}</em><em>${L('누설 전류', 'Leakage current')}</em></span></div></div></div>`,
+        `<div class="gd-fx"><p class="eq"><span>${sub('V', 'th')}</span> <s>=</s> <span class="bl"><u></u><b>${sub('V', 'FB')}</b></span> <s>+</s> <span>2<i>φ</i><sub>F</sub></span> <s>+</s> <span class="fr"><span>${sub('Q', 'dep')}</span><span>${sub('C', 'ox')}</span></span></p><div class="ch"><span>${sub('V', 'DD')}</span><span class="ok">${sub('V', 'FB')}</span><span>${sub('V', 'GS')}</span></div><p class="why">${L('플랫밴드 전압. 이미 휜 밴드를 먼저 펴는 데 드는 몫.', 'Flat-band voltage: the share spent flattening bands that are already bent.')}</p></div>`,
+        `<div class="gd-qz"><p class="q">${L('문턱 전압이 높아지는 원인으로 가장 타당한 것은?', 'What is the most reasonable cause of a higher threshold voltage?')}</p><ol>${[['전류가 흐르는 기간이 길어지는 경우', 'Current flows for a longer period'], ['게이트 산화막의 두께가 감소하는 경우', 'The gate oxide gets thinner'], ['채널 도핑 농도가 증가하는 경우', 'The channel doping concentration increases'], ['온도가 상승하는 경우', 'The temperature rises']].map((o, i) => `<li${i === 2 ? ' class="ok"' : ''}><em>${i + 1}</em><span>${w(o)}</span></li>`).join('')}</ol><p class="ex"><b>${L('정답', 'Correct')}</b>${L('채널 도핑↑ → 표면을 반전시키는 데 더 높은 게이트 전압 필요', 'More channel doping → a higher gate voltage is needed to invert the surface')}</p></div>`,
+        `<div class="gd-iv"><p class="q">${L('문턱 전압에 대해 설명해 주시겠어요?', 'Could you explain threshold voltage?')}</p><p class="a">${L('게이트 아래 표면에 캐리어가 충분히 모여 <mark>채널이 열리는</mark> 게이트 전압입니다. <mark>채널 도핑</mark>이 높거나 <mark>산화막이 두꺼우면</mark> 올라갑니다.', 'It is the gate voltage at which enough carriers gather to <mark>open a channel</mark>. Higher <mark>channel doping</mark> or a <mark>thicker oxide</mark> raises it.').replace(/&lt;(\/?)mark&gt;/g, '<$1mark>')}</p><ul>${[['채널 형성', 'Channel formation', 1], ['채널 도핑', 'Channel doping', 1], ['산화막 두께', 'Oxide thickness', 1], ['일함수 차이', 'Work function difference', 0]].map((k, i) => `<li class="${k[2] ? 'ok' : 'no'}" style="--i:${i}">${L(k[0], k[1])}</li>`).join('')}</ul><p class="fu"><b>${L('꼬리 질문', 'Follow-up')}</b>${L('낮은 것이 좋은가요, 높은 것이 좋은가요?', 'Is a low one better, or a high one?')}</p></div>`
+      ];
+      const loop = `<div class="gd-lp gd-rv"><div class="gd-lt" role="tablist">${GD_LOOP.map((s, i) => `<button type="button" role="tab" id="gd-lt${i}" aria-controls="gd-ls${i}" aria-selected="${!i}" onclick="gdLoopPick(${i})"><i>${I(s[1])}</i><span><b>${w(s[2])}</b><small>${w(s[3])}</small></span>${n(s[0])}<u></u></button>`).join('')}</div>
+<div class="gd-lsw">${GD_LOOP.map((s, i) => `<div class="gd-ls${i ? '' : ' on'}" role="tabpanel" id="gd-ls${i}" aria-labelledby="gd-lt${i}"><div class="gd-lsv">${stage[i]}</div><div class="gd-lsf"><p>${w(s[4])}</p>${go(s[5], w(s[6]))}</div></div>`).join('')}</div></div>
+<div class="gd-bar2 gd-rv"><div><b>${L('어디서부터 읽을지 막막하다면', 'Not sure where to begin?')}</b><span>${L('학습 코스가 기본 이론을 하루 1~3편씩 순서대로 안내', 'The study course lines up basic articles, one to three a day')}</span></div>${go('course', L('학습 코스 보기', 'View study course'))}</div>`;
 
-      // 02 직무 체험
-      const jx = (id, tag, nm, ds, mock) => { const free = !JX_PAID[id]; return `<button type="button" class="gd-jx gd-rv" onclick="gdDo('jx:${id}')"><span class="gd-mon" aria-hidden="true">${mock}</span><span class="gd-jt"><span class="gd-tags"><span class="gd-tag">${w(tag)}</span><span class="gd-tag ${free ? 'free' : 'lock'}">${free ? L('무료 맛보기', 'Free preview') : L('이용권', 'Pass')}</span></span><b>${w(nm)}</b><span>${w(ds)}</span></span></button>`; };
-      const jobs = `<div class="gd-jxg">${jx('alarm', ['현장 직무', 'On the floor'], ['알람 대응 콘솔', 'Alarm console'], ['알람을 읽고 장비 앞의 조치를 결정', 'Read the alarm and decide what to do at the tool'], art.mockAlm)}${jx('spc', ['분석·품질 직무', 'Analysis and quality'], ['SPC 관리도 운영실', 'SPC control room'], ['관리도의 이상 신호를 찾아 장비 정지 판단', 'Spot the signal on the chart and decide whether to stop'], art.mockSpc)}${jx('wave', ['설계 직무', 'Design'], ['파형 디버거', 'Waveform debugger'], ['파형에서 원인이 시작된 사이클 추적', 'Trace the cycle where the fault began'], art.mockWav)}${jx('eco', ['설계 직무', 'Design'], ['타이밍 ECO 작업대', 'Timing ECO bench'], ['타이밍 위반을 정해진 예산 안에서 수정', 'Fix timing violations within a budget'], art.mockEco)}</div>`;
+      // 2. 새기기
+      const week = ['월', '화', '수', '목', '금', '토', '일'], wkE = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      const grow = `<div class="gd-split"><div class="gd-wf gd-rv"><div class="gd-wsv" aria-hidden="true"></div><p class="gd-wd" aria-hidden="true"><b id="gdWd">0</b><span>/ 30</span><em id="gdWn"></em></p><div class="gd-wst" role="group" aria-label="${L('웨이퍼 단계', 'Wafer stages')}">${[[9, 1, '기초 웨이퍼', 'Seed wafer'], [19, 10, '푸른 웨이퍼', 'Blue wafer'], [30, 20, '프리즘 웨이퍼', 'Prism wafer']].map((s, i) => `<button type="button" class="s${i + 1}" onclick="gdGrowTo(${s[0]})"><i></i><b>${L(s[2], s[3])}</b><small>${L(`${s[1]}일부터`, `From day ${s[1]}`)}</small></button>`).join('')}</div></div>
+<div class="gd-wr"><ol class="gd-tks"><li class="gd-rv"><b>1</b><span><strong>${L('공부하면 점수', 'Study to earn points')}</strong><span>${L('문제 1개 1점 · 면접 1개 1점 · 기본 이론 1편 2점', 'Quiz item 1 pt · interview item 1 pt · basic article 2 pts')}</span></span></li><li class="gd-rv"><b>2</b><span><strong>${L(`하루 ${DAILY_GOAL}점이면 회로 한 칸`, `${DAILY_GOAL} points a day engraves one die`)}</strong><span>${L('목표를 채우고 출석하면 오늘의 회로가 새겨지고, 그날 가장 많이 공부한 과목의 색으로 남음', 'Meet the goal and check in. The circuit takes the color of the subject you studied most')}</span></span></li><li class="gd-rv"><b>3</b><span><strong>${L('30일이면 웨이퍼 한 장', '30 days completes a wafer')}</strong><span>${L('열흘마다 단계가 오르고, 다 채우면 새 웨이퍼 시작', 'It levels up every ten days, then a new wafer begins')}</span></span></li></ol>
+<div class="gd-wkb gd-rv"><p><b>${L('학습 기록', 'Study log')}</b><span>${L('칸이나 달력의 날짜를 누르면 그날 읽은 글과 푼 문제가 그대로', 'Tap a die or a date to see what you read and solved that day')}</span></p><div class="gd-wk" aria-hidden="true">${week.map((d, i) => `<span style="--i:${i}" class="${i < 4 ? 'on' : i === 4 ? 'now' : ''}"><i></i>${jW(d, wkE[i])}</span>`).join('')}</div>${go('log', L('학습 기록 보기', 'Open the study log'))}</div>
+<p class="gd-note gd-rv">${L('로그인 전에는 이 기기에만 저장. 구글 로그인을 하면 출석·웨이퍼·오답노트가 계정에 저장되어 휴대폰과 PC에서 이어짐', 'Signed out, records stay on this device. With Google sign-in, your wafer and notes follow you across phone and PC')}</p></div></div>`;
 
-      // 03 이론
-      const fet = `<div class="gd-fet gd-rv" data-step="1"><div class="gd-fetart">${gdFetSvg()}</div><ol class="gd-fsteps">${GD_FET.map((f, i) => `<li><button type="button" aria-current="${i ? 'false' : 'step'}" onclick="gdFetSet(${i})"><em>${i + 1}</em><span><b>${w(f[0])}</b><span>${w(f[1])}</span></span></button></li>`).join('')}</ol></div>`;
+      // 3. 직접 해 보기
+      const vn = (k, lang) => `guide/${k}${lang ? '-' + (window.LANG === 'en' ? 'en' : 'ko') : ''}`;
+      const order = ['wet', 'furn', 'photo', 'met', 'etch', 'ion', 'lpcvd', 'pecvd', 'ald', 'cmp', 'pvd', 'ecp', 'probe', 'insp', 'tcb'].filter((k) => LABS[k]);
+      const short = (k) => T(LABS[k].title).replace(/ ?장비 체험$| [Ll]ab$| [Ee]quipment [Ll]ab$/, '').replace(/\(.*?\)/, '').trim();
+      const lab = `<div class="gd-eq gd-rv"><div class="gd-eqt" role="tablist">${GD_LAB.map((e, i) => `<button type="button" role="tab" aria-selected="${!i}" onclick="gdLabPick(${i})">${w(e[2])}<u></u></button>`).join('')}</div>
+<div class="gd-eqm"><div class="gd-eqv">${GD_LAB.map((e, i) => `<video class="${i ? '' : 'on'}" muted loop playsinline preload="none" width="1024" height="640" poster="${ROOT}${vn(e[0], e[1])}.webp" data-v="${ROOT}${vn(e[0], e[1])}" aria-hidden="true" tabindex="-1"></video>`).join('')}<span class="gd-rec"><i></i>${L('실제 체험 화면', 'Actual lab screen')}</span></div>
+<div class="gd-eqi">${GD_LAB.map((e, i) => `<div class="gd-ip${i ? '' : ' on'}"><h3>${w(e[3])}</h3><p>${w(e[4])}</p><dl><div><dt>${L('직접 정하는 값', 'You set')}</dt><dd>${jW(e[5], e[6]).map((x) => `<em>${escH(x)}</em>`).join('')}</dd></div><div><dt>${L('확인하는 결과', 'You check')}</dt><dd>${w(e[7])}</dd></div></dl><button type="button" class="gd-go" onclick="gdDo('lab:${e[0]}')"><span>${FREE_PREVIEW.has('lab-' + e[0]) ? L('무료로 조작해 보기', 'Try it free') : L('이 장비 열기', 'Open this tool')}</span>${arrow}</button></div>`).join('')}</div></div>
+<div class="gd-eql"><p>${L('반도체가 만들어지는 순서대로', 'In the order chips are made')} ${n('lab', 'gd-v')}</p><div>${order.map((k) => `<button type="button" onclick="gdDo('lab:${k}')">${escH(short(k))}${FREE_PREVIEW.has('lab-' + k) ? `<i>${L('무료', 'Free')}</i>` : ''}</button>`).join('')}</div></div></div>`;
+      const fam = Object.keys(JX_SEC).map((v) => { const S = JX_SEC[v], ids = Object.keys(EXP_JX).filter((k) => EXP_JX[k].view === v), N = ids.reduce((a, k) => a + EXP_JX[k].n, 0), f = ids.find((k) => !JX_PAID[k]);
+        return `<article class="gd-jf k-${v} gd-rv"><button type="button" class="tp" onclick="gdDo('jv:${v}')" aria-label="${w(S.t)}">${jxArt(f || ids[0])}</button><div class="bd"><h3>${w(S.t)}</h3><small>${L(`체험 ${ids.length}종 · 과제 ${N}개`, `${ids.length} practices · ${N} tasks`)}</small><p>${w(S.d)}</p><ul>${ids.map((k) => `<li><button type="button" onclick="gdDo('jx:${k}')"><span>${escH(T(EXP_JX[k].t))}</span>${JX_PAID[k] ? '' : `<i>${L('무료', 'Free')}</i>`}</button></li>`).join('')}</ul><p class="jb"><b>${L('이어지는 직무', 'Roles')}</b>${w(S.j)}</p></div></article>`; }).join('');
+      const rw = jxWafer(), jx = `${lb(L('현업의 판단을 과제로 옮긴 직무 체험', 'Job practices built from real decisions'))}<div class="gd-jfs">${fam}</div>
+<button type="button" class="gd-rep gd-rv" onclick="gdDo('jx:rep')"><span class="wv" aria-hidden="true">${rw.svg}</span><span><b>${L('직무 역량 리포트', 'Job skills report')}</b><span>${L(`과제 ${rw.n}개를 마칠 때마다 칩이 하나씩 켜지고, 쌓인 기록으로 강점과 보완할 점, 면접에서 꺼낼 이야기를 정리`, `Each of ${rw.n} tasks lights a chip. Your record turns into strengths, gaps and stories for the interview`)}</span></span>${arrow}</button>`;
 
-      // 04 직무 지도
-      const tys = CAREER_TYPES.map((t) => `<button type="button" class="gd-tyb${t.id === 'all' ? ' on' : ''}" data-t="${t.id}" aria-pressed="${t.id === 'all'}" onclick="gdSkType('${t.id}')">${escH(t.label)}</button>`).join('');
-      const map = `<div class="gd-cm gd-rv"><div class="gd-tys" role="group">${tys}</div>
-<div class="gd-sky"><div class="gd-skw">${gdSkySvg()}<div class="gd-skt" id="gdSkT"><b></b><small></small></div></div>
-<div class="gd-ski"><div class="gd-skl"><small>${L('회사 유형', 'Company type')}</small><b id="gdTyN">·</b><p id="gdTyD"></p></div><div class="gd-skr"><small>${L('건물', 'Building')}</small><b id="gdBn">·</b><p id="gdBd"></p><span class="gd-sj" id="gdSj"></span></div></div></div></div>`;
+      // 4. 직무 지도 (직무 지도 화면과 같은 입체 단지)
+      const cm = `${lb(L('회사 유형과 건물로 보기', 'By company type and building'))}<div class="gd-cm c-box gd-rv"><div class="c-map"><div class="gd-tys" role="group" aria-label="${L('회사 유형', 'Company type')}">${CAREER_TYPES.map((t) => `<button type="button" data-t="${t.id}" aria-pressed="${t.id === 'all'}" onclick="gdCmType('${t.id}')">${escH(t.label)}</button>`).join('')}</div><p class="gd-tyi"></p><div class="gd-stage" role="group" aria-label="${L('반도체 단지 지도', 'Chip campus map')}">${ciCampus()}</div></div><div class="gd-cmp" aria-live="off"></div></div>`;
+      const mj = `${lb(L('내 전공으로 보기', 'By your major'))}<div class="gd-mj gd-rv"><div class="gd-mjl" role="group" aria-label="${L('전공', 'Major')}"></div><div class="gd-mjr"></div></div>`;
 
-      // 05~ 사이트 구성 · 순서 · 기록 · 이용 범위
-      const zone = ([z, name, list]) => `<div class="gd-z z-${z}"><h3>${w(name)}</h3><div class="gd-bs">${list.map(([go, nm, ds, part, shape, key]) => `<button type="button" class="gd-b${shape ? ' ' + shape : ''}" onclick="gdDo('${go}')"><span class="gd-bh"><b>${w(nm)}</b>${key ? n(key) : ''}</span><span class="gd-bd2">${w(ds)}</span>${part ? `<i>${L('일부 이용권', 'Partly pass')}</i>` : ''}</button>`).join('')}</div></div>`;
-      const chip = `<div class="gd-chip gd-rv"><i class="gd-pads t" aria-hidden="true"></i><i class="gd-pads b" aria-hidden="true"></i><div class="gd-map">${GD_MAP.map(zone).join('')}</div></div><p class="gd-note">${L('칸을 누르면 해당 화면으로 이동', 'Tap a block to open that screen')}</p>`;
-      const paths = `<div class="gd-rv"><div class="gd-tabs" role="tablist">${GD_PATHS.map((p, i) => `<button type="button" role="tab" id="gd-t${i}" aria-controls="gd-p${i}" aria-selected="${!i}" onclick="gdPath(${i})">${w(p[0])}</button>`).join('')}</div>`
-        + GD_PATHS.map((p, i) => `<ol class="gd-path" role="tabpanel" id="gd-p${i}" aria-labelledby="gd-t${i}"${i ? ' hidden' : ''}>${p[1].map(([go, nm, ds], k) => `<li><button type="button" onclick="gdDo('${go}')"><em>${k + 1}</em><span><b>${w(nm)}</b><span>${w(ds)}</span></span></button></li>`).join('')}</ol>`).join('') + '</div>';
-      const pts = `<div class="gd-rv"><div class="gd-pts"><div><b>${L('1점', '1 pt')}</b><span>${L('문제 1개 · 면접 1개', 'One quiz or interview item')}</span></div><div><b>${L('2점', '2 pts')}</b><span>${L('기본 이론 1편 읽기', 'One basic theory article')}</span></div><div class="goal"><b>${L(`${DAILY_GOAL}점`, `${DAILY_GOAL} pts`)}</b><span>${L('하루 목표. 채운 뒤 출석하면 웨이퍼 한 칸', 'Daily goal. Fill it, check in, and one wafer die is engraved')}</span></div></div>
-<dl class="gd-dl"><div><dt>${L('로그인 전', 'Signed out')}</dt><dd>${L('기록은 이 기기에만 저장', 'Records stay on this device')}</dd></div><div><dt>${L('로그인 후', 'Signed in')}</dt><dd>${L('출석·웨이퍼·오답노트·통계·즐겨찾기를 계정에 저장, 휴대폰과 PC에서 공유', 'Check-ins, wafer, notes, statistics and favorites sync across phone and PC')}</dd></div></dl></div>`;
-      const row = (name, a, b) => `<tr><th scope="row">${escH(name)}</th><td>${a}</td><td>${b}</td></tr>`;
-      const all = L('전체', 'All');
-      const table = `<div class="gd-rv"><table class="gd-tb"><thead><tr><th scope="col">${L('구분', 'Content')}</th><th scope="col">${L('무료', 'Free')}</th><th scope="col">${L('이용권', 'Pass')}</th></tr></thead><tbody>`
-        + row(jW('이론', 'Theory'), n('theoryFree', 'gd-v'), n('theory', 'gd-v'))
-        + row(jW('문제 · 단어장 · 직무 지도', 'Quiz · glossary · career map'), all, all)
-        + row(jW('면접', 'Interview'), n('ivFree', 'gd-v'), n('iv', 'gd-v'))
-        + row(jW('수식 암기', 'Formulas'), n('formulaFree', 'gd-v'), n('formula', 'gd-v'))
-        + row(jW('직무 체험', 'Job practice'), n('jxFree', 'gd-v'), n('jx', 'gd-v'))
-        + row(jW('장비 체험', 'Equipment lab'), n('labFree', 'gd-v'), n('lab', 'gd-v'))
-        + row(jW('로드맵 해설', 'Roadmap notes'), L('일부', 'Some'), all)
-        + row(jW('로그인', 'Sign-in'), L('불필요', 'Not needed'), L('구글 로그인', 'Google'))
-        + `</tbody></table><p class="gd-note">${L('무료 맛보기: 플라즈마 식각 이론과 장비 체험, 알람 대응 콘솔, 파형 디버거, 일부 수식', 'Free previews: the plasma etch article and lab, the alarm console, the waveform debugger and a few formulas')}</p>
-<div class="gd-price"><div>${PAY.passes.map((p) => `<span><i>${L(`${p.days}일`, `${p.days} days`)}</i><b>${won(p.amount)}</b></span>`).join('')}<small>${L('자동 결제 없음', 'No auto-renewal')}</small></div><button type="button" class="gd-btn" onclick="gdDo('pass')">${L('이용권 보기', 'View passes')}</button></div>
-<dl class="gd-dl gd-help"><div><dt>${L('통합 검색', 'Search')}</dt><dd>${L('홈 검색창에서 이론·용어·문제·면접 검색', 'Search theory, terms, quiz and interview from home')}</dd></div><div><dt>${L('오류 제보', 'Report errors')}</dt><dd>${L('문제·면접 풀이 화면의 제보 버튼', 'Report button on quiz and interview screens')}</dd></div>
-<div><dt>${L('화면 설정', 'Display')}</dt><dd>${L('메뉴에서 다크 모드와 한국어·English 전환', 'Dark mode and 한국어·English in the menu')}</dd></div><div><dt>${L('다시 보기', 'This guide')}</dt><dd>${L('메뉴 ‘더보기’의 사이트 가이드', 'Site guide under More in the menu')}</dd></div></dl></div>`;
+      // 쉬어 가기: 미니게임 화면의 카드를 그대로 가져온다
+      const games = [...document.querySelectorAll('#view-game .mg-card')].map((a) => { const im = a.querySelector('img'); return `<a class="gd-gm" href="${escH(a.getAttribute('href'))}" onclick="mgLeave()"><img src="${ROOT}${escH(im.getAttribute('src'))}" width="640" height="360" loading="lazy" alt=""><b>${escH(a.querySelector('b').textContent)}</b><span>${escH(a.querySelector('small').textContent)}</span></a>`; }).join('');
 
-      let dies = ''; for (let i = 0; i < 49; i++) { const x = i % 7 - 3, y = ((i / 7) | 0) - 3; dies += x * x + y * y <= 11 ? `<i style="--d:${i}"></i>` : '<b></b>'; }
-      const end = `<section class="gd-sec gd-end" id="gd-c9"><div class="gd-fin gd-rv"><div class="gd-mini" aria-hidden="true">${dies}</div><h2>${L('오늘, 첫 칸을 새겨 볼까요?', 'Ready to engrave your first die?')}</h2><p>${L('설치 없이 브라우저에서 바로', 'Right in your browser, nothing to install')}</p>
-<div class="gd-cta"><button type="button" class="gd-c1" onclick="gdDo('home')"><span>${L('무료로 시작', 'Start free')}</span>${arrow}</button><button type="button" class="gd-c2" onclick="gdDo('course')">${L('학습 코스 보기', 'View study course')}</button></div></div></section>`;
+      // 5. 한눈에 보기
+      const zone = ([z, name, list]) => `<div class="gd-z z-${z}"><h3>${w(name)}</h3><div class="gd-bs">${list.map(([a, nm, ds, part, shape, key]) => `<button type="button" class="gd-b${shape ? ' ' + shape : ''}" onclick="gdDo('${a}')"><span class="gd-bh"><b>${w(nm)}</b>${key ? n(key) : ''}</span><span class="gd-bd2">${w(ds)}</span>${part ? `<i>${L('일부 이용권', 'Partly pass')}</i>` : ''}</button>`).join('')}</div></div>`;
+      const over = `<div class="gd-chip gd-rv"><i class="gd-pads t" aria-hidden="true"></i><i class="gd-pads b" aria-hidden="true"></i><div class="gd-map">${GD_MAP.map(zone).join('')}</div></div>
+${lb(L('목적별 시작 순서', 'Where to start'))}<div class="gd-rv"><div class="gd-tabs" role="tablist">${GD_PATHS.map((p, i) => `<button type="button" role="tab" id="gd-t${i}" aria-controls="gd-p${i}" aria-selected="${!i}" onclick="gdPath(${i})">${w(p[0])}</button>`).join('')}</div>`
+        + GD_PATHS.map((p, i) => `<ol class="gd-path" role="tabpanel" id="gd-p${i}" aria-labelledby="gd-t${i}"${i ? ' hidden' : ''}>${p[1].map(([a, nm, ds], k) => `<li><button type="button" onclick="gdDo('${a}')"><em>${k + 1}</em><span><b>${w(nm)}</b><span>${w(ds)}</span></span></button></li>`).join('')}</ol>`).join('') + '</div>';
+
+      // 6. 이용 범위
+      const row = (name, a, b) => `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td></tr>`, all = L('전체', 'All');
+      const price = `<div class="gd-pz"><div class="gd-rv"><table class="gd-tb"><thead><tr><th scope="col">${L('구분', 'Content')}</th><th scope="col">${L('무료', 'Free')}</th><th scope="col">${L('이용권', 'Pass')}</th></tr></thead><tbody>`
+        + row(L('이론', 'Theory'), n('theoryFree', 'gd-v'), n('theory', 'gd-v')) + row(L('문제 · 단어장 · 직무 지도', 'Quiz · glossary · career map'), all, all) + row(L('면접', 'Interview'), n('ivFree', 'gd-v'), n('iv', 'gd-v'))
+        + row(L('수식 암기', 'Formulas'), n('formulaFree', 'gd-v'), n('formula', 'gd-v')) + row(L('직무 체험', 'Job practice'), n('jxFree', 'gd-v'), n('jx', 'gd-v')) + row(L('장비 체험', 'Equipment lab'), n('labFree', 'gd-v'), n('lab', 'gd-v'))
+        + row(L('로드맵 해설', 'Roadmap notes'), L('일부', 'Some'), all) + row(L('로그인', 'Sign-in'), L('불필요', 'Not needed'), L('구글 로그인', 'Google'))
+        + `</tbody></table></div><aside class="gd-ps gd-rv"><h3>${L('이용권 하나로 전부', 'One pass opens everything')}</h3><p>${L('기간 안에는 횟수 제한 없이 모두 이용', 'Unlimited use during the period')}</p><ul>${PAY.passes.map((p) => `<li><span>${L(`${p.days}일`, `${p.days} days`)}</span><b>${won(p.amount)}</b></li>`).join('')}</ul><button type="button" class="gd-btn" onclick="gdDo('pass')">${L('이용권 보기', 'View passes')}</button><small>${L('자동 결제 없음', 'No auto-renewal')}</small></aside></div>
+<p class="gd-note gd-rv">${L('무료로 먼저 볼 수 있는 것: 플라즈마 식각 장비 글과 체험, 알람 대응 콘솔, 파형 디버거, 수식 일부, 전공별 먼저 볼 개념', 'Free to try first: the plasma etch guide and lab, the alarm console, the waveform debugger, some formulas and each major’s first concepts')}</p>`;
+
+      const end = `<section class="gd-ch gd-end" id="gd-c7"><div class="gd-rv"><p class="gd-k">${L('준비 완료', 'All set')}</p><h2>${L('이제 새겨 볼까요?', 'Ready to engrave?')}</h2><p class="gd-p">${L('이론 한 편과 문제 세 개면 오늘의 회로 한 칸', 'One article and three quiz items make today’s circuit')}</p><div class="gd-cta"><button type="button" class="gd-btn" onclick="gdDo('home')">${L('오늘의 학습 시작하기', 'Start today’s study')}</button><button type="button" class="gd-btn ghost" onclick="gdDo('course')">${L('학습 코스 보기', 'View study course')}</button><button type="button" class="gd-btn ghost" onclick="gdDo('experience')">${L('직무 체험하기', 'Try a job')}</button></div><p class="gd-note">${L('메뉴 ‘더보기’의 사이트 가이드에서 언제든 다시 보기', 'Find this guide any time under More in the menu')}</p></div></section>`;
 
       return `<div class="gd-root">${hero}
-${sec(1, hd('01', jW('장비', 'Equipment'), jW('장비 안에서 벌어지는 일', 'What happens inside the tools'), jW('식각·증착·노광의 원리를 움직이는 화면으로', 'Etch, deposition and exposure, shown in motion')), eq + more('equip', '공정 장비 직접 조작하기', 'Operate the process tools'))}
-${sec(2, hd('02', jW('직무 체험', 'Job practice'), jW('읽고 끝나지 않는 직무 판단', 'Make the calls, not just read about them'), jW('알람, 관리도, 파형, 타이밍. 직무 상황을 놓고 직접 판단', 'Alarms, control charts, waveforms and timing: make the call yourself')), jobs + more('experience', '직무 체험 전체 보기', 'See all job practices'))}
-${sec(3, hd('03', jW('이론', 'Theory'), jW('그림이 먼저인 이론', 'Theory that starts with a picture'), jW('트랜지스터 하나가 만들어지고 켜지기까지', 'From building one transistor to switching it on')), fet + more('theory', '이론 둘러보기', 'Browse the theory'))}
-${sec(4, hd('04', jW('직무 지도', 'Career map'), jW('어느 건물에서 무슨 일을 하는지', 'Who does what, and in which building'), jW('회사 유형과 건물로 보는 반도체 직무', 'Semiconductor jobs by company type and building')), map + more('careers', '내 전공으로 직무 찾기', 'Find jobs for my major'))}
-${sec(5, hd('05', jW('구성', 'Map'), jW('칩처럼 짜인 사이트 구성', 'The site, laid out like a chip'), ''), chip)}
-${sec(6, hd('06', jW('순서', 'Order'), jW('목적별 시작 순서', 'Where to start'), jW('목적에 맞는 순서를 고른 뒤 1번부터', 'Pick your goal and start at step 1')), paths)}
-${sec(7, hd('07', jW('기록', 'Record'), jW('공부한 만큼 새겨지는 웨이퍼', 'A wafer that fills as you study'), ''), pts)}
-${sec(8, hd('08', jW('이용 범위', 'Pricing'), jW('무료와 이용권', 'Free and pass'), ''), table)}
+${sec(1, hd('01', L('배우고, 바로 확인', 'Learn it, then check it'), L('이론에서 만난 개념을 단어장·수식·문제·면접에서 다시 만나는 구조. ‘문턱 전압’ 하나가 이어지는 과정', 'A concept from one article comes back in the glossary, formulas, quiz and interview. Here is threshold voltage, all the way through')), loop)}
+${sec(2, hd('02', L('매일 학습한 내용을<br>웨이퍼에 새겨보세요', 'Engrave each day<br>on your wafer').replace(/&lt;br&gt;/g, '<br>'), L('하루 공부가 회로 한 칸으로 남는 학습 기록', 'Every study day stays as one circuit')), grow)}
+${sec(3, hd('03', L('읽는 데서 끝나지 않고, 직접', 'Go beyond reading'), L('장비의 조건을 정하고 결과를 확인하고, 현업에서 마주치는 상황을 스스로 판단', 'Set the tool, check the result and make the calls an engineer makes')), lb(L('조건을 정하고 장비를 돌리는 공정 장비 체험', 'Equipment labs: set the recipe and run the tool')) + lab + jx)}
+${sec(4, hd('04', L('내 전공에서 시작하는 직무 지도', 'A career map that starts with your major'), L('이름만으로는 알기 어려운 반도체 직무를 일하는 건물과 회사 유형, 전공으로 정리', 'Chip jobs are hard to tell apart by name, so they are sorted by building, company type and major')), cm + mj)}
+<section class="gd-ch gd-rest" id="gd-g">${hd('', L('공부 사이, 잠깐 쉬어 가기', 'A short break between study'), L('반도체를 소재로 직접 만든 미니게임', 'Original mini games about chips'))}<div class="gd-gms gd-rv">${games}</div></section>
+${sec(5, hd('05', L('한눈에 보는 사이트', 'The whole site at a glance'), L('메뉴와 같은 이름으로 정리한 배치도. 칸을 누르면 바로 이동', 'Laid out with the same names as the menu. Tap a block to go there')), over)}
+${sec(6, hd('06', L('무료로 충분히, 더 깊게는 이용권', 'Plenty for free, deeper with a pass'), ''), price)}
 ${end}</div>`;
     }
     // 화면에 보일 개수. 모르는 값(자료가 아직 안 옴)은 빼 둔다
     function gdCounts(d) {
-      const o = {}, put = (k, v, ko, en) => { if (v) o[k] = jW(`${v}${ko}`, `${v} ${en}`); };
+      const o = {}, put = (k, v, ko, en) => { if (v) o[k] = jW(`${v}${ko}`, `${v} ${v === 1 ? en.replace(/s$/, '') : en}`); };
       const isPro = (q) => q.category === '직무 실무' || q.category === '인성·경험';
       put('theory', allTheories.length, '편', 'articles');
       put('theoryFree', allTheories.filter((t) => !t.premium || FREE_PREVIEW.has(t.id)).length, '편', 'articles');
@@ -4414,6 +4364,7 @@ ${end}</div>`;
       put('game', document.querySelectorAll('#view-game .mg-card').length, '종', 'games');
       put('careers', careersData ? careersData.length : 0, '직무', 'jobs');
       put('majors', cmData ? cmData.majors.length : 0, '전공', 'majors');
+      put('track', d.track, '전공', 'majors');
       put('glossary', d.terms, '개', 'terms');
       put('formula', d.formulas, '개', 'formulas');
       put('formulaFree', d.formulasFree, '개', 'formulas');
@@ -4443,102 +4394,145 @@ ${end}</div>`;
       c.root.querySelectorAll('.gd-tabs button').forEach((b, k) => b.setAttribute('aria-selected', k === i));
       c.root.querySelectorAll('.gd-path').forEach((p, k) => { p.hidden = k !== i; });
     }
-    // 타이밍 ECO 미니 화면: 슬랙이 음수에서 양수로 올라가며 초록으로 바뀐다
-    function gdEco(ctx) {
-      const b = ctx.root.querySelector('.gd-slack'), p = ctx.root.querySelector('.gd-ecop'); if (!b) return;
-      const end = () => { b.textContent = '+0.02'; b.classList.add('ok'); if (p) p.classList.add('ok'); };
-      if (gdReduce()) { end(); return; }
-      const t0 = performance.now() + 900, f = (t) => { if (ctx.dead) return; const q = Math.max(0, Math.min(1, (t - t0) / 2200)), val = -0.18 + 0.2 * (1 - Math.pow(1 - q, 3)); b.textContent = (val >= 0 ? '+' : '-') + Math.abs(val).toFixed(2); if (q < 1) requestAnimationFrame(f); else end(); };
-      requestAnimationFrame(f);
+    // ---- 01 배우기: 다섯 화면을 차례로 넘긴다. 사람이 고르면 자동 넘김을 멈춘다 ----
+    function gdLoopSet(c, i) {
+      c.li = i; c.lt = 0;
+      c.root.querySelectorAll('.gd-lt button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.querySelector('u').style.transform = 'scaleX(0)'; });
+      c.root.querySelectorAll('.gd-ls').forEach((s, k) => s.classList.toggle('on', k === i));
+      const tb = c.root.querySelector('.gd-lt'), b = tb.children[i]; if (tb.scrollWidth > tb.clientWidth + 4) tb.scrollTo({ left: b.offsetLeft - (tb.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
     }
-    // 장비 화면: 식각 → 증착 → 노광을 돌려 가며 진행 값을 CSS 변수와 계기판 숫자에 넣는다
-    function gdEqSet(ctx, i) {
-      ctx.eqi = i; ctx.eqT0 = performance.now();
-      ctx.root.querySelectorAll('.gd-eq [data-eq]').forEach((e) => { const on = +e.dataset.eq === i; e.classList.toggle('on', on); if (e.getAttribute('role') === 'tab') { e.setAttribute('aria-selected', on); e.style.setProperty('--tp', 0); } });
-      gdEqPaint(ctx, gdReduce() ? 1 : 0, 0);
+    function gdLoopPick(i) { const c = gdCtx; if (!c) return; c.lhold = 1; gdLoopSet(c, i); }
+    // 게이트 전압에 따른 채널과 전류 (이상적인 제곱 관계에 문턱 아래의 작은 전류를 더해 단순화한 모양)
+    const gdId = (v) => Math.pow(.05 * Math.log(1 + Math.exp((v - .5) / .05)), 2) / .49;
+    function gdVth(v, byUser) {
+      const c = gdCtx; if (!c) return; if (byUser) { c.vhold = 1; c.lhold = 1; }
+      const q = (id) => c.root.querySelector(id), on = v >= .5, x = (a) => 376 + a / 1.2 * 168, y = (a) => 206 - gdId(a) * 146;
+      if (!c.vcv) { c.vcv = 1; let d = ''; for (let i = 0; i <= 60; i++) { const a = i / 60 * 1.2; d += `${i ? 'L' : 'M'}${x(a).toFixed(1)} ${y(a).toFixed(1)}`; } q('#gdVcv').setAttribute('d', d); }
+      const p = q('#gdVpt'); p.setAttribute('cx', x(v).toFixed(1)); p.setAttribute('cy', y(v).toFixed(1));
+      const sv = q('.gd-vsv'); sv.style.setProperty('--ch', Math.max(0, Math.min(1, (v - .42) / .35)).toFixed(2)); sv.classList.toggle('on', on);
+      const r = q('#gdVg'); if (!byUser) r.value = Math.round(v * 100); r.style.setProperty('--p', (v / 1.2 * 100).toFixed(1) + '%');
+      q('#gdVv').textContent = v.toFixed(2) + ' V';
+      if (c.von !== on) { c.von = on; const s = q('#gdVs'); s.className = 'gd-vs' + (on ? ' on' : ''); s.textContent = on ? jW('문턱을 넘어 채널 형성. 소스에서 드레인으로 전류가 흐름', 'Above threshold: a channel forms and current flows') : jW('문턱 아래. 채널이 없어 거의 흐르지 않는 상태', 'Below threshold: no channel, almost no current'); }
     }
-    function gdEqPaint(ctx, p, q) {
-      const sc = ctx.root.querySelector('.gd-sc.on'), ip = ctx.root.querySelector('.gd-ip.on'); if (!sc || !ip) return;
-      const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-      sc.style.setProperty('--p', e.toFixed(3));
-      for (let k = 0; k < 4; k++) sc.style.setProperty('--l' + k, Math.min(1, Math.max(0, e * 4 - k)).toFixed(3));
-      const spec = GD_EQ[ctx.eqi || 0]; ip.querySelectorAll('[data-v]').forEach((b, k) => { const v = String(spec.r[k][1](e)); if (b.textContent !== v) b.textContent = v; });
-      const tb = ctx.root.querySelector('.gd-eqtabs button.on'); if (tb && !gdReduce()) tb.style.setProperty('--tp', q.toFixed(3));
+    function gdLoopTick(c, dt) {
+      if (c.li === 0 && !c.vhold) { c.vt = (c.vt || 0) + dt; const k = c.vt / 6500 % 1, e = k < .5 ? k * 2 : 2 - k * 2; gdVth(.12 + (1 - Math.cos(e * Math.PI)) / 2 * 1.04); }
+      if (c.lhold) return; c.lt += dt; const D = 7000, u = c.root.querySelectorAll('.gd-lt u')[c.li]; u.style.transform = `scaleX(${Math.min(1, c.lt / D).toFixed(3)})`;
+      if (c.lt > D) gdLoopSet(c, (c.li + 1) % GD_LOOP.length);
     }
-    function gdEqStart(ctx) {
-      if (ctx.eqR) return; ctx.eqT0 = performance.now();
-      if (gdReduce()) { gdEqPaint(ctx, 1, 0); return; }
-      const DUR = 4200, HOLD = 7000; let last = 0;
-      const f = (t) => {
-        if (ctx.dead) return; ctx.eqR = requestAnimationFrame(f);
-        if (t - last < 31) return; last = t;
-        const el = t - ctx.eqT0;
-        if (el > HOLD) gdEqSet(ctx, ((ctx.eqi || 0) + 1) % GD_EQ.length); else gdEqPaint(ctx, Math.min(1, Math.max(0, el / DUR)), Math.max(0, el / HOLD));
-      };
-      ctx.eqR = requestAnimationFrame(f);
+    // ---- 02 새기기: 홈의 학습 웨이퍼가 하루 한 칸씩 채워진다 ----
+    function gdGrow(c, d) {
+      if (c.day === d) return; c.day = d;
+      const lvl = stageOf(d), box = c.root.querySelector('.gd-wsv');
+      box.innerHTML = waferSVG({ m: 0, dm: d, level: lvl }, { u: '_gd', still: 1, lite: 1, days: [] }).replace(/role="img" aria-label="[^"]*"/, '');
+      c.root.querySelector('#gdWd').textContent = d; c.root.querySelector('#gdWn').textContent = jW(STAGES[lvl - 1][1], STAGES[lvl - 1][0]);
+      c.root.querySelectorAll('.gd-wst button').forEach((b, i) => b.classList.toggle('on', i === lvl - 1));
     }
-    function gdEqStop(ctx) { if (ctx.eqR) { cancelAnimationFrame(ctx.eqR); ctx.eqR = 0; } }
-    function gdEqPick(i) { const c = gdCtx; if (c) gdEqSet(c, i); }
-    // 직무 지도: 회사 유형에 있는 건물에 테두리, 건물을 하나씩 비추며 그 건물의 직무를 보여 준다
-    function gdSkList(ctx) { const ty = CAREER_TYPES.find((t) => t.id === ctx.skType) || CAREER_TYPES[0]; return CAREER_BLD.filter((b) => !ty.has || ty.has.indexOf(b.id) >= 0).map((b) => b.id); }
-    function gdSkPaint(ctx) {
-      const r = ctx.root, ty = CAREER_TYPES.find((t) => t.id === ctx.skType) || CAREER_TYPES[0], has = ty.has;
-      r.querySelectorAll('.gd-bd').forEach((g) => { const id = g.dataset.b, inn = !has || has.indexOf(id) >= 0; g.classList.toggle('in', !!has && inn); g.classList.toggle('dim', !inn); g.classList.toggle('sp', id === ctx.skSpot); });
-      r.querySelectorAll('.gd-tyb').forEach((b) => { const on = b.dataset.t === ty.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-      const set = (id, v) => { const e = r.querySelector('#' + id); if (e) e.textContent = v; };
-      set('gdTyN', ty.label); set('gdTyD', ty.blurb);
-      const b = CAREER_BLD.find((x) => x.id === ctx.skSpot) || CAREER_BLD[0];
-      set('gdBn', b.name); set('gdBd', b.one);
-      const jobs = careersData ? careersData.filter((j) => j.building === b.id) : [];
-      const sj = r.querySelector('#gdSj'); if (sj) sj.innerHTML = jobs.map((j, i) => `<em style="--i:${i}">${escH(j.name)}</em>`).join('');
-      const g = r.querySelector(`.gd-bd[data-b="${b.id}"]`), tag = r.querySelector('#gdSkT');
-      if (g && tag) { tag.style.left = Math.min(86, Math.max(14, +g.dataset.l)) + '%'; tag.style.top = g.dataset.t + '%'; tag.querySelector('b').textContent = b.short || b.name; tag.querySelector('small').textContent = jobs.length ? jW(`${jobs.length}개 직무`, `${jobs.length} jobs`) : ''; }
+    function gdGrowTo(d) { const c = gdCtx; if (!c) return; c.ghold = 1; gdGrow(c, d); }
+    function gdGrowTick(c, dt) { if (c.ghold) return; c.gt = (c.gt || 0) + dt; const k = Math.floor(c.gt / 190); if (k > 30 + 22) { c.gt = 0; return; } gdGrow(c, Math.min(30, k)); }
+    // ---- 03 장비 영상: 보이는 장비 하나만 받아서 튼다 ----
+    function gdLabSet(c, i) {
+      c.vi = i; c.vtm = 0;
+      c.root.querySelectorAll('.gd-eqt button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.querySelector('u').style.transform = 'scaleX(0)'; });
+      c.root.querySelectorAll('.gd-ip').forEach((p, k) => p.classList.toggle('on', k === i));
+      c.root.querySelectorAll('.gd-eqv video').forEach((v, k) => { v.classList.toggle('on', k === i); if (k !== i) v.pause(); });
+      gdLabPlay(c);
     }
-    function gdSkType(id) { const c = gdCtx; if (!c) return; c.skType = id; const l = gdSkList(c); if (l.indexOf(c.skSpot) < 0) c.skSpot = l[0]; c.skN = 0; gdSkPaint(c); }
-    function gdSkPick(id) { const c = gdCtx; if (!c) return; if (gdSkList(c).indexOf(id) < 0) c.skType = 'all'; c.skSpot = id; c.skN = 0; gdSkPaint(c); }
-    function gdSkStart(ctx) {
-      if (ctx.skT || gdReduce()) return;
-      ctx.skT = setInterval(() => {
-        ctx.skN++;
-        if (ctx.skN % 4 === 0) { const i = CAREER_TYPES.findIndex((t) => t.id === ctx.skType); ctx.skType = CAREER_TYPES[(i + 1) % CAREER_TYPES.length].id; ctx.skSpot = gdSkList(ctx)[0]; }
-        else { const l = gdSkList(ctx), i = l.indexOf(ctx.skSpot); ctx.skSpot = l[(i + 1) % l.length]; }
-        gdSkPaint(ctx);
-      }, 2200);
+    function gdLabPlay(c) {
+      if (gdReduce() || !c.live['gd-c3']) return;
+      const v = c.root.querySelectorAll('.gd-eqv video')[c.vi]; v.muted = true;
+      if (!v.firstChild) { v.innerHTML = `<source src="${v.dataset.v}.mp4" type="video/mp4"><source src="${v.dataset.v}.webm" type="video/webm">`; v.load(); }
+      const p = v.play(); if (p && p.catch) p.catch(() => { });
     }
-    function gdSkStop(ctx) { if (ctx.skT) { clearInterval(ctx.skT); ctx.skT = 0; } }
+    function gdLabPick(i) { const c = gdCtx; if (!c) return; c.vhold2 = 1; gdLabSet(c, i); }
+    function gdLabTick(c, dt) { if (c.vhold2) return; c.vtm += dt; const D = 9000, u = c.root.querySelectorAll('.gd-eqt u')[c.vi]; u.style.transform = `scaleX(${Math.min(1, c.vtm / D).toFixed(3)})`; if (c.vtm > D) gdLabSet(c, (c.vi + 1) % GD_LAB.length); }
+    // ---- 04 직무 지도: 유형별 건물을 켜고, 건물마다 하는 일과 직무를 보여 준다 ----
+    function gdCmPaint(c) {
+      const ty = CAREER_TYPES.find((t) => t.id === c.ct) || CAREER_TYPES[0], b = careerBld(c.cb), st = c.root.querySelector('.gd-stage'), typed = ty.has !== null;
+      if (!c.cmEls) c.cmEls = [...st.querySelectorAll('.bd,.ci-lb')];
+      c.cmEls.forEach((e) => { const id = e.dataset.b, r = careerRole(id, ty); e.dataset.role = r; e.classList.toggle('lit', id === b.id); if (e.tagName === 'BUTTON') { e.setAttribute('aria-pressed', id === b.id); e.querySelector('em').textContent = r === 'tag' ? ty.tag[id] : ''; } });
+      st.classList.toggle('typed', typed); st.classList.toggle('jy', !typed || ['design', 'fab', 'pkg'].every((x) => careerRole(x, ty) === 'core'));
+      const tb = c.root.querySelector('.gd-tys'), on = tb.querySelector(`[data-t="${ty.id}"]`); [...tb.children].forEach((e) => e.setAttribute('aria-pressed', e === on));
+      if (c.ctS !== ty.id) { c.ctS = ty.id; if (tb.scrollWidth > tb.clientWidth + 4) tb.scrollTo({ left: on.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' }); }
+      c.root.querySelector('.gd-tyi').textContent = ty.blurb;
+      clearTimeout(c.lbT); c.lbT = setTimeout(() => { if (!c.dead) careerLbFit(st); }, 380);
+      const jobs = careerJobs(b.id).filter((j) => !typed || careerHas(j, ty.id)), here = ((ty.at && ty.at[b.id]) || []).map((id) => (careersData || []).find((j) => j.id === id)).filter(Boolean), list = jobs.length ? jobs : here.length ? here : careerJobs(b.id);
+      c.root.querySelector('.gd-cmp').innerHTML = `<div class="cp-h">${careerMini(b.id)}<div><p>${escH(b.no ? jW(`칩의 여정 ${b.no}단계`, `Chip journey, step ${b.no}`) : jW('지원 조직', 'Support'))}</p><h3>${escH(b.name)}</h3></div></div><p class="cp-one">${escH(b.one)}</p>${list.length ? `<p class="gd-cmj"><b>${jW(`일하는 직무 ${list.length}개`, `${list.length} jobs here`)}</b></p><div class="gd-cmc">${list.slice(0, 7).map((j, i) => `<button type="button" style="--i:${i}" onclick="gdDo('job:${escH(j.id)}')">${escH(j.name)}</button>`).join('')}</div>` : ''}<button type="button" class="gd-go" onclick="gdDo('careers')"><span>${escH(jW('직무 지도 열기', 'Open the career map'))}</span>${GD_ARROW}</button>`;
+    }
+    const gdCmList = (c) => { const ty = CAREER_TYPES.find((t) => t.id === c.ct); return !ty.has ? ['design', 'fab', 'pkg', 'rnd', 'lab'] : ty.core.concat(ty.has.filter((x) => !ty.core.includes(x))).slice(0, 3); };
+    function gdCmType(id) { const c = gdCtx; if (!c) return; c.chold = 1; c.ct = id; c.cb = gdCmList(c)[0]; const st = c.root.querySelector('.gd-stage'); st.classList.remove('pop'); void st.offsetWidth; st.classList.add('pop'); gdCmPaint(c); }
+    function gdCmTick(c, dt) {
+      if (c.chold) return; c.cmT = (c.cmT || 0) + dt; if (c.cmT < 2800) return; c.cmT = 0;
+      const l = gdCmList(c), i = l.indexOf(c.cb); if (i + 1 < l.length) c.cb = l[i + 1]; else { const k = CAREER_TYPES.findIndex((t) => t.id === c.ct); c.ct = CAREER_TYPES[(k + 1) % CAREER_TYPES.length].id; c.cb = gdCmList(c)[0]; }
+      gdCmPaint(c);
+    }
+    // 전공 → 먼저 볼 개념(전공 로드맵) → 잘 맞는 직무. 개념은 data/track.json 의 무료 공개분만 쓴다
+    function gdMjLoad(c) {
+      if (c.mjL) return; c.mjL = 1;
+      Promise.all([cmFetch(), loadCareers(), fetch(`${ROOT}data/track.json`).then((r) => r.json())]).then(([, , t]) => {
+        if (c.dead || !cmData) return; const by = {}; Object.keys(t.subjects).forEach((s) => (t.subjects[s].c || []).forEach((k) => { by[k.id] = { s, ...k }; }));
+        c.mj = Object.keys(t.majors).map((k) => { const m = cmData.majors.find((x) => x.id === t.majors[k].m); return m && { k, m, lead: t.majors[k].lead, c: t.majors[k].first.map((id) => by[id]).filter((x) => x && x.n && x.d).slice(0, 3) }; }).filter(Boolean);
+        c.data.track = c.mj.length;
+        c.root.querySelector('.gd-mjl').innerHTML = c.mj.map((x, i) => `<button type="button" onclick="gdMjPick(${i})">${escH(x.m.name)}</button>`).join('') + `<button type="button" class="all" onclick="gdDo('careers')">${escH(jW('전체', 'All'))} <em data-n="majors"></em></button>`;
+        gdFill(c); const s = c.mj.findIndex((x) => x.m.id === cmSel); gdMjPaint(c, s < 0 ? 0 : s);
+      }).catch(() => { c.mjL = 0; });
+    }
+    function gdMjPaint(c, i) {
+      const x = c.mj && c.mj[i]; if (!x) return; c.mi = i;
+      c.root.querySelectorAll('.gd-mjl button:not(.all)').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      const jobs = (x.m.core || []).map((id) => (careersData || []).find((j) => j.id === id)).filter(Boolean), en = window.LANG === 'en';
+      c.root.querySelector('.gd-mjr').innerHTML = `<p class="ld">${escH(jW(x.lead[0], x.lead[1]))}</p><div class="gd-mj2"><div><h4>${escH(jW('먼저 볼 개념', 'Concepts to start with'))}</h4><ol>${x.c.map((k, q) => `<li style="--i:${q}"><b>${escH(jW(k.n[0], k.n[1]))}${en ? '' : `<small>${escH(k.s)}</small>`}</b><span>${escH(jW(k.d[0], k.d[1]))}</span></li>`).join('')}</ol><button type="button" class="gd-go" onclick="gdDo('rm:${x.k}')"><span>${escH(jW(`${x.m.name} 로드맵 보기`, `Roadmap for ${x.m.name}`))}</span>${GD_ARROW}</button></div>
+<div><h4>${escH(jW('잘 맞는 직무', 'Jobs that fit'))}</h4><div class="gd-cmc">${jobs.slice(0, 9).map((j, q) => `<button type="button" style="--i:${q}" onclick="gdDo('job:${escH(j.id)}')">${escH(j.name)}</button>`).join('')}${jobs.length > 9 ? `<span>+${jobs.length - 9}</span>` : ''}</div></div></div>`;
+    }
+    function gdMjPick(i) { const c = gdCtx; if (c) { c.mhold = 1; gdMjPaint(c, i); } }
     // 화면에 보이는 장면만 움직인다
-    function gdLive(ctx, el, on) {
-      el.classList.toggle('run', on);
-      if (el.id === 'gd-c0') { if (ctx.wafer) ctx.wafer[on ? 'start' : 'stop'](); }
-      else if (el.id === 'gd-c1') (on ? gdEqStart : gdEqStop)(ctx);
-      else if (el.id === 'gd-c3') {
-        if (on && !ctx.fetT) { if (gdReduce()) gdFetSet(GD_FET.length - 1); else ctx.fetT = setInterval(() => gdFetSet((ctx.fet + 1) % GD_FET.length), 2400); }
-        else if (!on && ctx.fetT) { clearInterval(ctx.fetT); ctx.fetT = 0; }
-      } else if (el.id === 'gd-c4') (on ? gdSkStart : gdSkStop)(ctx);
+    const GD_TICK = { 'gd-c1': gdLoopTick, 'gd-c2': gdGrowTick, 'gd-c3': gdLabTick, 'gd-c4': gdCmTick };
+    function gdLive(c, el, on) {
+      const id = el.id; c.live[id] = on; el.classList.toggle('run', on);
+      if (id === 'gd-c0' && c.wafer) c.wafer[on ? 'start' : 'stop']();
+      if (id === 'gd-c3') { if (on) gdLabPlay(c); else c.root.querySelectorAll('.gd-eqv video').forEach((v) => v.pause()); }
+      if (id === 'gd-c4') { const s = c.root.querySelector('.gd-stage svg'); if (s && s.pauseAnimations) s[on ? 'unpauseAnimations' : 'pauseAnimations'](); }
+      if (on && (id === 'gd-c4' || id === 'gd-c5')) gdMjLoad(c);
+      if (on && !c.raf && !gdReduce()) {
+        let last = 0; const f = (t) => {
+          c.raf = 0; if (c.dead) return; const act = Object.keys(GD_TICK).filter((k) => c.live[k]); if (!act.length) return;
+          c.raf = requestAnimationFrame(f); if (!last) { last = t; return; } if (t - last < 31) return; const dt = Math.min(100, t - last); last = t; act.forEach((k) => GD_TICK[k](c, dt));
+        }; c.raf = requestAnimationFrame(f);
+      }
     }
     // 가이드를 화면에 붙인다. 온보딩 팝업은 opt 로 팝업 안의 스크롤 영역과 닫기 동작을 넘긴다
     function guideMount(root, opt) {
       guideStop(); opt = opt || {};
       root.innerHTML = guideHTML();
-      const ctx = gdCtx = { root, data: {}, io: [], wafer: null, eqR: 0, eqi: 0, eqT0: 0, fet: 0, fetT: 0, skT: 0, skN: 0, skType: 'all', skSpot: 'fab', dead: false, onLeave: opt.onLeave || null, onStop: opt.onStop || null };
-      const hero = root.querySelector('.gd-hero'), cv = root.querySelector('.gd-cv');
-      ctx.wafer = gdWafer(cv, gdReduce());
-      const secs = [...root.querySelectorAll('.gd-sec')], scenes = [hero, ...['gd-c1', 'gd-c2', 'gd-c3', 'gd-c4'].map((id) => root.querySelector('#' + id))];
-      const seen = (el) => { el.classList.add('in'); if (el.id === 'gd-c2') gdEco(ctx); };
-      if ('IntersectionObserver' in window && !gdReduce()) {
-        root.firstElementChild.classList.add('gd-anim');
-        const once = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { once.unobserve(e.target); seen(e.target); } }), { root: opt.scroller || null, rootMargin: '0px 0px -8% 0px' });
-        const live = new IntersectionObserver((es) => es.forEach((e) => gdLive(ctx, e.target, e.isIntersecting)), { root: opt.scroller || null });
-        secs.forEach((s) => once.observe(s)); scenes.forEach((s) => live.observe(s)); ctx.io.push(once, live);
-      } else { secs.forEach(seen); requestAnimationFrame(() => { if (!ctx.dead) scenes.forEach((s) => gdLive(ctx, s, true)); }); }
+      const sc = opt.scroller || null, host = opt.host || document.body;
+      const ctx = gdCtx = { root, data: {}, io: [], extra: [], live: {}, wafer: null, raf: 0, li: 0, lt: 0, vi: 0, vtm: 0, day: -1, ct: 'all', cb: 'fab', dead: false, onLeave: opt.onLeave || null, onStop: opt.onStop || null };
+      const chs = [...root.querySelectorAll('.gd-ch')], hero = chs[0], cv = root.querySelector('.gd-cv'), calm = gdReduce();
+      ctx.wafer = gdWafer(cv, calm);
+      // 위쪽 진행 막대와 오른쪽 점 목차
+      const bar = document.createElement('div'); bar.className = 'gd-bar'; bar.setAttribute('aria-hidden', 'true');
+      const rail = document.createElement('nav'); rail.className = 'gd-rail'; rail.setAttribute('aria-label', jW('가이드 목차', 'Guide contents'));
+      rail.innerHTML = GD_CH.map((s, i) => `<button type="button" onclick="guideGo(${i})" aria-label="${escH(jW(s[0], s[1]))}"><i></i><span>${escH(jW(s[0], s[1]))}</span></button>`).join('');
+      host.appendChild(bar); host.appendChild(rail); ctx.extra.push(bar, rail);
+      const dots = [...rail.children], cur = (i) => { if (ctx.cur === i) return; ctx.cur = i; dots.forEach((d, k) => d.classList.toggle('cur', k === i)); }; cur(0);
+      const upd = () => { ctx.sr = 0; const e = sc || document.documentElement, top = sc ? sc.scrollTop : window.scrollY, mx = e.scrollHeight - (sc ? sc.clientHeight : innerHeight); bar.style.transform = `scaleX(${mx > 0 ? Math.min(1, Math.max(0, top / mx)) : 0})`; };
+      ctx.onScroll = () => { if (!ctx.sr) ctx.sr = requestAnimationFrame(upd); }; ctx.sc = sc || window; ctx.sc.addEventListener('scroll', ctx.onScroll, { passive: true });
+      if ('IntersectionObserver' in window) {
+        const mid = new IntersectionObserver((es) => es.forEach((e) => { const i = GD_CH.findIndex((x, k) => e.target.id === 'gd-c' + k); if (e.isIntersecting && i >= 0) cur(i); }), { root: sc, rootMargin: '-45% 0px -54% 0px' });
+        const live = new IntersectionObserver((es) => es.forEach((e) => { if (!ctx.dead) gdLive(ctx, e.target, e.isIntersecting); }), { root: sc });
+        chs.forEach((s) => { mid.observe(s); live.observe(s); }); ctx.io.push(mid, live);
+        if (!calm) {
+          root.firstElementChild.classList.add('gd-anim');
+          const once = new IntersectionObserver((es) => { let k = 0; es.forEach((e) => { if (e.isIntersecting) { e.target.style.transitionDelay = `${k++ * 80}ms`; e.target.classList.add('in'); once.unobserve(e.target); } }); }, { root: sc, rootMargin: '0px 0px -7% 0px' });
+          root.querySelectorAll('.gd-rv').forEach((s) => once.observe(s)); ctx.io.push(once);
+        }
+      } else chs.forEach((s) => gdLive(ctx, s, true));
       if ('ResizeObserver' in window && ctx.wafer) { const ro = new ResizeObserver(() => ctx.wafer.resize()); ro.observe(cv); ctx.io.push(ro); }
-      // 마우스를 따라 웨이퍼가 살짝 움직인다
-      if (!gdReduce() && window.matchMedia && matchMedia('(pointer: fine)').matches) {
-        hero.addEventListener('pointermove', (e) => { cv.style.transform = `translate3d(${((.5 - e.clientX / innerWidth) * 18).toFixed(1)}px,${((.5 - e.clientY / innerHeight) * 12).toFixed(1)}px,0)`; }, { passive: true });
+      if (!calm && window.matchMedia && matchMedia('(pointer: fine)').matches) {   // 마우스를 따라 웨이퍼가 살짝 움직인다
+        hero.addEventListener('pointermove', (e) => { cv.style.transform = `translate3d(${((.5 - e.clientX / innerWidth) * 20).toFixed(1)}px,${((.5 - e.clientY / innerHeight) * 14).toFixed(1)}px,0)`; }, { passive: true });
         hero.addEventListener('pointerleave', () => { cv.style.transform = ''; });
       }
-      gdFill(ctx); gdEqSet(ctx, 0); gdSkPaint(ctx);
-      const late = () => { if (gdCtx === ctx) { gdFill(ctx); gdSkPaint(ctx); } };
+      root.querySelector('.gd-stage').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (b) { ctx.chold = 1; ctx.cb = b.dataset.b; gdCmPaint(ctx); } });
+      gdFill(ctx); gdVth(calm ? .9 : .12); gdGrow(ctx, calm ? 30 : 0); gdCmPaint(ctx);
+      const late = () => { if (gdCtx === ctx) { gdFill(ctx); gdCmPaint(ctx); } };
       const json = (name) => fetch(`${ROOT}data/${name}`, { cache: 'no-cache' }).then((r) => r.json());
       loadCareers().then(late).catch(() => { });
       cmFetch().then(late).catch(() => { });
@@ -4547,14 +4541,16 @@ ${end}</div>`;
     }
     function guideStop() {
       const c = gdCtx; if (!c) return; gdCtx = null; c.dead = true;
-      c.io.forEach((o) => o.disconnect()); if (c.wafer) c.wafer.stop(); gdEqStop(c); gdSkStop(c); if (c.fetT) clearInterval(c.fetT);
+      c.io.forEach((o) => o.disconnect()); if (c.wafer) c.wafer.stop(); [c.raf, c.sr].forEach((r) => r && cancelAnimationFrame(r)); clearTimeout(c.lbT);
+      c.sc.removeEventListener('scroll', c.onScroll); c.extra.forEach((e) => e.remove());
       c.root.innerHTML = ''; if (c.onStop) c.onStop();
     }
     function guideGo(i) { const s = document.getElementById('gd-c' + i); if (s) s.scrollIntoView({ behavior: gdReduce() ? 'auto' : 'smooth', block: 'start' }); }
     // 가이드 안의 모든 이동이 지나가는 곳. 온보딩 팝업이면 먼저 팝업을 닫는다.
     function gdDo(a) {
       const c = gdCtx; if (c && c.onLeave) { c.onLeave(); const m = document.getElementById('onbM'); if (m) { m.style.display = 'none'; document.body.style.overflow = ''; } }
-      if (a.indexOf('jx:') === 0) return jxOpen(a.slice(3));
+      const [k, v] = a.split(':');
+      if (v) return ({ jx: jxOpen, jv: (x) => navTo('view-jx-' + x), lab: labOpen, th: openTheory, job: openCareerJob, fm: (id) => navTo('view-formula', { fm: { p: 'card', id } }), rm: (id) => { try { localStorage.setItem('semiCbtTrackMajor', id); } catch (e) { } navTo('view-roadmap'); } })[k](v);
       ({ theory: () => navTo('view-learning', { level: 'home' }), adv: () => navTo('view-learning', { level: 'category', category: ADV_CAT }), glossary: () => glOpenView(), formula: () => fmOpenView(), roadmap: () => navTo('view-roadmap'),
         experience: () => navTo('view-experience'), equip: () => navTo('view-equip'), quiz: () => openSetup('quiz'), interview: () => openSetup('interview'), careers: () => navTo('view-careers'), note: () => navTo('view-note'), log: () => openWaferLog(),
         stats: () => navTo('view-subjects'), board: () => navTo('view-board'), game: () => navTo('view-game'), flow: () => fjOpen(), course: () => ptOpen(), pass: () => payOpen(), home: () => navTo('view-lobby') }[a] || (() => { }))();

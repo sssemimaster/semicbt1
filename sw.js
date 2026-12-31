@@ -53,6 +53,7 @@ function fixedFile(e, req, url) {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (req.headers.has('range')) return;   // 영상은 조각으로 나눠 받으므로 저장하지 않고 그대로 통과
   const url = new URL(req.url);
   if (url.origin === self.location.origin && url.pathname.startsWith('/__/')) return;   // 로그인 도우미 파일은 저장하지 않고 그대로 통과
   if (url.origin === self.location.origin) { e.respondWith(/^\?v=\d{10}$/.test(url.search) || /\/vendor\//.test(url.pathname) ? fixedFile(e, req, url) : networkFirst(req)); return; }
