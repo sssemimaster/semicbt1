@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-31",
+    "ko": [
+      "‘Dust of Mind’ 보스별 배경음악 추가 (보스 단계에 따라 악기가 더해짐)"
+    ],
+    "en": [
+      "Dust of Mind: music added for each boss (more instruments join as the fight goes on)"
+    ]
+  },
+  {
     "date": "2026-12-30",
     "ko": [
       "‘Dust of Mind’ 배선실 처치 장면 단축, 검사실 처치 장면 화면 수정",
