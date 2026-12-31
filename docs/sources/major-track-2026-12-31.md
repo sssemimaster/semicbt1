@@ -39,3 +39,21 @@
 ## 이용권 전환 (같은 날)
 
 `data/track.json` 에는 맛보기(전공별 '먼저 볼 개념'과 일부 과목의 '헷갈리기 쉬운 점')만 전문을 남기고, 나머지 개념은 이름·뜻·식까지 지워 id 만 남겼다. 원본은 비공개 저장소 `semicbt-api` 의 `premium-track/track.json` 에 있다. 내용과 위의 대조 범위는 그대로이며 새로 가져온 자료는 없다.
+
+## '쓰임' 심화 (같은 날)
+
+과목 91개에 장비·현장 3개, 문제 상황 3개, 직무 2개씩 모두 728개 항목을 두 언어로 추가했다.
+
+- 학부 교과서·공정 실무의 일반 지식으로 새로 썼다. 문장을 옮겨 오지 않았고 회사별 정보는 넣지 않았다.
+- 아래 6개 주제만 외부 자료의 검색 결과 발췌와 대조했다. 원문 전체를 정독한 것은 아니다. 나머지 항목은 개별 문헌과 대조하지 않았고, 현직자 검수도 받지 않았다.
+
+| 확인한 내용 | 자료 |
+|---|---|
+| 불산 노출은 통증이 늦을 수 있고 칼슘 글루코네이트를 바른 뒤 진료 | https://UIdaho.edu/sci/chem/lab-safety/first-aid/hydrofluoric-acid-exposure , https://www.rch.org.au/clinicalguide/guideline_index/Hydrofluoric_acid_exposure/ |
+| 도금한 구리의 상온 결정립 성장과 저항 감소 | 미국 특허 7204924, https://ir.lib.nycu.edu.tw/bitstream/11536/32127/1/000282915100067.pdf |
+| 화학 증폭형 감광액의 T자 형상과 공기 중 아민 | 미국 특허 7179581, https://www.nist.gov/node/712601 |
+| 좁은 배선의 저항 증가와 Ru·Mo 후보 | https://arxiv.org/abs/1712.03859 , https://dspace.kaist.ac.kr/handle/10203/295421 |
+| 알루미늄 스파이킹과 장벽층 | 미국 특허 7524749, 5421974 |
+| 플라즈마 공정의 안테나 효과 | https://en.wikipedia.org/wiki/Antenna_effect , 미국 특허 5998299 |
+
+무료·이용권 경계는 개념 해설과 같다. 전공별 첫 '먼저 볼 개념'이 속한 과목 9개만 공개하고, 나머지는 개수만 보여 준다. 기존 '쓰임' 항목은 그대로 무료다.

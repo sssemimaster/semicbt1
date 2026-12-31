@@ -207,7 +207,7 @@ def b6():
     s.done(-18)
 def src():
     # 모든 것의 근원: 심장처럼 두드리는 저음 위에 같은 말이 서로 어긋나며 쌓임 (심장 소리는 게임이 따로 냄)
-    s=Trk('src',96,64,'abc',101)
+    s=Trk('src',96,64,'abcd',101)
     UP=[0,1,0,3]
     for q in range(4):
         k=UP[q]; b0=q*16
@@ -230,8 +230,53 @@ def src():
                 if b+j*sp<63.5: s.n('b',ins,N(n)+o+(12 if ins!='pno' else 0),b+j*sp,sp*.9 if ins!='pno' else 1.6,v,wet=.4,far=.15,g=g,pan=pan,hum=.006)
             b+=ev;i+=1
     for i in range(16): tick(s,'b',i*4+1.25,.09,i); tick(s,'b',i*4+2.75,.07,i+1)
-    s.done(-18,lo=.5)
-ALL=dict(b1=b1,b2=b2,b3=b3,b4=b4,b5=b5,b6=b6,src=src)
+    # d: 가장 거셀 때. 온 악기가 주제 선율을 한꺼번에 외침
+    for q in range(4):
+        k=UP[q]; b0=q*16
+        for bt,w in((0,'E3:1 G3:1 B3:1 A3:5'),(8,'E3:1 G3:1 B3:1 A#3:5')):
+            s.q('d','hn',tp(w,k),b0+bt,.95,wet=.45,g=.72,leg=1,pan=-.3); s.q('d','tb',tp(w,k),b0+bt,.92,wet=.45,g=.56,leg=1,pan=.3); s.q('d','vnt',tp(w,k+24),b0+bt,.9,wet=.45,g=.5,leg=1,pan=-.1)
+        s.n('d','tu',mv('E2',k),b0,7.8,.9,wet=.35,g=.6); s.n('d','tu',mv('F2',k),b0+8,7.8,.95,wet=.35,g=.6)
+        for i in range(4):
+            b=b0+i*4
+            for j in range(8): tim(s,'d','E2' if j%4<2 else 'B2',b+j*.5,4 if j%3==0 else 3,.24 if j%3==0 else .12)
+            ost(s,'d','vac',mvs('E5 F5 E5 B4 E5 F5 E5 C5 E5 F5 E5 B4 G5 F5 E5 D#5',k),b,.25,.7,(0,3,6,8,11,14),g=.46,pan=.4,wet=.3)
+            s.h('d',PR+'Anvil_Hit1_v3_Sum',b+2,.09,wet=.45,dur=3,rate=.75); drum(s,'d',b,.3)
+        s.h('d',CY+'susp_hit_softmall_roll3_ff',b0,.16,wet=.45,dur=3.5); s.h('d',GO+'gong_roll_medium_f',b0+8,.18,wet=.45,dur=5); timroll(s,'d','E2',b0+12,4*60/96,.34)
+    s.done(-16.8,lo=.5,rel={'a':0,'b':-1.5,'c':-1,'d':.5})
+# ---- 마지막 장면에 한 번만 나는 소리 ----
+def one(name,sec,seed): return Trk(name,60,sec,'a',seed,loop=False)
+def rin():
+    # 등장: 1.6초 동안 차오른 뒤 한꺼번에 터지고 길게 남음
+    s=one('rin',8,111)
+    timroll(s,'a','E2',0,1.65,.55); s.h('a',CY+'susp_hit_softmall_roll2_cresc',0,.3,wet=.45,dur=1.9,atk=1.3)
+    for n,i in(('E2','cbt'),('F3','vct'),('B3','vat'),('C5','vnt')): s.n('a',i,n,0,1.6,.8,sw=.95,wet=.4,g=.6,atk=.2)
+    T0=1.6
+    drum(s,'a',T0,1.0); bd(s,'a',T0,7,.9); tim(s,'a','E2',T0,4,.7); s.h('a',GO+'gong_hit_fff',T0,.55,wet=.45,dur=7); s.h('a',CY+'susp_hit_softmall_roll3_ff',T0,.25,wet=.4,dur=3)
+    s.h('a',PR+'Anvil_Hit1_v3_Sum',T0,.16,wet=.5,dur=4,rate=.7)
+    for n in('E2','B2','E3','F3'): s.n('a','tbs',n,T0,.6,.98,wet=.45,g=.6,pan=.25); 
+    for n in('E3','B3','F4'): s.n('a','hns',n,T0,.6,.98,wet=.45,g=.55,pan=-.25)
+    for n,i,g in(('E2','tu',.6),('E2','cbs',.9),('B2','tb',.45),('E3','hn',.5),('F3','hn',.4),('E5','vnt',.3),('F5','vnt',.3)): s.n('a',i,n,T0+.05,4.6,.85,sw=-.75,wet=.45,g=g,leg=1)
+    s.done(-14,fade=2)
+def rimp():
+    s=one('rimp',1.6,113)
+    drum(s,'a',0,.9); tim(s,'a','E2',0,4,.6); bd(s,'a',0,6,.6); s.h('a',GO+'gong_hit_mf',0,.25,wet=.4,dur=2.4)
+    for n in('E2','F2'): s.n('a','tbs',n,0,.22,.9,wet=.45,g=.45)
+    s.done(-18,fade=1.2)
+def roff():
+    # 화면 하나가 꺼짐: 깊게 내려앉고, 높은 종이 하나씩 잦아듦
+    s=one('roff',4,115)
+    drum(s,'a',0,.9); bd(s,'a',0,7,.7); s.h('a',GO+'gong_hit_mf_2',0,.5,wet=.55,dur=5)
+    s.n('a','pno','E1',0,3,.85,wet=.45,g=1); s.n('a','pno','E2',0,3,.7,wet=.45,g=.8); s.n('a','cbs','E2',0,2.6,.8,sw=-.8,wet=.4,g=.8,leg=1)
+    for i,n in enumerate(['B6','G6','E6','B5']): s.n('a','glk',n,.12+i*.17,1.2,.55-.06*i,wet=.6,far=.25,g=.7,pan=-.4+.27*i)
+    s.done(-17,fade=1.5)
+def rend():
+    # 모두 끈 뒤: 조용한 현. 선율은 게임의 주제(E-G-B-A)가 위에서 따로 울림
+    s=one('rend',13,117)
+    for t,d,chord in((0,4.4,('E2','B2','G3','B3')),(4,4.4,('C2','G2','E3','B3')),(8,5,('G2','D3','G3','B3'))):
+        for n,i,g in zip(chord,('cbs','vcs','vas','vns'),(.7,.6,.5,.35)): s.n('a',i,n,t,d,.42,atk=.9,wet=.5,far=.15,g=g,leg=1)
+    s.q('a','harp','E3:.5 B3:.5 G4:.5 B4:2.5',0,.45,wet=.55,far=.2,g=.7); s.q('a','harp','C3:.5 G3:.5 E4:.5 B4:2.5',4,.4,wet=.55,far=.2,g=.7); s.q('a','harp','G2:.5 D3:.5 B3:.5 D4:3.5',8,.38,wet=.55,far=.2,g=.7)
+    s.done(-22,fade=2.5)
+ALL=dict(b1=b1,b2=b2,b3=b3,b4=b4,b5=b5,b6=b6,src=src,rin=rin,rimp=rimp,roff=roff,rend=rend)
 if __name__=='__main__':
     timtune()
     for k in(sys.argv[1:] or ALL):

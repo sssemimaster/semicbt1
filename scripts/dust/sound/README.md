@@ -1,6 +1,14 @@
 # Dust of Mind 보스 배경음악 만들기
 
-보스 배경음악을 다시 만들 때 쓰는 스크립트. 결과는 `game/dust/audio/`에 저장됨. 보스 음악 밖의 소리는 모두 `scripts/dust/game.html`의 `au`가 냄.
+보스 배경음악과 마지막 보스 연출음을 다시 만들 때 쓰는 스크립트. 결과는 `game/dust/audio/`에 저장됨. 그 밖의 소리는 `scripts/dust/game.html`의 `au`가 냄.
+
+## 음원 출처
+
+- VSCO 2 Community Edition, https://github.com/sgossner/VSCO-2-CE (CC0 1.0)
+- 징(gong)은 같은 저장소의 `VSCO 1 Percussion/varMetal/Gong/`
+- 연출음: `rin` 마지막 보스 등장, `rimp` 타격, `roff` 화면 끄기, `rend` 마무리
+
+## 만드는 법
 
 1. 악기 녹음 받기: `git clone --depth 1 https://github.com/sgossner/VSCO-2-CE vsco-2-ce`, 환경 변수 `VSCO`에 그 폴더 지정
 2. `python smp.py` 녹음의 실제 음높이 측정(`tune.json`)
