@@ -781,6 +781,13 @@ body.rm-lock { overflow:hidden; }
 .rm-ck { flex:none; display:inline-flex; align-items:center; gap:.3rem; min-height:2.25rem; padding:0 .65rem 0 .5rem; border-radius:99px; border:1.5px solid var(--rm-off); font-size:.78rem; font-weight:800; color:var(--rm-sub); } .rm-ck svg { width:1rem; height:1rem; opacity:.45; } .rm-ck[aria-pressed="true"] { background:var(--c); border-color:var(--c); color:var(--on); } .rm-ck[aria-pressed="true"] svg { opacity:1; }
 .rm-cc p.u em { margin-left:.4rem; padding:.05rem .4rem; border-radius:99px; background:var(--rm-soft); font-style:normal; font-size:.72rem; color:var(--rm-sub); }
 .rm-fc { margin-top:.6rem; min-height:2.25rem; font-size:.82rem; font-weight:800; color:var(--c); } .rm-ms { margin-top:.3rem; padding:.9rem 1rem; border-radius:1rem; background:var(--rm-soft); } .rm-ms b { font-size:.82rem; font-weight:800; } .rm-ms p { margin-top:.25rem; font-size:.91rem; line-height:1.7; color:var(--rm-sub); }
+.rm-pass { position:relative; margin:1.1rem 0 1.7rem; padding:1.05rem 1.05rem .9rem; border:1px solid var(--rm-line); border-radius:1.1rem; background:linear-gradient(180deg,var(--cbg),var(--rm-card) 65%); box-shadow:0 6px 18px rgba(15,23,42,.06); text-align:left; }
+.rm-pass::before, .rm-pass::after { content:''; position:absolute; height:.45rem; border:1px solid var(--rm-line); border-top:0; border-radius:0 0 .8rem .8rem; } .rm-pass::before { left:.8rem; right:.8rem; bottom:-.45rem; } .rm-pass::after { left:1.7rem; right:1.7rem; bottom:-.9rem; opacity:.6; }
+.rm-pass .h { display:flex; align-items:center; gap:.75rem; } .rm-pass .h > i { flex:none; display:grid; place-items:center; width:2.5rem; height:2.5rem; border-radius:50%; background:var(--rm-card); box-shadow:inset 0 0 0 1px var(--rm-line); color:var(--c); font-style:normal; } .rm-pass .h svg { width:1.1rem; height:1.1rem; }
+.rm-pass h4 { font-size:1.04rem; font-weight:800; letter-spacing:-.015em; line-height:1.35; } .rm-pass .h p { margin-top:.1rem; font-size:.8rem; color:var(--rm-sub); }
+.rm-pass .go { width:100%; min-height:2.85rem; margin-top:.9rem; border-radius:.8rem; background:var(--c); color:var(--on); font-size:.9rem; font-weight:800; }
+.rm-pass .pr { display:flex; flex-wrap:wrap; justify-content:center; margin-top:.6rem; font-size:.76rem; color:var(--rm-mute); } .rm-pass .pr span + span::before { content:'·'; margin:0 .45rem; } .rm-pass .pr b { font-weight:700; color:var(--rm-ink); }
+.rm-pass .have { display:block; margin:.35rem auto 0; padding:.2rem .4rem; font-size:.76rem; font-weight:700; color:var(--c); }
 .rm-rel { display:flex; flex-wrap:wrap; gap:.4rem; } .rm-rel button { min-height:2.4rem; padding:0 .8rem; border-radius:.7rem; background:var(--rm-soft); font-size:.86rem; font-weight:700; color:var(--rm-ink); } .rm-rel button i { display:inline-block; width:.5rem; height:.5rem; margin-right:.4rem; border-radius:2px; background:var(--c); }
 .rm-use { margin-top:.8rem; font-size:.93rem; line-height:1.65; color:var(--rm-sub); } .rm-use b { display:block; font-weight:800; color:var(--rm-ink); }
 .rm-q { background:var(--cbg); border-radius:1rem 1rem 1rem .25rem; padding:.85rem .95rem; margin-top:.6rem; } .rm-q p { font-size:.95rem; font-weight:700; line-height:1.6; } .rm-q div { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-top:.35rem; font-size:.78rem; color:var(--rm-sub); } .rm-q button { min-height:2.4rem; padding:0 .8rem; border-radius:.65rem; background:var(--rm-card); color:var(--rm-ink); font-size:.82rem; font-weight:800; }
@@ -936,15 +943,15 @@ body.rm-lock { overflow:hidden; }
   const openOf = (s) => cons(s).map(get).filter(Boolean);
   const mixOf = (s) => { const x = info(s); return Array.isArray(x.m) ? x.m : (full && full.m[keyOf(s)]) || null; };
   const mixD = (v) => '<div class="rm-ms"><b>' + W('헷갈리기 쉬운 점', 'Common mix-up') + '</b><p>' + E(L(v)) + '</p></div>';
-  // 잠긴 개념 자리: 개수만 알리고 내용을 짐작할 글자는 두지 않는다. 모양은 글의 잠금 카드(.pm-lock)를 좁은 곳에 맞춘 것
+  // 잠긴 개념 자리: 개수만 알리고 내용을 짐작할 글자는 두지 않는다. 과목 색을 쓰고, 아래에 카드가 더 겹쳐 있는 모양
   function passCard(n, mix) {
     const st = C.paid(), title = n ? W('개념 ' + n + '개 더', n + ' more concept' + (n > 1 ? 's' : '')) : mix ? W('과목 해설 1개 더', 'One more course note') : '';
     if (!title) return '';
     if (st === 'on') loadFull();
-    const head = '<section class="pm-lock sm rm-pass"><div class="pml-ic" aria-hidden="true">' + C.lockIcon() + '</div><h4>' + title + '</h4>';
-    if (st === 'off') return head + '<p>' + W('이용권 기간 중 전 전공 해설 열람', 'Every major\'s notes while your pass runs') + '</p><p class="pm-price">' + C.prices().map((p) => '<span><i>' + W(p.days + '일 이용권', p.days + '-day pass') + '</i> <b>' + p.amount + '</b></span>').join('') + '<small>' + W('자동 결제 없음', 'No auto-renewal') + '</small></p><button type="button" class="tkb" data-buy="1">' + W('이용권 보기', 'See passes') + '</button>' + (C.signed() ? '' : '<button type="button" class="pm-have" data-login="1">' + W('이용권이 있으면 로그인', 'Have a pass? Sign in') + '</button>') + '</section>';
-    if (st === 'on' && fullFail) return head + '<p>' + W('해설을 불러오지 못함', 'Could not load the notes') + '</p><button type="button" class="tkb" data-reload="1">' + W('다시 시도', 'Retry') + '</button></section>';
-    return head + '<p>' + W('불러오는 중…', 'Loading…') + '</p></section>';
+    const box = (text, rest) => '<section class="rm-pass"><div class="h"><i aria-hidden="true">' + C.lockIcon() + '</i><div><h4>' + title + '</h4><p>' + text + '</p></div></div>' + (rest || '') + '</section>';
+    if (st === 'off') return box(W('이용권 기간 중 전 전공 해설 열람', 'Every major\'s notes while your pass runs'), '<button type="button" class="go" data-buy="1">' + W('이용권 보기', 'See passes') + '</button><p class="pr">' + C.prices().map((p) => '<span>' + W(p.days + '일', p.days + ' days') + ' <b>' + p.amount + '</b></span>').join('') + '<span>' + W('자동 결제 없음', 'No auto-renewal') + '</span></p>' + (C.signed() ? '' : '<button type="button" class="have" data-login="1">' + W('이용권이 있으면 로그인', 'Have a pass? Sign in') + '</button>'));
+    if (st === 'on' && fullFail) return box(W('해설을 불러오지 못함', 'Could not load the notes'), '<button type="button" class="go" data-reload="1">' + W('다시 시도', 'Retry') + '</button>');
+    return box(W('불러오는 중…', 'Loading…'));
   }
   function loadFull() {
     if (full || fullBusy || fullFail) return;

@@ -85,7 +85,8 @@
   const lk = (id) => (can(id) ? '' : ' ' + ctx.lock);
   const shut = (id) => !ctx.pass() && !can(id);   // 이용권이 없어 잠긴 수식 (이용권이 있는데 자료를 못 받은 것은 아님)
   const freeChips = () => '<div class="fm-chips">' + open().map((f) => '<button class="fm-chip k" data-a="card" data-id="' + f.id + '">' + E(f.name) + '</button>').join('') + '</div>';
-  const buyBox = (title, text) => '<div class="pm-lock sm fm-buy"><div class="pml-ic" aria-hidden="true">' + ctx.lock + '</div><h4>' + title + '</h4><p>' + text + '</p>' + ctx.price() + '<button type="button" class="tkb" data-a="buy">이용권 보기</button></div>';
+  // 잠긴 수식 자리: 수식 카드의 색판에 글자 없는 식 모양만 두어 내용을 짐작할 수 없게 한다
+  const buyBox = (title, text) => '<div class="fm-card fm-buy"><div class="fm-plate fm-veil" aria-hidden="true"><i></i><em>=</em><span><i></i><i></i></span></div><p class="fm-q">' + ctx.lock + title + '</p><p class="fm-par">' + text + '</p><button type="button" class="fm-btn full" data-a="buy">이용권 보기</button>' + ctx.price() + '</div>';
   const CHEV = '<svg class="fm-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   // ---------- 스타일 ----------
@@ -225,10 +226,12 @@ body.fm-lock{overflow:hidden}
 @media (min-width:768px){.fx-tabs{gap:1.35rem}.fx-hd>i{visibility:hidden}.fm-ov{align-items:center;padding:1.5rem}.fm-pn{border-radius:1.3rem;transform:translateY(1.5rem);max-height:80vh}.fm-gr>i{visibility:hidden}}
 .fm-hint{display:none}
 #fmRoot .ic{width:.95em;height:.95em;flex:none;vertical-align:-.12em;color:var(--fm-mute)}
-.fm-free{border-top:3px solid #b45309}html.dark .fm-free{border-top-color:#f5b942}.fm-free .fm-chips{margin:.6rem 0 .7rem}.fm-free .fm-btn{width:100%;font-size:.9rem;padding:.7rem 1rem}
+.fm-free .fm-chips{margin:.6rem 0 .7rem}.fm-free .fm-btn{width:100%;font-size:.9rem;padding:.7rem 1rem}
 .fm-lkd b,.fm-lkd h4{color:var(--fm-sub)}
 .fx-lock{margin:.2rem 0 1.1rem}.fm-host .fm-buy>.ic{width:1.6rem;height:1.6rem}
-.fm-buy{margin-bottom:1rem}#fmRoot .fm-buy .pml-ic>.ic,.fm-host .fm-buy .pml-ic>.ic{width:1.25rem;height:1.25rem}#fmRoot .fm-buy h4,.fm-host .fm-buy h4{margin:.1rem 0 .3rem;font-size:1rem}
+.fm-buy{display:grid;justify-items:center;text-align:center;margin-bottom:1rem;padding:.6rem .6rem .8rem}.fm-buy .fm-q{display:flex;align-items:center;gap:.4rem;margin:.9rem 0 .2rem}#fmRoot .fm-buy .fm-q>.ic,.fm-host .fm-buy .fm-q>.ic{width:1rem;height:1rem;color:var(--fm-acc)}.fm-buy .fm-par{color:var(--fm-sub);font-size:.84rem;padding:0 .4rem}.fm-buy .fm-btn{justify-self:stretch;margin:.9rem .4rem 0}
+.fm-veil{justify-self:stretch;display:flex;align-items:center;justify-content:center;gap:.7rem;height:5.6rem;border-radius:.8rem}.fm-veil i{display:block;height:.7rem;width:2.4rem;border-radius:99px;background:currentColor;opacity:.13}.fm-veil em{font-style:normal;font-size:1.3rem;opacity:.3}.fm-veil span{display:grid;justify-items:center;gap:.5rem;position:relative}.fm-veil span::after{content:'';position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;opacity:.22}.fm-veil span i{width:5.2rem}.fm-veil span i+i{width:3.4rem}
+.fm-buy .pm-price{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:.6rem 0 0;font-size:.76rem;color:var(--fm-mute)}.fm-buy .pm-price i{font-style:normal}.fm-buy .pm-price b{font-weight:700;color:var(--fm-ink)}.fm-buy .pm-price>*+*::before{content:'·';margin:0 .45rem;font-weight:400;color:var(--fm-mute)}.fm-buy .pm-price small{flex-basis:auto;font-size:inherit}
 @media (min-width:1024px){
 #fmRoot{max-width:64rem;padding-bottom:2rem}#fmRoot[data-pg=study]{max-width:42rem}#fmRoot[data-pg=iv]{max-width:48rem}
 .fm-cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.4rem;align-items:start}.fm-cols .fm-lb:first-child{margin-top:.2rem}

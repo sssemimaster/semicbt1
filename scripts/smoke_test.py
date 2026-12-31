@@ -150,7 +150,7 @@ async def check(browser, base, lang, width, dark):
     await pg.evaluate("navTo('view-roadmap')")
     await pg.wait_for_timeout(800)
     locks = """(()=>{const b=[...document.querySelectorAll('#rmSheet.on .rm-panel, .rm-side .rm-panel')].pop();
-        return b?[b.querySelectorAll('.rm-pass').length,b.querySelectorAll('.rm-pass .tkb').length,b.querySelectorAll('.rm-cc').length,+((b.querySelector('.rm-pass h4')||{}).textContent||'').replace(/\\D/g,'')]:null})()"""
+        return b?[b.querySelectorAll('.rm-pass').length,b.querySelectorAll('.rm-pass .go').length,b.querySelectorAll('.rm-cc').length,+((b.querySelector('.rm-pass h4')||{}).textContent||'').replace(/\\D/g,'')]:null})()"""
     await pg.evaluate("window.__tk=0;apiJson=async(p)=>{if(p!=='/content/track')return {status:404,body:{}};window.__tk++;const t=await (await fetch('data/track.json')).json(),c={},m={};Object.entries(t.subjects).forEach(([k,s])=>{s.c.forEach(x=>c[x.id]=x.n?x:{n:['검사용','test'],d:['검사용','test'],u:['검사용','test']});if(s.m)m[k]=Array.isArray(s.m)?s.m:['검사용','test']});return {status:200,body:{body:JSON.stringify({c,m})}}}")
     await pg.evaluate("rmOpenSheet(RM.majors.find(x=>x.id===(localStorage.getItem('semiCbtTrackMajor')||'chem')).subjects[0][0])")
     await pg.wait_for_timeout(300)
