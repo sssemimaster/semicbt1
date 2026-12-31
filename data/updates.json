@@ -2,6 +2,7 @@
   {
     "date": "2026-12-31",
     "ko": [
+      "첫 화면·사이트 가이드 전면 개편: 개념 하나로 보는 학습 흐름, 장비 체험 영상, 입체 직무 지도, 전공별 먼저 볼 개념과 직무",
       "‘Dust of Mind’ 첫 화면·관제실·도입부에 배경음악 추가, 보스전 음악 음량 상향, 아침 기상·휴대폰 장면 그림 수정",
       "사이트 전체 속도 개선: 가이드 화면 스크롤 끊김 해소, 재방문 시 첫 화면 표시 단축, 화면 밖 애니메이션 정지",
       "전공 로드맵 어두운 화면에서 과목 칸 뒤로 선이 비치던 문제, PC에서 스크롤할 때 수식이 떨리던 문제 수정",
@@ -25,6 +26,7 @@
       "‘Dust of Mind’ 마지막 보스: 화면을 끌수록 거세지는 연출과 음악 5단계"
     ],
     "en": [
+      "New first screen and site guide: one concept through every study tool, equipment lab clips, the 3D career map, first concepts and jobs by major",
       "‘Dust of Mind’: music added to the title, control room and intro, louder boss music, redrawn waking and phone scenes",
       "Faster site: smoother scrolling in the guide, quicker start on repeat visits, off-screen animations paused",
       "Major roadmap: fixed lines showing through course boxes in dark mode and formulas shaking while scrolling on PC",
