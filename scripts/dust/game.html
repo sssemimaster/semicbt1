@@ -926,7 +926,7 @@ const au={
  drone(v,t=1){if(dro)dro.gain.setTargetAtTime(v,AC.currentTime,t)}};
 
 /* 보스 배경음악: audio/ 의 곡을 단계별 층으로 겹쳐 재생. 나머지 소리는 위의 au 가 그대로 냄. 못 불러오면 예전 북소리와 울림이 남음 */
-const AV='2',TL={"b1":51.89189,"b2":46.15385,"b3":44.8,"b4":45.0,"b5":53.33333,"b6":44.44444,"src":48.0},BUF={};let bM,bF,bD,dD,cur=null;
+const AV='3',TL={"b1":51.89189,"b2":54.85714,"b3":44.8,"b4":51.89189,"b5":49.65517,"b6":49.23077,"src":40.0},BUF={};let bM,bF,bD,dD,cur=null;
 const bgm={
  init(){bM=AC.createGain();bM.gain.value=OP.v/100;bF=AC.createBiquadFilter();bF.type='lowpass';bF.frequency.value=20000;bF.Q.value=.4;bD=AC.createGain();bD.connect(bF);bF.connect(bM);const c=AC.createDynamicsCompressor();c.threshold.value=-8;c.ratio.value=4;c.release.value=.2;bM.connect(c);c.connect(AC.destination)},
  load(n){return BUF[n]||(BUF[n]=fetch('audio/'+n+'.mp3?v='+AV).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((y,x)=>{const p=AC.decodeAudioData(b,y,x);if(p&&p.catch)p.catch(x)})).catch(()=>{delete BUF[n];return null}))},

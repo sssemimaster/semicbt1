@@ -73,30 +73,43 @@ def b1():
         for o in(0,.75,1.5,3): s.n('c','hns',lo(R[i],3),b+o,.3,.8 if o==0 else .6,wet=.4,g=.34,pan=-.3); s.n('c','tbs',lo(F[i],2)+(0 if lo(F[i],2)>=40 else 12),b+o,.3,.75,wet=.4,g=.36,pan=.3)
         if i%4==3: s.h('c',CY+'susp_hit_softmall_roll2_cresc',b+1,.13,wet=.4,dur=3,pan=-.2); timroll(s,'c',F[i]+'2',b+2,2*60/74,.3)
     s.done(-17.5,lo=1)
+# ---- 긴장감 공통 재료 ----
+def ost(s,k,ins,notes,b,step,v,acc=(0,),dur=.8,**o):
+    for j,n in enumerate(notes.split() if isinstance(notes,str) else notes):
+        if n!='-': s.n(k,ins,n,b+j*step,step*dur,min(1,v*(1.35 if j in acc else .78)),hum=.004,**o)
+def stab(s,k,b,d,low,mid,v=.85,g=.5):
+    """금관이 짧게 내리찍음"""
+    for n in low.split(): s.n(k,'tbs',n,b,d,v,wet=.35,g=g,pan=.3)
+    for n in mid.split(): s.n(k,'hns',n,b,d,v,wet=.4,g=g*.8,pan=-.3)
+def tick(s,k,b,g,i=0): s.h(k,PR+f'Claves1_Hit_v{2 if i%2==0 else 1}_rr{1+i%2}_Sum',b,g,wet=.18,pan=.35,dur=.4,hum=.001)
+def snare(s,k,b,g,v=3,i=0,p=-.1): s.h(k,PR+f'Snare2-HitNS_v{v}_rr{1+i%2}_Sum',b,g,wet=.22,pan=p,dur=.7,hum=.004)
+def swell(s,k,b,d,g=.13): s.h(k,CY+'susp_hit_softmall_roll2_cresc',b,g,wet=.4,dur=d,atk=d*.3)
+def mv(n,k): return N(n)+k
+def mvs(txt,k): return [w if w=='-' else N(w)+k for w in txt.split()]
 def b2():
-    s=Trk('b2',156,120,'abc',51,'room',rub=.03,phr=24); s.K=3
-    C=[('C#2','E3+G#3','B#4'),('C#2','E3+G#3','G#4'),('A1','C#3+F3','A4'),('A1','C#3+F3','F4'),('F#1','D#3+A3','A4'),('F#1','D#3+A3','F#4'),('G#1','B#2+F#3','D#4'),('G#1','D3+F#3','G#4')]
-    C=[tuple(x.replace('B#4','C5').replace('B#2','C3') for x in c) for c in C]
-    for r in range(5):
-        for i,(b,ch,m) in enumerate(C):
-            t=(r*8+i)*3; n=N(b); s.n('a','cbp',n if n>=28 else n+12,t,2,.62,wet=.3,g=.85,pan=.15)
-            for q in ch.split('+'): 
-                for o in(1,2): s.n('a','vcp' if q==ch.split('+')[0] else 'vnp',N(q)+(0 if N(q)>=36 else 12) if q==ch.split('+')[0] else max(55,N(q)+0),t+o,.8,.42 if o==1 else .34,wet=.35,g=.5,pan=-.3 if o==1 else .3)
-    ME1='C#6:1 E6:1 G#6:1 F#6:3 | C#6:1 F6:1 A6:1 G#6:3 | D#6:1 F#6:1 A6:1 G#6:3 | C6:1 D#6:1 G#6:1 F#6:3 |'
-    for t,oc in((0,0),(48,0),(96,0)): s.q('a','glk',ME1,t,.55,wet=.5,far=.2,g=.62,pan=.2)
-    for r,(v,j) in enumerate([(1,1),(2,2),(3,3),(4,1)]): s.h('a',M1+f'vibraring{v}',24*r+21,.09,wet=.6,far=.3,pan=(-1)**r*.5,dur=5)
-    s.q('b','cl','G#4:3 G4:1 G#4:1 A4:1 | F4:4 E4:2 | D#4:2 E4:1 F#4:3 | G#4:2 F#4:2 D4:2 | C#5:3 C5:1 B4:1 Bb4:1 | A4:4 G#4:2 | F#4:2 A4:2 D#5:2 | D5:3 C5:3 |'*2+'G#4:3 G4:1 G#4:1 A4:1 | F4:4 E4:2 | D#4:2 E4:1 F#4:3 | G#4:6 |',0,.55,wet=.4,g=.62,leg=1,pan=-.2)
-    AR=['C#4 E4 G#4 C5 G#4 E4','A3 C#4 F4 A4 F4 C#4','F#3 A3 D#4 F#4 D#4 A3','G#3 C4 D4 F#4 D4 C4']
-    for r in range(20):
-        for j,n in enumerate(AR[r%4].split()): s.n('b','harp',n,r*6+j,1.6,.5,wet=.35,g=.6,pan=-.45+.15*j); 
-        for j in range(3): s.n('b','vnc',AR[r%4].split()[2+j%2],r*6+3+j*.5 if r%2 else r*6+3+j,.3,.4+.2*(j==0),wet=.3,g=.32,pan=.4)
-    HI=['G#6','A6','F#6','G#6']
-    for r in range(20): 
-        s.n('c','sv',N(HI[r%4])-12,r*6,6.1,.5,atk=.35,leg=1,wet=.55,far=.2,g=.42,pan=.35,sw=.3); s.n('c','vct',N(C[(r*2)%8][0])+(12 if N(C[(r*2)%8][0])<36 else 0),r*6,6,.62,wet=.35,g=.62,pan=.3); 
-        s.n('c','vat',AR[r%4].split()[2],r*6,6,.55,wet=.4,g=.42,sw=.5,pan=-.2); s.n('c','cbc',N(C[(r*2)%8][0]) if N(C[(r*2)%8][0])>=28 else 30,r*6,.5,.85,wet=.3,g=.8); 
-        for o in(0,1.5,3,4,5): s.h('c',PR+f'Tumba-HitN_v{3 if o==0 else 2}_rr{1+int(o)%2}_Sum' if 0 else PR+f'Conga-HitN_v{3 if o==0 else 2}_rr{1+int(o)%2}_Sum',r*6+o,.17,wet=.3,pan=.2,rate=.72,dur=1.2)
-        if r%4==3: s.h('c',CY+'susp_hit_softmall_roll1',r*6+1,.1,wet=.5,dur=2.2,pan=-.4); s.h('c',M1+'cymbgong_pp',r*6+6-.02 if r<19 else 0,.12,wet=.5,far=.2,dur=5)
-    s.done(-18.5)
+    # 포토실: 쉬지 않는 초침과 뜯는 현. 반음씩 조여 올라감
+    s=Trk('b2',140,128,'abc',51,'room')
+    UP=[0,0,1,1,3,3,6,7]
+    for q in range(8):
+        k=UP[q]; b0=q*16
+        for i in range(4):
+            b=b0+i*4
+            for j in range(8): tick(s,'a',b+j*.5,.15 if j%2==0 else .08,j)
+            ost(s,'a','vcp',mvs('E3 B3 F3 B3 E3 C4 F3 B3',min(k,6)),b,.5,.66,(0,4),g=.85,pan=-.3,wet=.25)
+            ost(s,'a','cbc',mvs('E2 E2 - E2 - E2 F2 -',min(k,6)),b,.5,.8,(0,),g=.9,wet=.2)
+            tim(s,'a','E2',b,4,.34); tim(s,'a','E2',b+.75,3,.2)
+            ost(s,'b','vcc',mvs('E3 E3 B3 E3 E3 C4 E3 B3 E3 E3 B3 E3 F3 E3 B3 F3',min(k,6)),b,.25,.6,(0,3,6,10,12),dur=.85,g=.55,pan=.3,wet=.22)
+            snare(s,'b',b+1,.17,3,0); snare(s,'b',b+3,.19,3,1); snare(s,'b',b+3.75,.08,1,0); bd(s,'b',b,5,.36); bd(s,'b',b+2.5,4,.26)
+            if i%2: stab(s,'c',b+3.5,.3,'E3 F3','B3 C4',.9,.46)
+            stab(s,'c',b,.35,'E2 B2','E3 G3',.85,.44); bd(s,'c',b+2,7,.3)
+            ost(s,'c','vac',mvs('B4 C5 B4 G4 B4 C5 D#5 C5',min(k,6)),b,.5,.66,(0,3,6),g=.45,pan=-.35,wet=.3)
+        # 탐조등처럼 차오르는 현의 떨림
+        s.n('a','vct',mv('B3',k),b0,16,.62,sw=.8,wet=.4,g=.5,leg=1,pan=.2); s.n('a','vat',mv('C4',k),b0+8,8,.66,sw=.85,wet=.45,g=.46,leg=1,pan=-.2)
+        s.n('b','vnt',mv('B4',k),b0,16,.6,sw=.75,wet=.45,g=.45,leg=1,pan=-.45)
+        if q%2==0: s.q('a','pno','E5:.5 G5:.5 B5:.5 A5:2.5',b0+2,.72,wet=.55,far=.25,g=.55,pan=.25); s.q('a','pno','E1+E2:4',b0,.8,wet=.4,g=.8)
+        else: s.q('c','hn',tp('E3:1 G3:1 B3:1 A3:5',min(k,6)),b0+4,.92,wet=.45,g=.7,leg=1,pan=-.2)
+        timroll(s,'c','E2',b0+13,3*60/140,.3); swell(s,'b',b0+13,1.4)
+    s.done(-18)
 def b3():
     s=Trk('b3',150,112,'abc',61); # 7/8 32마디
     CH=['E','E','E','E','C','C','D','D','E','E','G','G','F','F','B','B']; Q={'E':'E4 B4 E4 F4 E4 B4 G4','C':'E4 C5 E4 G4 E4 C5 B4','D':'F#4 D5 F#4 A4 F#4 C5 A4','G':'D4 B4 D4 G4 D4 A#4 B4','F':'F4 C5 F4 A4 F4 E5 C5','B':'D#4 B4 D#4 F#4 C5 A4 F#4'}; RT={'E':28,'C':36,'D':38,'G':31,'F':29,'B':35}
@@ -121,104 +134,102 @@ TEN=sorted(os.listdir(V+P+'drums/tenor/tenor_lower')); TEN=[t[:-4] for t in TEN 
 NMS=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B']
 def tp(t,k): return ' '.join(w if w[0] in'-|' else (lambda n:f'{NMS[n%12]}{n//12-1}:'+w.split(':')[1])(N(w.split(':')[0])+k) for w in t.split())
 def b4():
-    s=Trk('b4',128,96,'abc',71,'room')
-    RF=['E2:.5! F2:.5? G2:.5 E2:.5? B2:.75! A2:.25? G2:.5 F2:.5','E2:.5! E2:.5? F2:.5 G2:.5 A2:.75! G2:.25? F2:.5 D2:.5','E2:.5! F2:.5? G2:.5 E2:.5? B2:.75! C3:.25? B2:.5 G2:.5','A2:.5! G2:.5? F2:.5 E2:.5 D2:.75! E2:.25? F2:.5 D2:.5']
-    TR=[0,0,0,0,5,5,0,0]*3
-    for i in range(24):
-        b=i*4; tr=TR[i]
-        for w in RF[i%4].split():
-            nm,ln=w.split(':'); v=.72*(1.3 if '!' in ln else .7 if '?' in ln else 1); d=float(ln.rstrip('!?')); n=N(nm)+tr
-            s.n('a','cbp',n if n<=59 else n-12,b,d,v,wet=.2,g=.85); s.n('a','vcc',n,b,d*.8,v*.9,wet=.22,g=.4,pan=.25)
-            if n+0>=36: s.n('b','cbc',n,b,d*.8,v,wet=.22,g=.45,pan=.1)
-            b+=d
-        b=i*4
-        for o,g,p in((0,.24,'LogDrumLo_MedM_v3'),(1.5,.17,'LogDrumHi_MedM_v2'),(2.25,.12,'LogDrumHi_MedM_v1'),(2.5,.2,'LogDrumLo_MedM_v2'),(3.5,.17,'LogDrumHi_MedM_v3')): s.h('a',PR+p+f'_rr{1+i%2}_Sum',b+o,g,wet=.25,pan=-.3,dur=1.5)
-        for j in range(8): s.h('a',WO+f'maraca{1+(i+j)%5}',b+j*.5,.05 if j%2 else .085,wet=.15,pan=.45,dur=.5)
-        s.h('b',PR+f'BrakeDrum1_Hammer_v{2 if i%2 else 3}_Sum',b+1,.13,wet=.35,pan=.35,dur=2); s.h('b',PR+'BrakeDrum1_Hammer_v2_Sum',b+3,.15,wet=.35,pan=.35,dur=2); bd(s,'b',b,5,.4); bd(s,'b',b+2.5,4,.32)
-        for o in(.75,1.75,2.75,3.25): s.h('b',PR+f'Conga-HitN_v2_rr{1+int(o)%2}_Sum',b+o,.12,wet=.2,pan=-.4,dur=1)
-        bd(s,'c',b,7,.34); s.h('c',PR+f'Anvil_Hit1_v{1+i%3}_Sum',b+(2 if i%2 else 3.5),.09,wet=.4,pan=.5,dur=2.5)
-        for o in(0,.75,1.5,2.5): s.n('c','tbs',40+tr if 40+tr>=36 else 52+tr,b+o,.32,.85,wet=.3,g=.52,pan=.3); s.n('c','hns',55+tr if i%4<3 else 53+tr,b+o,.32,.8,wet=.3,g=.38,pan=-.35)
-        for j in range(8): s.n('c','vnc',[76,77,79,77,83,79,77,76][j]+tr-(0 if 83+tr<=88 else 12),b+j*.5,.4,.75 if j%4==0 else .5,wet=.28,g=.48,pan=-.4)
-        if i%8==7: s.h('b',WO+'vibraslap2',b+2,.12,wet=.35,pan=.5,dur=2.5); s.h('c',CY+'susp_hit_woodmall_roll_cresc',b,.14,wet=.4,dur=1.9)
-        if i%8==3: s.h('a',WO+'vibraslap3',b+3,.09,wet=.4,pan=-.5,dur=2)
-    SN='-:4 | E3:1 G3:1 B3:1 A3:1 | F3:2 E3:2 | E3:4 | A3:1 C4:1 E4:1 D4:1 | Bb3:3 A3:1 | E3:1 G3:1 B3:1 A3:1 | B3:4 |'
-    s.q('a','bn',SN,0,.72,wet=.35,g=.55,leg=1,pan=-.15); s.q('b','cl',tp(SN,12),32,.68,wet=.35,g=.5,leg=1,pan=-.15); s.q('a','bn',SN,64,.75,wet=.35,g=.5,leg=1,pan=-.15)
-    for q_ in range(3): s.q('c','tb',tp('E3:3 F3:1 | G3:4 | A3:3 G3:1 | F3:4 | E3:6 -:2 | B2:4 E3:4 |',0),q_*32,.75,wet=.4,g=.42,leg=1,pan=.2)
+    # 배선실: 기계처럼 몰아치는 16분음표와 3+3+2 악센트
+    s=Trk('b4',148,128,'abc',71,'room')
+    UP=[0,0,1,0,3,3,5,6]; R='E2 E2 F2 E2 E2 G2 E2 F2 E2 E2 F2 E2 A#2 A2 G2 F2'; AC=(0,3,6,8,11,14)
+    for q in range(8):
+        k=UP[q]; b0=q*16
+        for i in range(4):
+            b=b0+i*4
+            ost(s,'a','cbc',mvs(R,k),b,.25,.68,AC,dur=.85,g=.78,wet=.18); ost(s,'a','vcc',mvs(R,k+12),b,.25,.64,AC,dur=.8,g=.56,pan=.25,wet=.2)
+            drum(s,'a',b,.4,0); bd(s,'a',b+1.5,5,.3); bd(s,'a',b+3,4,.26)
+            for o in(.5,2.5,3.5): s.h('a',PR+f'BrakeDrum1_Hammer_v{2 if o<3 else 3}_Sum',b+o,.085,wet=.3,pan=.4,dur=1.2)
+            for j in range(16): s.h('b',PR+f'Snare2-HitNS_v{3 if j in AC else 1}_rr{1+j%2}_Sum',b+j*.25,.16 if j in AC else .045,wet=.2,pan=-.2,dur=.5,hum=.003)
+            ost(s,'b','vac',mvs('E4 F4 E4 B4 E4 F4 E4 C5',k),b,.5,.66,(0,3,6),g=.55,pan=-.35,wet=.25)
+            for o in(0,.75,1.5): stab(s,'c',b+o,.22,f'{NMS[(4+k)%12]}2',f'{NMS[(4+k)%12]}3 {NMS[(10+k)%12]}3',.9 if o==0 else .75,.46)
+            if i%2: s.h('c',PR+f'Anvil_Hit1_v2_Sum',b+2,.11,wet=.4,pan=.5,dur=2); stab(s,'c',b+3,.3,'F2 B2','F3 B3',.92,.5)
+            tim(s,'c',f'{NMS[(4+k)%12]}2',b,4,.34)
+        s.n('b','vnt',mv('E4',k),b0,8,.6,sw=.8,wet=.4,g=.45,leg=1,pan=.45); s.n('b','vnt',mv('F4',k),b0+8,8,.72,sw=.85,wet=.4,g=.45,leg=1,pan=.45)
+        if q%2: s.q('a','bn',tp('E3:.75 G3:.75 B3:.5 A#3:2 -:4',min(k,8)),b0,.85,wet=.3,g=.6,pan=-.15)
+        else: s.q('a','vct',tp('E3:.75 G3:.75 B3:.5 A3:6',min(k,8)),b0+8,.8,wet=.45,g=.62,pan=-.1,leg=1)
+        s.n('c','vnc',mv('E5',min(k,8)),b0+15,.5,.9,wet=.35,g=.45)
+        timroll(s,'c','E2',b0+14,2*60/148,.3); swell(s,'a',b0+14,.85,.11)
     s.done(-17.5)
 def b5():
-    s=Trk('b5',72,64,'abc',81); s.K=4 # 한 박을 셋으로 나눔(12/8)
-    K=[('C',0),('C',0),('Ab',8),('Ab',8),('E',4),('E',4),('C',0),('G',7),('C',0),('C',0),('Ab',8),('F',5),('Db',1),('Db',1),('G',7),('G',7)]; MN={'C':(0,3,7),'Ab':(0,3,7),'E':(0,3,7),'G':(0,4,7),'F':(0,3,7),'Db':(0,4,7)}
-    for i,(k,st) in enumerate(K):
-        b=i*4; a,c,e=MN[k]; r=36+st; low=r if r<=43 else r-12
-        s.n('a','orgp',max(36,low),b,4.05,.7,wet=.35,g=.62,leg=1); s.n('a','cbs',low if low>=30 else low+12,b,4.05,.65,wet=.3,g=.6,leg=1)
-        if low-12>=28: s.n('a','cbn',low-12,b,4.05,.7,wet=.3,g=.6,leg=1)
-        for n in(r+12+a,r+12+c,r+12+e): s.n('a','orgq',n,b,4.02,.5,wet=.45,far=.1,g=.34,leg=1)
-        P1=[0,2,1,2,3,2,1,2,4,2,1,2]; S0=[r+12+a,r+12+c,r+12+e,r+24+a,r+24+c]
-        for j,x in enumerate(P1): s.n('a','mar',S0[x],b+j/3,.5,.72 if j%3==0 else .42,wet=.3,g=.62,pan=.5*np.sin(j/12*6.283),hum=.006)
-        s.h('a',PR+'Anvil_Hit1_v3_Sum',b,.11,wet=.45,far=.1,dur=4,rate=.8); drum(s,'a',b,.5); drum(s,'a',b+2,.3,0)
-        for j in range(12):
-            n=[r+a,r+a,r+e,r+a,r+12+c,r+e][j%6]; s.n('b','vcc',n if n<=74 else n-12,b+j/3,.28,.85 if j%3==0 else .5,wet=.25,g=.62,pan=.3); s.n('b','vac',max(48,n+12),b+j/3,.28,.8 if j%3==0 else .48,wet=.25,g=.45,pan=-.05)
-        tim(s,'b',['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][st]+'2',b,4,.32); tim(s,'b',['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][(st+7)%12]+'2',b+3,3,.22)
-        for o in(1,2+2/3,3): s.h('b',PR+f'BrakeDrum1_Hammer_v{2 if o<3 else 1}_Sum',b+o,.1,wet=.35,pan=.4,dur=2)
-        s.n('b','tu',low if low>=34 else low+12,b,1.7,.8,wet=.35,g=.6); s.n('b','tu',low if low>=34 else low+12,b+2,1.7,.65,wet=.35,g=.5)
-        for n in(r+12+a,r+12+c,r+12+e,r+24+a): s.n('c','orgl',n,b,4.02,.7,wet=.45,g=.3,leg=1)
-        s.n('c','vnt',r+36+c if r+36+c<=88 else r+24+c,b,4.05,.68,wet=.4,g=.5,pan=-.4); bd(s,'c',b,7,.4); bd(s,'c',b+2,5,.34)
-        for j in(0,2,3,5,6,8,9,10,11): s.h('c',PR+f'Snare2-HitNS_v{3 if j%3==0 else 1}_rr{1+j%2}_Sum',b+j/3,.13 if j%3==0 else .08,wet=.3,dur=.8)
-        if i%4==3: s.h('c',CY+'susp_hit_softmall_roll3_ff',b+1,.14,wet=.4,dur=2.5)
-    s.q('c','hn','C4:1 Eb4:1 G4:1 F4:3 -:2 | Ab3:1 B3:1 Eb4:1 Db4:3 -:2 | E3:1 G3:1 B3:1 A3:3 -:2 | C4:1 Eb4:1 D4:4 -:2 | C4:1 Eb4:1 G4:1 F4:3 -:2 | Ab3:1 B3:1 Eb4:1 B3:1 C4:3 -:1 | Db4:1 F4:1 Ab4:1 Gb4:3 -:2 | G3:1 B3:1 D4:5 -:1 |',0,.85,wet=.45,g=.78,leg=1,pan=-.3)
-    s.q('b','tb','G3:4 Eb3:4 | Eb3:4 C3:4 | B2:4 G3:4 | Eb3:4 D3:4 | G3:4 Eb3:4 | Eb3:4 C3:4 | F3:4 Ab3:4 | B2:4 D3:4 |',0,.62,wet=.4,g=.42,leg=1,pan=.25,sw=.3)
+    # CMP실: 갈아 내는 셋잇단 질주. 소용돌이처럼 점점 감아 올라감 (12/8)
+    s=Trk('b5',116,96,'abc',81)
+    UP=[0,1,2,3,5,6]; T=1/3
+    for q in range(6):
+        k=UP[q]; b0=q*16
+        for i in range(4):
+            b=b0+i*4; up=i  # 마디마다 반음씩 감김
+            fig=mvs('E3 G3 B3 E3 G3 C4 E3 G3 B3 F3 G3 B3',k)
+            ost(s,'a','vcc',fig,b,T,.66,(0,3,6,9),dur=.85,g=.7,pan=.3*np.sin(i*1.6),wet=.22)
+            for j in range(4):
+                s.n('a','cbc',mv('E2',k),b+j,T*.9,.85,hum=.004,g=.85,wet=.2); s.n('a','cbc',mv('E2',k),b+j+2*T,T*.9,.55,hum=.004,g=.7,wet=.2)
+                tim(s,'a','E2',b+j,4 if j%2==0 else 3,.27 if j%2==0 else .14)
+            drum(s,'a',b,.36,0); s.h('a',PR+'Anvil_Hit1_v3_Sum',b+2,.07,wet=.35,dur=2,rate=.8)
+            ost(s,'b','vac',mvs('B4 C5 B4 G4 B4 C5 B4 G4 B4 D5 C5 B4',k+up//2),b,T,.6,(0,3,6,9),g=.5,pan=-.35,wet=.28)
+            for j in(0,2,3,5,6,8,9,10,11): snare(s,'b',b+j*T,.16 if j%3==0 else .07,3 if j%3==0 else 1,j)
+            bd(s,'b',b,6,.38); bd(s,'b',b+2,5,.32)
+            stab(s,'c',b+2*T if i%2 else b,T*1.6,f'{NMS[(4+k)%12]}2 {NMS[(11+k)%12]}2',f'{NMS[(4+k)%12]}3 {NMS[(5+k)%12]}3',.88,.48)
+            stab(s,'c',b+2+2*T,T,f'{NMS[(4+k)%12]}3',f'{NMS[(11+k)%12]}3',.8,.4)
+        s.n('a','vct',mv('B3',k),b0,16,.6,sw=.8,wet=.4,g=.46,leg=1,pan=-.2)
+        s.n('b','vnt',mv('E4',k),b0,8,.62,sw=.8,wet=.4,g=.46,leg=1,pan=.4); s.n('b','vnt',mv('F#4',k),b0+8,8,.74,sw=.85,wet=.4,g=.46,leg=1,pan=.4)
+        s.q('c','hn',tp('E3:2 G3:2 B3:2 A3:6 -:4',min(k,6)),b0,.92,wet=.45,g=.75,leg=1,pan=-.25)
+        s.q('c','tb',tp('-:8 F3:4 E3:4',min(k,6)),b0,.85,wet=.4,g=.5,leg=1,pan=.25)
+        timroll(s,'c','E2',b0+14,2*60/116,.3); swell(s,'a',b0+13.5,1.3,.12)
     s.done(-17.5,lo=.5)
 def b6():
-    s=Trk('b6',108,80,'abc',91,'room')
-    # 뒤따라오는 목소리가 두 마디 뒤에 같은 말을 되풀이함(돌림노래)
-    SU='E5:.5 G5:.5 B5:.5 A5:1 F5:.5 C5:1 | F4:.5 A4:.5 D5:.5 F5:.5 E5:1 -:1 | E5:.5 G5:.5 B5:.5 A5:.5 C6:1 A5:1 | A4:.5 F4:.5 D4:1 G#4:.5 B4:.5 E5:1 | C5:1.5 B4:.5 A4:.5 G4:.5 F4:1 | D5:.5 C5:.5 A4:1 B4:.5 A4:.5 G#4:1 | E5:.5 G5:.5 B5:.5 A5:.5 F5:.5 E5:.5 C5:1 | D5:1 F5:1 E5:.5 D5:.5 B4:1 |'
-    def tr(o): return ' '.join('|' if w=='|' else w if w[0]=='-' else re.sub(r'(\d):',lambda m:f'{int(m[1])+o}:',w) for w in SU.split())
-    GR=[('A',45),('F',41),('D',38),('E',40)]
-    for r in range(3): s.q('a','harp',SU if r<2 else ' '.join(SU.split('|')[:4]),r*32,.62,wet=.3,g=.85,pan=-.45)
-    for b0 in(0,32,64):
-        for ins,o,dl,k,g,p in(('vnp',0,0,'a',.42,-.45),('cls',-1,8,'a',.62,.45),('vnc',0,16,'b',.5,.1),('xyl',1,8,'b',.5,.5),('hns',-1,16,'c',.5,-.3),('vcc',-2,24,'c',.75,.35)):
-            b=b0+dl
-            for w in tr(o).split():
-                if w=='|': continue
-                nm,ln=w.split(':'); d=float(ln)
-                if nm!='-' and b<b0+dl+32 and b<80: s.n(k,ins,nm,b,d*.8,.62,wet=.3,g=g,pan=p)
-                b+=d
-    for i in range(20):
-        b=i*4
-        for j,(k,n) in enumerate([GR[0],GR[1],GR[2],GR[3]] if i%2==0 or 1 else GR):
-            pass
-        ch=[('A',45,41)] if i%2==0 else [('D',38,40)]; x,y=ch[0][1],ch[0][2]
-        s.n('a','cbp',x,b,1.5,.7,wet=.25,g=.8); s.n('a','cbp',y if y>=28 else y+12,b+2,1.5,.62,wet=.25,g=.8)
-        for j in range(4): s.h('a',PR+f'Claves1_Hit_v{2 if j==0 else 1}_rr{1+j%2}_Sum',b+j,.07 if j else .1,wet=.3,pan=.0,dur=.6,hum=.001)
-        for j in range(8): s.n('b','vcc',(x if j<4 else y)+(12 if j%2 else 0),b+j*.5,.35,.72 if j%4==0 else .42,wet=.25,g=.5,pan=.3)
-        s.n('b','vas',{45:60,38:57}[x],b,2,.45,wet=.4,g=.4,leg=1); s.n('b','vas',{41:60,40:56}[y],b+2,2,.45,wet=.4,g=.4,leg=1)
-        s.n('c','vnt',{45:76,38:77}[x],b,2.05,.7,wet=.4,g=.5,pan=-.4); s.n('c','vnt',{41:77,40:80}[y],b+2,2.05,.7,wet=.4,g=.5,pan=-.4); s.n('c','cbt',x-12 if x-12>=28 else x,b,2,.75,wet=.3,g=.55); s.n('c','cbt',y-12 if y-12>=28 else y,b+2,2,.75,wet=.3,g=.55)
-        bd(s,'c',b,5,.38); 
-        for o in(1,1.75,3,3.5): s.h('c',PR+f'Snare2-HitNS_v{3 if o in(1,3) else 1}_rr{1+int(o)%2}_Sum',b+o,.13,wet=.3,dur=.8)
-        if i%5==4: s.h('c',CY+'susp_hit_softmall_roll2_cresc',b+1,.12,wet=.4,dur=1.7)
-        s.h('b',P+'varMetal/triangle/1/'+TRI[i%len(TRI)],b+3,.03,wet=.4,pan=-.5,dur=2)
-    s.done(-18.5)
-TRI=[t[:-4] for t in sorted(os.listdir(V+P+'varMetal/triangle/1')) if t.endswith('.wav')]
+    # 검사실: 추격. 한 박 뒤에서 똑같이 따라붙는 목소리
+    s=Trk('b6',156,128,'abc',91,'room')
+    UP=[0,0,3,3,1,1,5,6]
+    CALL='E5 G5 B5 A5 - A#5 A5 -'
+    for q in range(8):
+        k=UP[q]; b0=q*16
+        for i in range(4):
+            b=b0+i*4
+            ost(s,'a','cbc',mvs('E2 E2 E2 F2 E2 E2 A#2 A2',k),b,.5,.74,(0,4),dur=.75,g=.8,wet=.2)
+            ost(s,'a','vcc',mvs('E3 E3 E3 F3 E3 E3 A#3 A3',k),b,.5,.66,(0,4),dur=.7,g=.55,pan=.25,wet=.22)
+            ost(s,'a','vnc',mvs(CALL,k-12 if k else 0),b,.5,.72,(0,3),g=.62,pan=-.45,wet=.3)
+            ost(s,'a','vac',mvs(CALL,k-12),b+1,.5,.6,(0,3),g=.55,pan=.45,wet=.35)
+            for j in range(4): tick(s,'a',b+j,.11,j)
+            bd(s,'a',b,6,.34); tim(s,'a','E2',b+2,3,.22)
+            for o,v in((0,3),(.75,1),(1,3),(1.5,1),(2,3),(2.75,1),(3,3),(3.25,1),(3.5,3),(3.75,1)): snare(s,'b',b+o,.16 if v==3 else .07,v,int(o*4))
+            ost(s,'b','vcc',mvs('E3 B3 E3 B3 F3 C4 F3 C4 E3 B3 E3 B3 F3 C4 G3 D4',k),b,.25,.52,(0,4,8,12),g=.45,pan=.3,wet=.2)
+            bd(s,'b',b+2.5,5,.3)
+            stab(s,'c',b+(1.5 if i%2 else 0),.3,f'{NMS[(4+k)%12]}2 {NMS[(10+k)%12]}2',f'{NMS[(4+k)%12]}3 {NMS[(5+k)%12]}3',.9,.48)
+            stab(s,'c',b+3.5,.25,f'{NMS[(4+k)%12]}3',f'{NMS[(10+k)%12]}3',.75,.4); drum(s,'c',b,.3,0)
+        s.n('b','vnt',mv('B4',k),b0,16,.62,sw=.8,wet=.45,g=.44,leg=1,pan=-.3); s.n('b','vat',mv('C4',k),b0+8,8,.7,sw=.85,wet=.45,g=.42,leg=1,pan=.2)
+        s.q('c','hn',tp('E3:1 G3:1 B3:1 A3:5 -:8',min(k,6)),b0,.9,wet=.4,g=.66,leg=1,pan=-.3)
+        s.q('c','tb',tp('-:2 E3:1 G3:1 B3:1 A3:5 -:6',min(k,6)),b0,.85,wet=.4,g=.55,leg=1,pan=.3)
+        timroll(s,'c','E2',b0+14,2*60/156,.3); swell(s,'b',b0+14,.8,.12)
+    s.done(-18)
 def src():
-    s=Trk('src',60,48,'abc',101); s.K=2 # 심장 소리는 게임이 따로 냄
-    for i,(x,y) in enumerate([(38,39),(38,41),(36,38),(34,33),(38,39),(33,34)]): s.n('a','cbn',x if x>=28 else x+12,i*8,8.2,.6,atk=.6,wet=.35,leg=1,g=.9); s.n('a','cbt',y,i*8+2,6,.42,atk=.8,wet=.4,g=.3,sw=.5)
-    for b,t in[(2,'D3:1 F3:1 A3:1 G3:5'),(14,'D3:1 F3:1 A3:1 G3:5'),(26,'D2:1 F2:1 A2:1 G2:5'),(38,'D3:1.5 F3:1.5 A3:1.5 Ab3:4')]: s.q('a','pno',t,b,.5,ped=8,wet=.45,far=.15,g=.95)
-    # 같은 말이 서로 다른 빠르기로 겹침
-    ph=[('D5','F5','A5','G5'),('D5','F5','A5','Ab5'),('D4','F4','A4','G4')]
-    for o,sp,st,pan,v in((0,1,1.,-.6,.42),(12,.75,3.4,.6,.38),(0,1.5,6.2,0,.4),(12,.5,14.,-.3,.34)):
+    # 모든 것의 근원: 심장처럼 두드리는 저음 위에 같은 말이 서로 어긋나며 쌓임 (심장 소리는 게임이 따로 냄)
+    s=Trk('src',96,64,'abc',101)
+    UP=[0,1,0,3]
+    for q in range(4):
+        k=UP[q]; b0=q*16
+        for i in range(4):
+            b=b0+i*4
+            ost(s,'a','cbc',mvs('E2 E2 F2 E2 E2 E2 A#2 E2',k),b,.5,.66,(0,4),dur=.8,g=.85,wet=.25)
+            ost(s,'a','vcc',mvs('E3 B3 F3 B3 E3 C4 F3 B3 E3 B3 F3 B3 E3 C4 A#3 B3',k),b,.25,.46,(0,6,12),g=.5,pan=.25,wet=.3)
+            tim(s,'a','E2',b,4,.3); tim(s,'a','E2',b+1,3,.16); bd(s,'a',b+2,4,.24)
+            snare(s,'c',b+1,.11,3,0); snare(s,'c',b+3,.13,3,1); snare(s,'c',b+3.5,.06,1,0); drum(s,'c',b,.4); bd(s,'c',b+2.5,6,.3)
+            stab(s,'c',b+(0 if i%2==0 else 1.5),.5,f'{NMS[(4+k)%12]}2 {NMS[(10+k)%12]}2',f'{NMS[(4+k)%12]}3 {NMS[(5+k)%12]}3',.9,.5)
+        s.n('a','vct',mv('E3',k),b0,16,.6,sw=.8,wet=.4,g=.46,leg=1); s.n('a','vct',mv('F3',k),b0+8,8,.66,sw=.85,wet=.4,g=.44,leg=1)
+        s.n('c','vnt',mv('B4',k),b0,16,.68,sw=.8,wet=.45,g=.44,leg=1,pan=-.45); s.n('c','vnt',mv('C5',k),b0+8,8,.76,sw=.85,wet=.45,g=.44,leg=1,pan=.45)
+        s.n('c','vat',mv('F4',k),b0+4,12,.66,sw=.8,wet=.45,g=.42,leg=1)
+        timroll(s,'c','E2',b0+13,3*60/96,.3); swell(s,'c',b0+13,1.9,.14)
+    # 주제 선율이 서로 다른 길이로 되풀이되며 엉킴
+    for o,sp,ev,st,pan,v,ins,g in((0,.5,5,0,-.55,.62,'pno',.8),(12,.75,7,2,.55,.55,'pno',.7),(0,1/3,4.5,5,.1,.5,'vac',.55),(-12,.5,6.5,9,-.3,.58,'vnc',.55)):
         b=st;i=0
-        while b<46:
-            for j,n in enumerate(ph[i%3]): s.n('b','pno',N(n)+o,(b+j*sp)%48,2.2,v,wet=.5,far=.35,g=.62,pan=pan)
-            b+=sp*4+2.5;i+=1
-    for i in range(6): s.n('b','vcs',[50,53,48,46,51,49][i],i*8,8.2,.55,atk=.5,sw=.5,wet=.4,leg=1,g=.6,pan=.3); s.n('b','vat',[63,64,61,62,63,64][i],i*8+4,4.2,.45,wet=.45,g=.42,sw=.6,pan=-.2)
-    for i in range(12):
-        b=i*4
-        for q,n in enumerate([74,75,79,80,81,85][(i%3):(i%3)+3]): s.n('c','vnt',n,b,4.3,.72,wet=.45,g=.42,pan=-.5+.3*q,sw=.4)
-        for n in([50,51,56] if i%2 else [53,54,48]): s.n('c','vat',n,b,4.3,.7,wet=.4,g=.4,pan=.1)
-        s.n('c','tb',[41,40,43,38][i%4],b+1,3,.82,sw=.7,wet=.4,g=.6,pan=.35); s.n('c','hn',[57,58,54,60][i%4],b+1,3,.85,sw=.7,wet=.4,g=.6,pan=-.35); s.n('c','tu',[38,37,36,34][i%4],b,3.6,.8,wet=.4,g=.5)
-        for j in range(8): s.n('c','cbc',[38,39,38,41,38,39,36,37][j],b+j*.5,.4,.85 if j%4==0 else .55,wet=.25,g=.55); s.n('c','vcc',[50,51,50,53,50,51,48,49][j],b+j*.5,.4,.8 if j%4==0 else .5,wet=.25,g=.5,pan=.3)
-        if i%3==2: s.h('c',GO+'gong_roll_medium_f',b,.16,wet=.4,dur=4); s.h('c',CY+'susp_hit_softmall_roll2_cresc',b+1,.12,wet=.4,dur=3)
-        bd(s,'c',b+2,6,.3)
+        while b<62:
+            for j,n in enumerate(['E4','G4','B4','A4' if i%3 else 'A#4']):
+                if b+j*sp<63.5: s.n('b',ins,N(n)+o+(12 if ins!='pno' else 0),b+j*sp,sp*.9 if ins!='pno' else 1.6,v,wet=.4,far=.15,g=g,pan=pan,hum=.006)
+            b+=ev;i+=1
+    for i in range(16): tick(s,'b',i*4+1.25,.09,i); tick(s,'b',i*4+2.75,.07,i+1)
     s.done(-18,lo=.5)
 ALL=dict(b1=b1,b2=b2,b3=b3,b4=b4,b5=b5,b6=b6,src=src)
 if __name__=='__main__':

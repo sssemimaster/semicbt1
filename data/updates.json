@@ -3,19 +3,27 @@
     "date": "2026-12-31",
     "ko": [
       "전공 로드맵 해설 일부 이용권 전환 (과목 지도·그림·준비 가이드와 먼저 볼 개념은 무료), 잠금 안내 화면 정리",
+      "‘숲속의 반도체공장’ 동물 친구의 부탁과 편지, 마을 꾸미기 소품 24종, 기념 사진 추가",
+      "‘숲속의 반도체공장’ 낚시·채집·도감 추가 (물고기 24종, 채집물 19종, 서식지별 낚시 화면)",
+      "‘숲속의 반도체공장’ 칩 설계소 추가 (블록 배치 퍼즐 12단계·오늘의 설계, 칩이 닿은 곳의 엽서, 밤 풍경과 마을의 변화)",
       "전공 로드맵 전면 개편: 과목 91개에 핵심 개념 274개와 대표 그림, 헷갈리기 쉬운 점 추가",
       "전공 로드맵에 개념 카드(익힌 개념을 웨이퍼 칸으로 표시)와 전공별 준비 가이드 추가",
       "전공 로드맵 과목 지도: 먼저 볼 과목·이어지는 과목 표시, 칩 단면에서 공정별 과목 찾기, 휴대폰용 세로 배치",
       "팝업이 차단된 브라우저에서의 구글 로그인 오류 수정",
-      "‘Dust of Mind’ 보스별 배경음악 추가 (보스 단계에 따라 악기가 더해짐)"
+      "‘Dust of Mind’ 보스별 배경음악 추가 (보스 단계에 따라 악기가 더해짐)",
+      "‘Dust of Mind’ 2·4·5·6구역과 마지막 보스 음악을 긴박한 곡으로 교체"
     ],
     "en": [
       "Part of the major roadmap notes moved to the pass (course map, figures, prep guides and starter concepts stay free); tidier locked-content cards",
+      "Forest Fab: wishes and letters from animal friends, 24 village decorations and a photo keepsake added",
+      "Forest Fab: fishing, foraging and a collection book (24 fish, 19 finds, a fishing scene for each habitat)",
+      "Forest Fab: Chip Lab added (12 block-placement puzzles plus a daily one, postcards from where your chips go, a night view and village changes)",
       "Major roadmap rebuilt: 274 key concepts, a figure for each of 91 courses, and common mix-ups",
       "Major roadmap: concept cards with a wafer that fills as you learn, and a prep guide for each major",
       "Major roadmap course map: prerequisites and next courses, courses by process on a chip cross-section, and a vertical phone layout",
       "Fixed Google sign-in failing when pop-ups are blocked",
-      "Dust of Mind: music added for each boss (more instruments join as the fight goes on)"
+      "Dust of Mind: music added for each boss (more instruments join as the fight goes on)",
+      "‘Dust of Mind’: tenser new music for the bosses of zones 2, 4, 5, 6 and the finale"
     ]
   },
   {
