@@ -100,6 +100,7 @@
     function urlForState() {
       try {
         const slug = currentViewId === 'view-learning' && learnState.level === 'detail' && learnState.theoryId ? theoryPages[learnState.theoryId] : '';
+        if (currentViewId === 'view-parts') return `${APP_BASE}?parts=${encodeURIComponent(learnState.part || '1')}`;
         return slug ? `${APP_BASE}theory/${slug}/` : APP_BASE;
       } catch (e) { return location.pathname; }
     }
@@ -601,6 +602,7 @@
         + row('심화 이론', adv.length, '편', '장비 사용 · 현장 직무 · 분석·품질 · 설계', groups.map(([g, list]) => `<h5>${g}</h5>${names(list)}`).join(''))
         + row('장비 체험', labs.length, '개', '공정 장비를 직접 조작', names(labs))
         + row('직무 체험', jxs.length, '개', '현장에서 하는 판단 연습', names(jxs))
+        + row(jW('분해 도감', 'Teardown atlas'), PARTS_PAID.length, jW('종', ''), jW('3D로 분해하는 장비·소자·패키지', '3D exploded views, Korean only for now'), jW(names(PARTS_PAID.map((x) => x[1])), '<ul><li>Equipment, devices and packages taken apart in 3D (text in Korean)</li></ul>'))
         + row('면접 질문·답안', allInterviewData.filter((q) => q.category === '직무 실무' || q.category === '인성·경험').length, '문항', '직무 실무 · 인성·경험', '<ul><li>질문·모범 답안·꼬리 질문·핵심어 점검</li></ul>')
         + `<li class="ps-row"><span><b>전공 로드맵 해설</b>${full ? '<small>전 전공 핵심 개념과 개념 카드</small>' : ''}</span></li>`
         + `<li class="ps-row"><span><b>수식 암기</b>${full ? '<small>전체 수식 카드·연습과 이론 글 속 수식 창</small>' : ''}</span></li>`
@@ -824,10 +826,12 @@
       const job = p.get('job'), jx = p.get('jx'), lab = p.get('lab');   // 공유·바로가기 주소
       const rm = p.get('roadmap');   // 전공 로드맵 바로 열기 (?roadmap=1)
       const mg = p.get('games');   // 미니게임 화면 (?games=1)
-      if (!id && !job && !jx && !lab && !rm && !mg) return;
+      const bh = p.get('parts');   // 분해 도감 (?parts=1 목록, ?parts=etch 식각 챔버)
+      if (!id && !job && !jx && !lab && !rm && !mg && !bh) return;
       try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {}   // 주소창을 깔끔하게
       if (rm) return navTo('view-roadmap');
       if (mg) return navTo('view-game');
+      if (bh) return partsOpen(/^[a-z]{2,12}$/.test(bh) ? bh : '');
       if (job) return openCareerJob(job);
       if (jx && EXP_JX[jx]) return jxOpen(jx);
       if (lab && LABS[lab]) return labOpen(lab);
@@ -895,7 +899,7 @@
       const c = returnCtx; if (!c) return;
       const p = prevNav(); if (p && p.v === c.view) history.back(); else navTo(c.view);
     }
-    const RETURN_LABEL = { 'view-log': '학습 기록으로 돌아가기', 'view-quiz': '풀던 문제로 돌아가기', 'view-interview': '풀던 면접으로 돌아가기', 'view-result': '결과로 돌아가기', 'view-exam': '시험으로 돌아가기', 'view-note': '오답 노트로 돌아가기', 'view-search': '검색 결과로 돌아가기', 'view-careers': '직무 지도로 돌아가기', 'view-flow': '한눈에 보기로 돌아가기', 'view-lab': '체험으로 돌아가기', 'view-glossary': '단어장으로 돌아가기', 'view-path': '학습 코스로 돌아가기', 'view-roadmap': '전공 로드맵으로 돌아가기', 'view-formula': '수식 암기로 돌아가기' };
+    const RETURN_LABEL = { 'view-log': '학습 기록으로 돌아가기', 'view-quiz': '풀던 문제로 돌아가기', 'view-interview': '풀던 면접으로 돌아가기', 'view-result': '결과로 돌아가기', 'view-exam': '시험으로 돌아가기', 'view-note': '오답 노트로 돌아가기', 'view-search': '검색 결과로 돌아가기', 'view-careers': '직무 지도로 돌아가기', 'view-flow': '한눈에 보기로 돌아가기', 'view-lab': '체험으로 돌아가기', 'view-parts': '분해 도감으로 돌아가기', 'view-glossary': '단어장으로 돌아가기', 'view-path': '학습 코스로 돌아가기', 'view-roadmap': '전공 로드맵으로 돌아가기', 'view-formula': '수식 암기로 돌아가기' };
     // 이론을 읽을 때 글을 가리지 않게: 아래로 스크롤하면 숨고, 위로 올리면 다시 나타난다. ✕를 누르면 ↩ 아이콘만 남는다(다음에도 기억).
     let retMini = false; try { retMini = localStorage.getItem('semiCbtRetMini') === '1'; } catch (e) {}
     function returnMini(on) { retMini = !!on; try { localStorage.setItem('semiCbtRetMini', on ? '1' : '0'); } catch (e) {} updateReturnBtn(); }
@@ -913,7 +917,7 @@
     // 게임 페이지로 나갔다가 뒤로 오면 미니게임 화면이 다시 열리게 주소를 남긴다
     function mgLeave() { try { history.replaceState(history.state, '', `${APP_BASE}?games=1`); } catch (e) {} }
     function applyState(viewId, state) {
-      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-experience', 'view-equip', 'view-jx-process', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula', 'view-board', 'view-game', 'view-log'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['view-lobby', 'view-setup', 'view-quiz', 'view-interview', 'view-learning', 'view-note', 'view-result', 'view-exam', 'view-search', 'view-careers', 'view-flow', 'view-lab', 'view-parts', 'view-experience', 'view-equip', 'view-jx-process', 'view-jx-field', 'view-jx-quality', 'view-jx-design', 'view-jx-run', 'view-glossary', 'view-path', 'view-subjects', 'view-guide', 'view-menu', 'view-roadmap', 'view-formula', 'view-board', 'view-game', 'view-log'].forEach(id => document.getElementById(id).classList.add('hidden'));
       const vEl = document.getElementById(viewId); vEl.classList.remove('hidden'); currentViewId = viewId; vEl.classList.remove('view-enter'); void vEl.offsetWidth; vEl.classList.add('view-enter');
       if (viewId !== 'view-exam') stopExamTimer();
       if (viewId !== 'view-learning') returnCtx = null;
@@ -923,6 +927,7 @@
       if (viewId !== 'view-flow') fjStop();
       if (viewId !== 'view-lab') labStop();
       if (viewId !== 'view-jx-run') jxStop();
+      if (viewId === 'view-parts') enterParts(); else { delete learnState.part; delete learnState.pp; partsStop(); }
       if (viewId === 'view-jx-run') enterJx(state);
       if (viewId === 'view-experience' || (viewId.startsWith('view-jx-') && viewId !== 'view-jx-run')) jxHub(viewId);
       if (!(viewId === 'view-lab' || (viewId === 'view-learning' && state && state.level === 'detail'))) { pmGateId = null; pmGateClose(); }   // 유료 화면을 떠나면 잠금 팝업도 닫는다
@@ -2749,7 +2754,7 @@
       const chip = document.getElementById('navPass'), tx = document.getElementById('navPassText');
       if (chip) chip.classList.toggle('hidden', !!acct.user && !PRM.loaded); if (tx) tx.textContent = PRM.pass.active ? '이용 중' : '이용권';
       if (typeof renderAcct === 'function') renderAcct();
-      pmBadges(); fxGate(); ivSync(); if (currentViewId === 'view-roadmap' && window.RM) window.RM.gate(); if (currentViewId === 'view-setup') updateSetupHint();
+      pmBadges(); fxGate(); ivSync(); if (window.PARTS && window.PARTS.ready && currentViewId === 'view-parts') window.PARTS.refresh(); if (currentViewId === 'view-roadmap' && window.RM) window.RM.gate(); if (currentViewId === 'view-setup') updateSetupHint();
     }
     async function meLoad() {
       if (!acct.user) { PRM.loaded = false; PRM.unlocked = new Set(FREE_PREVIEW); PRM.owned = new Set(FREE_PREVIEW); PRM.pass = { active: false, until: null }; PRM.cache = {}; passRender(); return; }
@@ -2941,8 +2946,8 @@
     }
     idle(acctInit, 3000);
     function updateNav() {
-      const v = currentViewId, map = { 'view-lobby': 'home', 'view-game': 'game', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-process': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': currentMode === 'interview' ? 'interview' : 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-board': 'board', 'view-log': 'log', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
-      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'note', 'subjects', 'board', 'game', 'log'].includes(map[v])))));
+      const v = currentViewId, map = { 'view-lobby': 'home', 'view-game': 'game', 'view-flow': 'home', 'view-experience': 'experience', 'view-equip': 'experience', 'view-jx-process': 'experience', 'view-jx-field': 'experience', 'view-jx-quality': 'experience', 'view-jx-design': 'experience', 'view-jx-run': 'experience', 'view-lab': 'experience', 'view-parts': 'parts', 'view-glossary': 'glossary', 'view-path': 'home', 'view-guide': 'home', 'view-subjects': 'subjects', 'view-learning': 'theory', 'view-quiz': 'quiz', 'view-result': currentMode === 'interview' ? 'interview' : 'quiz', 'view-interview': 'interview', 'view-exam': 'quiz', 'view-note': 'note', 'view-careers': 'careers', 'view-roadmap': 'roadmap', 'view-formula': 'formula', 'view-board': 'board', 'view-log': 'log', 'view-menu': 'menu', 'view-setup': currentMode === 'interview' ? 'interview' : (document.getElementById('examToggle') && document.getElementById('examToggle').checked ? 'exam' : 'quiz') };
+      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === map[v] || (b.classList.contains('mt-btn') && (v === 'view-glossary' && b.dataset.nav === 'theory' || b.dataset.nav === 'menu' && ['careers', 'roadmap', 'formula', 'experience', 'parts', 'note', 'subjects', 'board', 'game', 'log'].includes(map[v])))));
       document.querySelectorAll('.nav-grp').forEach(g => g.firstElementChild.classList.toggle('active', !!g.querySelector('.nav-it.active')));
       document.body.dataset.view = v; document.body.dataset.lvl = learnState.level;   // 모바일 화면 조정용 (하단 탭 숨김, 이론 머리글 숨김)
     }
@@ -3780,6 +3785,48 @@
         .then(() => { if (currentViewId === 'view-jx-run') window.JX.start(id, root, { T, esc: escH, back: () => goBack(), open: jxOpen, exps: () => Object.keys(EXP_JX).map((k) => Object.assign({ id: k, open: !JX_PAID[k] || PRM.unlocked.has(JX_PAID[k]) }, EXP_JX[k])), secs: JX_SEC, lang: jW, wafer: jxWafer, theory: (tid) => allTheories.find((x) => x.id === tid), openTheory }); })
         .catch(fail);
     }
+    // ===== 분해 도감: 화면과 무료 항목은 parts/ 에, 유료 모델·글은 서버(권한 확인 후)에 있다 =====
+    const PARTS_V = 3346129886;
+    const PARTS_PAID = [['turbo', '터보펌프'], ['pecvd', 'PECVD 챔버'], ['pvd', '스퍼터링(PVD) 챔버'], ['cmp', 'CMP 장비'], ['furn', '수직 확산로'], ['gaa', 'GAA 나노시트 트랜지스터'], ['nand', '3D NAND'], ['pkg', 'HBM 2.5D 패키지'], ['foup', 'FOUP']];
+    let partsLoading = null; const partsLoads = {};
+    function partsLoad() {
+      if (window.PARTS && window.PARTS.ready) return Promise.resolve();
+      if (partsLoading) return partsLoading;
+      const js = (src) => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + src; sc.async = false; sc.onload = ok; sc.onerror = () => { sc.remove(); no(new Error(src)); }; document.head.appendChild(sc); });
+      const css = new Promise((ok, no) => { if (document.getElementById('partsCss')) return ok(); const l = document.createElement('link'); l.id = 'partsCss'; l.rel = 'stylesheet'; l.href = APP_BASE + 'parts/parts.css?v=' + PARTS_V; l.onload = ok; l.onerror = () => { l.remove(); no(new Error('parts.css')); }; document.head.appendChild(l); });
+      partsLoading = Promise.all([css, window.THREE ? null : js('vendor/three.min.js'), js('parts/parts.js?v=' + PARTS_V), js('parts/etch.js?v=' + PARTS_V)]).then(() => { window.PARTS.ready = true; }).catch((e) => { partsLoading = null; throw e; });
+      return partsLoading;
+    }
+    function partsLoadPaid(id) {
+      if (!partsLoads[id]) partsLoads[id] = apiJson('/content/parts-' + id).then((r) => {
+        if (r.status !== 200 || !r.body || !r.body.body) throw new Error('parts-' + r.status);
+        return new Promise((ok, no) => {
+          const url = URL.createObjectURL(new Blob([r.body.body], { type: 'text/javascript' })), sc = document.createElement('script');
+          sc.src = url; sc.onload = () => { URL.revokeObjectURL(url); sc.remove(); ok(); }; sc.onerror = () => { URL.revokeObjectURL(url); no(new Error('parts-script')); };
+          document.head.appendChild(sc);
+        });
+      }).catch((e) => { partsLoads[id] = null; throw e; });
+      return partsLoads[id];
+    }
+    // 유료 목록에 없는 이름이 주소로 들어오면 목록을 연다. 안쪽 물건(ESC, HBM 등)은 목록의 ids 로 확인한다
+    function partsOpen(id, part) { navTo('view-parts', { part: id || '', pp: part || '' }); }
+    const partsApi = {
+      base: APP_BASE + 'parts/', can: (id) => PRM.unlocked.has('parts-' + id), pass: () => PRM.pass.active, user: () => !!acct.user, wait: () => (acct.user && !PRM.loaded) || (!acct.user && hintGet()),
+      load: partsLoadPaid, go: partsOpen, price: () => priceLine(), buy: () => payOpen(), login: () => openAcct(),
+      up(id) { const p = prevNav(); if (p && p.v === 'view-parts' && (p.l.part || '') === id) history.back(); else partsOpen(id); },
+      mark(pp) { learnState.pp = pp; if (navLog[navIdx] && navLog[navIdx].v === 'view-parts') navLog[navIdx].l.pp = pp; },
+      theory: (id) => openTheory(id), title: (id) => { const t = allTheories.find((x) => x.id === id); return t ? t.title : ''; }, lab: (k) => labOpen(k), labTitle: (k) => (LABS[k] ? LABS[k].title : ''),
+    };
+    function enterParts() {
+      const box = document.getElementById('partsRoot');
+      if (!window.PARTS || !window.PARTS.ready) box.innerHTML = '<div class="jx-load">불러오는 중</div>';
+      partsLoad().then(() => {
+        if (currentViewId !== 'view-parts') return; if (box.querySelector('.jx-load')) box.innerHTML = '';
+        window.PARTS.mount(box, partsApi); const id = learnState.part;
+        if (id && window.PARTS.list.some((x) => x.ids.includes(id))) window.PARTS.show(id, learnState.pp); else window.PARTS.hide();
+      }).catch(() => { if (currentViewId === 'view-parts') box.innerHTML = '<div class="jx-load">분해 도감을 불러오지 못함. 인터넷 연결 확인 후 다시 열기</div>'; });
+    }
+    function partsStop() { if (window.PARTS && window.PARTS.ready) window.PARTS.hide(); }
     function jxStop() { if (window.JX) window.JX.stop(); }
     // ===== 직무 체험 목록 =====
     const jW = (ko, en) => (document.documentElement.classList.contains('lang-en') ? en : ko);
