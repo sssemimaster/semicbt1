@@ -3918,7 +3918,7 @@
     function appendTheoryParts(t, card) {
       const id = t && PARTS_TH[t.id]; if (!id || !card || window.LANG === 'en') return;
       const n = id === 'etch' ? 'CCP 식각 챔버' : (PARTS_PAID.find((x) => x[0] === id) || [])[1]; if (!n) return;
-      const box = document.createElement('div'); box.className = 'exp-rel'; box.innerHTML = `<p class="exp-h">3D로 보는 안쪽 구조</p><div class="exp-row">${expGoBtn('bh:' + id, n, id === 'etch' ? '분해 도감 · 무료' : '분해 도감')}</div>`; card.after(box);
+      const box = document.createElement('div'); box.className = 'exp-rel'; box.innerHTML = `<p class="exp-h">3D로 보는 안쪽 구조</p><div class="exp-row">${expGoBtn('bh:' + id, n, id === 'etch' ? '분해 도감 · 무료' : '분해 도감')}</div>`; setTimeout(() => { if (card.isConnected) card.parentElement.appendChild(box); }, 0);   // 잠금 안내보다 아래, 글의 맨 끝
     }
     // 이론 글 아래: 이 이론과 이어진 체험 버튼 묶음
     function appendTheoryExp(t, card) {
