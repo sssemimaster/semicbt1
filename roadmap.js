@@ -727,7 +727,7 @@ html.dark #view-roadmap .rm-ta, html.dark #rmSheet .rm-ta { --c:#d8b48a; --cbg:r
 .rm-tracks button i { width:.9rem; height:.32rem; border-radius:3px; background:var(--c); } .rm-tracks button[aria-pressed="true"] { background:var(--cbg); border-color:var(--c); }
 .rm-cells { display:flex; gap:3px; flex:none; } .rm-cells i { width:12px; height:4px; border-radius:2px; background:var(--rm-off); } .rm-cells i.f { background:var(--c); }
 /* 과목 지도: PC 는 학기 열, 폰은 학기 줄 */
-.rm-map { border:1px solid var(--rm-line); border-radius:1.1rem; background:var(--rm-card); }
+.rm-map { overflow-x:auto; overscroll-behavior-x:contain; border:1px solid var(--rm-line); border-radius:1.1rem; background:var(--rm-card); scrollbar-width:none; } .rm-map::-webkit-scrollbar { display:none; }
 .rm-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:.2rem .5rem .5rem; }
 .rm-sem { grid-row:1; align-self:center; margin:0 .35rem; padding-bottom:.3rem; text-align:center; font-size:.78rem; font-weight:800; color:var(--rm-sub); border-bottom:2px solid var(--rm-line); }
 .rm-line { align-self:center; height:3px; border-radius:3px; background:var(--c); opacity:.4; transition:opacity .15s; } .rm-line.rm-dim { opacity:.14; }
@@ -738,9 +738,8 @@ html.dark #view-roadmap .rm-ta, html.dark #rmSheet .rm-ta { --c:#d8b48a; --cbg:r
 .rm-node.rm-dim { border-color:var(--rm-line); color:var(--rm-mute); } .rm-node.rm-dim .rm-cells { opacity:.35; }
 .rm-node.lk { background:var(--cbg); border-style:dashed; border-color:var(--c); } .rm-node .lb { position:absolute; top:-.55rem; left:50%; transform:translateX(-50%); padding:0 .4rem; border-radius:99px; background:var(--rm-ink); color:var(--rm-card); font-size:.66rem; font-weight:800; line-height:1.15rem; white-space:nowrap; }
 .rm-node .ok { position:absolute; right:.3rem; top:.3rem; width:.95rem; height:.95rem; color:var(--c); } .rm-node.on .ok { color:var(--on); }
-.rm-tl { padding:.35rem .8rem .9rem; } .rm-tl section { position:relative; display:grid; grid-template-columns:3.2rem minmax(0,1fr); gap:.55rem; padding-top:.75rem; } .rm-tl h4 { position:relative; padding-top:.8rem; font-size:.8rem; font-weight:800; color:var(--rm-sub); }
-.rm-tl h4::before { content:''; position:absolute; right:.05rem; top:1.05rem; width:.55rem; height:.55rem; border-radius:50%; background:var(--rm-card); border:2px solid var(--rm-acc); } .rm-tl section::before { content:''; position:absolute; left:calc(3.2rem - .36rem); top:0; bottom:0; width:2px; background:var(--rm-line); } .rm-tl section:first-child::before { top:1.9rem; } .rm-tl section:last-child::before { bottom:auto; height:1.9rem; }
-.rm-tl div.g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; } .rm-tl .rm-node { min-height:3.3rem; padding:.45rem .35rem; font-size:.88rem; } html.lang-en .rm-tl .rm-node { font-size:.78rem; }
+@media (max-width:767px) { .rm-grid { grid-template-columns:repeat(6,7rem); width:max-content; min-width:100%; box-sizing:border-box; } }
+.rm-key .rm-swipe { flex:none; margin-left:auto; white-space:nowrap; } @media (min-width:768px) { .rm-key .rm-swipe { display:none; } }
 .rm-key { display:flex; flex-wrap:wrap; gap:.3rem .8rem; margin:.55rem 0 0; font-size:.76rem; color:var(--rm-sub); } .rm-key span { display:flex; align-items:center; gap:.3rem; } .rm-key .rm-cells i { width:9px; } .rm-key .rm-cells i.f { background:var(--rm-sub); }
 /* 칩 단면 */
 .rm-chip { margin-top:.9rem; padding:1rem 1rem 1.05rem; border:1px solid var(--rm-line); border-radius:1.1rem; background:var(--rm-card); scroll-margin-bottom:5rem; } .rm-h { display:flex; justify-content:space-between; align-items:baseline; gap:.6rem; } .rm-h h3 { font-size:1.02rem; font-weight:800; letter-spacing:-.02em; } .rm-h em { font-style:normal; font-size:.78rem; color:var(--rm-sub); }
@@ -790,6 +789,10 @@ body.rm-lock { overflow:hidden; }
 .rm-pass .have { display:block; margin:.35rem auto 0; padding:.2rem .4rem; font-size:.76rem; font-weight:700; color:var(--c); }
 .rm-rel { display:flex; flex-wrap:wrap; gap:.4rem; } .rm-rel button { min-height:2.4rem; padding:0 .8rem; border-radius:.7rem; background:var(--rm-soft); font-size:.86rem; font-weight:700; color:var(--rm-ink); } .rm-rel button i { display:inline-block; width:.5rem; height:.5rem; margin-right:.4rem; border-radius:2px; background:var(--c); }
 .rm-use { margin-top:.8rem; font-size:.93rem; line-height:1.65; color:var(--rm-sub); } .rm-use b { display:block; font-weight:800; color:var(--rm-ink); }
+.rm-dp h4 { display:flex; align-items:center; gap:.45rem; } .rm-dp h4 em { padding:.1rem .45rem; border-radius:99px; background:var(--cbg); color:var(--c); font-size:.68rem; font-style:normal; font-weight:800; }
+.rm-dp ul { margin-top:.55rem; border:1px solid var(--rm-line); border-radius:1rem; overflow:hidden; } .rm-dp li { padding:.75rem .9rem; } .rm-dp li + li { border-top:1px solid var(--rm-line); } .rm-dp li b { display:block; font-size:.92rem; font-weight:800; line-height:1.45; } .rm-dp li span { display:block; margin-top:.15rem; font-size:.89rem; line-height:1.65; color:var(--rm-sub); }
+.rm-dp-t li b { position:relative; padding-left:.8rem; } .rm-dp-t li b::before { content:''; position:absolute; left:0; top:.5em; width:.38rem; height:.38rem; border-radius:50%; background:var(--c); } .rm-dp-t li span { padding-left:.8rem; }
+.rm-dp-j ul { display:grid; gap:.5rem; border:0; border-radius:0; } .rm-dp-j li { border-radius:.9rem; background:var(--rm-soft); } .rm-dp-j li + li { border-top:0; }
 .rm-q { background:var(--cbg); border-radius:1rem 1rem 1rem .25rem; padding:.85rem .95rem; margin-top:.6rem; } .rm-q p { font-size:.95rem; font-weight:700; line-height:1.6; } .rm-q div { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-top:.35rem; font-size:.78rem; color:var(--rm-sub); } .rm-q button { min-height:2.4rem; padding:0 .8rem; border-radius:.65rem; background:var(--rm-card); color:var(--rm-ink); font-size:.82rem; font-weight:800; }
 .rm-link { display:flex; align-items:center; justify-content:space-between; gap:.6rem; width:100%; min-height:3rem; margin-top:.45rem; padding:.5rem .9rem; text-align:left; border-radius:.8rem; border:1px solid var(--rm-line); background:var(--rm-card); font-size:.9rem; font-weight:700; color:var(--rm-ink); } .rm-link em { flex:none; font-style:normal; font-size:.78rem; color:var(--rm-mute); } @media (hover:hover) { .rm-link:hover { border-color:var(--c); } }
 .rm-foot { display:flex; justify-content:space-between; gap:.5rem; padding:.65rem 1.1rem calc(.75rem + env(safe-area-inset-bottom)); border-top:1px solid var(--rm-line); } .rm-foot button { min-height:2.75rem; padding:0 .9rem; border-radius:.75rem; background:var(--rm-soft); font-size:.86rem; font-weight:800; color:var(--rm-ink); } .rm-foot button.nx { margin-left:auto; background:var(--c); color:var(--on); }
@@ -944,14 +947,26 @@ body.rm-lock { overflow:hidden; }
   const mixOf = (s) => { const x = info(s); return Array.isArray(x.m) ? x.m : (full && full.m[keyOf(s)]) || null; };
   const mixD = (v) => '<div class="rm-ms"><b>' + W('헷갈리기 쉬운 점', 'Common mix-up') + '</b><p>' + E(L(v)) + '</p></div>';
   // 잠긴 개념 자리: 개수만 알리고 내용을 짐작할 글자는 두지 않는다. 과목 색을 쓰고, 아래에 카드가 더 겹쳐 있는 모양
-  function passCard(n, mix) {
-    const st = C.paid(), title = n ? W('개념 ' + n + '개 더', n + ' more concept' + (n > 1 ? 's' : '')) : mix ? W('과목 해설 1개 더', 'One more course note') : '';
+  function passCard(n, mix, head) {
+    const st = C.paid(), title = head || (n ? W('개념 ' + n + '개 더', n + ' more concept' + (n > 1 ? 's' : '')) : mix ? W('과목 해설 1개 더', 'One more course note') : '');
     if (!title) return '';
     if (st === 'on') loadFull();
     const box = (text, rest) => '<section class="rm-pass"><div class="h"><i aria-hidden="true">' + C.lockIcon() + '</i><div><h4>' + title + '</h4><p>' + text + '</p></div></div>' + (rest || '') + '</section>';
     if (st === 'off') return box(W('이용권 기간 중 전 전공 해설 열람', 'Every major\'s notes while your pass runs'), '<button type="button" class="go" data-buy="1">' + W('이용권 보기', 'See passes') + '</button><p class="pr">' + C.prices().map((p) => '<span>' + W(p.days + '일', p.days + ' days') + ' <b>' + p.amount + '</b></span>').join('') + '<span>' + W('자동 결제 없음', 'No auto-renewal') + '</span></p>' + (C.signed() ? '' : '<button type="button" class="have" data-login="1">' + W('이용권이 있으면 로그인', 'Have a pass? Sign in') + '</button>'));
     if (st === 'on' && fullFail) return box(W('해설을 불러오지 못함', 'Could not load the notes'), '<button type="button" class="go" data-reload="1">' + W('다시 시도', 'Retry') + '</button>');
     return box(W('불러오는 중…', 'Loading…'));
+  }
+  // 쓰임 탭의 장비·문제 해결·직무. 맛보기 과목은 공개 파일에, 나머지는 이용권 묶음에 있다(잠긴 과목은 1)
+  function deepUses(s) {
+    const x = info(s);
+    if (!x || !x.w) return '';
+    const d = typeof x.w === 'object' ? x.w : full && full.w && full.w[keyOf(s)];
+    if (!d) {
+      const n = 8;
+      return full ? '' : passCard(0, false, W('쓰임 ' + n + '개 더', n + ' more uses'));
+    }
+    const free = C.paid() !== 'on' ? '<em>' + W('맛보기', 'Free preview') + '</em>' : '';
+    return [['e', W('장비·현장', 'On the floor')], ['t', W('문제가 생기면', 'When things go wrong')], ['j', W('맡는 직무', 'Roles')]].map((g) => '<section class="rm-dp rm-dp-' + g[0] + '"><h4>' + g[1] + free + '</h4><ul>' + d[g[0]].map((u) => '<li><b>' + E(L(u[0])) + '</b><span>' + E(L(u[1])) + '</span></li>').join('') + '</ul></section>').join('');
   }
   function loadFull() {
     if (full || fullBusy || fullFail) return;
@@ -983,18 +998,14 @@ body.rm-lock { overflow:hidden; }
   function mapView() {
     const sel = subject(C.sel()), keys = Object.keys(major.tracks), lk = sel ? links(sel) : { pre: [], post: [] }, st = store(), on = sel ? sel[1] : proc >= 0 ? '' : track;
     let h = '<div class="rm-tracks">' + keys.map((k) => '<button type="button" class="rm-t' + k + '" data-track="' + k + '" aria-pressed="' + (track === k) + '"><i></i>' + E(L(major.tracks[k])) + '</button>').join('') + '</div><div class="rm-map">';
-    if (midQ.matches) {
-      h += '<div class="rm-grid" style="grid-template-rows:2.1rem repeat(' + keys.length + ',5.1rem)">' + SEM.map((s, i) => '<div class="rm-sem" style="grid-column:' + (i + 1) + '">' + E(L(s)) + '</div>').join('');
-      keys.forEach((k, r) => {
-        const cols = major.subjects.filter((s) => s[1] === k).map((s) => s[2]), a = Math.min(...cols), b = Math.max(...cols), n = b - a + 1;
-        h += '<div class="rm-line rm-t' + k + ((track && track !== k) || sel || proc >= 0 ? ' rm-dim' : '') + '" style="grid-row:' + (r + 2) + ';grid-column:' + (a + 1) + ' / ' + (b + 2) + ';margin:0 ' + (50 / n) + '%"></div>';
-      });
-      major.subjects.forEach((s) => { h += node(s, lk) + ' style="grid-row:' + (keys.indexOf(s[1]) + 2) + ';grid-column:' + (s[2] + 1) + '"' + nodeEnd(s, lk, st); });
-      h += '</div>';
-    } else {
-      h += '<div class="rm-tl">' + SEM.map((sm, i) => { const l = major.subjects.filter((s) => s[2] === i).sort((a, b) => keys.indexOf(a[1]) - keys.indexOf(b[1])); return l.length ? '<section><h4>' + E(L(sm)) + '</h4><div class="g">' + l.map((s) => node(s, lk) + nodeEnd(s, lk, st)).join('') + '</div></section>' : ''; }).join('') + '</div>';
-    }
-    h += '</div><div class="rm-key">' + [3, 2, 1].map((n) => '<span>' + cells(n) + E(L(LEVEL[n])) + '</span>').join('') + '</div>';
+    h += '<div class="rm-grid" style="grid-template-rows:2.1rem repeat(' + keys.length + ',5.1rem)">' + SEM.map((s, i) => '<div class="rm-sem" style="grid-column:' + (i + 1) + '">' + E(L(s)) + '</div>').join('');
+    keys.forEach((k, r) => {
+      const cols = major.subjects.filter((s) => s[1] === k).map((s) => s[2]), a = Math.min(...cols), b = Math.max(...cols), n = b - a + 1;
+      h += '<div class="rm-line rm-t' + k + ((track && track !== k) || sel || proc >= 0 ? ' rm-dim' : '') + '" style="grid-row:' + (r + 2) + ';grid-column:' + (a + 1) + ' / ' + (b + 2) + ';margin:0 ' + (50 / n) + '%"></div>';
+    });
+    major.subjects.forEach((s) => { h += node(s, lk) + ' style="grid-row:' + (keys.indexOf(s[1]) + 2) + ';grid-column:' + (s[2] + 1) + '"' + nodeEnd(s, lk, st); });
+    h += '</div>';
+    h += '</div><div class="rm-key">' + [3, 2, 1].map((n) => '<span>' + cells(n) + E(L(LEVEL[n])) + '</span>').join('') + '<span class="rm-swipe">' + W('옆으로 넘겨 보기 →', 'Swipe sideways →') + '</span></div>';
     const lit = new Set();
     if (proc >= 0) lit.add(proc); else (sel ? [sel] : track ? major.subjects.filter((s) => s[1] === track) : []).forEach((s) => s[6].forEach((p) => lit.add(p)));
     const n = proc >= 0 ? major.subjects.filter((s) => s[6].includes(proc)).length : 0;
@@ -1039,13 +1050,27 @@ body.rm-lock { overflow:hidden; }
     return jobs[m].map((j) => '<button type="button" data-job="' + E(j.id) + '">' + E(j.name) + '</button>').join('');
   }
 
+  // 옆으로 넘기는 지도: 다시 그려도 넘긴 자리를 지키고, 고른 과목·공정·계열이 바뀌면 그 과목이 보이게 옮긴다
+  let mapKey = '';
+  function keepMap(x) {
+    const map = root.querySelector('.rm-map'); if (!map) return;
+    const key = [major.id, C.sel(), track, proc].join('|'), moved = key !== mapKey, fresh = mapKey.split('|')[0] !== major.id;
+    map.scrollLeft = fresh ? 0 : x; mapKey = key;
+    if (!moved || !(C.sel() || track || proc >= 0)) return;
+    const box = map.getBoundingClientRect(), on = map.querySelector('.rm-node.on') || [...map.querySelectorAll('.rm-node:not(.rm-dim)')].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)[0];
+    if (!on) return;
+    const r = on.getBoundingClientRect();
+    if (r.left < box.left || r.right > box.right) map.scrollLeft += r.left - box.left - (box.width - r.width) / 2;
+  }
   function draw() {
+    const mx = (root.querySelector('.rm-map') || {}).scrollLeft || 0;
     const ae = document.activeElement, at = ae && root.contains(ae) ? Object.entries(ae.dataset || {})[0] : null, side = root.querySelector('.rm-side .rm-body'), sy = side ? side.scrollTop : 0, was = root.dataset.sel || '', g = guide();
     let h = '<div class="rm-hero' + (tab === 'deck' ? ' sm' : '') + '"><button type="button" class="rm-mj" data-pick="1" aria-expanded="' + pickOpen + '" aria-controls="rmList">' + ic(GLYPH[major.id] || '') + '<span><b>' + E(L(major.name)) + '</b><em>' + (pickOpen ? W('목록 닫기', 'Close list') : W('전공 바꾸기', 'Change major')) + '</em></span></button><button type="button" class="rm-wf" id="rmWf" data-tab="deck" aria-label="' + W('개념 카드 열기', 'Open concept cards') + '">' + (T ? meter() : '') + '</button>' + (g ? '<p class="rm-lead">' + E(L(g.lead)) + '</p>' : '') + '</div>';
     if (pickOpen) h += '<div class="rm-plist" id="rmList">' + MAJORS.map((m) => '<button type="button" data-major="' + m.id + '" aria-pressed="' + (m === major) + '">' + ic(GLYPH[m.id] || '') + E(L(m.name)) + '</button>').join('') + '</div>';
     h += '<div class="rm-tabs" role="tablist">' + [['map', W('과목 지도', 'Course map')], ['deck', W('개념 카드', 'Concept cards')], ['guide', W('준비 가이드', 'Prep guide')]].map((x) => '<button type="button" role="tab" data-tab="' + x[0] + '" aria-selected="' + (tab === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
     h += tab === 'deck' ? deckView() : tab === 'guide' ? guideView() : mapView();
     root.innerHTML = h; root.dataset.sel = C.sel();
+    keepMap(mx);
     const nb = root.querySelector('.rm-side .rm-body'); if (nb && was === C.sel()) nb.scrollTop = sy;
     if (at) { const n = root.querySelector('[data-' + at[0].replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + '="' + at[1] + '"]'); if (n) n.focus({ preventScroll: true }); }
     aim(root);
@@ -1120,6 +1145,7 @@ body.rm-lock { overflow:hidden; }
     } else if (ptab === 'u') {
       h += '<div class="rm-procs">' + major.procs.map((p) => '<span class="' + (s[6].includes(p) ? 'lit' : '') + '">' + E(L(PROCS[p])) + '</span>').join('') + '</div>';
       h += s[8].map((u) => '<p class="rm-use"><b>' + E(L(u[0])) + '</b>' + E(L(u[1])) + '</p>').join('');
+      h += deepUses(s);
       if (th || lab) {
         h += '<h4>' + W('이어서 보기', 'Continue') + '</h4>';
         if (th) h += '<button type="button" class="rm-link" data-theory="' + th.id + '"><span>' + E(C.title(th.title)) + (th.premium ? C.lock(th.id) : '') + '</span><em>' + W('이론 →', 'Theory →') + '</em></button>';

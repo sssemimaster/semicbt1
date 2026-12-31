@@ -19,6 +19,7 @@
     {"id":"gchem2"},
     {"id":"gchem3"}
   ],
+  "w":1,
   "m":1,
   "g":{"k":"flow","n":[["산화제 H₂O₂","Oxidant H₂O₂"],["표면 산화","Surface oxidized"],["이온으로 용해","Dissolves as ions"],["헹굼","Rinse"]],"loop":0,"cap":["세정액이 금속을 떼어 내는 순서","How a cleaning bath removes metal"]}},
 "물리화학":{
@@ -28,6 +29,7 @@
     {"id":"pchem3"},
     {"id":"pchem4"}
   ],
+  "w":{"e":[[["퍼니스 산화","Furnace oxidation"],["온도에 지수적으로 빨라지는 반응이라 구역별 온도를 나눠 맞춘다","The rate rises exponentially with temperature, so furnace zones are tuned separately"]],[["원자층 식각","Atomic layer etching"],["표면만 바꾸는 단계와 바뀐 층만 떼는 단계를 번갈아 한다","A step that modifies only the surface alternates with one that removes only that layer"]],[["진공 배기","Vacuum pumping"],["기체 분자 운동론으로 평균 자유 행로와 입자가 벽에 부딪치는 빈도를 가늠한다","Kinetic theory gives the mean free path and how often molecules hit a surface"]]],"t":[[["ALD인데 두께가 계속 늘어남","ALD growth does not saturate"],["퍼지가 부족해 기상 반응이 섞였거나 전구체가 열분해하는지 본다","Look for gas-phase reaction from short purges, or precursor thermal decomposition"]],[["온도를 올렸더니 막이 고르지 않음","Higher temperature, worse uniformity"],["표면 반응 지배에서 공급 지배 구간으로 넘어갔는지 확인한다","Check whether the process moved from reaction-limited to supply-limited"]],[["챔버를 연 뒤 첫 장이 다름","First wafer differs after venting"],["벽에 흡착한 수분이 떨어져 나오는 영향을 보고 배기·시즈닝을 조정한다","Water desorbing from walls is suspected; pump-down and seasoning are adjusted"]]],"j":[[["증착 공정","Deposition process"],["온도·압력·주기 시간을 반응 구간에 맞춰 정한다","Chooses temperature, pressure and cycle time to fit the reaction regime"]],[["공정 개발","Process development"],["새 전구체의 흡착·분해 온도를 보고 쓸 수 있는 온도 창을 찾는다","Finds the usable temperature window of a new precursor from adsorption and decomposition"]]]},
   "m":["촉매는 평형 위치를 바꾸지 않는다. 활성화 에너지를 낮춰 평형에 더 빨리 닿게 할 뿐이다.","A catalyst does not shift equilibrium. It lowers the barrier so equilibrium is reached sooner."],
   "p":["일반화학"],
   "g":{"k":"plot","x":["압력","Pressure"],"y":["표면 덮임 비율","Surface coverage"],"c":[{"p":[[0.0,0],[3.3,19.8],[6.2,31.0],[8.3,36.9],[11.2,43.3],[15.4,50.0],[19.6,54.9],[23.3,58.3],[28.3,61.8],[35.4,65.5],[41.2,67.8],[51.2,70.7],[71.7,74.5],[100.0,77.4]],"s":1,"t":["한 층에서 포화","Saturates at one layer"],"at":[50,60]}],"cap":["랭뮤어 흡착과 자기제한","Langmuir adsorption and self-limiting"],"h":[[86.0,"한 층","One layer"]]}},
@@ -37,6 +39,7 @@
     {"id":"chth2"},
     {"id":"chth3"}
   ],
+  "w":1,
   "m":1,
   "p":["물리화학","일반화학"],
   "g":{"k":"plot","x":["온도","Temperature"],"y":["증기압","Vapor pressure"],"c":[{"p":[[0.0,5.0],[19.2,9.1],[33.8,14.0],[47.1,20.4],[58.8,28.1],[69.2,37.3],[74.2,42.7],[81.7,52.2],[92.1,68.9],[100.0,85.0]],"s":1}],"cap":["온도에 따른 전구체 증기압","Precursor vapor pressure vs temperature"]}},
@@ -46,6 +49,7 @@
     {"id":"echem2","n":["전극 전위와 과전위","Electrode potential and overpotential"],"d":["평형 전위에서 벗어난 만큼이 과전위다. 과전위가 커질수록 전극 반응이 빨라지다가 이온 공급이 한계에 이르면 전류가 더 늘지 않는다.","Overpotential is the departure from equilibrium. The reaction speeds up with it until ion supply becomes the limit."],"u":["도금액에 첨가제를 넣어 홈 바닥은 빠르게, 입구는 느리게 반응하게 만든다. 바닥부터 차올라 빈틈이 남지 않는다.","Bath additives make the trench bottom plate faster than the opening, so copper fills from the bottom without voids."],"x":"E=E^\\circ-\\dfrac{RT}{nF}\\ln Q"},
     {"id":"echem3"}
   ],
+  "w":1,
   "m":1,
   "p":["물리화학","일반화학","무기화학"],
   "g":{"k":"plot","x":["과전위","Overpotential"],"y":["전류 밀도","Current density"],"c":[{"p":[[0.0,0.6],[10.4,1.7],[17.1,3.5],[23.8,7.0],[29.2,11.9],[33.8,18.0],[37.1,23.6],[50.4,51.6],[55.8,61.4],[60.8,68.1],[65.8,72.7],[72.9,76.5],[79.6,78.3],[88.8,79.4],[100.0,79.8]],"s":1}],"cap":["전극 반응 속도와 한계 전류","Electrode kinetics and limiting current"],"h":[[80.0,"한계 전류","Limiting current"]],"b":[[0,55,"반응 지배","Kinetic"],[55,100,"이온 공급 지배","Ion-supply limited"]]}},
@@ -55,6 +59,7 @@
     {"id":"phys2"},
     {"id":"phys3"}
   ],
+  "w":1,
   "m":1,
   "g":{"k":"bars","b":[["i선 365 nm","i-line 365 nm",365,"365"],["KrF 248 nm","KrF 248 nm",248,"248"],["ArF 193 nm","ArF 193 nm",193,"193"],["EUV 13.5 nm","EUV 13.5 nm",13.5,"13.5"]],"cap":["노광 광원의 파장(nm)","Lithography wavelengths (nm)"]}},
 "화공양론":{
@@ -63,6 +68,7 @@
     {"id":"mb2"},
     {"id":"mb3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반화학"],
   "g":{"k":"flow","n":[["원료 유입","Feed in"],["챔버 반응","Reaction"],["막으로 증착","Film"],["배기로 배출","Exhaust"]],"loop":0,"cap":["챔버의 물질 수지","Material balance of a chamber"]}},
@@ -72,6 +78,7 @@
     {"id":"fl2"},
     {"id":"fl3"}
   ],
+  "w":1,
   "m":1,
   "p":["공업수학","일반물리","화공양론"],
   "g":{"k":"plot","x":["벽에서의 거리","Distance from wall"],"y":["유속","Velocity"],"c":[{"p":[[0.0,0],[8.3,25.7],[18.3,50.3],[22.9,59.4],[28.7,68.8],[33.3,74.7],[37.5,78.8],[43.3,82.5],[47.9,83.9],[100.0,84.0]],"s":1}],"cap":["표면 근처의 속도 분포","Velocity profile near a surface"],"b":[[0,50,"경계층","Boundary layer"],[50,100,"주 흐름","Main flow"]]}},
@@ -82,6 +89,7 @@
     {"id":"ht3","n":["물질전달 지배와 반응 지배","Transport- versus reaction-limited"],"d":["직렬로 이어진 두 단계 중 느린 쪽이 전체 속도를 정한다. 저온에서는 표면 반응이, 고온에서는 원료 공급이 느린 단계가 된다.","Of two steps in series, the slower sets the overall rate: surface reaction at low temperature, supply at high temperature."],"u":["CVD 균일도 대책이 여기서 갈린다. 반응 지배면 온도를, 물질전달 지배면 가스 흐름을 고르게 해야 한다.","It decides the CVD uniformity fix: even temperature when reaction-limited, even gas flow when transport-limited."],"x":"\\dfrac1{k}=\\dfrac1{k_s}+\\dfrac1{h_g}"},
     {"id":"ht4","n":["열저항","Thermal resistance"],"d":["전기 저항처럼 열의 흐름을 막는 정도다. 발열량에 열저항을 곱하면 온도 상승이 나온다.","Like electrical resistance for heat: power times thermal resistance gives the temperature rise."],"u":["칩에서 방열판까지 각 층의 열저항을 더해 칩 온도를 예측한다. 칩을 쌓는 구조에서는 층마다 저항이 더해져 발열이 핵심 문제가 된다.","Adding each layer from chip to heatsink predicts chip temperature. In stacked chips every layer adds resistance, so heat becomes the key issue."],"x":"\\Delta T=P\\,R_{th}","f":"tj"}
   ],
+  "w":{"e":[[["급속 열처리(RTP)","Rapid thermal processing"],["램프 복사로 짧게 가열하므로 표면 무늬에 따른 흡수 차이까지 본다","Lamp radiation heats briefly, so pattern-dependent absorption matters"]],[["핫플레이트 베이크","Hot plate bake"],["감광액의 용매 제거와 산 확산이 온도 균일도에 좌우된다","Solvent removal and acid diffusion depend on temperature uniformity"]],[["패키지 방열","Package cooling"],["칩에서 덮개, 방열판까지의 열저항을 직렬로 더한다","Thermal resistances from die to lid to heat sink add in series"]]],"t":[[["웨이퍼 중앙과 가장자리 두께 차","Center-to-edge thickness gap"],["경계층을 지나는 공급량과 온도 분포를 나눠 살핀다","Separate the supply across the boundary layer from the temperature profile"]],[["깊은 구멍 바닥이 안 덮임","Bottom of deep holes uncovered"],["표면 반응에 비해 확산이 느린지 보고 온도·압력을 낮추는 방향을 검토한다","If diffusion is slow relative to reaction, lower temperature or pressure is considered"]],[["칩 동작 중 과열","Die overheats in operation"],["접합재의 빈틈과 열계면재 두께를 확인한다","Check voids in die attach and thermal interface thickness"]]],"j":[[["공정 엔지니어","Process engineer"],["균일도 문제를 열과 물질 공급의 문제로 나눠 푼다","Splits uniformity problems into heat supply and mass supply"]],[["패키지 열 해석","Package thermal analysis"],["발열 위치를 반영해 온도 분포를 예측한다","Predicts temperature maps from where power is dissipated"]]]},
   "m":["온도를 올린다고 증착 속도가 끝없이 오르지 않는다. 물질전달 지배 구간에 들어서면 온도의 영향이 크게 줄어든다.","Raising temperature does not raise deposition rate forever. Once transport-limited, temperature has little effect."],
   "p":["유체역학","공업수학","열역학","화공양론"],
   "g":{"k":"plot","x":["1/T","1/T"],"y":["log 속도","log rate"],"c":[{"p":[[4.0,84.9],[42.0,74.0],[100.0,7.3]],"s":1}],"cap":["온도에 따른 지배 단계의 전환","Change of controlling step with temperature"],"b":[[0,42,"물질전달 지배","Transport-limited"],[42,100,"반응 지배","Reaction-limited"]]}},
@@ -90,6 +98,7 @@
     {"id":"sep1"},
     {"id":"sep2"}
   ],
+  "w":1,
   "p":["열·물질전달","화공열역학"],
   "g":{"k":"flow","n":[["역삼투","Reverse osmosis"],["이온교환","Ion exchange"],["탈기","Degassing"],["자외선·필터","UV and filter"]],"loop":0,"cap":["초순수를 만드는 순서","Steps to ultrapure water"]}},
 "유기화학":{
@@ -98,6 +107,7 @@
     {"id":"ochem2","n":["산 촉매 반응과 화학 증폭","Acid catalysis and chemical amplification"],"d":["촉매인 산은 반응 뒤에도 남아 다음 반응을 계속 일으킨다. 적은 양으로 많은 결합을 끊는다.","An acid catalyst survives each reaction and keeps going, so a little breaks many bonds."],"u":["화학 증폭형 감광액은 빛으로 산을 조금 만들고, 노광 후 굽기(PEB)에서 그 산이 보호기를 연달아 떼어 낸다. 산이 너무 멀리 퍼지면 선 가장자리가 흐려진다.","Chemically amplified resist makes a little acid with light; during the post-exposure bake it removes many protecting groups. If acid diffuses too far, line edges blur."]},
     {"id":"ochem3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반화학"],
   "g":{"k":"flow","n":[["노광: 산 생성","Exposure: acid forms"],["굽기: 보호기 제거","Bake: deprotection"],["현상액에 용해","Dissolves in developer"]],"loop":0,"cap":["화학 증폭형 감광액의 반응 순서","Reaction order in chemically amplified resist"]}},
@@ -108,6 +118,7 @@
     {"id":"kin3"},
     {"id":"kin4"}
   ],
+  "w":{"e":[[["배치 퍼니스","Batch furnace"],["여러 장을 한 번에 처리해 원료가 앞에서 줄어드는 만큼 온도 기울기를 준다","A temperature ramp offsets reactant depletion along a tall wafer stack"]],[["원격 플라즈마 세정","Remote plasma clean"],["분해한 플루오린 라디칼이 챔버 벽의 퇴적물을 휘발시킨다","Fluorine radicals made upstream volatilize deposits on chamber walls"]],[["약액 순환조","Recirculating bath"],["체류 시간과 온도로 분해되는 산화제의 양을 관리한다","Residence time and temperature control how fast oxidants decompose"]]],"t":[[["배치 위치에 따라 두께가 다름","Thickness varies with slot"],["원료 고갈과 구역 온도를 함께 본다","Reactant depletion and zone temperatures are examined together"]],[["패턴이 많은 곳만 식각이 느림","Dense areas etch slower"],["라디칼 소모가 많아지는 로딩 효과를 확인한다","Loading effect: dense areas consume more radicals"]],[["온도 편차에 두께가 민감함","Thickness very sensitive to temperature"],["활성화 에너지가 큰 구간인지 보고 공급 지배 쪽 조건을 검토한다","High activation energy regime; consider conditions less limited by reaction"]]],"j":[[["확산·증착 공정","Diffusion and deposition"],["속도식으로 시간과 온도 레시피를 잡는다","Builds time and temperature recipes from rate laws"]],[["반응기 설계","Reactor design"],["원료 공급, 배기, 체류 시간을 설계해 균일도를 맞춘다","Designs feed, exhaust and residence time for uniformity"]]]},
   "m":["반응 차수는 반응식의 계수와 같지 않을 수 있다. 실험으로 구해야 한다.","Reaction order need not equal the stoichiometric coefficient. It must be measured."],
   "p":["물리화학","화공양론","화공열역학"],
   "g":{"k":"plot","x":["시간","Time"],"y":["산화막 두께","Oxide thickness"],"c":[{"p":[[0.0,0],[6.2,8.6],[15.4,18.1],[22.9,24.5],[35.4,33.6],[50.8,43.1],[65.0,50.8],[83.3,59.7],[100.0,67.0]],"s":1}],"cap":["열산화막의 성장","Thermal oxide growth"],"b":[[0,24,"시간에 비례","∝ time"],[24,100,"시간의 제곱근에 비례","∝ √time"]]}},
@@ -117,6 +128,7 @@
     {"id":"poly2"},
     {"id":"poly3"}
   ],
+  "w":1,
   "m":1,
   "p":["유기화학","재료과학"],
   "g":{"k":"plot","x":["온도","Temperature"],"y":["강성","Stiffness"],"c":[{"p":[[0.0,84.0],[26.7,83.8],[31.7,83.3],[37.9,81.2],[42.1,77.3],[45.8,70.5],[49.2,61.0],[56.2,36.6],[60.0,27.7],[63.3,23.0],[67.9,19.9],[73.8,18.5],[100.0,18.0]],"s":1}],"cap":["유리전이 전후의 강성 변화","Stiffness across the glass transition"],"v":[[52.0,"Tg","Tg"]]}},
@@ -125,6 +137,7 @@
     {"id":"math1"},
     {"id":"math2"}
   ],
+  "w":1,
   "g":{"k":"plot","x":["시간","Time"],"y":["응답","Response"],"c":[{"p":[[0.0,0],[6.2,21.8],[11.2,35.2],[15.8,45.2],[20.8,53.9],[25.0,59.8],[33.3,68.7],[40.4,74.0],[46.7,77.5],[52.9,80.1],[60.4,82.4],[76.2,85.3],[100.0,87.1]],"s":1}],"cap":["시간 상수와 지수 응답","Time constant and exponential response"],"v":[[22.0,"τ","τ"]],"h":[[55.6,"63%","63%"]]}},
 "공정제어":{
   "c":[
@@ -132,6 +145,7 @@
     {"id":"ctrl2","n":["PID 제어","PID control"],"d":["비례항은 현재 오차, 적분항은 쌓인 오차, 미분항은 오차의 변화를 본다. 적분항이 있어야 남는 오차가 사라진다.","P acts on present error, I on accumulated error, D on its change. The integral term removes the remaining offset."],"u":["히터 온도, 챔버 압력, 가스 유량이 대부분 PID로 제어된다. 이득이 너무 크면 값이 출렁이고, 작으면 느리게 도달한다.","Heaters, chamber pressure and gas flow mostly run on PID. Too much gain oscillates, too little is slow."],"x":"u=K_pe+K_i\\!\\int\\! e\\,dt+K_d\\dfrac{de}{dt}"},
     {"id":"ctrl3"}
   ],
+  "w":1,
   "m":1,
   "p":["공업수학","회로이론","신호및시스템","반응공학"],
   "g":{"k":"plot","x":["시간","Time"],"y":["온도","Temperature"],"c":[{"p":[[0.0,0],[0.8,2.1],[2.1,10.0],[8.3,71.2],[10.0,79.7],[10.8,81.9],[11.7,82.9],[12.9,82.2],[14.2,79.5],[20.4,58.9],[22.1,56.0],[23.3,55.1],[25.4,55.4],[32.1,62.7],[35.8,64.4],[38.8,63.9],[43.3,62.0],[47.1,61.2],[59.2,62.3],[69.2,61.9],[100.0,62.0]],"s":2,"t":["이득 큼","High gain"],"at":[20,93]},{"p":[[0.0,0],[5.8,15.7],[13.3,30.2],[21.2,40.6],[25.8,45.0],[33.3,50.3],[38.3,52.9],[45.0,55.5],[56.7,58.4],[76.7,60.7],[100.0,61.6]],"s":1,"t":["알맞은 이득","Tuned"],"at":[60,50]}],"cap":["제어기 이득에 따른 도달 모양","Response by controller gain"],"h":[[62.0,"목표","Target"]]}},
@@ -140,6 +154,7 @@
     {"id":"des1"},
     {"id":"des2"}
   ],
+  "w":1,
   "p":["반응공학","분리공정","열·물질전달"],
   "g":{"k":"flow","n":[["수요 산정","Demand"],["최대 부하 기준 용량","Size for peak"],["예비기 배치","Add standby"],["P&ID 작성","Draw P&ID"]],"loop":0,"cap":["유틸리티 설비의 설계 순서","Utility design steps"]}},
 "화공안전":{
@@ -148,6 +163,7 @@
     {"id":"safe2"},
     {"id":"safe3"}
   ],
+  "w":1,
   "m":1,
   "p":["화공양론","반응공학"],
   "g":{"k":"bars","b":[["수소","Hydrogen",71,"4–75%"],["일산화탄소","Carbon monoxide",61.5,"12.5–74%"],["암모니아","Ammonia",13,"15–28%"],["메탄","Methane",10,"5–15%"]],"cap":["공기 중 폭발 범위의 폭","Width of flammable range in air"]}},
@@ -158,6 +174,7 @@
     {"id":"semi3"},
     {"id":"semi4"}
   ],
+  "w":1,
   "m":1,
   "p":["반응공학","열·물질전달","박막공학","반도체소자","물리화학","재료속도론","플라즈마물리","통계적 품질관리"],
   "g":{"k":"flow","n":[["증착","Deposit"],["노광","Expose"],["식각","Etch"],["세정·검사","Clean, inspect"]],"loop":1,"cap":["층마다 되풀이하는 순서","The loop repeated for each layer"]}},
@@ -167,6 +184,7 @@
     {"id":"phase2"},
     {"id":"phase3"}
   ],
+  "w":1,
   "m":1,
   "p":["재료과학"],
   "g":{"k":"plot","x":["조성","Composition"],"y":["온도","Temperature"],"c":[{"p":[[0.0,86.0],[57.9,25.2],[100.0,61.2]],"s":1,"t":["액상선","Liquidus"],"at":[8,55]},{"p":[[12.0,25.0],[90.0,25.0]],"s":2,"t":["공정 온도","Eutectic temperature"],"at":[14,13]}],"cap":["공정점이 있는 상태도","Phase diagram with a eutectic"],"v":[[58.0,"공정 조성","Eutectic"]]}},
@@ -176,6 +194,7 @@
     {"id":"mth2"},
     {"id":"mth3"}
   ],
+  "w":1,
   "m":1,
   "p":["재료과학","일반화학"],
   "g":{"k":"plot","x":["온도","Temperature"],"y":["산화물 생성 자유 에너지","Free energy of oxide"],"c":[{"p":[[0.0,70.0],[100.0,88.0]],"s":2,"t":["구리","Cu"],"at":[86,93]},{"p":[[0.0,38.0],[100.0,58.0]],"s":2,"t":["실리콘","Si"],"at":[86,62]},{"p":[[0.0,12.0],[100.0,32.0]],"s":1,"t":["알루미늄","Al"],"at":[82,35]}],"cap":["아래에 있을수록 안정한 산화물","Lower lines mean more stable oxides"]}},
@@ -186,6 +205,7 @@
     {"id":"msci3"},
     {"id":"msci4"}
   ],
+  "w":1,
   "m":1,
   "p":["일반화학","일반물리"],
   "g":{"k":"latt","cap":["결정 속 결함의 종류","Kinds of defects in a crystal"]}},
@@ -196,6 +216,7 @@
     {"id":"emat3"},
     {"id":"emat4"}
   ],
+  "w":1,
   "m":1,
   "p":["재료과학","일반물리"],
   "g":{"k":"bars","b":[["실리콘","Silicon",1.12,"1.12"],["GaAs","GaAs",1.42,"1.42"],["4H-SiC","4H-SiC",3.26,"3.26"],["GaN","GaN",3.4,"3.4"],["SiO₂","SiO₂",9,"≈9"]],"cap":["재료별 띠 간격(eV)","Band gap by material (eV)"]}},
@@ -205,6 +226,7 @@
     {"id":"mkin2"},
     {"id":"mkin3","n":["일렉트로마이그레이션","Electromigration"],"d":["큰 전류의 전자가 금속 원자를 밀어 옮기는 현상이다. 한쪽에 빈틈, 반대쪽에 돌기가 생긴다.","Dense current pushes metal atoms along, leaving voids at one end and hillocks at the other."],"u":["배선이 가늘수록 전류 밀도가 커져 수명이 짧아진다. 설계 규칙에서 선폭마다 흘릴 수 있는 전류를 제한한다.","Narrow wires carry higher current density and fail sooner, so design rules cap current per width."],"x":"MTTF=AJ^{-n}e^{E_a/k_BT}","f":"black"}
   ],
+  "w":1,
   "m":1,
   "p":["재료열역학","상평형·상태도"],
   "g":{"k":"plot","x":["핵의 반지름","Nucleus radius"],"y":["자유 에너지 변화","Free energy change"],"c":[{"p":[[0.0,40.0],[5.8,41.2],[9.6,43.3],[15.0,47.5],[21.9,54.7],[38.7,75.1],[46.0,82.8],[54.0,88.8],[60.2,90.8],[65.2,90.3],[69.0,88.4],[73.6,84.2],[77.1,79.4],[84.0,65.6],[88.6,52.7],[92.0,41.0]],"s":1}],"cap":["핵생성 장벽과 임계 크기","Nucleation barrier and critical size"],"v":[[61.5,"임계 크기","Critical size"]]}},
@@ -213,6 +235,7 @@
     {"id":"mmech1"},
     {"id":"mmech2"}
   ],
+  "w":1,
   "p":["재료과학"],
   "g":{"k":"plot","x":["변형률","Strain"],"y":["응력","Stress"],"c":[{"p":[[0.0,0],[23.5,84.6]],"s":1,"t":["실리콘","Silicon"],"at":[26,82]},{"p":[[0.0,0],[4.7,16.5],[9.5,27.4],[12.7,32.6],[16.6,37.4],[24.1,43.2],[34.0,47.3],[44.7,49.7],[61.4,52.0],[95.0,55.5]],"s":2,"t":["구리","Copper"],"at":[60,42]}],"cap":["깨지는 재료와 늘어나는 재료","Brittle and ductile materials"]}},
 "표면·계면":{
@@ -221,6 +244,7 @@
     {"id":"surf2"},
     {"id":"surf3"}
   ],
+  "w":1,
   "m":1,
   "p":["재료열역학"],
   "g":{"k":"wet","cap":["접촉각으로 보는 젖음","Wetting seen by contact angle"]}},
@@ -230,6 +254,7 @@
     {"id":"anal2"},
     {"id":"anal3"}
   ],
+  "w":1,
   "m":1,
   "p":["재료과학","표면·계면"],
   "g":{"k":"plot","x":["각도 2θ","Angle 2θ"],"y":["세기","Intensity"],"c":[{"p":[[0.0,7.0],[25.4,7.0],[26.7,8.2],[27.9,19.2],[30.0,62.0],[32.1,19.2],[33.3,8.2],[34.6,7.0],[57.9,7.2],[58.8,9.0],[59.6,17.5],[62.1,86.8],[64.2,22.7],[65.0,10.5],[65.8,7.5],[66.7,7.0],[79.6,7.0],[80.8,7.9],[81.7,11.5],[83.3,32.7],[83.8,36.4],[84.2,36.7],[86.2,12.2],[87.1,8.1],[88.3,7.0],[100.0,7.0]],"s":1,"t":["결정","Crystal"],"at":[66,85]},{"p":[[0.0,7.5],[6.2,8.7],[12.1,11.4],[16.7,14.9],[30.0,28.6],[33.3,30.5],[36.7,31.0],[38.8,30.5],[42.5,28.2],[56.2,14.1],[60.4,11.1],[64.6,9.1],[69.2,7.9],[75.4,7.2],[100.0,7.0]],"s":2,"t":["비정질","Amorphous"],"at":[40,36]}],"cap":["XRD 무늬의 차이","XRD of crystal and amorphous films"]}},
@@ -239,6 +264,7 @@
     {"id":"trans2"},
     {"id":"trans3"}
   ],
+  "w":1,
   "m":1,
   "p":["재료속도론","상평형·상태도"],
   "g":{"k":"plot","x":["시간 (log)","Time (log)"],"y":["온도","Temperature"],"c":[{"p":[[28.0,50.0],[28.9,54.0],[31.9,58.4],[36.1,62.1],[44.8,67.4],[51.7,70.7],[64.0,75.5],[80.2,80.7],[100.0,86.0]],"s":1},{"p":[[28.0,50.0],[28.9,46.0],[31.9,41.6],[36.1,37.9],[45.4,32.3],[51.7,29.3],[64.0,24.5],[80.2,19.3],[100.0,14.0]],"s":1,"t":["변태 시작","Transformation start"],"at":[56,50]},{"p":[[0.0,94.0],[27.0,2.2]],"s":2,"t":["급랭","Fast cooling"],"at":[2,20]}],"cap":["변태 곡선을 피하는 급랭","Fast cooling that avoids transformation"]}},
@@ -249,6 +275,7 @@
     {"id":"film3"},
     {"id":"film4"}
   ],
+  "w":{"e":[[["갭필","Gap fill"],["좁은 홈을 빈틈 없이 채우려 증착과 식각을 번갈아 하거나 흐르는 막을 쓴다","Deposit-etch cycles or flowable films fill narrow trenches without voids"]],[["하드마스크","Hard masks"],["깊은 식각을 견디는 탄소막·질화막을 먼저 올린다","Carbon or nitride films are deposited to survive deep etches"]],[["에피택시","Epitaxy"],["결정 방향을 이어 가며 단결정 막을 길러 채널과 소스·드레인을 만든다","Single-crystal films continue the lattice to form channels and source-drain"]]],"t":[[["막이 벗겨짐","Film peels"],["접착력, 계면 오염, 누적 응력을 차례로 본다","Check adhesion, interface contamination and built-up stress"]],[["웨이퍼가 휨","Wafer bows"],["인장·압축 응력을 막 조합과 뒷면 증착으로 상쇄한다","Tensile and compressive stress are offset by stacking and backside films"]],[["막 속 입자 결함","Particles in the film"],["기상에서 생긴 핵과 챔버 벽에서 떨어진 조각을 구분한다","Gas-phase nucleation is separated from flakes off the walls"]]],"j":[[["박막 공정","Thin film process"],["두께, 균일도, 조성, 응력 목표를 맞춘다","Hits thickness, uniformity, composition and stress targets"]],[["증착 장비 개발","Deposition tool development"],["새 재료와 구조에 맞는 챔버와 공급 방식을 만든다","Builds chambers and delivery for new materials and structures"]]]},
   "m":["ALD의 한 주기가 원자 한 층은 아니다. 분자가 서로 자리를 가려 보통 한 층보다 적게 쌓인다.","One ALD cycle is not one atomic layer. Bulky molecules block sites, so growth per cycle is usually less."],
   "p":["반도체공정","재료속도론","표면·계면","재료열역학"],
   "g":{"k":"grow","cap":["표면 에너지에 따른 박막 성장 방식","Film growth modes by surface energy"]}},
@@ -258,6 +285,7 @@
     {"id":"smat2"},
     {"id":"smat3"}
   ],
+  "w":1,
   "m":1,
   "p":["전자재료"],
   "g":{"k":"bars","b":[["SiO₂","SiO₂",3.9,"3.9"],["Si₃N₄","Si₃N₄",7,"≈7"],["Al₂O₃","Al₂O₃",9,"≈9"],["HfO₂","HfO₂",22,"≈20–25"]],"cap":["절연막의 유전율(k)","Permittivity of dielectrics (k)"]}},
@@ -267,6 +295,7 @@
     {"id":"cer2"},
     {"id":"cer3"}
   ],
+  "w":1,
   "m":1,
   "p":["전자재료","재료열역학"],
   "g":{"k":"plot","x":["기공률","Porosity"],"y":["상댓값","Relative value"],"c":[{"p":[[0.0,84.0],[100.0,34.0]],"s":1,"t":["유전율","Permittivity"],"at":[62,62]},{"p":[[0.0,84.0],[8.3,67.6],[17.9,52.7],[27.9,40.6],[35.4,33.4],[41.2,28.7],[52.9,21.2],[66.7,14.8],[81.7,10.0],[100.0,6.2]],"s":2,"t":["강도","Strength"],"at":[12,24]}],"cap":["기공률에 따른 유전율과 강도","Permittivity and strength by porosity"]}},
@@ -276,6 +305,7 @@
     {"id":"achem2"},
     {"id":"achem3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반화학"],
   "g":{"k":"plot","x":["농도","Concentration"],"y":["신호","Signal"],"c":[{"p":[[0.0,10.0],[70.0,76.5],[75.4,79.8],[82.9,83.3],[90.0,85.8],[100.0,88.2]],"s":1}],"cap":["검량선과 믿을 수 있는 구간","Calibration curve and usable range"],"h":[[19.0,"검출 한계","Detection limit"]],"b":[[12,70,"직선 구간","Linear range"]]}},
@@ -285,6 +315,7 @@
     {"id":"ichem2","n":["휘발성 부산물","Volatile by-products"],"d":["반응으로 생긴 물질이 기체로 날아가야 식각이 이어진다. 끓는점이 높으면 표면에 남아 반응을 막는다.","Etching continues only if products leave as gas. High-boiling products stay and block the surface."],"u":["구리는 염화물이 잘 날아가지 않아 건식 식각이 어렵다. 홈을 먼저 파고 채우는 다마신 공정을 쓰는 이유다.","Copper chlorides are not volatile enough for dry etching, which is why damascene fills pre-etched trenches."]},
     {"id":"ichem3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반화학"],
   "g":{"k":"bars","b":[["SiF₄","SiF₄",-86,"−86℃"],["SiCl₄","SiCl₄",58,"58℃"],["AlCl₃","AlCl₃",180,"180℃ (승화)","180°C (sublimes)"],["CuCl","CuCl",1490,"1490℃"]],"cap":["식각 부산물의 끓는점","Boiling points of etch by-products"]}},
@@ -294,6 +325,7 @@
     {"id":"inst2"},
     {"id":"inst3"}
   ],
+  "w":1,
   "m":1,
   "p":["분석화학","물리화학"],
   "g":{"k":"plot","x":["빛이 지나는 두께","Path length"],"y":["투과한 빛","Transmitted light"],"c":[{"p":[[0.0,88.0],[8.3,76.6],[20.4,62.6],[30.8,52.6],[43.3,42.7],[55.4,34.9],[71.2,26.8],[85.8,21.0],[100.0,16.6]],"s":2,"t":["낮은 농도","Low concentration"],"at":[60,46]},{"p":[[0.0,88.0],[6.2,64.4],[13.3,45.2],[16.2,39.0],[21.2,30.4],[26.2,23.7],[31.2,18.4],[40.8,11.4],[46.2,8.7],[54.6,5.7],[63.7,3.6],[73.3,2.2],[100.0,0.6]],"s":1,"t":["높은 농도","High concentration"],"at":[32,27]}],"cap":["농도에 따른 빛의 흡수","Light absorption by concentration"]}},
@@ -303,6 +335,7 @@
     {"id":"sch2"},
     {"id":"sch3"}
   ],
+  "w":1,
   "m":1,
   "p":["물리화학"],
   "g":{"k":"plot","x":["pH","pH"],"y":["제타 전위","Zeta potential"],"c":[{"p":[[0.0,74.7],[3.8,71.4],[10.4,63.8],[25.4,41.9],[33.3,31.7],[39.6,25.6],[46.2,21.1],[54.6,17.7],[66.2,15.4],[80.4,14.4],[100.0,14.1]],"s":1,"t":["실리카","Silica"],"at":[50,27]},{"p":[[0.0,85.7],[13.8,85.0],[24.2,83.6],[34.2,80.6],[40.4,77.3],[46.7,72.4],[52.1,66.7],[58.8,57.8],[70.8,39.9],[78.3,30.6],[82.9,26.2],[87.9,22.5],[93.3,19.6],[100.0,17.3]],"s":2,"t":["알루미나","Alumina"],"at":[50,86]}],"cap":["pH에 따른 입자 표면의 전하","Particle surface charge by pH"],"h":[[50.0,"0","0"]]}},
@@ -311,6 +344,7 @@
     {"id":"qch1"},
     {"id":"qch2"}
   ],
+  "w":1,
   "p":["물리화학","기기분석"],
   "g":{"k":"plot","x":["식각 시간","Etch time"],"y":["부산물의 빛 세기","By-product emission"],"c":[{"p":[[0.0,12.0],[1.2,28.3],[3.3,47.3],[5.0,57.4],[7.1,65.7],[10.0,72.5],[12.5,75.7],[16.2,78.1],[21.2,79.4],[32.9,80.0],[50.4,79.9],[56.2,79.0],[58.8,77.7],[61.7,74.2],[64.2,68.0],[71.2,37.9],[73.3,31.9],[75.8,27.6],[78.3,25.6],[82.9,24.3],[100.0,24.0]],"s":1}],"cap":["발광 분광으로 잡는 식각 종점","Etch endpoint by optical emission"],"v":[[68.0,"종점","Endpoint"]]}},
 "고체화학":{
@@ -319,6 +353,7 @@
     {"id":"solc2"},
     {"id":"solc3"}
   ],
+  "w":1,
   "m":1,
   "p":["무기화학"],
   "g":{"k":"stack","l":[["Si 채널","Si channel",0.6,"si"],["SiGe","SiGe",0.6,"ac"],["Si 채널","Si channel",0.6,"si"],["SiGe","SiGe",0.6,"ac"],["실리콘 기판","Silicon substrate",1.2,"si"]],"cap":["에피택시로 쌓은 Si/SiGe 층","Si/SiGe stack grown by epitaxy"]}},
@@ -327,6 +362,7 @@
     {"id":"nano1"},
     {"id":"nano2"}
   ],
+  "w":1,
   "p":["고체화학","표면화학"],
   "g":{"k":"plot","x":["입자 지름","Particle diameter"],"y":["녹는점","Melting point"],"c":[{"p":[[10.0,21.5],[13.0,36.4],[15.2,43.7],[18.2,50.7],[21.6,56.2],[24.6,59.8],[28.7,63.6],[32.5,66.2],[42.6,70.9],[58.4,75.0],[78.2,77.8],[100.0,79.5]],"s":1}],"cap":["입자 크기와 녹는점","Particle size and melting point"],"h":[[86.0,"덩어리의 녹는점","Bulk melting point"]]}},
 "논리회로":{
@@ -335,6 +371,7 @@
     {"id":"logic2","n":["셋업·홀드 시간","Setup and hold time"],"d":["플립플롭이 값을 바르게 읽으려면 클록 에지 앞(셋업)과 뒤(홀드)로 입력이 흔들리지 않아야 한다.","Input must be stable before (setup) and after (hold) the clock edge."],"u":["셋업 위반은 클록을 늦추면 풀리지만 홀드 위반은 클록과 관계가 없다. 경로에 지연을 넣어야 한다.","A slower clock fixes setup violations but not hold violations, which need added path delay."],"x":"T_{clk}\\ge t_{cq}+t_{logic}+t_{setup}"},
     {"id":"logic3"}
   ],
+  "w":{"e":[[["표준 셀","Standard cells"],["NAND, NOR, 플립플롭을 미리 설계한 셀로 만들어 두고 조합한다","Predesigned NAND, NOR and flip-flop cells are the building blocks"]],[["메모리 주변 회로","Memory periphery"],["주소를 해석하는 디코더와 명령을 처리하는 상태 머신을 만든다","Address decoders and command state machines surround the cell array"]],[["전원 관리","Power gating"],["쓰지 않는 블록의 클록과 전원을 끄는 논리를 넣는다","Logic shuts off clock or power to idle blocks"]]],"t":[[["동작 속도를 올리면 오동작","Fails at higher clock"],["플립플롭 사이 경로가 준비 시간을 넘는지 확인한다","Check whether a path between flip-flops misses setup time"]],[["간헐적으로 값이 튐","Intermittent wrong values"],["서로 다른 클록 사이 신호의 메타안정성을 의심한다","Metastability on signals crossing clock domains is suspected"]],[["특정 입력에서만 불량","Fails only on some inputs"],["고착 고장 모델로 어느 게이트가 문제인지 좁힌다","A stuck-at fault model narrows down the gate"]]],"j":[[["디지털 설계","Digital design"],["사양을 상태와 논리식으로 바꿔 회로를 만든다","Turns specifications into states and logic"]],[["테스트 설계(DFT)","Design for test"],["내부 상태를 읽고 쓸 수 있는 스캔 구조를 넣는다","Inserts scan chains that expose internal state"]]]},
   "m":["홀드 위반은 동작 속도를 낮춰도 사라지지 않는다. 그래서 칩이 나온 뒤에는 고치기 어렵다.","Hold violations do not go away at lower speed, so they are hard to fix after silicon."],
   "p":["프로그래밍"],
   "g":{"k":"clk","cap":["클록 에지 앞뒤의 셋업·홀드 구간","Setup and hold around the clock edge"]}},
@@ -345,6 +382,7 @@
     {"id":"amp3"},
     {"id":"amp4"}
   ],
+  "w":1,
   "m":1,
   "p":["회로이론"],
   "g":{"k":"plot","x":["주파수 (log)","Frequency (log)"],"y":["이득 (dB)","Gain (dB)"],"c":[{"p":[[0.0,82.0],[42.1,81.9],[100.0,3.7]],"s":1}],"cap":["증폭기의 주파수 응답","Amplifier frequency response"],"v":[[45.0,"대역폭","Bandwidth"]]}},
@@ -355,6 +393,7 @@
     {"id":"sphy3"},
     {"id":"sphy4","n":["PN 접합","PN junction"],"d":["p형과 n형이 만나면 경계의 캐리어가 사라진 공핍층이 생기고, 내부 전기장이 확산과 균형을 이룬다.","Where p meets n a depletion layer forms, and its field balances diffusion."],"u":["순방향은 장벽을 낮추고 역방향은 높인다. 소자 분리, 센서, 메모리 셀의 접합 누설까지 이 구조에서 출발한다.","Forward bias lowers the barrier, reverse raises it. Isolation, sensors and cell leakage all start here."],"x":"V_{bi}=\\dfrac{k_BT}{q}\\ln\\dfrac{N_AN_D}{n_i^2}","f":"vbi"}
   ],
+  "w":1,
   "m":1,
   "p":["일반물리","공업수학","양자역학","고체물리"],
   "g":{"k":"band","cap":["PN 접합의 에너지 띠","Energy bands of a PN junction"]}},
@@ -365,6 +404,7 @@
     {"id":"dev3","n":["포화 전류","Saturation current"],"d":["드레인 전압이 충분히 크면 채널 끝이 끊기듯 좁아지고(핀치오프) 전류가 거의 일정해진다.","With enough drain voltage the channel pinches off and current levels out."],"u":["전류를 늘리려면 채널을 짧게, 산화막 용량을 크게, 이동도를 높게 해야 한다. 미세화와 신소재가 겨냥하는 변수다.","More current needs shorter channels, larger oxide capacitance or higher mobility, the targets of scaling and new materials."],"x":"I_D=\\dfrac12\\mu C_{ox}\\dfrac WL(V_{GS}-V_{th})^2","f":"idsat"},
     {"id":"dev4","n":["단채널 효과","Short-channel effects"],"d":["채널이 짧아지면 드레인의 전기장이 채널까지 미쳐 게이트의 통제력이 약해진다. 문턱 전압이 낮아지고 꺼져도 전류가 샌다.","In short channels the drain field reaches in and weakens gate control: threshold drops and off-current leaks."],"u":["게이트가 채널을 더 많은 면에서 감싸도록 평면에서 FinFET, GAA로 구조가 바뀐 이유다.","It is why devices moved from planar to FinFET to GAA, wrapping more of the channel."],"x":"SS\\ge60\\ \\mathrm{mV/dec}\\ (300\\,\\mathrm K)","f":"ss"}
   ],
+  "w":{"e":[[["DRAM 셀 트랜지스터","DRAM cell transistor"],["매몰 게이트로 채널을 길게 해 저장 전하의 누설을 줄인다","A recessed gate lengthens the channel to hold charge longer"]],[["3D NAND 셀","3D NAND cell"],["전하 저장층에 전자를 가둬 문턱 전압으로 데이터를 읽는다","Electrons trapped in a storage layer shift the threshold that is read"]],[["전력 소자","Power devices"],["높은 전압을 견디는 두꺼운 저농도 영역과 저항의 균형을 잡는다","A thick lightly doped drift region trades breakdown voltage for resistance"]]],"t":[[["문턱 전압이 웨이퍼마다 다름","Threshold varies"],["게이트 길이, 채널 도핑, 절연막 두께의 산포를 분리한다","Separate gate length, channel doping and oxide thickness spread"]],[["스트레스 뒤 특성 변화","Shift after stress"],["BTI·HCI처럼 계면과 절연막에 쌓인 전하를 의심한다","Charge trapped at the interface or in the oxide, as in BTI and HCI"]],[["데이터 유지 시간 부족","Poor retention"],["접합·게이트·문턱 아래 누설 가운데 큰 경로를 가린다","Find which leakage path dominates: junction, gate or subthreshold"]]],"j":[[["소자 엔지니어","Device engineer"],["전기 특성 목표를 구조와 공정 조건으로 바꾼다","Translates electrical targets into structure and process"]],[["모델링","Device modeling"],["측정값으로 회로 설계용 소자 모델을 만든다","Extracts compact models for circuit designers"]]]},
   "m":["문턱 전압 아래에서도 전류는 0이 아니다. 지수적으로 줄어들 뿐이며 그 값이 대기 전력을 만든다.","Below threshold current is not zero. It falls exponentially, and what remains is standby power."],
   "p":["반도체물리","전자기학","양자역학"],
   "g":{"k":"plot","x":["게이트 전압","Gate voltage"],"y":["log 드레인 전류","log drain current"],"c":[{"p":[[0.0,6.0],[42.9,61.8],[51.2,70.3],[60.8,76.7],[71.2,81.0],[83.8,84.0],[100.0,85.9]],"s":1}],"cap":["MOSFET의 전달 특성","MOSFET transfer curve"],"v":[[45.0,"Vth","Vth"]],"b":[[0,45,"지수적으로 변하는 누설","Exponential leakage"],[45,100,"켜짐","On"]]}},
@@ -374,6 +414,7 @@
     {"id":"prob2"},
     {"id":"prob3"}
   ],
+  "w":1,
   "m":1,
   "p":["공업수학"],
   "g":{"k":"plot","x":["측정값","Value"],"y":["빈도","Frequency"],"c":[{"p":[[0.0,0.1],[7.5,0.8],[12.9,2.5],[17.5,5.7],[22.1,11.6],[26.7,21.2],[29.6,29.3],[40.0,65.9],[43.3,75.9],[46.2,82.0],[47.9,84.1],[49.6,85.0],[51.2,84.7],[52.9,83.2],[56.7,75.9],[61.3,61.5],[70.4,29.3],[73.3,21.2],[77.9,11.6],[82.5,5.7],[87.1,2.5],[92.5,0.8],[100.0,0.1]],"s":1}],"cap":["정규분포와 ±3σ","Normal distribution and ±3σ"],"v":[[8.0,"−3σ","−3σ"],[50.0,"평균","Mean"],[92.0,"+3σ","+3σ"]]}},
@@ -383,6 +424,7 @@
     {"id":"yld2"},
     {"id":"yld3"}
   ],
+  "w":1,
   "m":1,
   "p":["확률및통계","반도체공정"],
   "g":{"k":"plot","x":["사용 시간","Time in use"],"y":["고장률","Failure rate"],"c":[{"p":[[0.0,84.0],[3.3,62.3],[6.2,49.0],[10.8,35.0],[13.3,29.9],[16.2,25.5],[19.6,21.9],[22.5,19.7],[29.2,16.7],[40.8,14.7],[55.4,14.1],[72.5,14.0],[75.0,14.5],[78.8,17.0],[82.1,21.2],[87.1,31.4],[91.7,45.3],[96.7,65.5],[100.0,82.0]],"s":1}],"cap":["욕조 곡선","Bathtub curve"],"b":[[0,24,"초기 고장","Early"],[24,74,"우연 고장","Random"],[74,100,"마모","Wear-out"]]}},
@@ -392,6 +434,7 @@
     {"id":"adv2"},
     {"id":"adv3"}
   ],
+  "w":1,
   "m":1,
   "p":["반도체소자","박막공학"],
   "g":{"k":"gate","cap":["게이트가 감싸는 면의 변화","How much of the channel the gate wraps"]}},
@@ -401,6 +444,7 @@
     {"id":"pkg2"},
     {"id":"pkg3"}
   ],
+  "w":1,
   "m":1,
   "p":["반도체공정","박막공학"],
   "g":{"k":"stack","l":[["방열판","Heat sink",1.1,"me"],["칩","Die",0.9,"si"],["범프와 언더필","Bumps and underfill",0.7,"ac"],["기판","Substrate",1,"po"],["솔더 볼","Solder balls",0.7,"me"]],"cap":["플립칩 패키지의 층 구조","Layers of a flip-chip package"]}},
@@ -410,6 +454,7 @@
     {"id":"tst2"},
     {"id":"tst3"}
   ],
+  "w":1,
   "m":1,
   "p":["논리회로","수율·신뢰성공학"],
   "g":{"k":"flow","n":[["웨이퍼 테스트","Wafer test"],["리페어","Repair"],["패키지","Package"],["번인","Burn-in"],["최종 테스트","Final test"]],"loop":0,"cap":["메모리 제품의 테스트 흐름","Test flow of a memory product"]}},
@@ -419,6 +464,7 @@
     {"id":"vlsi2"},
     {"id":"vlsi3"}
   ],
+  "w":1,
   "m":1,
   "p":["논리회로","디지털시스템설계","반도체소자","전자회로"],
   "g":{"k":"flow","n":[["RTL 작성","RTL"],["합성","Synthesis"],["배치·배선","Place & route"],["DRC·LVS","DRC, LVS"],["GDS","GDS"]],"loop":0,"cap":["설계 데이터가 만들어지는 순서","How design data is built"]}},
@@ -427,6 +473,7 @@
     {"id":"prog1"},
     {"id":"prog2"}
   ],
+  "w":1,
   "g":{"k":"flow","n":[["설비 기록","Tool log"],["로트 번호로 결합","Join by lot"],["이상값 정리","Clean outliers"],["그래프·보고","Plot, report"]],"loop":0,"cap":["공정 데이터를 다루는 순서","Handling process data"]}},
 "회로이론":{
   "c":[
@@ -434,6 +481,7 @@
     {"id":"circ2","n":["임피던스와 정합","Impedance and matching"],"d":["교류에서는 저항에 인덕턴스와 용량의 효과가 더해진다. 부하와 선로의 임피던스가 다르면 신호가 반사된다.","In AC, inductance and capacitance join resistance. A mismatch between line and load reflects the signal."],"u":["플라즈마 장비의 매처가 RF 전력을 챔버에 온전히 넣는 역할을 한다. 반사 전력이 커지면 매칭이나 플라즈마 상태를 의심한다.","The matcher on plasma tools delivers RF into the chamber. Rising reflected power points to matching or plasma trouble."],"x":"\\Gamma=\\dfrac{Z_L-Z_0}{Z_L+Z_0}"},
     {"id":"circ3"}
   ],
+  "w":{"e":[[["RF 전원 정합","RF matching"],["플라즈마 임피던스에 맞춰 정합기의 축전기를 조절한다","Match network capacitors are tuned to the plasma impedance"]],[["전원 무결성","Power integrity"],["전류가 급변할 때의 전압 출렁임을 디커플링 용량으로 잡는다","Decoupling capacitance absorbs supply dips from current steps"]],[["4단자 측정","Four-point probing"],["전류선과 전압선을 나눠 접촉 저항 없이 면저항을 잰다","Separate current and voltage probes remove contact resistance"]]],"t":[[["신호가 늦게 도착","Signal arrives late"],["배선의 RC 지연을 줄일 저저항 금속과 저유전막을 검토한다","Lower-resistance metals and low-k films cut RC delay"]],[["측정값이 접촉마다 다름","Readings change per contact"],["접촉 저항과 접지 루프를 확인한다","Check contact resistance and ground loops"]],[["플라즈마가 불안정","Plasma unstable"],["반사 전력과 정합 상태를 본다","Watch reflected power and the matching state"]]],"j":[[["회로 설계","Circuit design"],["지연과 전력을 계산해 회로를 검토한다","Estimates delay and power"]],[["장비 전장","Tool electronics"],["전원·신호 회로를 읽고 고장을 찾는다","Reads schematics and troubleshoots"]]]},
   "m":["최대 전력이 전달되는 조건과 효율이 가장 높은 조건은 다르다. 정합 상태의 직류 회로 효율은 50%다.","Maximum power transfer is not maximum efficiency. A matched DC source is only 50% efficient."],
   "p":["일반물리"],
   "g":{"k":"plot","x":["시간","Time"],"y":["전압","Voltage"],"c":[{"p":[[0.0,0],[2.9,21.8],[5.4,36.0],[10.0,54.4],[12.9,62.4],[16.2,69.1],[20.0,74.4],[23.3,77.7],[27.1,80.3],[32.5,82.7],[37.9,84.1],[44.2,85.0],[63.7,85.9],[100.0,86.0]],"s":1,"t":["RC 작음","Small RC"],"at":[16,92]},{"p":[[0.0,0],[8.3,17.8],[18.3,34.3],[28.3,46.9],[36.2,54.6],[41.2,58.7],[53.3,66.5],[67.9,73.0],[76.2,75.7],[86.2,78.2],[100.0,80.7]],"s":2,"t":["RC 큼","Large RC"],"at":[55,55]}],"cap":["RC에 따른 신호 상승","Signal rise by RC"]}},
@@ -443,6 +491,7 @@
     {"id":"em2"},
     {"id":"em3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반물리","공업수학","수리물리"],
   "g":{"k":"plot","x":["표면에서의 깊이","Depth from surface"],"y":["전류 밀도","Current density"],"c":[{"p":[[0.0,88.0],[5.8,58.0],[11.2,39.4],[15.0,30.1],[18.3,23.8],[22.9,17.1],[27.5,12.3],[31.2,9.4],[37.5,6.0],[42.5,4.2],[49.6,2.5],[68.8,0.6],[100.0,0.1]],"s":1,"t":["높은 주파수","High frequency"],"at":[24,33]},{"p":[[0.0,88.0],[11.2,71.7],[21.2,59.8],[30.8,50.2],[43.3,40.0],[56.2,31.6],[70.0,24.6],[86.2,18.3],[100.0,14.3]],"s":2,"t":["낮은 주파수","Low frequency"],"at":[50,50]}],"cap":["주파수에 따른 표피 효과","Skin effect by frequency"]}},
@@ -452,6 +501,7 @@
     {"id":"arch2"},
     {"id":"arch3"}
   ],
+  "w":1,
   "m":1,
   "p":["논리회로"],
   "g":{"k":"stack","l":[["레지스터·캐시 (SRAM)","Registers, cache (SRAM)",0.8,"ac"],["주기억 (DRAM)","Main memory (DRAM)",1,"me"],["저장장치 (NAND)","Storage (NAND)",1.25,"po"]],"cap":["위로 갈수록 빠르고 작은 메모리 계층","Memory hierarchy: faster and smaller upward"]}},
@@ -460,6 +510,7 @@
     {"id":"sig1"},
     {"id":"sig2"}
   ],
+  "w":1,
   "p":["공업수학","회로이론"],
   "g":{"k":"plot","x":["주파수","Frequency"],"y":["크기","Magnitude"],"c":[{"p":[[0.0,6.0],[17.1,6.0],[18.8,7.1],[19.2,8.2],[20.8,23.0],[23.3,80.7],[24.2,85.7],[27.5,18.1],[28.3,10.4],[29.6,6.7],[31.2,6.0],[42.1,6.0],[43.8,7.0],[45.0,11.9],[47.9,40.0],[48.8,36.5],[51.2,10.3],[52.1,7.3],[52.9,6.3],[67.5,6.3],[69.2,9.8],[71.2,22.1],[72.1,24.0],[75.0,9.1],[76.2,6.5],[77.5,6.0],[100.0,6.0]],"s":1}],"cap":["회전 설비 진동의 주파수 성분","Spectrum of rotating equipment"],"v":[[24.0,"1×","1×"],[48.0,"2×","2×"],[72.0,"3×","3×"]]}},
 "디지털시스템설계":{
@@ -468,6 +519,7 @@
     {"id":"hdl2"},
     {"id":"hdl3","n":["클록 도메인 교차(CDC)","Clock domain crossing"],"d":["서로 다른 클록으로 도는 회로 사이로 신호를 넘기면 값이 정해지지 않은 상태(준안정)가 생길 수 있다.","Passing signals between clocks can cause metastability."],"u":["플립플롭 두 개를 이어 받거나 비동기 FIFO를 쓴다. 시뮬레이션에서는 잘 드러나지 않아 따로 점검한다.","Two-flop synchronizers or async FIFOs handle it. Simulation often misses it, so it is checked separately."]}
   ],
+  "w":1,
   "m":1,
   "p":["논리회로","컴퓨터구조"],
   "g":{"k":"flow","n":[["코드 작성","Write code"],["시뮬레이션","Simulate"],["합성","Synthesize"],["타이밍 분석","Timing analysis"]],"loop":1,"cap":["디지털 회로를 만드는 순서","Building a digital block"]}},
@@ -477,6 +529,7 @@
     {"id":"aic2"},
     {"id":"aic3"}
   ],
+  "w":1,
   "m":1,
   "p":["전자회로","반도체소자"],
   "g":{"k":"plot","x":["1/√(W·L)","1/√(W·L)"],"y":["문턱 전압 차이 σ","Vth mismatch σ"],"c":[{"p":[[0.0,6.0],[100.0,82.0]],"s":1}],"cap":["트랜지스터 면적과 매칭","Transistor area and matching"]}},
@@ -486,6 +539,7 @@
     {"id":"mech2"},
     {"id":"mech3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반물리"],
   "g":{"k":"plot","x":["시간","Time"],"y":["위치 오차","Position error"],"c":[{"p":[[0.0,87.0],[0.8,84.3],[2.1,74.8],[6.2,26.9],[7.5,17.6],[8.8,13.7],[9.6,14.3],[10.8,19.6],[15.8,60.7],[17.1,66.6],[17.9,68.2],[18.8,68.0],[20.0,64.3],[25.0,33.6],[26.2,29.1],[27.5,27.6],[29.2,30.4],[33.3,49.8],[35.0,55.8],[36.2,57.8],[37.5,57.4],[38.8,55.0],[43.3,39.1],[44.6,36.4],[45.8,35.4],[46.7,35.7],[47.9,37.4],[52.9,50.1],[55.0,52.1],[56.7,51.3],[62.1,41.3],[64.2,39.7],[65.4,40.0],[66.7,41.1],[71.7,48.1],[73.8,49.0],[75.8,48.0],[80.4,43.1],[82.5,42.1],[84.6,42.5],[89.6,46.4],[91.7,47.2],[93.8,46.9],[100.0,43.5]],"s":2,"t":["감쇠 작음","Low damping"],"at":[55,72]},{"p":[[0.0,87.0],[3.3,71.3],[7.5,59.7],[12.1,52.7],[15.0,50.1],[18.3,48.2],[25.8,46.1],[36.7,45.2],[100.0,45.0]],"s":1,"t":["감쇠 큼","High damping"],"at":[12,62]}],"cap":["감쇠에 따른 정착 시간","Settling time by damping"]}},
@@ -495,6 +549,7 @@
     {"id":"thp2"},
     {"id":"thp3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반물리"],
   "g":{"k":"plot","x":["가한 열","Heat added"],"y":["온도","Temperature"],"c":[{"p":[[0.0,10.0],[30.0,47.5],[67.9,47.5],[100.0,87.5]],"s":1}],"cap":["상전이 동안 멈추는 온도","Temperature holds during a transition"],"b":[[30,68,"잠열","Latent heat"]]}},
@@ -504,6 +559,7 @@
     {"id":"stat2"},
     {"id":"stat3"}
   ],
+  "w":1,
   "m":1,
   "p":["열물리학","양자역학"],
   "g":{"k":"plot","x":["에너지","Energy"],"y":["점유 확률","Occupancy"],"c":[{"p":[[0.0,86.0],[33.8,85.9],[38.8,85.1],[40.8,83.9],[43.8,79.5],[46.7,68.1],[53.3,17.9],[55.4,8.8],[57.9,3.5],[60.8,1.1],[66.2,0.1],[100.0,0.0]],"s":2,"t":["낮은 온도","Low temperature"],"at":[8,93]},{"p":[[0.0,85.8],[10.8,85.2],[18.8,83.9],[23.8,82.3],[29.6,78.9],[33.8,74.9],[39.6,66.5],[44.6,56.3],[57.9,24.3],[62.9,15.4],[66.2,11.1],[70.4,7.1],[72.9,5.4],[80.0,2.4],[89.2,0.8],[100.0,0.2]],"s":1,"t":["높은 온도","High temperature"],"at":[64,25]}],"cap":["페르미-디랙 분포","Fermi–Dirac distribution"],"v":[[50.0,"EF","EF"]]}},
@@ -514,6 +570,7 @@
     {"id":"opt3"},
     {"id":"opt4"}
   ],
+  "w":1,
   "m":1,
   "p":["전자기학"],
   "g":{"k":"plot","x":["개구수 NA","Numerical aperture NA"],"y":["상댓값","Relative value"],"c":[{"p":[[0.0,90.9],[6.2,74.9],[13.3,62.5],[21.2,52.7],[25.8,48.3],[32.9,42.8],[40.4,38.2],[48.3,34.3],[63.7,28.6],[82.5,23.8],[100.0,20.6]],"s":1,"t":["최소 선폭 ∝ 1/NA","Min. line ∝ 1/NA"],"at":[50,45]},{"p":[[0.0,100],[0.4,100],[3.3,83.3],[6.2,70.2],[11.2,54.0],[15.0,45.2],[18.3,39.1],[23.3,32.0],[28.7,26.3],[35.8,20.9],[41.2,17.8],[48.3,14.7],[56.2,12.1],[75.8,8.0],[100.0,5.3]],"s":2,"t":["초점 심도 ∝ 1/NA²","Focus ∝ 1/NA²"],"at":[3,5]}],"cap":["개구수와 해상도·초점 심도","NA, resolution and depth of focus"]}},
@@ -524,6 +581,7 @@
     {"id":"pls3","n":["이온과 라디칼의 역할","Ions and radicals"],"d":["라디칼은 전기적으로 중성이라 사방으로 반응하고, 이온은 방향을 가지고 때린다.","Radicals are neutral and react in all directions; ions strike with direction."],"u":["둘이 함께 있을 때 식각이 각각의 합보다 훨씬 빠르다. 옆벽에는 보호막이 남아 수직 모양이 유지된다.","Together they etch far faster than the sum of each, while sidewall films keep the profile vertical."]},
     {"id":"pls4"}
   ],
+  "w":1,
   "m":1,
   "p":["전자기학","통계물리학"],
   "g":{"k":"plot","x":["압력 × 간격 (log)","Pressure × gap (log)"],"y":["방전 시작 전압","Breakdown voltage"],"c":[{"p":[[10.0,84.8],[17.1,56.1],[23.1,38.9],[28.7,28.7],[31.0,26.2],[34.8,24.1],[37.0,24.1],[43.4,26.2],[49.8,29.1],[59.9,34.8],[76.8,46.3],[88.8,55.6],[100.0,65.1]],"s":1}],"cap":["파셴 곡선","Paschen curve"],"v":[[36.0,"최솟값","Minimum"]]}},
@@ -534,6 +592,7 @@
     {"id":"qm3"},
     {"id":"qm4"}
   ],
+  "w":{"e":[[["게이트 누설","Gate leakage"],["산화막이 얇으면 전자가 뚫고 지나가 고유전막으로 두께를 늘린다","Thin oxides tunnel, so high-k allows thicker films"]],[["주사 터널 현미경","Scanning tunneling microscope"],["터널 전류로 표면의 원자 배열을 본다","Tunneling current images surface atoms"]],[["전자 빔 해상도","Electron beam resolution"],["전자의 파장이 짧아 빛보다 작은 것을 본다","The short electron wavelength resolves finer detail than light"]]],"t":[[["얇은 채널에서 문턱 전압 이동","Threshold shift in thin channels"],["양자 가둠으로 에너지 준위가 올라간 것을 반영한다","Quantum confinement raises energy levels"]],[["프로그램·소거 속도 저하","Slow program and erase"],["터널 산화막의 두께와 장벽 모양을 본다","Check tunnel oxide thickness and barrier shape"]],[["EUV 확률적 결함","EUV stochastic defects"],["광자 수가 적어 생기는 요동을 도즈와 감광액으로 줄인다","Photon shot noise is reduced through dose and resist"]]],"j":[[["소자 물리 연구","Device physics"],["터널링과 가둠 효과를 모델에 넣는다","Models tunneling and confinement"]],[["차세대 메모리","Emerging memory"],["양자 현상을 이용하는 저장 방식을 연구한다","Studies storage that uses quantum effects"]]]},
   "m":["터널링은 장벽을 넘는 것이 아니라 지나가는 것이다. 에너지가 줄거나 늘지 않는다.","Tunneling goes through a barrier, not over it. The particle’s energy does not change."],
   "p":["고전역학","수리물리"],
   "g":{"k":"plot","x":["장벽을 지나는 위치","Position through barrier"],"y":["파동의 크기","Wave amplitude"],"c":[{"p":[[0.0,50.0],[2.5,78.3],[3.3,82.8],[4.2,83.9],[4.6,83.1],[6.7,67.0],[10.4,22.4],[11.2,17.5],[12.1,16.0],[12.9,18.2],[14.2,27.6],[18.3,77.0],[19.2,82.2],[20.0,84.0],[20.8,82.2],[22.1,73.2],[26.2,23.7],[27.5,16.7],[27.9,16.0],[28.3,16.3],[29.2,19.5],[30.0,26.0],[34.2,75.6],[35.8,83.9],[40.8,76.7],[47.9,68.7],[55.0,63.1],[60.8,59.7],[62.5,55.7],[65.8,43.2],[67.5,40.0],[68.8,40.2],[69.6,41.7],[73.3,55.1],[74.6,58.7],[75.8,60.2],[76.7,59.9],[77.9,57.5],[82.5,41.5],[83.3,40.1],[84.6,40.0],[86.7,44.9],[90.4,58.3],[91.2,59.8],[92.1,60.2],[92.9,59.6],[94.2,56.8],[98.3,41.9],[100.0,39.8]],"s":1}],"cap":["얇은 장벽을 지나는 파동","A wave passing a thin barrier"],"b":[[36,60,"장벽","Barrier"]]}},
@@ -544,6 +603,7 @@
     {"id":"sol3"},
     {"id":"sol4"}
   ],
+  "w":1,
   "m":1,
   "p":["양자역학"],
   "g":{"k":"plot","x":["온도","Temperature"],"y":["이동도","Mobility"],"c":[{"p":[[0.0,10.1],[2.9,11.7],[7.5,16.6],[21.2,37.1],[28.7,47.0],[32.9,51.2],[36.2,53.7],[42.5,56.6],[49.2,57.3],[54.2,56.6],[58.8,55.3],[67.1,52.0],[86.2,42.9],[100.0,37.0]],"s":1}],"cap":["온도에 따른 이동도","Mobility by temperature"],"b":[[0,36,"불순물 산란","Impurity scattering"],[36,100,"격자 산란","Lattice scattering"]]}},
@@ -552,6 +612,7 @@
     {"id":"mp1"},
     {"id":"mp2"}
   ],
+  "w":1,
   "g":{"k":"plot","x":["위치","Position"],"y":["빛의 세기","Intensity"],"c":[{"p":[[0.0,50.0],[1.7,80.5],[2.9,85.0],[5.4,86.0],[19.6,86.0],[21.7,85.5],[22.5,84.3],[23.8,76.4],[24.2,70.0],[26.2,23.6],[27.1,17.1],[27.9,15.0],[28.7,14.3],[44.6,14.0],[46.7,14.5],[47.5,15.7],[48.8,23.6],[49.2,30.0],[51.2,76.4],[52.1,82.9],[53.3,85.5],[55.4,86.0],[69.6,86.0],[71.7,85.5],[72.5,84.3],[73.8,76.4],[74.2,70.0],[76.2,23.6],[77.1,17.1],[78.3,14.5],[80.4,14.0],[94.6,14.0],[97.1,15.0],[97.9,17.1],[98.8,23.6],[100.0,50.0]],"s":2,"t":["마스크 무늬","Mask pattern"],"at":[2,95]},{"p":[[0.0,50.0],[6.2,74.0],[9.2,81.1],[10.8,83.3],[12.1,84.0],[13.8,83.6],[15.0,82.3],[16.7,79.4],[18.8,74.0],[30.8,27.2],[34.2,18.9],[35.8,16.7],[37.1,16.0],[38.8,16.4],[40.0,17.7],[41.7,20.6],[43.8,26.0],[55.8,72.8],[58.3,79.4],[61.3,83.6],[62.9,84.0],[65.0,82.3],[66.7,79.4],[68.8,74.0],[80.8,27.2],[83.3,20.6],[85.8,16.7],[87.1,16.0],[89.2,16.7],[92.1,21.5],[95.0,30.0],[100.0,50.0]],"s":1,"t":["렌즈를 지난 상","Image after lens"],"at":[56,8]}],"cap":["높은 주파수가 빠진 상","Image without high frequencies"]}},
 "물리실험·계측":{
   "c":[
@@ -559,6 +620,7 @@
     {"id":"exp2"},
     {"id":"exp3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반물리"],
   "g":{"k":"plot","x":["평균한 횟수","Averages"],"y":["무작위 잡음","Random noise"],"c":[{"p":[[0.0,87.6],[3.3,72.9],[5.8,65.7],[8.3,60.3],[11.2,55.4],[16.2,49.2],[20.4,45.4],[25.4,41.8],[35.4,36.6],[50.4,31.5],[71.2,27.0],[100.0,23.1]],"s":1}],"cap":["평균 횟수와 잡음","Averaging and noise"]}},
@@ -568,6 +630,7 @@
     {"id":"comp2"},
     {"id":"comp3"}
   ],
+  "w":1,
   "m":1,
   "p":["수리물리","고전역학"],
   "g":{"k":"plot","x":["깊이","Depth"],"y":["도펀트 농도","Dopant concentration"],"c":[{"p":[[0.0,0.9],[3.8,2.7],[6.7,5.6],[9.2,9.7],[11.7,15.8],[16.7,34.9],[25.0,75.0],[27.5,82.4],[28.7,84.3],[30.0,85.0],[32.1,83.2],[34.2,77.9],[36.7,68.1],[43.3,34.9],[46.2,22.7],[50.0,11.5],[53.3,5.6],[57.5,1.9],[63.3,0.3],[100.0,0.0]],"s":1,"t":["낮은 에너지","Low energy"],"at":[36,88]},{"p":[[0.0,0.1],[9.2,0.5],[15.8,1.7],[22.1,4.5],[26.7,8.2],[30.8,13.2],[35.0,19.9],[46.2,42.8],[50.4,50.1],[53.3,53.7],[55.4,55.3],[57.5,56.0],[59.2,55.9],[61.3,54.9],[64.2,52.0],[66.7,48.4],[80.8,20.2],[85.8,12.3],[90.8,6.8],[93.3,4.9],[96.2,3.2],[100.0,1.8]],"s":2,"t":["높은 에너지","High energy"],"at":[72,56]}],"cap":["계산으로 구한 이온 주입 분포","Simulated implant profile"]}},
@@ -576,6 +639,7 @@
     {"id":"cad1"},
     {"id":"cad2"}
   ],
+  "w":1,
   "g":{"k":"plot","x":["공차","Tolerance"],"y":["가공 비용","Machining cost"],"c":[{"p":[[0.0,100],[3.3,75.0],[6.2,61.5],[8.3,54.5],[11.2,47.1],[15.4,39.3],[18.3,35.3],[23.3,30.0],[28.7,25.8],[36.2,21.6],[42.5,19.0],[50.8,16.4],[71.7,12.2],[100.0,9.1]],"s":1}],"cap":["공차를 좁힐수록 느는 비용","Cost rises as tolerance tightens"]}},
 "재료역학":{
   "c":[
@@ -583,6 +647,7 @@
     {"id":"mom2","n":["열응력","Thermal stress"],"d":["늘어나려는 재료를 붙잡아 두면 응력이 생긴다. 열팽창 차이와 온도 변화에 비례한다.","Holding back expansion creates stress, proportional to CTE difference and temperature change."],"u":["막 증착 뒤 식을 때, 패키지를 붙인 뒤 식을 때 생긴다. 공정 온도를 낮추는 것이 근본 대책이다.","It arises on cooling after deposition or assembly. Lower process temperature is the root fix."],"x":"\\sigma=\\dfrac{E}{1-\\nu}\\,\\Delta\\alpha\\,\\Delta T"},
     {"id":"mom3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반물리"],
   "g":{"k":"plot","x":["두께 방향 위치","Position through thickness"],"y":["응력","Stress"],"c":[{"p":[[0.0,12.0],[100.0,88.0]],"s":1}],"cap":["굽은 판의 안쪽과 바깥쪽 응력","Stress across a bent plate"],"h":[[50.0,"0","0"]],"b":[[0,50,"눌림","Compression"],[50,100,"당김","Tension"]]}},
@@ -592,6 +657,7 @@
     {"id":"thm2"},
     {"id":"thm3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반물리"],
   "g":{"k":"flow","n":[["압축기","Compressor"],["응축기","Condenser"],["팽창 밸브","Expansion valve"],["증발기","Evaporator"]],"loop":1,"cap":["칠러의 냉동 사이클","Refrigeration cycle of a chiller"]}},
@@ -601,6 +667,7 @@
     {"id":"dyn2"},
     {"id":"dyn3"}
   ],
+  "w":1,
   "m":1,
   "p":["일반물리"],
   "g":{"k":"plot","x":["시간","Time"],"y":["속도","Velocity"],"c":[{"p":[[0.0,0],[20.0,80.0],[80.0,80.0],[100.0,0]],"s":2,"t":["급한 가속","Abrupt"],"at":[3,90]},{"p":[[0.0,0],[2.1,0.6],[4.2,2.3],[8.8,10.0],[13.8,23.2],[23.3,54.0],[28.7,68.9],[33.3,77.1],[35.8,79.4],[37.5,80.0],[62.5,80.0],[64.2,79.4],[66.7,77.1],[70.0,71.6],[73.8,62.6],[85.8,24.4],[90.8,10.9],[93.3,5.9],[95.8,2.3],[97.9,0.6],[100.0,0]],"s":1,"t":["부드러운 가속","Smooth"],"at":[40,62]}],"cap":["웨이퍼 이송의 속도 계획","Velocity profile of a wafer move"]}},
@@ -610,6 +677,7 @@
     {"id":"mdes2"},
     {"id":"mdes3"}
   ],
+  "w":1,
   "m":1,
   "p":["재료역학","기계제도·CAD"],
   "g":{"k":"plot","x":["하중","Load"],"y":["수명","Life"],"c":[{"p":[[0.0,86.0],[3.3,62.7],[6.2,48.7],[8.3,41.2],[11.2,33.1],[15.8,24.1],[19.6,19.0],[23.3,15.3],[26.2,13.0],[33.3,9.1],[40.8,6.5],[48.3,4.8],[68.3,2.4],[100.0,1.1]],"s":1}],"cap":["베어링 하중과 수명","Bearing load and life"]}},
@@ -619,6 +687,7 @@
     {"id":"vib2"},
     {"id":"vib3"}
   ],
+  "w":1,
   "m":1,
   "p":["동역학","공업수학"],
   "g":{"k":"plot","x":["진동수 비 ω/ω₀","Frequency ratio ω/ω₀"],"y":["전달률","Transmissibility"],"c":[{"p":[[0.0,30.0],[6.2,30.9],[11.7,33.5],[16.7,38.1],[20.4,43.6],[23.8,51.1],[26.7,60.7],[32.5,88.7],[33.3,91.9],[34.6,94.3],[35.4,93.8],[36.7,90.0],[41.2,62.5],[45.8,41.9],[48.3,34.7],[53.3,25.3],[56.2,21.6],[60.8,17.4],[65.0,14.7],[70.8,12.0],[82.1,8.7],[100.0,6.0]],"s":1}],"cap":["공진과 방진 구간","Resonance and isolation"],"v":[[35.7,"공진","Resonance"],[50.5,"√2","√2"]],"h":[[30.0,"1","1"]]}},
@@ -627,6 +696,7 @@
     {"id":"mfg1"},
     {"id":"mfg2"}
   ],
+  "w":1,
   "p":["재료역학","기계설계"],
   "g":{"k":"flow","n":[["거친 연삭","Coarse grind"],["고운 연삭","Fine grind"],["응력 제거 연마","Stress-relief polish"]],"loop":0,"cap":["웨이퍼 뒷면을 얇게 만드는 순서","Wafer thinning steps"]}},
 "메카트로닉스·센서":{
@@ -635,6 +705,7 @@
     {"id":"mec2"},
     {"id":"mec3"}
   ],
+  "w":1,
   "m":1,
   "p":["공정제어","동역학"],
   "g":{"k":"flow","n":[["목표 위치","Target"],["제어기","Controller"],["모터","Motor"],["엔코더","Encoder"]],"loop":1,"cap":["서보 제어의 되먹임 고리","Servo feedback loop"]}},
@@ -644,6 +715,7 @@
     {"id":"cae2"},
     {"id":"cae3"}
   ],
+  "w":1,
   "m":1,
   "p":["재료역학","열·물질전달"],
   "g":{"k":"plot","x":["요소 수","Number of elements"],"y":["계산한 최대 응력","Computed peak stress"],"c":[{"p":[[0.0,0],[6.2,21.5],[13.3,38.9],[16.2,44.5],[21.2,52.4],[26.2,58.5],[32.9,64.6],[37.9,68.0],[45.0,71.6],[50.4,73.6],[58.3,75.7],[75.4,78.2],[100.0,79.5]],"s":1}],"cap":["격자 수렴 확인","Checking mesh convergence"],"h":[[80.0,"수렴값","Converged value"]]}},
@@ -653,6 +725,7 @@
     {"id":"meas2"},
     {"id":"meas3"}
   ],
+  "w":1,
   "m":1,
   "p":["회로이론"],
   "g":{"k":"plot","x":["시간","Time"],"y":["전압","Voltage"],"c":[{"p":[[0.0,12.0],[20.4,12.2],[23.8,13.6],[25.0,15.3],[26.7,20.3],[27.9,27.6],[31.2,59.5],[32.9,71.6],[34.6,77.8],[36.2,80.4],[37.9,81.4],[42.1,82.0],[100.0,82.0]],"s":2,"t":["실제 신호","Actual"],"at":[6,86]},{"p":[[0.0,12.0],[26.7,12.0],[27.1,12.4],[32.5,32.4],[38.3,47.5],[41.2,53.3],[46.2,61.0],[51.2,66.6],[55.8,70.5],[63.7,75.0],[71.2,77.6],[82.1,79.8],[100.0,81.3]],"s":1,"t":["대역폭이 낮은 장비","Low-bandwidth scope"],"at":[46,42]}],"cap":["대역폭에 따라 달라 보이는 신호","The same edge seen at low bandwidth"]}},
@@ -661,6 +734,7 @@
     {"id":"mach1"},
     {"id":"mach2"}
   ],
+  "w":1,
   "p":["회로이론","전자기학"],
   "g":{"k":"plot","x":["팬 속도","Fan speed"],"y":["소비 전력","Power"],"c":[{"p":[[0.0,0],[20.4,0.7],[27.1,1.7],[34.6,3.6],[40.0,5.6],[46.7,8.9],[51.7,12.1],[58.8,17.8],[64.2,23.2],[69.6,29.6],[75.4,37.7],[81.7,47.9],[91.7,67.8],[100.0,88.0]],"s":1}],"cap":["속도의 세제곱에 비례하는 팬 전력","Fan power grows with speed cubed"]}},
 "전력전자":{
@@ -669,6 +743,7 @@
     {"id":"pe2"},
     {"id":"pe3","n":["RF 전원","RF generators"],"d":["직류를 13.56 MHz 같은 고주파로 바꿔 플라즈마에 넣는다.","DC becomes high frequency such as 13.56 MHz to drive plasma."],"u":["짧게 켜고 끄는 펄스 방식으로 이온 에너지와 라디칼 양을 따로 조절한다.","Pulsing it on and off tunes ion energy and radical supply separately."]}
   ],
+  "w":1,
   "m":1,
   "p":["전자회로","회로이론"],
   "g":{"k":"plot","x":["시간","Time"],"y":["전압·전류","Voltage, current"],"c":[{"p":[[0.0,80.0],[35.0,80.0],[65.0,10.0],[100.0,10.0]],"s":2,"t":["전압","Voltage"],"at":[6,90]},{"p":[[0.0,10.0],[35.0,10.0],[65.0,80.0],[100.0,80.0]],"s":1,"t":["전류","Current"],"at":[76,90]}],"cap":["켜지는 순간의 스위칭 손실","Switching loss at turn-on"],"b":[[35,65,"손실","Loss"]]}},
@@ -678,6 +753,7 @@
     {"id":"plant2"},
     {"id":"plant3"}
   ],
+  "w":1,
   "m":1,
   "p":["전기기기","회로이론"],
   "g":{"k":"plot","x":["시간","Time"],"y":["전압","Voltage"],"c":[{"p":[[0.0,80.0],[27.5,80.0],[30.8,79.1],[32.5,76.2],[33.8,70.2],[36.2,49.8],[37.5,43.8],[39.2,40.9],[42.5,40.0],[53.8,40.1],[55.4,40.6],[56.7,41.9],[58.8,49.8],[62.1,74.7],[63.3,78.1],[64.6,79.4],[67.5,80.0],[100.0,80.0]],"s":1}],"cap":["순간 전압 강하","Voltage sag"],"b":[[35,60,"수십 ms","Tens of ms"]]}},
@@ -687,6 +763,7 @@
     {"id":"algo2"},
     {"id":"algo3"}
   ],
+  "w":1,
   "m":1,
   "p":["프로그래밍"],
   "g":{"k":"plot","x":["데이터 수","Data size"],"y":["실행 시간","Run time"],"c":[{"p":[[0.0,0],[10.8,1.0],[16.7,2.4],[24.2,5.1],[36.7,11.8],[49.6,21.6],[61.3,33.0],[74.2,48.4],[88.8,69.3],[100.0,88.0]],"s":2,"t":["이중 반복 n²","Nested loop n²"],"at":[40,62]},{"p":[[0.0,0],[100.0,24.0]],"s":1,"t":["정렬 n log n","Sort n log n"],"at":[68,25]}],"cap":["데이터 증가에 따른 실행 시간","Run time as data grows"]}},
@@ -695,6 +772,7 @@
     {"id":"net1"},
     {"id":"net2"}
   ],
+  "w":1,
   "p":["자료구조·알고리즘"],
   "g":{"k":"stack","l":[["응용 (장비 통신 표준)","Application (tool protocol)",1,"ac"],["전송 (TCP·UDP)","Transport (TCP, UDP)",1,"me"],["인터넷 (IP)","Internet (IP)",1,"po"],["네트워크 접속 (이더넷)","Link (Ethernet)",1,"si"]],"cap":["통신 계층","Network layers"]}},
 "디지털통신":{
@@ -703,6 +781,7 @@
     {"id":"com2"},
     {"id":"com3"}
   ],
+  "w":1,
   "m":1,
   "p":["신호및시스템","확률및통계"],
   "g":{"k":"bars","b":[["SLC","SLC",2,"2"],["MLC","MLC",4,"4"],["TLC","TLC",8,"8"],["QLC","QLC",16,"16"]],"cap":["한 셀에서 구분할 전압 단계 수","Voltage levels per NAND cell"]}},
@@ -712,6 +791,7 @@
     {"id":"os2"},
     {"id":"os3"}
   ],
+  "w":1,
   "m":1,
   "p":["컴퓨터구조","자료구조·알고리즘"],
   "g":{"k":"flow","n":[["평소 작업","Main task"],["인터럽트 발생","Interrupt"],["짧은 처리","Short handler"],["작업 복귀","Return"]],"loop":0,"cap":["인터럽트의 처리 순서","Handling an interrupt"]}},
@@ -720,6 +800,7 @@
     {"id":"sec1"},
     {"id":"sec2"}
   ],
+  "w":1,
   "p":["컴퓨터네트워크","자료구조·알고리즘"],
   "g":{"k":"flow","n":[["요청","Request"],["인증","Authenticate"],["권한 확인","Check permission"],["기록","Log"]],"loop":0,"cap":["자료 접근의 확인 순서","Access control steps"]}},
 "무선통신·RF":{
@@ -727,6 +808,7 @@
     {"id":"rf1"},
     {"id":"rf2"}
   ],
+  "w":1,
   "p":["디지털통신","신호및시스템"],
   "g":{"k":"plot","x":["임피던스 비 ZL/Z₀","Impedance ratio ZL/Z₀"],"y":["반사 전력","Reflected power"],"c":[{"p":[[0.0,83.1],[3.3,55.6],[5.8,40.8],[8.3,29.7],[11.2,20.2],[15.0,11.7],[18.3,6.8],[22.9,2.6],[26.2,1.0],[31.2,0.0],[37.1,0.3],[44.2,1.9],[56.2,6.1],[86.2,17.9],[100.0,22.7]],"s":1}],"cap":["정합에서 벗어난 만큼 늘어나는 반사","Reflection grows away from match"],"v":[[33.3,"정합","Match"]]}},
 "선형계획·OR":{
@@ -735,6 +817,7 @@
     {"id":"or2"},
     {"id":"or3"}
   ],
+  "w":1,
   "m":1,
   "p":["확률및통계"],
   "g":{"k":"plot","x":["제품 A","Product A"],"y":["제품 B","Product B"],"c":[{"p":[[0.0,86.0],[100.0,36.0]],"s":2,"t":["노광 시간 한계","Litho limit"],"at":[60,66]},{"p":[[20.0,99.0],[83.8,0.1]],"s":1,"t":["식각 시간 한계","Etch limit"],"at":[30,20]}],"cap":["두 제약이 만나는 최적점","Optimum where two limits meet"],"v":[[41.9,"최적","Optimum"]]}},
@@ -745,6 +828,7 @@
     {"id":"sqc3"},
     {"id":"sqc4"}
   ],
+  "w":1,
   "m":1,
   "p":["확률및통계"],
   "g":{"k":"spc","cap":["관리도에서 한계를 벗어난 점","A point beyond the control limit"]}},
@@ -755,6 +839,7 @@
     {"id":"prod3"},
     {"id":"prod4"}
   ],
+  "w":{"e":[[["재진입 흐름","Re-entrant flow"],["웨이퍼가 같은 장비를 여러 번 거치는 순서를 관리한다","Wafers revisit the same tools many times"]],[["배치 장비 묶기","Batching"],["퍼니스처럼 모아 처리하는 장비의 대기와 효율을 조절한다","Furnaces trade waiting against batch efficiency"]],[["긴급 로트","Hot lots"],["빨리 보낼 로트가 전체 흐름에 주는 영향을 따진다","Priority lots are weighed against overall flow"]]],"t":[[["사이클 타임 증가","Cycle time grows"],["가동률이 지나치게 높은 장비와 변동을 찾는다","Find overloaded tools and variability"]],[["대기 시간 제한 초과","Queue time violations"],["앞 공정 투입을 뒤 장비 상태에 맞춘다","Gate upstream starts by downstream readiness"]],[["장비 고장에 라인 정체","Downtime blocks the line"],["완충 재공과 대체 장비를 둔다","Keep buffers and backup tools"]]],"j":[[["제조 관리","Manufacturing management"],["로트 흐름과 장비 가동을 지휘한다","Directs lot flow and tool use"]],[["생산 시스템(MES)","MES engineer"],["공정 순서와 이력 시스템을 관리한다","Maintains routing and traceability systems"]]]},
   "m":["재공이 많다고 산출이 늘지 않는다. 병목이 이미 쉬지 않고 있다면 대기만 길어진다.","More WIP does not mean more output. If the bottleneck is already busy, only waiting grows."],
   "p":["선형계획·OR","확률및통계"],
   "g":{"k":"plot","x":["가동률","Utilization"],"y":["대기 시간","Waiting time"],"c":[{"p":[[0.0,0],[29.9,2.3],[41.7,3.9],[52.4,6.0],[59.1,7.9],[66.1,10.7],[71.3,13.6],[75.6,17.0],[80.3,22.4],[83.1,27.0],[86.2,34.4],[88.6,42.7],[90.6,52.7],[92.1,64.4],[94.5,94.3]],"s":1}],"cap":["가동률과 대기 시간","Utilization and waiting"],"v":[[75.0,"75%","75%"],[90.0,"90%","90%"]]}},
@@ -765,6 +850,7 @@
     {"id":"data3"},
     {"id":"data4"}
   ],
+  "w":1,
   "m":1,
   "p":["프로그래밍","확률및통계"],
   "g":{"k":"flow","n":[["이력 표","History table"],["로트 번호로 조인","Join by lot ID"],["장비별 수율 비교","Yield by tool"],["조건 맞춰 검증","Verify fairly"]],"loop":0,"cap":["의심 장비를 좁히는 순서","Narrowing down the suspect tool"]}},
@@ -775,6 +861,7 @@
     {"id":"doe3"},
     {"id":"doe4"}
   ],
+  "w":1,
   "m":1,
   "p":["확률및통계","통계적 품질관리"],
   "g":{"k":"plot","x":["온도","Temperature"],"y":["식각 속도","Etch rate"],"c":[{"p":[[5.0,20.8],[95.0,35.2]],"s":2,"t":["낮은 압력","Low pressure"],"at":[60,20]},{"p":[[5.0,30.9],[95.0,83.1]],"s":1,"t":["높은 압력","High pressure"],"at":[34,72]}],"cap":["평행하지 않은 두 선: 교호작용","Non-parallel lines: an interaction"]}},
@@ -784,6 +871,7 @@
     {"id":"sim2"},
     {"id":"sim3"}
   ],
+  "w":1,
   "m":1,
   "p":["생산관리","확률및통계"],
   "g":{"k":"plot","x":["가동률","Utilization"],"y":["대기 시간","Waiting time"],"c":[{"p":[[0.0,0],[20.8,5.2],[36.0,11.2],[43.6,15.4],[48.8,19.0],[57.8,27.3],[61.6,32.0],[66.1,38.9],[69.9,46.3],[73.7,55.9],[78.2,71.5],[83.0,97.6]],"s":2,"t":["변동 큼","High variability"],"at":[26,46]},{"p":[[0.0,0],[34.6,1.8],[55.9,4.4],[70.0,8.1],[75.6,10.8],[80.8,14.7],[84.0,18.4],[87.3,23.9],[89.7,30.3],[91.7,38.5],[94.5,59.9],[96.5,96.2]],"s":1,"t":["변동 작음","Low variability"],"at":[42,7]}],"cap":["변동성에 따른 대기","Waiting by variability"]}},
@@ -793,6 +881,7 @@
     {"id":"ml2"},
     {"id":"ml3"}
   ],
+  "w":1,
   "m":1,
   "p":["데이터베이스·데이터마이닝","확률및통계"],
   "g":{"k":"plot","x":["모델 복잡도","Model complexity"],"y":["오차","Error"],"c":[{"p":[[0.0,85.0],[8.3,64.4],[15.8,50.4],[20.8,43.0],[26.2,36.3],[35.8,27.2],[46.2,20.3],[51.2,17.8],[60.4,14.2],[77.9,9.9],[100.0,7.2]],"s":2,"t":["학습 데이터","Training data"],"at":[62,17]},{"p":[[0.0,92.0],[3.3,81.7],[7.9,69.9],[11.2,62.8],[16.2,54.3],[21.2,47.8],[26.7,42.7],[33.3,38.8],[38.8,37.2],[45.4,36.8],[51.7,37.8],[58.8,40.3],[66.7,44.5],[74.2,49.7],[83.8,57.9],[92.5,66.7],[100.0,75.2]],"s":1,"t":["새 데이터","New data"],"at":[60,62]}],"cap":["과적합이 시작되는 지점","Where overfitting begins"],"v":[[36.0,"알맞은 지점","Best point"]]}},
@@ -801,12 +890,14 @@
     {"id":"hum1"},
     {"id":"hum2"}
   ],
+  "w":1,
   "g":{"k":"flow","n":[["위험","Critical"],["경고","Warning"],["주의","Caution"],["정보","Info"]],"loop":0,"cap":["등급으로 나눈 알람","Alarms ranked by severity"]}},
 "공급망·재고관리":{
   "c":[
     {"id":"scm1"},
     {"id":"scm2"}
   ],
+  "w":1,
   "p":["생산관리","선형계획·OR"],
   "g":{"k":"plot","x":["시간","Time"],"y":["주문량","Orders"],"c":[{"p":[[0.0,50.0],[6.7,54.0],[11.7,56.1],[16.2,57.0],[20.4,56.8],[24.2,55.8],[29.2,53.5],[40.8,46.4],[44.6,44.6],[49.6,43.2],[53.3,43.0],[57.5,43.7],[61.3,45.1],[77.1,54.3],[83.3,56.6],[88.3,57.0],[91.7,56.5],[100.0,52.9]],"s":2,"t":["소비자","Consumer"],"at":[54,55]},{"p":[[0.0,21.8],[4.6,33.1],[13.3,60.6],[18.3,74.5],[20.8,79.8],[23.3,83.6],[25.4,85.4],[27.9,86.0],[30.0,85.1],[32.1,82.9],[36.7,74.3],[41.7,60.3],[51.2,30.5],[55.8,20.0],[58.3,16.3],[60.4,14.5],[62.9,14.0],[64.6,14.7],[66.7,16.7],[68.8,19.8],[72.1,26.9],[85.8,68.6],[90.4,79.4],[92.9,83.3],[95.0,85.3],[97.5,86.0],[100.0,84.9]],"s":1,"t":["부품 공급사","Component supplier"],"at":[36,93]}],"cap":["위로 갈수록 커지는 주문의 출렁임","Order swings growing upstream"]}}
 }
