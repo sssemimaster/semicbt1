@@ -297,7 +297,7 @@ const KEY='semicarve-forest-v1';
 const zero=()=>Object.fromEntries(Object.keys(ITEM).map(k=>[k,0]));
 const fresh=()=>({v:1,coin:30,xp:0,lv:1,inv:zero(),tot:zero(),b:{},wh:{lv:1,up:0},br:{lv:0,up:0},ord:[],oid:1,del:0,delw:0,delo:0,delm:0,delk:0,ln:{},epd:0,delf:0,imh:0,adj:0,cpe:0,delmt:0,cln:0,rep:0,delg:0,cut:0,mld:0,srt:0,delx:0,aln:0,pet:0,stamp:0,sp:null,sec:{},qd:[],last:Date.now(),set:{talk:1,mus:1,sfx:1,sky:0},seen:0,lab:{done:{},job:null,lay:{},daily:null},life:{bag:{},dex:{},fr:{},deco:{own:{},put:[]}}});
 let G=fresh();
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){const f=fresh();G=Object.assign(fresh(),s);for(const k of['inv','tot','set','br'])G[k]=Object.assign(f[k],s[k]);
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1){const f=fresh();G=Object.assign(fresh(),s);for(const k of['inv','tot','set','br','life'])G[k]=Object.assign(f[k],s[k]);
   // 1장만 있던 때의 저장은 할 일을 번호로 세었음
   if(!s.qd)G.qd=['quarry1','q6','pet','refinery1','p3','del1','tower1','g1','workshop1','w10','delw','quarry3','wh2','refinery3','del15','tower4','w200','workshop4','del60','quarry7','refinery7','tower7','w3000','workshop7','lv20'].slice(0,s.quest||0);delete G.quest;}}catch(e){}
 for(const k of ORDER)G.b[k]=Object.assign({lv:0,up:0,q:0,t:0,out:0,auto:0,haul:0,boost:0},k==='furnace'?{mode:'od'}:k==='etch'?{mode:'ed'}:k==='depo'?{mode:'dc'}:k==='bond'?{mode:'wb'}:k==='saw'?{al:0,cn:0}:k==='mold'?{al:0,ok:0}:k==='final'?{al:0,sq:0,sd:0}:k==='scan'||k==='imp'||k==='plate'?{al:0}:k==='probe'?{al:0,jn:0}:k==='repair'?{al:0,pz:0,done:0,pick:[]}:{},G.b[k]);

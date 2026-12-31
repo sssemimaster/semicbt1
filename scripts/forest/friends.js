@@ -191,7 +191,7 @@ function photo(){
     g.fillText(T('숲속의 반도체공장'),o.width/2,cv.height+pad*2.6);g.font=Math.round(fs*.7)+'px GB';g.fillStyle='#a8705a';
     g.fillText(`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} · Lv ${G.lv} · ${T('도감 {0}',WOODS.dexN())}`,o.width/2,cv.height+pad*4.4);
     const url=o.toDataURL('image/png');sfx('secret');
-    $('shot').innerHTML=`<img src="${url}" alt=""><p class="o">${T('길게 눌러 저장')}</p><div class="btns"><a class="b" href="${url}" download="forest-fab.png">${T('내려받기')}</a><button class="b grey" data-x="1">${T('닫기')}</button></div>`;
+    $('shot').innerHTML=`<img src="${url}" alt=""><p class="o">${T('길게 눌러 저장')}</p><div class="btns">${ON_SITE?`<a class="b" href="${url}" download="forest-fab.png">${T('내려받기')}</a>`:''}<button class="b grey" data-x="1">${T('닫기')}</button></div>`;
     $('shot').classList.add('on');
   },260);
 }
