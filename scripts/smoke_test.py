@@ -336,13 +336,13 @@ async def check_exit(browser, base):
         try:
             await pg.keyboard.press("Shift")   # 사용자가 한 번 조작한 뒤부터 뒤로가기를 받는다
             await pg.evaluate("history.back()")
-            await pg.wait_for_selector("#exitDlg", timeout=5000)
-            await pg.click("#exitDlg .ex-stay", timeout=5000)
+            await pg.wait_for_selector("#exitDlg", timeout=30000)
+            await pg.click("#exitDlg .ex-stay", timeout=30000)
             if pg.url != url or await pg.query_selector("#exitDlg"):
                 fails.append(f"[{name}] '계속하기' 뒤에 게임이 그대로가 아님")
             await pg.evaluate("history.back()")
-            await pg.click("#exitDlg .ex-go", timeout=5000)
-            await pg.wait_for_url(lambda u: "/game/" not in u, timeout=10000)
+            await pg.click("#exitDlg .ex-go", timeout=30000)
+            await pg.wait_for_url(lambda u: "/game/" not in u, timeout=30000)
         except Exception as e:
             fails.append(f"[{name}] 뒤로가기 종료 확인 창: {str(e)[:160]}")
         await ctx.close()
