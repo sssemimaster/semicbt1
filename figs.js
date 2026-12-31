@@ -6177,22 +6177,21 @@
 
     function fitDiagramLabels(root) {
       if (!root || !root.querySelectorAll) return;
+      // 먼저 길이를 모두 재고, 그다음에 한꺼번에 고친다. 재고 고치기를 번갈아 하면 글자마다 배치를 다시 계산해 글을 열 때 멈칫한다
+      const todo = [];
       root.querySelectorAll('svg text').forEach(el => {
         if (el.dataset.fitDone) return;
-        el.dataset.fitDone = '1';
         const inlineSize = (el.getAttribute('style') || '').match(/font-size:\s*([\d.]+)px/);
         const base = parseFloat(el.getAttribute('font-size')) || (inlineSize ? parseFloat(inlineSize[1]) : 0) || (el.classList.contains('dg-xs') ? 9.5 : el.classList.contains('dg-lb') ? 10.5 : 11.5);
+        const max = el.classList.contains('dg-xs') ? 108 : el.classList.contains('dg-lb') ? 132 : 158;
+        try { todo.push([el, base, max, el.getComputedTextLength()]); } catch (e) {}
+      });
+      todo.forEach(([el, base, max, len]) => {
+        el.dataset.fitDone = '1';
+        if (len <= max) return;
         let size = base;
-        try {
-          const max = el.classList.contains('dg-xs') ? 108 : el.classList.contains('dg-lb') ? 132 : 158;
-          while (size > 7.2 && el.getComputedTextLength() > max) {
-            size -= 0.5;
-            el.style.fontSize = size + 'px';
-          }
-          if (el.getComputedTextLength() > max) {
-            el.setAttribute('textLength', String(max));
-            el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-          }
-        } catch (e) {}
+        while (size > 7.2 && len * size / base > max) size -= 0.5;   // 글자 길이는 글자 크기에 비례한다
+        el.style.fontSize = size + 'px';
+        if (len * size / base > max) { el.setAttribute('textLength', String(max)); el.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
       });
     }

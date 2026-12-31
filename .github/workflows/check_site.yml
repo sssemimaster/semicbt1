@@ -18,6 +18,8 @@ jobs:
     - uses: actions/setup-node@v4
       with:
         node-version: '20'
+    - name: File versions
+      run: python3 scripts/stamp_versions.py --check
     - name: Undefined names
       run: |
         npm install --no-save --no-audit --no-fund eslint@8.57.1

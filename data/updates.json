@@ -2,6 +2,8 @@
   {
     "date": "2026-12-31",
     "ko": [
+      "사이트 전체 속도 개선: 가이드 화면 스크롤 끊김 해소, 재방문 시 첫 화면 표시 단축, 화면 밖 애니메이션 정지",
+      "전공 로드맵 어두운 화면에서 과목 칸 뒤로 선이 비치던 문제, PC에서 스크롤할 때 수식이 떨리던 문제 수정",
       "직무 체험에 ‘공정·설비 직무’ 추가: 식각 레시피 개발, 노광 조건 잡기, 장비 파형 진단 (과제 19개, 무작위 실전 포함)",
       "직무 체험 12종에 면접 정리 추가, 전체 기록으로 강점과 보완점을 보여 주는 직무 역량 리포트 추가",
       "직무 체험 목록 새 단장, 타이밍 ECO 작업대에 무작위 실전 추가",
@@ -21,6 +23,8 @@
       "‘Dust of Mind’ 마지막 보스 연출·음향 강화 (등장, 전투, 화면 끄기, 마무리 장면)"
     ],
     "en": [
+      "Faster site: smoother scrolling in the guide, quicker start on repeat visits, off-screen animations paused",
+      "Major roadmap: fixed lines showing through course boxes in dark mode and formulas shaking while scrolling on PC",
       "Job practice: new Process & equipment role with etch recipe development, exposure setup and equipment trace diagnosis (19 tasks, random mode included)",
       "Job practice: interview notes for all 12 practices and a skills report built from your records",
       "Job practice: redesigned lists, random mode in the timing ECO bench",

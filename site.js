@@ -4,13 +4,23 @@
 
     // 수식 렌더링
     let mathTimer = 0;
+    // 수식 스크립트(KaTeX, 약 280KB)는 처음 필요할 때 받는다. 홈을 띄운 뒤 한가할 때도 미리 받아 둔다
+    let mathP = null;
+    function mathLoad() {
+      if (!mathP) {
+        const add = (f) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + 'vendor/katex/' + f; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(f)); }; document.head.appendChild(s); });
+        mathP = add('katex.min.js').then(() => add('auto-render.min.js')); mathP.catch(() => { mathP = null; });
+      }
+      return mathP;
+    }
     function applyMathRendering() {
       clearTimeout(mathTimer);
       mathTimer = setTimeout(() => {
-        if (typeof renderMathInElement !== 'function') return;
+        const need = [...document.querySelectorAll('[id^="view-"]:not(.hidden)')].filter(el => el.textContent.indexOf('$') !== -1);
+        if (need.length && typeof renderMathInElement !== 'function') { mathLoad().then(applyMathRendering, () => {}); return; }
         const opt = { delimiters: [ {left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false} ], throwOnError: false };
         // 숨겨진 화면은 건너뛰고, '$'가 없는 화면은 훑지도 않는다.
-        document.querySelectorAll('[id^="view-"]:not(.hidden)').forEach(el => { if (el.textContent.indexOf('$') !== -1) renderMathInElement(el, opt); });
+        need.forEach(el => renderMathInElement(el, opt));
         fxLink();
       }, 50);
     }
@@ -80,7 +90,7 @@
     const APP_BASE = ROOT;
     // 📲 앱처럼 설치(PWA): 서비스 워커로 한 번 열어 본 화면과 문제 데이터를 저장해 두어 오프라인에서도 열린다.
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register(ROOT + 'sw.js').catch(() => {}); });
+      window.addEventListener('load', () => { setTimeout(() => navigator.serviceWorker.register(ROOT + 'sw.js').catch(() => {}), 2500); });   // 첫 화면을 띄우는 동안에는 저장 작업을 시작하지 않는다
     }
     let installEvt = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; ['pwaInstall', 'mnPwa'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.remove('hidden'); }); });
@@ -502,7 +512,7 @@
     // 푸터: 약관 링크와 사업자 정보 (전자상거래법상 사이트에 표시해야 하는 항목). 값은 biz-info.js 한 곳에서 고친다
     function bizFooterInit() {
       [['termsFooterLink', 'terms.html'], ['refundFooterLink', 'refund.html']].forEach(([id, f]) => { const a = document.getElementById(id); if (a) a.href = ROOT + f; });
-      const sc = document.createElement('script'); sc.src = ROOT + 'biz-info.js?v=7';
+      const sc = document.createElement('script'); sc.src = ROOT + 'biz-info.js?v=6240242858';
       sc.onload = () => {
         const B = window.LANG === 'en' && window.BIZ ? Object.assign({}, window.BIZ, window.BIZ.en) : window.BIZ, box = document.getElementById('bizInfo'); if (!B || !box) return;
         const it = (k, v) => v ? `<span class="inline-block mr-3"><span>${k}</span> <span data-noi18n>${escH(v)}</span></span>` : '';
@@ -513,15 +523,27 @@
       document.head.appendChild(sc);
     }
 
+    // 계속 도는 움직임은 화면에 보일 때만 돌린다. 안 보이는 그림이 뒤에서 계속 그려지면 스크롤이 끊긴다
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('ani-off', !e.isIntersecting)), { rootMargin: '120px 0px' }), seen = new WeakSet();
+      document.addEventListener('animationstart', (ev) => {
+        const t = ev.target, box = t.closest && (t.closest('svg, .gd-dies') || t); if (!box || seen.has(box)) return;
+        const n = (getComputedStyle(t, ev.pseudoElement || null).animationIterationCount || '');
+        if (!n.includes('infinite')) return;
+        seen.add(box); io.observe(box);
+      });
+    }
+
     async function initApp() {
       try {
         const hubLink = document.getElementById('theoryHubLink'); if (hubLink) hubLink.href = ROOT + 'theory/';
         bizFooterInit();
-        // 지연된 스크립트(marked 등)가 모두 준비된 뒤에 시작한다.
-        if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
         // 파일이 바뀌었는지만 확인하고(바뀌지 않았으면 내려받지 않음), 바뀌었으면 새로 받는다.
         const getJson = (name) => fetch(`${ROOT}data/${name}`, { cache: 'no-cache' }).catch(() => null);
-        const [qRes, iRes, tRes, pRes] = await Promise.all([getJson('questions.json'), getJson('interviews.json'), getJson('theories.json'), getJson('theory_pages.json')]);
+        const data = Promise.all([getJson('questions.json'), getJson('interviews.json'), getJson('theories.json'), getJson('theory_pages.json')]);   // 받기는 먼저 시작해 두고
+        // 지연된 스크립트(marked 등)가 모두 준비된 뒤에 화면을 그린다.
+        if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
+        const [qRes, iRes, tRes, pRes] = await data;
         try { if (pRes && pRes.ok) theoryPages = await pRes.json() || {}; } catch (e) {}
         // 영어 모드: data/en/ 의 번역을 원본 위에 덮어쓴다(없거나 낡은 항목은 한국어 원본 그대로)
         const enJ = (name) => window.LANG === 'en' ? getJson('en/' + name).then(r => (r && r.ok) ? r.json() : null).catch(() => null) : Promise.resolve(null);
@@ -541,6 +563,7 @@
         try { history.scrollRestoration = 'manual'; } catch (e) {}
         navLog = [{ v: currentViewId, l: { ...learnState } }]; navIdx = 0; history.replaceState({ i: 0 }, '');
         if (!boot && !window.BOOT_HUB) handleDeepLink();
+        idle(() => mathLoad().catch(() => {}), 4000);
       } catch (e) {}
     }
 
@@ -925,15 +948,18 @@
       csSheetSync();
       if (viewId !== 'view-learning' || learnState.level !== 'detail') delete learnState.fx;
       fxSync();
-      updateReturnBtn(); applyMathRendering(); mBarSync();
+      updateReturnBtn(); applyMathRendering(); mBarSync(true);
     }
     // 폰: 하위 화면의 뒤로 버튼·제목을 상단 바에 둔다. 뒤로 버튼은 그 화면의 .back-link 를 대신 눌러 준다.
     function mBack() { const l = document.querySelector('#' + currentViewId + ' > .back-link'); if (l) l.click(); }
-    function mBarSync() {
+    let mBarQ = 0, mBarOn = null;
+    // 화면을 바꾼 직후에는 배치가 끝나기 전에 재지 않도록 다음 프레임으로 미룬다. 스크롤 중에는 제목이 나타나거나 사라지는 순간에만 다시 정한다
+    function mBarSync(now) { if (now === true) mBarOn = null; if (!mBarQ) mBarQ = requestAnimationFrame(() => { mBarQ = 0; const on = window.scrollY > 64; if (on !== mBarOn) { mBarOn = on; mBarDraw(on); } }); }
+    function mBarDraw(on) {
       const v = currentViewId, el = document.getElementById(v), t = document.getElementById('mTitle'); if (!el || !t) return;
       const sub = !!el.querySelector(':scope > .back-link') && v !== 'view-lab' && !(v === 'view-learning' && learnState.level === 'home');
       const fixed = { 'view-quiz': '문제 풀이', 'view-interview': '면접 연습', 'view-exam': '모의고사' }[v];
-      const titled = sub && (!!fixed || window.scrollY > 64);
+      const titled = sub && (!!fixed || on);
       document.body.classList.toggle('m-sub', sub); document.body.classList.toggle('m-titled', titled);
       if (!titled) return;
       let txt = fixed;
@@ -1337,7 +1363,7 @@
     // ===== 글 속 그림 불러오기 =====
     // 그림 코드는 글자로만 3 MB 가까이 되어 따로 둔다. figs.js(공통 도우미·기초 이론), figs-adv.js(장비·직무 글과 집중 연습)를 글을 열 때 받는다.
     // 두 파일은 이 파일의 escH·T·glFind 같은 도우미를 그대로 쓰므로 항상 site.js 다음에 불러와야 한다.
-    const FIG_V = 1;   // figs.js·figs-adv.js 를 고치면 올린다
+    const FIG_V = 4042168868;   // figs.js·figs-adv.js 를 고치면 올린다
     const figFile = {};
     const figGet = (f) => figFile[f] || (figFile[f] = new Promise((ok, no) => {
       const s = document.createElement('script'); s.src = ROOT + f + '?v=' + FIG_V; s.async = false; s.onload = ok; s.onerror = () => { delete figFile[f]; s.remove(); no(new Error(f)); }; document.head.appendChild(s);
@@ -1360,16 +1386,18 @@
         fig.innerHTML = `<div class="dg-head"><span class="dg-tag">${escH(typeof T === 'function' ? T('눌러 보는 그림') : '눌러 보는 그림')}</span><span class="dg-title">${escH(typeof T === 'function' ? T(D.title) : D.title)}</span></div>
           <div class="dg-tabs" role="group" aria-label="${escH(typeof T === 'function' ? T('상태 선택') : '상태 선택')}">${D.states.map(s => `<button type="button" class="dg-btn" data-dg-state="${s.id}">${escH(typeof T === 'function' ? T(s.label) : s.label)}</button>`).join('')}</div>
           <button type="button" class="dg-big" aria-pressed="false" onclick="dgBig(this)">크게 보기</button><div class="dg-svg"></div>${D.states.length > 1 ? `<div class="dg-dots" aria-hidden="true">${D.states.map(() => '<i></i>').join('')}</div><p class="dg-hint">← 밀어서 넘겨 보세요 →</p>` : ''}<p class="dg-desc" aria-live="polite"></p>${cap ? `<figcaption>${escH(cap)}</figcaption>` : ''}`;
-        dgRender(fig, D.states[0].id);
+        dgRender(fig, D.states[0].id, true);
       });
     }
     // 폰: 그림을 넓혀 옆으로 밀어 가며 본다 (작은 글자가 읽히게)
     function dgBig(b) { const v = b.nextElementSibling, on = v.classList.toggle('big'); b.setAttribute('aria-pressed', on); b.textContent = on ? '원래 크기' : '크게 보기'; if (on) v.scrollLeft = (v.scrollWidth - v.clientWidth) / 2; }
-    function dgRender(fig, sid) {
+    // 화면에서 먼 그림은 가까워질 때 글자 길이를 맞춘다
+    const dgFitIo = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { dgFitIo.unobserve(e.target); fitDiagramLabels(e.target); } }), { rootMargin: '900px 0px' }) : null;
+    function dgRender(fig, sid, first) {
       const D = DIAGRAMS[fig.dataset.dg]; if (!D) return;
       const s = D.states.find(x => x.id === sid) || D.states[0];
       fig.querySelector('.dg-svg').innerHTML = D.svg(s);
-      fitDiagramLabels(fig.querySelector('.dg-svg'));
+      if (first && dgFitIo) dgFitIo.observe(fig.querySelector('.dg-svg')); else fitDiagramLabels(fig.querySelector('.dg-svg'));
       fig.querySelector('.dg-desc').textContent = typeof T === 'function' ? T(s.desc) : s.desc;
       const di = D.states.indexOf(s); fig.querySelectorAll('.dg-dots i').forEach((d, k) => d.classList.toggle('on', k === di));
       fig.querySelectorAll('[data-dg-state]').forEach(b => { const on = b.dataset.dgState === s.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -3376,8 +3404,10 @@
       if (!stacked) hi = hc = Math.max(hi, hc);
       info.style.minHeight = stacked ? '' : hi + 'px'; cv.style.minHeight = hc + 'px';
     }
+    let fjLast = '';
     function fjLockH() {
       const info = document.querySelector('.fj-info'), cv = document.querySelector('.fj-canvas'); if (!info || !cv || !info.offsetWidth) return;
+      const key = innerWidth + '|' + allTheories.length; if (key === fjLast && info.style.minHeight + cv.style.minHeight) return; fjLast = key;   // 같은 폭에서는 다시 재지 않는다
       info.style.minHeight = ''; cv.style.minHeight = '';
       const hide = (el, w) => { el.removeAttribute('aria-live'); el.setAttribute('aria-hidden', 'true'); el.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0;height:auto;width:${w}px`; return el; };
       const pi = hide(info.cloneNode(true), info.offsetWidth), pc = hide(cv.cloneNode(true), cv.offsetWidth);
@@ -3468,7 +3498,7 @@
     function rmLoad() {
       if (window.RM) return Promise.resolve();
       if (rmLoading) return rmLoading;
-      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=13'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
+      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=2901221076'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
       return rmLoading;
     }
     function rmCtx() {
@@ -3494,9 +3524,10 @@
     // ===== ∑ 수식 암기창: 화면을 처음 열 때만 formula.js 를 불러온다. 지금 위치는 learnState.fm 에 담아 방문 기록에 쌓는다 =====
     let fmLoading = null;
     function fmLoad() {
+      mathLoad().catch(() => {});
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=13'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=6613070428'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
@@ -3607,7 +3638,7 @@
       if (key === fxShown) return; fxShown = key;
       if (!fx) { if (window.FM) window.FM.overDrop(); if (fxFrom && fxFrom.isConnected) fxFrom.focus({ preventScroll: true }); fxFrom = null; return; }
       const src = fx.t == null ? null : (fxBody() || document).querySelectorAll('.th-fms')[fx.t], t = fxTheory();
-      const math = (el) => { if (typeof renderMathInElement === 'function' && el.textContent.includes('$')) renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); };
+      const math = (el) => { if (typeof renderMathInElement !== 'function') { if (el.textContent.includes('$')) mathLoad().then(() => el.isConnected && math(el), () => {}); return; } if ( el.textContent.includes('$')) renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); };
       fmLoad().then(() => window.FM.over({
         ids: fx.ids, i: fx.i, note: src ? src.innerHTML : '', title: src ? src.previousElementSibling.textContent.trim() : '', sub: t.title || '', math, close: fxClose, live: () => fxShown === key,
         practice: (id) => navTo('view-formula', { fx: undefined, fm: { p: 'card', id } }),
@@ -3651,7 +3682,7 @@
     function bdLoad() {
       if (window.BD) return Promise.resolve();
       if (bdLoading) return bdLoading;
-      bdLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'board.js?v=3'; sc.onload = ok; sc.onerror = () => no(new Error('board.js')); document.head.appendChild(sc); }).catch((e) => { bdLoading = null; throw e; });
+      bdLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'board.js?v=4516948628'; sc.onload = ok; sc.onerror = () => no(new Error('board.js')); document.head.appendChild(sc); }).catch((e) => { bdLoading = null; throw e; });
       return bdLoading;
     }
     // 목록은 로그인 없이도 읽는다. 로그인돼 있으면 '내 글·내 공감'까지 받아 온다
@@ -3672,7 +3703,7 @@
     function enterRoadmap() {
       const root = document.getElementById('rmRoot');
       if (!window.RM) root.innerHTML = '<div class="jx-load">' + escH(T('로드맵을 불러오는 중…')) + '</div>';
-      rmLoad().then(() => { if (currentViewId === 'view-roadmap') { window.RM.show(root, rmCtx()); rmSync(); } })
+      Promise.all([rmLoad(), mathLoad().catch(() => {})]).then(() => { if (currentViewId === 'view-roadmap') { window.RM.show(root, rmCtx()); rmSync(); } })
         .catch(() => { root.innerHTML = '<div class="jx-load">' + escH(T('로드맵을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.')) + '</div>'; });
     }
     // 과목 상세는 아래에서 올라오는 창. 방문 기록에 한 칸 쌓아서 뒤로가기로 닫히고, 이론·체험을 보고 돌아오면 다시 열린다.
@@ -3717,7 +3748,7 @@
     function jxLoad() {
       if (window.JX) return Promise.resolve();
       if (jxLoading) return jxLoading;
-      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=7'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
+      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=7036766707'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
       return jxLoading;
     }
     // 유료 체험 코드는 공개 파일이 아니라 서버(권한 확인 후)에서 받아 실행한다
@@ -4320,7 +4351,8 @@ ${skyHTML}
         bar.style.transform = `scaleX(${mx > 0 ? Math.min(1, Math.max(0, st / mx)) : 0})`;
         const top0 = sc ? sc.getBoundingClientRect().top : 0; let cur = 0;
         chs.forEach((c, i) => { if (c.getBoundingClientRect().top - top0 < vh * .5) cur = i; });
-        dots.forEach((d, i) => d.classList.toggle('cur', i === cur)); root.style.setProperty('--py', Math.round(st * .12));
+        if (cur !== ctx.cur) { ctx.cur = cur; dots.forEach((d, i) => d.classList.toggle('cur', i === cur)); }
+        if (dg && st < vh * 1.3) dg.style.transform = `translateY(${-Math.round(st * .12)}px) rotate(-8deg)`;   // 전체에 변수를 걸면 스크롤마다 모든 요소의 모양을 다시 계산한다
       };
       ctx.h = () => { if (!ctx.raf) ctx.raf = requestAnimationFrame(upd); };
       (sc || window).addEventListener('scroll', ctx.h, { passive: true }); upd();
