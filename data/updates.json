@@ -1,8 +1,16 @@
 [
   {
+    "date": "2026-12-31",
+    "ko": [
+      "‘Dust of Mind’ 보스별 배경음악 추가 (보스 단계에 따라 악기가 더해짐)"
+    ],
+    "en": [
+      "Dust of Mind: music added for each boss (more instruments join as the fight goes on)"
+    ]
+  },
+  {
     "date": "2026-12-30",
     "ko": [
-      "‘Dust of Mind’ 배경음악과 효과음 전면 교체 (실제 악기 녹음으로 연주한 곡, 보스별 음악, 녹음 효과음)",
       "‘Dust of Mind’ 배선실 처치 장면 단축, 검사실 처치 장면 화면 수정",
       "직무 지도에서 고른 회사 유형의 건물이 또렷하게 켜지도록 개편",
       "직무 지도 내용 보강: 회사 유형 7가지 설명·비교표, 직무 44개의 근무 형태·실무 장면·비슷한 직무와의 차이·준비 방법",
@@ -20,7 +28,6 @@
       "‘숲속의 반도체공장’ 동물 친구들이 서로 응원을 주고받는 대화 추가 (설정에서 끄기 가능)"
     ],
     "en": [
-      "Dust of Mind: all-new music and sound effects (scored with recorded instruments, a theme for each boss, recorded effects)",
       "Dust of Mind: shorter wiring-room finish, test-room finish now framed on the boss",
       "Career map: buildings of the chosen company type now light up clearly",
       "Career map content expanded: 7 company types with a comparison table, and working hours, real situations, differences from similar roles and preparation for 44 roles",
