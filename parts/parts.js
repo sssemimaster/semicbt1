@@ -9,15 +9,25 @@
 const FREE = 'etch';
 const STUB = [
   { id: 'etch', n: 'CCP 식각 챔버', cat: '장비', parts: 21, sub: 2, ids: ['etch', 'esc', 'shower'], one: '위아래 두 전극 사이에 플라즈마를 만들어 막을 깎는 챔버' },
-  { id: 'turbo', n: '터보펌프', cat: '장비', parts: 8, sub: 0, ids: ['turbo'], one: '회전 날개로 기체 분자를 쳐 내 고진공을 만드는 펌프' },
+  { id: 'icp', n: 'ICP 식각 챔버', cat: '장비', parts: 8, sub: 0, ids: ['icp'], one: '코일의 자기장으로 짙은 플라즈마를 만들어 깎는 챔버' },
   { id: 'pecvd', n: 'PECVD 챔버', cat: '장비', parts: 8, sub: 0, ids: ['pecvd'], one: '플라즈마로 가스를 분해해 낮은 온도에서 막을 쌓는 챔버' },
   { id: 'pvd', n: '스퍼터링(PVD) 챔버', cat: '장비', parts: 8, sub: 0, ids: ['pvd'], one: '이온으로 금속 판을 때려 튀어나온 원자를 쌓는 챔버' },
-  { id: 'cmp', n: 'CMP 장비', cat: '장비', parts: 8, sub: 0, ids: ['cmp'], one: '슬러리와 패드로 웨이퍼 표면을 평평하게 가는 장비' },
+  { id: 'ion', n: '이온 주입기', cat: '장비', parts: 9, sub: 0, ids: ['ion'], one: '불순물 이온을 골라 가속해 웨이퍼 속에 박아 넣는 장비' },
+  { id: 'euv', n: 'EUV 노광기', cat: '장비', parts: 8, sub: 0, ids: ['euv'], one: '13.5 nm 빛을 거울로만 모아 회로 무늬를 찍는 장비' },
   { id: 'furn', n: '수직 확산로', cat: '장비', parts: 8, sub: 0, ids: ['furn'], one: '웨이퍼 100장 안팎을 세워 쌓아 한꺼번에 가열하는 장비' },
+  { id: 'cmp', n: 'CMP 장비', cat: '장비', parts: 8, sub: 0, ids: ['cmp'], one: '슬러리와 패드로 웨이퍼 표면을 평평하게 가는 장비' },
+  { id: 'sem', n: 'CD-SEM', cat: '장비', parts: 9, sub: 0, ids: ['sem'], one: '가는 전자빔으로 선폭을 재는 계측 장비' },
+  { id: 'turbo', n: '터보펌프', cat: '부품', parts: 8, sub: 0, ids: ['turbo'], one: '회전 날개로 기체 분자를 쳐 내 고진공을 만드는 펌프' },
+  { id: 'mfc', n: 'MFC', cat: '부품', parts: 8, sub: 0, ids: ['mfc'], one: '가스의 질량 유량을 재고 밸브로 맞추는 부품' },
+  { id: 'probe', n: '프로브 카드', cat: '부품', parts: 8, sub: 0, ids: ['probe'], one: '바늘 수천 개로 웨이퍼 위 칩과 검사 장비를 잇는 부품' },
+  { id: 'finfet', n: 'FinFET', cat: '소자', parts: 8, sub: 0, ids: ['finfet'], one: '얇게 세운 실리콘 벽을 게이트가 세 면에서 감싸는 트랜지스터' },
   { id: 'gaa', n: 'GAA 나노시트 트랜지스터', cat: '소자', parts: 9, sub: 0, ids: ['gaa'], one: '게이트가 얇은 채널 판의 네 면을 모두 감싸는 트랜지스터' },
+  { id: 'dram', n: 'DRAM 셀', cat: '소자', parts: 9, sub: 0, ids: ['dram'], one: '트랜지스터 하나와 축전기 하나로 1비트를 담는 메모리' },
   { id: 'nand', n: '3D NAND', cat: '소자', parts: 14, sub: 1, ids: ['nand', 'hole'], one: '워드라인을 수직으로 쌓고 구멍을 뚫어 셀을 만든 메모리' },
+  { id: 'cis', n: '이미지 센서', cat: '소자', parts: 8, sub: 0, ids: ['cis'], one: '빛을 전자로 바꿔 화소마다 세는 반도체' },
+  { id: 'sic', n: 'SiC 전력 MOSFET', cat: '소자', parts: 10, sub: 0, ids: ['sic'], one: '큰 전압과 전류를 적은 손실로 여닫는 스위치' },
   { id: 'pkg', n: 'HBM 2.5D 패키지', cat: '패키지', parts: 13, sub: 1, ids: ['pkg', 'stack'], one: '로직 칩과 HBM을 인터포저 위에 나란히 놓은 패키지' },
-  { id: 'foup', n: 'FOUP', cat: '운반', parts: 9, sub: 0, ids: ['foup'], one: '300 mm 웨이퍼 25장을 담아 장비 사이로 나르는 밀폐 용기' },
+  { id: 'foup', n: 'FOUP', cat: '운반', parts: 9, sub: 0, ids: ['foup'], one: '300 mm 웨이퍼 25장을 담아 장비 사이로 나르는 밀폐 용기' }
 ];
 const OBJ = {}, MODEL = {}, FLOW = {}, F = {};
 // 그리기 도구: 재질, 모서리를 다듬은 도형, 겹쳐 쌓는 부드러운 그림자
@@ -353,7 +363,7 @@ function build1() { // 보는 화면은 처음 열 때 한 번만 만든다
 window.PARTS = {
   list: STUB, add,
   mount(el, a) { api = a; if (home !== el) { home = el; el.classList.add('bh'); el.onclick = homeClick; } shelf(); },
-  show(id, p) { if (!room) build1(); room.hidden = false; document.body.classList.add('bh-on'); if (cur && cur.o.id === id && !lockS && isOpen(stubOf(id))) { if (p && p !== sel && cur.parts[p]) pick(p); } else enter(id, p); run(); if (!room.contains(document.activeElement)) room.focus({ preventScroll: true }); },
+  show(id, p) { if (!room) build1(); room.hidden = false; document.body.classList.add('bh-on'); if (cur && cur.o.id === id && !lockS && isOpen(stubOf(id))) { if (p && p !== sel && cur.parts[p]) { tab = 's'; pick(p); } } else enter(id, p); run(); if (!room.contains(document.activeElement)) room.focus({ preventScroll: true }); },
   hide() { if (room && !room.hidden) { drop(); want = null; lockS = null; room.hidden = true; } document.body.classList.remove('bh-on'); },
   refresh() { shelf(); if (!room || room.hidden || !want) return; const ok = isOpen(stubOf(want[0])); if (lockS ? ok : !ok) enter(...want); else if (lockS) lockCard(); },
 };
