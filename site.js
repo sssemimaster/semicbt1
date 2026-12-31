@@ -579,7 +579,7 @@
         + row('장비 체험', labs.length, '개', '공정 장비를 직접 조작', names(labs))
         + row('직무 체험', jxs.length, '개', '현장에서 하는 판단 연습', names(jxs))
         + row('면접 질문·답안', allInterviewData.filter((q) => q.category === '직무 실무' || q.category === '인성·경험').length, '문항', '직무 실무 · 인성·경험', '<ul><li>질문·모범 답안·꼬리 질문·핵심어 점검</li></ul>')
-        + `<li class="ps-row"><span><b>전공 로드맵 해설</b>${full ? '<small>개념별 반도체에서의 쓰임·헷갈리기 쉬운 점</small>' : ''}</span></li>`
+        + `<li class="ps-row"><span><b>전공 로드맵 해설</b>${full ? '<small>전 전공 핵심 개념과 개념 카드</small>' : ''}</span></li>`
         + `<li class="ps-row"><span><b>수식 암기</b>${full ? '<small>전체 수식 카드·연습과 이론 글 속 수식 창</small>' : ''}</span></li>`
         + `</ul>${full ? '<p class="ps-f">기간 중 새로 올라오는 유료 콘텐츠도 포함돼요. 기초 이론·문제·전공 면접·단어장은 이용권 없이 무료예요.</p>' : ''}</div>`;
     }
@@ -3487,6 +3487,7 @@
         paid: () => (acct.user && PRM.loaded && PRM.unlocked.has('track') ? 'on' : (acct.user && !PRM.loaded) || (!acct.user && hintGet()) ? 'wait' : 'off'),
         premium: () => apiJson('/content/track').then((r) => { if (r.status !== 200 || !r.body.body) throw new Error('track ' + r.status); return JSON.parse(r.body.body); }),
         buy: () => payOpen(), login: () => openAcct(), signed: () => !!acct.user,
+        lockIcon: () => ico('lock'), prices: () => PAY.passes.map((p) => ({ days: p.days, amount: won(p.amount) })),
         open: rmOpenSheet, close: rmCloseSheet, openTheory, openLab: labOpen, openJx: jxOpen, practice: rmPractice
       };
     }
@@ -3495,7 +3496,7 @@
     function fmLoad() {
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=12'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=13'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
@@ -3525,7 +3526,7 @@
     function fmCtx() {
       return {
         esc: escH, base: ROOT, pos: fmPos, go: fmGo, back: fmBack, drag: sheetDrag,
-        pass: fxOn, premium: () => fmPremium(), buy: () => payOpen(), lock: ico('lock'),
+        pass: fxOn, premium: () => fmPremium(), buy: () => payOpen(), lock: ico('lock'), price: () => priceLine(),
         set: (pos) => { learnState = { ...learnState, fm: pos }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; },
         theoryId: (title) => { const t = (typeof allTheories !== 'undefined' ? allTheories : []).find((x) => x.title === title); return t ? t.id : ''; },
         hasInterview: (title) => matchItems(ivOpenList(), title).length > 0,
