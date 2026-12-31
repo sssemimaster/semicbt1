@@ -7,6 +7,7 @@
 - VSCO 2 Community Edition, https://github.com/sgossner/VSCO-2-CE (CC0 1.0)
 - 징(gong)은 같은 저장소의 `VSCO 1 Percussion/varMetal/Gong/`
 - 연출음: `rin` 마지막 보스 등장, `rimp` 타격, `roff` 화면 끄기, `rend` 마무리
+- 화면을 끌 때마다 바뀌는 곡: `e1`~`e5` (같은 악기 녹음, 단계마다 반음 위·빠르기 104→146)
 
 ## 만드는 법
 

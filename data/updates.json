@@ -21,7 +21,8 @@
       "팝업이 차단된 브라우저에서의 구글 로그인 오류 수정",
       "‘Dust of Mind’ 보스별 배경음악 추가 (보스 단계에 따라 악기가 더해짐)",
       "‘Dust of Mind’ 2·4·5·6구역과 마지막 보스 음악을 긴박한 곡으로 교체",
-      "‘Dust of Mind’ 마지막 보스 연출·음향 강화 (등장, 전투, 화면 끄기, 마무리 장면)"
+      "‘Dust of Mind’ 마지막 보스 연출·음향 강화 (등장, 전투, 화면 끄기, 마무리 장면)",
+      "‘Dust of Mind’ 마지막 보스: 화면을 끌수록 거세지는 연출과 음악 5단계"
     ],
     "en": [
       "New site guide: a map of the menu, where to start by goal, and what is free or in the pass",
@@ -43,7 +44,8 @@
       "Fixed Google sign-in failing when pop-ups are blocked",
       "Dust of Mind: music added for each boss (more instruments join as the fight goes on)",
       "‘Dust of Mind’: tenser new music for the bosses of zones 2, 4, 5, 6 and the finale",
-      "‘Dust of Mind’: bigger staging and sound for the final boss (entrance, fight, screen shutdown, ending)"
+      "‘Dust of Mind’: bigger staging and sound for the final boss (entrance, fight, screen shutdown, ending)",
+      "‘Dust of Mind’ final boss: staging and music that build with each screen shut down, in five stages"
     ]
   },
   {
