@@ -243,6 +243,44 @@ def src():
             s.h('d',PR+'Anvil_Hit1_v3_Sum',b+2,.09,wet=.45,dur=3,rate=.75); drum(s,'d',b,.3)
         s.h('d',CY+'susp_hit_softmall_roll3_ff',b0,.16,wet=.45,dur=3.5); s.h('d',GO+'gong_roll_medium_f',b0+8,.18,wet=.45,dur=5); timroll(s,'d','E2',b0+12,4*60/96,.34)
     s.done(-16.8,lo=.5,rel={'a':0,'b':-1.5,'c':-1,'d':.5})
+# ---- 근원: 화면을 하나씩 끈 뒤 ----
+ESC=[104,112,122,134,146]
+def esc(lv):
+    # 화면을 lv개 끈 상태. 단계마다 반음 오르고 빨라지며 악기가 하나씩 더해져 마지막 하나에서 가장 거셈
+    bpm=ESC[lv-1]; s=Trk(f'e{lv}',bpm,32,'a',130+lv); s.K=lv
+    for i in range(8):
+        b=i*4
+        ost(s,'a','cbc','E2 E2 F2 E2 E2 E2 A#2 E2',b,.5,.72,(0,4),dur=.8,g=.85,wet=.22)
+        ost(s,'a','vcc','E3 B3 F3 B3 E3 C4 F3 B3 E3 B3 F3 B3 E3 C4 A#3 B3',b,.25,.5+.03*lv,(0,6,12),g=.55,pan=.25,wet=.26)
+        tim(s,'a','E2',b,4,.36); tim(s,'a','E2',b+1,3,.18); bd(s,'a',b+2,5,.3); drum(s,'a',b,.36+.02*lv)
+        if lv>=1:
+            ost(s,'a','vac','E5 F5 E5 B4 E5 F5 E5 C5 E5 F5 E5 B4 G5 F5 E5 D#5',b,.25,.56+.03*lv,(0,3,6,8,11,14),g=.42,pan=.4,wet=.3)
+            snare(s,'a',b+1,.12,3,0); snare(s,'a',b+3,.14,3,1); snare(s,'a',b+3.5,.07,1,0)
+        if lv>=2:
+            stab(s,'a',b+(0 if i%2==0 else 1.5),.5,'E2 A#2','E3 F3',.9,.46)
+            s.h('a',PR+'Anvil_Hit1_v3_Sum',b+2,.08,wet=.45,dur=3,rate=.75); bd(s,'a',b+1,4,.24); bd(s,'a',b+3,4,.24)
+        if lv>=3:
+            for j in range(8): tim(s,'a','E2' if j%4<2 else 'B2',b+j*.5,4 if j%3==0 else 3,.2 if j%3==0 else .09)
+            for j in range(8): s.n('a','pno','E1+E2'.split('+')[j%2],b+j*.5,.4,.8 if j%4==0 else .55,wet=.3,g=.6)
+        if lv>=4:
+            for j in range(16): snare(s,'a',b+j*.25,.035+.006*j if i%4==3 else .04,1,j,.15)
+            stab(s,'a',b+3,.25,'F2 B2','F3 B3',.95,.5); s.n('a','glk','B6' if i%2 else 'C7',b+.5,1,.5,wet=.5,g=.34,pan=.4)
+        if lv>=5:
+            drum(s,'a',b+2,.4); drum(s,'a',b+3.5,.28,0); ost(s,'a','vnt','B5 C6 B5 C6 B5 C6 B5 C6',b+2,.25,.8,(0,4),g=.4,pan=-.4,wet=.35)
+    # 주제 선율: 호른이 앞서고, 뒤로 갈수록 트롬본이 한 박 늦게 따라붙고 바이올린이 위에서 덮음
+    for q in range(4):
+        b=q*8; end='A#3' if q%2 else 'A3'
+        s.q('a','hn',f'E3:1 G3:1 B3:1 {end}:5',b,.85+.02*lv,wet=.45,g=.7,leg=1,pan=-.3)
+        if lv>=2: s.n('a','tu','F2' if q%2 else 'E2',b,7.8,.9,wet=.35,g=.55)
+        if lv>=3:
+            s.q('a','tb',f'E3:1 G3:1 B3:1 {end}:4',b+1,.9,wet=.45,g=.56,leg=1,pan=.3)
+            s.q('a','vnt',f'E5:1 G5:1 B5:1 {end[:-1]}5:5',b,.82,wet=.45,g=.46,leg=1,pan=-.1)
+    s.n('a','vct','E3',0,16,.6,sw=.8,wet=.4,g=.44,leg=1); s.n('a','vct','F3',16,16,.72,sw=.85,wet=.4,g=.44,leg=1)
+    s.n('a','vnt','B4',0,16,.64,sw=.8,wet=.45,g=.4,leg=1,pan=-.45); s.n('a','vnt','C5',16,16,.76,sw=.85,wet=.45,g=.42,leg=1,pan=.45)
+    if lv>=2: swell(s,'a',14,2*60/bpm,.12); timroll(s,'a','E2',14,2*60/bpm,.26)
+    if lv>=4: s.h('a',GO+'gong_roll_medium_f',16,.18,wet=.45,dur=5); s.h('a',CY+'susp_hit_softmall_roll3_ff',0,.16,wet=.45,dur=3.5)
+    timroll(s,'a','E2',29,3*60/bpm,.34); swell(s,'a',29,3*60/bpm,.14+.02*lv)
+    s.done([-16.8,-16.2,-15.6,-15,-14.4][lv-1],lo=.5)
 # ---- 마지막 장면에 한 번만 나는 소리 ----
 def one(name,sec,seed): return Trk(name,60,sec,'a',seed,loop=False)
 def rin():
@@ -277,6 +315,7 @@ def rend():
     s.q('a','harp','E3:.5 B3:.5 G4:.5 B4:2.5',0,.45,wet=.55,far=.2,g=.7); s.q('a','harp','C3:.5 G3:.5 E4:.5 B4:2.5',4,.4,wet=.55,far=.2,g=.7); s.q('a','harp','G2:.5 D3:.5 B3:.5 D4:3.5',8,.38,wet=.55,far=.2,g=.7)
     s.done(-22,fade=2.5)
 ALL=dict(b1=b1,b2=b2,b3=b3,b4=b4,b5=b5,b6=b6,src=src,rin=rin,rimp=rimp,roff=roff,rend=rend)
+for _k in range(1,6): ALL[f'e{_k}']=(lambda n:lambda:esc(n))(_k)
 if __name__=='__main__':
     timtune()
     for k in(sys.argv[1:] or ALL):
