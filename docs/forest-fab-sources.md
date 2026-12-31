@@ -49,6 +49,22 @@
 | 몰딩소 | EMC로 감싸 보호, 가열 때 점도가 내려갔다 다시 오름, 채우는 때와 속도에 따른 와이어 쏠림·빈틈 | 사이트 이론 글 몰딩 공정(TH-dfd15a32) · 미국 특허 5965078, 5888443, 7829389 |
 | 출하 검사소 | 자른 뒤의 최종 검사와 등급 분류, 패키지의 역할과 종류 | 사이트 이론 글 패키지 종류와 구조(TH-e1657ca9) · 미국 특허 11919046, 6563223 |
 
+## 칩 설계소
+
+확인일 2026-12-31. 점수, 감점 폭, 별 기준, 수율 식의 상수, 웨이퍼당 칩 개수, 제품 주문은 모두 놀이용 값이며 실제 수치가 아님. 블록 배치 규칙은 실제 설계의 원칙 일부만 단순화함.
+
+| 사용한 내용 | 출처 |
+|---|---|
+| 배치(플로어플랜)에서 배선 길이와 열 균형을 함께 봄, 입출력 패드는 다이 가장자리 | [Wikipedia: Floorplan (microelectronics)](https://en.wikipedia.org/wiki/Floorplan_(microelectronics)) · [Bar-Ilan 대학 강의 자료](https://www.eng.biu.ac.il/temanad/files/2018/12/Lecture-6-Import-Design-and-Floorplan.pdf) |
+| 아날로그 블록은 디지털 잡음에 약해 거리를 둠 | [AnySilicon: SoC floorplan](https://anysilicon.com/soc-floorplan/) · [Semiconductor Engineering](https://semiengineering.com/the-ultimate-shift-left-2) |
+| 다이가 작을수록 웨이퍼에서 많이 나오고, 수율은 다이 면적과 결함 밀도에 따름 | [Intel: 반도체 용어 설명](https://www.intel.com/content/www/us/en/newsroom/tech101/explaining-common-chip-terms.html) · [IEEE Technology Navigator](https://technav.ieee.org/topic/integrated-circuit-yield/) · [WPI 강의 자료](https://users.wpi.edu/~mcneill/handouts/iceconomics.pdf) |
+
+## 숲 생활 (낚시·채집·도감)
+
+- 확인일 2026-12-31. 외부 자료를 가져오지 않음.
+- 물고기와 채집물의 사는 곳·나타나는 비중·값·크기·힘은 게임을 위해 정한 값이며 실제 생태 자료가 아님.
+- 도감의 한 줄 소개는 게임용 문구.
+
 ## 그림·소리·글꼴
 
 - 그림: `scripts/forest/`의 코드로 직접 그림. 외부 그림 사용 없음.

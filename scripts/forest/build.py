@@ -10,6 +10,9 @@ from PIL import Image
 from fontTools import subset
 from fontTools.ttLib import TTFont
 s=open('game.html').read(); en=open('en.json').read()
+JS={'LABCORE':open('lab_core.js').read().split("if(typeof module")[0],'LAB':open('lab.js').read(),'WOODS':open('woods.js').read()}
+for k,v in JS.items(): assert '{{'+k+'}}' in s; s=s.replace('{{'+k+'}}',v)
+SRC=s
 def img(p):
     b=io.BytesIO(); Image.open(p).save(b,'WEBP',lossless=True,quality=100,method=6,exact=True); return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 chars={c for c in s+en if ord(c)>31}
@@ -18,7 +21,7 @@ def fnt(p):
     f=TTFont(D+p); o=subset.Options(); o.layout_features=[]; o.hinting=False; q=subset.Subsetter(o); q.populate(text=''.join(chars)); q.subset(f)
     b=io.BytesIO(); f.flavor='woff2'; f.save(b); print(p,len(b.getvalue()),'없는 글자',''.join(sorted(c for c in chars if ord(c)>126 and ord(c) not in f.getBestCmap()))); return 'data:font/woff2;base64,'+base64.b64encode(b.getvalue()).decode()
 i=s.index('<style>'); j=s.index('</style>'); s=s[:i]+re.sub(r'(?<![\w#.])(-?\d+(?:\.\d+)?)u\b',lambda m:'calc(var(--u)*'+m[1]+')',s[i:j])+s[j:]
-r={'GB':fnt('Galmuri11-Bold.ttf'),'GR':fnt('Galmuri11.ttf'),'BASE':img('base.png'),'ATLAS':img('atlas.png'),'WORLD':open('world.json').read(),'UI':open('ui.json').read(),'EN':en}
+r={'GB':fnt('Galmuri11-Bold.ttf'),'GR':fnt('Galmuri11.ttf'),'BASE':img('base.png'),'ATLAS':img('atlas.png'),'WORLD':open('world.json').read(),'UI':open('ui.json').read(),'EN':en,'LIFE':img('life.png'),'LIFEJ':open('life.json').read()}
 for k,v in r.items(): s=s.replace('{{'+k+'}}',v)
 HEAD='''<title>숲속의 반도체공장 | 반도체새김</title>
 <link rel="canonical" href="https://semicarve.com/game/forest/">
@@ -26,5 +29,7 @@ HEAD='''<title>숲속의 반도체공장 | 반도체새김</title>
 s=s.replace('<title>숲속의 반도체공장</title>',HEAD)
 open('../../game/forest/index.html','w').write(s); print('index',len(s.encode()))
 # 번역 빠진 문구 찾기
-E=json.loads(en); src=open('game.html').read()
-ko=set(re.findall(r"T\('([^']*[가-힣][^']*)'",src))|{m for m in re.findall(r"(?:n|s|memo|tt):'([^']*[가-힣][^']*)'",src)}|{m for m in re.findall(r"cnt\('\w+','([^']+)'",src)}; print('no EN:',[k for k in ko if k not in E])
+E=json.loads(en); src=open('game.html').read()+JS['LAB']+JS['WOODS']
+# 새 파일은 따옴표 안의 한글 문구를 모두 확인
+extra=set(re.findall(r"'([^'\n]*[가-힣][^'\n]*)'",re.sub(r'/\*.*?\*/','',JS['LAB']+JS['LABCORE']+JS['WOODS'],flags=re.S)))
+ko=set(re.findall(r"T\('([^']*[가-힣][^']*)'",src))|{m for m in re.findall(r"(?:n|s|memo|tt):'([^']*[가-힣][^']*)'",src)}|{m for m in re.findall(r"cnt\('\w+','([^']+)'",src)}; print('no EN:',[k for k in ko|extra if k not in E and '<' not in k and '${' not in k])
