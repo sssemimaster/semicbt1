@@ -71,6 +71,13 @@ body.proc #ctl .side{display:block}
 #srcBody h4{margin:16px 0 4px;color:#fff;font-size:13.5px}
 #srcBody a{display:block;color:#9fc4ff;font-size:12px;overflow-wrap:anywhere}
 #nogl{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;z-index:20;background:#0b1020}
+/* 종료 확인 창 */
+#exitDlg{background:rgba(5,8,20,.72)}
+#exitDlg .ex-box{background:#0b1020;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px 16px 16px}
+#exitDlg h2{font-size:18px;font-weight:800;letter-spacing:-.03em}#exitDlg h2::after{content:'';display:block;width:60px;height:7px;margin:10px auto 0;border:2px solid #7ee0ff;border-top:0}
+#exitDlg p{margin-top:10px;font-size:13px;color:#c4cdee}
+#exitDlg .ex-row{margin-top:18px}#exitDlg .ex-row button{height:44px;border-radius:12px;font-size:13.5px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
+#exitDlg .ex-row .ex-stay{border-color:#eef2ff;background:#eef2ff;color:#0f1630}
 </style>
 </head>
 <body>
@@ -88,6 +95,7 @@ body.proc #ctl .side{display:block}
 <div id="src"><header><h3>출처와 표시 기준</h3><button class="chip" id="srcClose">닫기</button></header><div id="srcBody"></div></div>
 <div id="nogl">이 기기에서는 3D 화면을 열 수 없음</div>
 <script src="../../vendor/three.min.js"></script>
+<script src="../exit.js?v=1"></script>
 <script>
 'use strict';
 /* ───────── 공통 도구 ───────── */
@@ -1107,6 +1115,7 @@ function warm(i){
 /* 점검용 */
 window.__zoom={hold:false,frame,set:v=>{z=zs=v;tween=null;fxT=1;$('fx').style.opacity=0;},go,proc:i=>{if(mode!=='proc')setProc(true);if(i!==ps)goStep(i);fxT=1;$('fx').style.opacity=0;},step:t=>{stepT=t;},get state(){return {z,zs,mode,ps,dies:DIES.length,busy:!!tween};}};
 resize();requestAnimationFrame(loop);setTimeout(()=>warm(1),250);
+window.semiExit&&semiExit({note:()=>['다시 들어오면 첫 화면부터','Next visit starts from the beginning']});
 </script>
 </body>
 </html>
