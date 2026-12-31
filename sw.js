@@ -3,11 +3,16 @@
    - 내용으로 만든 10자리 버전이 붙은 파일(?v=1234567890)과 vendor/ 라이브러리: 바뀌지 않으므로 저장해 둔 것을 바로 쓴다. 숫자는 scripts/stamp_versions.py 가 맞춘다.
    - 외부 글꼴: 저장해 둔 것 우선. VERSION 의 v 뒤 숫자를 올리면 옛 저장분이 모두 지워진다(보통은 필요 없음). */
 const VERSION = 'semicbt-v110-1726594699';
-const SHELL = ['./', 'index.html', 'site.js', 'roadmap.js', 'formula.js', 'board.js', 'i18n.js', 'tw.css', 'vendor/marked.umd.js', 'vendor/purify.min.js', 'vendor/katex/katex.min.css', 'vendor/katex/katex.min.js', 'vendor/katex/auto-render.min.js', 'manifest.webmanifest', 'data/questions.json', 'data/interviews.json', 'data/theories.json', 'data/theory_pages.json', 'data/careers.json', 'data/majors.json', 'data/track.json', 'data/glossary.json', 'data/formulas.json', 'data/course.json', 'data/updates.json'];
+const SHELL = ['./', 'index.html', 'tw.css', 'vendor/marked.umd.js', 'vendor/purify.min.js', 'vendor/katex/katex.min.css', 'vendor/katex/katex.min.js', 'vendor/katex/auto-render.min.js', 'manifest.webmanifest', 'data/questions.json', 'data/interviews.json', 'data/theories.json', 'data/theory_pages.json', 'data/careers.json', 'data/majors.json', 'data/track.json', 'data/glossary.json', 'data/formulas.json', 'data/course.json', 'data/updates.json'];
 const EXTERNAL = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.tailwindcss.com'];
 
+// 스크립트는 화면이 실제로 부르는 주소(버전 숫자 포함)로 저장한다. 주소는 index.html 과 site.js 안에서 찾는다 → 두 번째 방문부터 바로 뜬다
+const textOf = (c, u) => c.match(u).then((r) => (r ? r.text() : ''));
+const addAll = (c, us) => Promise.all(us.map((u) => c.add(new Request(u, { cache: 'no-cache' })).catch(() => {})));
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) => c.add(new Request(u, { cache: 'no-cache' })).catch(() => {})))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => addAll(c, SHELL)
+    .then(() => textOf(c, 'index.html')).then((t) => { const us = t.match(/(?:site|i18n)\.js\?v=\d{10}/g) || []; return addAll(c, us).then(() => us.find((u) => u.startsWith('site'))); })
+    .then((site) => (site ? textOf(c, site) : '')).then((t) => addAll(c, t.match(/(?:roadmap|formula|board)\.js\?v=\d{10}/g) || []))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
