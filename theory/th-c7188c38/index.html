@@ -1797,8 +1797,8 @@ html.dark #view-lab { --lb-ink:#f1f5f9; --lb-sub:#cbd5e1; --lb-mute:#94a3b8; --l
 .iv-paid { display: inline-flex; align-items: center; gap: .2rem; margin-left: .35rem; color: #b45309; white-space: nowrap; } html.dark .iv-paid { color: #f5b942; }
 #view-setup #subjectChips .text-xs { word-break: keep-all; }
 .iv-paid svg { width: .72rem; height: .72rem; }
-.iv-locknote { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .75rem; margin: -.5rem 0 1.25rem; padding: .7rem .9rem; border: 1px solid rgba(180,83,9,.35); border-radius: .75rem; font-size: .78rem; text-align: left; color: #475569; } .iv-locknote.hidden { display: none; }
-.iv-locknote em { flex: none; font-style: normal; font-weight: 800; color: #b45309; } html.dark .iv-locknote { color: #cbd5e1; border-color: rgba(245,185,66,.35); } html.dark .iv-locknote em { color: #f5b942; }
+.iv-locknote { display: flex; width: 100%; align-items: center; gap: .6rem; margin: -.5rem 0 1.25rem; padding: .75rem .9rem; border: 1px solid #e2e8f0; border-radius: .85rem; background: #f8fafc; font-size: .8rem; text-align: left; color: #475569; } .iv-locknote.hidden { display: none; } .iv-locknote .ic { flex: none; width: 1rem; height: 1rem; color: #4f46e5; } .iv-locknote span { flex: 1; word-break: keep-all; }
+.iv-locknote em { flex: none; font-style: normal; font-weight: 800; color: #4f46e5; } .iv-locknote em::after { content: ' ›'; } html.dark .iv-locknote { color: #cbd5e1; border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.04); } html.dark .iv-locknote .ic, html.dark .iv-locknote em { color: #a5b4fc; }
 /* 사업자 정보: 모바일에서는 접어 두고, 펼치면 한 줄씩 보여 준다. 데스크톱에서는 항상 펼쳐 둔다 */
 .biz-sum { list-style: none; display: inline-flex; align-items: center; gap: .3rem; } .biz-sum::-webkit-details-marker { display: none; }
 .biz-sum::after { content: '▾'; font-size: 10px; transition: transform .2s; } #bizBox[open] .biz-sum::after { transform: rotate(180deg); }
@@ -2390,7 +2390,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
           <div class="flex justify-between gap-3 text-xs mb-2.5"><span id="setupHint" class="text-slate-500 dark:text-slate-400"></span><span id="setupTime" class="font-mono font-bold text-slate-600 dark:text-slate-300 shrink-0"></span></div>
           <div class="h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden"><div id="setupMeter" class="qbar" style="width:0%"></div></div>
         </div>
-        <button type="button" id="ivLockNote" class="iv-locknote hidden" onclick="payOpen()"><span></span><em>이용권 보기</em></button>
+        <button type="button" id="ivLockNote" class="iv-locknote hidden" onclick="payOpen()"><svg class="ic ln" aria-hidden="true"><use href="#i-lock"/></svg><span></span><em>이용권 보기</em></button>
         <label id="examRow" class="hidden items-center justify-between gap-4 mb-6 p-4 rounded-xl border border-slate-200 dark:border-white/10 cursor-pointer hover:border-indigo-300 dark:hover:border-cyan-300/40 transition">
           <span><b class="text-sm text-slate-800 dark:text-white">모의고사 모드</b><br><span class="text-xs text-slate-400 dark:text-slate-500">문항당 90초 타이머 · 풀이 중 정답 비공개 · 마지막에 채점</span></span>
           <input type="checkbox" id="examToggle" class="sr-only" onchange="updateSetupHint()"><span class="sw"></span>

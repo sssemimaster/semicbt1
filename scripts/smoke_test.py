@@ -16,7 +16,7 @@ VIEWS = {
     "홈": "navTo('view-lobby')", "이론 첫 화면": "navTo('view-learning',{level:'home'})", "학습 단원": "navTo('view-learning',{level:'courses'})",
     "기본 이론": "navTo('view-learning',{level:'basic'})", "단어장": "glOpenView()", "수식 암기": "fmOpenView()", "직무 지도": "navTo('view-careers')",
     "로드맵": "navTo('view-roadmap')",
-    "로드맵 전공·과목 전체": "(async()=>{const w=(f)=>new Promise(async(ok,no)=>{for(let i=0;i<80;i++){if(f())return ok();await new Promise(r=>setTimeout(r,50))}no(new Error('개념 자료가 뜨지 않음'))}),q=(s)=>document.querySelector(s),zz=[];await w(()=>q('.rm-first ol'));for(const m of RM.majors){q('[data-pick]').click();q('[data-major=\"'+m.id+'\"]').click();if(document.querySelectorAll('.rm-first ol li').length%5)zz.push(m.id+' 먼저 볼 개념');for(const s of m.subjects){rmOpenSheet(s[0]);await new Promise(r=>setTimeout(r,0));const p=q('#rmSheet.on .rm-panel')||q('.rm-side .rm-panel');if(!p||p.querySelectorAll('.rm-cc').length<2||!p.querySelector('.rm-fig figcaption')||p.querySelector('.katex-error'))zz.push(m.id+' '+s[0]);const b=p&&p.querySelector('.rm-body');if(b&&b.scrollWidth-b.clientWidth>1)zz.push(m.id+' '+s[0]+' 창 넘침')}rmCloseSheet();await new Promise(r=>setTimeout(r,120));q('[data-tab=guide]').click();await w(()=>q('#rmJobs button'));if(document.querySelectorAll('.rm-gd .rm-pt').length!==6||document.querySelectorAll('.rm-gd [data-theory]').length!==3)zz.push(m.id+' 준비 가이드');q('[data-tab=map]').click()}if(zz.length)throw new Error('로드맵 빈 곳: '+zz.join(', '))})()",
+    "로드맵 전공·과목 전체": "(async()=>{const w=(f)=>new Promise(async(ok,no)=>{for(let i=0;i<80;i++){if(f())return ok();await new Promise(r=>setTimeout(r,50))}no(new Error('개념 자료가 뜨지 않음'))}),q=(s)=>document.querySelector(s),zz=[];await w(()=>q('.rm-first ol'));for(const m of RM.majors){q('[data-pick]').click();q('[data-major=\"'+m.id+'\"]').click();if(document.querySelectorAll('.rm-first ol li').length%5)zz.push(m.id+' 먼저 볼 개념');for(const s of m.subjects){rmOpenSheet(s[0]);await new Promise(r=>setTimeout(r,0));const p=q('#rmSheet.on .rm-panel')||q('.rm-side .rm-panel');if(!p||!p.querySelector('.rm-cc, .rm-pass')||!p.querySelector('.rm-fig figcaption')||p.querySelector('.katex-error'))zz.push(m.id+' '+s[0]);const b=p&&p.querySelector('.rm-body');if(b&&b.scrollWidth-b.clientWidth>1)zz.push(m.id+' '+s[0]+' 창 넘침')}rmCloseSheet();await new Promise(r=>setTimeout(r,120));q('[data-tab=guide]').click();await w(()=>q('#rmJobs button'));if(document.querySelectorAll('.rm-gd .rm-pt').length!==6||document.querySelectorAll('.rm-gd [data-theory]').length!==3)zz.push(m.id+' 준비 가이드');q('[data-tab=map]').click()}if(zz.length)throw new Error('로드맵 빈 곳: '+zz.join(', '))})()",
     "로드맵 개념 카드": "(async()=>{const q=(s)=>document.querySelector(s),n=()=>+q('#rmWf b').textContent;q('[data-tab=deck]').click();const a=n();q('[data-dk=open]').click();q('[data-dk=yes]').click();if(n()!==a+1)throw new Error('익힘이 기록되지 않음');localStorage.removeItem('semiCbtTrack');q('[data-tab=map]').click()})()", "직무 체험": "navTo('view-experience')", "장비 체험": "navTo('view-equip')", "현장 직무 체험": "navTo('view-jx-field')",
     "분석·품질 직무 체험": "navTo('view-jx-quality')", "설계 직무 체험": "navTo('view-jx-design')", "문제 설정": "openSetup('quiz')", "면접 설정": "openSetup('interview')",
     "오답 노트": "navTo('view-note')", "학습 통계": "navTo('view-subjects')", "라운지": "navTo('view-board')", "미니게임": "navTo('view-game')", "더보기": "navTo('view-menu')",
@@ -139,6 +139,36 @@ async def check(browser, base, lang, width, dark):
     if not shut:
         fails.append(f"[{tag}] 이용권 없이 수식 창이 하나도 열리지 않음")
     print(f"{tag}: 이용권 없는 수식 창 {shut}개 확인")
+    # 전공 로드맵: 공개 파일에는 맛보기의 해설만 있어야 한다(전체는 서버가 이용권을 확인하고 준다)
+    tk = json.load(open("data/track.json", encoding="utf-8"))
+    taste = {i for m in tk["majors"].values() for i in m["first"]}
+    tops = {m["first"][0] for m in tk["majors"].values()}
+    for name, s in tk["subjects"].items():
+        fails.extend(f"[{tag}] 로드맵 {c['id']}: 공개 파일에 유료 내용이 있거나 맛보기 내용이 없음" for c in s["c"] if (set(c) - {"id"} != set()) != (c["id"] in taste))
+        if "m" in s and isinstance(s["m"], list) != any(c["id"] in tops for c in s["c"]):
+            fails.append(f"[{tag}] 로드맵 {name}: '헷갈리기 쉬운 점' 공개 여부가 맛보기 규칙과 다름")
+    await pg.evaluate("navTo('view-roadmap')")
+    await pg.wait_for_timeout(800)
+    locks = """(()=>{const b=[...document.querySelectorAll('#rmSheet.on .rm-panel, .rm-side .rm-panel')].pop();
+        return b?[b.querySelectorAll('.rm-pass').length,b.querySelectorAll('.rm-pass .go').length,b.querySelectorAll('.rm-cc').length,+((b.querySelector('.rm-pass h4')||{}).textContent||'').replace(/\\D/g,'')]:null})()"""
+    await pg.evaluate("window.__tk=0;apiJson=async(p)=>{if(p!=='/content/track')return {status:404,body:{}};window.__tk++;const t=await (await fetch('data/track.json')).json(),c={},m={};Object.entries(t.subjects).forEach(([k,s])=>{s.c.forEach(x=>c[x.id]=x.n?x:{n:['검사용','test'],d:['검사용','test'],u:['검사용','test']});if(s.m)m[k]=Array.isArray(s.m)?s.m:['검사용','test']});return {status:200,body:{body:JSON.stringify({c,m})}}}")
+    await pg.evaluate("rmOpenSheet(RM.majors.find(x=>x.id===(localStorage.getItem('semiCbtTrackMajor')||'chem')).subjects[0][0])")
+    await pg.wait_for_timeout(300)
+    off = await pg.evaluate(locks)
+    if not off or off[0] != 1 or off[1] != 1 or not off[3] or await pg.evaluate("window.__tk"):
+        fails.append(f"[{tag}] 로드맵: 이용권 없는 과목 창의 잠금이 이상함 {off}")
+    await pg.evaluate("window.__acct=[acct.user,PRM.loaded];acct.user={uid:'smoke',displayName:'smoke'};PRM.loaded=true;PRM.unlocked.add('track');window.RM.gate()")
+    await pg.wait_for_timeout(500)
+    on = await pg.evaluate(locks)
+    if not on or on[0] or on[2] != off[2] + off[3]:   # 열린 개수 + 잠겨 있던 개수
+        fails.append(f"[{tag}] 로드맵: 이용권이 있는데 해설이 열리지 않음 {on}")
+    await pg.evaluate("[acct.user,PRM.loaded]=window.__acct;PRM.unlocked.delete('track');window.RM.gate()")
+    await pg.wait_for_timeout(300)
+    again = await pg.evaluate(locks)
+    if again != off:
+        fails.append(f"[{tag}] 로드맵: 이용권이 끝난 뒤에도 해설이 남음 {again}")
+    await pg.evaluate("rmCloseSheet()")
+    await pg.wait_for_timeout(300)
     # 수식 암기 화면: 이용권이 없으면 data.free 의 맛보기만 열리고, 연습·요약·면접 모음에도 그것만 나온다
     fm = json.load(open("data/formulas.json", encoding="utf-8"))
     free, every = set(fm["free"]), [f["id"] for f in fm["formulas"]]

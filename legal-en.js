@@ -37,7 +37,7 @@
     <ul>
       <li>An "account" is the unit that identifies a user, created by Google login.</li>
       <li>A "pass" is a paid product that lets you view paid content without any limit on the number of views for a set period.</li>
-      <li>"Paid content" means the advanced theory, equipment labs, job experiences, formula cards (including the formula window inside theory articles) and the job-practice and personality interview questions and answers that require a pass to open.</li>
+      <li>"Paid content" means the advanced theory, equipment labs, job experiences, formula cards (including the formula window inside theory articles), major roadmap notes and the job-practice and personality interview questions and answers that require a pass to open.</li>
     </ul>
     <h2>Article 3 (Effect and changes)</h2>
     <p>These terms take effect when posted in the Service. Changes are announced 7 days before they apply; changes that are important or unfavorable to users are announced 30 days before.</p>
@@ -55,7 +55,7 @@
     <h2>Article 6-3 (Passes)</h2>
     <ol>
       <li>There is a 30-day pass (₩4,900) and a 90-day pass (₩11,900), VAT included. A pass runs for 30 or 90 days from the time payment is completed.</li>
-      <li>While a pass is running you can view all paid content (advanced theory, equipment labs, job experiences, formula cards, and job-practice and personality interview questions and answers) without limit, including paid content added during the period. If any content is ever left out of the pass, this is shown on the purchase screen beforehand.</li>
+      <li>While a pass is running you can view all paid content (advanced theory, equipment labs, job experiences, formula cards, major roadmap notes, and job-practice and personality interview questions and answers) without limit, including paid content added during the period. If any content is ever left out of the pass, this is shown on the purchase screen beforehand.</li>
       <li>A pass is a one-time payment. It is not renewed or charged again automatically. If you buy another pass while one is running, it starts when the current one ends.</li>
       <li>When the period ends, content opened by the pass is locked again.</li>
       <li>You may end a pass at any time during its period and request a refund for the time left. The <a href="refund.html">Refund Policy</a> sets out how it is calculated.</li>
