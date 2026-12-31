@@ -579,6 +579,7 @@
         + row('장비 체험', labs.length, '개', '공정 장비를 직접 조작', names(labs))
         + row('직무 체험', jxs.length, '개', '현장에서 하는 판단 연습', names(jxs))
         + row('면접 질문·답안', allInterviewData.filter((q) => q.category === '직무 실무' || q.category === '인성·경험').length, '문항', '직무 실무 · 인성·경험', '<ul><li>질문·모범 답안·꼬리 질문·핵심어 점검</li></ul>')
+        + `<li class="ps-row"><span><b>전공 로드맵 해설</b>${full ? '<small>개념별 반도체에서의 쓰임·헷갈리기 쉬운 점</small>' : ''}</span></li>`
         + `<li class="ps-row"><span><b>수식 암기</b>${full ? '<small>전체 수식 카드·연습과 이론 글 속 수식 창</small>' : ''}</span></li>`
         + `</ul>${full ? '<p class="ps-f">기간 중 새로 올라오는 유료 콘텐츠도 포함돼요. 기초 이론·문제·전공 면접·단어장은 이용권 없이 무료예요.</p>' : ''}</div>`;
     }
@@ -2720,7 +2721,7 @@
       const chip = document.getElementById('navPass'), tx = document.getElementById('navPassText');
       if (chip) chip.classList.toggle('hidden', !!acct.user && !PRM.loaded); if (tx) tx.textContent = PRM.pass.active ? '이용 중' : '이용권';
       if (typeof renderAcct === 'function') renderAcct();
-      pmBadges(); fxGate(); ivSync(); if (currentViewId === 'view-setup') updateSetupHint();
+      pmBadges(); fxGate(); ivSync(); if (currentViewId === 'view-roadmap' && window.RM) window.RM.gate(); if (currentViewId === 'view-setup') updateSetupHint();
     }
     async function meLoad() {
       if (!acct.user) { PRM.loaded = false; PRM.unlocked = new Set(FREE_PREVIEW); PRM.owned = new Set(FREE_PREVIEW); PRM.pass = { active: false, until: null }; PRM.cache = {}; passRender(); return; }
@@ -3467,7 +3468,7 @@
     function rmLoad() {
       if (window.RM) return Promise.resolve();
       if (rmLoading) return rmLoading;
-      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=11'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
+      rmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'roadmap.js?v=12'; sc.onload = ok; sc.onerror = () => no(new Error('roadmap.js')); document.head.appendChild(sc); }).catch((e) => { rmLoading = null; throw e; });
       return rmLoading;
     }
     function rmCtx() {
@@ -3482,6 +3483,10 @@
         root: ROOT, myMajor: () => cmSel,
         jobs: (m) => Promise.all([cmFetch(), loadCareers()]).then(() => { const x = cmData && cmData.majors.find((v) => v.id === m); return x ? x.core.map((id) => (careersData || []).find((j) => j.id === id)).filter(Boolean).map((j) => ({ id: j.id, name: j.name })) : []; }),
         openJob: openCareerJob, openFormula: (id) => navTo('view-formula', { rm: undefined, fm: { p: 'card', id } }),
+        // 개념의 '반도체에서'·'헷갈리기 쉬운 점': 맛보기 밖은 서버가 이용권을 확인한 뒤에 준다
+        paid: () => (acct.user && PRM.loaded && PRM.unlocked.has('track') ? 'on' : (acct.user && !PRM.loaded) || (!acct.user && hintGet()) ? 'wait' : 'off'),
+        premium: () => apiJson('/content/track').then((r) => { if (r.status !== 200 || !r.body.body) throw new Error('track ' + r.status); return JSON.parse(r.body.body); }),
+        buy: () => payOpen(), login: () => openAcct(), signed: () => !!acct.user,
         open: rmOpenSheet, close: rmCloseSheet, openTheory, openLab: labOpen, openJx: jxOpen, practice: rmPractice
       };
     }

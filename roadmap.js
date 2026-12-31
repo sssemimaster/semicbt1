@@ -779,6 +779,9 @@ body.rm-lock { overflow:hidden; }
 .rm-cc h5 { display:flex; align-items:center; justify-content:space-between; gap:.6rem; font-size:1.06rem; font-weight:800; letter-spacing:-.015em; line-height:1.35; } .rm-cc p { margin-top:.35rem; font-size:.93rem; line-height:1.72; color:var(--rm-ink); } .rm-cc p.u { margin-top:.7rem; color:var(--rm-sub); } .rm-cc p.u b { display:block; margin-bottom:.05rem; font-size:.8rem; font-weight:800; color:var(--c); }
 .rm-tex { margin-top:.6rem; padding:.7rem .6rem; border-radius:.75rem; background:var(--rm-soft); overflow-x:auto; overflow-y:hidden; text-align:center; font-size:.98rem; } .rm-tex .katex-display { margin:0; padding:0; overflow:visible; }
 .rm-ck { flex:none; display:inline-flex; align-items:center; gap:.3rem; min-height:2.25rem; padding:0 .65rem 0 .5rem; border-radius:99px; border:1.5px solid var(--rm-off); font-size:.78rem; font-weight:800; color:var(--rm-sub); } .rm-ck svg { width:1rem; height:1rem; opacity:.45; } .rm-ck[aria-pressed="true"] { background:var(--c); border-color:var(--c); color:var(--on); } .rm-ck[aria-pressed="true"] svg { opacity:1; }
+.rm-cc p.u em { margin-left:.4rem; padding:.05rem .4rem; border-radius:99px; background:var(--rm-soft); font-style:normal; font-size:.72rem; color:var(--rm-sub); }
+.rm-lk { display:flex; align-items:center; gap:.5rem; width:100%; min-height:2.75rem; margin-top:.7rem; padding:.45rem .8rem; border:1px dashed var(--rm-off); border-radius:.75rem; text-align:left; font-size:.84rem; font-weight:800; color:var(--rm-sub); } .rm-lk svg { flex:none; width:1rem; height:1rem; } .rm-lk em { margin-left:auto; flex:none; font-style:normal; font-size:.76rem; color:var(--rm-acc); }
+.rm-buy { display:flex; flex-direction:column; gap:.45rem; margin-top:.9rem; padding:1rem; border:1px solid var(--rm-line); border-radius:1rem; } .rm-buy p { font-size:.86rem; line-height:1.6; color:var(--rm-sub); } .rm-buy button { min-height:2.75rem; border-radius:.75rem; background:var(--rm-soft); font-size:.88rem; font-weight:800; color:var(--rm-ink); } .rm-buy button.go { background:var(--c); color:var(--on); }
 .rm-fc { margin-top:.6rem; min-height:2.25rem; font-size:.82rem; font-weight:800; color:var(--c); } .rm-ms { margin-top:.3rem; padding:.9rem 1rem; border-radius:1rem; background:var(--rm-soft); } .rm-ms b { font-size:.82rem; font-weight:800; } .rm-ms p { margin-top:.25rem; font-size:.91rem; line-height:1.7; color:var(--rm-sub); }
 .rm-rel { display:flex; flex-wrap:wrap; gap:.4rem; } .rm-rel button { min-height:2.4rem; padding:0 .8rem; border-radius:.7rem; background:var(--rm-soft); font-size:.86rem; font-weight:700; color:var(--rm-ink); } .rm-rel button i { display:inline-block; width:.5rem; height:.5rem; margin-right:.4rem; border-radius:2px; background:var(--c); }
 .rm-use { margin-top:.8rem; font-size:.93rem; line-height:1.65; color:var(--rm-sub); } .rm-use b { display:block; font-weight:800; color:var(--rm-ink); }
@@ -926,7 +929,34 @@ body.rm-lock { overflow:hidden; }
   // ── 조각 ──
   const rel = (list) => '<div class="rm-rel">' + list.map((x) => '<button type="button" class="rm-t' + x[1] + '" data-sub="' + x[0] + '"><i></i>' + E(L(x[4])) + '</button>').join('') + '</div>';
   const ck = (id) => '<button type="button" class="rm-ck" data-know="' + id + '" aria-pressed="' + known(id) + '">' + OK + W('익힘', 'Learned') + '</button>';
-  const concept = (c, bare) => '<article class="rm-cc' + (hit === c.id ? ' hit' : '') + '" data-cid="' + c.id + '"><h5><span>' + E(L(c.n)) + '</span>' + (bare ? '' : ck(c.id)) + '</h5><p>' + E(L(c.d)) + '</p>' + tex(c.x) + '<p class="u"><b>' + W('반도체에서', 'In chips') + '</b>' + E(L(c.u)) + '</p>' + (c.f ? '<button type="button" class="rm-fc" data-fm="' + c.f + '">' + W('수식 카드 보기 →', 'Open formula card →') + '</button>' : '') + '</article>';
+  // ── 이용권 해설 ──
+  // 공개 data/track.json 에는 맛보기의 '반도체에서'(u)와 '헷갈리기 쉬운 점'(m)만 있다. 잠긴 m 은 있다는 표시(1)만 남는다.
+  // 나머지는 서버가 이용권을 확인한 뒤에 준다. 받아 둔 것은 이용 상태가 바뀌면 버린다
+  let full = null, fullBusy = false, fullFail = false, seenPaid = '';
+  const useOf = (c) => c.u || (full && full.u[c.id]) || null;
+  const mixOf = (s) => { const x = info(s); return Array.isArray(x.m) ? x.m : (full && full.m[keyOf(s)]) || null; };
+  const useP = (c) => '<p class="u"><b>' + W('반도체에서', 'In chips') + (c.u && C.paid() !== 'on' ? '<em>' + W('맛보기', 'Free preview') + '</em>' : '') + '</b>' + E(L(useOf(c))) + '</p>';
+  const mixD = (v) => '<div class="rm-ms"><b>' + W('헷갈리기 쉬운 점', 'Common mix-up') + '</b><p>' + E(L(v)) + '</p></div>';
+  function lockRow(attr, label) {
+    const st = C.paid();
+    if (st === 'on') { loadFull(); if (fullFail) return '<button type="button" class="rm-lk"' + attr + ' data-reload="1"><span>' + label + '</span><em>' + W('불러오지 못함 · 다시 시도', 'Failed to load · Retry') + '</em></button>'; }
+    if (st !== 'off') return '<p class="rm-lk"' + attr + '><span>' + label + '</span><em>' + W('불러오는 중…', 'Loading…') + '</em></p>';
+    return '<button type="button" class="rm-lk"' + attr + ' data-buy="1">' + ic('<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>') + '<span>' + label + '</span><em>' + W('이용권', 'Pass') + '</em></button>';
+  }
+  const useHtml = (c) => (useOf(c) ? useP(c) : lockRow(' data-lku="' + c.id + '"', W('반도체에서의 쓰임', 'Use in chips')));
+  const mixHtml = (s) => (mixOf(s) ? mixD(mixOf(s)) : lockRow(' data-lkm="' + E(keyOf(s)) + '"', W('헷갈리기 쉬운 점', 'Common mix-up')));
+  const buyBox = (s) => (C.paid() === 'off' && (cons(s).some((c) => !useOf(c)) || (info(s).m && !mixOf(s))) ? '<div class="rm-buy"><p>' + W('잠긴 해설은 이용권으로 열린다. 이름·뜻·식·그림은 무료.', 'Locked notes open with a pass. Names, definitions, formulas and figures are free.') + '</p><button type="button" class="go" data-buy="1">' + W('이용권 보기', 'See passes') + '</button>' + (C.signed() ? '' : '<button type="button" data-login="1">' + W('이용권이 있으면 로그인', 'Have a pass? Sign in') + '</button>') + '</div>' : '');
+  function loadFull() {
+    if (full || fullBusy || fullFail) return;
+    fullBusy = true;
+    C.premium().then((j) => { if (!j || !j.u || !j.m) throw new Error('track'); if (C.paid() === 'on') full = j; }).catch(() => { fullFail = true; }).then(() => { fullBusy = false; fillLocks(); });
+  }
+  // 받아 온 해설은 잠금 줄 자리에만 끼워 넣는다(창의 스크롤이 움직이지 않게)
+  function fillLocks() {
+    document.querySelectorAll('#rmRoot [data-lku], #rmSheet [data-lku]').forEach((el) => { const f = find(el.dataset.lku); if (f) el.outerHTML = useHtml(f[1]); });
+    document.querySelectorAll('#rmRoot [data-lkm], #rmSheet [data-lkm]').forEach((el) => { const s = major.subjects.find((x) => keyOf(x) === el.dataset.lkm); if (s) el.outerHTML = mixHtml(s); });
+  }
+  const concept = (c, bare) => '<article class="rm-cc' + (hit === c.id ? ' hit' : '') + '" data-cid="' + c.id + '"><h5><span>' + E(L(c.n)) + '</span>' + (bare ? '' : ck(c.id)) + '</h5><p>' + E(L(c.d)) + '</p>' + tex(c.x) + useHtml(c) + (c.f ? '<button type="button" class="rm-fc" data-fm="' + c.f + '">' + W('수식 카드 보기 →', 'Open formula card →') + '</button>' : '') + '</article>';
   function node(s, lk) {
     const sel = subject(C.sel()), on = sel === s, l = lk.pre.includes(s) || lk.post.includes(s);
     const dim = proc >= 0 ? !s[6].includes(proc) : sel ? !on && !l : track && track !== s[1];
@@ -1032,6 +1062,9 @@ body.rm-lock { overflow:hidden; }
     else if (d.jx) C.openJx(d.jx);
     else if (d.fm) C.openFormula(d.fm);
     else if (d.job) C.openJob(d.job);
+    else if (d.buy) C.buy();
+    else if (d.login) C.login();
+    else if (d.reload) { fullFail = false; loadFull(); document.querySelectorAll('[data-reload]').forEach((b) => { b.querySelector('em').textContent = W('불러오는 중…', 'Loading…'); }); }
     else if (d.sub || d.con) {
       const f = d.con ? find(d.con) : null, id = f ? f[0][0] : d.sub; if (!id) return true;
       if (f) { hit = d.con; ptab = 'c'; shown = ''; }
@@ -1068,7 +1101,8 @@ body.rm-lock { overflow:hidden; }
       if (!x) h += '<p class="rm-use">' + (tFail ? W('개념을 불러오지 못했다. 인터넷 연결을 확인하고 다시 열기', 'Concepts did not load. Check your connection and reopen.') : W('불러오는 중…', 'Loading…')) + '</p>';
       else {
         h += figure(x.g) + x.c.map((c) => concept(c)).join('');
-        if (x.m) h += '<div class="rm-ms"><b>' + W('헷갈리기 쉬운 점', 'Common mix-up') + '</b><p>' + E(L(x.m)) + '</p></div>';
+        if (x.m) h += mixHtml(s);
+        h += buyBox(s);
         if (lk.pre.length) h += '<h4>' + W('먼저 볼 과목', 'Learn first') + '</h4>' + rel(lk.pre);
         if (lk.post.length) h += '<h4>' + W('이어지는 과목', 'Leads to') + '</h4>' + rel(lk.post);
       }
@@ -1143,7 +1177,7 @@ body.rm-lock { overflow:hidden; }
       let last = ''; try { last = localStorage.getItem(LAST) || ''; } catch (e) { /* 무시 */ }
       if (last && !C.sel()) major = MAJORS.find((m) => m.id === last) || major;
       if (!wideQ.rm) { wideQ.rm = 1; [wideQ, midQ].forEach((q) => q.addEventListener('change', () => { if (root && root.offsetParent) { shown = ''; draw(); sheet(); } })); }   // 창 크기를 바꾸면 배치도 바꾼다
-      shown = '';
+      shown = ''; seenPaid = C.paid(); if (seenPaid !== 'on') full = null;
       draw(); sheet();
       if (!T) load().then(() => {
         // 직무 지도에서 이미 고른 전공이 있으면 그 전공으로 시작한다
@@ -1152,6 +1186,14 @@ body.rm-lock { overflow:hidden; }
       });
     },
     sync() { if (!root || !C) return; draw(); sheet(); },
+    // 로그인·이용권 상태가 바뀌었을 때
+    gate() {
+      if (!C) return; const st = C.paid();
+      if (st !== 'on') full = null;
+      if (st === seenPaid) return;
+      seenPaid = st; fullFail = false;
+      if (root && root.offsetParent) { shown = ''; draw(); sheet(); }
+    },
     hide() { pickOpen = false; const el = document.getElementById('rmSheet'); if (el) { el.classList.remove('on'); el.innerHTML = ''; } shown = ''; opener = null; }
   };
 })();

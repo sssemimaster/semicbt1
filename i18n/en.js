@@ -9977,6 +9977,8 @@ Object.assign(window.I18N_EN, {
   "이용권으로 열리는 풀이": "This explanation opens with a pass",
   "본문 식의 뜻과 기호 설명": "What the equation in the article means, symbol by symbol",
   "색으로 나눈 식, 변수, 적용 범위, 설명 순서, 면접 질문": "Color-coded equation, variables, scope, explanation order and interview questions",
+  "전공 로드맵 해설": "Major roadmap notes",
+  "개념별 반도체에서의 쓰임·헷갈리기 쉬운 점": "How each concept is used in chips, and common mix-ups",
   "전체 수식 카드·연습과 이론 글 속 수식 창": "Every formula card and drill, plus the formula sheet in theory articles",
   "관련 수식": "Related formulas",
   "수식 보기": "View the formula",

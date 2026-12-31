@@ -35,3 +35,7 @@
 ## 잘 맞는 직무
 
 `data/majors.json`의 기존 연결을 그대로 쓴다. 근거는 `career-map-2026-12-30.md`.
+
+## 이용권 전환 (같은 날)
+
+개념의 '반도체에서의 쓰임'과 '헷갈리기 쉬운 점'은 맛보기만 `data/track.json` 에 남기고 원본을 비공개 저장소 `semicbt-api` 의 `premium-track/track.json` 으로 옮겼다. 내용과 위의 대조 범위는 그대로이며 새로 가져온 자료는 없다.

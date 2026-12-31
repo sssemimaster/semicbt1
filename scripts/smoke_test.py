@@ -139,6 +139,36 @@ async def check(browser, base, lang, width, dark):
     if not shut:
         fails.append(f"[{tag}] 이용권 없이 수식 창이 하나도 열리지 않음")
     print(f"{tag}: 이용권 없는 수식 창 {shut}개 확인")
+    # 전공 로드맵: 공개 파일에는 맛보기의 해설만 있어야 한다(전체는 서버가 이용권을 확인하고 준다)
+    tk = json.load(open("data/track.json", encoding="utf-8"))
+    taste = {i for m in tk["majors"].values() for i in m["first"]}
+    tops = {m["first"][0] for m in tk["majors"].values()}
+    for name, s in tk["subjects"].items():
+        fails.extend(f"[{tag}] 로드맵 {c['id']}: 공개 파일에 유료 해설이 있거나 맛보기 해설이 없음" for c in s["c"] if (c["id"] in taste) != ("u" in c))
+        if "m" in s and isinstance(s["m"], list) != any(c["id"] in tops for c in s["c"]):
+            fails.append(f"[{tag}] 로드맵 {name}: '헷갈리기 쉬운 점' 공개 여부가 맛보기 규칙과 다름")
+    await pg.evaluate("navTo('view-roadmap')")
+    await pg.wait_for_timeout(800)
+    locks = """(()=>{const b=[...document.querySelectorAll('#rmSheet.on .rm-panel, .rm-side .rm-panel')].pop();
+        return b?[b.querySelectorAll('[data-lku],[data-lkm]').length,b.querySelectorAll('.rm-buy').length,b.querySelectorAll('.rm-cc p.u').length,b.querySelectorAll('.rm-cc').length]:null})()"""
+    await pg.evaluate("window.__tk=0;apiJson=async(p)=>{if(p!=='/content/track')return {status:404,body:{}};window.__tk++;const t=await (await fetch('data/track.json')).json(),u={},m={};Object.entries(t.subjects).forEach(([k,s])=>{s.c.forEach(c=>u[c.id]=c.u||['검사용','test']);if(s.m)m[k]=Array.isArray(s.m)?s.m:['검사용','test']});return {status:200,body:{body:JSON.stringify({u,m})}}}")
+    await pg.evaluate("rmOpenSheet(RM.majors.find(x=>x.id===(localStorage.getItem('semiCbtTrackMajor')||'chem')).subjects[0][0])")
+    await pg.wait_for_timeout(300)
+    off = await pg.evaluate(locks)
+    if not off or not off[0] or off[1] != 1 or await pg.evaluate("window.__tk"):
+        fails.append(f"[{tag}] 로드맵: 이용권 없는 과목 창의 잠금이 이상함 {off}")
+    await pg.evaluate("window.__acct=[acct.user,PRM.loaded];acct.user={uid:'smoke',displayName:'smoke'};PRM.loaded=true;PRM.unlocked.add('track');window.RM.gate()")
+    await pg.wait_for_timeout(500)
+    on = await pg.evaluate(locks)
+    if not on or on[0] or on[1] or on[2] != on[3]:
+        fails.append(f"[{tag}] 로드맵: 이용권이 있는데 해설이 열리지 않음 {on}")
+    await pg.evaluate("[acct.user,PRM.loaded]=window.__acct;PRM.unlocked.delete('track');window.RM.gate()")
+    await pg.wait_for_timeout(300)
+    again = await pg.evaluate(locks)
+    if not again or again[0] != (off or [0])[0]:
+        fails.append(f"[{tag}] 로드맵: 이용권이 끝난 뒤에도 해설이 남음 {again}")
+    await pg.evaluate("rmCloseSheet()")
+    await pg.wait_for_timeout(300)
     # 수식 암기 화면: 이용권이 없으면 data.free 의 맛보기만 열리고, 연습·요약·면접 모음에도 그것만 나온다
     fm = json.load(open("data/formulas.json", encoding="utf-8"))
     free, every = set(fm["free"]), [f["id"] for f in fm["formulas"]]
