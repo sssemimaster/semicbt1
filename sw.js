@@ -32,6 +32,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin === self.location.origin && url.pathname.startsWith('/__/')) return;   // 로그인 도우미 파일은 저장하지 않고 그대로 통과
   if (url.origin === self.location.origin) { e.respondWith(networkFirst(req)); return; }
   if (EXTERNAL.includes(url.hostname)) e.respondWith(cacheFirst(req));
 });
