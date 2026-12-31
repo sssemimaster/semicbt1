@@ -4,7 +4,7 @@
 // window.FIREBASE_CONFIG = { apiKey: "...", authDomain: "프로젝트ID.firebaseapp.com", projectId: "프로젝트ID", appId: "..." };
 window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyBxosH5zBUUfxHnrw5Lo3_wz22RDWj7oB4",
-  authDomain: "semicarve-ffc24.firebaseapp.com",
+  authDomain: "semicarve.com",
   projectId: "semicarve-ffc24",
   storageBucket: "semicarve-ffc24.firebasestorage.app",
   messagingSenderId: "345412379640",

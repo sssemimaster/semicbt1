@@ -2,9 +2,11 @@
   {
     "date": "2026-12-31",
     "ko": [
+      "팝업이 차단된 브라우저에서의 구글 로그인 오류 수정",
       "‘Dust of Mind’ 보스별 배경음악 추가 (보스 단계에 따라 악기가 더해짐)"
     ],
     "en": [
+      "Fixed Google sign-in failing when pop-ups are blocked",
       "Dust of Mind: music added for each boss (more instruments join as the fight goes on)"
     ]
   },
