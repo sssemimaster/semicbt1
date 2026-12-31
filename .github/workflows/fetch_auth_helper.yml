@@ -25,15 +25,26 @@ jobs:
         set -euo pipefail
         base=https://semicarve-ffc24.firebaseapp.com/__
         mkdir -p __/auth __/firebase
-        get() { curl -fsS --retry 3 "$base/$1" -o "__/$2"; test -s "__/$2"; }
+        failed=0
+        # get <원본> <저장 위치> <required|optional> : 파일마다 결과를 남기고, 필수 파일이 빠지면 마지막에 실패시킨다.
+        get() {
+          code=$(curl -sS --retry 3 -o /tmp/dl -w '%{http_code}' "$base/$1") || code=000
+          echo "$1 -> HTTP $code"
+          if [ "$code" = 200 ] && [ -s /tmp/dl ]; then cp /tmp/dl "__/$2"
+          elif [ "$3" = required ]; then echo "::error::$1 받기 실패 (HTTP $code)"; failed=1
+          else echo "::warning::$1 없음 (HTTP $code), 건너뜀"
+          fi
+          rm -f /tmp/dl
+        }
         # handler, iframe 은 GitHub Pages 가 HTML 로 내보내도록 .html 을 붙여 저장한다. (주소는 확장자 없이 그대로 열린다)
-        get auth/handler        auth/handler.html
-        get auth/handler.js     auth/handler.js
-        get auth/experiments.js auth/experiments.js
-        get auth/iframe         auth/iframe.html
-        get auth/iframe.js      auth/iframe.js
-        get firebase/init.json  firebase/init.json
-        python3 -c "import json; assert json.load(open('__/firebase/init.json'))['projectId'] == 'semicarve-ffc24'"
+        get auth/handler        auth/handler.html       required
+        get auth/handler.js     auth/handler.js         required
+        get auth/experiments.js auth/experiments.js     required
+        get auth/iframe         auth/iframe.html        required
+        get auth/iframe.js      auth/iframe.js          required
+        # init.json 은 Firebase Hosting 을 쓰지 않는 프로젝트에는 없을 수 있다. 로그인 창은 설정값을 주소로 받는다.
+        get firebase/init.json  firebase/init.json      optional
+        exit $failed
 
     - name: Commit and push
       run: |
