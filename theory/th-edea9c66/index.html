@@ -17,7 +17,10 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Bowing 현상 정리 — 4. 식각 공정 (Etching) | 반도체 새김</title>
-  <meta name="description" content="마스크 모서리는 이온 충돌에 가장 약해 식각이 진행될수록 비스듬하게 깎인다. 이 면에 낮은 각도로 부딪친 이온은 에너지를 크게 잃지 않고 튕겨 방향을 바꾼다."><link rel="canonical" href="https://semicarve.com/theory/th-edea9c66/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Bowing 현상 정리 — 4. 식각 공정 (Etching) | 반도체 새김"><meta property="og:description" content="마스크 모서리는 이온 충돌에 가장 약해 식각이 진행될수록 비스듬하게 깎인다. 이 면에 낮은 각도로 부딪친 이온은 에너지를 크게 잃지 않고 튕겨 방향을 바꾼다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-edea9c66/">
+  <!-- 앱 설치 정보. PWABuilder 같은 도구는 스크립트를 실행하지 않고 HTML 에서 찾으므로 여기에 그대로 적는다 -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="description" content="반도체 제조 공정에서 식각은 원하는 패턴을 정확하게 형성하는 데 필수적이다. 하지만 식각이 제대로 이루어지지 않으면 설계와 다른 모양이 나와 회로 성능이 떨어지거나 불량이 발생할 수 있다."><link rel="canonical" href="https://semicarve.com/theory/th-edea9c66/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Bowing 현상 정리 — 4. 식각 공정 (Etching) | 반도체 새김"><meta property="og:description" content="반도체 제조 공정에서 식각은 원하는 패턴을 정확하게 형성하는 데 필수적이다. 하지만 식각이 제대로 이루어지지 않으면 설계와 다른 모양이 나와 회로 성능이 떨어지거나 불량이 발생할 수 있다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-edea9c66/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -863,7 +866,6 @@
         document.head.appendChild(s);
       };
       document.write('<link rel="stylesheet" href="' + base + 'tw.css" onerror="__twFallback()">');
-      document.write('<link rel="manifest" href="' + base + 'manifest.webmanifest"><link rel="apple-touch-icon" href="' + base + 'icons/apple-touch-icon.png">');
     })();
   </script>
 <style id="waferCss">
@@ -2016,7 +2018,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bowing 현상", "description": "마스크 모서리는 이온 충돌에 가장 약해 식각이 진행될수록 비스듬하게 깎인다. 이 면에 낮은 각도로 부딪친 이온은 에너지를 크게 잃지 않고 튕겨 방향을 바꾼다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-edea9c66/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "Bowing 현상"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bowing 현상", "description": "반도체 제조 공정에서 식각은 원하는 패턴을 정확하게 형성하는 데 필수적이다. 하지만 식각이 제대로 이루어지지 않으면 설계와 다른 모양이 나와 회로 성능이 떨어지거나 불량이 발생할 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-edea9c66/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "Bowing 현상"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,88 +2650,74 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 4. 식각 공정 (Etching) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">Bowing 현상</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#Bowing현상</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>Bowing 현상</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 4. 식각 공정 (Etching) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">Bowing 현상</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#Bowing현상</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>식각 공정에서의 Bowing 문제</div>
 
-<p class="th-gist">건식 식각에서 깊은 홈이나 구멍의 옆벽이 가운데에서 불룩하게 파이는 현상이다.</p>
+<p class="th-gist">홈이나 구멍의 옆벽이 휘면 이후에 막을 고르게 채우기 어렵다. 그만큼 소자의 신뢰성이 떨어진다.</p>
 
-<p><strong>보잉</strong>(Bowing)은 깊은 홈이나 구멍을 건식 식각할 때, 옆벽의 특정 높이가 마스크에서 정한 폭보다 넓게 파여 항아리 모양이 되는 현상이다. 보통 마스크 바로 아래에서 위쪽 옆벽에 나타난다. 폭이 가장 넓은 곳의 선폭을 <strong>보잉 CD</strong>라 하며, 위(Top), 보잉, 바닥(Bottom)의 세 선폭을 함께 관리한다. 보잉의 크기는 흔히 보잉 CD에서 위 선폭을 뺀 값이나 두 값의 비로 나타낸다. 3D 낸드의 채널 홀이나 DRAM 커패시터처럼 종횡비가 큰 구조에서 특히 문제가 된다.</p>
+<p>반도체 제조 공정에서 식각은 원하는 패턴을 정확하게 형성하는 데 필수적이다. 하지만 식각이 제대로 이루어지지 않으면 설계와 다른 모양이 나와 회로 성능이 떨어지거나 불량이 발생할 수 있다. 특히, <strong>Bowing 현상</strong>은 트렌치나 <button type="button" class="th-term" data-def="위아래 층의 배선을 이어 주는, 금속으로 채운 작은 구멍이다.">비아</button> 홀의 측벽이 불규칙하게 휘어지는 문제를 일으킨다. 이는 이후 공정에서 도전물질이나 절연물질을 채울 때 균일하지 않은 두께를 만들어 신뢰성을 저하시킨다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">정의</span>Bowing 현상의 정의와 발생 배경</div>
+
+<p class="th-gist">건식 식각 중에 홈이나 구멍의 옆벽이 활처럼 휘는 현상이다. 이온 일부가 비스듬히 들어와 옆벽까지 깎기 때문에 생긴다.</p>
+
+<p>Bowing 현상은 주로 <strong>건식 식각</strong> 과정에서 발생한다. 건식 식각은 플라즈마를 이용해 식각 가스를 이온화하여 표면을 깎아내는 방식이다. 이때 이온이 수직으로 가속되어 바닥을 주로 식각하지만, 측벽도 일부 에너지를 받아 식각되어 측벽이 휘어지는 현상이 나타난다. Bowing은 트렌치나 비아 홀의 깊이를 따라 측벽이 불규칙하게 휘어지는 형태로 나타나며, 이는 이온의 각도 분포와 식각 가스의 반응성에 큰 영향을 받는다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>Bowing 현상의 영향</div>
+
+<p class="th-gist">패턴의 폭이 설계와 달라져 소자의 전기적 특성이 흔들린다. 미세 공정일수록 영향이 크다.</p>
+
+<p>Bowing 현상은 반도체 소자의 패턴 형성에 영향을 미친다. 특히, 미세 공정에서의 Bowing은 회로의 전기적 특성을 변형시켜 소자의 성능을 저하시킬 수 있다. 또한, 이후 공정에서의 결함 발생 가능성을 높인다. 따라서 Bowing 현상을 최소화하여 식각 공정의 품질을 높일 수 있다. 이 현상을 줄이기 위해 식각 조건을 최적화하고, 적절한 식각 장비를 선택하는 것이 필요하다.</p>
 <figure class="dg" data-dg="bowing" data-cap="튕긴 이온이 측벽 중간을 때려 홀이 불룩해지는 보잉의 원인과 대책"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">영향</span>옆벽이 휘면 생기는 문제</div>
+<div class="custom-badge-heading"><span class="custom-badge">발생 원인</span>Bowing 현상의 발생 원인</div>
 
-<p class="th-gist">이웃 구멍과의 벽이 얇아지고, 안을 채울 때 빈틈이 생긴다.</p>
+<p class="th-gist">플라즈마에서 이온의 방향과 에너지가 고르지 않은 것이 주된 원인이다.</p>
 
-<ul>
-<li><strong>벽 두께 감소</strong>: 구멍이 촘촘하면 불룩해진 만큼 이웃 구멍과의 벽이 얇아진다. 심하면 두 구멍이 이어져 누설이나 단락이 된다.</li>
-<li><strong>구조의 기울어짐</strong>: 얇아진 벽이나 전극은 뒤 공정에서 휘거나 쓰러지기 쉽다.</li>
-<li><strong>채움 불량</strong>: 가운데가 넓고 입구가 좁으면 막이 입구를 먼저 막아 속에 <button type="button" class="th-term" data-def="막 안에 채워지지 않고 남은 빈 공간이다.">보이드</button>가 남는다.</li>
-<li><strong>특성 편차</strong>: 셀마다 폭이 다르면 저항과 용량, 동작 전압이 흩어진다.</li>
-</ul>
-<div class="custom-badge-heading"><span class="custom-badge">구분</span>비슷한 불량과의 차이</div>
+<p>Bowing 현상은 주로 <strong>건식 식각</strong> 공정에서 발생한다. 이 현상은 식각 공정 중에 발생하는 이온과 플라즈마의 비균일한 충돌로 인한 것이다. 특히, 트렌치의 측벽에서 이온이 과도하게 충돌하면 측벽이 과도하게 식각되어 곡선 형태로 변형된다. 이로 인해 측벽이 안쪽으로 휘어지는 '보잉' 형태가 형성된다. 이는 식각 공정에서의 이온 밀도, 에너지의 비대칭성, 그리고 플라즈마의 비균질성 등 다양한 요인에 의해 영향을 받는다.</p>
+<aside class="th-note"><b>표면 불균일과의 차이</b>Bowing 현상은 단순한 표면 불균일성이 아니다. 이는 주로 건식 식각에서 발생하며, 이온과 플라즈마의 비균일한 충돌로 인해 측벽이 변형되는 복합적인 문제다.</aside>
 
-<p class="th-gist">파이는 위치가 다르면 원인도 다르다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">측정 방법</span>Bowing 현상의 측정 방법</div>
 
-<ul>
-<li><strong>언더컷</strong>: 마스크 바로 밑에서부터 옆으로 파인다. 화학적 식각이 지나칠 때 나타난다.</li>
-<li><strong>보잉</strong>: 마스크보다 조금 아래의 옆벽이 불룩해진다.</li>
-<li><strong>노칭</strong>: 바닥의 하부막 경계에서 옆으로 파인다. 하부 절연막에 쌓인 전하가 이온을 휘게 해 생긴다.</li>
-</ul>
-<div class="custom-badge-heading"><span class="custom-badge">원인</span>마스크에서 튕긴 이온</div>
+<p class="th-gist">식각한 단면을 전자현미경(SEM)으로 보고, 옆벽이 휜 정도를 수치로 비교한다.</p>
 
-<p class="th-gist">마스크 모서리가 비스듬히 깎이면 그 면에서 튕긴 이온이 맞은편 옆벽의 한 높이에 몰린다.</p>
+<p>Bowing 현상을 측정하는 방법은 주로 <strong>단면 분석</strong>을 통해 이루어진다. 전자현미경(SEM)이나 원자현미경(AFM)을 사용하여 식각된 트렌치의 단면을 관찰한다. 이러한 분석 기법을 통해 보잉 현상의 정도와 형태를 정밀하게 확인할 수 있다. 특히, 측벽의 곡률이나 변형 정도를 수치화하여 비교할 수 있다. </p>
+<div class="custom-badge-heading"><span class="custom-badge">변수 영향</span>Bowing 현상에 영향을 미치는 변수</div>
 
-<p>마스크 모서리는 이온 충돌에 가장 약해 식각이 진행될수록 비스듬하게 깎인다. 이 면에 낮은 각도로 부딪친 이온은 에너지를 크게 잃지 않고 튕겨 방향을 바꾼다. 수직에서 θ만큼 기운 면에 맞은 이온은 2θ만큼 꺾여 나가고, 맞은편 벽의 일정한 높이를 집중해서 때린다.</p>
-<figure class="lv-fig" data-lv="bow-ions"></figure>
+<p class="th-gist">이온 에너지, 플라즈마 밀도, 식각 시간이 커질수록 심해진다.</p>
 
-<p>마스크 면의 각도가 보잉의 위치와 크기를 바꾼다는 결과는 콘택 식각 연구에서도 보고되어 있다. 마스크에 폴리머나 식각 생성물이 두껍게 붙어 입구가 좁아지는 <strong>넥킹</strong>이 생기면, 그 아래 면에서 튕기는 이온도 늘어난다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">원인</span>넓은 각도의 이온과 전하</div>
+<p>주요 변수로는 <strong>이온 에너지, 플라즈마 밀도, 식각 시간</strong> 등이 있다. 이온 에너지가 높으면 식각 속도가 빨라져 측벽이 더 많이 침식될 수 있다. 플라즈마 밀도가 높으면 이온의 충돌 빈도가 증가하여 Bowing 현상이 심화될 수 있다. 식각 시간이 길어지면 측벽의 변형이 더욱 두드러질 수 있다. 이들 변수의 변화에 따른 Bowing 현상의 영향은 아래 표로 정리할 수 있다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>변수</th>
+<th>증가 시 Bowing 현상</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이온 에너지</td>
+<td>심화</td>
+</tr>
+<tr>
+<td>플라즈마 밀도</td>
+<td>심화</td>
+</tr>
+<tr>
+<td>식각 시간</td>
+<td>심화</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="th-note"><b>공정 변수의 조절</b>Bowing 현상은 식각 공정의 변수 조절로 줄일 수 있다. 예를 들어, 플라즈마 밀도나 이온 에너지를 조절하여 이 현상의 발생을 줄일 수 있다.</aside>
 
-<p class="th-gist">이온이 완전히 수직이 아니거나, 쌓인 전하에 휘면 옆벽에 닿는다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>현업에서의 Bowing 현상 문제</div>
 
-<p>이온은 모두 수직으로 들어오지 않는다. 압력이 높아 시스 안에서 분자와 부딪치면 각도가 퍼지고, 바이어스 전압이 낮아도 옆 방향 속도의 비중이 커진다. 또 홈 안의 절연 벽에 전하가 불균일하게 쌓이면 이온의 길이 휜다. 라디칼에 의한 화학적 식각은 방향이 없으므로, 보호막이 얇은 자리가 있으면 그곳부터 옆으로 깎인다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">보호막</span>옆벽 보호와 테이퍼의 균형</div>
+<p class="th-gist">패턴이 미세하고 깊을수록 심해져 수율을 떨어뜨린다.</p>
 
-<p class="th-gist">보호막이 모자라면 불룩해지고, 지나치면 아래가 좁아진다.</p>
+<p>Bowing 현상은 반도체 제조 공정에서 특히 식각 공정 중에 발생하는 문제로, <button type="button" class="th-term" data-def="반도체 칩의 재료가 되는, 실리콘 등을 얇고 둥글게 잘라 만든 원판이다.">웨이퍼</button>의 균일성에 직접적인 영향을 준다. 건식 식각에서 이온의 방향성이 잘못 제어되면, 식각되는 패턴의 측벽이 불균일하게 깎여 Bowing이 발생한다. 이는 패턴의 전기적 특성을 저하시켜, 최종 소자의 성능에 부정적인 영향을 미칠 수 있다. 특히, 미세한 패턴을 요구하는 최신 반도체 기술에서는 Bowing 현상이 더욱 두드러지며, 이는 수율 저하로 이어질 수 있다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">개선 방법</span>Bowing 현상 개선 방법</div>
 
-<p>옆벽에 폴리머가 적당히 붙어 있으면 튕겨 온 이온을 받아 내고 화학 반응을 막는다. 가스의 탄소 비율을 높이거나 산소를 줄이면 보호막이 두꺼워진다. 하지만 지나치면 입구가 막히고 구멍이 아래로 갈수록 좁아져, 바닥 선폭이 모자라거나 식각이 멈춘다.</p>
-<figure class="lv-fig" data-lv="bow-cd"></figure>
+<p class="th-gist">플라즈마 밀도와 이온 에너지를 알맞게 낮추고, 식각 시간을 필요한 만큼만 쓴다.</p>
 
-<aside class="th-note"><b>시간과 보잉</b>보잉은 바닥에 도달한 뒤의 과식각 동안에도 계속 자란다. 깊이를 확보하려고 시간을 늘리면 옆벽은 그만큼 더 이온을 받는다.</aside>
-
-<div class="custom-badge-heading"><span class="custom-badge">관련 불량</span>넥킹, 비틀림, 기울어짐</div>
-
-<p class="th-gist">깊은 구멍에는 보잉 말고도 입구가 좁아지거나, 비틀리거나, 통째로 기우는 불량이 있다.</p>
-
-<ul>
-<li><strong>넥킹</strong>: 마스크 입구에 폴리머가 쌓여 좁아진다.</li>
-<li><strong>비틀림</strong>(Twisting): 바닥 쪽이 원형을 잃고 구멍마다 제멋대로 치우친다. 전하 축적과 이온의 통계적 편차가 원인으로 꼽힌다.</li>
-<li><strong>기울어짐</strong>(Tilting): 웨이퍼 가장자리의 구멍이 한 방향으로 기운다. 가장자리의 포커스 링이 닳아 시스 경계가 꺾이기 때문이다.</li>
-</ul>
-<figure class="lv-fig" data-lv="bow-tilt"></figure>
-
-<div class="custom-badge-heading"><span class="custom-badge">측정</span>단면 관찰과 비파괴 계측</div>
-
-<p class="th-gist">웨이퍼를 잘라 전자현미경으로 보거나, 빛과 X선의 산란으로 옆벽 모양을 추정한다.</p>
-
-<p>위에서 보는 CD-SEM은 입구의 선폭만 재므로 보잉을 직접 볼 수 없다. 가장 확실한 방법은 웨이퍼를 잘라 단면을 SEM이나 TEM으로 관찰하는 것이지만, 시간이 걸리고 웨이퍼를 버리게 된다. 양산 중에는 반사광 스펙트럼을 모형과 맞추는 OCD나, X선 산란을 이용하는 CD-SAXS 같은 비파괴 방식으로 깊이별 선폭을 추정한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">대책</span>보잉을 줄이는 방법</div>
-
-<p class="th-gist">이온을 곧게 만들고, 마스크를 지키고, 옆벽을 그때그때 보호한다.</p>
-
-<ul>
-<li><strong>이온의 직진성</strong>: 압력을 낮추고 바이어스 전압을 높여 각도 퍼짐을 줄인다. 다만 마스크 소모가 커진다.</li>
-<li><strong>마스크</strong>: 선택비가 높은 하드마스크를 써서 모서리가 덜 깎이게 하고, 마스크 단면을 곧게 만든다.</li>
-<li><strong>가스와 순서</strong>: 식각 중간에 보호막을 다시 입히는 단계를 넣거나, 단계마다 가스 비율을 바꾼다.</li>
-<li><strong>펄스 플라즈마</strong>: 쌓인 전하를 지워 이온이 휘지 않게 한다.</li>
-<li><strong>저온</strong>: 옆벽의 자발적 식각을 억제한다.</li>
-<li><strong>구조 나누기</strong>: 한 번에 뚫는 깊이를 줄이려고 적층을 두세 번에 나눠 쌓고 뚫는다.</li>
-</ul>
-<p>어느 방법도 혼자서 끝내지 못한다. 보잉을 줄이면 속도, 바닥 선폭, 마스크 여유 가운데 하나가 나빠지기 쉬워, 세 선폭과 생산성을 함께 보며 조건을 정한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">배경</span>종횡비의 증가</div>
-
-<p class="th-gist">쌓는 층수가 늘수록 구멍이 깊어져 옆벽이 이온을 받는 시간이 길어진다.</p>
-
-<p>최신 3D 낸드의 채널 홀은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="2026년에 나온 고종횡비 식각 해설 논문은 최신 3D 낸드 채널 홀의 종횡비를 약 100으로 서술한다.">종횡비 100 안팎</button>에 이른다. 깊이가 늘면 식각 시간이 길어지고 바닥에 닿는 이온과 라디칼은 줄어든다. 위쪽 옆벽은 그만큼 오래 노출되므로, 보잉 억제는 고종횡비 식각의 중심 과제가 되었다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-d61158aa/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">습식 식각</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-b942bbf5/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">식각 선택비</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-bf6c60f4/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">건식 식각</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-38867/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">플라즈마 식각</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li></ul></nav></div>
+<p>Bowing 현상을 개선하기 위해서는 여러 가지 방법이 있다. 우선, <strong>플라즈마 밀도</strong>와 <strong>이온 에너지</strong>를 적절히 조절하는 것이 중요하다. 이는 식각의 <button type="button" class="th-term" data-def="방향에 따라 성질이나 반응 속도가 다르다는 뜻이다.">이방성</button>을 높여 Bowing을 줄이는 데 도움이 된다. 또한, 식각 중 <strong>측벽 보호층</strong>을 형성하는 방법도 Bowing을 완화하는 데 효과적이다. 이를 위해 특정 가스를 도입하여, 플라즈마가 측벽에 보호막을 형성하도록 유도할 수 있다. 마지막으로, 식각 시간을 최적화하여 불필요한 식각을 최소화하고, Bowing 발생 가능성을 줄여야 한다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-d61158aa/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">습식 식각</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-b942bbf5/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">식각 선택비</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-bf6c60f4/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">건식 식각</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-38867/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">플라즈마 식각</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
