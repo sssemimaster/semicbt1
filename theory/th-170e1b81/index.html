@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "건식 산화", "description": "산소 분자는 이미 생긴 산화막 속을 확산해 실리콘과 산화막의 계면에 도착하고, 거기서 실리콘과 반응해 새 산화막을 만든다. 그래서 산화막은 위로만 쌓이지 않고 표면 아래의 실리콘을 소모하면서 안쪽으로도 자란다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-170e1b81/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "건식 산화"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "건식 산화", "description": "산소 분자는 이미 생긴 산화막 속을 확산해 실리콘과 산화막의 계면에 도착하고, 거기서 실리콘과 반응해 새 산화막을 만든다. 그래서 산화막은 위로만 쌓이지 않고 표면 아래의 실리콘을 소모하면서 안쪽으로도 자란다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-170e1b81/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "건식 산화"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,12 +2648,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">건식 산화</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#건식산화</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>건식 산화</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">건식 산화</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#건식산화</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>건식 산화</div>
 
 <p class="th-gist">순수한 산소로 실리콘 표면을 산화시켜 SiO₂막을 만드는 방법이다.</p>
 
 <p><strong>건식 산화</strong>(Dry oxidation)는 순수한 산소(O₂) 분위기에서 실리콘 표면을 열산화해 이산화규소(SiO₂)막을 만드는 방법이다. 반응은 Si + O₂ → SiO₂ 한 줄로 쓴다. 웨이퍼를 높은 온도의 퍼니스(또는 급속 열처리 장비)에 넣고 산소를 질소 같은 불활성 기체와 함께 흘려 준다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="열산화 연구와 공정은 대략 750~1200 ℃ 범위에서 이루어진다. 건식 산화막의 성장은 800~1000 ℃ 부근에서 많이 연구되었다.">산화 온도의 범위</button></p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 과정</span>산화막은 실리콘을 먹으며 자란다</div>
+<div class="custom-badge-heading"><span class="custom-badge">과정</span>실리콘 소모와 산화막 성장</div>
 
 <p class="th-gist">산화막은 위로 쌓이기만 하는 것이 아니라 실리콘을 소모하며 안쪽으로도 자란다. 막 두께의 약 44%만큼 실리콘이 줄어든다.</p>
 
@@ -2652,33 +2662,31 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="oxidation" data-cap="열산화 단면: 산화막의 약 44%는 원래 실리콘이 있던 자리에 묻힌다"></figure>
 
 <p>이 사실은 설계에도 영향을 준다. 산화 후에 남는 실리콘이 그만큼 얇아지고, 일부 구간만 산화하면 산화한 자리의 표면이 주변보다 낮아져 단차가 생긴다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 특징</span>느리지만 치밀한 막</div>
+<div class="custom-badge-heading"><span class="custom-badge">특징</span>느리지만 치밀한 막</div>
 
 <p class="th-gist">성장이 느린 대신 막이 치밀하고 두께를 정밀하게 맞추기 쉽다.</p>
 
 <figure class="dg" data-dg="oxide-dry" data-cap="건식 산화의 반응, 치밀한 막, 주요 쓰임"></figure>
 
 <p>건식 산화는 산화막 속에 녹는 산소의 양이 적어서 성장이 느리다. 이 느림은 단점이면서 장점이다. 얇은 막의 두께를 정밀하게 맞추기 쉽고, 천천히 자란 막은 밀도가 높고 절연 내압이 크며 실리콘과의 계면도 깔끔하다. 그래서 전하 트랩과 누설이 작아야 하는 막에는 건식 산화를 쓴다. 같은 온도에서 습식 산화와 견주면 막 품질은 좋고 속도는 한참 느리다.</p>
-<div class="custom-highlight-box">[면접 팁] "건식은 느리지만 치밀하다"에서 멈추지 말고, 왜 그런지(산화막 속의 산화제 농도가 낮아 공급이 적다)와 어디에 쓰는지(게이트·터널 산화막)를 함께 답한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 분위기</span>염소 계열 가스의 첨가</div>
+<div class="custom-badge-heading"><span class="custom-badge">분위기</span>염소 계열 가스의 첨가</div>
 
 <p class="th-gist">염소 계열 가스를 조금 섞으면 나트륨 같은 이동성 이온을 붙잡아 문턱 전압이 안정된다.</p>
 
 <p>산소만 흘리는 대신 염화수소(HCl) 같은 염소 계열 가스를 소량 섞기도 한다. 염소는 산화막에 들어 있는 나트륨 같은 금속 이온을 붙잡아 무력화한다. 이런 이동성 이온은 산화막 속을 움직이며 문턱 전압을 흔들기 때문에 줄여야 한다. 염소를 넣으면 성장 속도도 조금 빨라진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 계면</span>온도와 후처리가 정하는 계면 품질</div>
+<div class="custom-badge-heading"><span class="custom-badge">계면</span>온도와 후처리가 정하는 계면 품질</div>
 
 <p class="th-gist">산화 온도와 결정 방향이 계면의 전하와 결함을 정하고, 이어지는 열처리가 남은 결함을 줄인다.</p>
 
 <p>산화막의 품질은 두께뿐 아니라 실리콘과 만나는 계면의 상태로 정해진다. 산화 온도가 낮을수록 산화막 속의 고정 전하와 계면 트랩이 늘어난다는 보고가 있다. 결정 방향에 따라서도 전하의 양이 달라져, 방향 선택이 소자 특성에 영향을 준다. 산화 뒤에 이어 하는 열처리(어닐링)는 계면에 남은 결함을 줄이는 데 쓰인다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 얇은 건식 산화막은 산화 직전의 표면 상태(자연 산화막, 세정 후 대기 시간)가 두께와 품질에 영향을 준다. 그래서 세정부터 산화까지의 대기 시간을 관리한다.</div>
+<aside class="th-note"><b>산화 전 대기 시간</b>얇은 건식 산화막은 산화 직전의 표면 상태(자연 산화막, 세정 후 대기 시간)가 두께와 품질에 영향을 준다. 그래서 세정부터 산화까지의 대기 시간을 관리한다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 장비</span>퍼니스와 급속 열처리</div>
+<div class="custom-badge-heading"><span class="custom-badge">장비</span>퍼니스와 급속 열처리</div>
 
 <p class="th-gist">많은 웨이퍼를 한 번에 처리하는 퍼니스가 대표 장비이고, 얇은 막에는 급속 열처리 장비도 쓴다.</p>
 
 <p>양산에서 대표적인 장비는 많은 웨이퍼를 한꺼번에 넣는 배치 퍼니스이다. 석영관을 열선이 둘러싸 온도가 고르고, 웨이퍼 사이의 두께 편차를 줄이기 좋다. 웨이퍼를 넣고 온도를 올리는 동안에도 산화가 일어나므로, 승온 구간에 산소를 아주 조금 섞어 주어야 웨이퍼 면 안의 두께가 고르다는 보고가 있다. 얇은 게이트 산화막은 웨이퍼를 한 장씩 빠르게 가열하는 급속 열산화(RTO) 장치로 만들기도 한다. 열처리 시간이 짧아 열 예산이 줄어드는 것이 이유이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 쓰임</span>얇고 품질이 중요한 막</div>
+<div class="custom-badge-heading"><span class="custom-badge">쓰임</span>얇고 품질이 중요한 막</div>
 
 <p class="th-gist">얇고 품질이 중요한 막에 쓴다.</p>
 
@@ -2688,17 +2696,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>패드 산화막</strong>: 질화막과 실리콘 사이에서 응력을 완화한다(LOCOS, STI).</li>
 <li><strong>희생 산화막</strong>: 표면 손상을 산화막으로 바꾼 뒤 한꺼번에 벗겨 낼 때 쓴다.</li>
 </ul>
-<div class="custom-highlight-box">[흔한 오해] 건식 산화가 항상 더 좋은 산화는 아니다. 막 품질은 좋지만 두꺼운 막을 키우기에는 시간이 너무 오래 걸려서, 쓰임에 따라 습식 산화와 나누어 쓴다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>건식 산화는 Si + O₂ → SiO₂ 반응이며, 느리지만 막이 치밀하고 계면이 깨끗해 얇고 품질이 중요한 막에 쓴다.</li>
-<li>산화막 두께의 약 44%는 실리콘이 소모된 몫이다.</li>
-<li>염소(HCl)를 섞으면 나트륨 같은 이동성 이온이 줄고 성장도 조금 빨라진다.</li>
-<li>산화 온도가 낮을수록 고정 전하와 계면 트랩이 늘어나는 경향이 있다.</li>
-<li>배치 퍼니스는 균일도가 좋고, 급속 열산화는 열 예산이 적다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-b99c69f3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">LOCOS와 STI 소자 격리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c43c6705/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">어닐링과 RTP</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c9ab4d6b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Deal-Grove 모델</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c23a5bb2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">게이트 산화막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li></ul></nav></div>
+<aside class="th-note"><b>습식 산화와의 역할 분담</b>건식 산화가 항상 더 좋은 산화는 아니다. 막 품질은 좋지만 두꺼운 막을 키우기에는 시간이 너무 오래 걸려서, 쓰임에 따라 습식 산화와 나누어 쓴다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-b99c69f3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">LOCOS와 STI 소자 격리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c43c6705/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">어닐링과 RTP</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c9ab4d6b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Deal-Grove 모델</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c23a5bb2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">게이트 산화막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "하이브리드 본딩", "description": "칩들이 서로 연결되는 방식이 비효율적이라면, 아무리 내부 성능이 뛰어나도 외부와의 연결에서 병목이 발생할 수 있다. 하이브리드 본딩은 이러한 병목을 줄이기 위해 개발된 기술이다.", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-331f30c3/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "하이브리드 본딩"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "하이브리드 본딩", "description": "칩들이 서로 연결되는 방식이 비효율적이라면, 아무리 내부 성능이 뛰어나도 외부와의 연결에서 병목이 발생할 수 있다. 하이브리드 본딩은 이러한 병목을 줄이기 위해 개발된 기술이다.", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-331f30c3/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "하이브리드 본딩"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,34 +2648,34 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 어드밴스드 패키징 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">하이브리드 본딩</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#하이브리드본딩</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>하이브리드 본딩의 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 어드밴스드 패키징 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">하이브리드 본딩</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#하이브리드본딩</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>하이브리드 본딩의 필요성</div>
 
 <p class="th-gist">칩이 빨라도 칩 사이의 연결이 느리면 병목이 생긴다. 하이브리드 본딩은 이 연결을 훨씬 촘촘하게 만든다.</p>
 
 <p>칩들이 서로 연결되는 방식이 비효율적이라면, 아무리 내부 성능이 뛰어나도 외부와의 연결에서 병목이 발생할 수 있다. 하이브리드 본딩은 이러한 병목을 줄이기 위해 개발된 기술이다. 이 기술은 칩 간의 전기적 연결을 촘촘하게 하여 데이터 전송 속도를 높이고 신호 손실을 줄인다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>하이브리드 본딩 기술의 기본 원리</div>
+<div class="custom-badge-heading"><span class="custom-badge">정의</span>하이브리드 본딩 기술의 기본 원리</div>
 
 <p class="th-gist">범프 없이 두 칩의 구리 패드와 절연막을 직접 맞붙이는 기술이다.</p>
 
 <p>하이브리드 본딩은 <strong>기계적 결합과 전기적 결합을 동시에 이루는</strong> 첨단 패키징 기술이다. 이 기술은 두 개의 칩을 물리적으로 접합하면서, 동시에 전기적인 신호 전달을 위한 경로를 형성한다. 이를 위해 화학적 기계적 연마(CMP)와 같은 표면 평탄화 공정을 거쳐 두 표면을 결합한다. 결합된 표면은 미세한 금속 패턴을 통해 전기 신호를 전달한다. 이렇게 함으로써 기존의 마이크로 <button type="button" class="th-term" data-def="칩과 기판을 전기적으로 잇는 작은 금속 돌기(땜납 공)이다.">범프</button> 방식보다 더 높은 집적도를 달성할 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>하이브리드 본딩의 발전 배경</div>
+<div class="custom-badge-heading"><span class="custom-badge">정의</span>하이브리드 본딩의 발전 배경</div>
 
 <p class="th-gist">칩 사이의 거리가 멀면 신호가 늦고 전력이 많이 든다. 이를 줄이려고 연결을 더 짧고 촘촘하게 만들어 왔다.</p>
 
 <p>하이브리드 본딩 기술은 반도체 집적도가 높아지면서 발전했다. 기존의 패키징 기술은 칩 간의 거리가 멀고, 연결 경로가 길어 신호 지연과 전력 소모가 증가하는 문제를 안고 있었다. 하이브리드 본딩은 이러한 문제를 해결하기 위해 개발되었다. 이 기술은 칩 간의 연결을 더욱 밀접하게 만들어, 데이터 전송 속도를 높이고 전력 효율을 개선한다. 특히, 인공지능과 같은 고성능 컴퓨팅 분야에서 그 중요성이 더욱 부각되고 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 동작 원리</span>하이브리드 본딩의 결합 방식</div>
+<div class="custom-badge-heading"><span class="custom-badge">동작 원리</span>하이브리드 본딩의 결합 방식</div>
 
 <p class="th-gist">절연막끼리 먼저 붙고, 열을 가하면 구리 패드가 이어져 전기가 통한다.</p>
 
 <p>하이브리드 본딩은 <strong>기계적 결합과 전기적 결합을 동시에 이루는</strong> 기술이다. 이 방식은 기계적 강도를 높이기 위해 물리적 접합층을 형성하면서, 전기적 신호 전달을 위한 금속 간의 직접 접촉을 허용한다. 주로 실리콘 <button type="button" class="th-term" data-def="반도체 칩의 재료가 되는, 실리콘 등을 얇고 둥글게 잘라 만든 원판이다.">웨이퍼</button> 표면에 구리(Cu) 패드를 형성하고, 이 패드들이 서로 접촉할 수 있도록 정렬한다. 이후 고온에서 열처리를 통해 금속 간 확산이 일어나 결합이 완성된다. 이 과정은 기존의 와이어 본딩이나 솔더 범프 방식보다 더 높은 밀도의 접합을 가능하게 한다.</p>
 <figure class="dg" data-dg="hybrid-bonding" data-cap="범프 없이 산화막과 구리를 동시에 붙이는 표면 준비와 열처리 단계"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>하이브리드 본딩의 주요 변수</div>
+<div class="custom-badge-heading"><span class="custom-badge">변수 영향</span>하이브리드 본딩의 주요 변수</div>
 
 <p class="th-gist">표면이 거칠면 붙지 않고, 온도가 낮으면 구리가 충분히 이어지지 않는다.</p>
 
 <p>하이브리드 본딩에서 중요한 변수로는 접합 온도, 금속 패드의 재료와 두께, 표면 거칠기 등이 있다. 접합 온도는 금속 간 확산 속도에 직접적인 영향을 미친다. 높은 온도에서는 확산이 촉진되어 빠른 결합이 가능하지만, 과도한 온도는 웨이퍼 변형을 초래할 수 있다. 금속 패드의 재료와 두께는 전기적 특성과 기계적 강도에 영향을 준다. 예를 들어, 구리 패드의 두께는 전기적 저항과 밀접한 관련이 있어, 적절한 두께를 선택하는 것이 중요하다. 표면 거칠기는 접합의 품질에 영향을 미치며, 지나치게 거친 표면은 결합 실패를 유발할 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>기존 기술과의 비교</div>
+<div class="custom-badge-heading"><span class="custom-badge">변수 영향</span>기존 기술과의 비교</div>
 
 <p class="th-gist">와이어 본딩과 솔더 범프보다 연결이 짧아 전기적 성능이 좋고 단단하게 붙는다.</p>
 
@@ -2700,29 +2710,18 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tr>
 </tbody>
 </table></div>
-<div class="custom-highlight-box">[실무 코멘트] 접합면의 거칠기와 청결도가 수율을 좌우하므로 접합 직전에 CMP로 표면을 매우 평탄하게 만든다. 구리 패드는 절연막보다 약간 낮게 만들어 두고, 가열하면 구리가 더 팽창해 맞닿으며 접합된다.</div>
+<aside class="th-note"><b>접합면의 준비</b>접합면의 거칠기와 청결도가 수율을 좌우하므로 접합 직전에 CMP로 표면을 매우 평탄하게 만든다. 구리 패드는 절연막보다 약간 낮게 만들어 두고, 가열하면 구리가 더 팽창해 맞닿으며 접합된다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>하이브리드 본딩의 현장 문제점</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>하이브리드 본딩의 현장 문제점</div>
 
 <p class="th-gist">위치를 매우 정밀하게 맞춰야 하고 비용이 높다. 재료마다 다른 열팽창도 고려해야 한다.</p>
 
 <p>하이브리드 본딩은 기계적 결합과 전기적 결합을 동시에 이루는 기술로, 첨단 패키징에서 주목받고 있다. 그러나 실무에서는 몇 가지 문제점이 발생한다. 첫째, <strong>정렬 오차</strong>가 있다. 매우 정밀한 위치 정렬이 필요하지만, 미세한 오차가 발생하면 전기적 연결에 문제가 생길 수 있다. 둘째, <strong>온도 제어</strong>가 어렵다. 본딩 과정에서 고온이 필요하지만, 온도가 높아지면 재료의 특성이 변할 수 있다. 마지막으로, <strong>재료 선택</strong>이 복잡하다. 다양한 재료가 결합되기 때문에 <button type="button" class="th-term" data-def="온도가 오를 때 재료가 얼마나 늘어나는지를 나타내는 값이다.">열팽창 계수</button>와 같은 물리적 특성을 고려해야 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>하이브리드 본딩의 개선 방향</div>
+<div class="custom-badge-heading"><span class="custom-badge">개선 방법</span>하이브리드 본딩의 개선 방향</div>
 
 <p class="th-gist">정렬 장비의 정밀도를 높이고, 열팽창을 맞출 수 있는 재료를 개발한다.</p>
 
-<p>하이브리드 본딩의 문제점을 해결하기 위해 몇 가지 개선 방향이 제시되고 있다. 먼저, 정렬 오차를 줄이기 위해 <strong>정밀한 장비</strong>가 필요하다. 최신 장비는 나노미터 수준의 정밀도를 제공하여 오차를 최소화한다. 또한, 온도 제어 문제는 <strong>냉각 시스템</strong>을 통해 해결할 수 있다. 냉각 시스템은 고온 환경에서도 재료의 특성을 안정적으로 유지하도록 도와준다. 마지막으로, 재료 선택 문제는 <strong>복합 재료</strong>의 사용으로 접근할 수 있다. 복합 재료는 서로 다른 특성을 가진 재료를 조합하여 열팽창 계수와 같은 물리적 특성을 조절할 수 있다.</p>
-<div class="custom-highlight-box">[면접 팁] 범프 없이 구리 패드와 절연막이 동시에 직접 접합된다는 점이 핵심이라고 말한다. 마이크로범프보다 접합 간격을 줄일 수 있어 HBM의 고단 적층과 칩렛에 쓰인다는 활용처로 이어간다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>하이브리드 본딩은 기계적·전기적 결합을 동시에 수행</li>
-<li>정렬 오차는 전기적 연결 문제를 유발</li>
-<li>고온 제어는 재료 특성 변화에 주의</li>
-<li>정밀 장비와 냉각 시스템으로 문제 해결</li>
-<li>복합 재료는 물리적 특성 조절에 유리</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-aa6a5304/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">칩렛과 UCIe</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-2ed0b60b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">팬아웃 웨이퍼 레벨 패키지 (FOWLP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8f8e019c/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">HBM 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8529cc0e/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">2.5D 인터포저</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li></ul></nav></div>
+<p>하이브리드 본딩의 문제점을 해결하기 위해 몇 가지 개선 방향이 제시되고 있다. 먼저, 정렬 오차를 줄이기 위해 <strong>정밀한 장비</strong>가 필요하다. 최신 장비는 나노미터 수준의 정밀도를 제공하여 오차를 최소화한다. 또한, 온도 제어 문제는 <strong>냉각 시스템</strong>을 통해 해결할 수 있다. 냉각 시스템은 고온 환경에서도 재료의 특성을 안정적으로 유지하도록 도와준다. 마지막으로, 재료 선택 문제는 <strong>복합 재료</strong>의 사용으로 접근할 수 있다. 복합 재료는 서로 다른 특성을 가진 재료를 조합하여 열팽창 계수와 같은 물리적 특성을 조절할 수 있다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-aa6a5304/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">칩렛과 UCIe</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-2ed0b60b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">팬아웃 웨이퍼 레벨 패키지 (FOWLP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8f8e019c/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">HBM 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8529cc0e/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">2.5D 인터포저</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "게이트 산화막", "description": "MOSFET에서 게이트 전극과 채널 사이에 끼어 있는 얇은 절연막이 게이트 산화막(Gate Oxide)이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-c23a5bb2/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "게이트 산화막"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "게이트 산화막", "description": "MOSFET에서 게이트 전극과 채널 사이에 끼어 있는 얇은 절연막이 게이트 산화막(Gate Oxide)이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-c23a5bb2/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "게이트 산화막"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,12 +2648,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">게이트 산화막</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#게이트산화막</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>게이트 산화막</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">게이트 산화막</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#게이트산화막</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>게이트 산화막</div>
 
 <p class="th-gist">게이트와 채널 사이의 얇은 절연막이다. 얇을수록 게이트가 채널을 더 강하게 제어한다.</p>
 
 <p>MOSFET에서 게이트 전극과 채널 사이에 끼어 있는 얇은 절연막이 <strong>게이트 산화막</strong>(Gate Oxide)이다. 게이트에 전압을 걸면 이 막을 가로질러 전계가 생기고, 그 전계가 채널에 전자를 끌어모아 트랜지스터를 켠다. 막이 얇을수록 같은 전압으로 채널을 더 세게 제어할 수 있고, 두꺼울수록 절연은 확실하지만 제어력이 떨어진다. 그래서 소자를 줄여 온 지난 수십 년 동안 게이트 산화막은 계속 얇아졌다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 성장</span>실리콘을 태워서 만든 막</div>
+<div class="custom-badge-heading"><span class="custom-badge">성장</span>실리콘을 태워서 만든 막</div>
 
 <p class="th-gist">실리콘을 직접 산화시켜 만들기 때문에 계면이 깨끗하다. 막질이 좋은 건식 산화를 쓴다.</p>
 
@@ -2654,12 +2664,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$x^2 + Ax = B(t+\tau)$ · 짧은 시간에는 두께가 $\dfrac{B}{A}t$로 시간에 비례하고, 긴 시간에는 $\sqrt{Bt}$로 늘어난다. B/A를 선형 상수, B를 포물선 상수라고 부르며 둘 다 온도에 지수적으로 의존한다. A와 B는 이론값이 아니라 실험 자료에 맞춘 값이다.</div></details>
 
 <p>건식(산소)과 습식(수증기) 산화는 속도가 크게 다르다. 습식은 산화막 속에서 수증기의 확산이 빠르고 용해도가 높아 훨씬 빨리 자라서 두꺼운 필드 산화막에 쓰고, 느리지만 막질이 좋은 건식은 게이트 산화막에 쓴다. 이 모델은 두꺼운 막에는 잘 맞지만 건식으로 약 25~30 nm보다 얇은 막에서는 실제 성장이 예측보다 빠르다. 그래서 게이트 산화막처럼 매우 얇은 막은 초기 구간을 보정한 모델로 다룬다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 계면</span>실리콘과 산화막 사이의 결함</div>
+<div class="custom-badge-heading"><span class="custom-badge">계면</span>실리콘과 산화막 사이의 결함</div>
 
 <p class="th-gist">계면에는 결합이 끊긴 실리콘이 남아 문턱 전압과 이동도를 해친다. 수소 열처리로 이 자리를 막는다.</p>
 
 <p>실리콘과 산화막이 만나는 계면은 두 물질의 구조가 다르기 때문에 결합 손이 남는 실리콘 원자가 생긴다. 이 결함을 Pb 센터라고 부르고, 전자를 붙잡아 문턱 전압을 흔들고 이동도를 떨어뜨린다. 그래서 제조 끝 단계에서 수소가 섞인 기체로 열처리해 결합 손에 수소를 붙여 막는다. 그래도 완전히 없애지는 못하며, 수소가 떨어져 나가면 결함이 다시 살아나기 때문에 BTI와 핫 캐리어 같은 열화로 이어진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚖️ 한계</span>너무 얇아진 산화막</div>
+<div class="custom-badge-heading"><span class="custom-badge">한계</span>너무 얇아진 산화막</div>
 
 <p class="th-gist">산화막이 1.2 nm 수준까지 얇아지면 전자가 막을 그대로 건너는 직접 터널링 때문에 누설이 급증한다.</p>
 
@@ -2667,31 +2677,20 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>초박막에서는 폴리실리콘 게이트의 붕소가 산화막을 뚫고 채널로 퍼져 나가는 문제도 생겼다. 이를 막으려고 180 nm 세대 무렵부터 산화막에 질소를 넣은 질화 산화막(SiON)을 썼다. 질소는 붕소 침투를 막고 유전율을 약간 높여 주었다. 그러나 이 방법으로도 두께를 더 줄일 수는 없었다.</p>
 <figure class="dg" data-dg="gate-oxide" data-cap="산화막 두께에 따른 게이트 제어력과 누설 전류, High-k의 효과"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 대안</span>High-k와 금속 게이트</div>
+<div class="custom-badge-heading"><span class="custom-badge">대안</span>High-k와 금속 게이트</div>
 
 <p class="th-gist">유전율이 높은 High-k 재료를 쓰면 막을 두껍게 하면서도 같은 용량을 얻는다. 금속 게이트와 함께 도입되었다.</p>
 
 <p>해결책은 유전율이 높은 재료로 같은 전기적 효과를 더 두꺼운 막으로 내는 것이다. 하프늄 산화물(HfO₂) 같은 <strong>High-k</strong> 재료를 쓰면 물리적으로는 두꺼워서 터널링이 줄고, 전기적으로는 얇은 SiO₂와 같은 용량이 나온다. 이 전기적 두께를 <strong>등가 산화막 두께</strong>(EOT)로 비교한다. 인텔은 2007년 45 nm 공정에 High-k와 금속 게이트를 도입하면서 게이트 누설을 NMOS에서 25배 이상, PMOS에서 1000배 가까이 줄였다고 발표했다. 22 nm 트라이게이트에서는 EOT가 0.9 nm 수준이었다.</p>
 <p>High-k는 폴리실리콘 게이트와 어울리지 않아서 금속 게이트와 함께 도입되었다. 또 High-k와 실리콘 사이에는 아주 얇은 SiO₂ 층을 일부러 남겨 계면 품질을 지킨다. 증착된 High-k 막에서는 열처리 후에도 결합 손이 남아 있다는 보고가 있어서, 계면 결함 관리는 여전히 과제이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 신뢰성</span>시간 의존 절연 파괴</div>
+<div class="custom-badge-heading"><span class="custom-badge">신뢰성</span>시간 의존 절연 파괴</div>
 
 <p class="th-gist">전압이 오래 걸리면 막 속에 결함이 쌓이고, 결함이 게이트에서 채널까지 이어지면 절연이 깨진다.</p>
 
 <p>산화막은 처음에 잘 만들어도 쓰는 동안 서서히 손상된다. 게이트에 전압이 걸린 채 전하가 막을 지나다니면 결합이 끊겨 결함이 무작위로 생겨난다. 결함이 쌓이다가 게이트에서 채널까지 한 줄로 이어지면 그 길로 전류가 쏟아져 절연이 깨지는데, 이것이 <strong>시간 의존 절연 파괴</strong>(TDDB)이다. 결함이 이어지는 이 과정은 확률적이라서 같은 조건의 소자도 수명이 제각각이고, 그래서 통계적으로 다룬다.</p>
 <figure class="dg" data-dg="oxide-defects" data-cap="결함이 쌓여 절연이 깨지는 과정"></figure>
 
-<p>막이 얇을수록 이어야 할 거리가 짧아 적은 결함으로도 파괴가 일어난다. 그래서 얇은 산화막은 사용 전압과 온도에 대해 더 보수적으로 설계하고, 높은 전압을 쓰는 입출력 소자에는 따로 두꺼운 산화막을 둔다. 파괴가 천천히 진행되는 연성 파괴와 갑자기 일어나는 경성 파괴로 구분하기도 한다.</p>
-<div class="custom-highlight-box">[면접 팁] 게이트 산화막 질문은 "왜 얇게 만들고, 왜 더 얇아질 수 없었는가"의 흐름으로 답하면 좋다. 제어력을 위해 얇게 → 터널링 누설 → High-k와 금속 게이트로 EOT는 줄이고 물리적 두께는 유지 → 신뢰성(TDDB)은 얇을수록 불리. 열산화는 딜-그로브 모델로 설명하고, 얇은 막에서는 모델이 어긋난다는 점까지 말하면 인상적이다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>게이트 산화막은 게이트와 채널 사이의 절연막으로, 얇을수록 게이트 제어력이 크다.</li>
-<li>열산화는 산소가 산화막을 통해 실리콘에 닿아 반응하며 자란다. 얇을 땐 시간에 비례, 두꺼워지면 제곱근에 비례한다(딜-그로브).</li>
-<li>건식은 느리지만 막질이 좋아 게이트용, 습식은 빨라서 두꺼운 산화막용이다. 25~30 nm 이하에서는 모델보다 빨리 자란다.</li>
-<li>1~2 nm대에서 직접 터널링 누설이 급증해 한계에 이르렀다. SiON으로 붕소 침투를 막고 High-k와 금속 게이트로 EOT를 줄였다.</li>
-<li>계면 결함은 수소로 막아 두고, 사용 중 결함이 쌓여 이어지면 TDDB로 절연이 깨진다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-b99c69f3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">LOCOS와 STI 소자 격리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c43c6705/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">어닐링과 RTP</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c9ab4d6b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Deal-Grove 모델</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-170e1b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">건식 산화</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li></ul></nav></div>
+<p>막이 얇을수록 이어야 할 거리가 짧아 적은 결함으로도 파괴가 일어난다. 그래서 얇은 산화막은 사용 전압과 온도에 대해 더 보수적으로 설계하고, 높은 전압을 쓰는 입출력 소자에는 따로 두꺼운 산화막을 둔다. 파괴가 천천히 진행되는 연성 파괴와 갑자기 일어나는 경성 파괴로 구분하기도 한다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-b99c69f3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">LOCOS와 STI 소자 격리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c43c6705/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">어닐링과 RTP</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c9ab4d6b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Deal-Grove 모델</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-170e1b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">건식 산화</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

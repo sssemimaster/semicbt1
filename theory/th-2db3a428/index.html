@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "3D NAND 적층 구조", "description": "평면 NAND는 셀을 작게 만들어 용량을 늘렸다. 그런데 셀이 작아지고 서로 가까워질수록 한 셀에 갇힌 전하가 이웃 셀의 문턱 전압을 흔드는 간섭이 커졌고, 한 상태를 구분하는 전자의 수도 수십 개 수준까지 줄었…", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-2db3a428/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "3D NAND 적층 구조"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "3D NAND 적층 구조", "description": "평면 NAND는 셀을 작게 만들어 용량을 늘렸다. 그런데 셀이 작아지고 서로 가까워질수록 한 셀에 갇힌 전하가 이웃 셀의 문턱 전압을 흔드는 간섭이 커졌고, 한 상태를 구분하는 전자의 수도 수십 개 수준까지 줄었…", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-2db3a428/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "3D NAND 적층 구조"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,15 +2648,15 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">3D NAND 적층 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#3DNAND적층구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">🌱 배경</span>평면에서 수직으로</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">3D NAND 적층 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#3DNAND적층구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">배경</span>평면에서 수직으로</div>
 
 <p class="th-gist">평면에서 셀을 더 줄이면 이웃 셀끼리 간섭하고 담는 전자도 너무 적어진다. 그래서 셀을 위로 쌓기 시작했다.</p>
 
 <p>평면 NAND는 셀을 작게 만들어 용량을 늘렸다. 그런데 셀이 작아지고 서로 가까워질수록 한 셀에 갇힌 전하가 이웃 셀의 문턱 전압을 흔드는 간섭이 커졌고, 한 상태를 구분하는 전자의 수도 수십 개 수준까지 줄었다. 패턴을 새기는 포토 공정도 더 이상 쉽게 따라가지 못했다. 가로 방향으로 더 줄이기가 한계에 이르자 셀을 위로 쌓는 길이 열렸다.</p>
 <p>삼성전자는 2013년에 24단을 쌓은 128 Gb 3D V-NAND를 양산했다고 발표했고, 이듬해에는 32단 3비트 제품을 내놓았다. 이때부터 3D NAND가 주류가 되었다.</p>
-<div class="custom-highlight-box">[흔한 오해] 3D NAND는 칩을 여러 장 쌓아 붙인 것이 아니다. 한 장의 웨이퍼 위에서 셀 층을 한꺼번에 쌓고 구멍을 한꺼번에 뚫는다. 칩을 쌓는 것은 HBM이나 패키징 단계의 적층이다. 또 3D NAND의 셀이 모두 플로팅 게이트인 것도 아니다. 주류는 전하 트랩이다.</div>
+<aside class="th-note"><b>셀 적층과 칩 적층</b>3D NAND는 칩을 여러 장 쌓아 붙인 것이 아니다. 한 장의 웨이퍼 위에서 셀 층을 한꺼번에 쌓고 구멍을 한꺼번에 뚫는다. 칩을 쌓는 것은 HBM이나 패키징 단계의 적층이다. 또 3D NAND의 셀이 모두 플로팅 게이트인 것도 아니다. 주류는 전하 트랩이다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>수직 채널 셀</div>
+<div class="custom-badge-heading"><span class="custom-badge">구조</span>수직 채널 셀</div>
 
 <p class="th-gist">게이트 층을 겹겹이 쌓고 수직으로 구멍을 뚫어, 구멍 안쪽 벽을 채널로 쓴다. 층마다 셀이 하나씩 생긴다.</p>
 
@@ -2656,7 +2666,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p>전하를 가두는 층은 대부분의 제조사가 질화막(전하 트랩 방식)을 쓴다. 질화막은 도체가 아니라 절연체이기 때문에 전하가 놓인 자리에 머무르고, 위아래 셀의 질화막으로 쉽게 이어지지 않는다. 덕분에 이웃 셀과의 정전기적 간섭이 평면 플로팅 게이트보다 줄어든다. 다만 전하가 질화막을 따라 옆으로 천천히 퍼지는 현상이 보존 특성의 약점이 된다. 플로팅 게이트를 3D에 쓰는 방식도 제안되었고, 마이크론이 한동안 이 방식을 썼다가 이후 전하 트랩 기반의 대체 게이트 구조로 옮겼다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="3D NAND는 셀의 가로 크기를 평면보다 넉넉하게 잡고도 위로 쌓아서 집적도를 낼 수 있다. 삼성전자는 첫 V-NAND가 20 nm급 평면 NAND보다 2배 이상의 집적도를 낸다고 발표했다. 셀이 커서 간섭이 줄고 신뢰성이 좋아진다는 것이 회사들의 설명이다.">3D가 평면보다 나은 점</button></p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 제조</span>쌓고, 뚫고, 바꿔 채우기</div>
+<div class="custom-badge-heading"><span class="custom-badge">제조</span>적층, 홀 식각, 치환</div>
 
 <p class="th-gist">산화막과 질화막을 번갈아 쌓고, 구멍을 한 번에 뚫은 뒤, 질화막을 금속으로 바꿔 채운다. 가장 어려운 단계는 깊은 구멍의 식각이다.</p>
 
@@ -2673,9 +2683,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>가장 어려운 곳은 채널 홀 식각이다. 지름은 100 nm 안팎인데 깊이는 수 μm 이상에 이르러, 종횡비가 50을 넘는 구멍을 위에서 아래까지 곧고 일정한 굵기로 뚫어야 한다. 구멍이 중간에서 불룩해지거나(보잉) 비틀어지면 셀 크기가 달라져 특성이 흔들린다.</p>
 <p>계단 쪽에서는 층마다 깊이가 다른 접점 구멍을 함께 뚫어야 하고, 층 수가 늘면 마스크와 식각 횟수도 늘어난다. 또 서로 응력이 다른 막을 수백 겹 쌓으므로 웨이퍼가 휘어서 이후 공정의 정렬과 균일도가 나빠진다. 쌓는 높이가 올라갈수록 이 문제가 커진다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="채널 홀 식각은 깊이와 폭의 비가 50:1을 넘는 구멍을 수십억 개 뚫는 일로 소개된다. 웨이퍼 휨은 막의 응력에 두께를 곱하고 기판 두께의 제곱으로 나눈 값에 비례한다고 특허에서 서술한다.">구멍의 종횡비</button></p>
-<div class="custom-highlight-box">[면접 팁] 3D NAND의 핵심은 '한 번에 쌓고 한 번에 뚫는다'는 점이다. 면접에서는 장점(같은 면적에 용량 증가, 셀을 크게 쓸 수 있음)과 함께 단수가 늘수록 식각의 종횡비, 웨이퍼 휨, 채널 전류가 문제가 된다는 점까지 한 묶음으로 말하면 균형이 맞는다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 단수 확대</span>나눠 쌓고, 회로를 옮기기</div>
+<div class="custom-badge-heading"><span class="custom-badge">단수 확대</span>분할 적층과 회로 배치 변경</div>
 
 <p class="th-gist">스택을 나누어 쌓고 이어 붙이거나, 주변 회로를 셀 아래나 다른 웨이퍼로 옮겨 단수를 늘린다.</p>
 
@@ -2685,22 +2693,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="v3d-stack" data-cap="단수를 늘리는 방법과 주변 회로의 위치"></figure>
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="삼성전자 V9는 286단, SK하이닉스는 321단, 키옥시아와 샌디스크의 BiCS10은 332단(샘플 출하)으로 보도된다. 현재 400단 이상을 목표로 하는 제품도 로드맵에 올라 있다.">대표 제품의 단수</button></p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 전기적 과제</span>채널과 워드라인</div>
+<div class="custom-badge-heading"><span class="custom-badge">전기적 과제</span>채널과 워드라인</div>
 
 <p class="th-gist">층이 늘수록 채널에 흐르는 전류는 줄고, 얇아진 워드라인은 신호가 느려진다.</p>
 
 <p>채널은 구멍 안쪽 벽에 증착한 폴리실리콘이라 결정립 경계가 많다. 전자는 결정립 경계에서 잘 흩어져서 이동도가 단결정 실리콘보다 훨씬 낮고, 층이 늘어 스트링이 길어질수록 읽을 때 흐르는 전류가 줄어든다. 전류가 작으면 읽기 여유가 줄어서 단수를 늘리는 데 걸림돌이 된다. 채널을 얇게 하거나 결정립을 키우는 연구가 이어지고, 단결정 실리콘을 에피택셜로 키운 채널도 제안되었다.</p>
 <p>워드라인은 층이 얇아지면서 저항이 커지고, 이웃 층과의 용량도 커져 RC 지연이 늘어난다. 텅스텐보다 저항이 낮은 금속(몰리브덴 등)을 쓰려는 시도가 거론된다.</p>
-<p>지우기도 평면과 다르다. 평면에서는 기판에 높은 전압을 걸어 지웠지만, 3D NAND는 채널이 수직으로 길고 기판과 이어진 길이 가늘다. 그래서 채널 끝의 선택 트랜지스터 근처에서 GIDL로 정공을 만들어 채널에 공급하는 방식이 알려져 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>3D NAND는 워드라인 층을 쌓고 수직 구멍(채널 홀)을 뚫어, 구멍과 층의 교차점마다 셀을 만든다. 주류는 전하 트랩 방식이다.</li>
-<li>제조 순서: 산화막·질화막 교대 적층 → 채널 홀 식각 → 계단 식각 → 질화막을 텅스텐으로 교체(게이트 교체).</li>
-<li>어려운 곳은 종횡비 50이 넘는 채널 홀 식각, 층마다 다른 접점을 만드는 계단, 웨이퍼 휨이다.</li>
-<li>단수를 늘리는 방법은 스트링 적층(나눠 쌓기)과 CuA 또는 웨이퍼 접합(주변 회로를 아래나 별도 웨이퍼로)이다.</li>
-<li>폴리실리콘 채널의 낮은 이동도 때문에 단수가 늘면 읽기 전류가 줄어든다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-70ee80b0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">리프레시 동작</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-f9ac60c0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">SRAM 셀 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-c78add93/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">NAND 플래시 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-00391f63/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">DRAM 동작 원리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li></ul></nav></div>
+<p>지우기도 평면과 다르다. 평면에서는 기판에 높은 전압을 걸어 지웠지만, 3D NAND는 채널이 수직으로 길고 기판과 이어진 길이 가늘다. 그래서 채널 끝의 선택 트랜지스터 근처에서 GIDL로 정공을 만들어 채널에 공급하는 방식이 알려져 있다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-70ee80b0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">리프레시 동작</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-f9ac60c0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">SRAM 셀 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-c78add93/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">NAND 플래시 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-00391f63/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">DRAM 동작 원리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

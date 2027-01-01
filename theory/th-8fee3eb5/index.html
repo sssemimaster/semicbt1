@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "EUV 리소그래피", "description": "반사율이 70%라는 것은 거울 하나를 지날 때마다 빛의 30%가 사라진다는 뜻이다. 예를 들어 광원에서 웨이퍼까지 거울을 열 번쯤 거치면 처음 빛의 약 3%만 남는다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-8fee3eb5/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "EUV 리소그래피"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "EUV 리소그래피", "description": "반사율이 70%라는 것은 거울 하나를 지날 때마다 빛의 30%가 사라진다는 뜻이다. 예를 들어 광원에서 웨이퍼까지 거울을 열 번쯤 거치면 처음 빛의 약 3%만 남는다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-8fee3eb5/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "EUV 리소그래피"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,12 +2648,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">EUV 리소그래피</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#EUV리소그래피</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>EUV 리소그래피</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">EUV 리소그래피</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#EUV리소그래피</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>EUV 리소그래피</div>
 
 <p class="th-gist">파장 13.5 nm의 극자외선으로 패턴을 찍는 노광 기술이다. ArF보다 파장이 훨씬 짧아 한 번에 더 작은 패턴을 만든다.</p>
 
 <p><strong>EUV</strong>(Extreme Ultraviolet, 극자외선) 리소그래피는 파장 13.5 nm의 빛으로 패턴을 찍는 노광 기술이다. 기존 ArF의 193 nm와 비교하면 파장이 14분의 1 정도로 짧아서, 레일리 기준으로 보면 한 번의 노광으로 훨씬 작은 패턴을 그릴 수 있다. 문제는 이 파장의 빛이 다루기 몹시 까다롭다는 것이다. EUV는 렌즈를 쓸 수 없고, 공기 중에서도 사라지며, 빛을 만드는 방법부터 완전히 새로 만들어야 했다. 그래서 EUV 장비는 기존 노광 장비와 광원, 광학계, 마스크가 모두 다르다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 제약</span>왜 광학계가 통째로 바뀌었는가</div>
+<div class="custom-badge-heading"><span class="custom-badge">제약</span>반사 광학계로의 전환</div>
 
 <p class="th-gist">13.5 nm 빛은 공기와 유리에도 흡수된다. 그래서 진공 속에서 렌즈 대신 거울을 쓰고, 거울마다 빛의 약 30%를 잃는다.</p>
 
@@ -2651,9 +2661,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="euv-optics" data-cap="반사 거울, 주석 플라즈마 광원, 진공 속 광학 경로"></figure>
 
 <p>반사율이 70%라는 것은 거울 하나를 지날 때마다 빛의 30%가 사라진다는 뜻이다. 예를 들어 광원에서 웨이퍼까지 거울을 열 번쯤 거치면 처음 빛의 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="거울 하나의 반사율을 0.7로 보면 열 번 반사 후 0.7의 열 제곱으로 약 0.028이다. 실제 장비의 거울 수와 반사율은 설계마다 다르다.">약 3%</button>만 남는다. 광원이 아무리 강해도 웨이퍼에 도달하는 빛은 아주 적고, 이것이 EUV 장비의 처리량과 비용을 제약하는 근본적인 이유이다.</p>
-<div class="custom-highlight-box">[실무 코멘트] EUV 장비의 가동률은 광원의 출력과 집광 거울의 오염 상태에 크게 좌우된다. 집광 거울의 반사율이 떨어지면 웨이퍼에 닿는 빛이 줄어 노광 시간이 늘어나므로 교체 주기가 장비 운영의 중요한 지표이다.</div>
+<aside class="th-note"><b>가동률을 좌우하는 요소</b>EUV 장비의 가동률은 광원의 출력과 집광 거울의 오염 상태에 크게 좌우된다. 집광 거울의 반사율이 떨어지면 웨이퍼에 닿는 빛이 줄어 노광 시간이 늘어나므로 교체 주기가 장비 운영의 중요한 지표이다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 광원</span>주석을 레이저로 때려 만든 빛</div>
+<div class="custom-badge-heading"><span class="custom-badge">광원</span>주석을 레이저로 때려 만든 빛</div>
 
 <p class="th-gist">떨어지는 주석 방울을 레이저로 때려 플라즈마로 만들고, 거기서 나오는 빛을 거울로 모은다.</p>
 
@@ -2661,9 +2671,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="euv-source" data-cap="주석 방울을 레이저로 때려 EUV 빛을 만드는 과정"></figure>
 
 <p>빛은 플라즈마에서 사방으로 퍼지므로, 플라즈마를 감싸는 집광 거울이 이를 모아 중간 초점으로 보낸다. 이 방식은 에너지 효율이 매우 낮다. 모델링 연구에서는 레이저 에너지가 EUV로 바뀌는 비율(변환 효율)이 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="Purdue 대학 연구진의 모델링은 변환 효율을 약 3% 수준으로 제시한다. 장비와 조건에 따라 달라진다.">몇 %</button> 수준이다. 수십 kW급의 큰 CO₂ 레이저를 써도 중간 초점에서 얻는 EUV는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="목표 출력으로 250 W가 제시되고(Gigaphoton 논문, imec 소개 글), 이를 위해 20 kW급 CO₂ 레이저를 쓴다는 설명이 있다. 웨이퍼에 닿는 빛은 거울 손실 때문에 이보다 훨씬 적다.">250 W 안팎</button>에 불과하다. 주석 방울이 터지면서 생기는 부스러기가 집광 거울에 쌓이므로 수소 가스를 흘려 보내거나 닦아 내는 과정이 필요하고, 거울은 주기적으로 교체된다.</p>
-<div class="custom-highlight-box">[흔한 오해] EUV는 파장이 짧은 레이저를 쓴다고 알기 쉽지만, EUV 빛은 레이저가 아니라 레이저로 만든 플라즈마가 내는 빛이다. 레이저(CO₂)는 주석 플라즈마를 만드는 데만 쓰인다.</div>
+<aside class="th-note"><b>EUV 빛의 정체</b>EUV는 파장이 짧은 레이저를 쓴다고 알기 쉽지만, EUV 빛은 레이저가 아니라 레이저로 만든 플라즈마가 내는 빛이다. 레이저(CO₂)는 주석 플라즈마를 만드는 데만 쓰인다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 마스크</span>반사형이고 빛이 비스듬히 들어온다</div>
+<div class="custom-badge-heading"><span class="custom-badge">마스크</span>경사 입사와 반사형 마스크</div>
 
 <p class="th-gist">마스크도 거울 위에 흡수체로 패턴을 만든 반사형이다. 빛이 비스듬히 들어와 흡수체 가장자리에 그림자가 생긴다.</p>
 
@@ -2671,35 +2681,24 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="euv-mask" data-cap="반사형 마스크의 층 구조와 그림자 효과"></figure>
 
 <p>이 비스듬한 입사가 문제를 낳는다. 흡수체는 수십 nm의 높이를 가지므로 기울어 들어온 빛은 흡수체 가장자리에 그림자를 만든다. 같은 선이라도 빛이 들어오는 방향과의 관계에 따라 선폭과 위치가 달라지고 대비도 떨어진다. 이를 <strong>마스크 3D 효과</strong>라고 하며, 마스크 패턴을 설계할 때 따로 보정한다. 또 EUV는 마스크 위에 먼지가 앉아도 치명적인데, 이를 막는 펠리클 막이 EUV를 거의 다 흡수해 버리지 않도록 극도로 얇아야 한다는 어려움이 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 레지스트</span>광자가 적어서 생기는 문제</div>
+<div class="custom-badge-heading"><span class="custom-badge">레지스트</span>광자가 적어서 생기는 문제</div>
 
 <p class="th-gist">EUV는 광자 하나의 에너지가 커서 같은 노광량이면 광자 수가 적다. 그만큼 확률적인 결함이 생기기 쉽다.</p>
 
 <p>같은 노광량에서도 EUV 광자 하나가 가진 에너지는 193 nm 광자의 약 14배이다. 그러면 같은 에너지로 도달하는 광자의 수가 14분의 1로 줄어든다. 계산으로 보면 15 mJ/cm²를 쪼였을 때 1 nm² 넓이에 평균 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="특허 문서(US 11837471)는 EUV 15 mJ/cm²에서 1 nm²당 평균 약 10개, 193 nm에서는 약 143개의 광자가 도달한다고 쓴다.">약 10개</button>의 광자가 떨어진다. 광자 수가 적으면 선 가장자리에 몇 개가 떨어지는지가 우연에 크게 좌우되어 선폭이 들쭉날쭉해지고, 드물게는 선이 끊기거나 이어지는 <strong>확률적 결함</strong>이 생긴다. 흡수된 광자가 만든 2차 전자가 레지스트 안에서 퍼지며 번짐을 더하는 것도 원인이다. 이 문제를 줄이려면 노광량을 늘려야 하는데, 그러면 장비의 처리량이 떨어진다. 광원 출력, 레지스트, 처리량이 서로 얽혀 있는 삼각 관계이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 효과</span>멀티 패터닝을 대신하는가</div>
+<div class="custom-badge-heading"><span class="custom-badge">효과</span>멀티 패터닝의 대체 범위</div>
 
 <p class="th-gist">여러 번 나눠 찍던 층을 한 번에 찍을 수 있어 마스크 수와 공정 시간이 줄어든다.</p>
 
 <p>EUV의 효과는 한 번의 노광으로 만들 수 있는 패턴이 늘어난다는 데 있다. 7 nm 급에서 ArF 액침으로 3중, 4중 패터닝을 한다면 마스크가 80~85장 필요하다고 한 반면 EUV를 쓰면 60장대로 줄어든다는 추정이 나왔고, 마스크 한 층을 처리하는 데 1~1.5일이 걸리므로 시간과 비용이 모두 줄어든다. 다만 한 번의 노광으로 아주 촘촘한 패턴을 찍으려면 노광량을 많이 써야 하고 확률적 결함이 늘어서, 오히려 이중 패터닝보다 비쌀 수 있다는 의견도 있다. 그래서 EUV는 가장 미세한 몇몇 층에만 쓰고, 나머지는 ArF 액침과 섞어 쓰는 방식이 일반적이다. 처리량은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="ASML NXE:3400C의 사양으로 NA 0.33, 13 nm 해상도, 246 W 광원, 시간당 170장이 언급된다(SemiEngineering 기사).">시간당 170장</button> 수준으로 제시된다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 차세대</span>High-NA EUV</div>
+<div class="custom-badge-heading"><span class="custom-badge">차세대</span>High-NA EUV</div>
 
 <p class="th-gist">NA를 0.33에서 0.55로 올려 더 작은 패턴을 찍는다. 대신 한 번에 찍는 영역이 절반이 되고 초점 심도가 얇아진다.</p>
 
 <p>EUV의 NA는 0.33이다. 이를 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="ASML의 EXE 시리즈는 NA 0.55, 8 nm 해상도, 기존 대비 1.7배 작은 패턴을 한 번 노광으로 그린다고 소개한다.">0.55</button>로 올린 장비가 <strong>High-NA EUV</strong>이다. NA를 키우면 같은 파장으로 더 작은 패턴을 그리고 멀티 패터닝 필요가 줄어든다. 그런데 NA를 키우면서 축소비도 단순히 8배로 올리면 같은 칩을 담는 마스크가 훨씬 커져야 한다. 그래서 가로로는 4배, 세로로는 8배로 다르게 줄이는 <strong>비등방 축소</strong>를 쓰고, 그 대가로 한 번에 찍는 영역이 기존의 절반이 된다.</p>
 <figure class="dg" data-dg="high-na" data-cap="NA 0.33과 0.55의 집광 각도, 비등방 축소"></figure>
 
-<p>High-NA에서는 초점 심도가 더 얇아져 레지스트도 얇게 써야 하고, 얇은 레지스트는 광자를 적게 흡수해 확률적 결함이 늘어날 수 있다는 점이 새 과제로 지적된다.</p>
-<div class="custom-highlight-box">[면접 팁] EUV를 말할 때 파장이 짧다는 장점에 이어 렌즈를 쓸 수 없어 반사 광학과 진공이 필요하다는 점, 광원 효율과 거울 손실 때문에 빛이 부족하다는 점, 그 결과로 확률적 결함과 처리량 문제가 생긴다는 흐름으로 이어 가면 깊이가 드러난다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>EUV는 파장 13.5 nm이고, 모든 물질이 흡수하므로 진공 속에서 반사 거울만으로 광학계를 구성한다.</li>
-<li>거울은 Mo/Si 다층막이며 반사율은 약 70%라서 거울을 거칠 때마다 빛이 크게 줄어든다.</li>
-<li>광원은 주석 방울에 사전 펄스와 CO₂ 주 펄스를 쏘아 만든 플라즈마이며 변환 효율이 낮다.</li>
-<li>마스크는 반사형이고 빛이 약 6° 기울어 입사해 그림자(마스크 3D 효과)가 생긴다.</li>
-<li>광자 수가 적어 확률적 결함이 생기고, High-NA(0.55)는 비등방 축소(4배·8배)와 절반 노광 영역을 쓴다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-fb4b421d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토 공정 단계별 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-78fd352f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">멀티 패터닝 (SADP·LELE)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-a2f8d01b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">OPC와 해상도 향상 기술</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-761ee350/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토레지스트</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li></ul></nav></div>
+<p>High-NA에서는 초점 심도가 더 얇아져 레지스트도 얇게 써야 하고, 얇은 레지스트는 광자를 적게 흡수해 확률적 결함이 늘어날 수 있다는 점이 새 과제로 지적된다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-fb4b421d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토 공정 단계별 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-78fd352f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">멀티 패터닝 (SADP·LELE)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-a2f8d01b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">OPC와 해상도 향상 기술</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-761ee350/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토레지스트</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

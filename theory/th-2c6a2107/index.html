@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "단차 피복성", "description": "현대 소자에는 깊고 좁은 구멍과 홈이 많다. 막이 모서리나 옆벽, 바닥에서 얇게 쌓이면 그 자리가 소자의 약한 고리가 된다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-2c6a2107/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "단차 피복성"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "단차 피복성", "description": "현대 소자에는 깊고 좁은 구멍과 홈이 많다. 막이 모서리나 옆벽, 바닥에서 얇게 쌓이면 그 자리가 소자의 약한 고리가 된다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-2c6a2107/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "단차 피복성"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,14 +2648,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">단차 피복성</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#단차피복성</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>단차 피복성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">단차 피복성</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#단차피복성</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>단차 피복성</div>
 
 <p class="th-gist">막이 홈이나 계단을 얼마나 고르게 덮는지 나타내는 비율이다. 보통 바닥 두께를 윗면 두께로 나누며, 100 %에 가까울수록 좋다.</p>
 
 <p><strong>단차 피복성</strong>(Step Coverage)은 박막이 홈이나 계단, 구멍 같은 단차 구조 위를 얼마나 고르게 덮는지를 나타내는 척도이다. 가장 흔한 정의는 단차 바닥에 쌓인 막 두께를 윗면에 쌓인 막 두께로 나눈 비율이며, 백분율로 표시해 100 %에 가까울수록 잘 덮은 것이다. 옆벽 두께를 윗면 두께로 나누는 정의도 함께 쓰이므로, 숫자를 볼 때는 어느 부위를 기준으로 잰 값인지부터 확인해야 한다. 홈의 깊이를 폭으로 나눈 <strong>종횡비</strong>가 클수록 덮기가 어려워진다.</p>
 <figure class="dg" data-dg="step-coverage" data-cap="증착 방식별로 홈 안쪽에 쌓이는 막의 두께 비교"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 중요성</span>덮이지 않은 곳에서 생기는 문제</div>
+<div class="custom-badge-heading"><span class="custom-badge">중요성</span>덮이지 않은 곳에서 생기는 문제</div>
 
 <p class="th-gist">얇게 덮인 자리가 소자의 약점이 된다.</p>
 
@@ -2656,7 +2666,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li>입구가 먼저 닫히면 안쪽에 빈 공간(보이드)이 남는다. 보이드는 저항 증가와 신뢰성 문제로 이어진다.</li>
 </ul>
 <p>미세화로 종횡비가 커질수록 이 문제가 더 심각해지며, 그래서 증착 방식을 고를 때 막 성질만큼 피복성이 중요한 기준이 된다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>입자가 홈 안으로 가는 길</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>입자가 홈 안으로 가는 길</div>
 
 <p class="th-gist">입자가 곧게 날아오거나 닿자마자 붙으면 입구에만 쌓인다. 여러 방향으로 튕기며 늦게 붙을수록 고르게 덮인다.</p>
 
@@ -2665,9 +2675,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>방향이 같다고 해서 같은 결과가 나오지는 않는다. 입자가 표면에 닿자마자 붙는지, 아니면 여러 번 튕겨 다니다 붙는지에 따라 쌓이는 모양이 달라진다. 부착 확률이 큰 입자는 닿는 첫 자리인 입구 근처에서 거의 다 붙어 안쪽으로 들어가는 입자가 줄고, 입구에 튀어나온 오버행이 생기면 이 효과가 더 커진다. 부착 확률이 작은 입자는 붙지 못한 채 홈 안을 여러 번 오가므로 바닥까지 닿을 기회를 얻는다. 같은 홈이라도 부착 확률만 줄이면 피복성이 좋아진다.</p>
 <figure class="dg" data-dg="sc-sticking" data-cap="부착 확률이 높으면 입구에 쌓이고 낮으면 고르게 쌓인다"></figure>
 
-<div class="custom-highlight-box">[면접 팁] 피복성이 나쁜 이유를 입자가 직선으로 날아와 입구에 먼저 쌓이기 때문이라고 설명하고, 이를 반대로 푸는 방법으로 부착 확률이 낮은 ALD와 CVD, 방향성을 높이는 이온화 PVD를 이어서 말하면 좋다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>증착 방식별 피복성</div>
+<div class="custom-badge-heading"><span class="custom-badge">비교</span>증착 방식별 피복성</div>
 
 <p class="th-gist">피복성은 대체로 ALD, CVD, 스퍼터링, 증발 순서로 좋다.</p>
 
@@ -2679,9 +2687,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>ALD</strong>: 표면 반응이 한 층씩 포화되며 끝나므로, 전구체 노출만 충분하면 위치에 상관없이 같은 두께가 된다.</li>
 </ul>
 <p>피복성이 좋은 편인 CVD도 조건에 따라 편차가 있다. 예를 들어 플라즈마를 쓰는 CVD로 질화막을 입힌 한 특허 예에서는 피복성이 80~87 %에 달했고, 가스 공급 순서를 달리한 비교 조건에서는 70 % 아래였다. 같은 이름의 공정이라도 조건에 따라 피복성이 달라진다.</p>
-<div class="custom-highlight-box">[흔한 오해] 피복성이 좋은 방식이 항상 우월하다고 생각하기 쉽다. ALD는 피복성이 가장 좋지만 속도가 느리다. 구조가 단순하고 두꺼운 막이 필요하다면 PVD나 CVD가 더 경제적이다. 증착 방식은 피복성, 속도, 막 질, 온도, 비용을 함께 보고 고른다.</div>
+<aside class="th-note"><b>피복성과 속도</b>피복성이 좋은 방식이 항상 우월하다고 생각하기 쉽다. ALD는 피복성이 가장 좋지만 속도가 느리다. 구조가 단순하고 두꺼운 막이 필요하다면 PVD나 CVD가 더 경제적이다. 증착 방식은 피복성, 속도, 막 질, 온도, 비용을 함께 보고 고른다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수</span>피복성을 바꾸는 조건</div>
+<div class="custom-badge-heading"><span class="custom-badge">변수</span>피복성을 바꾸는 조건</div>
 
 <p class="th-gist">홈이 깊고 좁을수록, 입자가 빨리 붙을수록 나빠진다.</p>
 
@@ -2692,14 +2700,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>온도</strong>: CVD에서 온도를 지나치게 올리면 반응이 입구에서 거의 다 끝나 피복성이 나빠진다. 온도를 낮추면 반응이 느려져 가스가 홈 안으로 더 깊이 들어간다.</li>
 <li><strong>입구 모양</strong>: 입구를 완만하게 만들면 오버행이 덜 생기고 사실상 종횡비가 줄어든다.</li>
 </ul>
-<div class="custom-highlight-box">[실무 코멘트] 피복성은 증착 시간을 늘린다고 개선되지 않는다. 입자가 홈 안쪽까지 들어갈 방향과 시간을 확보하는 쪽으로 방식과 조건을 바꿔야 한다. 그래서 속도를 무작정 올리지 않고 반응 조건을 최적화한다.</div>
+<aside class="th-note"><b>피복성의 개선</b>피복성은 증착 시간을 늘린다고 개선되지 않는다. 입자가 홈 안쪽까지 들어갈 방향과 시간을 확보하는 쪽으로 방식과 조건을 바꿔야 한다. 그래서 속도를 무작정 올리지 않고 반응 조건을 최적화한다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>단면으로 직접 재기</div>
+<div class="custom-badge-heading"><span class="custom-badge">측정</span>단면 관찰을 이용한 측정</div>
 
 <p class="th-gist">단면을 전자현미경으로 찍어 윗면, 옆벽, 바닥의 두께를 직접 잰다.</p>
 
 <p>피복성은 홈을 가로로 자른 단면을 전자현미경(SEM, TEM)으로 찍어 윗면, 옆벽의 위·중간·아래, 바닥의 막 두께를 직접 재서 구한다. 막이 끊어진 자리나 보이드도 같은 사진에서 확인한다. 옆벽은 위치마다 두께가 달라서 어느 높이에서 재느냐에 따라 값이 달라지므로 측정 위치를 정해 두어야 한다. AFM은 표면 높낮이를 재는 장비이고 XPS는 조성을 분석하는 장비라서 홈 안쪽 막 두께를 재는 데는 맞지 않는다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선</span>피복성을 높이는 방법</div>
+<div class="custom-badge-heading"><span class="custom-badge">개선</span>피복성을 높이는 방법</div>
 
 <p class="th-gist">깊은 구조에는 ALD를 쓰고, PVD를 쓸 때는 원자를 수직으로 모은다.</p>
 
@@ -2709,20 +2717,11 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>증착과 식각 번갈아 하기</strong>: 입구에 쌓인 막을 깎아 내며 채우면 입구가 닫히는 것을 늦춘다.</li>
 <li><strong>구조와 표면 개선</strong>: 입구를 완만하게 만들고 표면을 깨끗이 해서 막이 고르게 붙게 한다.</li>
 </ul>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>구리 배선과 게이트 절연막</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>구리 배선과 게이트 절연막</div>
 
 <p class="th-gist">구리 배선의 배리어와 게이트 절연막처럼 얇은 막일수록 몇 nm의 차이가 불량으로 이어진다.</p>
 
-<p>특히 피복성이 중요한 곳은 아주 얇고 균일해야 하는 막이다. 구리 배선의 확산 방지막(배리어)과 도금용 시드층은 옆벽과 바닥이 모두 덮여야 하고, 바닥의 배리어가 두꺼우면 비아의 저항이 올라간다. 게이트 절연막이 얇은 자리가 있으면 누설이 커지고 신뢰성이 떨어진다. 이처럼 얇은 막일수록 몇 nm의 차이가 곧 불량이 되므로, 증착 방식과 조건을 층마다 신중하게 고른다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>단차 피복성은 단차 구조 위에 막이 얼마나 고르게 쌓이는지를 바닥(또는 옆벽) 두께 ÷ 윗면 두께로 나타낸다.</li>
-<li>순서는 대체로 ALD &gt; CVD &gt; PVD(스퍼터링) &gt; 증발이다.</li>
-<li>나빠지는 원인은 입자의 방향성, 큰 종횡비, 높은 부착 확률, 입구 오버행이다.</li>
-<li>불량은 끊김, 누설, 단락, 보이드로 나타난다.</li>
-<li>측정은 단면 SEM·TEM으로 직접 하고, 개선은 방식 선택, 이온화 PVD, 증착-식각 반복으로 한다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-8f966f95/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">이온 주입</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-1b001cd2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-a749ea08/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-f360b13a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">ALD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
+<p>특히 피복성이 중요한 곳은 아주 얇고 균일해야 하는 막이다. 구리 배선의 확산 방지막(배리어)과 도금용 시드층은 옆벽과 바닥이 모두 덮여야 하고, 바닥의 배리어가 두꺼우면 비아의 저항이 올라간다. 게이트 절연막이 얇은 자리가 있으면 누설이 커지고 신뢰성이 떨어진다. 이처럼 얇은 막일수록 몇 nm의 차이가 곧 불량이 되므로, 증착 방식과 조건을 층마다 신중하게 고른다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-8f966f95/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">이온 주입</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-1b001cd2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-a749ea08/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-f360b13a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">ALD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

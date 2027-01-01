@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "유효 질량", "description": "결정 안의 전자는 전기장을 받으면 가속되지만, 그 정도는 진공 속 전자의 질량으로 계산한 값과 다르다. 전자가 원자들이 규칙적으로 늘어선 퍼텐셜 속을 지나며 격자와 끊임없이 힘을 주고받기 때문이다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f216132/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "유효 질량"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "유효 질량", "description": "결정 안의 전자는 전기장을 받으면 가속되지만, 그 정도는 진공 속 전자의 질량으로 계산한 값과 다르다. 전자가 원자들이 규칙적으로 늘어선 퍼텐셜 속을 지나며 격자와 끊임없이 힘을 주고받기 때문이다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f216132/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "유효 질량"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,14 +2648,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">유효 질량</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#유효질량</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>유효 질량</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">유효 질량</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#유효질량</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>유효 질량</div>
 
 <p class="th-gist">결정 속 전자가 힘을 받을 때 얼마나 무겁게 반응하는지를 나타내는 질량이다. 격자의 영향을 질량 하나에 담은 값이다.</p>
 
 <p>결정 안의 전자는 전기장을 받으면 가속되지만, 그 정도는 진공 속 전자의 질량으로 계산한 값과 다르다. 전자가 원자들이 규칙적으로 늘어선 퍼텐셜 속을 지나며 격자와 끊임없이 힘을 주고받기 때문이다. 이 힘을 하나하나 따지는 대신 외부에서 가한 힘만 남기고 격자의 영향은 질량 값에 모두 넣어 버리면, 전자를 진공 속 입자처럼 $F = m^* a$로 다룰 수 있다. 이때의 $m^*$가 <strong>유효 질량</strong>이다. 값은 보통 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="전자의 질량 m0는 약 9.11×10⁻³¹ kg이다. 유효 질량은 이 값의 몇 배인지로 적는다.">자유 전자의 질량 m0</button>의 배수로 적고, 반도체에서는 0.01배 남짓에서 1배를 넘는 값까지 나타난다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$\dfrac{1}{m^*}=\dfrac{1}{\hbar^2}\dfrac{d^2E}{dk^2}$ · $E$ 전자의 에너지, $k$ 전자의 운동 상태를 나타내는 파수 · 에너지 곡선이 많이 휘어 있을수록(곡률이 클수록) 질량이 작다 · 3차원에서는 방향마다 값이 달라서 하나의 수가 아니라 방향별 값의 묶음이다</div></details>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 원인</span>밴드의 모양이 질량을 정한다</div>
+<div class="custom-badge-heading"><span class="custom-badge">원인</span>밴드 곡률과 유효 질량</div>
 
 <p class="th-gist">에너지 곡선이 많이 휘어 있을수록 가볍고, 평평할수록 무겁다.</p>
 
@@ -2654,9 +2664,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="mass-band" data-cap="에너지 곡선의 기울기가 속도, 곡률이 질량의 역수이며, 꼭대기의 빈 자리가 정공으로 보이는 이유"></figure>
 
 <p>곡선이 직선에 가까워지는 가운데 구간에서는 $k$가 변해도 속도가 거의 바뀌지 않아서 질량이 매우 큰 것처럼 보인다. 밴드 꼭대기 근처에서는 곡선이 아래로 휘어 곡률이 음수이다. 이 구간의 전자는 힘을 받으면 힘의 반대 방향으로 가속된다. 가전자대는 꼭대기 근처까지 전자로 가득 차 있고 전자가 한 자리 빠지면 그 빈자리가 움직이는데, 이 빈자리를 양전하와 양의 질량을 가진 입자로 보면 이 거동이 자연스럽게 설명된다. 정공의 유효 질량을 양수로 적는 이유이다.</p>
-<div class="custom-highlight-box">[흔한 오해] 유효 질량은 전자의 무게가 실제로 변한다는 뜻이 아니다. 격자와 주고받는 힘까지 합쳐 외부 힘에 반응하는 정도를 하나의 질량으로 나타낸 값이므로, 같은 전자도 밴드의 어디에 있는지, 어느 방향으로 움직이는지에 따라 다른 질량처럼 행동한다.</div>
+<aside class="th-note"><b>질량의 의미</b>유효 질량은 전자의 무게가 실제로 변한다는 뜻이 아니다. 격자와 주고받는 힘까지 합쳐 외부 힘에 반응하는 정도를 하나의 질량으로 나타낸 값이므로, 같은 전자도 밴드의 어디에 있는지, 어느 방향으로 움직이는지에 따라 다른 질량처럼 행동한다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 방향</span>실리콘 전도대의 골짜기</div>
+<div class="custom-badge-heading"><span class="custom-badge">방향</span>실리콘 전도대의 골짜기</div>
 
 <p class="th-gist">실리콘의 전자는 움직이는 방향에 따라 질량이 다르다. 그래서 전류를 따질 때와 전자 수를 셀 때 다른 평균값을 쓴다.</p>
 
@@ -2665,7 +2675,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p>여섯 골짜기는 서로 다른 방향을 향하고 있어서, 방향마다 질량이 달라도 결정 전체의 전기 전도는 방향에 관계없이 같다. 다만 전류를 따질 때와 전자 수를 셀 때는 서로 다른 평균을 쓴다. 전류에는 가벼운 방향이 더 크게 기여하는 평균인 <strong>전도 유효 질량</strong>을 쓰고 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="종 질량 0.98과 횡 질량 0.19로 계산하면 약 0.26이다(계산).">약 0.26</button>, 상태 수를 셀 때는 모든 골짜기와 방향을 합친 <strong>상태 밀도 유효 질량</strong>을 쓰는데 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="같은 질량으로 여섯 골짜기를 합쳐 계산하면 약 1.08이다. 자료에는 4.2 K에서 1.06, 300 K에서 1.09로 실려 있다.">약 1.08</button>이다. 같은 재료가 질문에 따라 0.26이나 1.08로 쓰이는 이유가 이것이다.</p>
 <p>정공은 가전자대 꼭대기에서 곡률이 다른 두 밴드가 겹쳐 있어서, 무거운 정공(약 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="무거운 정공 약 0.49, 가벼운 정공 약 0.16(물성 데이터베이스). 자료에 따라 0.46~0.54로 실려 있다.">0.49</button>)과 가벼운 정공(약 0.16)으로 나눈다. 모양이 복잡해서 하나의 숫자로 다 설명되지는 않는다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>사이클로트론 공명</div>
+<div class="custom-badge-heading"><span class="custom-badge">측정</span>사이클로트론 공명</div>
 
 <p class="th-gist">자기장 속에서 전자가 도는 주파수를 재면 질량을 알 수 있다. 가벼울수록 빨리 돈다.</p>
 
@@ -2673,12 +2683,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$\omega_c=\dfrac{qB}{m^*}$ · $\omega_c$ 회전 각주파수, $q$ 전하량, $B$ 자기장 세기 · 흡수 봉우리의 위치에서 $m^*$를 구한다</div></details>
 
 <p>저항이 자기장에 따라 주기적으로 진동하는 양자 진동의 온도 의존성에서도 질량을 얻는다. 밴드 구조를 광전자 분광으로 직접 그려서 곡률을 읽는 방법도 쓴다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>질량을 바꾸는 요인</div>
+<div class="custom-badge-heading"><span class="custom-badge">변수 영향</span>질량을 바꾸는 요인</div>
 
 <p class="th-gist">재료가 가장 크게 좌우하고, 결정에 변형을 줘도 달라진다. 도핑은 질량을 바꾸지 않는다.</p>
 
 <p>가장 큰 요인은 재료이다. 밴드 구조가 재료마다 다르기 때문에 같은 전자도 질량이 크게 달라진다. 같은 재료 안에서는 방향에 따라 값이 다르다. 결정에 응력을 주어 원자 간격을 바꾸면 밴드의 모양이 바뀌어 질량이 변한다. 이것이 변형을 이용하는 채널 설계의 바탕이다. 온도의 영향은 작은 편이고, 캐리어의 에너지가 밴드 바닥에서 멀어질수록 곡선이 포물선에서 벗어나 질량이 조금씩 달라진다. 도핑은 캐리어 수를 바꿀 뿐 유효 질량을 바꾸지 않는다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 소자</span>이동도와 채널 재료</div>
+<div class="custom-badge-heading"><span class="custom-badge">소자</span>이동도와 채널 재료</div>
 
 <p class="th-gist">가벼울수록 이동도가 높다. 채널에 변형을 주거나 재료를 바꿔 이동도를 올린다.</p>
 
@@ -2687,18 +2697,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p>실리콘의 전자 이동도는 정공보다 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="벌크 실리콘의 전자와 정공 이동도는 대략 1350과 480 cm²/Vs이다.">약 3배</button> 높아서, 같은 크기의 PMOS는 NMOS보다 전류가 작다. 회로에서는 이 차이를 PMOS의 폭을 넓혀 맞춘다.</p>
 <p>이 격차를 줄이는 방법이 변형이다. 인텔은 2003년 90 nm 공정에서 PMOS의 소스와 드레인을 격자 상수가 더 큰 SiGe로 바꾸어 채널에 압축 변형을 주고, NMOS는 인장 응력을 가진 질화막을 덮었다. 압축 변형은 가전자대의 모양을 바꾸어 정공을 가볍게 하고, NMOS의 인장 변형은 여섯 골짜기의 에너지를 갈라 가벼운 횡 질량을 쓰는 골짜기에 전자가 모이게 하고 골짜기 사이의 산란도 줄인다. 이런 변형 기술은 이동도를 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="인텔의 22 nm 저전력 SoC 논문은 변형 실리콘으로 NMOS와 PMOS의 포화 구동 전류를 10~20%, 이동도를 50% 이상 높였다고 보고했다.">50% 이상</button> 높이는 것으로 보고된다.</p>
-<p>채널 재료를 바꾸는 방법도 있다. 게르마늄과 III-V 화합물은 전자나 정공의 유효 질량이 실리콘보다 작아서 이동도가 높다. GaAs의 전자 질량은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="전자 질량: GaAs 0.067, InAs 0.023, InSb 0.014, Ge 종 1.64 횡 0.082, Si 종 0.98 횡 0.19 (물성 자료집).">약 0.067</button>이고 InAs는 약 0.023으로 더 작다. 다만 질량이 작을수록 에너지에 따른 상태 수가 적어서 채널을 전자로 채우기 어렵고, 밴드갭이 작은 재료는 꺼짐 전류가 커지기 쉽다. 재료를 바꿀 때는 정공 쪽 성능, 계면 품질, 누설을 함께 따져야 한다.</p>
-<div class="custom-highlight-box">[면접 팁] "유효 질량이 작으면 왜 소자가 빠른가"는 이동도 식 $\mu=q\tau/m^*$로 답하되, 산란 시간 $\tau$도 함께 봐야 한다고 덧붙인다. 변형 실리콘이 어떻게 질량을 줄이는지까지 이어 말하면 좋은 답이 된다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>유효 질량은 에너지 곡선의 곡률로 정해지고, 곡률이 클수록 작다.</li>
-<li>밴드 꼭대기의 빈 자리가 양전하·양의 질량의 정공으로 거동한다.</li>
-<li>실리콘 전도대는 길쭉한 골짜기 6개이고, 종 질량 약 0.98과 횡 질량 약 0.19를 용도에 따라 다르게 평균한다.</li>
-<li>이동도는 유효 질량에 반비례한다. 변형으로 질량과 산란을 줄이는 것이 상용 기술이다.</li>
-<li>도핑은 캐리어 수를 바꿀 뿐 유효 질량을 바꾸지 않는다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-32ed38c1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">드리프트와 확산 전류</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-900d0317/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">캐리어 농도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-cde4e3c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">에너지 밴드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-18535/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PN 접합</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li></ul></nav></div>
+<p>채널 재료를 바꾸는 방법도 있다. 게르마늄과 III-V 화합물은 전자나 정공의 유효 질량이 실리콘보다 작아서 이동도가 높다. GaAs의 전자 질량은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="전자 질량: GaAs 0.067, InAs 0.023, InSb 0.014, Ge 종 1.64 횡 0.082, Si 종 0.98 횡 0.19 (물성 자료집).">약 0.067</button>이고 InAs는 약 0.023으로 더 작다. 다만 질량이 작을수록 에너지에 따른 상태 수가 적어서 채널을 전자로 채우기 어렵고, 밴드갭이 작은 재료는 꺼짐 전류가 커지기 쉽다. 재료를 바꿀 때는 정공 쪽 성능, 계면 품질, 누설을 함께 따져야 한다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-32ed38c1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">드리프트와 확산 전류</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-900d0317/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">캐리어 농도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-cde4e3c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">에너지 밴드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-18535/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PN 접합</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

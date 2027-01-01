@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "와이어 본딩", "description": "설비가 싸고 칩이나 기판의 모양이 바뀌어도 프로그램만 고치면 되므로, 메모리와 센서, 전력 반도체에서 지금도 널리 쓴다. NAND처럼 칩을 계단 모양으로 쌓을 때도 층마다 와이어로 잇는다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-28", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d25be160/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "와이어 본딩"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "와이어 본딩", "description": "설비가 싸고 칩이나 기판의 모양이 바뀌어도 프로그램만 고치면 되므로, 메모리와 센서, 전력 반도체에서 지금도 널리 쓴다. NAND처럼 칩을 계단 모양으로 쌓을 때도 층마다 와이어로 잇는다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d25be160/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "와이어 본딩"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,7 +2648,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">와이어 본딩</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#와이어본딩</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>와이어 본딩</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">와이어 본딩</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#와이어본딩</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>와이어 본딩</div>
 
 <p class="th-gist">칩의 패드와 기판을 머리카락보다 가는 금속선으로 잇는 공정이다. 가장 오래되고 지금도 가장 널리 쓰인다.</p>
 
@@ -2646,7 +2656,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>설비가 싸고 칩이나 기판의 모양이 바뀌어도 프로그램만 고치면 되므로, 메모리와 센서, 전력 반도체에서 지금도 널리 쓴다. NAND처럼 칩을 계단 모양으로 쌓을 때도 층마다 와이어로 잇는다.</p>
 <figure class="dg" data-dg="wire-bonding" data-cap="볼 형성, 1차 본딩, 루프와 2차 본딩, 그리고 본딩 변수의 적정 범위"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 공정</span>볼, 1차, 루프, 2차</div>
+<div class="custom-badge-heading"><span class="custom-badge">공정</span>볼, 1차, 루프, 2차</div>
 
 <p class="th-gist">선 끝을 녹여 공을 만들고, 칩 패드에 누르고, 선을 끌어 기판에 붙인 뒤 끊는다.</p>
 
@@ -2658,16 +2668,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>절단</strong>: 선을 당겨 끊고 다음 볼을 만든다.</li>
 </ol>
 <p>이 방식을 볼 본딩이라고 한다. 알루미늄 선은 쐐기 모양의 도구로 양쪽을 모두 눌러 붙이는 <strong>웨지 본딩</strong>을 주로 쓴다. 큰 전류가 흐르는 전력 반도체에 굵은 알루미늄 선이 쓰인다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>열, 힘, 초음파의 역할</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>열, 힘, 초음파의 역할</div>
 
 <p class="th-gist">초음파가 표면의 산화막을 깨고, 힘이 두 금속을 밀착시키고, 열이 원자의 확산을 돕는다.</p>
 
 <p>금속끼리 깨끗한 면이 맞닿으면 녹이지 않아도 붙는다. 문제는 알루미늄 패드의 표면에 늘 얇은 산화막이 있다는 것이다. 초음파 진동이 볼을 좌우로 문질러 산화막을 깨고 새 금속 면을 드러낸다. 누르는 힘이 두 면을 맞대고, 열이 금속을 무르게 하고 확산을 돕는다.</p>
 <p>세 가지는 모두 알맞은 범위가 있다. 모자라면 붙지 않고, 지나치면 볼이 너무 눌리거나 패드 아래의 절연막에 금이 간다. 시간까지 더한 네 변수를 바꿔 가며 붙는 힘과 손상을 함께 재서 적정 범위를 정한다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="열과 초음파를 함께 쓸 때 칩을 150~300℃로 데운다고 적은 특허가 많다. 초음파 없이 열과 힘만 쓰는 방식은 300℃ 이상이 필요해 요즘은 드물다.">온도</button></p>
-<div class="custom-highlight-box">[면접 팁] 변수를 묻는 질문에는 초음파, 힘, 온도, 시간의 네 가지를 말하고 각각이 하는 일을 한마디씩 붙인다. 이어서 "모자라면 떨어지고 지나치면 패드가 깨진다"로 적정 범위의 뜻을 설명한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>금, 구리, 은, 알루미늄</div>
+<div class="custom-badge-heading"><span class="custom-badge">비교</span>금, 구리, 은, 알루미늄</div>
 
 <p class="th-gist">금은 다루기 쉽지만 비싸고, 구리는 싸고 잘 통하지만 단단하고 산화한다.</p>
 
@@ -2703,7 +2711,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tbody>
 </table></div>
 <p>구리는 볼을 만들 때 산화되지 않도록 질소와 수소를 섞은 기체를 뿌린다. 겉에 팔라듐을 입힌 구리선이 널리 쓰인다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>대표적인 불량</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>대표적인 불량</div>
 
 <p class="th-gist">볼이 떨어지거나, 패드 아래가 깨지거나, 선이 쓸려 이웃과 닿거나, 화합물이 자라 빈틈이 생긴다.</p>
 
@@ -2713,22 +2721,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>와이어 스윕</strong>: 몰딩할 때 흐르는 수지가 선을 밀어 이웃한 선과 닿는다.</li>
 <li><strong>금속간 화합물의 과성장</strong>: 금과 알루미늄 사이의 화합물은 조금 있어야 잘 붙지만, 높은 온도에 오래 두면 두꺼워지고 확산 속도의 차이로 빈틈이 생긴다. 이 빈틈을 커켄달 보이드라고 한다.</li>
 </ul>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>당겨 보고 밀어 보는 시험</div>
+<div class="custom-badge-heading"><span class="custom-badge">측정</span>당겨 보고 밀어 보는 시험</div>
 
 <p class="th-gist">선을 걸어 당기는 풀 시험과 볼을 옆에서 미는 전단 시험으로 붙은 힘을 확인한다.</p>
 
 <p><strong>풀 시험</strong>은 선의 가운데를 고리로 걸어 끊어질 때까지 당긴다. 힘의 크기만큼 끊어진 자리가 중요하다. 선의 중간이 끊어지면 접합부가 선보다 강하다는 뜻이고, 볼이 통째로 떨어지면 접합이 약하다는 뜻이다. <strong>전단 시험</strong>은 볼을 옆에서 밀어 접합면의 세기를 직접 잰다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 볼이 갑자기 떨어지기 시작하면 본딩 조건을 올리기 전에 패드 표면부터 본다. 식각 잔류물이나 불소, 유기물이 남아 있으면 조건을 올려도 패드만 상한다. 본딩 전에 플라즈마로 세정하는 이유이다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>순서는 볼 형성, 1차 본딩, 루프, 2차(스티치) 본딩, 절단이다.</li>
-<li>네 변수는 초음파, 힘, 온도, 시간이다. 초음파가 산화막을 깬다.</li>
-<li>금은 잘 붙지만 비싸고, 구리는 싸지만 단단하고 산화한다.</li>
-<li>대표 불량은 볼 들림, 패드 크랙, 와이어 스윕, 금속간 화합물의 과성장이다.</li>
-<li>풀 시험은 힘과 함께 끊어진 자리를 보고, 전단 시험은 볼의 접합면을 잰다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-06f971c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 백그라인딩과 다이싱</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-e1657ca9/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 종류와 구조 (BGA·QFP·CSP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-dfd15a32/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">몰딩 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-f17f4387/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 열 방출</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li></ul></nav></div>
+<aside class="th-note"><b>볼 들림의 점검 순서</b>볼이 갑자기 떨어지기 시작하면 본딩 조건을 올리기 전에 패드 표면부터 본다. 식각 잔류물이나 불소, 유기물이 남아 있으면 조건을 올려도 패드만 상한다. 본딩 전에 플라즈마로 세정하는 이유이다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-06f971c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 백그라인딩과 다이싱</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-e1657ca9/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 종류와 구조 (BGA·QFP·CSP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-dfd15a32/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">몰딩 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-f17f4387/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 열 방출</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "웨이퍼 백그라인딩과 다이싱", "description": "웨이퍼가 너무 두꺼우면 칩을 패키지에 넣는 과정에서 문제가 발생한다. 두꺼운 웨이퍼는 열 방출이 어려워져 칩의 성능이 저하될 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-06f971c7/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "웨이퍼 백그라인딩과 다이싱"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "웨이퍼 백그라인딩과 다이싱", "description": "웨이퍼가 너무 두꺼우면 칩을 패키지에 넣는 과정에서 문제가 발생한다. 두꺼운 웨이퍼는 열 방출이 어려워져 칩의 성능이 저하될 수 있다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-06f971c7/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "웨이퍼 백그라인딩과 다이싱"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,26 +2648,24 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">웨이퍼 백그라인딩과 다이싱</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#웨이퍼백그라인딩과다이싱</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>웨이퍼 백그라인딩의 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">웨이퍼 백그라인딩과 다이싱</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#웨이퍼백그라인딩과다이싱</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>웨이퍼 백그라인딩의 필요성</div>
 
 <p class="th-gist">두꺼운 웨이퍼는 열을 내보내기 어렵고 얇은 패키지에 들어가지 않는다. 그래서 뒷면을 갈아 얇게 만든다.</p>
 
 <p>웨이퍼가 너무 두꺼우면 칩을 패키지에 넣는 과정에서 문제가 발생한다. 두꺼운 웨이퍼는 열 방출이 어려워져 칩의 성능이 저하될 수 있다. 또한 두께가 일정하지 않으면 패키징 후에도 칩이 제대로 작동하지 않을 위험이 있다. 그래서 <strong>웨이퍼 백그라인딩</strong>은 이런 문제를 해결하기 위해 웨이퍼의 두께를 줄이고 평탄하게 만드는 과정이다. 나무를 깎아내는 것과 비슷하게 웨이퍼의 뒷면을 갈아내지만, 두께와 평탄도를 정밀하게 제어해야 한다는 점에서 차이가 있다.</p>
 <figure class="dg" data-dg="backgrind-dicing" data-cap="뒷면을 갈아 얇게 만들고 칩 단위로 자르는 단계(블레이드·스텔스)"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>다이싱의 정의</div>
+<div class="custom-badge-heading"><span class="custom-badge">정의</span>다이싱의 정의</div>
 
 <p class="th-gist">다이싱은 웨이퍼에 함께 만들어진 칩을 하나씩 잘라 내는 공정이다.</p>
 
 <p>다이싱은 웨이퍼에 여러 개의 칩이 배열되어 있을 때, 이 각각의 칩을 개별적으로 분리하는 과정이다. 웨이퍼 표면에 미세한 칩들이 회로 패턴으로 그려져 있는데, 이 칩들을 절단하여 개별적으로 사용할 수 있게 만드는 것이다. 다이싱은 주로 레이저나 다이아몬드 블레이드를 이용해 이루어진다. 이 과정이 없으면 칩을 개별적으로 사용할 수 없으므로, 반도체 소자가 실제로 사용되기 위해서는 반드시 필요하다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>백그라인딩과 다이싱의 개요</div>
+<div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>백그라인딩과 다이싱의 개요</div>
 
 <p class="th-gist">백그라인딩은 두께를 줄이고, 다이싱은 칩을 나눈다. 둘 다 패키징의 첫 단계이다.</p>
 
 <p>백그라인딩과 다이싱은 패키징 공정에서 필수적인 두 단계다. 백그라인딩이 웨이퍼의 두께를 줄여 패키징에 적합하게 만드는 작업이라면, 다이싱은 웨이퍼를 칩 단위로 분리하여 개별적으로 사용할 준비를 하는 작업이다. 두 공정 모두 웨이퍼의 물리적 특성과 연결되며, 칩의 최종 성능과 신뢰성에 직접적인 영향을 미친다. 각 과정에서 정밀한 제어가 요구되므로, 공정의 정확성과 효율성을 높이기 위한 다양한 기술이 개발되고 있다.</p>
-<div class="custom-highlight-box">[면접 팁] 백그라인딩과 다이싱이 칩의 최종 성능과 신뢰성에 미치는 영향을 구체적으로 설명할 수 있어야 한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 동작 원리</span>백그라인딩의 두 단계</div>
+<div class="custom-badge-heading"><span class="custom-badge">동작 원리</span>백그라인딩의 두 단계</div>
 
 <p class="th-gist">거친 휠로 대부분을 빨리 깎고, 고운 휠로 마무리한다. 두께는 휠을 얼마나 밀어 넣었는지로 정해진다.</p>
 
@@ -2669,9 +2677,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>최종 두께는 휠이 얼마나 내려갔는지로 정해진다. 장비가 연삭 중에 두께를 재다가 목표에 이르면 휠을 멈춘다. 휠이 내려가는 속도(이송 속도)가 빠르면 시간이 줄지만, 힘이 커져 표면 아래의 손상이 깊어진다. 휠과 척의 회전 속도는 두께가 아니라 한 입자가 깎는 깊이를 바꿔 표면의 거칠기와 손상, 두께의 고르기에 영향을 준다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">제거율 $Q=A\cdot f$&lt;br&gt;$Q$ 단위 시간에 깎이는 부피, $A$ 웨이퍼 면적, $f$ 휠의 이송 속도&lt;br&gt;깎이는 두께는 이송 속도 × 시간</div></details>
 
-<div class="custom-highlight-box">[흔한 오해] 휠을 빨리 돌린다고 웨이퍼가 더 얇아지는 것은 아니다. 두께는 휠이 내려간 거리로 정해진다.</div>
+<aside class="th-note"><b>두께를 정하는 요소</b>휠을 빨리 돌린다고 웨이퍼가 더 얇아지는 것은 아니다. 두께는 휠이 내려간 거리로 정해진다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">🗂️ 종류</span>다이싱의 방법</div>
+<div class="custom-badge-heading"><span class="custom-badge">종류</span>다이싱의 방법</div>
 
 <p class="th-gist">블레이드는 톱으로 자르고, 스텔스 다이싱은 레이저로 속을 약하게 만든 뒤 쪼갠다. 얇은 웨이퍼일수록 톱이 불리하다.</p>
 
@@ -2681,7 +2689,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>스텔스 다이싱</strong>: 레이저를 웨이퍼 속에 모아 약한 층을 만들고, 테이프를 늘려 쪼갠다. 치핑이 적다.</li>
 </ul>
 <p>보통은 얇게 간 뒤에 자르지만, 순서를 바꾸는 방법도 있다. 먼저 앞면에서 홈을 일정 깊이까지 파고 뒷면을 갈면, 연삭이 홈에 닿는 순간 칩이 나뉜다. 이를 <strong>DBG</strong>(Dicing Before Grinding)라고 한다. 얇은 웨이퍼를 톱으로 자르지 않아도 되어 칩이 덜 상한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>백그라인딩과 다이싱의 변수와 결과</div>
+<div class="custom-badge-heading"><span class="custom-badge">비교</span>백그라인딩과 다이싱의 변수와 결과</div>
 
 <p class="th-gist">백그라인딩은 이송 속도와 입자 크기가, 다이싱은 날의 두께와 자르는 속도가 품질을 좌우한다.</p>
 
@@ -2717,13 +2725,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tbody>
 </table></div>
 <p>두 공정 모두 빠르게 하면 처리량이 늘고 손상이 커진다. 그래서 거친 조건으로 대부분을 처리하고 마지막에 고운 조건으로 마무리하는 방식을 쓴다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>얇은 웨이퍼의 손상과 휨</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>얇은 웨이퍼의 손상과 휨</div>
 
 <p class="th-gist">갈아 낸 뒷면에는 눈에 보이지 않는 금이 남아 칩을 약하게 만든다. 얇은 웨이퍼는 휘기도 쉽다.</p>
 
 <p>연삭은 표면을 긁어서 깎는 공정이므로 뒷면 아래에 미세한 금과 결정 손상이 남는다. 거친 연삭의 손상은 깊이가 수~수십 μm에 이르고, 고운 연삭을 거쳐도 일부가 남는다. 이 금은 칩이 휘거나 눌릴 때 깨지는 시작점이 된다.</p>
 <p>웨이퍼가 얇아지면 앞면 막의 응력을 버티지 못해 휜다. 휜 웨이퍼는 옮기거나 붙잡기 어렵고 이송 중에 깨지기 쉽다. 다이싱에서는 가장자리가 깨지는 치핑이 대표적인 불량이고, 약한 low-k 막이 있는 칩에서는 막이 벗겨지기도 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>손상층 제거와 방식 선택</div>
+<div class="custom-badge-heading"><span class="custom-badge">개선 방법</span>손상층 제거와 방식 선택</div>
 
 <p class="th-gist">연삭 뒤에 손상층을 걷어 내면 칩이 튼튼해진다. 얇은 칩에는 스텔스 다이싱이나 DBG를 쓴다.</p>
 
@@ -2732,17 +2740,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>지지 기판</strong>: 아주 얇게 갈 때는 웨이퍼를 임시 기판에 붙여 휨과 깨짐을 막는다.</li>
 <li><strong>다이싱 방식 변경</strong>: 얇은 칩에는 스텔스 다이싱이나 DBG를 쓴다.</li>
 <li><strong>휠과 날의 관리</strong>: 닳은 휠과 날은 힘을 키워 손상을 늘리므로 제때 다듬거나 바꾼다.</li>
-</ul>
-<div class="custom-highlight-box">[면접 팁] "얇게 갈면 무엇이 문제인가"에는 강도 저하와 휨을 말하고, 원인이 되는 손상층과 이를 없애는 응력 제거까지 이어서 답한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>백그라인딩은 거친 연삭으로 대부분을 깎고 고운 연삭으로 손상을 줄이며 두께를 맞춘다.</li>
-<li>두께는 휠이 내려간 거리로 정해진다. 이송 속도가 빠르면 처리량과 손상이 함께 늘어난다.</li>
-<li>연삭이 남긴 손상층은 칩의 강도를 떨어뜨린다. 연마나 식각으로 걷어 낸다.</li>
-<li>블레이드 다이싱의 약점은 잘려 나가는 폭과 치핑이다.</li>
-<li>스텔스 다이싱은 웨이퍼 속을 레이저로 약하게 만들어 쪼개고, DBG는 홈을 먼저 판 뒤 갈아서 나눈다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-e1657ca9/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 종류와 구조 (BGA·QFP·CSP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-d25be160/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">와이어 본딩</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-dfd15a32/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">몰딩 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-f17f4387/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 열 방출</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

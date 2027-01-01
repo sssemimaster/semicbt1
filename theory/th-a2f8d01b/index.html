@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OPC와 해상도 향상 기술", "description": "노광 장비의 해상도에는 파장과 NA가 정하는 한계가 있고, 요즘의 패턴은 이 한계 근처의 미세한 크기이다. 이때 마스크에 설계 모양을 그대로 그려 노광하면 웨이퍼에는 설계와 다른 모양이 나온다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-a2f8d01b/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "OPC와 해상도 향상 기술"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OPC와 해상도 향상 기술", "description": "노광 장비의 해상도에는 파장과 NA가 정하는 한계가 있고, 요즘의 패턴은 이 한계 근처의 미세한 크기이다. 이때 마스크에 설계 모양을 그대로 그려 노광하면 웨이퍼에는 설계와 다른 모양이 나온다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-a2f8d01b/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "OPC와 해상도 향상 기술"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,33 +2648,33 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">OPC와 해상도 향상 기술</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#OPC와해상도향상기술</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>OPC와 해상도 향상 기술</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">OPC와 해상도 향상 기술</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#OPC와해상도향상기술</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>OPC와 해상도 향상 기술</div>
 
 <p class="th-gist">장비를 바꾸지 않고 조명과 마스크를 조정해, 한계 근처의 패턴을 설계에 가깝게 찍는 기술이다.</p>
 
 <p>노광 장비의 해상도에는 파장과 NA가 정하는 한계가 있고, 요즘의 패턴은 이 한계 근처의 미세한 크기이다. 이때 마스크에 설계 모양을 그대로 그려 노광하면 웨이퍼에는 설계와 다른 모양이 나온다. 이 차이를 마스크와 조명 쪽에서 미리 계산해 줄이는 기술을 통틀어 <strong>해상도 향상 기술</strong>(RET, Resolution Enhancement Technology)이라고 한다. 조명의 모양을 바꾸는 <strong>변형 조명</strong>, 빛의 위상을 이용하는 <strong>위상 반전 마스크</strong>, 마스크 모양 자체를 고치는 <strong>OPC</strong>(광학 근접 보정)가 대표적이다. 앞의 글에서 본 레일리 식의 k₁을 낮추는 방법들이다.</p>
-<div class="custom-highlight-box">[흔한 오해] OPC는 마스크를 정밀하게 만드는 기술이 아니다. 마스크는 완벽하게 만들어도 광학적으로 번지는 것이 문제이므로, 번지는 만큼을 미리 반대로 그려 두는 계산 기술이다.</div>
+<aside class="th-note"><b>OPC의 역할</b>OPC는 마스크를 정밀하게 만드는 기술이 아니다. 마스크는 완벽하게 만들어도 광학적으로 번지는 것이 문제이므로, 번지는 만큼을 미리 반대로 그려 두는 계산 기술이다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 원인</span>왜 설계 그대로 찍히지 않는가</div>
+<div class="custom-badge-heading"><span class="custom-badge">원인</span>설계와 상이 달라지는 원인</div>
 
 <p class="th-gist">렌즈가 회절된 빛의 일부만 모으기 때문에 상이 뭉툭해진다. 모서리는 둥글어지고 선 끝은 짧아진다.</p>
 
 <p>마스크의 패턴이 미세하면 빛이 회절하고, 렌즈는 그 빛 중 일부만 모을 수 있다. 렌즈를 통과하지 못한 빛은 상을 만드는 데 쓰이지 못하므로 상은 설계보다 뭉툭해진다. 그 결과로 몇 가지 왜곡이 생긴다. 직각 모서리는 둥글게 되고, 선의 끝은 설계보다 짧아지며(선 끝 단축), 같은 폭으로 그린 선이라도 이웃에 선이 촘촘히 있는지 혼자 떨어져 있는지에 따라 선폭이 달라진다. 이웃한 패턴이 서로의 상에 영향을 주기 때문에 이를 광학 근접 효과라고 부른다. 여기에 레지스트 안에서의 화학 반응 번짐과 식각 때의 패턴 밀도 차이 같은 요인도 더해진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 조명</span>빛이 들어오는 방향을 바꾼다</div>
+<div class="custom-badge-heading"><span class="custom-badge">조명</span>비스듬한 조명</div>
 
 <p class="th-gist">빛을 비스듬히 넣으면 미세한 패턴에서도 두 개의 회절광이 렌즈에 들어와 상이 맺힌다.</p>
 
 <p>선과 간격이 반복되는 패턴에서는 빛이 0차와 ±1차 등으로 갈라지고, 렌즈가 적어도 두 개 이상을 모아야 줄무늬 상이 맺힌다. 패턴이 미세해지면 ±1차가 렌즈 바깥으로 나가 버린다. 이때 조명을 광축 정중앙이 아니라 비스듬한 방향에서 비추면 회절 무늬가 한쪽으로 밀려, 0차와 1차가 모두 렌즈 안으로 들어올 수 있다. 이것이 <strong>변형 조명</strong>(Off-Axis Illumination)이다. 조명 모양에는 고리 모양의 환형, 대각선 네 점의 사중극, 한 방향 두 점의 이중극이 있다. 이중극은 한 방향으로 늘어선 패턴에 대비가 가장 좋고, 사중극은 가로·세로 패턴을 함께 살리지만 특정 간격에 맞춰 최적화되어 다른 간격에서는 효과가 작다.</p>
 <figure class="dg" data-dg="ret-illumination" data-cap="조명 모양에 따라 렌즈에 들어오는 회절 빛"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 위상</span>빛의 위상을 이용한다</div>
+<div class="custom-badge-heading"><span class="custom-badge">위상</span>위상 반전 마스크</div>
 
 <p class="th-gist">이웃한 빛의 위상을 반대로 만들어 경계에서 상쇄시키면 패턴 가장자리가 선명해진다.</p>
 
 <p>두 빛이 같은 위상이면 더해지고 반대 위상이면 상쇄된다. <strong>위상 반전 마스크</strong>(PSM)는 이 간섭을 이용해 패턴 경계를 날카롭게 만든다. 교번 위상 반전 마스크는 이웃한 개구부 하나에 180°의 위상 차를 주어서, 두 빛이 사이 영역에서 서로 상쇄되어 어두운 선이 확실히 만들어진다. 해상도 개선 효과가 크지만 위상을 배치할 수 있는 패턴에 제약이 있고 마스크 제작이 까다롭다. 감쇠형 위상 반전 마스크는 차광막 대신 빛을 몇 % 투과하면서 위상을 180° 바꾸는 막을 쓴다. 개구부 가장자리로 퍼진 빛을 이 반대 위상의 약한 빛이 줄여 주어 경계가 선명해진다. 기존 마스크와 설계 방식이 비슷해 널리 쓰이며, 변형 조명과 함께 쓰는 경우가 많다.</p>
 <figure class="dg" data-dg="ret-psm" data-cap="위상 반전으로 경계를 선명하게 하는 마스크"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ OPC</span>마스크 모양을 미리 고친다</div>
+<div class="custom-badge-heading"><span class="custom-badge">OPC</span>마스크 형상 보정</div>
 
 <p class="th-gist">생길 왜곡을 미리 계산해 마스크 모양을 반대로 고쳐 둔다. 간단한 패턴은 규칙으로, 복잡한 패턴은 모델로 보정한다.</p>
 
@@ -2675,24 +2685,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>칩 한 층을 이루는 가장자리 조각의 수가 매우 많아서 이 계산은 대규모 서버에서 오랜 시간 돌려야 한다. 한편 <strong>SRAF</strong>(sub-resolution assist feature)는 웨이퍼에 찍히지 않을 만큼 얇은 보조 선을 주 패턴 옆에 넣어서, 혼자 떨어진 선이 촘촘한 패턴 속의 선처럼 상을 맺게 하는 방법이다. 초점이 어긋나도 선폭이 덜 변해서 초점 심도가 넓어진다. 더 나아가 마스크 전체를 화소 단위로 최적화하는 역 리소그래피(ILT)는 곡선 모양의 마스크를 만들 수 있지만 계산량과 마스크 제작 부담이 크다.</p>
 <figure class="dg" data-dg="opc" data-cap="설계 모양, 보정 없이 노광한 결과, 해머헤드와 보조 패턴으로 보정한 결과"></figure>
 
-<div class="custom-highlight-box">[면접 팁] 해상도 향상 기술은 조명(변형 조명), 마스크의 위상(PSM), 마스크 모양(OPC, SRAF)의 세 갈래로 나눠 말하면 정리가 깔끔하다. 각각이 레일리 식의 k₁을 낮추는 방법이라는 점과, 보정의 대가인 계산량과 마스크 비용을 함께 언급한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">⚖️ 한계</span>비용과 마스크의 복잡도</div>
+<div class="custom-badge-heading"><span class="custom-badge">한계</span>비용과 마스크의 복잡도</div>
 
 <p class="th-gist">보정이 많아질수록 마스크가 복잡해지고, 제작과 검사에 드는 시간과 비용이 늘어난다.</p>
 
 <p>보정이 많아질수록 마스크는 설계와 닮지 않게 된다. 모양이 복잡해지면 마스크를 그리는 시간이 늘고, 마스크 검사에는 더 미세한 크기를 보아야 해서 시간이 더 걸린다. 또 OPC는 설계와 모델의 정확도에 의존하므로 모델이 실제 공정을 정확히 반영하지 못하면 보정이 오히려 오차가 된다. 그래서 OPC 모델을 만들 때는 실제 웨이퍼에서 측정한 선폭 데이터를 폭넓게 모아 맞추고, 보정이 끝난 마스크도 실제로 인쇄될 모양을 다시 시뮬레이션해 위험한 위치를 찾아낸다. 3 nm 이하의 최신 공정에서는 기존의 OPC와 RET만으로는 부족해서 ILT 같은 더 정교한 방식이 연구되고 있다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 같은 설계라도 조명, 마스크 종류, 레지스트가 달라지면 OPC 모델이 달라진다. 그래서 OPC는 설계 규칙, 광원 모양, 마스크 종류가 정해진 뒤에 장비와 레지스트 조건에 맞춰 모델을 만들고 검증하는 긴 작업이다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>RET는 변형 조명, 위상 반전 마스크, OPC 세 갈래로 k₁을 낮추는 기술이다.</li>
-<li>근접 효과로 모서리가 둥글어지고 선 끝이 짧아지며, 촘촘한 선과 외톨이 선의 선폭이 달라진다.</li>
-<li>변형 조명은 비스듬한 조명으로 회절 빛이 렌즈에 들어오게 하고, 이중극은 한 방향 패턴에 유리하다.</li>
-<li>위상 반전 마스크는 180° 위상 차로 경계를 선명하게 하며 교번형과 감쇠형이 있다.</li>
-<li>OPC는 규칙 기반과 모델 기반이 있고, 모델 기반은 EPE를 줄이는 방향으로 반복 계산한다. SRAF는 초점 심도를 넓힌다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-fb4b421d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토 공정 단계별 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-78fd352f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">멀티 패터닝 (SADP·LELE)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-761ee350/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토레지스트</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-d601e628/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">해상도와 초점 심도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li></ul></nav></div>
+<aside class="th-note"><b>OPC 모델의 조건</b>같은 설계라도 조명, 마스크 종류, 레지스트가 달라지면 OPC 모델이 달라진다. 그래서 OPC는 설계 규칙, 광원 모양, 마스크 종류가 정해진 뒤에 장비와 레지스트 조건에 맞춰 모델을 만들고 검증하는 긴 작업이다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-fb4b421d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토 공정 단계별 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-78fd352f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">멀티 패터닝 (SADP·LELE)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-761ee350/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토레지스트</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-d601e628/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">해상도와 초점 심도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

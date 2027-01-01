@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Low-k 절연막", "description": "배선 사이의 절연막은 이웃한 두 배선이 마주 보는 커패시터의 유전체이다. 이 커패시터의 정전용량은 절연막의 비유전율 k에 비례한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-5ecb8601/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "Low-k 절연막"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Low-k 절연막", "description": "배선 사이의 절연막은 이웃한 두 배선이 마주 보는 커패시터의 유전체이다. 이 커패시터의 정전용량은 절연막의 비유전율 k에 비례한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-5ecb8601/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "Low-k 절연막"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,7 +2648,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">Low-k 절연막</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#Low-k절연막</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">🌱 필요성</span>Low-k 절연막이 필요한 이유</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">Low-k 절연막</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#Low-k절연막</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">필요성</span>Low-k 절연막이 필요한 이유</div>
 
 <p class="th-gist">배선 사이 절연막의 유전율이 낮으면 정전용량이 줄어, 신호 지연과 전력 소모, 간섭이 함께 줄어든다.</p>
 
@@ -2647,7 +2657,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="low-k를 SiO₂(약 3.9)보다 낮은 것으로 정의하는 문헌이 많고, 2.0~2.5를 초저유전율(ELK, ULK)로 부르는 경우가 많다. 경계값은 문헌마다 조금씩 다르다.">구분 기준</button></p>
 <figure class="dg" data-dg="low-k" data-cap="절연막 종류(SiO₂, Low-k, 기공, 에어갭)에 따른 배선 사이 정전용량"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>유전율을 낮추는 방법</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>유전율을 낮추는 방법</div>
 
 <p class="th-gist">분극이 작은 결합을 넣거나, 막 속에 구멍을 만들거나, 배선 사이를 아예 비워서 낮춘다.</p>
 
@@ -2657,7 +2667,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>밀도를 낮춘다.</strong> 막 속에 작은 구멍(기공)을 만들면 공기가 차지하는 부피가 늘어난다. 공기의 k는 약 1이므로 막 전체의 k가 내려간다.</li>
 <li><strong>배선 사이를 아예 비운다.</strong> 에어갭은 가장 낮은 k를 얻는 방법이다.</li>
 </ol>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 재료</span>증착 방식에 따른 분류</div>
+<div class="custom-badge-heading"><span class="custom-badge">재료</span>증착 방식에 따른 분류</div>
 
 <p class="th-gist">가장 널리 쓰이는 재료는 탄소가 들어간 산화막 SiOCH이다. 구멍을 만들면 유전율이 더 내려간다.</p>
 
@@ -2669,7 +2679,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </ul>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="SiO₂ 3.9~4.5, FSG 3.2~4.0, SiCOH(CVD) 2.7~3.3, HSQ 2.9~3.2, MSQ 2.6~2.8, SiLK 약 2.6, 다공성 HSQ·MSQ 1.7~2.2이다. 증착 조건에 따라 달라진다.">재료별 k의 대략적인 범위</button></p>
 <p>PECVD로 만드는 다공성 SiOCH는 k가 약 2.2 이상인 막에서 주로 쓰이는 방식이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 상충</span>기공률과 기계적 강도의 맞바꿈</div>
+<div class="custom-badge-heading"><span class="custom-badge">상충</span>기공률과 기계적 강도의 맞바꿈</div>
 
 <p class="th-gist">구멍이 많을수록 유전율은 낮아지지만 막이 약해진다. 이 둘의 균형이 개발의 핵심이다.</p>
 
@@ -2678,9 +2688,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="lowk-tradeoff" data-cap="기공률에 따른 유전율과 기계적 강도, 쓸 수 있는 한계"></figure>
 
 <p>그래서 같은 기공률에서 강도를 높인 재료, 기공을 작고 고르게 만든 재료, 막 뼈대의 결합 구조를 단단하게 한 재료가 연구된다.</p>
-<div class="custom-highlight-box">[흔한 오해] k가 낮을수록 무조건 좋은 것은 아니다. 기공이 많을수록 막이 약해지고 수분과 구리 이온이 스며들기 쉬워서, 실제 공정은 k와 강도·신뢰성 사이의 균형점을 고른다.</div>
+<aside class="th-note"><b>낮은 k의 대가</b>k가 낮을수록 무조건 좋은 것은 아니다. 기공이 많을수록 막이 약해지고 수분과 구리 이온이 스며들기 쉬워서, 실제 공정은 k와 강도·신뢰성 사이의 균형점을 고른다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 집적 공정</span>Low-k를 쓸 때 생기는 문제</div>
+<div class="custom-badge-heading"><span class="custom-badge">집적 공정</span>Low-k를 쓸 때 생기는 문제</div>
 
 <p class="th-gist">구멍 난 막은 플라즈마에 손상되고 수분을 빨아들여 유전율이 다시 오른다. 약한 강도, 구리 확산, 열 방출도 문제이다.</p>
 
@@ -2692,27 +2702,16 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><strong>접착과 파손</strong>: 낮은 강도 때문에 CMP 중 층이 벗겨지거나 패키징 중 열응력으로 금이 갈 수 있다. 칩과 패키지 사이의 상호작용이 low-k 막의 파손으로 이어지는 문제로 연구된다.</p>
 <p><strong>구리 확산과 절연 파괴</strong>: 구리 이온이 전기장에 끌려 절연막 속으로 이동하면 누설 전류가 늘고 시간이 지나 절연이 깨진다(TDDB). 기공이 많고 배선 간격이 좁을수록 이 현상이 심해져 목표 수명을 맞추기가 어려워진다.</p>
 <p><strong>열 방출</strong>: 성긴 막은 열이 잘 빠지지 않아 배선의 온도가 오르기 쉽다. 온도는 전자 이동 수명을 크게 줄이므로 같이 고려한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 에어갭</span>배선 사이를 비우는 방법</div>
+<div class="custom-badge-heading"><span class="custom-badge">에어갭</span>배선 사이를 비우는 방법</div>
 
 <p class="th-gist">가장 촘촘한 층에서 배선 사이를 비워 공기로 남기는 구조이다. 얻을 수 있는 유전율이 가장 낮다.</p>
 
 <p>에어갭은 같은 층의 인접한 배선 사이 절연막 일부를 비워 공기로 남기는 구조이다. 가장 촘촘하고 종횡비가 높아 옆 배선 사이의 용량이 큰 층에 선택적으로 만든다. 문제는 위층의 비아를 식각할 때 에어갭의 윗부분을 뚫어 버릴 수 있다는 점이다. 비아 식각에 잘 견디는 절연막을 에어갭 위에 덮어서 식각이 멈추게 하는 방식으로 풀어낸다. 인텔은 2014년에 14 nm 공정에 에어갭을 쓴다고 밝혔다.</p>
-<div class="custom-highlight-box">[면접 팁] low-k는 '유전율이 낮은 절연막'으로 끝내지 말고, 낮추는 방법(결합 바꾸기, 기공, 에어갭)과 대가(기계적 강도, 플라즈마 손상, 구리 확산 문제)를 함께 말하면 이해도가 드러난다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>유전율의 측정</div>
+<div class="custom-badge-heading"><span class="custom-badge">측정</span>유전율의 측정</div>
 
 <p class="th-gist">금속–절연막–금속 구조의 정전용량을 재서 구한다. 수분을 머금으면 값이 달라지므로 먼저 말린다.</p>
 
-<p>유전율은 금속-절연체-금속(MIM) 구조에서 정전용량을 재서 구한다. 막 두께와 전극 면적을 알면 측정한 정전용량으로 k를 계산할 수 있다. 다공성 막은 수분을 흡수하면 값이 달라지므로 측정 전 건조 같은 시료 처리와 측정 환경을 같게 맞춰야 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>정전용량은 유전율에 비례하므로 low-k는 RC 지연, 전력, 크로스토크를 줄인다.</li>
-<li>k를 낮추는 세 방법: 분극이 작은 결합(F, C), 기공, 에어갭.</li>
-<li>기공을 늘리면 k는 내려가지만 기계적 강도도 떨어진다.</li>
-<li>식각·애싱 플라즈마는 탄소를 빼앗아 수분을 흡수하게 만들어 k를 올린다. 복구·밀봉으로 대응한다.</li>
-<li>구리 이온의 이동과 낮은 강도가 TDDB, CMP·패키징 파손 같은 신뢰성 문제를 만든다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-e60ec1a1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">금속 실리사이드와 콘택</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-40827e9b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">전자 이동(Electromigration)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-875b276d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">구리 다마신 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-262a617f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">배리어 메탈</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li></ul></nav></div>
+<p>유전율은 금속-절연체-금속(MIM) 구조에서 정전용량을 재서 구한다. 막 두께와 전극 면적을 알면 측정한 정전용량으로 k를 계산할 수 있다. 다공성 막은 수분을 흡수하면 값이 달라지므로 측정 전 건조 같은 시료 처리와 측정 환경을 같게 맞춰야 한다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-e60ec1a1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">금속 실리사이드와 콘택</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-40827e9b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">전자 이동(Electromigration)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-875b276d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">구리 다마신 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-262a617f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">배리어 메탈</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

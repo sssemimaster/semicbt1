@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RC 지연", "description": "배선도 전선이어서 저항(R)이 있고, 이웃한 도체와 마주 보면서 정전용량(C)이 생긴다. 신호가 배선을 지나가려면 저항을 거쳐 이 정전용량을 충전해야 하므로 시간이 걸린다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f899ba0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "RC 지연"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RC 지연", "description": "배선도 전선이어서 저항(R)이 있고, 이웃한 도체와 마주 보면서 정전용량(C)이 생긴다. 신호가 배선을 지나가려면 저항을 거쳐 이 정전용량을 충전해야 하므로 시간이 걸린다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9f899ba0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "RC 지연"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,7 +2648,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">RC 지연</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#RC지연</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 개념</span>RC 지연</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">RC 지연</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#RC지연</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">개념</span>RC 지연</div>
 
 <p class="th-gist">배선의 저항과 정전용량 때문에 신호가 늦게 도착하는 현상이다. 미세화할수록 트랜지스터보다 배선이 속도를 좌우한다.</p>
 
@@ -2648,9 +2658,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">지연은 대략 $\tau \propto R \times C$이다. 길이 $L$, 폭 $W$, 두께 $t$의 배선 저항은 $R = \rho L / (W t)$이고, 배선 사이 간격이 $S$일 때 옆 배선과의 정전용량은 대략 $C \propto \varepsilon \, t L / S$이다. 두 값이 모두 $L$에 비례하므로 $\tau \propto \rho \varepsilon L^2$ 꼴이 된다.</div></details>
 
-<div class="custom-highlight-box">[흔한 오해] 저항만 낮추면 RC 지연이 해결되는 것은 아니다. 구리로 저항을 낮추어도 배선 간격이 좁아지면 정전용량이 늘어나므로 low-k를 함께 써야 한다.</div>
+<aside class="th-note"><b>배선 간격과 정전용량</b>저항만 낮추면 RC 지연이 해결되는 것은 아니다. 구리로 저항을 낮추어도 배선 간격이 좁아지면 정전용량이 늘어나므로 low-k를 함께 써야 한다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 원인</span>저항과 정전용량</div>
+<div class="custom-badge-heading"><span class="custom-badge">원인</span>저항과 정전용량</div>
 
 <p class="th-gist">저항은 배선이 가늘고 길수록, 정전용량은 배선 사이가 좁고 절연막의 유전율이 클수록 커진다.</p>
 
@@ -2658,7 +2668,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><strong>정전용량</strong>은 서로 마주 보는 도체의 면적이 클수록, 간격이 좁을수록, 사이 절연막의 유전율이 클수록 커진다. 한 배선이 감당하는 정전용량은 같은 층의 옆 배선과의 용량, 위층·아래층 배선과의 용량이 모두 더해진 값이다. 배선이 촘촘하고 높이가 높을수록 옆 배선과의 용량이 큰 비중을 차지한다.</p>
 <figure class="dg" data-dg="rc-wire" data-cap="배선 사이의 정전용량이 생기는 곳과 간격의 영향"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 길이</span>길이의 제곱에 비례하는 지연</div>
+<div class="custom-badge-heading"><span class="custom-badge">길이</span>길이의 제곱에 비례하는 지연</div>
 
 <p class="th-gist">지연은 배선 길이의 제곱에 비례한다. 긴 배선은 중간에 리피터를 넣어 나눈다.</p>
 
@@ -2666,7 +2676,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>긴 배선은 중간에 리피터(버퍼)를 넣어 짧은 구간으로 나누면 지연이 길이에 거의 비례하는 정도로 줄어든다. 리피터도 지연과 면적, 전력을 쓰기 때문에 배선이 짧을 때는 넣지 않는 편이 낫다. 구간 길이와 리피터 크기는 지연이 최소가 되도록 최적화한다.</p>
 <figure class="dg" data-dg="rc-length" data-cap="배선 길이와 지연, 리피터의 효과"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 미세화</span>배선이 가늘어질 때 저항이 더 커지는 이유</div>
+<div class="custom-badge-heading"><span class="custom-badge">미세화</span>배선이 가늘어질 때 저항이 더 커지는 이유</div>
 
 <p class="th-gist">선폭이 줄면 배리어가 차지하는 비율이 커지고 전자가 표면에 자주 부딪힌다. 그래서 저항이 단면적이 준 것보다 더 커진다.</p>
 
@@ -2679,14 +2689,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>크기 효과의 이론</summary><div class="th-tg-body">표면 산란은 Fuchs-Sondheimer 모형, 결정립 경계 산란은 Mayadas-Shatzkes 모형으로 설명한다. 두 모형 모두 저항 증가가 벌크 비저항과 평균 자유 경로의 곱이 클수록 크다고 본다. 그래서 평균 자유 경로가 길어 크기 효과가 큰 구리 대신, 선폭이 매우 좁은 곳에서는 코발트나 루테늄이 후보로 거론된다.</div></details>
 
 <p>배선 높이를 키우면 단면적이 늘어 저항이 줄지만 옆 배선과 마주 보는 면적도 커져 정전용량이 늘어난다. Bohr의 분석에서는 높이와 폭의 비(종횡비)를 키우는 효과가 약 2 근처에서 한계에 이른다고 했다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>RC 지연의 평가</div>
+<div class="custom-badge-heading"><span class="custom-badge">측정</span>RC 지연의 평가</div>
 
 <p class="th-gist">배선 저항은 4단자 방식으로, 정전용량은 C-V로 재고, 링 오실레이터로 실제 지연을 확인한다.</p>
 
 <p>저항과 정전용량을 따로 재고 실제 지연을 확인한다. 배선 저항은 테스트용 배선 패턴에 전류를 흘려 4단자(켈빈) 방식으로 재고, 배선 사이의 정전용량은 LCR 미터나 C-V 측정으로 구한다. 배선이 포함된 링 오실레이터의 발진 주파수를 재면 실제 신호 지연을 직접 볼 수 있다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 테스트 구조와 실제 회로는 배선 길이와 주변 환경이 다르므로, 측정값을 그대로 쓰지 말고 실제 회로에 맞게 해석해야 한다.</div>
+<aside class="th-note"><b>테스트 구조의 측정값</b>테스트 구조와 실제 회로는 배선 길이와 주변 환경이 다르므로, 측정값을 그대로 쓰지 말고 실제 회로에 맞게 해석해야 한다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 해결</span>저항과 정전용량을 나누어 줄이기</div>
+<div class="custom-badge-heading"><span class="custom-badge">해결</span>저항과 정전용량의 저감</div>
 
 <p class="th-gist">저항은 구리와 얇은 배리어로, 정전용량은 low-k와 에어갭으로 줄인다.</p>
 
@@ -2694,17 +2704,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>저항(R)을 줄이는 방법</strong>: 알루미늄 대신 구리를 쓴다. 배리어를 가능한 한 얇게 만들고 비아 바닥의 배리어도 줄인다. 아주 좁은 배선에서는 코발트나 루테늄 같은 대체 금속을 쓴다.</li>
 <li><strong>정전용량(C)을 줄이는 방법</strong>: 층간 절연막을 SiO₂보다 유전율이 낮은 low-k로 바꾸고, 가장 촘촘한 층에서는 배선 사이를 공기로 비우는 에어갭을 만든다.</li>
 <li><strong>구조와 설계</strong>: 긴 배선은 두껍고 넓은 위쪽 금속층에 배치하고 필요하면 리피터를 넣는다. 짧은 국소 배선은 아래쪽의 촘촘한 층에 둔다.</li>
-</ul>
-<div class="custom-highlight-box">[면접 팁] 'R은 구리와 얇은 배리어, C는 low-k와 에어갭'으로 R과 C를 나누어 답한 뒤, 긴 배선은 길이의 제곱에 비례하므로 층 배치와 리피터로 푼다고 이어 말하면 깔끔하다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>RC 지연은 배선 저항과 정전용량의 곱에 비례하고, 길이의 제곱에 비례해 커진다.</li>
-<li>미세화로 트랜지스터는 빨라지지만 배선 지연은 줄지 않아 첨단 공정에서 배선이 속도를 정한다.</li>
-<li>선폭이 평균 자유 경로(구리 약 40 nm)에 가까워지면 표면·결정립 경계 산란과 배리어 점유로 저항이 커진다.</li>
-<li>R은 구리·얇은 배리어·대체 금속으로, C는 low-k와 에어갭으로 줄인다.</li>
-<li>긴 배선은 리피터로 구간을 나누고 위쪽 두꺼운 금속층에 배치한다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-5ecb8601/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Low-k 절연막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-e60ec1a1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">금속 실리사이드와 콘택</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-40827e9b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">전자 이동(Electromigration)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-875b276d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">구리 다마신 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

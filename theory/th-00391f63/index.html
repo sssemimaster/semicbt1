@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DRAM 동작 원리", "description": "트랜지스터는 커패시터를 데이터 선에 이었다 끊는 스위치이다. 스위치가 꺼져 있는 동안 커패시터는 전하를 가두지만 완벽하게 막지는 못해서, 전하는 시간이 지나며 조금씩 샌다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-00391f63/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "DRAM 동작 원리"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DRAM 동작 원리", "description": "트랜지스터는 커패시터를 데이터 선에 이었다 끊는 스위치이다. 스위치가 꺼져 있는 동안 커패시터는 전하를 가두지만 완벽하게 막지는 못해서, 전하는 시간이 지나며 조금씩 샌다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-00391f63/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "DRAM 동작 원리"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,7 +2648,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">DRAM 동작 원리</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#DRAM동작원리</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>1T1C 셀</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">DRAM 동작 원리</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#DRAM동작원리</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>1T1C 셀</div>
 
 <p class="th-gist">트랜지스터 하나와 커패시터 하나에 1비트를 담는다. 전하가 조금씩 새기 때문에 주기적으로 다시 써야 한다.</p>
 
@@ -2646,13 +2656,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>트랜지스터는 커패시터를 데이터 선에 이었다 끊는 스위치이다. 스위치가 꺼져 있는 동안 커패시터는 전하를 가두지만 완벽하게 막지는 못해서, 전하는 시간이 지나며 조금씩 샌다. 그래서 값이 사라지기 전에 주기적으로 다시 써 넣어야 하고, 이름의 '다이내믹'도 여기서 왔다.</p>
 <figure class="dg" data-dg="dram-cell" data-cap="1T1C 셀의 쓰기와 읽기"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 배열</span>워드라인과 비트라인</div>
+<div class="custom-badge-heading"><span class="custom-badge">배열</span>워드라인과 비트라인</div>
 
 <p class="th-gist">셀은 행(워드라인)과 열(비트라인)이 만나는 자리에 있다. 한 행을 열면 그 행 전체를 한꺼번에 읽는다.</p>
 
 <p>셀은 격자 모양으로 배열된다. 같은 행의 트랜지스터 게이트는 하나의 <strong>워드라인</strong>에 묶이고, 같은 열의 셀은 하나의 <strong>비트라인</strong>에 이어진다. 워드라인에 전압을 주면 그 행의 모든 셀이 동시에 각자의 비트라인과 연결된다.</p>
 <p>한 행이 열리면 비트라인마다 달린 센스 앰프가 그 행 전체의 값을 한꺼번에 붙잡아 둔다. 이 한 행 분량의 데이터가 외부로 나가는 단위이다. 그래서 DRAM에 접근할 때는 행을 여는 단계, 열린 행에서 필요한 열을 읽고 쓰는 단계, 행을 닫는 단계를 차례로 거친다. 같은 행 안의 데이터를 연달아 읽으면 빠르고, 행을 바꿀 때마다 시간이 더 드는 까닭이 여기에 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 읽기</span>전하 공유와 센스 앰프</div>
+<div class="custom-badge-heading"><span class="custom-badge">읽기</span>전하 공유와 센스 앰프</div>
 
 <p class="th-gist">셀의 전하를 비트라인에 풀어 생긴 작은 전압 차이를 센스 앰프가 키워 읽는다. 읽으면 값이 사라지므로 다시 써 넣는다.</p>
 
@@ -2670,9 +2680,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>전압 변화의 크기</summary><div class="th-tg-body">셀이 1을 저장했다면 전하 공유 뒤 비트라인 전압은 $V_{BL}=\dfrac{C_S V_{DD}+C_{BL}V_{DD}/2}{C_S+C_{BL}}$ 이고, 처음 값 $V_{DD}/2$ 에서 벗어난 크기는 $\Delta V=\dfrac{V_{DD}}{2}\cdot\dfrac{C_S}{C_S+C_{BL}}$ 이다. 0을 저장했다면 같은 크기만큼 내려간다. 비트라인 용량 $C_{BL}$ 이 셀 용량 $C_S$ 보다 클수록 $\Delta V$ 가 작아져 센스 앰프가 구분하기 어렵다.</div></details>
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="강의 자료에서는 비트라인에 생기는 전압 차이가 대략 250 mV 안팎이라고 예로 든다. 셀 용량이 비트라인 용량보다 훨씬 작기 때문에 이 정도로 작다.">신호의 크기</button></p>
-<div class="custom-highlight-box">[면접 팁] DRAM 읽기를 설명할 때는 '프리차지 → 전하 공유 → 센스 앰프 증폭 → 복원' 순서를 말하고, 신호가 작은 이유를 '셀 용량이 비트라인 용량보다 훨씬 작기 때문'으로 연결하면 원리를 이해했다는 인상을 준다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 커패시터</span>셀 용량의 확보</div>
+<div class="custom-badge-heading"><span class="custom-badge">커패시터</span>셀 용량의 확보</div>
 
 <p class="th-gist">셀이 작아져도 용량은 지켜야 한다. 그래서 커패시터를 높이 세우고 유전율이 높은 재료를 쓴다.</p>
 
@@ -2685,7 +2693,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>스택 방식은 원통을 높이 세울수록 용량이 커진다. 대신 폭에 비해 너무 높아지면 원통이 휘거나 이웃과 달라붙기 쉽고, 구멍을 파고 막을 입히는 것도 어려워진다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="특허 문헌에서는 원통형 커패시터의 종횡비를 보통 20~30, 높이를 약 1.5~2 μm 수준으로 서술하고, 높아질수록 기계적으로 약해지는 점을 문제로 든다.">원통 커패시터의 치수</button></p>
 <p>유전체는 얇아지면 전자가 직접 통과해 새므로 두께만 줄일 수는 없다. 그래서 전극 사이에 유전율이 높은 산화물 박막을 넣은 금속-절연체-금속(MIM) 구조를 쓴다. 특허 문헌에서는 DRAM 커패시터 유전체의 유전율이 40보다 큰 것이 바람직하다고 서술한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 누설</span>전하가 새는 길</div>
+<div class="custom-badge-heading"><span class="custom-badge">누설</span>전하가 새는 길</div>
 
 <p class="th-gist">전하는 주로 트랜지스터의 접합과 채널로 샌다. 온도가 오르면 빨라져 더 자주 다시 써야 한다.</p>
 
@@ -2696,32 +2704,22 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="dram-leak" data-cap="누설 경로와 온도에 따른 갱신 주기"></figure>
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="DDR4 데이터시트 기준으로 모든 행을 한 번씩 갱신하는 주기는 85 ℃ 이하에서 64 ms, 85~95 ℃에서 32 ms, 95~105 ℃에서 16 ms로 짧아진다. 64 ms 동안 8192번에 나눠 갱신하면 약 7.8 μs마다 한 번 갱신하는 셈이다.">온도별 갱신 주기</button></p>
-<div class="custom-highlight-box">[흔한 오해] 리프레시는 읽기 뒤의 복원과 다른 동작이다. 복원은 읽은 행에만 일어나고, 리프레시는 읽지 않은 행까지 포함해 모든 행을 정해진 주기마다 돌아가며 다시 쓰는 것이다.</div>
+<aside class="th-note"><b>복원과 리프레시의 구분</b>리프레시는 읽기 뒤의 복원과 다른 동작이다. 복원은 읽은 행에만 일어나고, 리프레시는 읽지 않은 행까지 포함해 모든 행을 정해진 주기마다 돌아가며 다시 쓰는 것이다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 셀 면적</span>6F²와 그 다음</div>
+<div class="custom-badge-heading"><span class="custom-badge">셀 면적</span>6F²와 그 다음</div>
 
 <p class="th-gist">셀의 면적은 8F²에서 6F²로 줄었고, 다음 단계로 트랜지스터를 수직으로 세우는 4F²가 추진된다.</p>
 
 <p>DRAM 셀 면적은 최소 선폭 F의 제곱을 단위로 센다. 과거에는 셀 하나가 8F²였고, 지금은 6F² 구조가 10년 넘게 쓰이고 있다. 6F²로 줄이려면 비트라인의 배치도 바꿔야 했다. 이웃한 두 비트라인이 한 쌍으로 센스 앰프에 들어가는 접힌 구조는 두 선이 같은 잡음을 받아 상쇄되므로 잡음에 강하지만 셀을 촘촘히 놓기 어렵다. 열린 구조는 촘촘하게 놓을 수 있지만 잡음 대책이 더 필요하다.</p>
 <p>6F² 다음 단계는 4F²이다. 셀의 면적을 3분의 1 줄일 수 있지만 트랜지스터를 수직으로 세워야 한다. 삼성과 SK하이닉스는 수직 채널 또는 수직 게이트 구조로 4F²를 추진하고, 마이크론은 이득 대비 복잡도와 비용이 크다며 건너뛰겠다고 알려졌다. 이 뒤에는 3D NAND처럼 셀을 층층이 쌓는 3D DRAM이 연구 단계에서 논의된다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="6F²는 가로 3F, 세로 2F를 차지하는 배치이다. 4F²는 6F²보다 면적이 약 33% 작다. 다만 면적이 줄어도 커패시터와 센스 앰프가 따라가야 의미가 있다.">세대별 셀 면적</button></p>
-<div class="custom-highlight-box">[실무 코멘트] 현장에서 DRAM 성능을 말할 때는 용량과 속도 못지않게 리텐션과 신뢰성이 중요하다. 셀이 작아질수록 용량과 누설이 함께 나빠져서 공정 개발의 대부분이 이 두 가지를 지키는 데 쓰인다.</div>
+<aside class="th-note"><b>미세화와 리텐션</b>현장에서 DRAM 성능을 말할 때는 용량과 속도 못지않게 리텐션과 신뢰성이 중요하다. 셀이 작아질수록 용량과 누설이 함께 나빠져서 공정 개발의 대부분이 이 두 가지를 지키는 데 쓰인다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 오류</span>로우 해머</div>
+<div class="custom-badge-heading"><span class="custom-badge">오류</span>로우 해머</div>
 
 <p class="th-gist">한 행을 반복해서 열고 닫으면 이웃 행의 값이 뒤집힐 수 있다. 셀이 가까울수록 쉽게 일어난다.</p>
 
-<p>같은 행을 짧은 시간에 반복해서 열고 닫으면 이웃한 행의 셀 값이 뒤집히는 현상이 보고되었다. 행을 열 때마다 워드라인 전압이 흔들리며 이웃 셀의 전하가 조금씩 빠지기 때문으로 설명된다. 셀이 가까워질수록 쉽게 일어나서, 초기 연구에서는 시험한 DRAM 칩의 대부분에서 재현되었다. 이를 이용해 메모리 보호를 우회하는 공격도 시연되었고, 최근 DRAM 규격에는 이를 막는 갱신 기능이 들어간다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>1T1C 셀: 커패시터의 전하 유무가 0과 1이다. 전하가 새므로 주기적으로 다시 써야 한다.</li>
-<li>읽기 순서: 프리차지(비트라인 절반) → 워드라인 켜기 → 전하 공유 → 센스 앰프 증폭 → 복원. 읽기는 셀의 값을 지우는 파괴 읽기이다.</li>
-<li>신호가 작은 이유는 셀 용량이 비트라인 용량보다 훨씬 작기 때문이다.</li>
-<li>커패시터는 면적을 입체로 키우고(트렌치, 스택), 유전율이 높은 물질을 써서 용량을 지킨다. 지금은 스택이 주류이다.</li>
-<li>누설의 주역은 접합 누설과 GIDL이고 온도가 오르면 갱신 주기가 짧아진다.</li>
-<li>셀 면적은 8F²에서 6F²로 왔고, 다음 후보는 수직 트랜지스터를 쓰는 4F²이다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-2db3a428/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">3D NAND 적층 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-70ee80b0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">리프레시 동작</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-f9ac60c0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">SRAM 셀 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-c78add93/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">NAND 플래시 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li></ul></nav></div>
+<p>같은 행을 짧은 시간에 반복해서 열고 닫으면 이웃한 행의 셀 값이 뒤집히는 현상이 보고되었다. 행을 열 때마다 워드라인 전압이 흔들리며 이웃 셀의 전하가 조금씩 빠지기 때문으로 설명된다. 셀이 가까워질수록 쉽게 일어나서, 초기 연구에서는 시험한 DRAM 칩의 대부분에서 재현되었다. 이를 이용해 메모리 보호를 우회하는 공격도 시연되었고, 최근 DRAM 규격에는 이를 막는 갱신 기능이 들어간다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-2db3a428/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">3D NAND 적층 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-70ee80b0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">리프레시 동작</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-f9ac60c0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">SRAM 셀 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-c78add93/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">NAND 플래시 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

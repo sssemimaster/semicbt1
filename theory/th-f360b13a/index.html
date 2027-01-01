@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ALD 공정", "description": "소자가 작아지면서 막은 수 nm까지 얇아졌고 막을 입혀야 하는 구조는 깊고 좁아졌다. 이런 조건에서는 두 가지가 동시에 필요하다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f360b13a/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "ALD 공정"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ALD 공정", "description": "소자가 작아지면서 막은 수 nm까지 얇아졌고 막을 입혀야 하는 구조는 깊고 좁아졌다. 이런 조건에서는 두 가지가 동시에 필요하다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f360b13a/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "ALD 공정"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,19 +2648,19 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">ALD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#ALD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>ALD</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">ALD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#ALD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>ALD</div>
 
 <p class="th-gist">두 가지 가스를 번갈아 넣어 막을 한 겹씩 쌓는 증착이다. 두께는 시간이 아니라 사이클 수로 정한다.</p>
 
 <p><strong>ALD</strong>(Atomic Layer Deposition, 원자층 증착)는 박막을 한 층씩 쌓아 올리는 증착 방식이다. 막을 이루는 재료를 두 가지 이상의 가스(전구체와 반응물)로 나누어, 한 번에 하나씩 번갈아 넣는다. 각 가스는 웨이퍼 표면에서만 반응하고 표면이 가득 차면 더 반응하지 못하므로, 한 번의 반복(사이클)에서 쌓이는 두께가 일정하게 정해진다. 원하는 두께는 사이클 수로 정하며, 이 점이 CVD처럼 시간이 흐를수록 연속해서 쌓이는 방식과 가장 다르다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🌱 배경</span>CVD와 PVD로는 부족한 이유</div>
+<div class="custom-badge-heading"><span class="custom-badge">배경</span>CVD와 PVD로는 부족한 이유</div>
 
 <p class="th-gist">막은 얇아지고 구조는 깊어졌다. ALD는 얇은 두께의 제어와 깊은 홈의 균일한 피복을 함께 만족시킨다.</p>
 
 <p>소자가 작아지면서 막은 수 nm까지 얇아졌고 막을 입혀야 하는 구조는 깊고 좁아졌다. 이런 조건에서는 두 가지가 동시에 필요하다. 하나는 두께를 원자 몇 층 단위로 맞추는 정밀도이고, 다른 하나는 깊은 홈의 바닥과 옆면까지 같은 두께로 덮는 능력이다. PVD는 방향성이 강해 홈 바닥이 얇아지고, CVD는 가스가 입구에서 먼저 소모되어 입구가 두꺼워지는 경향이 있다. ALD는 반응이 표면에서 한 층씩 끝나는 구조 덕분에 이 두 요구를 함께 만족시킨다.</p>
 <figure class="dg" data-dg="step-coverage" data-cap="PVD와 CVD, ALD가 깊은 홈을 덮는 모양"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 사이클</span>네 단계의 반복</div>
+<div class="custom-badge-heading"><span class="custom-badge">사이클</span>네 단계의 반복</div>
 
 <p class="th-gist">전구체 주입, 퍼지, 반응물 주입, 퍼지가 한 사이클이다. 퍼지는 두 가스가 공간에서 만나지 않게 한다.</p>
 
@@ -2664,7 +2674,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="ald-surf" data-cap="TMA와 물로 산화막을 한 층 쌓는 네 단계"></figure>
 
 <p>퍼지 단계가 중요한 이유는 두 가스가 웨이퍼 위가 아닌 공간에서 만나는 것을 막기 위해서이다. 공간에서 만나면 CVD처럼 기상 반응이 일어나 입자가 생기고, 표면 반응만으로 두께를 정한다는 ALD의 전제가 무너진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>자기 제한</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>자기 제한</div>
 
 <p class="th-gist">표면의 반응 자리가 다 차면 더 이상 붙지 않는다. 그래서 가스를 더 넣어도 두께가 늘지 않는다.</p>
 
@@ -2672,9 +2682,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="ald-curve" data-cap="전구체 주입량을 늘려도 한 사이클의 두께는 포화되어 일정하다"></figure>
 
 <p>그렇다면 한 사이클에 정확히 원자 한 층이 쌓일까. 그렇지 않다. 한 사이클에 쌓이는 두께(GPC, 사이클당 성장량)는 보통 원자 한 층보다 얇다. 전구체 분자가 크면 이웃한 자리를 가려서 모든 반응 자리를 채우지 못하고, 표면의 반응 자리 수도 한정되어 있기 때문이다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="TMA와 물로 만드는 Al₂O₃는 사이클당 약 1 Å로, 벌크 단일 층의 두께를 쌓는 데 세 사이클에서 네 사이클이 든다고 알려져 있다.">알루미늄 산화막의 예</button> 그래서 ALD를 두고 한 사이클에 정확히 한 층이라고 말하면 틀리며, 사이클당 성장량이 일정하다고 말해야 정확하다.</p>
-<div class="custom-highlight-box">[흔한 오해] ALD가 한 사이클에 원자 한 층씩 쌓는다고 단순화해서 알고 있는 경우가 많다. 실제로는 한 층보다 얇게 쌓이며, 사이클마다 두께가 같다는 점이 핵심이다.</div>
+<aside class="th-note"><b>한 사이클의 두께</b>ALD가 한 사이클에 원자 한 층씩 쌓는다고 단순화해서 알고 있는 경우가 많다. 실제로는 한 층보다 얇게 쌓이며, 사이클마다 두께가 같다는 점이 핵심이다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 온도 창</span>자기 제한이 유지되는 온도</div>
+<div class="custom-badge-heading"><span class="custom-badge">온도 창</span>자기 제한이 유지되는 온도</div>
 
 <p class="th-gist">사이클당 두께가 일정한 온도 범위가 있다. 너무 낮으면 응결하거나 반응이 끝나지 않고, 너무 높으면 분해되거나 떨어진다.</p>
 
@@ -2686,9 +2696,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="ald-temp" data-cap="ALD 창 안에서는 사이클당 두께가 일정하다"></figure>
 
 <p>창의 위치는 전구체와 반응물의 조합마다 다르다. 예를 들어 DMAI와 산소 플라즈마로 알루미늄 산화막을 만들 때는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 연구에서 이 조합이 약 1.5 Å/사이클의 성장 창을 보인 범위이다. 전구체와 반응물에 따라 창은 크게 달라진다.">25~220 ℃</button>가 보고되었다.</p>
-<div class="custom-highlight-box">[면접 팁] ALD를 설명할 때는 네 단계의 순서, 자기 제한이 왜 균일도로 이어지는지, 단점인 느린 속도와 그 보완책을 함께 말한다. 단차 피복성이 좋은 이유를 물으면 표면에서 한 층씩 포화되어 반응하므로 위치에 상관없이 같은 두께가 된다고 답한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 깊은 홈</span>바닥까지 덮는 조건</div>
+<div class="custom-badge-heading"><span class="custom-badge">깊은 홈</span>바닥까지 덮는 조건</div>
 
 <p class="th-gist">가스가 바닥까지 닿을 만큼 오래, 충분히 넣어야 깊은 홈이 고르게 덮인다.</p>
 
@@ -2698,7 +2706,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">바닥까지 포화시키는 데 필요한 노출은 종횡비의 제곱에 비례한다. $E \propto AR^2$ ($E$: 필요한 전구체 노출, $AR$: 종횡비). 종횡비가 10배가 되면 노출은 약 100배가 필요하다.</div></details>
 
 <p>열을 쓰는 ALD(열 ALD)에서는 전구체가 표면에 붙는 확률이 이 과정을 정한다. 반응물로 플라즈마의 라디칼을 쓰는 ALD(플라즈마 ALD)는 낮은 온도에서도 반응하는 장점이 있지만, 라디칼이 홈 안쪽 벽에서 서로 결합해 사라지는 재결합 때문에 깊은 곳에 닿기 어렵다. 종횡비가 수십에서 수백 정도까지는 재결합이 크게 문제 되지 않는다는 연구도 있으나, 아주 깊은 구조에서는 플라즈마 ALD의 바닥 덮임이 열 ALD보다 나빠지기 쉽다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 장비 방식</span>느린 속도를 보완하는 방법</div>
+<div class="custom-badge-heading"><span class="custom-badge">장비 방식</span>느린 속도를 보완하는 방법</div>
 
 <p class="th-gist">약점은 느린 속도이다. 여러 장을 함께 처리하거나, 가스를 공간으로 나누어 시간을 줄인다.</p>
 
@@ -2709,7 +2717,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>공간 분할 장비</strong>: 가스를 시간 순서가 아니라 공간의 영역으로 나누고 웨이퍼가 영역을 지나가게 해 가스 전환 시간을 없앤다. 시간 분할 방식보다 증착 속도가 훨씬 빠르다.</li>
 </ul>
 <p>그래서 ALD는 얇고 정밀해야 하는 층에 쓰고, 두꺼운 막은 CVD로 쌓는 분업이 일반적이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 용도</span>어디에 쓰이는가</div>
+<div class="custom-badge-heading"><span class="custom-badge">용도</span>적용 분야</div>
 
 <p class="th-gist">얇고 고른 막이 꼭 필요한 곳에 쓴다.</p>
 
@@ -2719,7 +2727,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>멀티 패터닝의 스페이서</strong>: SADP에서 맨드릴을 덮는 막의 두께가 곧 선폭이므로 두께 균일도가 필수이다.</li>
 <li><strong>3D 낸드와 GAA 트랜지스터</strong>: 깊은 구멍 안쪽과 나노시트 사이의 좁은 공간을 채울 수 있다.</li>
 </ul>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>속도와 전구체, 공정 창</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>속도와 전구체, 공정 창</div>
 
 <p class="th-gist">처리 속도, 전구체의 안전성, 퍼지 시간, 막에 남는 불순물이 관리 항목이다.</p>
 
@@ -2729,17 +2737,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>퍼지 부족</strong>: 퍼지가 모자라면 두 가스가 섞여 입자와 CVD 성분이 생긴다. 반대로 퍼지가 길면 처리량이 떨어지므로 최소 시간을 찾아야 한다.</li>
 <li><strong>잔류 불순물</strong>: 전구체의 리간드가 덜 반응하면 탄소나 염소가 막에 남을 수 있어 온도와 반응물로 이를 줄인다.</li>
 </ul>
-<div class="custom-highlight-box">[실무 코멘트] ALD는 이론대로 균일하다고 믿기보다, 포화 곡선과 ALD 창을 실제로 측정해 공정 조건을 정한다. 주입 시간과 퍼지 시간을 바꿔 가며 두께가 더 늘지 않는 지점을 찾는 것이 ALD 레시피 개발의 출발점이다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>ALD는 전구체와 반응물을 번갈아 넣고 사이에 퍼지하는 네 단계를 반복하며, 두께는 사이클 수로 정한다.</li>
-<li>각 단계는 표면 반응 자리가 차면 멈추는 자기 제한이라서 포화 구간에서는 주입량이 늘어도 두께가 같다.</li>
-<li>사이클당 성장량은 보통 원자 한 층보다 얇다.</li>
-<li>ALD 창을 벗어나면 낮은 온도에서는 응결·반응 부족이, 높은 온도에서는 분해(CVD 성분)·탈리가 생긴다.</li>
-<li>깊은 홈에는 더 긴 노출이 필요하며, 속도가 느린 것이 약점이다. 얇고 정밀한 층에 쓴다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-8f966f95/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">이온 주입</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-1b001cd2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-a749ea08/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-2c6a2107/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">단차 피복성</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
+<aside class="th-note"><b>포화 곡선의 측정</b>ALD는 이론대로 균일하다고 믿기보다, 포화 곡선과 ALD 창을 실제로 측정해 공정 조건을 정한다. 주입 시간과 퍼지 시간을 바꿔 가며 두께가 더 늘지 않는 지점을 찾는 것이 ALD 레시피 개발의 출발점이다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-8f966f95/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">이온 주입</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-1b001cd2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-a749ea08/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-2c6a2107/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">단차 피복성</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

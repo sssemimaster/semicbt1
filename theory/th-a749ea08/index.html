@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVD 공정", "description": "CVD에서 막이 만들어지는 길은 몇 단계로 나눠 볼 수 있다. 먼저 전구체 기체가 챔버 안으로 들어와 웨이퍼 쪽으로 이동하고, 웨이퍼 표면 가까이의 정체된 얇은 기체층을 확산으로 통과해 표면에 도착한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-a749ea08/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "CVD 공정"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVD 공정", "description": "CVD에서 막이 만들어지는 길은 몇 단계로 나눠 볼 수 있다. 먼저 전구체 기체가 챔버 안으로 들어와 웨이퍼 쪽으로 이동하고, 웨이퍼 표면 가까이의 정체된 얇은 기체층을 확산으로 통과해 표면에 도착한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-a749ea08/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "CVD 공정"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,19 +2648,19 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">CVD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#CVD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>CVD 공정</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">CVD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#CVD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>CVD 공정</div>
 
 <p class="th-gist">기체 원료를 웨이퍼 표면에서 반응시켜 고체 막으로 쌓는 증착이다. 절연막과 폴리실리콘 대부분을 이 방식으로 만든다.</p>
 
 <p><strong>CVD</strong>(Chemical Vapor Deposition, 화학 기상 증착)는 기체 상태의 원료(전구체)를 챔버에 넣고, 웨이퍼 표면에서 화학 반응을 일으켜 고체 박막으로 쌓는 증착 방식이다. 이산화규소(SiO₂), 질화규소(Si₃N₄), 폴리실리콘처럼 반도체 공정에서 가장 많이 쓰는 절연막과 도전막의 대부분이 CVD로 만들어진다. 금속을 스퍼터링으로 쳐서 붙이는 PVD가 물리적 이동이라면, CVD는 기체가 반응해 새로운 물질이 되어 쌓인다는 점이 다르다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>기체가 막이 되기까지</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>기체가 막이 되기까지</div>
 
 <p class="th-gist">기체가 표면까지 이동해 달라붙고, 반응해 막이 되며, 부산물은 빠져나간다.</p>
 
 <p>CVD에서 막이 만들어지는 길은 몇 단계로 나눠 볼 수 있다. 먼저 전구체 기체가 챔버 안으로 들어와 웨이퍼 쪽으로 이동하고, 웨이퍼 표면 가까이의 정체된 얇은 기체층을 확산으로 통과해 표면에 도착한다. 표면에 흡착된 분자가 반응해 고체 막이 되고, 반응에서 나온 부산물은 다시 떨어져 나와 배기된다. 예를 들어 실란(SiH₄)이 열을 받으면 실리콘이 남고 수소가 나오며, 질화규소는 실란이나 다이클로로실란에 암모니아(NH₃)를 반응시켜 만든다.</p>
 <figure class="dg" data-dg="cvd-reactor" data-cap="CVD 챔버에서 기체가 표면 반응으로 막이 되는 과정"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 속도</span>무엇이 증착 속도를 정하는가</div>
+<div class="custom-badge-heading"><span class="custom-badge">속도</span>증착 속도를 정하는 요인</div>
 
 <p class="th-gist">온도가 낮으면 표면 반응이, 높으면 기체 공급이 속도를 정한다. 어느 쪽인지에 따라 장비 구조가 달라진다.</p>
 
@@ -2660,46 +2670,34 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">표면 반응이 느릴 때의 속도는 $R\propto k_s C_s$이고 $k_s$는 온도에 지수적으로 의존한다. 기체 공급이 느릴 때는 경계층을 지나는 확산 선속 $J=h_g(C_g-C_s)$가 속도를 정한다. 두 단계가 직렬이면 $R\approx \dfrac{h_g\,k_s}{h_g+k_s}\,C_g$ 꼴이 되어 작은 쪽이 지배한다.</div></details>
 
 <p>이 구분은 장비의 설계 철학으로 이어진다. 기체 공급이 병목인 상압 CVD(APCVD)는 모든 웨이퍼 면에 반응 기체가 똑같이 닿도록 웨이퍼를 눕혀 기체 흐름 아래로 지나가게 해야 한다. 반면 압력을 낮춘 <strong>LPCVD</strong>(저압 CVD)에서는 기체 분자가 매우 빨리 퍼지므로 공급이 병목이 아니게 되고, 표면 반응이 속도를 정한다. 그래서 웨이퍼를 촘촘하게 세워 수십~수백 장을 한꺼번에 넣어도 모든 면에 고르게 증착된다. 이 덕분에 LPCVD는 대량 생산에 적합하지만 온도를 아주 균일하게 맞춰야 한다. 압력은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="LPCVD를 30~250 Pa, 550~600 ℃ 범위로 서술한 특허 문서가 있다. 막의 종류에 따라 온도와 압력 범위는 다르다.">수십~수백 Pa</button>, 온도는 500~800 ℃대인 경우가 많다.</p>
-<div class="custom-highlight-box">[면접 팁] CVD를 정의한 뒤 반응 한계와 물질 이동 한계의 구분으로 LPCVD가 왜 웨이퍼를 촘촘히 넣을 수 있는지 설명하고, PECVD의 저온 이점과 수소 함량의 대가를 이어서 말하면 깊이가 드러난다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🗂️ 종류</span>열, 플라즈마, 원자층</div>
+<div class="custom-badge-heading"><span class="custom-badge">종류</span>열, 플라즈마, 원자층</div>
 
 <p class="th-gist">열로 반응시키는 LPCVD·APCVD, 플라즈마로 온도를 낮춘 PECVD, 한 층씩 쌓는 ALD로 나뉜다.</p>
 
 <p>반응에 필요한 에너지를 어디서 얻느냐로 나뉜다. LPCVD와 APCVD는 열로 반응을 일으킨다. <strong>PECVD</strong>(플라즈마 강화 CVD)는 전극 사이에 RF 전력을 걸어 플라즈마를 만들고, 플라즈마가 전구체를 쪼개 반응성이 큰 조각(라디칼)을 만든다. 열 대신 플라즈마가 에너지를 대 주므로 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="PECVD 질화막을 300~400 ℃에서 증착한다고 소개한 자료가 있다. 장비와 막에 따라 다르다.">300~400 ℃ 정도</button>의 낮은 온도에서 막을 만들 수 있어, 금속 배선을 이미 만든 웨이퍼처럼 높은 열을 견디지 못하는 구조에 쓰인다. 단차 피복성을 극한까지 끌어올려야 할 때는 <strong>ALD</strong>(원자층 증착)로 넘어간다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 막의 성질</span>만드는 방식에 따라 달라진다</div>
+<div class="custom-badge-heading"><span class="custom-badge">막의 성질</span>증착 방식에 따른 막질</div>
 
 <p class="th-gist">같은 물질이라도 LPCVD 막은 치밀하고, PECVD 막은 낮은 온도에서 만드는 대신 수소가 많이 남는다.</p>
 
 <p>같은 질화규소라도 LPCVD로 만든 막은 조성이 화학량론에 가깝고 치밀하다. PECVD로 만든 막은 낮은 온도에서 만들어지는 대신 수소를 많이 품고(SiN:H), 조성이 정확히 Si₃N₄가 아닌 경우가 많다. 막 안의 수소는 밀도를 낮추고 불산 계열 용액에서의 식각 속도를 높이며, 소자의 열화(예를 들어 핫 캐리어로 인한 열화)에 영향을 준다는 연구도 있다. 그래서 SiH₄와 NH₃의 비율, 전력 같은 공정 조건으로 수소 함량과 응력을 조절한다. 산화막도 마찬가지로, 실란 대신 유기 전구체인 TEOS를 쓴 PECVD 산화막은 단차 피복성이 좋고 응력이 낮은 장점이 있지만 수소를 포함한 비화학량론 산화막이다.</p>
-<div class="custom-highlight-box">[흔한 오해] CVD는 항상 고온에서만 한다고 알기 쉽지만 PECVD처럼 플라즈마로 낮은 온도에서 하는 방식도 있다. 다만 낮은 온도로 만든 막은 수소를 많이 품어 치밀도와 신뢰성이 다를 수 있다.</div>
+<aside class="th-note"><b>저온 CVD</b>CVD는 항상 고온에서만 한다고 알기 쉽지만 PECVD처럼 플라즈마로 낮은 온도에서 하는 방식도 있다. 다만 낮은 온도로 만든 막은 수소를 많이 품어 치밀도와 신뢰성이 다를 수 있다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 공정 변수</span>온도, 압력, 가스</div>
+<div class="custom-badge-heading"><span class="custom-badge">공정 변수</span>온도, 압력, 가스</div>
 
 <p class="th-gist">온도는 속도와 치밀함을, 압력은 균일도를, 가스 비율은 막의 조성을 바꾼다.</p>
 
 <p>온도는 속도와 막질 모두에 영향을 준다. 반응 한계 구간에서는 온도가 속도를 직접 정하고, 높은 온도에서는 막이 치밀해지고 불순물(수소 등)이 줄어드는 경향이 있다. 압력은 기체가 퍼지는 속도와 기체 안에서 일어나는 반응에 영향을 준다. 압력이 높으면 기체 상태에서 먼저 반응이 일어나 입자(파티클)가 생겨 막에 떨어질 수 있다. 가스 비율은 막의 조성과 균일도를 정한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>두께와 균일도</div>
+<div class="custom-badge-heading"><span class="custom-badge">측정</span>두께와 균일도</div>
 
 <p class="th-gist">두께와 굴절률은 빛의 편광 변화로 웨이퍼를 깨지 않고 잰다.</p>
 
 <p>박막의 두께와 굴절률은 <strong>타원 편광법</strong>(엘립소메트리)이나 반사율 측정으로 웨이퍼를 파괴하지 않고 잰다. 빛이 막에서 반사될 때 편광 상태가 바뀌는 정도를 분석하는 방식이어서 생산 라인에서 쓰기 좋다. 조성이나 불순물 분포를 알고 싶을 때는 별도로 SIMS나 FTIR(수소 결합 확인)을 쓴다. 웨이퍼 안과 웨이퍼 사이의 두께 균일도는 모니터링용 웨이퍼로 주기적으로 확인한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>단차 피복과 입자</div>
+<div class="custom-badge-heading"><span class="custom-badge">문제</span>단차 피복과 입자</div>
 
 <p class="th-gist">홈의 입구가 먼저 막히면 안쪽에 빈 공간이 남는다. 챔버 벽에 쌓인 막도 입자가 되므로 주기적으로 씻어 낸다.</p>
 
 <p>CVD 막은 홈이나 단차가 있는 표면에 어떻게 쌓이는가가 중요하다. 반응 분자가 홈 입구에 먼저 붙으면 입구가 좁아지고 안쪽은 비어 버리는데, 이것이 보이드(void)나 키홀(seam)이다. 표면에서 반응할 확률이 낮은 전구체일수록 홈 안쪽까지 들어가므로 단차 피복성이 좋아진다. 입자는 기체 상태에서 일어난 반응으로 생긴 덩어리나 챔버 벽에서 떨어진 막 조각이 웨이퍼에 떨어져 생긴다. 챔버 벽에도 막이 계속 쌓이므로, 정기적으로 플라즈마로 불소계 가스를 활성화해 벽의 막을 걷어 내는 챔버 세정을 한다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 챔버가 오래 쓰이면 벽에 쌓인 막의 상태가 바뀌어 증착 속도가 서서히 변한다. 그래서 세정 후 시즈닝(챔버 벽을 일정 상태로 맞추는 얇은 증착)과 모니터링 웨이퍼 확인을 정기적으로 한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>CVD는 기체 전구체가 웨이퍼 표면에서 반응해 고체 막이 되는 증착이다.</li>
-<li>낮은 온도에서는 표면 반응이 속도를 정하고(온도에 민감), 높은 온도에서는 기체 공급이 정한다(온도에 둔감).</li>
-<li>LPCVD는 반응 한계라 웨이퍼를 촘촘히 넣을 수 있고, 온도 균일도가 핵심이다.</li>
-<li>PECVD는 플라즈마로 저온 증착이 가능하지만 막에 수소가 많이 들어간다.</li>
-<li>두께는 엘립소메트리로, 단차 피복성이 부족하면 ALD를 쓴다. 챔버는 플라즈마로 정기 세정한다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-8f966f95/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">이온 주입</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-1b001cd2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-f360b13a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">ALD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-2c6a2107/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">단차 피복성</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
+<aside class="th-note"><b>챔버 시즈닝</b>챔버가 오래 쓰이면 벽에 쌓인 막의 상태가 바뀌어 증착 속도가 서서히 변한다. 그래서 세정 후 시즈닝(챔버 벽을 일정 상태로 맞추는 얇은 증착)과 모니터링 웨이퍼 확인을 정기적으로 한다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-8f966f95/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">이온 주입</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-1b001cd2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-f360b13a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">ALD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-2c6a2107/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">단차 피복성</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

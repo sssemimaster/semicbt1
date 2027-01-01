@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "반도체 소자 한눈에 이해하기", "description": "반도체 소자는 실리콘 위에 만든 아주 작은 전기 부품이다. 하는 일은 크게 세 가지로 나뉜다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-258c5b81/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "반도체 소자 한눈에 이해하기"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "반도체 소자 한눈에 이해하기", "description": "반도체 소자는 실리콘 위에 만든 아주 작은 전기 부품이다. 하는 일은 크게 세 가지로 나뉜다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-258c5b81/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "반도체 소자 한눈에 이해하기"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,38 +2648,38 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 입문 · 한눈에 보기 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">반도체 소자 한눈에 이해하기</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#반도체소자한눈에이해하기</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>전류의 길을 다루는 부품, 소자</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 입문 · 한눈에 보기 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">반도체 소자 한눈에 이해하기</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#반도체소자한눈에이해하기</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>전류의 길을 다루는 부품, 소자</div>
 
 <p class="th-gist">소자는 전류를 한 방향으로 흘리거나, 켜고 끄거나, 전하를 가두어 기억하는 부품이다.</p>
 
 <p>반도체 소자는 실리콘 위에 만든 아주 작은 전기 부품이다. 하는 일은 크게 세 가지로 나뉜다. 전류를 한 방향으로만 통과시키고(다이오드), 작은 전압으로 전류를 켜고 끄며(트랜지스터), 전하를 가두어 정보를 기억한다(메모리). 칩 하나에는 이런 소자가 수십억 개 들어 있고, 대부분은 트랜지스터와 그것을 묶은 회로이다.</p>
 <p>모든 소자는 같은 재료에서 출발한다. 실리콘에 불순물을 넣어 전기가 흐르는 방식을 정하고, 그 조합으로 소자의 동작을 만든다. 이 글은 재료, 접합, 트랜지스터, 논리 회로, 메모리, 미세화의 순서로 한 층씩 쌓아 올린다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>서로의 부품이 되는 소자</div>
+<div class="custom-badge-heading"><span class="custom-badge">구조</span>서로의 부품이 되는 소자</div>
 
 <p class="th-gist">접합이 모여 트랜지스터가, 트랜지스터가 모여 논리 회로와 메모리가 된다.</p>
 
 <figure class="dg" data-dg="device-map" data-cap="소자의 종류와, 재료에서 칩까지 이어지는 순서"></figure>
 
 <p>도핑한 실리콘 두 종류를 맞대면 PN 접합이 되고, 트랜지스터는 이 접합과 게이트를 결합해 만든다. 트랜지스터를 짝지으면 논리 회로가 되고, 트랜지스터에 저장 요소를 더하면 메모리가 된다. 그래서 앞 단계를 이해하면 뒤 단계가 쉬워진다.</p>
-<div class="custom-highlight-box">[흔한 오해] 트랜지스터는 메모리가 아니라 스위치이다. 메모리 셀은 트랜지스터에 저장 요소를 더해서 만든다.</div>
+<aside class="th-note"><b>트랜지스터와 메모리 셀</b>트랜지스터는 메모리가 아니라 스위치이다. 메모리 셀은 트랜지스터에 저장 요소를 더해서 만든다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 1단계</span>재료: 도핑이 정하는 전기의 흐름</div>
+<div class="custom-badge-heading"><span class="custom-badge">1단계</span>재료: 도핑이 정하는 전기의 흐름</div>
 
 <p class="th-gist">순수한 실리콘에 인이나 비소를 넣으면 전자가 많은 n형, 붕소를 넣으면 정공이 많은 p형이 된다.</p>
 
 <p>순수한 실리콘은 전기가 잘 흐르지 않는다. 여기에 인이나 비소를 소량 넣으면 자유 전자가 늘어난 n형이 되고, 붕소를 넣으면 전자가 빠진 빈자리인 <button type="button" class="th-term" data-def="전자가 빠져나간 빈자리이다. 양(+)의 전하처럼 움직여 전류를 나른다.">정공</button>이 늘어난 p형이 된다. 전자와 정공은 전류를 나르는 캐리어이고, 불순물을 넣는 양으로 캐리어의 수를 조절한다.</p>
 <figure class="dg" data-dg="band-doping" data-cap="물질별 밴드 구조와 도핑에 따른 변화"></figure>
 
-<div class="custom-highlight-box">[실무 코멘트] 도핑 농도는 문턱 전압과 저항을 좌우하는 핵심 변수라서, 공정에서 이온 주입량으로 정밀하게 조절한다.</div>
+<aside class="th-note"><b>도핑 농도의 조절</b>도핑 농도는 문턱 전압과 저항을 좌우하는 핵심 변수라서, 공정에서 이온 주입량으로 정밀하게 조절한다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 2단계</span>PN 접합: 한 방향으로만 흐르는 길</div>
+<div class="custom-badge-heading"><span class="custom-badge">2단계</span>PN 접합: 한 방향으로만 흐르는 길</div>
 
 <p class="th-gist">p형과 n형을 맞대면 전류가 한 방향으로만 흐른다. 이것이 다이오드이다.</p>
 
 <p>p형과 n형을 맞대면 접합 부근에서 전자와 정공이 서로를 채워, 캐리어가 거의 없는 공핍층이 생긴다. p쪽에 (+), n쪽에 (−)를 걸면(순방향) 공핍층이 좁아져 전류가 흐르고, 반대로 걸면(역방향) 공핍층이 넓어져 전류가 막힌다. 이렇게 한 방향으로만 통과시키는 소자가 다이오드이다. 트랜지스터의 소스·드레인과 기판 사이에도 같은 접합이 있다.</p>
 <figure class="dg" data-dg="pn-junction" data-cap="바이어스에 따라 달라지는 공핍층과 전류"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 3단계</span>MOSFET: 전압으로 여닫는 스위치</div>
+<div class="custom-badge-heading"><span class="custom-badge">3단계</span>MOSFET: 전압으로 여닫는 스위치</div>
 
 <p class="th-gist">게이트에 전압을 걸면 채널이 생겨 전류가 흐르고, 빼면 끊기는 스위치이다.</p>
 
@@ -2677,9 +2687,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>전류가 아니라 전압으로 제어하므로 게이트로는 전류가 거의 들어가지 않고, 그만큼 에너지 효율이 좋다. 전자로 동작하는 NMOS와 정공으로 동작하는 PMOS가 한 쌍을 이룬다.</p>
 <figure class="dg" data-dg="mosfet" data-cap="NMOS의 차단·선형·포화 동작"></figure>
 
-<div class="custom-highlight-box">[면접 팁] MOSFET 동작은 "게이트 전압이 문턱 전압을 넘으면 채널이 생겨 소스와 드레인이 연결된다"는 한 문장으로 먼저 답한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 4단계</span>CMOS: 스위치 한 쌍이 만드는 논리</div>
+<div class="custom-badge-heading"><span class="custom-badge">4단계</span>CMOS: 스위치 한 쌍이 만드는 논리</div>
 
 <p class="th-gist">PMOS와 NMOS를 짝지으면 값을 유지하는 동안 전류가 거의 흐르지 않는다. 그래서 논리 칩의 표준이 되었다.</p>
 
@@ -2687,7 +2695,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>값이 유지되는 동안에는 둘 중 하나가 꺼져 있어서 전원에서 접지로 가는 길이 막혀 있다. 그래서 전류는 값이 바뀌는 순간에 주로 흐르고, 이 낮은 소비 전력 덕분에 CMOS가 논리 칩의 표준이 되었다. NAND나 NOR 같은 게이트도 같은 방식으로 만들고, 이를 쌓아 연산 회로를 이룬다.</p>
 <figure class="dg" data-dg="cmos-inverter" data-cap="입력 값에 따라 켜지고 꺼지는 PMOS와 NMOS"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 5단계</span>메모리: 전하로 기억하는 정보</div>
+<div class="custom-badge-heading"><span class="custom-badge">5단계</span>메모리: 전하로 기억하는 정보</div>
 
 <p class="th-gist">DRAM은 커패시터에, SRAM은 맞물린 인버터에, NAND는 가둔 전자에 정보를 담는다.</p>
 
@@ -2700,18 +2708,16 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>DRAM과 SRAM은 전원이 꺼지면 값이 사라지는 휘발성이고, NAND 플래시는 값이 남는 비휘발성이다.</p>
 <figure class="dg" data-dg="memory-compare" data-cap="DRAM, SRAM, NAND 셀의 저장 방식"></figure>
 
-<div class="custom-highlight-box">[면접 팁] 메모리 비교는 정보를 무엇에 담는지(커패시터, 인버터, 플로팅 게이트)를 기준으로 먼저 나누면 답이 정리된다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 6단계</span>미세화: 채널을 더 감싸는 게이트</div>
+<div class="custom-badge-heading"><span class="custom-badge">6단계</span>미세화: 채널을 더 감싸는 게이트</div>
 
 <p class="th-gist">소자가 작아지면 게이트의 제어력이 약해진다. 그래서 게이트가 채널을 더 많은 면에서 감싸도록 바뀌어 왔다.</p>
 
 <p>소자를 줄이면 게이트가 채널을 제어하는 힘이 약해져, 꺼져 있어도 전류가 새는 단채널 효과가 커진다. 이를 줄이려고 게이트가 채널을 감싸는 면을 늘려 왔다. 평면 구조는 한 면, FinFET은 세 면, GAA 나노시트는 네 면을 게이트가 둘러싼다.</p>
 <figure class="dg" data-dg="finfet-gaa" data-cap="게이트가 채널을 감싸는 면의 수 비교"></figure>
 
-<div class="custom-highlight-box">[실무 코멘트] 게이트가 채널을 감쌀수록 누설은 줄지만 공정이 복잡해져서, 새 구조는 성능, 전력, 수율의 균형을 보고 도입된다.</div>
+<aside class="th-note"><b>새 구조의 도입 조건</b>게이트가 채널을 감쌀수록 누설은 줄지만 공정이 복잡해져서, 새 구조는 성능, 전력, 수율의 균형을 보고 도입된다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 다음 읽기</span>더 깊이 들어가는 글</div>
+<div class="custom-badge-heading"><span class="custom-badge">다음 읽기</span>더 깊이 들어가는 글</div>
 
 <ul>
 <li>도핑과 캐리어: 반도체 물리 개요</li>
@@ -2720,17 +2726,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li>누설: 단채널 효과 (SCE), 누설 전류</li>
 <li>메모리: DRAM 동작 원리, SRAM 셀 구조, NAND 플래시 구조</li>
 <li>미세화: FinFET 구조, GAA 나노시트</li>
-</ul>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>소자의 세 역할: 정류(다이오드), 스위치와 증폭(트랜지스터), 저장(메모리)</li>
-<li>n형은 전자가 많고(인, 비소), p형은 정공이 많다(붕소).</li>
-<li>PN 접합은 p쪽에 (+)를 걸면 전류가 흐르고, 반대로 걸면 막힌다.</li>
-<li>MOSFET은 게이트 전압이 문턱 전압을 넘으면 채널이 생겨 소스와 드레인이 연결된다.</li>
-<li>CMOS 인버터는 입력을 뒤집고, 값이 유지되는 동안 전류가 거의 흐르지 않는다.</li>
-<li>DRAM은 커패시터와 리프레시, SRAM은 6T와 캐시, NAND는 플로팅 게이트와 비휘발성이다.</li>
-<li>미세화는 평면 → FinFET → GAA 순으로 게이트가 채널을 감싸는 면이 늘어난다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-920f76bf/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 제조 공정 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li><li><a href="../th-843cc94b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">차세대 반도체 기술 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li><li><a href="../th-5a3b5410/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 종류와 산업 구조 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

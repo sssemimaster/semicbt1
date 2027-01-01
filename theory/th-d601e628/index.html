@@ -392,6 +392,16 @@
     .theory-body ul, .theory-body ol { margin: .8rem 0; padding-left: 1.4rem; }
     .theory-body li { margin: .45rem 0; padding-left: .2rem; }
     .theory-body li::marker { color: #818cf8; font-weight: 700; }
+    /* 기초 이론 글: 번호 붙은 소제목, 읽기 좋은 본문 폭, 오른쪽 여백의 옆 주석 */
+    .theory-body:not(.adv-body) { counter-reset: thsec; } .theory-body:not(.adv-body) .custom-badge { display: none !important; }
+    .theory-body:not(.adv-body) .custom-badge-heading { display: flex; align-items: baseline; gap: .6rem; } .theory-body:not(.adv-body) .custom-badge-heading::before { counter-increment: thsec; content: counter(thsec); flex: none; font-variant-numeric: tabular-nums; color: #6366f1; } html.dark .theory-body:not(.adv-body) .custom-badge-heading::before { color: #67e8f9; }
+    .th-row { display: flex; flex-direction: column-reverse; }
+    .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
+    .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
+    @media (min-width: 1000px) {
+      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
     .th-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #4338ca; cursor: help; border-bottom: 1.5px dotted #6366f1; text-align: inherit; } html.dark .th-term { color: #a5f3fc; border-bottom-color: #67e8f9; }
@@ -2006,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "해상도와 초점 심도", "description": "노광 장비의 성능은 크게 두 가지로 나뉜다. 얼마나 작은 패턴까지 선명하게 그릴 수 있는가가 해상도이고, 웨이퍼의 높이가 조금 어긋나도 패턴이 제대로 찍히는 범위가 얼마나 넓은가가 초점 심도(DOF)이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d601e628/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "해상도와 초점 심도"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "해상도와 초점 심도", "description": "노광 장비의 성능은 크게 두 가지로 나뉜다. 얼마나 작은 패턴까지 선명하게 그릴 수 있는가가 해상도이고, 웨이퍼의 높이가 조금 어긋나도 패턴이 제대로 찍히는 범위가 얼마나 넓은가가 초점 심도(DOF)이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d601e628/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "해상도와 초점 심도"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2638,12 +2648,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">해상도와 초점 심도</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#해상도와초점심도</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>해상도와 초점 심도</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 3. 포토 공정 (Photo) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">해상도와 초점 심도</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#해상도와초점심도</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>해상도와 초점 심도</div>
 
 <p class="th-gist">해상도는 얼마나 작은 패턴을 찍는지, 초점 심도는 높이가 어긋나도 찍히는 범위이다. 한쪽이 좋아지면 다른 쪽이 나빠진다.</p>
 
 <p>노광 장비의 성능은 크게 두 가지로 나뉜다. 얼마나 작은 패턴까지 선명하게 그릴 수 있는가가 <strong>해상도</strong>이고, 웨이퍼의 높이가 조금 어긋나도 패턴이 제대로 찍히는 범위가 얼마나 넓은가가 <strong>초점 심도</strong>(DOF)이다. 이 두 성능은 같은 원인에서 나오지만 서로 반대로 움직이기 때문에, 리소그래피의 역사는 둘 사이의 균형을 어떻게 맞출지의 역사라고 할 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>빛은 왜 한계가 있는가</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>회절에 의한 한계</div>
 
 <p class="th-gist">렌즈가 회절된 빛을 충분히 모아야 상이 맺힌다. 해상도는 파장이 짧을수록, NA가 클수록, k₁이 작을수록 좋아진다.</p>
 
@@ -2653,14 +2663,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <figure class="dg" data-dg="resolution-dof" data-cap="파장과 NA에 따라 달라지는 해상도와 초점 심도"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 계수</span>k₁이 말해 주는 것</div>
+<div class="custom-badge-heading"><span class="custom-badge">계수</span>k₁이 말해 주는 것</div>
 
 <p class="th-gist">k₁은 같은 장비로 얼마나 작게 찍어 내는지를 나타내는 공정 계수이다. 이론적 하한은 0.25이다.</p>
 
 <p>식에서 파장과 NA는 장비가 정하지만 k₁은 공정이 정한다. k₁은 "같은 장비로 얼마나 잘 뽑아내는가"를 나타내는 계수로 작을수록 좋다. 한 번의 노광으로 만들 수 있는 이론적 하한은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 번 노광으로 선과 간격을 해상하는 k₁의 이론적 한계가 0.25라고 ASML 설명과 여러 특허 문서가 서술한다.">약 0.25</button>이고, 실제 양산에서는 이보다 위에서 여유를 두고 쓴다. 한 ArF 액침 스캐너의 실험에서는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="PMC9696816 연구가 ArF 액침 스캐너에서 측정한 k₁ ≈ 0.288, k₂ ≈ 0.745이다. 조건에 따라 달라지는 값이다.">k₁ 약 0.29</button> 정도가 얻어진 보고가 있다. 조명을 바꾸고 마스크를 고치는 해상도 향상 기술은 모두 이 k₁을 낮추는 일이다. 예를 들어 파장 193 nm, NA 1.35에 k₁ 0.3을 넣으면 반피치가 약 43 nm로 나온다.</p>
-<div class="custom-highlight-box">[면접 팁] 레일리 식을 쓰되 각 항이 무엇을 바꾸는 것인지로 설명하면 좋다. 파장 감소는 광원, NA 증가는 액침과 High-NA, k₁ 감소는 조명·마스크 기술이고, 각각이 초점 심도에 미치는 대가를 함께 말한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ NA</span>렌즈를 키우는 것과 액침</div>
+<div class="custom-badge-heading"><span class="custom-badge">NA</span>렌즈를 키우는 것과 액침</div>
 
 <p class="th-gist">공기 중에서는 NA가 1을 넘지 못한다. 렌즈와 웨이퍼 사이를 물로 채우면 1.35까지 커진다.</p>
 
@@ -2668,15 +2676,15 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="na-water" data-cap="공기와 물일 때 개구수의 상한"></figure>
 
 <p>실제 상용 ArF 액침 장비의 NA는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="상용 ArF 액침 스캐너 NA는 1.35이다(Nikon 사양서). 렌즈 재료와 레지스트의 굴절률도 NA를 제한하는 요소로 논의된다.">1.35</button>이다. 이론상 물의 굴절률 1.44까지 가능하지만 렌즈 마지막 소자와 레지스트의 굴절률, 렌즈 설계의 한계가 겹쳐 더 올리기 어렵다. 굴절률이 더 높은 액체를 쓰려는 시도도 있었지만 양산에 도입되지는 못했다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 초점 심도</span>해상도가 오르면 여유가 줄어든다</div>
+<div class="custom-badge-heading"><span class="custom-badge">초점 심도</span>해상도와 초점 여유의 상충</div>
 
 <p class="th-gist">초점 심도는 NA의 제곱에 반비례해 줄어든다. 그래서 표면을 평탄하게 만드는 CMP와 얇은 감광막이 필요하다.</p>
 
 <p>초점 심도는 NA의 제곱에 반비례한다. 렌즈가 빛을 넓은 각도로 모을수록, 초점에서 위아래로 조금만 벗어나도 빛이 만나는 모양이 급격히 흐려지기 때문이다. 그래서 NA를 키워 해상도를 높이면 초점 심도는 더 큰 비율로 줄어든다. 파장을 줄이는 경우도 비슷해서, 같은 NA에서 초점 심도는 파장에 비례하므로 파장이 짧아지면 초점 심도도 줄어든다. 해상도와 초점 심도가 동시에 좋아지는 방법은 없고, 한쪽을 얻으면 다른 쪽이 희생된다는 것이 이 이론의 핵심이다.</p>
 <p>초점 심도가 줄어드는 것은 공정 전체에 부담이 된다. 웨이퍼 표면이 앞선 공정의 단차로 울퉁불퉁하면 그 높낮이가 초점 심도 안에 들어와야 하므로, CMP로 표면을 평탄하게 만드는 일이 필수가 되고, 감광막도 얇게 도포한다. 정렬 장비의 레벨링이 정밀해야 하는 것도 같은 이유이다.</p>
-<div class="custom-highlight-box">[흔한 오해] NA가 클수록 무조건 좋다고 생각하기 쉽다. NA를 키우면 해상도는 오르지만 초점 심도는 제곱으로 줄어서 웨이퍼 평탄도와 장비 정밀도에 대한 요구가 훨씬 까다로워진다.</div>
+<aside class="th-note"><b>NA의 대가</b>NA가 클수록 무조건 좋다고 생각하기 쉽다. NA를 키우면 해상도는 오르지만 초점 심도는 제곱으로 줄어서 웨이퍼 평탄도와 장비 정밀도에 대한 요구가 훨씬 까다로워진다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 여유</span>프로세스 윈도우</div>
+<div class="custom-badge-heading"><span class="custom-badge">여유</span>프로세스 윈도우</div>
 
 <p class="th-gist">선폭이 허용 범위에 드는 초점과 노광량의 영역이 프로세스 윈도우이다. 이 영역이 넓을수록 수율이 안정된다.</p>
 
@@ -2684,17 +2692,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="litho-window" data-cap="초점과 노광량이 함께 만드는 프로세스 윈도우"></figure>
 
 <p>프로세스 윈도우가 넓으면 장비와 공정이 흔들려도 선폭이 허용 범위에 머문다. 반대로 NA를 키우거나 k₁을 낮추면 윈도우가 좁아지고 작은 흔들림에도 불량이 생긴다. 수율은 결국 이 윈도우 안에서 얼마나 안정적으로 운용되는지로 정해진다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 레지스트의 감도가 해상도를 정한다고 알기 쉽지만 둘은 다른 성질이다. 감도는 필요한 노광량을 정할 뿐이고, 해상도는 광학계와 레지스트의 번짐, 대비가 정한다. 다만 감도를 지나치게 높이면 거칠기가 나빠지는 맞바꿈은 별도로 있다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>해상도는 파장이 짧고 NA가 클수록 좋고, 초점 심도는 NA의 제곱에 반비례한다.</li>
-<li>NA는 굴절률 × sinθ이다. 공기에서는 1을 넘지 못하고, 물 액침으로 NA 1.35까지 간다.</li>
-<li>k₁은 공정 계수이고 단일 노광의 이론적 하한은 약 0.25이다.</li>
-<li>해상도와 초점 심도는 동시에 좋아질 수 없고, 평탄도(CMP)와 정밀한 레벨링이 필요해진다.</li>
-<li>프로세스 윈도우는 초점과 노광량의 여유 영역이며, 폭이 초점 심도, 높이가 노광량 여유이다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-fb4b421d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토 공정 단계별 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-78fd352f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">멀티 패터닝 (SADP·LELE)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-a2f8d01b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">OPC와 해상도 향상 기술</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-761ee350/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토레지스트</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li></ul></nav></div>
+<aside class="th-note"><b>감도와 해상도의 구분</b>레지스트의 감도가 해상도를 정한다고 알기 쉽지만 둘은 다른 성질이다. 감도는 필요한 노광량을 정할 뿐이고, 해상도는 광학계와 레지스트의 번짐, 대비가 정한다. 다만 감도를 지나치게 높이면 거칠기가 나빠지는 맞바꿈은 별도로 있다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-fb4b421d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토 공정 단계별 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-78fd352f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">멀티 패터닝 (SADP·LELE)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-a2f8d01b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">OPC와 해상도 향상 기술</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li><li><a href="../th-761ee350/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">포토레지스트</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 3. 포토 공정 (Photo)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
