@@ -2650,7 +2650,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">리페어와 리던던시</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#리페어와리던던시</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>리페어와 리던던시</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">리페어와 리던던시</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#리페어와리던던시</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>리페어와 리던던시</div>
 
 <p class="th-gist">여분의 셀을 미리 만들어 두는 것이 리던던시, 불량 셀을 그 여분으로 바꾸는 것이 리페어이다.</p>
 
@@ -2664,6 +2664,11 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>16 Gb DRAM 한 개에는 셀이 약 170억 개 들어 있다. 셀 하나가 불량일 확률이 10억 분의 1이라고 해도 칩마다 평균 17개의 불량 셀이 나온다. 여분이 없으면 이 칩은 모두 버려야 한다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="16 Gb = 2³⁴ ≈ 1.72 × 10¹⁰개. 여기에 10⁻⁹을 곱하면 약 17개이다. 불량이 제멋대로 흩어진다고 보면 하나도 없을 확률은 e⁻¹⁷로 사실상 0이다.">계산</button></p>
 <p>불량의 상당수는 셀 하나, 또는 워드라인이나 비트라인 한 줄에 몰려 있다. 행 몇 개와 열 몇 개만 바꾸면 되므로, 칩 면적을 조금 더 쓰는 대신 수율을 크게 올릴 수 있다.</p>
+<p>칩마다 불량 줄의 수가 포아송 분포를 따른다고 보면, 여분으로 살릴 수 있는 칩의 비율은 불량 줄이 여분 수 이하일 확률이다. 평균 8줄이 불량인 경우 여분이 없으면 수율이 0.03%에 그치지만, 여분 10줄을 두면 약 82%가 된다.</p>
+<figure class="lv-fig" data-lv="rep-yield"></figure>
+
+<aside class="th-note"><b>여분의 비용</b>여분과 퓨즈도 면적을 차지한다. 여분을 늘리면 웨이퍼당 칩 수가 줄고 여분 자체에 결함이 생길 수도 있어, 살아나는 칩과 줄어드는 칩을 견주어 여분의 양을 정한다.</aside>
+
 <div class="custom-badge-heading"><span class="custom-badge">공정</span>웨이퍼 검사에서 퓨즈까지</div>
 
 <p class="th-gist">웨이퍼 상태에서 불량 주소를 모으고, 어떤 여분으로 바꿀지 계산하고, 그 주소를 칩에 영구히 기록한다.</p>
@@ -2675,6 +2680,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>재검사</strong>: 바꾼 셀까지 포함해 다시 검사한다.</li>
 </ol>
 <p>칩이 동작할 때는 들어온 주소를 퓨즈에 적힌 주소와 견준다. 같으면 원래 행 대신 여분의 행을 켠다. 사용하는 쪽에서는 바뀐 사실을 알 수 없다.</p>
+<figure class="lv-fig" data-lv="rep-fuse"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">비교</span>레이저 퓨즈와 전기 퓨즈</div>
 
 <p class="th-gist">레이저 퓨즈는 웨이퍼 상태에서만 끊을 수 있다. 전기 퓨즈는 패키지한 뒤에도 쓸 수 있다.</p>
@@ -2682,11 +2689,15 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><strong>레이저 퓨즈</strong>는 칩 위의 금속선을 레이저로 태워 끊는다. 확실하지만 퓨즈마다 자리가 넓게 필요하고, 패키지로 덮은 뒤에는 쓸 수 없다.</p>
 <p><strong>전기 퓨즈</strong>는 전류나 전압으로 기록한다. 가는 선에 큰 전류를 흘려 끊는 방식(eFuse)과, 얇은 절연막에 높은 전압을 걸어 뚫어서 잇는 방식(안티퓨즈)이 있다. 레이저 장비가 필요 없고 패키지한 뒤에도 기록할 수 있다.</p>
 <p>패키지한 뒤에 하는 리페어를 <strong>PPR</strong>(Post Package Repair)이라고 한다. DDR4부터 규격에 명령이 정의되어, 서버에 꽂아 쓰던 메모리의 불량 행도 여분으로 바꿀 수 있다.</p>
+<p>PPR에는 두 가지가 있다. <strong>하드 PPR</strong>(hPPR)은 퓨즈에 기록하므로 전원을 꺼도 남는다. <strong>소프트 PPR</strong>(sPPR)은 임시로 바꾸는 것이라 전원을 끄면 사라지며, 영구 기록 전에 효과를 확인하거나 급히 우회할 때 쓴다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">원리</span>행 교체와 열 교체의 선택</div>
 
 <p class="th-gist">한 줄에 몰린 불량은 그 줄을 바꾸면 하나로 끝난다. 흩어진 불량은 여분의 수 안에서 조합을 찾아야 한다.</p>
 
 <p>여분의 행이 2개, 열이 2개라고 하자. 한 행에 불량이 세 개 이상 있으면 열 두 개로는 모두 덮을 수 없으므로 그 행은 반드시 행으로 바꿔야 한다. 이런 것부터 먼저 정하고, 남은 불량을 행과 열에 나눠 맡긴다. 불량이 많으면 가능한 조합이 빠르게 늘어나므로 검사 시간 안에 답을 찾는 알고리즘이 중요하다.</p>
+<p>이렇게 반드시 한쪽 방향으로 바꿔야 하는 줄을 먼저 골라내는 단계를 <strong>필수 리페어</strong>(must-repair) 분석이라고 한다. 남은 불량을 정해진 여분으로 덮을 수 있는지 판정하는 문제는 NP-완전이어서, 여분과 불량이 늘면 모든 조합을 따져 보기 어렵다. 그래서 빠르게 답을 찾는 알고리즘을 쓴다.</p>
+<figure class="lv-fig" data-lv="rep-solve"></figure>
+
 <details class="th-toggle"><summary>직접 풀어 보기</summary><div class="th-tg-body">불량의 위치가 (행1, 열1), (행1, 열4), (행1, 열7), (행3, 열2), (행5, 열2)이고 여분은 행 1개, 열 1개이다. 행1에 불량이 3개이므로 여분의 행을 쓴다. 남은 두 개는 모두 열2에 있으므로 여분의 열을 쓰면 끝난다. 반대로 행3에 행을 쓰면 남은 불량을 열 하나로 덮을 수 없다.</div></details>
 
 <div class="custom-badge-heading"><span class="custom-badge">비교</span>리페어와 ECC</div>
