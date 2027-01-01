@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="i18n.js?v=1336587116"></script>
+  <script src="i18n.js?v=3234800082"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src 'self' https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -369,7 +369,6 @@
     .wafer-latest { animation: waferPulse 1.6s ease-in-out 2; }
     /* ===== 면접 연출: 문 열고 입장 + 면접관 말풍선 ===== */
     .sx-hot { display: flex; flex-wrap: wrap; gap: .5rem; } .sx-hot button { min-height: 40px; padding: 0 1rem; border: 1px solid rgba(128,140,165,.35); border-radius: 999px; font-size: .85rem; font-weight: 600; }
-    .ex-it .pm-lk.chip:not(.on, .free) { display: none; }
     @media (prefers-reduced-motion: reduce) { .feature-card { transition: none; } }
 
     /* ===== 이론 본문: 읽기 쉽고 가벼운 느낌 ===== */
@@ -662,9 +661,9 @@
     html.dark .tk-dp i { background: rgba(255,255,255,.14); } html.dark .tk-dp.k1 i:nth-child(-n+1) { background: #4ade80; } html.dark .tk-dp.k2 i:nth-child(-n+2) { background: #fb923c; } html.dark .tk-dp.k3 i { background: #ea580c; }
     html.dark .tk-pr.k1 { color: #6ee7b7; background: rgba(74,222,128,.12); } html.dark .tk-pr.k2 { color: #fdba74; background: rgba(251,146,60,.14); } html.dark .tk-pr.k3 { color: #fed7aa; background: rgba(234,88,12,.4); }
     .tk-pr[hidden] { display: none; }
-    .adv-it:has(.pm-lk.on, .pm-lk.free) .tk-pr, .ex-it:has(.pm-lk.on, .pm-lk.free) .tk-meta { display: none; }   /* 이미 해금했거나 무료 맛보기인 글·체험에는 칩을 보여주지 않는다 */
-    .ex-it, .adv-it { flex-wrap: wrap; } .ex-it .ex-tx, .adv-it .adv-tx { min-width: 9.5rem; }   /* 좁은 화면에서는 막대·가격 칩이 글 아래 줄로 내려간다 */
-    @media (max-width: 640px) { .ex-it .tk-meta { margin-left: 3.3rem; } .adv-it .tk-meta { margin-left: 4.2rem; } }
+    .adv-it:has(.pm-lk.on, .pm-lk.free) .tk-pr { display: none; }   /* 이미 해금했거나 무료 맛보기인 글·체험에는 칩을 보여주지 않는다 */
+    .adv-it { flex-wrap: wrap; } .adv-it .adv-tx { min-width: 9.5rem; }   /* 좁은 화면에서는 막대·가격 칩이 글 아래 줄로 내려간다 */
+    @media (max-width: 640px) { .adv-it .tk-meta { margin-left: 4.2rem; } }
     .tk-meta { flex: none; display: inline-flex; align-items: center; gap: .5rem; margin-left: auto; }
     .tk-meta + .pm-lk, .tk-meta ~ .pm-lk { margin-left: .5rem; }
     .adv-rm > .tk-key { margin: -.55rem 0 0; }
@@ -1600,15 +1599,19 @@ button.fj-chip { cursor:pointer; transition:border-color .15s,color .15s; } butt
 .lab-stage { position:relative; min-height:26rem; border-radius:1.25rem; overflow:hidden; background:#0b1220; border:1px solid var(--lb-line); }
 .lab-load { min-height:26rem; display:flex; align-items:center; justify-content:center; text-align:center; padding:1rem; color:#cbd5e1; font-size:.95rem; background:#0b1220; }
 #view-lab.wait .lab-load { position:fixed; z-index:60; }
-.ex-jb { flex:none; font-style:normal; font-size:.78rem; font-weight:700; color:var(--pt-mute); white-space:nowrap; font-variant-numeric:tabular-nums; } .ex-jb.on { color:var(--c); }
-.ex-map .cm-part { margin-top:.4rem; } .ex-flow { margin:1.2rem 0 .2rem; font-size:.8rem; font-weight:700; color:var(--pt-mute); }
-.ex-hd { padding:.75rem .9rem .35rem; } .ex-hd b { display:block; font-size:.95rem; font-weight:800; color:var(--pt-ink); } .ex-hd em { display:block; font-style:normal; font-size:.76rem; color:var(--pt-mute); font-weight:600; margin-top:.1rem; word-break:keep-all; }
-.ex-body { padding:0 .6rem .6rem; display:flex; flex-direction:column; gap:.3rem; }
-.ex-it { display:flex; align-items:center; gap:.7rem; width:100%; text-align:left; padding:.55rem .55rem; border-radius:.7rem; border:1px solid var(--pt-line); background:var(--pt-soft); transition:border-color .15s; } .ex-it:hover { border-color:var(--c); }
-.xp-ic { flex:none; width:2.75rem; height:2.75rem; display:flex; align-items:center; justify-content:center; border-radius:.9rem; background:#eef2ff; color:#4f46e5; font-size:.68rem; } html.dark .xp-ic { background:rgba(103,232,249,.1); color:#67e8f9; }
-.ex-mo { flex:none; width:2.6rem; height:2.6rem; border-radius:.65rem; display:flex; align-items:center; justify-content:center; background:var(--cbg); color:var(--c); font-size:.62rem; }
-.ex-tx { min-width:0; flex:1; } .ex-tx b { display:block; font-size:.88rem; font-weight:800; color:var(--pt-ink); } .ex-tx em { display:block; font-style:normal; font-size:.74rem; color:var(--pt-mute); font-weight:600; margin-top:.1rem; word-break:keep-all; }
-.ex-tg { flex:none; font-size:.64rem; font-weight:800; color:var(--c); background:var(--cbg); padding:.1rem .45rem; border-radius:999px; }
+.eq-s { --c:#4f46e5; --cbg:rgba(79,70,229,.09); } html.dark .eq-s { --c:#67e8f9; --cbg:rgba(103,232,249,.12); }
+.eq-f { display:flex; gap:.5rem; margin:1.4rem -1rem .2rem; padding:0 1rem; overflow-x:auto; scrollbar-width:none; } .eq-f button { flex:none; min-height:2.6rem; padding:0 1.05rem; border:1px solid var(--pt-line); border-radius:999px; background:var(--pt-card); font-size:.9rem; font-weight:700; color:var(--pt-sub); } .eq-f button.on { background:#4f46e5; border-color:#4f46e5; color:#fff; }
+.eq-s { margin-top:1.5rem; } .eq-s[hidden] { display:none; } .eq-s h3 { display:flex; align-items:baseline; justify-content:space-between; gap:.8rem; margin-bottom:.75rem; } .eq-s h3 b { font-size:1.12rem; font-weight:800; letter-spacing:-.015em; color:var(--pt-ink); } .eq-s h3 span { font-size:.82rem; font-weight:600; color:var(--pt-mute); }
+.eq-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; } @media(min-width:760px) { .eq-g { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; } }
+.eq-c { position:relative; display:flex; flex-direction:column; overflow:hidden; text-align:left; border:1px solid var(--pt-line); border-radius:1.15rem; background:var(--pt-card); transition:border-color .18s,transform .18s,box-shadow .18s; } .eq-c:active { transform:scale(.985); }
+.eq-im { display:block; overflow:hidden; aspect-ratio:3/2; background:#0b1220; } .eq-im img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s cubic-bezier(.2,.7,.2,1); } @media(hover:hover) { .eq-c:hover { border-color:var(--c); box-shadow:0 12px 28px -18px rgba(15,23,42,.45); transform:translateY(-2px); } .eq-c:hover img { transform:scale(1.045); } }
+.eq-tx { display:flex; flex-direction:column; flex:1; padding:.8rem .9rem .9rem; } .eq-tx small { display:flex; align-items:center; gap:.4rem; font-size:.78rem; font-weight:700; color:var(--c); } .eq-tx small i { display:grid; place-items:center; min-width:1.3rem; height:1.3rem; padding:0 .25rem; border-radius:.4rem; background:var(--cbg); font-style:normal; font-size:.74rem; font-weight:800; font-variant-numeric:tabular-nums; } .eq-tx b { margin-top:.35rem; font-size:1rem; font-weight:800; line-height:1.4; letter-spacing:-.01em; color:var(--pt-ink); word-break:keep-all; } .eq-tx em { margin-top:.2rem; font-style:normal; font-size:.84rem; line-height:1.55; color:var(--pt-sub); word-break:keep-all; }
+.eq-j { display:flex; gap:.3rem; margin-top:auto; padding-top:.7rem; } .eq-j i { display:grid; place-items:center; width:1.35rem; height:1.35rem; border-radius:.4rem; background:var(--pt-soft); border:1px solid var(--pt-line); font-style:normal; font-size:.72rem; font-weight:800; color:transparent; } .eq-j i.on { background:var(--c); border-color:var(--c); color:#fff; } html.dark .eq-j i.on { color:#0b1220; }
+.eq-c .pm-lk, html.dark .eq-c .pm-lk { position:absolute; top:.6rem; right:.6rem; margin:0; min-width:2rem; height:2rem; justify-content:center; padding:0 .6rem; border:0; background:rgba(11,18,32,.72); color:#e2e8f0; font-size:.74rem; } .eq-c .pm-lk:not(.on):not(.free) { padding:0; border-radius:50%; } .eq-c .pm-lk.free, html.dark .eq-c .pm-lk.free { background:#10b981; color:#04261b; } .eq-c .pm-lk.free svg { display:none; } .eq-c .pm-lk.on { display:none; }
+.eq-h { display:grid; width:100%; overflow:hidden; text-align:left; border-radius:1.35rem; background:#0b1220; color:#e2e8f0; } .eq-hv { position:relative; display:block; aspect-ratio:16/10; overflow:hidden; } .eq-hv img, .eq-hv video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; } .eq-ht { display:flex; flex-direction:column; padding:1.1rem 1.15rem 1.2rem; } .eq-ht small { font-size:.84rem; font-weight:700; color:#67e8f9; } .eq-ht strong { margin-top:.2rem; font-size:1.3rem; font-weight:800; line-height:1.35; letter-spacing:-.02em; color:#fff; word-break:keep-all; } .eq-ht ol { margin:.85rem 0 1.05rem; padding:0; list-style:none; } .eq-ht li { display:flex; align-items:center; gap:.65rem; padding:.5rem 0; border-top:1px solid rgba(148,163,184,.2); font-size:.92rem; font-weight:600; color:#cbd5e1; } .eq-ht li i { display:grid; place-items:center; flex:none; width:1.55rem; height:1.55rem; border-radius:50%; border:1.5px solid rgba(148,163,184,.55); font-style:normal; font-size:.78rem; font-weight:800; color:#94a3b8; } .eq-ht li.on i { background:#67e8f9; border-color:#67e8f9; color:#06232b; } .eq-hb { display:grid; place-items:center; min-height:3rem; margin-top:auto; border-radius:.85rem; background:#67e8f9; font-size:.98rem; font-weight:800; color:#06232b; }
+/* 줄에 혼자 남는 카드는 가로로 눕힌다 */
+@media(max-width:759px) { .eq-c:last-child:nth-child(odd) { grid-column:1/-1; flex-direction:row; } .eq-c:last-child:nth-child(odd) .eq-im { flex:none; width:50%; aspect-ratio:auto; min-height:8.5rem; } #view-equip .eq-c:last-child:nth-child(odd) .pm-lk { right:calc(50% + .6rem); } }
+@media(min-width:760px) { .eq-c:only-child { grid-column:1/-1; flex-direction:row; } .eq-c:only-child .eq-im { flex:none; width:calc((100% - 2rem)/3); } .eq-c:only-child .eq-tx { padding:1.3rem 1.5rem; } #view-equip .eq-c:only-child .pm-lk { right:auto; left:.6rem; } .eq-h { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); } .eq-ht { padding:1.6rem 1.6rem 1.5rem; } .eq-ht strong { font-size:1.5rem; } }
 .lab-mono { font:800 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:-.02em; }
 
 </style>
@@ -1875,7 +1878,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   html.dark .pm-lk.free{color:#6ee7b7;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3)}
   .pm-lk.on{color:#0e7490;background:rgba(14,116,144,.1);border-color:rgba(14,116,144,.28)}
   html.dark .pm-lk.on{color:#5ad1e6;background:rgba(90,209,230,.1);border-color:rgba(90,209,230,.3)}
-  .ex-it .pm-lk{margin-left:.4rem}
   .pmg{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,20,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s}
   .pmg.on{opacity:1}
   .pmg-card{--bg:#f6f8fc;--panel:#fff;--line:#d0d9e8;--ink:#25324a;--dim:#5a6882;--h:#0f172a;--cy:#0e7490;--am:#b45309;--amt:rgba(180,83,9,.09);--grid:rgba(14,116,144,.07);--g1:#eaf0fa;--g2:#f6f8fc;position:relative;width:100%;max-width:460px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--am);border-radius:10px;padding:1.4rem 1.3rem 1.1rem;box-shadow:0 28px 70px rgba(2,6,23,.45);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(135deg,var(--g1),var(--g2) 70%);background-size:22px 22px,22px 22px,100% 100%;transform:translateY(10px) scale(.98);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
@@ -2465,36 +2467,38 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
     </div>
 
     <!-- 🧪 공정 장비 체험: 반도체 만드는 순서대로 장비 목록(체험 화면은 #view-lab 을 함께 쓴다) -->
-    <div id="view-equip" class="hidden w-full flex flex-col max-w-4xl mx-auto">
+    <div id="view-equip" class="hidden w-full flex flex-col max-w-5xl mx-auto">
       <button onclick="goBack()" class="back-link mb-5">← 돌아가기</button>
       <div class="mb-5">
         <p class="eyebrow mb-1.5">PROCESS EQUIPMENT</p>
         <h2 class="page-title text-slate-900 dark:text-white">공정 장비 체험</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5" style="word-break:keep-all">장비마다 업무 3건. 동료의 의뢰를 받아 레시피를 정하고, 장비를 돌려 규격에 맞춘 뒤 보고한다.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5" style="word-break:keep-all">반도체가 만들어지는 순서대로 놓인 장비 15대</p>
       </div>
-      <div class="ex-map">
-        <p class="ex-flow">반도체가 만들어지는 순서</p>
-        <section class="cm-part cm-c1"><div class="cm-ph"><span>PART 1</span><b>트랜지스터 만들기</b><em>공정 5단계 · 장비 5대</em></div><ol class="cm-list">
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>1</span></span><div class="cm-card"><div class="ex-hd"><b>세정</b><em>웨이퍼 표면의 먼지·유기물·금속을 씻어 낸다</em></div><div class="ex-body"><button type="button" onclick="labOpen('wet')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">WET</span><span class="ex-tx"><b>습식 세정 장비</b><em>약액·헹굼·건조로 웨이퍼의 먼지와 오염 제거</em></span></button></div></div></li>
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>2</span></span><div class="cm-card"><div class="ex-hd"><b>산화</b><em>실리콘 위에 산화막을 키운다</em></div><div class="ex-body"><button type="button" onclick="labOpen('furn')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">FURN</span><span class="ex-tx"><b>확산로 장비</b><em>고온에서 실리콘 위에 산화막 성장</em></span></button></div></div></li>
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>3</span></span><div class="cm-card"><div class="ex-hd"><b>포토</b><em>빛으로 회로 패턴을 웨이퍼에 찍는다</em></div><div class="ex-body"><button type="button" onclick="labOpen('photo')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">LITH</span><span class="ex-tx"><b>노광 장비</b><em>빛·렌즈·초점을 맞춰 회로 패턴 노광</em></span></button></div></div></li>
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>4</span></span><div class="cm-card"><div class="ex-hd"><b>식각</b><em>패턴대로 깎아 낸다</em></div><div class="ex-body"><button type="button" onclick="labOpen('etch')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">RIE</span><span class="ex-tx"><b>RIE 식각 장비</b><em>가스·압력·파워를 정해 패턴대로 식각</em></span></button></div></div></li>
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>5</span></span><div class="cm-card"><div class="ex-hd"><b>이온 주입</b><em>불순물을 넣어 전기가 통하는 영역을 만든다</em></div><div class="ex-body"><button type="button" onclick="labOpen('ion')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">ION</span><span class="ex-tx"><b>이온 주입 장비</b><em>이온의 종류·에너지·양을 정해 불순물 주입</em></span></button></div></div></li>
-        </ol></section>
-        <section class="cm-part cm-c2"><div class="cm-ph"><span>PART 2</span><b>막 쌓고 배선 잇기</b><em>공정 3단계 · 장비 6대</em></div><ol class="cm-list">
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>6</span></span><div class="cm-card"><div class="ex-hd"><b>박막 증착</b><em>절연막·반도체막을 얇게 쌓는다</em></div><div class="ex-body"><button type="button" onclick="labOpen('lpcvd')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">LPCVD</span><span class="ex-tx"><b>LPCVD 장비</b><em>웨이퍼 50장을 한 번에 넣고 앞뒤 두께 맞추기</em></span></button><button type="button" onclick="labOpen('pecvd')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">PECVD</span><span class="ex-tx"><b>PECVD 장비</b><em>플라즈마로 낮은 온도에서 배선 위 절연막 증착</em></span></button><button type="button" onclick="labOpen('ald')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">ALD</span><span class="ex-tx"><b>ALD 장비</b><em>두 가스를 번갈아 깊은 구멍 바닥까지 한 층씩 증착</em></span></button></div></div></li>
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>7</span></span><div class="cm-card"><div class="ex-hd"><b>금속 배선</b><em>금속막을 입혀 회로를 이어요</em></div><div class="ex-body"><button type="button" onclick="labOpen('pvd')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">PVD</span><span class="ex-tx"><b>PVD 장비</b><em>아르곤 플라즈마로 깊은 구멍 속까지 금속막 증착</em></span></button><button type="button" onclick="labOpen('ecp')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">ECP</span><span class="ex-tx"><b>ECP 장비</b><em>구리 약액에서 좁은 트렌치를 바닥부터 채우기</em></span></button></div></div></li>
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>8</span></span><div class="cm-card"><div class="ex-hd"><b>평탄화</b><em>울퉁불퉁한 표면을 평평하게 갈아요</em></div><div class="ex-body"><button type="button" onclick="labOpen('cmp')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">CMP</span><span class="ex-tx"><b>CMP 장비</b><em>슬러리와 패드로 구리 배선 표면 평탄화</em></span></button></div></div></li>
-        </ol></section>
-        <section class="cm-part cm-c3"><div class="cm-ph"><span>PART 3</span><b>검사</b><em>공정 3단계 · 장비 3대</em></div><ol class="cm-list">
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>9</span></span><div class="cm-card"><div class="ex-hd"><b>계측</b><em>만든 패턴이 설계대로인지 잰다</em></div><div class="ex-body"><button type="button" onclick="labOpen('met')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">SEM</span><span class="ex-tx"><b>CD-SEM 계측 장비</b><em>전자빔으로 선폭을 재고 이상 웨이퍼 찾기</em></span></button></div></div></li>
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>10</span></span><div class="cm-card"><div class="ex-hd"><b>결함 검사</b><em>입자와 패턴 이상을 찾아 정체를 확인한다</em></div><div class="ex-body"><button type="button" onclick="labOpen('insp')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">INSP</span><span class="ex-tx"><b>결함 검사 장비</b><em>광학 검사로 찾고 리뷰 SEM으로 정체 확인</em></span></button></div></div></li>
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>11</span></span><div class="cm-card"><div class="ex-hd"><b>웨이퍼 테스트</b><em>칩마다 전기를 넣어 합격과 불량을 가려요</em></div><div class="ex-body"><button type="button" onclick="labOpen('probe')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">EDS</span><span class="ex-tx"><b>프로버·테스터</b><em>바늘을 맞대 칩 600개 검사, 웨이퍼 맵 작성</em></span></button></div></div></li>
-        </ol></section>
-        <section class="cm-part cm-c4"><div class="cm-ph"><span>PART 4</span><b>패키징</b><em>공정 1단계 · 장비 1대</em></div><ol class="cm-list">
-          <li class="cm-st"><span class="cm-node" style="--p:0"><span>12</span></span><div class="cm-card"><div class="ex-hd"><b>칩 접합</b><em>얇은 칩을 열과 압력으로 이어 쌓는다</em></div><div class="ex-body"><button type="button" onclick="labOpen('tcb')" class="ex-it"><span class="ex-mo lab-mono" aria-hidden="true">TCB</span><span class="ex-tx"><b>TC 본더</b><em>얇은 칩을 열과 압력으로 여러 단 접합</em></span></button></div></div></li>
-        </ol></section>
-      </div>
+      <div id="eqHero"></div>
+      <div class="eq-f" role="group" aria-label="공정 구간"><button type="button" class="on" data-eq-f="" onclick="eqFilter('')">모든 장비</button><button type="button" data-eq-f="tr" onclick="eqFilter('tr')">트랜지스터</button><button type="button" data-eq-f="film" onclick="eqFilter('film')">막과 배선</button><button type="button" data-eq-f="test" onclick="eqFilter('test')">검사</button><button type="button" data-eq-f="pkg" onclick="eqFilter('pkg')">패키징</button></div>
+      <section class="eq-s cm-c1" data-eq-s="tr"><h3><b>트랜지스터 만들기</b><span>장비 5대</span></h3><div class="eq-g">
+          <button type="button" class="eq-c" onclick="labOpen('wet')"><span class="eq-im"><img data-eq="wet" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>1</i><span>세정</span></small><b>습식 세정 장비</b><em>약액·헹굼·건조로 웨이퍼의 먼지와 오염 제거</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('furn')"><span class="eq-im"><img data-eq="furn" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>2</i><span>산화</span></small><b>확산로 장비</b><em>고온에서 실리콘 위에 산화막 성장</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('photo')"><span class="eq-im"><img data-eq="photo" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>3</i><span>포토</span></small><b>노광 장비</b><em>빛·렌즈·초점을 맞춰 회로 패턴 노광</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('etch')"><span class="eq-im"><img data-eq="etch" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>4</i><span>식각</span></small><b>RIE 식각 장비</b><em>가스·압력·파워를 정해 패턴대로 식각</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('ion')"><span class="eq-im"><img data-eq="ion" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>5</i><span>이온 주입</span></small><b>이온 주입 장비</b><em>이온의 종류·에너지·양을 정해 불순물 주입</em></span></button>
+      </div></section>
+      <section class="eq-s cm-c2" data-eq-s="film"><h3><b>막 쌓고 배선 잇기</b><span>장비 6대</span></h3><div class="eq-g">
+          <button type="button" class="eq-c" onclick="labOpen('lpcvd')"><span class="eq-im"><img data-eq="lpcvd" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>6</i><span>박막 증착</span></small><b>LPCVD 장비</b><em>웨이퍼 50장을 한 번에 넣고 앞뒤 두께 맞추기</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('pecvd')"><span class="eq-im"><img data-eq="pecvd" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>6</i><span>박막 증착</span></small><b>PECVD 장비</b><em>플라즈마로 낮은 온도에서 배선 위 절연막 증착</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('ald')"><span class="eq-im"><img data-eq="ald" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>6</i><span>박막 증착</span></small><b>ALD 장비</b><em>두 가스를 번갈아 깊은 구멍 바닥까지 한 층씩 증착</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('pvd')"><span class="eq-im"><img data-eq="pvd" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>7</i><span>금속 배선</span></small><b>PVD 장비</b><em>아르곤 플라즈마로 깊은 구멍 속까지 금속막 증착</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('ecp')"><span class="eq-im"><img data-eq="ecp" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>7</i><span>금속 배선</span></small><b>ECP 장비</b><em>구리 약액에서 좁은 트렌치를 바닥부터 채우기</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('cmp')"><span class="eq-im"><img data-eq="cmp" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>8</i><span>평탄화</span></small><b>CMP 장비</b><em>슬러리와 패드로 구리 배선 표면 평탄화</em></span></button>
+      </div></section>
+      <section class="eq-s cm-c3" data-eq-s="test"><h3><b>검사</b><span>장비 3대</span></h3><div class="eq-g">
+          <button type="button" class="eq-c" onclick="labOpen('met')"><span class="eq-im"><img data-eq="met" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>9</i><span>계측</span></small><b>CD-SEM 계측 장비</b><em>전자빔으로 선폭을 재고 이상 웨이퍼 찾기</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('insp')"><span class="eq-im"><img data-eq="insp" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>10</i><span>결함 검사</span></small><b>결함 검사 장비</b><em>광학 검사로 찾고 리뷰 SEM으로 정체 확인</em></span></button>
+          <button type="button" class="eq-c" onclick="labOpen('probe')"><span class="eq-im"><img data-eq="probe" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>11</i><span>웨이퍼 테스트</span></small><b>프로버·테스터</b><em>바늘을 맞대 칩 600개 검사, 웨이퍼 맵 작성</em></span></button>
+      </div></section>
+      <section class="eq-s cm-c4" data-eq-s="pkg"><h3><b>패키징</b><span>장비 1대</span></h3><div class="eq-g">
+          <button type="button" class="eq-c" onclick="labOpen('tcb')"><span class="eq-im"><img data-eq="tcb" alt="" width="720" height="480" loading="lazy" decoding="async"></span><span class="eq-tx"><small><i>12</i><span>칩 접합</span></small><b>TC 본더</b><em>얇은 칩을 열과 압력으로 여러 단 접합</em></span></button>
+      </div></section>
     </div>
 
     <!-- 🧭 전공 로드맵. roadmap.js 는 이 화면을 처음 열 때만 불러온다 -->
@@ -2677,7 +2681,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="site.js?v=6590475336"></script>
+  <script src="site.js?v=6072250422"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

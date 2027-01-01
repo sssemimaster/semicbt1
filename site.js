@@ -952,7 +952,7 @@
       if (viewId === 'view-experience' || (viewId.startsWith('view-jx-') && viewId !== 'view-jx-run')) jxHub(viewId);
       if (!(viewId === 'view-lab' || (viewId === 'view-learning' && state && state.level === 'detail'))) { pmGateId = null; pmGateClose(); }   // 유료 화면을 떠나면 잠금 팝업도 닫는다
       if (viewId === 'view-lab') enterLab();
-      if (viewId === 'view-equip') labMarks();
+      if (viewId === 'view-equip') labMarks(); else eqHeroStop();
       if (viewId === 'view-flow') enterFlow();
       if (viewId === 'view-glossary') enterGlossary();
       if (viewId === 'view-path') enterPath();
@@ -2918,10 +2918,8 @@
     function pmBadges() {
       document.querySelectorAll('[onclick^="labOpen("]').forEach((b) => {
         const m = /labOpen\('([a-z]+)'\)/.exec(b.getAttribute('onclick') || ''); if (!m || !LABS[m[1]] || b.querySelector('.pm-lk')) return;
-        const tmp = document.createElement('span'); tmp.innerHTML = (b.classList.contains('ex-it') ? tkMeta(1, false) : '') + pmLk('lab-' + m[1]); tmp.lastElementChild.classList.toggle('chip', b.classList.contains('ex-it'));
-        const tg = b.querySelector('.ex-tg'); Array.from(tmp.childNodes).forEach((el) => { if (tg) b.insertBefore(el, tg); else b.appendChild(el); });
+        const tmp = document.createElement('span'); tmp.innerHTML = pmLk('lab-' + m[1]); b.appendChild(tmp.firstChild);
       });
-      const exFlow = document.querySelector('#view-equip .ex-flow'); if (exFlow && !document.querySelector('#view-equip .tk-key')) exFlow.insertAdjacentHTML('afterend', tkKey(false));
       document.querySelectorAll('.pm-lk[data-pm]').forEach((el) => {
         const st = pmLkState(el.dataset.pm);
         el.classList.toggle('on', st.cls === ' on'); el.classList.toggle('free', st.cls === ' free'); el.innerHTML = st.html; el.title = st.title;
@@ -4215,7 +4213,7 @@
       return labLoads[kind];
     }
     function labOpen(kind) {
-      labKind = LABS[kind] ? kind : 'etch'; try { sessionStorage.setItem('labKind', labKind); } catch (e) {}
+      labKind = LABS[kind] ? kind : 'etch'; try { sessionStorage.setItem('labKind', labKind); localStorage.setItem('semiLabLast', labKind); } catch (e) {}
       if (currentViewId === 'view-lab') { labStop(); enterLab(); } else navTo('view-lab');
     }
     function enterLab() {
@@ -4229,15 +4227,36 @@
       labLoad(kind).then(() => { wait(false); if (currentViewId === 'view-lab' && labKind === kind) window[L.g].start(); })
         .catch(() => { wait(false); if (el) { el.style.display = 'flex'; el.textContent = '체험 화면을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'; } });
     }
-    // 장비 목록에 끝낸 업무 수를 보여 준다(기록은 체험 코드가 semiLab_<장비> 에 남긴다)
+    // ----- 장비 고르는 화면(#view-equip) -----
+    // 카드 그림 labs/<장비>-<ko|en>.webp 는 실제 체험 화면을 잘라 만든 것이다(장비 그림이 바뀌면 다시 뽑는다).
+    // 끝낸 업무와 등급은 체험 코드가 semiLab_<장비> 에 남긴다.
     const LAB_JOBS = 3;
+    const labDone = (k) => { try { return (JSON.parse(localStorage.getItem('semiLab_' + k) || 'null') || {}).j || {}; } catch (e) { return {}; } };
+    const eqImg = (k) => ROOT + 'labs/' + k + (window.LANG === 'en' ? '-en' : '-ko') + '.webp';
     function labMarks() {
-      document.querySelectorAll('#view-equip .ex-it').forEach((b) => {
-        const m = /labOpen\('([a-z]+)'\)/.exec(b.getAttribute('onclick') || ''); if (!m) return;
-        let n = 0; try { n = Object.keys((JSON.parse(localStorage.getItem('semiLab_' + m[1]) || 'null') || {}).j || {}).length; } catch (e) {}
-        let i = b.querySelector('.ex-jb'); if (!i) { i = document.createElement('i'); i.className = 'ex-jb'; b.querySelector('.ex-tx').after(i); }
-        i.classList.toggle('on', n > 0); i.textContent = jW('업무 ' + n + '/' + LAB_JOBS, n + '/' + LAB_JOBS + ' jobs');
+      document.querySelectorAll('#view-equip .eq-c').forEach((b) => {
+        const im = b.querySelector('img'), k = im.dataset.eq, d = labDone(k), n = Object.keys(d).length; if (!im.src) im.src = eqImg(k);
+        let j = b.querySelector('.eq-j'); if (!j) { j = document.createElement('span'); j.className = 'eq-j'; j.setAttribute('role', 'img'); b.querySelector('.eq-tx').appendChild(j); }
+        j.setAttribute('aria-label', jW(`업무 ${LAB_JOBS}건 중 ${n}건 완료`, `${n} of ${LAB_JOBS} jobs done`)); j.innerHTML = ['a', 'b', 'c'].map((x) => `<i${d[x] ? ' class="on"' : ''}>${d[x] ? escH(d[x].g) : ''}</i>`).join('');
       });
+      eqHero();
+    }
+    // 맨 위 큰 카드: 하던 장비가 있으면 이어서, 없으면 무료로 열려 있는 식각 장비
+    function eqHero() {
+      const box = document.getElementById('eqHero'); if (!box) return;
+      let k = ''; try { k = localStorage.getItem('semiLabLast') || ''; } catch (e) {}
+      const n0 = LABS[k] ? Object.keys(labDone(k)).length : 0, go = n0 > 0 && n0 < LAB_JOBS && (FREE_PREVIEW.has('lab-' + k) || PRM.unlocked.has('lab-' + k)); if (!go) k = 'etch';
+      const d = labDone(k), g = GD_LAB.find((e) => e[0] === k), free = FREE_PREVIEW.has('lab-' + k), all = Object.keys(d).length >= LAB_JOBS;
+      const card = document.querySelector(`#view-equip .eq-c img[data-eq="${k}"]`), name = card ? card.closest('.eq-c').querySelector('.eq-tx b').textContent : T(LABS[k].title);
+      const base = g ? ROOT + 'guide/' + g[0] + (g[1] ? (window.LANG === 'en' ? '-en' : '-ko') : '') : '';
+      box.innerHTML = `<button type="button" class="eq-h" onclick="labOpen('${k}')"><span class="eq-hv">${base && !matchMedia('(prefers-reduced-motion: reduce)').matches ? `<video muted loop playsinline autoplay preload="metadata" poster="${base}.webp" aria-hidden="true" tabindex="-1"><source src="${base}.mp4" type="video/mp4"><source src="${base}.webm" type="video/webm"></video>` : `<img src="${base ? base + '.webp' : eqImg(k)}" alt="">`}</span>`
+        + `<span class="eq-ht"><small>${go ? jW('하던 장비', 'Pick up where you left off') : free ? jW('무료 맛보기', 'Free preview') : ''}</small><strong>${escH(name)}</strong><ol>${[['a', '정비 후 기준 확인', 'Check the baseline after service'], ['b', '불량 원인 찾기', 'Find the cause of a defect'], ['c', '제약 안에서 조건 만들기', 'Build a recipe within limits']].map(([x, ko, en], i) => `<li${d[x] ? ' class="on"' : ''}><i>${d[x] ? escH(d[x].g) : i + 1}</i>${jW(ko, en)}</li>`).join('')}</ol><span class="eq-hb">${go ? jW('이어서 하기', 'Continue') : all ? jW('다시 운전하기', 'Run it again') : jW('운전실 들어가기', 'Enter the control room')}</span></span></button>`;
+      const v = box.querySelector('video'); if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    }
+    function eqHeroStop() { const v = document.querySelector('#eqHero video'); if (v) { v.pause(); document.getElementById('eqHero').innerHTML = ''; } }
+    function eqFilter(f) {
+      document.querySelectorAll('#view-equip [data-eq-f]').forEach((b) => b.classList.toggle('on', b.dataset.eqF === f));
+      document.querySelectorAll('#view-equip [data-eq-s]').forEach((x) => { x.hidden = !!f && x.dataset.eqS !== f; });
     }
     function labStop() { Object.keys(LABS).forEach((k) => { if (window[LABS[k].g]) window[LABS[k].g].stop(); }); }
     function labGuide() { const gb = document.getElementById('labGuideBtn'); if (gb && gb.dataset.id) openTheory(gb.dataset.id); }
