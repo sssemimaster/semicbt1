@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "칩렛과 UCIe", "description": "반도체 산업에서 칩 설계가 점점 복잡해지면서, 하나의 칩에 모든 기능을 집어넣는 것이 비효율적이게 되었다. 큰 칩은 제조 비용이 높고 수율이 낮아질 수 있다.", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-aa6a5304/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "칩렛과 UCIe"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "칩렛과 UCIe", "description": "반도체 산업에서 칩 설계가 점점 복잡해지면서, 하나의 칩에 모든 기능을 집어넣는 것이 비효율적이게 되었다. 큰 칩은 제조 비용이 높고 수율이 낮아질 수 있다.", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-aa6a5304/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "칩렛과 UCIe"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,34 +2648,32 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 어드밴스드 패키징 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">칩렛과 UCIe</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#칩렛과UCIe</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>칩렛의 필요성</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 어드밴스드 패키징 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">칩렛과 UCIe</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#칩렛과UCIe</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>칩렛의 필요성</div>
 
 <p class="th-gist">칩이 클수록 비싸고 수율이 낮다. 기능별로 작은 칩을 만들어 이으면 이 부담이 줄어든다.</p>
 
 <p>반도체 산업에서 칩 설계가 점점 복잡해지면서, 하나의 칩에 모든 기능을 집어넣는 것이 비효율적이게 되었다. 큰 칩은 제조 비용이 높고 수율이 낮아질 수 있다. 이 문제를 해결하기 위해 <strong>칩렛</strong>이라는 개념이 등장했다. 칩렛은 서로 다른 기능을 가진 작은 칩들을 조합하여 하나의 시스템을 만드는 방식이다. 이를 통해 각 기능에 최적화된 공정을 사용할 수 있어 비용을 절감하고 성능을 최적화할 수 있다.</p>
 <figure class="dg" data-dg="chiplet-ucie" data-cap="큰 칩을 칩렛으로 나눌 때의 수율 이점, 칩렛별 공정 선택, UCIe 표준 계층"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>UCIe의 정의</div>
+<div class="custom-badge-heading"><span class="custom-badge">정의</span>UCIe의 정의</div>
 
 <p class="th-gist">UCIe는 한 패키지 안에서 칩렛끼리 데이터를 주고받는 방식을 정한 개방형 표준이다.</p>
 
 <p>UCIe는 Universal Chiplet Interconnect Express의 약자이다. 칩렛을 만든 회사나 공정이 달라도 서로 연결되도록 전기 신호, 범프의 배치, 데이터를 주고받는 규칙을 하나로 정했다. 연결 위로는 컴퓨터에서 이미 쓰는 PCIe와 CXL 규칙을 그대로 실어 나를 수 있어, 기존 소프트웨어와도 맞는다.</p>
-<div class="custom-highlight-box">[면접 팁] UCIe는 "패키지 안의 칩렛 연결 표준"이라고 말하고, 메인보드에서 부품을 잇는 PCIe와 거리가 다르다는 점을 덧붙인다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>기술 발전 배경</div>
+<div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>기술 발전 배경</div>
 
 <p class="th-gist">트랜지스터를 줄이는 것만으로는 성능을 올리기 어려워지면서, 칩을 나누어 잇는 방식이 떠올랐다.</p>
 
 <p>칩렛과 UCIe의 발전은 반도체 미세화의 한계를 극복하기 위한 기술이다. 공정 기술이 발전하면서 트랜지스터의 크기를 줄이는 데는 한계가 생기고 있다. 이러한 한계를 극복하기 위해, 칩렛 기반의 <strong>어드밴스드 패키징</strong>이 주목받고 있다. 칩렛은 각 기능에 맞는 최적의 공정을 사용하여 전력 효율과 성능을 향상시킨다. UCIe는 이런 칩렛들을 연결하고 통합하는 핵심 기술로 자리 잡고 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>칩렛의 구조와 기능</div>
+<div class="custom-badge-heading"><span class="custom-badge">구조</span>칩렛의 구조와 기능</div>
 
 <p class="th-gist">칩렛마다 한 가지 기능을 맡고, 그 기능에 맞는 공정으로 따로 만든다.</p>
 
 <p>칩렛 방식에서는 하나의 큰 칩이 하던 일을 여러 개의 작은 칩이 나눠 맡는다. 성능이 중요한 연산 칩렛은 비싼 최신 공정으로 만들고, 미세화해도 이득이 적은 입출력이나 아날로그 칩렛은 값싼 성숙 공정으로 만든다.</p>
 <p>설계한 칩렛은 다음 제품에서 다시 쓸 수 있다. 연산 칩렛의 개수만 바꿔 성능이 다른 제품을 만들거나, 입출력 칩렛은 그대로 두고 연산 칩렛만 새 공정으로 바꾸는 식이다.</p>
-<div class="custom-highlight-box">[흔한 오해] 바꿔 끼우는 것은 설계 단계의 이야기이다. 패키지에 붙인 칩렛은 떼어 낼 수 없어서, 완성품에서 칩렛 하나가 고장 나면 패키지 전체를 바꿔야 한다.</div>
+<aside class="th-note"><b>완성품의 칩렛 교체</b>바꿔 끼우는 것은 설계 단계의 이야기이다. 패키지에 붙인 칩렛은 떼어 낼 수 없어서, 완성품에서 칩렛 하나가 고장 나면 패키지 전체를 바꿔야 한다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 구성</span>UCIe의 세 계층</div>
+<div class="custom-badge-heading"><span class="custom-badge">구성</span>UCIe의 세 계층</div>
 
 <p class="th-gist">신호를 보내는 물리 계층, 오류를 바로잡는 어댑터, 데이터의 규칙을 정하는 프로토콜 계층으로 나뉜다.</p>
 
@@ -2685,7 +2683,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>물리 계층</strong>: 신호와 클럭을 실제로 보낸다. 범프의 배치도 여기서 정한다.</li>
 </ul>
 <p>물리 계층은 패키지에 따라 두 가지이다. 유기 기판을 쓰는 표준 패키지는 한 묶음(모듈)에 한 방향당 16개의 데이터 선을 두고, 인터포저나 브리지를 쓰는 고급 패키지는 범프 간격이 좁아 64개를 둔다. 선 하나의 최고 속도는 UCIe 2.0까지 32 GT/s였고, 2025년 8월에 나온 3.0에서 64 GT/s로 올랐다. 2.0부터는 칩을 위아래로 쌓는 3D 연결도 다룬다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>짧고 넓은 병렬 연결</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>짧고 넓은 병렬 연결</div>
 
 <p class="th-gist">칩렛 사이는 거리가 짧아 많은 선을 나란히 놓고 한꺼번에 보낸다. 짧은 만큼 전력이 적게 든다.</p>
 
@@ -2722,30 +2720,20 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tr>
 </tbody>
 </table></div>
-<div class="custom-highlight-box">[흔한 오해] 칩렛과 UCIe는 같은 말이 아니다. 칩렛은 기능별로 나눠 만든 작은 칩이고, UCIe는 그 칩들을 잇는 규격이다. UCIe를 쓰지 않는 칩렛 제품도 많다.</div>
+<aside class="th-note"><b>칩렛과 UCIe의 구분</b>칩렛과 UCIe는 같은 말이 아니다. 칩렛은 기능별로 나눠 만든 작은 칩이고, UCIe는 그 칩들을 잇는 규격이다. UCIe를 쓰지 않는 칩렛 제품도 많다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>칩렛의 쓰임과 부담</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>칩렛의 쓰임과 부담</div>
 
 <p class="th-gist">서버 CPU와 AI 가속기가 칩렛을 많이 쓴다. 대신 연결과 조립, 검사에 비용이 더 든다.</p>
 
 <p>칩렛은 큰 칩이 필요한 서버 CPU와 AI 가속기에서 먼저 자리 잡았다. 큰 칩 하나로 만들면 수율이 크게 떨어지거나, 노광 장비가 한 번에 찍을 수 있는 크기를 넘기 때문이다. 연산 칩렛 여러 개를 놓고 HBM을 옆에 붙이는 구성이 대표적이다.</p>
 <p>나누면 새로운 부담도 생긴다. 칩렛 사이를 잇는 회로가 면적과 전력을 쓰고, 칩 하나일 때보다 신호가 늦다. 조립한 뒤에 불량이 드러나면 멀쩡한 칩렛까지 함께 버리므로, 붙이기 전에 양품인지 확인하는 검사(KGD)가 중요하다. 열이 좁은 곳에 모이는 문제도 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 전망</span>UCIe의 도입으로 인한 변화</div>
+<div class="custom-badge-heading"><span class="custom-badge">전망</span>UCIe의 도입으로 인한 변화</div>
 
 <p class="th-gist">규격이 같으면 여러 회사의 칩렛을 골라 조합할 수 있다. 다만 아직은 한 회사 안에서 나눠 쓰는 경우가 많다.</p>
 
 <p>지금까지의 칩렛 제품은 대부분 한 회사가 설계한 칩렛을 그 회사만의 규격으로 이었다. 표준이 자리 잡으면 연산 칩렛은 직접 만들고 입출력이나 메모리 칩렛은 다른 회사 것을 사서 붙일 수 있다. 필요한 부분만 새로 설계하므로 개발 비용과 기간이 줄어든다.</p>
-<p>규격만 맞는다고 바로 조합되는 것은 아니다. 칩렛의 크기와 두께, 발열, 검사 방법, 불량이 났을 때의 책임까지 맞춰야 한다. 이 때문에 여러 회사의 칩렛을 자유롭게 섞는 시장은 이제 만들어지는 단계이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>칩렛은 큰 칩을 기능별로 나눠 따로 만든 작은 칩이다. 수율이 오르고 칩렛마다 알맞은 공정을 고를 수 있다.</li>
-<li>UCIe는 패키지 안의 칩렛을 잇는 개방형 표준이다. 프로토콜 계층, 다이 간 어댑터, 물리 계층으로 나뉜다.</li>
-<li>칩렛 사이는 거리가 짧아 선을 많이 놓는 병렬 방식을 쓴다. 클럭을 데이터와 함께 보낸다.</li>
-<li>표준 패키지는 모듈당 한 방향 16개, 고급 패키지는 64개의 데이터 선을 쓴다.</li>
-<li>칩렛의 부담은 연결 회로의 면적·전력, 조립 수율, 열이다. 붙이기 전에 양품을 고르는 검사(KGD)가 중요하다.</li>
-</ul>
-<div class="custom-highlight-box">[면접 팁] 칩렛의 장점은 수율과 공정 선택으로, 단점은 연결 비용과 조립 불량으로 짝지어 말하면 균형 잡힌 답이 된다.</div></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-2ed0b60b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">팬아웃 웨이퍼 레벨 패키지 (FOWLP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8f8e019c/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">HBM 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-331f30c3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">하이브리드 본딩</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8529cc0e/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">2.5D 인터포저</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li></ul></nav></div>
+<p>규격만 맞는다고 바로 조합되는 것은 아니다. 칩렛의 크기와 두께, 발열, 검사 방법, 불량이 났을 때의 책임까지 맞춰야 한다. 이 때문에 여러 회사의 칩렛을 자유롭게 섞는 시장은 이제 만들어지는 단계이다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-2ed0b60b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">팬아웃 웨이퍼 레벨 패키지 (FOWLP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8f8e019c/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">HBM 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-331f30c3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">하이브리드 본딩</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8529cc0e/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">2.5D 인터포저</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

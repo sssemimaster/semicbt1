@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "번인 테스트", "description": "시간에 따른 고장률을 그리면 욕조의 단면과 비슷하다. 번인은 약한 칩만 골라내는 시험이다. 수명이 다해 생기는 마모 고장이나 우연한 고장을 막아 주지는 않는다. 고장을 일으키는 반응은 온도가 높을수록 빠르다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-28", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-c222f819/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "번인 테스트"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "번인 테스트", "description": "시간에 따른 고장률을 그리면 욕조의 단면과 비슷하다. 번인은 약한 칩만 골라내는 시험이다. 수명이 다해 생기는 마모 고장이나 우연한 고장을 막아 주지는 않는다. 고장을 일으키는 반응은 온도가 높을수록 빠르다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-c222f819/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "번인 테스트"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,14 +2648,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">번인 테스트</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#번인테스트</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>번인 테스트</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">번인 테스트</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#번인테스트</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>번인 테스트</div>
 
 <p class="th-gist">높은 온도와 전압으로 칩을 일부러 힘들게 돌려, 곧 고장 날 칩을 출하 전에 골라내는 시험이다.</p>
 
 <p><strong>번인</strong>은 칩에 정상보다 높은 온도와 전압을 걸고 일정 시간 동작시키는 시험이다. 약한 결함을 가진 칩은 이 동안 고장이 나서 걸러지고, 멀쩡한 칩은 거의 닳지 않는다. 쓰는 사람이 처음 몇 달 동안 겪을 고장을 공장에서 미리 겪게 하는 셈이다.</p>
 <figure class="dg" data-dg="burn-in" data-cap="욕조 곡선에서 번인이 초기 불량 구간을 미리 지나게 하는 방식과 비용 절충"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>욕조 곡선의 세 구간</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>욕조 곡선의 세 구간</div>
 
 <p class="th-gist">고장률은 처음에 높다가 낮게 이어지고 끝에 다시 오른다. 번인은 처음의 높은 구간을 미리 지나게 한다.</p>
 
@@ -2666,9 +2666,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>마모 고장</strong>: 배선의 이동이나 산화막의 노화가 쌓여 고장률이 다시 오른다.</li>
 </ul>
 <p>번인은 약한 칩만 골라내는 시험이다. 수명이 다해 생기는 마모 고장이나 우연한 고장을 막아 주지는 않는다.</p>
-<div class="custom-highlight-box">[면접 팁] "번인으로 모든 불량을 잡는다"는 틀린 답이다. 대상은 초기 고장이며, 너무 오래 하면 멀쩡한 칩의 수명까지 깎는다고 덧붙인다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>짧은 시간에 끝나는 이유</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>짧은 시간에 끝나는 이유</div>
 
 <p class="th-gist">온도와 전압을 높이면 고장이 빨리 온다. 몇 시간의 번인이 실제 사용 몇 달에 해당할 수 있다.</p>
 
@@ -2676,7 +2674,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>가속 계수 계산해 보기</summary><div class="th-tg-body">활성화 에너지 0.7 eV, 사용 온도 55℃(328 K), 번인 온도 125℃(398 K)라고 하자. &lt;br&gt;$AF=\exp\left[\dfrac{E_a}{k}\left(\dfrac{1}{T_1}-\dfrac{1}{T_2}\right)\right]$&lt;br&gt;$E_a$ 활성화 에너지, $k$ 볼츠만 상수 $8.617\times10^{-5}$ eV/K, $T_1$ 사용 온도, $T_2$ 번인 온도&lt;br&gt;$E_a/k$는 약 8,123, 온도 항은 약 $5.36\times10^{-4}$이고 둘을 곱하면 약 4.36이다. $e^{4.36}$은 약 78이다. 온도만으로도 1시간이 약 78시간, 사흘 남짓에 해당한다. 전압을 함께 높이면 더 커진다.</div></details>
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="흔히 드는 조건은 125℃이다. 군용·우주용은 MIL-STD-883에 따라 125℃에서 160~240시간을 한다. 양산 제품은 온도와 전압을 조절해 몇 초에서 몇 시간으로 짧게 하는 편이다.">조건의 예</button></p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 공정</span>단계별 번인</div>
+<div class="custom-badge-heading"><span class="custom-badge">공정</span>단계별 번인</div>
 
 <p class="th-gist">웨이퍼에서 하면 패키지 비용을 아끼고, 패키지한 뒤에 하면 조립에서 생긴 문제까지 본다.</p>
 
@@ -2705,28 +2703,18 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tbody>
 </table></div>
 <p>패키지 번인은 칩 수백 개를 소켓이 달린 보드에 꽂아 오븐에 넣는다. 온도만 올리는 정적 번인보다, 신호를 넣어 회로를 실제로 움직이는 동적 번인이 더 많은 곳에 스트레스를 준다. HBM처럼 여러 칩을 쌓는 제품은 쌓은 뒤에 불량이 나면 손해가 커서 웨이퍼 단계의 번인이 더욱 중요하다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 설계</span>시간과 비용의 절충</div>
+<div class="custom-badge-heading"><span class="custom-badge">설계</span>시간과 비용의 절충</div>
 
 <p class="th-gist">길게 하면 출하 뒤의 고장은 줄지만 비용이 늘고 수명도 깎인다. 고장률이 낮아지는 시점에서 멈춘다.</p>
 
 <p>번인은 시간이 오래 걸리고 장비와 전기를 많이 쓴다. 그래서 새 제품은 길게 하면서 시간별로 고장 난 수를 기록한다. 더 해도 고장이 거의 나오지 않는 시점을 찾으면 거기까지 줄인다. 공정이 안정되고 불량이 줄면 일부만 뽑아서 하거나 생략하기도 한다.</p>
 <p>자동차용 칩은 다르다. 고장이 안전과 이어지므로 출하 뒤의 고장률 목표가 훨씬 낮고, 번인을 줄이려면 그만한 근거 자료가 있어야 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>열 폭주와 원인 분석</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>열 폭주와 원인 분석</div>
 
 <p class="th-gist">온도가 오르면 누설이 늘고, 누설이 늘면 더 뜨거워진다. 누설이 큰 칩은 번인 중에 타 버릴 수 있다.</p>
 
 <p>미세 공정의 칩은 높은 온도에서 누설 전류가 크다. 누설로 열이 나고, 그 열이 누설을 더 키운다. 이 되풀이가 멈추지 않는 것을 <strong>열 폭주</strong>라고 한다. 칩마다 온도를 따로 재고 식혀 주는 장비를 쓰거나, 누설이 비슷한 칩끼리 묶어 조건을 다르게 한다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 번인에서 떨어진 칩은 버리지 않고 분석한다. 어느 결함이 많은지 알아내 그 공정을 고치면 번인 시간을 줄일 수 있다. 번인은 거르는 시험이면서 공정을 고치는 자료이기도 하다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>번인은 높은 온도와 전압으로 초기 고장을 미리 일으켜 골라내는 시험이다.</li>
-<li>욕조 곡선은 초기 고장, 우발 고장, 마모 고장의 세 구간이다. 번인의 대상은 첫 구간이다.</li>
-<li>온도에 의한 가속은 아레니우스 식으로 계산한다.</li>
-<li>웨이퍼 번인은 패키지 비용을 아끼고, 패키지 번인은 조립 불량까지 본다.</li>
-<li>길수록 좋은 것이 아니다. 비용이 늘고 정상 칩의 수명도 깎인다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-9f7d13d4/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">리페어와 리던던시</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 7. EDS 공정 (Testing)</span></a></li><li><a href="../th-a7912602/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">수율(Yield)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 7. EDS 공정 (Testing)</span></a></li><li><a href="../th-cc0d3a71/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">EDS 테스트 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 7. EDS 공정 (Testing)</span></a></li></ul></nav></div>
+<aside class="th-note"><b>번인 불량의 활용</b>번인에서 떨어진 칩은 버리지 않고 분석한다. 어느 결함이 많은지 알아내 그 공정을 고치면 번인 시간을 줄일 수 있다. 번인은 거르는 시험이면서 공정을 고치는 자료이기도 하다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-9f7d13d4/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">리페어와 리던던시</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 7. EDS 공정 (Testing)</span></a></li><li><a href="../th-a7912602/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">수율(Yield)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 7. EDS 공정 (Testing)</span></a></li><li><a href="../th-cc0d3a71/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">EDS 테스트 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 7. EDS 공정 (Testing)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

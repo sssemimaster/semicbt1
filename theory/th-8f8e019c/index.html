@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "HBM 구조", "description": "AI 가속기 같은 프로세서는 연산 능력이 빠르게 늘었지만, 메모리에서 데이터를 가져오는 속도(대역폭)가 따라가지 못하면 연산기가 데이터를 기다리며 놀게 된다.", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-8f8e019c/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "HBM 구조"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "HBM 구조", "description": "AI 가속기 같은 프로세서는 연산 능력이 빠르게 늘었지만, 메모리에서 데이터를 가져오는 속도(대역폭)가 따라가지 못하면 연산기가 데이터를 기다리며 놀게 된다.", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-8f8e019c/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "HBM 구조"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,18 +2648,18 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 어드밴스드 패키징 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">HBM 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#HBM구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">🌱 배경</span>메모리 대역폭의 병목</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 어드밴스드 패키징 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">HBM 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#HBM구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">배경</span>메모리 대역폭의 병목</div>
 
 <p class="th-gist">프로세서가 아무리 빨라도 데이터가 늦게 오면 기다려야 한다. HBM은 통로를 넓혀 이 병목을 푼다.</p>
 
 <p>AI 가속기 같은 프로세서는 연산 능력이 빠르게 늘었지만, 메모리에서 데이터를 가져오는 속도(대역폭)가 따라가지 못하면 연산기가 데이터를 기다리며 놀게 된다. 일반 DRAM 모듈(DDR)은 한 번에 보내는 신호선이 64개로 적어서, 대역폭을 늘리려면 신호선 하나의 속도를 계속 올려야 한다. 게다가 데이터는 기판 위의 긴 배선을 지나야 해서 속도를 올릴수록 신호 품질과 전력 부담이 커진다. HBM은 속도를 올리는 대신 통로의 폭을 넓혀 이 문제를 푼다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>HBM</div>
+<div class="custom-badge-heading"><span class="custom-badge">정의</span>HBM</div>
 
 <p class="th-gist">DRAM을 여러 장 쌓아 TSV로 잇고, 프로세서 바로 옆에 붙인 고대역폭 메모리이다.</p>
 
 <p><strong>HBM</strong>(High Bandwidth Memory)은 DRAM 다이를 수직으로 쌓고 실리콘 관통 비아(TSV)로 서로 연결한 고대역폭 메모리이다. 스택 하나가 1024비트의 입출력을 가지며(HBM4는 2048비트), 프로세서와 같은 실리콘 인터포저 위에 나란히 올라가 짧은 배선으로 연결된다. 다이를 위로 쌓는 3D 구조와 인터포저로 옆의 프로세서에 잇는 2.5D 구조가 함께 쓰인다.</p>
 <p>DDR이 좁은 도로에서 차의 속도를 올려 더 많이 보내는 방식이라면, HBM은 차선을 크게 늘려서 속도는 비슷해도 한꺼번에 많이 보내는 방식이다. 다만 이 비유는 차선을 늘리는 데 드는 배선 수, 신호 품질, 발열 같은 비용까지는 보여 주지 못한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>대역폭은 폭과 속도의 곱</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>대역폭은 폭과 속도의 곱</div>
 
 <p class="th-gist">대역폭은 통로의 폭에 속도를 곱한 값이다. HBM은 폭이 1024비트 이상이어서 속도가 같아도 훨씬 많이 보낸다.</p>
 
@@ -2668,9 +2668,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <figure class="dg" data-dg="hbm-width" data-cap="DDR5와 HBM의 입출력 폭, 핀당 속도, 대역폭"></figure>
 
-<div class="custom-highlight-box">[면접 팁] HBM이 DDR보다 무엇이 좋은지 물으면 '대역폭'과 '전력 효율'을, 무엇이 어려운지 물으면 '적층 수율, 열, 비용'을 한 묶음으로 답하면 균형이 잡힌다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>스택 구조</div>
+<div class="custom-badge-heading"><span class="custom-badge">구조</span>스택 구조</div>
 
 <p class="th-gist">맨 아래에 베이스 다이가 있고, 그 위로 얇은 DRAM 다이가 쌓인다. 인터포저가 옆의 프로세서와 잇는다.</p>
 
@@ -2683,16 +2681,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </ul>
 <figure class="dg" data-dg="hbm-tsv" data-cap="HBM 스택과 프로세서를 인터포저 위에서 연결한 단면"></figure>
 
-<div class="custom-highlight-box">[면접 팁] HBM을 설명할 때 '스택 구조(베이스 다이, 코어 다이, TSV)'와 '패키지 구조(인터포저 위에 프로세서와 나란히)'를 구분해서 말하면 3D와 2.5D가 섞여 있다는 점이 잘 전달된다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 세대</span>세대별 변화</div>
+<div class="custom-badge-heading"><span class="custom-badge">세대</span>세대별 변화</div>
 
 <p class="th-gist">세대마다 속도, 폭, 단수가 늘어 왔다. HBM4는 폭을 두 배인 2048비트로 넓혔다.</p>
 
 <p>HBM3는 1024비트 폭에 핀당 최대 6.4 Gbps로 스택당 약 819 GB/s이다. HBM3E는 같은 폭에서 핀당 속도를 9 Gbps 안팎으로 올려 스택당 약 1.2 TB/s를 낸다. HBM4는 속도보다 폭을 넓히는 쪽을 택해 입출력을 2048비트로 늘렸다. 규격상 핀당 최대 8 Gbps에 스택당 최대 약 2 TB/s이고, 독립 채널은 16개에서 32개(채널마다 의사 채널 2개)로 늘었다. 쌓는 단수는 4, 8, 12, 16단을 규정하고 다이 하나가 24 Gb 또는 32 Gb여서 스택 하나의 최대 용량이 64 GB에 이른다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="JEDEC의 HBM4 규격(JESD270-4)은 2048비트 인터페이스에 핀당 최대 8 Gb/s, 스택당 최대 2 TB/s를 제시한다. 전원은 업체마다 달리 쓸 수 있도록 VDDQ 0.7~0.9 V, VDDC 1.0 또는 1.05 V를 허용하고, 로우 해머 완화를 위한 DRFM 기능이 들어갔다.">HBM4 규격의 값</button></p>
 <p>또 하나 달라진 점은 베이스 다이이다. 예전에는 DRAM과 같은 메모리 공정으로 만들었지만, HBM4부터는 파운드리의 로직 공정으로 만드는 흐름이다. SK하이닉스는 TSMC의 12 nm급 공정을, 삼성전자는 자사 4 nm 공정을 쓴다고 보도된다. 베이스 다이에 프로세서와 맞춘 맞춤 회로를 넣을 수 있어서 HBM이 단순한 메모리를 넘어 시스템의 일부가 되어 간다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>적층 수율, 열, 높이 제한</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>적층 수율, 열, 높이 제한</div>
 
 <p class="th-gist">한 장만 불량이어도 스택 전체를 버린다. 가운데 다이의 열이 잘 빠지지 않고, 쌓을 수 있는 높이도 정해져 있다.</p>
 
@@ -2703,9 +2699,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </ul>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="HBM 패키지 두께는 약 775 μm로 제한된다고 SK하이닉스는 설명한다. HBM3 12단 제품의 코어 다이는 한 장이 약 30 μm 두께로 알려져 있다. 최근 JEDEC은 HBM4의 스택 높이 한도를 늘려 마이크로범프 방식을 더 쓸 수 있게 했다고 보도된다.">높이와 두께의 값</button></p>
 <p>다이를 쌓고 접합하는 방식은 제조사마다 다르다. <strong>TC-NCF</strong>는 열과 압력으로 다이를 한 장씩 접합하면서 접합부 사이에 비전도성 필름(NCF)을 끼워 채우는 방식으로 삼성전자와 마이크론이 쓴다. <strong>MR-MUF</strong>는 다이를 쌓아 한꺼번에 리플로로 접합한 뒤 몰딩 소재로 틈을 채우는 방식으로 SK하이닉스가 쓴다. 각 방식의 열 저항과 휨 대응에 대한 평가는 시점과 제조사에 따라 엇갈려서, 어느 쪽이 항상 낫다고 말하기는 어렵다. 범프 없이 구리끼리 직접 붙이는 하이브리드 본딩은 더 많은 단수를 위해 검토되지만, 비용과 양산 문제로 HBM4E 이후에 도입한다는 보도가 있다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 적층 후 불량이 나면 스택 전체를 버리게 되므로 적층 전에 다이를 검사하는 데 드는 비용이 크다. HBM이 일반 DRAM보다 비싼 이유에는 TSV와 적층 공정, 그리고 이 선별 비용이 모두 들어 있다.</div>
+<aside class="th-note"><b>적층 전 검사</b>적층 후 불량이 나면 스택 전체를 버리게 되므로 적층 전에 다이를 검사하는 데 드는 비용이 크다. HBM이 일반 DRAM보다 비싼 이유에는 TSV와 적층 공정, 그리고 이 선별 비용이 모두 들어 있다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>수율과 방열 개선</div>
+<div class="custom-badge-heading"><span class="custom-badge">개선 방법</span>수율과 방열 개선</div>
 
 <p class="th-gist">쌓기 전에 양품만 고르고, 예비 TSV를 두고, 열이 빠질 길을 만든다.</p>
 
@@ -2714,16 +2710,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>TSV 이중화와 리페어</strong>: 불량 TSV나 셀을 예비 경로로 대체하는 구조를 둬서 수율을 높인다.</li>
 <li><strong>열 경로 확보</strong>: 열전도율이 높은 충진 소재를 쓰고, 열 전달용 더미 범프와 TSV를 배치한다.</li>
 <li><strong>접합 간격 축소</strong>: 하이브리드 본딩으로 다이 사이를 더 좁혀 단수와 열 전달을 함께 개선하려고 한다.</li>
-</ul>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>HBM = DRAM 다이 적층 + TSV + 넓은 입출력(스택당 1024비트, HBM4는 2048비트) + 인터포저 위 근접 배치</li>
-<li>구조: 베이스 다이 위에 코어 DRAM 다이 4~16단, 다이 사이는 마이크로범프와 TSV로 연결</li>
-<li>대역폭 = 입출력 폭 × 핀당 속도 ÷ 8 (HBM3 약 819 GB/s)</li>
-<li>HBM4는 폭을 2048비트로 늘리고 베이스 다이를 파운드리 로직 공정으로 만든다.</li>
-<li>적층 수율은 단마다 곱해지므로 양품 다이 선별(KGD)과 리페어가 필수이다.</li>
-<li>열과 높이 제한이 단수 확대를 막는 주요 과제이고, 해법으로 방열 소재와 하이브리드 본딩이 거론된다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-aa6a5304/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">칩렛과 UCIe</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-2ed0b60b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">팬아웃 웨이퍼 레벨 패키지 (FOWLP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-331f30c3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">하이브리드 본딩</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8529cc0e/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">2.5D 인터포저</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

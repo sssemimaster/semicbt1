@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "에피택시 성장", "description": "기판과 같은 물질을 쌓으면 호모 에피택시(실리콘 위의 실리콘), 다른 물질을 쌓으면 헤테로 에피택시(실리콘 위의 SiGe)라고 한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-28", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-74292fee/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "에피택시 성장"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "에피택시 성장", "description": "기판과 같은 물질을 쌓으면 호모 에피택시(실리콘 위의 실리콘), 다른 물질을 쌓으면 헤테로 에피택시(실리콘 위의 SiGe)라고 한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-74292fee/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "에피택시 성장"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,7 +2648,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 1. 웨이퍼 제조 공정 <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">에피택시 성장</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#에피택시성장</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>에피택시</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 1. 웨이퍼 제조 공정 <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">에피택시 성장</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#에피택시성장</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>에피택시</div>
 
 <p class="th-gist">기판의 결정을 본떠 같은 방향으로 새 결정을 쌓는 성장이다. 쌓은 층도 기판처럼 단결정이 된다.</p>
 
@@ -2656,7 +2656,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>기판과 같은 물질을 쌓으면 <strong>호모 에피택시</strong>(실리콘 위의 실리콘), 다른 물질을 쌓으면 <strong>헤테로 에피택시</strong>(실리콘 위의 SiGe)라고 한다.</p>
 <figure class="dg" data-dg="epitaxy" data-cap="기판을 따라 쌓는 결정 성장, 도핑 분리, SiGe 변형"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">🌱 필요성</span>이온 주입으로 할 수 없는 일</div>
+<div class="custom-badge-heading"><span class="custom-badge">필요성</span>이온 주입으로 할 수 없는 일</div>
 
 <p class="th-gist">진한 층 위에 옅은 층을 두거나, 격자 크기가 다른 결정을 붙여 채널을 당기고 누르는 일은 에피택시로만 할 수 있다.</p>
 
@@ -2666,15 +2666,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>변형</strong>: PMOS의 소스와 드레인을 파내고 SiGe를 채우면 채널이 눌려 정공이 빨라진다.</li>
 <li><strong>새로운 구조</strong>: GAA의 채널은 실리콘과 SiGe를 번갈아 쌓은 뒤 SiGe만 녹여 내어 만든다.</li>
 </ul>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>원자가 자리를 찾는 조건</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>원자가 자리를 찾는 조건</div>
 
 <p class="th-gist">표면에 내려앉은 원자가 움직일 시간과 열이 있어야 한다. 표면이 더럽거나 너무 빨리 쌓이면 결정이 흐트러진다.</p>
 
 <p>표면에 닿은 원자는 바로 멈추지 않고 돌아다니다가 결정의 계단 끝처럼 안정한 자리에 붙는다. 온도가 낮으면 멀리 가지 못하고, 원자가 너무 빨리 쏟아지면 자리를 찾기 전에 다음 원자가 덮는다. 둘 다 결함을 만들고, 심하면 다결정이 된다.</p>
 <p>표면에 산화막이나 탄소가 조금이라도 남으면 그 위의 원자는 기판의 배열을 볼 수 없다. 그래서 성장 전 세정이 에피택시의 품질을 좌우한다.</p>
-<div class="custom-highlight-box">[면접 팁] 에피택시와 CVD의 차이를 묻는다면 "에피택시는 방법이 아니라 결정이 이어지는 성장을 뜻하고, 실제로는 CVD로 많이 한다"고 답한다. 둘은 대립하는 말이 아니다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 공정</span>표면을 비우고 기체를 흘리는 순서</div>
+<div class="custom-badge-heading"><span class="custom-badge">공정</span>표면을 비우고 기체를 흘리는 순서</div>
 
 <p class="th-gist">자연 산화막을 없애고, 수소 속에서 가열하고, 실리콘 기체를 흘려 쌓는다.</p>
 
@@ -2686,18 +2684,18 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </ol>
 <p>온도와 기체에 따라 쌓이는 방식이 달라진다. 온도가 높으면 기체가 도착하는 속도가 성장 속도를 정하고, 낮으면 표면의 반응 속도가 정한다. 두껍게 쌓는 웨이퍼 제조에서는 앞의 조건을, 얇고 정밀한 소자 공정에서는 뒤의 조건을 쓴다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="웨이퍼 제조용 실리콘 에피택시는 트리클로로실란 등을 써서 1,100℃ 안팎에서 한다. 소자 안에 넣는 SiGe는 보통 500~750℃ 정도의 낮은 온도에서 한다.">온도</button></p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 공정</span>실리콘 위에만 쌓는 방법</div>
+<div class="custom-badge-heading"><span class="custom-badge">공정</span>실리콘 위에만 쌓는 방법</div>
 
 <p class="th-gist">염소가 든 기체를 섞으면 산화막 위에 생긴 작은 결정은 깎이고 실리콘 위의 결정은 자란다.</p>
 
 <p>소스와 드레인에만 SiGe를 쌓으려면 산화막과 질화막 위에는 자라지 않아야 한다. 산화막 위에서는 결정의 씨앗이 생기기까지 시간이 걸리고, 처음 생긴 씨앗은 불안정하다. 염화수소를 함께 흘리면 이 약한 씨앗을 깎아 내고 실리콘 위에서 자라는 결정은 남는다. 염소가 많으면 선택성은 좋아지지만 성장이 느려진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚖️ 한계</span>격자가 다를 때의 임계 두께</div>
+<div class="custom-badge-heading"><span class="custom-badge">한계</span>격자가 다를 때의 임계 두께</div>
 
 <p class="th-gist">격자가 다른 결정을 얇게 쌓으면 눌린 채로 이어진다. 임계 두께를 넘으면 결함을 만들며 힘이 풀린다.</p>
 
 <p>저마늄의 격자는 실리콘보다 약 4.2% 크다. SiGe를 실리콘 위에 얇게 쌓으면 실리콘의 간격에 맞춰 옆으로 눌린 채 자란다. 이 눌린 힘이 PMOS의 채널을 누른다. 그런데 두꺼워지면 쌓인 힘이 커져 결정이 어긋나는 <strong>전위</strong>를 만들면서 풀려 버린다. 변형도 사라지고 누설이 생긴다.</p>
 <p>저마늄이 많을수록 변형은 커지지만 임계 두께는 얇아진다. 그래서 저마늄의 농도와 두께를 함께 정한다. 뒤이은 공정의 온도가 높아도 변형이 풀릴 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>품질을 확인하는 방법</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>품질을 확인하는 방법</div>
 
 <p class="th-gist">두께와 농도는 엑스선 회절과 광학 측정으로, 결함은 표면 검사와 전자 현미경으로 본다.</p>
 
@@ -2707,17 +2705,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>결함</strong>: 적층 결함, 전위, 표면의 뿌연 자국을 검사 장비와 전자 현미경으로 확인한다.</li>
 <li><strong>로딩 효과</strong>: 실리콘이 드러난 면적이 패턴마다 달라 두께와 농도가 달라진다.</li>
 </ul>
-<div class="custom-highlight-box">[실무 코멘트] 에피 표면이 뿌옇게 보이거나 결함이 갑자기 늘면 레시피보다 먼저 세정에서 장비에 넣기까지 걸린 시간과 장비 안의 수분, 산소를 확인한다. 자연 산화막이 다시 자란 것이 흔한 원인이다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>에피택시는 기판의 결정 방향을 이어받아 단결정을 쌓는 성장이다.</li>
-<li>같은 물질이면 호모, 다른 물질이면 헤테로 에피택시이다.</li>
-<li>성장 전에 불산 세정과 수소 베이크로 자연 산화막을 없앤다.</li>
-<li>염소가 든 기체로 산화막 위의 씨앗을 깎아 실리콘 위에만 쌓는다.</li>
-<li>SiGe는 임계 두께를 넘으면 전위가 생기며 변형이 풀린다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-dee783f5/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 세정 (RCA 세정)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-3f354574/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">초크랄스키 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-dd4a160d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 연마(CMP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-6aca4a19/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">실리콘 잉곳</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li></ul></nav></div>
+<aside class="th-note"><b>표면 결함의 점검 순서</b>에피 표면이 뿌옇게 보이거나 결함이 갑자기 늘면 레시피보다 먼저 세정에서 장비에 넣기까지 걸린 시간과 장비 안의 수분, 산소를 확인한다. 자연 산화막이 다시 자란 것이 흔한 원인이다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-dee783f5/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 세정 (RCA 세정)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-3f354574/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">초크랄스키 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-dd4a160d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 연마(CMP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-6aca4a19/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">실리콘 잉곳</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

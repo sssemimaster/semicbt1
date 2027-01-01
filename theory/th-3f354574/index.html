@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "초크랄스키 공정", "description": "반도체 칩의 성능과 신뢰성은 웨이퍼의 품질에 크게 좌우된다. 웨이퍼가 고품질의 단결정 실리콘으로 만들어져야 하는 이유다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-3f354574/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "초크랄스키 공정"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "초크랄스키 공정", "description": "반도체 칩의 성능과 신뢰성은 웨이퍼의 품질에 크게 좌우된다. 웨이퍼가 고품질의 단결정 실리콘으로 만들어져야 하는 이유다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-3f354574/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "초크랄스키 공정"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,31 +2648,31 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 1. 웨이퍼 제조 공정 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">초크랄스키 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#초크랄스키공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>실리콘 결정의 품질과 초크랄스키 공정</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 1. 웨이퍼 제조 공정 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">초크랄스키 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#초크랄스키공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>실리콘 결정의 품질과 초크랄스키 공정</div>
 
 <p class="th-gist">웨이퍼에 결함이나 불순물이 많으면 소자 특성이 불안정해진다. 초크랄스키 공정은 고품질 단결정 잉곳을 만드는 대표 방법이다.</p>
 
 <p>반도체 칩의 성능과 신뢰성은 웨이퍼의 품질에 크게 좌우된다. 웨이퍼가 고품질의 단결정 실리콘으로 만들어져야 하는 이유다. 만약 웨이퍼에 결함이 많거나 불순물이 포함되어 있다면, 반도체 소자의 전기적 특성이 불안정해질 수 있다. 이로 인해 소자의 수명과 성능이 저하될 수 있으며, 심각한 경우 제품 자체가 정상적으로 작동하지 않을 위험도 있다.</p>
 <p>초크랄스키 공정은 이러한 고품질 단결정 실리콘 웨이퍼를 제조하는 데 필수적인 방법이다. 이 공정은 용융된 실리콘에서 단결정을 성장시키는 방식으로, 실리콘 잉곳이라고 불리는 긴 실리콘 덩어리를 만들어 낸다. 이 잉곳은 이후 웨이퍼로 절단되어 반도체 제조에 사용된다. 초크랄스키 공정의 핵심은 용융된 실리콘에서 결정을 뽑아내는 과정을 통해 불순물을 최소화하고, 높은 결정성을 유지하는 데 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>초크랄스키 공정의 기본 원리</div>
+<div class="custom-badge-heading"><span class="custom-badge">정의</span>초크랄스키 공정의 기본 원리</div>
 
 <p class="th-gist">녹인 실리콘에 씨앗 결정을 담그고, 돌리면서 천천히 끌어올려 단결정을 키운다.</p>
 
 <p>초크랄스키 공정은 용융된 실리콘에 작은 단결정 씨앗(시드)을 넣고 천천히 회전시키며 위로 당겨 올리는 방식으로 진행된다. 이 과정에서 실리콘 용융물의 온도, 회전 속도, 당기는 속도 등을 정밀하게 제어하여 단결정이 성장한다. 시드는 실리콘 용융물의 표면에 닿아 점차 냉각되면서 결정을 형성하게 된다. 이때 형성되는 결정 구조는 시드의 결정 구조를 따른다. 초크랄스키 공정의 장점은 높은 순도의 단결정을 대량으로 생산할 수 있다는 점이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>결정 성장 과정의 직관적 이해</div>
+<div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>결정 성장 과정의 직관적 이해</div>
 
 <p class="th-gist">녹은 실리콘 원자가 시드의 배열을 따라 굳는다. 결정은 넥, 크라운, 바디 순서로 만들어진다.</p>
 
 <p>시드가 용융 실리콘의 표면에 닿으면, 용융액이 식으면서 실리콘 원자가 시드의 배열에 맞춰 붙는다. 처음에는 결정을 빨리 끌어올려 가늘고 긴 넥(neck)을 만든다. 시드가 뜨거운 용융액에 닿을 때 생긴 전위를 이 가는 부분에서 없애기 위해서이다. 전위가 사라지면 끌어올리는 속도와 온도를 낮춰 지름을 넓히는데, 이 부분이 크라운(crown)이다. 목표 지름에 이르면 지름을 일정하게 유지하며 바디(body)를 키우고, 끝에서는 지름을 서서히 줄여 용융액에서 떼어 낸다. 웨이퍼로 쓰는 부분은 바디이다.</p>
 <figure class="dg" data-dg="czochralski" data-cap="초크랄스키 공정의 결정 성장 단계"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 동작 원리</span>끌어올리기와 돌리기의 역할</div>
+<div class="custom-badge-heading"><span class="custom-badge">동작 원리</span>끌어올리기와 돌리기의 역할</div>
 
 <p class="th-gist">끌어올리는 속도와 온도가 지름을 정하고, 회전은 온도와 불순물의 분포를 고르게 한다.</p>
 
 <p>원료인 폴리실리콘을 석영 도가니에 넣고 녹인 뒤, 녹는점(약 1414 ℃) 바로 위의 온도를 유지한다. 여기에 시드를 대고 돌리면서 천천히 끌어올리면 용융액이 따라 올라와 굳는다.</p>
 <p>결정과 도가니는 보통 서로 반대 방향으로 돌린다. 회전은 용융액을 섞어 온도와 도펀트, 산소의 분포를 고르게 하고 결정이 둥글게 자라도록 돕는다. 지름을 직접 정하는 것은 끌어올리는 속도와 용융액의 온도이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수 영향</span>속도와 온도가 바꾸는 지름과 결함</div>
+<div class="custom-badge-heading"><span class="custom-badge">변수 영향</span>속도와 온도가 바꾸는 지름과 결함</div>
 
 <p class="th-gist">빨리 끌어올리거나 온도를 높이면 결정이 가늘어지고, 늦추거나 낮추면 굵어진다. 속도와 온도 구배의 비는 결함의 종류를 정한다.</p>
 
@@ -2699,7 +2699,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tr>
 </tbody>
 </table></div>
-<div class="custom-badge-heading"><span class="custom-badge">⚖️ 한계</span>성장 속도와 산소 농도</div>
+<div class="custom-badge-heading"><span class="custom-badge">한계</span>성장 속도와 산소 농도</div>
 
 <p class="th-gist">굳을 때 나오는 열을 결정이 빼내는 만큼만 빨리 키울 수 있다. 도가니에서 녹아 나온 산소는 대부분 기체로 날아가고 일부가 결정에 들어간다.</p>
 
@@ -2707,32 +2707,20 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">계면의 열 균형 $\rho L v=k_s\frac{dT_s}{dx}-k_l\frac{dT_l}{dx}$&lt;br&gt;$v$ 성장 속도, $\rho$ 고체 밀도, $L$ 잠열, $k_s$·$k_l$ 고체와 액체의 열전도도&lt;br&gt;용융액 쪽 구배가 0에 가까울 때 속도가 최대&lt;br&gt;$v_{max}=\frac{k_s}{\rho L}\frac{dT_s}{dx}$</div></details>
 
 <p>산소는 석영 도가니에서 온다. 용융 실리콘이 도가니 벽을 조금씩 녹이면 일산화규소(SiO)가 생기고, 대부분은 용융액 표면에서 기체로 날아간다. 성장로 안을 대기압보다 낮게 유지하며 아르곤을 흘리는 것은 이 기체를 실어 내보내 오염을 막기 위해서이다. 날아가지 않은 산소가 결정에 들어간다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 실제 잉곳 성장에서는 지름이 일정하게 유지되도록 인상 속도와 히터 온도를 실시간으로 보정한다. 산소 농도는 도가니의 회전과 온도, 아르곤의 유량과 압력으로 조절한다.</div>
+<aside class="th-note"><b>지름과 산소 농도의 제어</b>실제 잉곳 성장에서는 지름이 일정하게 유지되도록 인상 속도와 히터 온도를 실시간으로 보정한다. 산소 농도는 도가니의 회전과 온도, 아르곤의 유량과 압력으로 조절한다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>산소와 슬립</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>산소와 슬립</div>
 
 <p class="th-gist">산소는 적당하면 웨이퍼를 튼튼하게 하고, 지나치면 결함이 된다. 온도 차이가 크면 결정면이 미끄러지는 슬립이 생긴다.</p>
 
 <p>산소는 없애기만 하면 되는 불순물이 아니다. 격자 틈새에 들어간 산소는 전위의 움직임을 붙잡아 웨이퍼의 강도를 높인다. 열처리 중에 뭉친 산소 석출물은 웨이퍼 안쪽에서 금속 불순물을 붙잡아 두는 역할(게터링)도 한다. 그러나 석출물이 소자가 놓이는 표면 가까이에 생기면 불량의 원인이 되고, 지나치게 많으면 웨이퍼가 약해진다. 그래서 산소는 용도에 맞는 농도로 맞춘다. 탄소와 금속은 적을수록 좋다.</p>
 <p><strong>슬립</strong>은 결정면이 서로 미끄러지면서 전위가 줄지어 생기는 결함이다. 결정의 안쪽과 바깥쪽 온도 차이가 커서 생긴 열응력이 결정이 견디는 힘을 넘을 때 생긴다. 웨이퍼의 강도를 떨어뜨리고 누설 불량으로 이어진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선 방법</span>자기장과 정밀 제어</div>
+<div class="custom-badge-heading"><span class="custom-badge">개선 방법</span>자기장과 정밀 제어</div>
 
 <p class="th-gist">자기장을 걸어 용융액의 흐름을 잔잔하게 하면 산소와 온도를 고르게 조절할 수 있다.</p>
 
 <p>지름이 큰 잉곳일수록 도가니에 담긴 용융액이 많아 흐름이 불안정해진다. 용융 실리콘은 전기가 통하므로 자기장을 걸면 흐름이 억제된다. 이 방식이 <strong>MCZ</strong>이다. 흐름이 잔잔해지면 도가니에서 녹아 나온 산소가 결정까지 덜 옮겨지고, 계면의 온도도 덜 흔들린다.</p>
-<p>이 밖에 결정 둘레에 열 차폐판을 두어 온도 구배를 고르게 만들고, 지름과 온도를 자동으로 재며 끌어올리는 속도를 보정한다.</p>
-<div class="custom-highlight-box">[면접 팁] 초크랄스키 공정은 '시드를 돌리며 당겨 올린다'에서 멈추지 말고 넥, 크라운, 바디 순서와 온도·인상 속도가 직경과 결함을 좌우한다는 점까지 이어서 답한다. MCZ가 산소를 줄이는 이유를 용융물의 대류를 자기장으로 억제하기 때문이라고 설명하면 깊이가 드러난다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>성장 순서는 시드 접촉, 넥, 크라운, 바디이다. 넥은 전위를 없애려고 가늘게 만든다.</li>
-<li>빨리 끌어올리거나 온도를 높이면 지름이 가늘어지고, 반대로 하면 굵어진다.</li>
-<li>V/G가 임계값보다 크면 공공, 작으면 틈새 실리콘 결함이 많아진다.</li>
-<li>성장 속도의 한계는 굳을 때 나오는 잠열을 결정이 얼마나 빨리 빼내느냐로 정해진다.</li>
-<li>산소는 석영 도가니에서 온다. 적당하면 강도와 게터링에 도움이 되고, 지나치면 결함이 된다.</li>
-<li>MCZ는 자기장으로 용융액의 대류를 억제해 산소를 조절한다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-dee783f5/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 세정 (RCA 세정)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-dd4a160d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 연마(CMP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-6aca4a19/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">실리콘 잉곳</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-74292fee/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">에피택시 성장</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li></ul></nav></div>
+<p>이 밖에 결정 둘레에 열 차폐판을 두어 온도 구배를 고르게 만들고, 지름과 온도를 자동으로 재며 끌어올리는 속도를 보정한다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-dee783f5/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 세정 (RCA 세정)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-dd4a160d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 연마(CMP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-6aca4a19/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">실리콘 잉곳</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-74292fee/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">에피택시 성장</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

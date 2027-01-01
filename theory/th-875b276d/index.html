@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "구리 다마신 공정", "description": "알루미늄 배선은 금속막을 먼저 입히고, 포토와 건식 식각으로 필요한 부분만 남긴 뒤, 배선 사이를 절연막으로 채워서 만들었다. 금속을 깎아 패턴을 만드는 방식이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-875b276d/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "구리 다마신 공정"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "구리 다마신 공정", "description": "알루미늄 배선은 금속막을 먼저 입히고, 포토와 건식 식각으로 필요한 부분만 남긴 뒤, 배선 사이를 절연막으로 채워서 만들었다. 금속을 깎아 패턴을 만드는 방식이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-875b276d/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "구리 다마신 공정"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,7 +2648,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">구리 다마신 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#구리다마신공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">🌱 배경</span>알루미늄에서 구리로</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">구리 다마신 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#구리다마신공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">배경</span>알루미늄에서 구리로</div>
 
 <p class="th-gist">구리는 저항이 낮지만 식각이 어렵고 절연막과 실리콘 속으로 잘 퍼진다. 그래서 알루미늄과 다른 방식이 필요하다.</p>
 
@@ -2656,14 +2656,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="벌크 상태의 비저항은 구리가 약 1.68 μΩ·cm, 알루미늄이 약 2.65 μΩ·cm이다. 얇은 배선에서는 두 값 모두 더 커진다.">비저항 비교</button></p>
 <p>문제는 구리를 같은 방식으로 깎기가 어렵다는 점이다. 알루미늄은 염소 계열 가스와 반응해 휘발성이 좋은 염화물이 되어 날아가지만, 구리의 염화물은 낮은 온도에서 잘 휘발하지 않고 표면에 남아 식각이 더 진행되지 않는다. 높은 온도에서 식각하는 방법이 연구되었지만 양산에 쓸 만한 구리 식각 공정은 없다고 정리된다.</p>
 <p>두 번째 문제는 구리 원자가 산화막과 실리콘 속으로 잘 퍼진다는 점이다. 실리콘 속에 들어간 구리는 깊은 준위의 트랩을 만들어 트랜지스터 특성을 망가뜨린다. 그래서 구리 배선은 확산을 막는 배리어와 캡핑막으로 사방을 감싸야 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>다마신 공정</div>
+<div class="custom-badge-heading"><span class="custom-badge">정의</span>다마신 공정</div>
 
 <p class="th-gist">절연막에 홈을 먼저 파고 구리를 채운 뒤, 넘친 구리를 갈아 내 홈 안에만 남기는 방식이다.</p>
 
 <p><strong>다마신</strong>(Damascene) 공정은 순서를 뒤집어 이 문제를 피한다. 절연막에 배선이 놓일 홈을 먼저 파고, 그 홈에 구리를 채운 뒤, 넘친 구리를 연마로 깎아 홈 안에만 남긴다. 구리를 식각하지 않고 절연막을 식각하므로 구리의 식각 문제가 사라진다. 이름은 금속 표면을 파내고 다른 금속을 박아 넣는 상감 기법에서 따왔다.</p>
 <figure class="dg" data-dg="damascene" data-cap="구리 다마신 공정의 단계별 단면"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 단계</span>단일 다마신의 여섯 단계</div>
+<div class="custom-badge-heading"><span class="custom-badge">단계</span>단일 다마신의 여섯 단계</div>
 
 <p class="th-gist">절연막 증착, 홈 식각, 배리어·시드, 도금, CMP, 캡핑막 순서로 진행된다.</p>
 
@@ -2675,7 +2675,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>CMP</strong>: 넘친 구리와 윗면의 배리어를 연마로 걷어 홈 안에만 남기고 표면을 평탄하게 만든다. 이 과정에서 배선들이 서로 분리된다.</li>
 <li><strong>캡핑막 증착</strong>: 구리 윗면을 덮는 절연막(SiN, SiCN 등)을 입혀 구리가 위로 퍼지는 것을 막는다. 이 막은 다음 층의 비아를 식각할 때 정지층 역할도 한다.</li>
 </ol>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 충진</span>구리 도금과 슈퍼필링</div>
+<div class="custom-badge-heading"><span class="custom-badge">충진</span>구리 도금과 슈퍼필링</div>
 
 <p class="th-gist">첨가제가 구리를 바닥부터 차오르게 해서 빈 공간 없이 홈을 채운다.</p>
 
@@ -2687,7 +2687,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="가속제는 SPS(비스(3-설포프로필) 이황화물), 억제제는 PEG(폴리에틸렌 글리콜)와 염소 이온의 조합이 가장 많이 연구되었다.">대표 첨가제</button></p>
 <p>이 밖에 두 가지 조건이 충진에 영향을 준다. 시드층이 입구에서 두껍게 쌓여 입구를 좁히면(오버행) 도금액이 안쪽까지 들어가지 못한다. 배리어가 두꺼우면 홈 안에서 구리가 차지하는 단면이 줄어 저항이 커진다. 그래서 두 층은 끊김 없이 얇게 입혀야 한다.</p>
 <p>도금 직후의 구리는 결정립이 작고 불순물이 섞여 있다. 그런데 도금액 첨가제가 막 속에 들어 있으면 상온에서도 결정립이 시간이 지나며 자라고 저항이 내려간다. 이를 <strong>자기 어닐링</strong>이라고 한다. 이어서 열처리를 하면 결정립이 더 커진다. 결정립이 큰 구리는 저항이 낮고 신뢰성도 좋다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🗂️ 분류</span>단일 다마신과 이중 다마신</div>
+<div class="custom-badge-heading"><span class="custom-badge">분류</span>단일 다마신과 이중 다마신</div>
 
 <p class="th-gist">비아와 배선을 따로 채우면 단일, 한 번에 채우면 이중 다마신이다. 공정 수가 적은 이중 다마신이 주로 쓰인다.</p>
 
@@ -2697,9 +2697,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>대신 두 가지 홈을 정렬해서 식각하는 일이 어렵다. 어느 홈을 먼저 파느냐에 따라 방식이 나뉜다. 비아를 먼저 파는 방식, 배선 홈을 먼저 파는 방식, 비아에 임시 충전재를 넣고 배선 홈을 파는 방식이 있다. 배선 홈은 금속 하드마스크로 형태를 잡는 방식을 많이 쓰며, 비아가 아래 배선과 어긋나지 않도록 스스로 정렬되게 식각하는 기법도 쓰인다.</p>
 <details class="th-toggle"><summary>방식별 이름</summary><div class="th-tg-body">비아 먼저(via-first), 트렌치 먼저(trench-first), 매립 비아(buried via), 금속 하드마스크를 쓰는 트렌치 먼저(TFMHM), 자기 정렬 비아(self-aligned via)가 대표적이다. 결과로 만들어지는 구조는 거의 같다.</div></details>
 
-<div class="custom-highlight-box">[흔한 오해] 다마신은 구리에만 쓰는 공정이 아니다. 홈을 먼저 파고 금속을 채운 뒤 CMP로 분리하는 방식 자체를 가리키는 말이라서 텅스텐 배선도 같은 방식으로 만든다. 구리가 이 방식을 쓸 수밖에 없는 이유는 식각이 안 되기 때문이다.</div>
+<aside class="th-note"><b>다마신의 범위</b>다마신은 구리에만 쓰는 공정이 아니다. 홈을 먼저 파고 금속을 채운 뒤 CMP로 분리하는 방식 자체를 가리키는 말이라서 텅스텐 배선도 같은 방식으로 만든다. 구리가 이 방식을 쓸 수밖에 없는 이유는 식각이 안 되기 때문이다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>CMP 결함과 신뢰성</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>CMP 결함과 신뢰성</div>
 
 <p class="th-gist">넓은 배선이 움푹 패이는 디싱, 촘촘한 구역이 얇아지는 침식, 홈 속의 보이드가 대표적인 불량이다.</p>
 
@@ -2710,9 +2710,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><strong>보이드와 심</strong>: 도금 중 입구가 먼저 닫히면 홈 안에 빈 공간이나 이음매(심)가 남는다. 이런 곳은 저항이 크고 전류가 흐를 때 원자 이동 불량이 먼저 생긴다.</p>
 <p><strong>계면을 따른 원자 이동</strong>: 구리 윗면과 캡핑막 사이의 계면이 원자 이동의 가장 빠른 길이다. 캡핑막의 종류와 계면 상태가 배선의 수명을 좌우한다. 자세한 내용은 전자 이동 글에서 다룬다.</p>
 <p><strong>저항 상승</strong>: 선폭이 수십 nm 이하로 줄면 구리의 비저항이 벌크 값보다 커지고 배리어가 단면에서 차지하는 비율도 커진다. 이 문제는 RC 지연 글에서 다룬다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 배선이 가늘어지면 구리 자체보다 배리어를 얼마나 얇게 입힐 수 있는지가 저항을 좌우한다. 그래서 배리어 증착에 단차 피복성이 좋은 ALD를 쓰고, 좁은 배선에서는 구리 대신 코발트나 루테늄 같은 금속을 쓰는 방식이 연구·적용되고 있다.</div>
+<aside class="th-note"><b>배리어와 배선 저항</b>배선이 가늘어지면 구리 자체보다 배리어를 얼마나 얇게 입힐 수 있는지가 저항을 좌우한다. 그래서 배리어 증착에 단차 피복성이 좋은 ALD를 쓰고, 좁은 배선에서는 구리 대신 코발트나 루테늄 같은 금속을 쓰는 방식이 연구·적용되고 있다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선</span>불량을 줄이는 방향</div>
+<div class="custom-badge-heading"><span class="custom-badge">개선</span>불량을 줄이는 방향</div>
 
 <p class="th-gist">더미 패턴으로 배선 밀도를 맞추고, 첨가제와 시드층을 관리하고, 계면을 개선해 불량을 줄인다.</p>
 
@@ -2721,18 +2721,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>보이드 방지</strong>: 첨가제 조성과 시드층 균일성을 관리하고, 입구가 막히지 않는 홈 모양이 되도록 식각 조건을 잡는다.</li>
 <li><strong>수명 향상</strong>: 캡핑막과 구리 계면을 개선하고, 구리 윗면에 얇은 금속 캡을 입히거나 구리에 소량의 다른 원소를 넣는다.</li>
 <li><strong>더 좁은 배선</strong>: 얇은 배리어와 코발트 또는 루테늄 같은 대체 금속을 쓴다.</li>
-</ul>
-<div class="custom-highlight-box">[면접 팁] 알루미늄에서 구리로 바뀐 이유를 '저항이 낮아서' 한 줄로 끝내지 말고, 구리를 식각하기 어려워서 공정 순서 자체가 다마신으로 바뀌었다는 점까지 이어서 설명한다. 그다음 CMP로 배선이 분리되는 점과 이중 다마신의 장점을 말하면 흐름이 완성된다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>구리는 휘발성 식각 생성물이 없어서 절연막에 홈을 먼저 파고 구리를 채우는 다마신을 쓴다.</li>
-<li>순서: 절연막 증착 → 홈 식각 → 배리어·시드 → 전기도금 → CMP → 캡핑막</li>
-<li>억제제는 입구, 가속제는 바닥에서 작용해 구리가 바닥부터 차오르게 한다(슈퍼필링).</li>
-<li>이중 다마신은 비아와 배선을 한 번에 채워 단계와 비용을 줄이고 둘 사이 경계가 없다.</li>
-<li>배리어는 구리 확산을 막고, 두꺼우면 구리 단면이 줄어 저항이 커진다.</li>
-<li>대표 불량: 보이드·심, CMP 디싱·침식, 계면을 따른 전자 이동.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-5ecb8601/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Low-k 절연막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-e60ec1a1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">금속 실리사이드와 콘택</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-40827e9b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">전자 이동(Electromigration)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-262a617f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">배리어 메탈</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

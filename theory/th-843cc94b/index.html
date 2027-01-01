@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "차세대 반도체 기술 한눈에 보기", "description": "반도체는 오랫동안 소자를 작게 만들어 성능을 올려 왔다. 지금은 그 방식만으로는 부족하다. 첫째, 더 줄이기가 어렵고 비싸다(미세화 한계). 둘째, 칩이 쓰는 전력과 열이 한계에 가까워졌다(전력 벽).", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-843cc94b/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "차세대 반도체 기술 한눈에 보기"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "차세대 반도체 기술 한눈에 보기", "description": "반도체는 오랫동안 소자를 작게 만들어 성능을 올려 왔다. 지금은 그 방식만으로는 부족하다. 첫째, 더 줄이기가 어렵고 비싸다(미세화 한계). 둘째, 칩이 쓰는 전력과 열이 한계에 가까워졌다(전력 벽).", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-843cc94b/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "차세대 반도체 기술 한눈에 보기"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,22 +2648,22 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 입문 · 한눈에 보기 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">차세대 반도체 기술 한눈에 보기</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#차세대반도체기술한눈에보기</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>차세대 기술의 출발점, 세 개의 벽</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 입문 · 한눈에 보기 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">차세대 반도체 기술 한눈에 보기</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#차세대반도체기술한눈에보기</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>차세대 기술의 출발점, 세 개의 벽</div>
 
 <p class="th-gist">소자를 줄이는 것만으로는 미세화, 전력, 메모리 속도의 한계를 넘기 어렵다. 그래서 구조와 연결 방식까지 함께 바뀌고 있다.</p>
 
 <p>반도체는 오랫동안 소자를 작게 만들어 성능을 올려 왔다. 지금은 그 방식만으로는 부족하다. 첫째, 더 줄이기가 어렵고 비싸다(미세화 한계). 둘째, 칩이 쓰는 전력과 열이 한계에 가까워졌다(전력 벽). 셋째, 연산은 빨라졌는데 메모리에서 데이터를 가져오는 속도가 따라가지 못한다(메모리 벽). AI 연산이 늘면서 이 벽들이 더 뚜렷해졌다.</p>
 <p>그래서 차세대 기술은 한 가지가 아니라 소자 구조, 노광과 배선, 메모리, 패키징을 함께 바꾸는 흐름이다. 이 글은 각 갈래의 현재 위치와 다음 단계를 큰 틀에서 정리한다. 내용은 2026년 기준이고, 일정은 업체의 계획이라 바뀔 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>네 갈래와 현재 위치</div>
+<div class="custom-badge-heading"><span class="custom-badge">구조</span>네 갈래와 현재 위치</div>
 
 <p class="th-gist">기술마다 이미 양산하는 것, 도입 중인 것, 연구 단계인 것이 섞여 있다.</p>
 
 <figure class="dg" data-dg="nextgen-map" data-cap="벽 세 개와 네 갈래의 해결책, 그리고 기술별 단계"></figure>
 
 <p>기술마다 단계가 다르다. 양산은 이미 제품에 쓰인다는 뜻이고, 도입 중은 일부 업체가 쓰기 시작했거나 양산을 목표로 한다는 뜻이며, 연구는 시제품이나 논문 단계라는 뜻이다.</p>
-<div class="custom-highlight-box">[흔한 오해] 3nm나 2nm 같은 이름은 실제 트랜지스터 길이가 아니라 세대를 부르는 이름이다.</div>
+<aside class="th-note"><b>세대 이름의 의미</b>3nm나 2nm 같은 이름은 실제 트랜지스터 길이가 아니라 세대를 부르는 이름이다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 1갈래</span>트랜지스터: 게이트가 감싸는 면의 확대</div>
+<div class="custom-badge-heading"><span class="custom-badge">1갈래</span>트랜지스터: 게이트가 감싸는 면의 확대</div>
 
 <p class="th-gist">게이트가 채널을 감싸는 면이 하나에서 셋, 넷으로 늘어 왔다. 다음 후보는 트랜지스터를 위아래로 쌓는 CFET이다.</p>
 
@@ -2671,9 +2671,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>다음 후보는 CFET이다. n형과 p형 트랜지스터를 나란히 놓는 대신 위아래로 쌓아 면적을 줄인다. 아직 연구 단계이고, 2030년대 도입이 전망된다.</p>
 <figure class="dg" data-dg="transistor-roadmap" data-cap="평면에서 CFET까지, 게이트가 채널을 감싸는 방식의 변화"></figure>
 
-<div class="custom-highlight-box">[면접 팁] "왜 GAA인가"는 게이트가 채널을 더 많이 감싸 제어력이 커지고 누설이 줄어든다는 한 문장으로 먼저 답한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 2갈래</span>노광: 더 가는 선을 한 번에 새기기</div>
+<div class="custom-badge-heading"><span class="custom-badge">2갈래</span>노광: 더 가는 선폭의 단일 노광</div>
 
 <p class="th-gist">파장을 줄이고 렌즈의 NA를 키워 더 가는 선을 한 번에 새긴다. 지금은 High-NA EUV가 도입되는 중이다.</p>
 
@@ -2681,9 +2679,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>선폭이 가늘수록 한 번에 새기는 패턴이 늘어 멀티 패터닝 횟수와 공정 수가 줄어든다.</p>
 <figure class="dg" data-dg="litho-roadmap" data-cap="파장과 NA에 따라 달라지는 최소 선폭"></figure>
 
-<div class="custom-highlight-box">[실무 코멘트] High-NA 장비는 가격이 매우 높아서, 도입 시점은 회사마다 다르다.</div>
+<aside class="th-note"><b>High-NA 장비의 도입</b>High-NA 장비는 가격이 매우 높아서, 도입 시점은 회사마다 다르다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 3갈래</span>배선: 웨이퍼 뒷면으로 옮긴 전원</div>
+<div class="custom-badge-heading"><span class="custom-badge">3갈래</span>배선: 웨이퍼 뒷면으로 옮긴 전원</div>
 
 <p class="th-gist">전원선을 웨이퍼 뒷면으로 옮겨, 신호선과 자리를 다투는 문제와 전압이 떨어지는 문제를 줄인다.</p>
 
@@ -2691,7 +2689,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>인텔은 18A에서 PowerVia로 먼저 도입했고, TSMC는 A16의 Super Power Rail로 2026년 하반기 양산을 목표로 한다.</p>
 <figure class="dg" data-dg="power-delivery" data-cap="전원선의 위치에 따른 배선 구조 비교"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 4갈래</span>메모리: 가까이 붙이기, 쌓기, 새로 만들기</div>
+<div class="custom-badge-heading"><span class="custom-badge">4갈래</span>메모리: 가까이 붙이기, 쌓기, 새로 만들기</div>
 
 <p class="th-gist">메모리는 프로세서 옆에 붙이거나(HBM), 셀을 위로 쌓거나(3D), 새로운 저장 방식을 찾는 방향으로 발전한다.</p>
 
@@ -2704,16 +2702,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <figure class="dg" data-dg="memory-future" data-cap="쌓거나 새로 만드는 메모리의 다음 단계"></figure>
 
-<div class="custom-highlight-box">[면접 팁] 메모리 벽은 연산 속도에 비해 데이터 공급이 느린 문제이고, HBM으로 프로세서 가까이에 대역폭을 키워 푼다고 답한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 5갈래</span>패키징: 칩을 쪼개 잇고 쌓기</div>
+<div class="custom-badge-heading"><span class="custom-badge">5갈래</span>패키징: 칩을 쪼개 잇고 쌓기</div>
 
 <p class="th-gist">큰 칩 하나 대신 작은 칩을 여러 개 만들어 나란히 잇거나 위로 쌓는다.</p>
 
 <p>칩이 커질수록 불량이 한 곳만 생겨도 전체를 버려야 해서 비용이 오른다. 그래서 기능별로 작은 칩(칩렛)을 따로 만들어 인터포저 위에 나란히 붙이는 2.5D 패키징이 쓰인다. 더 나아가 칩을 위로 쌓고 구리 패드로 직접 접합하는 하이브리드 본딩이 도입되기 시작했다. 칩렛을 잇는 표준으로는 UCIe가 있다.</p>
 <figure class="dg" data-dg="packaging-evolution" data-cap="큰 칩 하나에서 칩렛, 3D 적층으로의 변화"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 흐름</span>지금과 다음, 그리고 공통 방향</div>
+<div class="custom-badge-heading"><span class="custom-badge">흐름</span>지금과 다음, 그리고 공통 방향</div>
 
 <p class="th-gist">공통된 방향은 평면에서 입체로 가는 것이고, 목표는 집적도에서 전력 효율로 옮겨 가고 있다.</p>
 
@@ -2723,7 +2719,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>연구</strong>: CFET, 3D DRAM, 2차원 소재 채널, 새 메모리의 본격 적용</li>
 </ul>
 <p>네 갈래에 공통된 방향은 평면에서 입체로 가는 것이다. 트랜지스터는 위아래로 쌓고, 메모리는 층을 늘리고, 칩은 위로 쌓는다. 목표도 단순한 집적도에서 전력 효율로 옮겨 가고 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 다음 읽기</span>갈래별로 깊이 들어가는 글</div>
+<div class="custom-badge-heading"><span class="custom-badge">다음 읽기</span>갈래별로 깊이 들어가는 글</div>
 
 <ul>
 <li>소자: 차세대 소자 기술 개요, FinFET 구조, GAA 나노시트, High-k/Metal Gate</li>
@@ -2731,18 +2727,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li>배선과 전력: BSPDN 후면 전력</li>
 <li>메모리: HBM 구조</li>
 <li>패키징: 어드밴스드 패키징 개요, 2.5D 인터포저, 하이브리드 본딩, TSV 공정</li>
-</ul>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>세 개의 벽: 미세화 한계, 전력 벽, 메모리 벽</li>
-<li>네 갈래: 트랜지스터, 노광·배선, 메모리, 패키징</li>
-<li>트랜지스터: 평면(1면) → FinFET(3면) → GAA(4면) → CFET(n·p 수직 적층, 연구)</li>
-<li>노광: ArF 액침 193nm → EUV 13.5nm(NA 0.33) → High-NA EUV(NA 0.55)</li>
-<li>후면 전력: 전원선을 뒷면으로 옮겨 앞면 배선 혼잡과 전압 강하를 줄인다.</li>
-<li>메모리: HBM(가까이), 3D NAND·3D DRAM(쌓기), MRAM·ReRAM·PCM(저항으로 기억)</li>
-<li>패키징: 큰 칩 하나 → 칩렛 + 2.5D → 3D 적층(하이브리드 본딩)</li>
-<li>공통 방향은 평면에서 입체로, 밀도에서 전력 효율로</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-920f76bf/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 제조 공정 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li><li><a href="../th-258c5b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 소자 한눈에 이해하기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li><li><a href="../th-5a3b5410/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 종류와 산업 구조 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

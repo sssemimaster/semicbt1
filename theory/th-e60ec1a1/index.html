@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "금속 실리사이드와 콘택", "description": "트랜지스터가 켜졌을 때 전류는 콘택, 소스, 채널, 드레인, 콘택을 차례로 지난다. 채널이 길던 시절에는 채널의 저항이 가장 커서 나머지는 무시할 수 있었다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-28", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-e60ec1a1/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "금속 실리사이드와 콘택"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "금속 실리사이드와 콘택", "description": "트랜지스터가 켜졌을 때 전류는 콘택, 소스, 채널, 드레인, 콘택을 차례로 지난다. 채널이 길던 시절에는 채널의 저항이 가장 커서 나머지는 무시할 수 있었다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-e60ec1a1/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "금속 실리사이드와 콘택"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,7 +2648,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">금속 실리사이드와 콘택</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#금속실리사이드와콘택</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>금속 실리사이드</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">금속 실리사이드와 콘택</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#금속실리사이드와콘택</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>금속 실리사이드</div>
 
 <p class="th-gist">금속과 실리콘이 반응해 생긴 화합물이다. 도핑한 실리콘보다 저항이 훨씬 낮아 소스·드레인·게이트의 표면에 만든다.</p>
 
@@ -2656,14 +2656,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><strong>콘택</strong>은 금속 배선이 소자에 닿는 자리이다. 배선이 구리나 텅스텐으로 되어 있어도 마지막에는 실리콘으로 전류를 넘겨줘야 하는데, 이 경계에서 저항이 크게 생긴다. 실리사이드는 배선과 실리콘 사이에 들어가 이 경계의 저항을 낮춘다.</p>
 <figure class="dg" data-dg="silicide" data-cap="금속 증착, 반응, 남은 금속 제거, 콘택 연결로 이어지는 살리사이드 공정"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">🌱 필요성</span>소자가 작아질수록 커지는 콘택 저항</div>
+<div class="custom-badge-heading"><span class="custom-badge">필요성</span>소자가 작아질수록 커지는 콘택 저항</div>
 
 <p class="th-gist">채널의 저항은 미세화로 줄었지만 콘택의 저항은 면적이 줄어 커졌다. 이제 콘택이 전류를 제한한다.</p>
 
 <p>트랜지스터가 켜졌을 때 전류는 콘택, 소스, 채널, 드레인, 콘택을 차례로 지난다. 채널이 길던 시절에는 채널의 저항이 가장 커서 나머지는 무시할 수 있었다. 채널이 짧아지자 채널 저항은 줄었는데, 콘택은 닿는 면적이 작아져 저항이 오히려 커졌다.</p>
 <p>도핑을 많이 한 실리콘도 금속에 비하면 저항이 크다. 콘택이 소스의 한쪽 끝에만 닿아 있으면 전류가 실리콘 속을 길게 지나야 한다. 소스와 드레인의 표면 전체를 실리사이드로 덮으면 전류가 저항이 낮은 표면을 따라 퍼졌다가 채널 가까이에서 실리콘으로 들어간다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="자료마다 조금 다르지만 저항이 낮은 상의 비저항은 TiSi₂ 13~20, CoSi₂ 15~20, NiSi 14~20 µΩ·cm 정도로 정리된다. 고농도로 도핑한 실리콘은 수백 µΩ·cm 이상이다.">비저항 비교</button></p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 공정</span>마스크 없이 필요한 자리에만 만드는 살리사이드</div>
+<div class="custom-badge-heading"><span class="custom-badge">공정</span>마스크 없이 필요한 자리에만 만드는 살리사이드</div>
 
 <p class="th-gist">금속을 전면에 입히고 가열하면 실리콘이 드러난 곳만 반응한다. 남은 금속은 약액으로 녹여 낸다.</p>
 
@@ -2676,9 +2676,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li>필요하면 2차 열처리로 저항이 가장 낮은 결정 구조로 바꾼다.</li>
 </ol>
 <p>이렇게 위치가 저절로 맞는 방식을 자기 정렬 실리사이드(Self-aligned silicide), 줄여서 <strong>살리사이드</strong>라고 한다.</p>
-<div class="custom-highlight-box">[면접 팁] 살리사이드는 "금속 전면 증착 → 선택적 반응 → 남은 금속 제거"의 세 걸음으로 말하고, 스페이서가 게이트와 소스의 단락을 막는다는 점을 덧붙이면 공정과 구조를 함께 이해한 답이 된다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>티타늄에서 코발트, 니켈로 바뀐 이유</div>
+<div class="custom-badge-heading"><span class="custom-badge">비교</span>티타늄에서 코발트, 니켈로 바뀐 이유</div>
 
 <p class="th-gist">배선 폭이 좁아지면 티타늄은 저항이 커졌고, 코발트는 실리콘을 많이 썼다. 니켈은 낮은 온도에서 얇게 만들 수 있었다.</p>
 
@@ -2686,7 +2684,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><strong>코발트 실리사이드</strong>(CoSi₂)는 폭이 좁아도 저항이 잘 유지된다. 대신 만들 때 실리콘을 많이 소모한다. 소스와 드레인의 접합이 얕아지면 실리사이드가 접합을 뚫어 누설이 생길 수 있다.</p>
 <p><strong>니켈 실리사이드</strong>(NiSi)는 낮은 온도에서 생기고 실리콘을 덜 쓴다. 얕은 접합에 유리해서 뒤를 이었다. 약점은 열에 약하다는 것이다. 만든 뒤에 높은 온도를 거치면 막이 뭉쳐 끊어지거나 저항이 큰 NiSi₂로 바뀐다. 그래서 니켈 실리사이드를 만든 뒤에는 공정 온도를 낮게 유지한다.</p>
 <p>FinFET처럼 입체 구조가 된 뒤로는 전면에 넓게 만들기보다 콘택 구멍을 뚫고 그 바닥에 티타늄 계열의 얇은 실리사이드를 만드는 방식이 많이 쓰인다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>콘택 저항을 정하는 두 가지</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>콘택 저항을 정하는 두 가지</div>
 
 <p class="th-gist">금속과 실리콘 사이에는 장벽이 있다. 장벽을 낮추거나, 도핑을 높여 장벽을 얇게 만들면 저항이 줄어든다.</p>
 
@@ -2696,21 +2694,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>장벽을 얇게 한다.</strong> 표면의 도핑 농도를 아주 높이면 언덕의 폭이 얇아져 전자가 넘지 않고 뚫고 지나간다. 실제 공정에서 가장 효과가 큰 방법이다.</li>
 </ul>
 <p>그래서 콘택을 만들 때는 소스와 드레인 표면의 도핑을 최대한 높이고, 활성화되지 않은 불순물이 남지 않게 짧고 뜨거운 열처리를 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>면저항과 콘택 저항의 구분</div>
+<div class="custom-badge-heading"><span class="custom-badge">측정</span>면저항과 콘택 저항의 구분</div>
 
 <p class="th-gist">면저항은 4점 탐침으로, 콘택 저항은 간격이 다른 전극을 늘어놓은 패턴으로 잰다.</p>
 
 <p>실리사이드 막 자체는 <strong>4점 탐침</strong>으로 면저항을 잰다. 막이 끊기거나 상이 바뀌면 면저항이 튀므로 열처리 조건을 점검하는 데 쓴다. 콘택 저항은 따로 재야 한다. 간격이 다른 전극을 여러 개 만들어 저항을 재고, 간격이 0일 때의 값을 구하면 콘택의 몫만 남는다. 이 방법을 TLM(전송선 방법)이라고 한다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 면저항이 정상인데 구동 전류가 낮다면 콘택 저항을 의심한다. 콘택 구멍 바닥에 남은 식각 잔류물이나 산화막, 부족한 도핑 활성화가 흔한 원인이다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>금속 실리사이드는 금속과 실리콘의 화합물로, 소스·드레인·게이트의 면저항과 콘택 저항을 낮춘다.</li>
-<li>살리사이드는 실리콘이 드러난 곳만 반응하는 성질을 써서 마스크 없이 만든다.</li>
-<li>TiSi₂는 좁은 폭에서 저항이 커지고, CoSi₂는 실리콘 소모가 많고, NiSi는 열에 약하다.</li>
-<li>콘택 저항은 장벽의 높이와 표면 도핑 농도가 정한다. 도핑을 높이면 전자가 장벽을 터널링한다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-5ecb8601/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Low-k 절연막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-40827e9b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">전자 이동(Electromigration)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-875b276d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">구리 다마신 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-262a617f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">배리어 메탈</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li></ul></nav></div>
+<aside class="th-note"><b>낮은 구동 전류의 원인</b>면저항이 정상인데 구동 전류가 낮다면 콘택 저항을 의심한다. 콘택 구멍 바닥에 남은 식각 잔류물이나 산화막, 부족한 도핑 활성화가 흔한 원인이다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-5ecb8601/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Low-k 절연막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-40827e9b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">전자 이동(Electromigration)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-875b276d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">구리 다마신 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-262a617f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">배리어 메탈</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

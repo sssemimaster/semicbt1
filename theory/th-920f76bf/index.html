@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "반도체 제조 공정 한눈에 보기", "description": "반도체 칩은 덩어리를 깎아 만드는 물건이 아니다. 둥근 실리콘 판인 웨이퍼 위에 얇은 막을 한 겹씩 쌓고, 층마다 회로 모양을 새겨 가며 완성한다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-920f76bf/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "반도체 제조 공정 한눈에 보기"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "반도체 제조 공정 한눈에 보기", "description": "반도체 칩은 덩어리를 깎아 만드는 물건이 아니다. 둥근 실리콘 판인 웨이퍼 위에 얇은 막을 한 겹씩 쌓고, 층마다 회로 모양을 새겨 가며 완성한다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-920f76bf/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "반도체 제조 공정 한눈에 보기"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,14 +2648,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 입문 · 한눈에 보기 <span class="opacity-50">·</span> 약 10분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">반도체 제조 공정 한눈에 보기</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#반도체제조공정한눈에보기</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 핵심 개념</span>층 쌓기와 새기기의 반복</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 입문 · 한눈에 보기 <span class="opacity-50">·</span> 약 9분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">반도체 제조 공정 한눈에 보기</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#반도체제조공정한눈에보기</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>층 쌓기와 새기기의 반복</div>
 
 <p class="th-gist">칩은 웨이퍼 위에 얇은 막을 쌓고 회로 모양을 새기는 일을 층마다 되풀이해서 만든다.</p>
 
 <p>반도체 칩은 덩어리를 깎아 만드는 물건이 아니다. 둥근 실리콘 판인 웨이퍼 위에 얇은 막을 한 겹씩 쌓고, 층마다 회로 모양을 새겨 가며 완성한다. 트랜지스터가 나노미터 크기의 구조물이라서 한 번에 모양을 잡을 수 없고, 층마다 모양을 정하고, 깎고, 채우는 일을 되풀이해야 하기 때문이다.</p>
 <p>웨이퍼 한 장에서는 같은 칩(다이, die)이 칩 크기에 따라 수십 개에서 수천 개까지 동시에 만들어진다. 한 번의 공정이 웨이퍼 전체에 같은 효과를 내므로, 칩이 많이 올라갈수록 칩 하나당 드는 비용이 줄어든다.</p>
 <p>회로를 그리는 설계와, 설계도를 유리판에 옮긴 마스크 제작은 웨이퍼가 투입되기 전에 끝나 있다. 이 글이 다루는 여덟 단계는 그 설계도를 실제 물질로 만들어 내는 과정이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>여덟 단계의 순서와 되풀이되는 구간</div>
+<div class="custom-badge-heading"><span class="custom-badge">구조</span>여덟 단계의 순서와 되풀이되는 구간</div>
 
 <p class="th-gist">순서는 여덟 단계이고, 그중 3~6단계는 층마다 되풀이된다.</p>
 
@@ -2672,9 +2672,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>1단계와 7·8단계는 웨이퍼 한 장이 한 번씩 거치지만, 3~6단계는 층마다 되풀이된다. 순서는 틀 만들기(포토), 깎기(식각), 채우기와 성질 바꾸기(증착·이온 주입), 연결하기(배선)로 이어지며, 앞 단계의 결과가 뒤 단계의 입력이 되기 때문에 바꿀 수 없다. 식각은 포토가 만든 틀이 있어야 깎을 곳이 정해지고, 증착은 식각이 파 놓은 홈이 있어야 채울 곳이 생긴다. 산화는 주로 초반에 하지만 게이트 절연막을 만들 때처럼 중간에 다시 나오기도 한다.</p>
 <figure class="dg" data-dg="process-flow" data-cap="여덟 단계의 순서와, 단계를 누르면 웨이퍼에 층이 쌓여 가는 단면"></figure>
 
-<div class="custom-highlight-box">[흔한 오해] 8대 공정에 설계는 포함되지 않는다. 설계와 마스크 제작은 웨이퍼를 투입하기 전에 끝난다.</div>
+<aside class="th-note"><b>설계의 위치</b>8대 공정에 설계는 포함되지 않는다. 설계와 마스크 제작은 웨이퍼를 투입하기 전에 끝난다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 1단계</span>웨이퍼 제조: 원자가 끊김 없이 이어진 실리콘 판</div>
+<div class="custom-badge-heading"><span class="custom-badge">1단계</span>웨이퍼 제조: 원자가 끊김 없이 이어진 실리콘 판</div>
 
 <p class="th-gist">모래에서 뽑은 실리콘을 정제해 하나의 결정 기둥으로 키우고, 얇게 잘라 연마하면 웨이퍼가 된다.</p>
 
@@ -2682,7 +2682,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>원자 배열이 끊기는 경계에서는 전자가 흩어지거나 붙잡혀 소자 특성이 흔들린다. 그래서 웨이퍼에는 순도와 결정 품질이 먼저 요구되며, 지금은 지름 약 300 mm(12인치) 웨이퍼가 주로 쓰인다.</p>
 <figure class="dg" data-dg="czochralski" data-cap="단결정 잉곳이 자라는 단계"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 2단계</span>산화: 실리콘 표면의 유리막</div>
+<div class="custom-badge-heading"><span class="custom-badge">2단계</span>산화: 실리콘 표면의 유리막</div>
 
 <p class="th-gist">실리콘 표면을 고온에서 산소나 수증기와 반응시켜 절연막(SiO₂)을 만든다.</p>
 
@@ -2690,7 +2690,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>산화막은 전기가 새지 않게 막는 절연체이고, 이후 공정에서 표면을 보호하거나 일부를 가리는 막으로도 쓰인다. 트랜지스터의 게이트 아래에 놓이는 얇은 절연막도 이 막에서 출발한다.</p>
 <figure class="dg" data-dg="oxidation" data-cap="실리콘 표면이 산화막으로 변하며 자라는 과정"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 3단계</span>포토: 빛으로 옮기는 회로 모양</div>
+<div class="custom-badge-heading"><span class="custom-badge">3단계</span>포토: 빛으로 옮기는 회로 모양</div>
 
 <p class="th-gist">감광막을 바르고 마스크를 거쳐 빛을 쬐면 회로 모양의 틀이 남는다. 파장이 짧을수록 더 가는 선을 새길 수 있다.</p>
 
@@ -2698,9 +2698,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>노광에 쓰는 빛의 파장이 짧을수록 더 가는 선을 만들 수 있어서, 광원은 파장 193 nm인 ArF에서 13.5 nm인 EUV까지 짧아져 왔다. 얼마나 가는 선을 새기느냐가 칩의 집적도를 가르기 때문에, 포토 장비는 라인에서 가장 값비싼 장비 가운데 하나이다.</p>
 <figure class="dg" data-dg="photo-process" data-cap="감광막 도포부터 제거까지의 단면"></figure>
 
-<div class="custom-highlight-box">[실무 코멘트] 포토 장비는 층마다 다시 쓰여서, 가동 상태가 라인 전체의 속도를 좌우하기 쉽다.</div>
+<aside class="th-note"><b>포토 장비의 부하</b>포토 장비는 층마다 다시 쓰여서, 가동 상태가 라인 전체의 속도를 좌우하기 쉽다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 4단계</span>식각: 틀 밖만 깎아 내기</div>
+<div class="custom-badge-heading"><span class="custom-badge">4단계</span>식각: 노출된 막의 선택적 제거</div>
 
 <p class="th-gist">감광막이 덮지 않은 부분의 막을 깎아 낸다. 미세한 패턴에는 수직으로 곧게 파는 건식 식각을 쓴다.</p>
 
@@ -2708,7 +2708,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>방식에 관계없이 깎을 막은 빠르게, 지킬 막은 느리게 깎아야 하며, 이 비율을 식각 선택비라 한다. 선택비가 낮으면 감광막이나 아래 막까지 같이 깎여 패턴이 무너진다. 식각이 끝나면 감광막은 제거하고 다음 단계로 넘어간다.</p>
 <figure class="dg" data-dg="etch-profile" data-cap="식각 방식에 따라 달라지는 단면 모양"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 5단계</span>증착과 이온 주입: 막 쌓기와 성질 바꾸기</div>
+<div class="custom-badge-heading"><span class="custom-badge">5단계</span>증착과 이온 주입: 박막 형성과 도핑</div>
 
 <p class="th-gist">증착은 새 막을 쌓는 일이고, 이온 주입은 불순물을 박아 실리콘을 n형이나 p형으로 바꾸는 일이다.</p>
 
@@ -2716,7 +2716,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>이온 주입은 붕소, 인, 비소 같은 불순물 원자를 이온으로 만들어 가속한 뒤 실리콘에 박아 넣는 일이다. 어떤 원자를 넣느냐에 따라 실리콘이 전자가 많은 n형이나 정공이 많은 p형이 되어, 트랜지스터를 이루는 영역이 만들어진다. 주입할 때 결정이 손상되므로 이어서 열처리로 결정을 회복시키고 불순물이 제 자리에서 작동하게 한다.</p>
 <figure class="dg" data-dg="step-coverage" data-cap="증착 방식별로 홈 안쪽에 쌓이는 막의 두께 비교"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 6단계</span>금속 배선: 수십억 소자의 연결</div>
+<div class="custom-badge-heading"><span class="custom-badge">6단계</span>금속 배선: 수십억 소자의 연결</div>
 
 <p class="th-gist">트랜지스터를 금속선으로 이어 회로를 완성한다. 구리 배선은 홈을 먼저 파고 채우는 다마신 방식으로 만든다.</p>
 
@@ -2724,24 +2724,24 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>구리 원자는 절연막 속으로 퍼져 소자를 망가뜨릴 수 있으므로, 홈 안쪽에 확산을 막는 배리어 메탈을 먼저 입힌다. 배선이 가늘고 길수록 신호가 느려지는 RC 지연이 커지기 때문에, 칩이 미세해질수록 배선은 속도의 병목이 된다.</p>
 <figure class="dg" data-dg="damascene" data-cap="구리 다마신 공정의 단계별 단면"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 용어</span>전공정, 후공정, 그리고 FEOL과 BEOL</div>
+<div class="custom-badge-heading"><span class="custom-badge">용어</span>전공정, 후공정, 그리고 FEOL과 BEOL</div>
 
 <p class="th-gist">회로를 만드는 1~6단계가 전공정, 포장하는 8단계가 후공정이다. 전공정은 소자를 만드는 FEOL과 배선을 만드는 BEOL로 나뉜다.</p>
 
 <p>웨이퍼 위에 회로를 만드는 1~6단계를 전공정, 칩을 잘라 포장하는 8단계를 후공정이라 부른다. 7단계인 EDS는 두 공정 사이에서 칩의 양불량을 가르는 검사 단계이며, EDS를 후공정에 넣어 설명하는 자료도 많다.</p>
 <p>전공정은 다시 둘로 나눈다. 트랜지스터를 만드는 앞부분을 FEOL(Front-End-Of-Line), 소자를 금속선으로 잇는 뒷부분을 BEOL(Back-End-Of-Line)이라 한다. 식각, 증착, 이온 주입이 FEOL과 BEOL 양쪽에서 쓰이므로, 용어는 공정 이름이 아니라 만드는 대상이 소자인지 배선인지를 기준으로 구분한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 7단계</span>EDS: 자르기 전의 선별</div>
+<div class="custom-badge-heading"><span class="custom-badge">7단계</span>EDS: 자르기 전의 선별</div>
 
 <p class="th-gist">웨이퍼를 자르기 전에 칩을 하나씩 전기로 검사해, 불량 칩에 패키징 비용을 쓰지 않게 한다.</p>
 
 <p>웨이퍼를 자르기 전에 프로브 카드의 가는 탐침을 칩의 전극에 대고 전기 신호를 보내 칩을 하나씩 검사한다. 결과는 어느 위치의 칩이 양품이고 불량인지를 나타내는 웨이퍼 맵으로 남는다. 메모리는 불량 셀을 미리 만들어 둔 예비 셀로 바꿔 연결해 살리는 리페어를 이 단계에서 하기도 한다.</p>
 <p>불량 칩에 패키징 비용을 쓰지 않으려는 것이 이 단계의 목적이다. 웨이퍼에 만들어진 칩 가운데 양품이 차지하는 비율을 수율이라 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 8단계</span>패키징: 칩을 부품으로 완성</div>
+<div class="custom-badge-heading"><span class="custom-badge">8단계</span>패키징: 칩을 부품으로 완성</div>
 
 <p class="th-gist">양품 칩만 잘라 기판에 연결하고 감싼다. 패키지가 보호, 전기 연결, 열 방출을 맡는다.</p>
 
 <p>웨이퍼 뒷면을 갈아 얇게 만든 뒤 칩 단위로 자르고(다이싱), 양품만 골라 기판이나 리드프레임에 붙인다. 칩의 전극과 기판은 가는 금속선(와이어 본딩)이나 작은 돌기(범프)로 잇고, 몰딩 수지로 감싼 뒤 마지막 검사를 거쳐 출하한다. 맨 칩은 충격, 습기, 열에 약하고 보드에 직접 연결할 수도 없어서, 패키지가 칩의 보호와 전기 연결, 열 방출을 맡는다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 수율</span>단계마다 생기는 작은 손실의 곱</div>
+<div class="custom-badge-heading"><span class="custom-badge">수율</span>단계마다 생기는 작은 손실의 곱</div>
 
 <p class="th-gist">전체 수율은 단계별 정상 비율을 모두 곱한 값이다. 단계마다 1%만 잃어도 100단계 뒤에는 약 37%만 남는다.</p>
 
@@ -2751,9 +2751,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li>99.9%이면 약 90%($0.999^{100}$)이다.</li>
 </ul>
 <p>단계 하나에서 1%를 잃는 정도로는 사소해 보여도, 단계가 쌓이면 전체의 절반 이상이 사라진다. 이 때문에 공정은 먼지 같은 입자를 극도로 줄인 클린룸에서 진행되고, 단계마다 두께와 선폭을 재서 이상을 일찍 잡아낸다.</p>
-<div class="custom-highlight-box">[면접 팁] 제조 흐름은 단계 이름을 나열하기보다 층마다 포토·식각·증착을 되풀이한다는 구조부터 말한다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 다음 읽기</span>단계별 이론으로 들어가는 순서</div>
+<div class="custom-badge-heading"><span class="custom-badge">다음 읽기</span>단계별 이론으로 들어가는 순서</div>
 
 <p>각 단계는 별도의 폴더에 이론이 정리되어 있다. 처음 공부한다면 단계 순서대로 폴더의 첫 글부터 읽는 것이 자연스럽다.</p>
 <ul>
@@ -2766,17 +2764,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li>EDS: EDS 테스트 흐름</li>
 <li>패키징: 와이어 본딩</li>
 </ul>
-<p>트랜지스터가 어떻게 동작하는지는 소자 폴더의 MOSFET에서 이어진다. 그 구조를 먼저 알고 있으면 3~6단계에서 무엇을 만드는지가 더 분명하게 보인다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>순서: 웨이퍼 제조 → 산화 → 포토 → 식각 → 증착·이온 주입 → 금속 배선 → EDS → 패키징 (설계는 포함되지 않는다)</li>
-<li>3~6단계는 층마다 되풀이되며, 틀(포토) → 깎기(식각) → 채우기·성질 바꾸기(증착·이온 주입) → 연결(배선)로 이어진다.</li>
-<li>식각 선택비는 깎을 막의 식각 속도를 지킬 막의 식각 속도로 나눈 비율이다.</li>
-<li>구리 배선은 식각이 어려워 다마신으로 만들고, 구리 확산을 막으려고 배리어 메탈을 먼저 입힌다.</li>
-<li>전공정은 1~6단계, 후공정은 8단계이고 EDS는 그 사이의 검사이다. FEOL은 소자, BEOL은 배선이다.</li>
-<li>수율은 단계별 정상 비율의 곱이다. 99%가 100단계면 약 37%이다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-258c5b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 소자 한눈에 이해하기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li><li><a href="../th-843cc94b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">차세대 반도체 기술 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li><li><a href="../th-5a3b5410/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 종류와 산업 구조 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li></ul></nav></div>
+<p>트랜지스터가 어떻게 동작하는지는 소자 폴더의 MOSFET에서 이어진다. 그 구조를 먼저 알고 있으면 3~6단계에서 무엇을 만드는지가 더 분명하게 보인다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-258c5b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 소자 한눈에 이해하기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li><li><a href="../th-843cc94b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">차세대 반도체 기술 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li><li><a href="../th-5a3b5410/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 종류와 산업 구조 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

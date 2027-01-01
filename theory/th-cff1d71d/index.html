@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "페르미 준위", "description": "페르미 준위()는 열평형에서 전자가 어떤 에너지 상태를 차지할 확률이 정확히 1/2이 되는 에너지이다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-cff1d71d/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "페르미 준위"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "페르미 준위", "description": "페르미 준위()는 열평형에서 전자가 어떤 에너지 상태를 차지할 확률이 정확히 1/2이 되는 에너지이다.", "inLanguage": "ko", "articleSection": "반도체 기초 이론", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-cff1d71d/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "페르미 준위"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,7 +2648,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">페르미 준위</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#페르미준위</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>페르미 준위</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 기초 이론 <span class="opacity-50">/</span> 반도체 물리 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">페르미 준위</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#페르미준위</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>페르미 준위</div>
 
 <p class="th-gist">전자가 있을 확률이 절반이 되는 에너지이다. 전자가 어디까지 채워져 있는지를 가늠하는 기준선이다.</p>
 
@@ -2656,7 +2656,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>반도체에서는 $E_F$가 밴드갭 안에 놓이는 경우가 많다. 그 자리에는 전자가 들어갈 상태가 없어서 전자가 실제로 있지는 않지만, 전자가 어디까지 채워져 있는지를 가늠하는 기준선으로서 의미가 있다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$f(E)=\dfrac{1}{1+e^{(E-E_F)/kT}}$ · $f$ 에너지 $E$인 상태가 전자로 채워져 있을 확률 · $k$ 볼츠만 상수, $T$ 절대 온도 · $E=E_F$이면 $f=1/2$</div></details>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 분포</span>온도에 따라 흐려지는 경계</div>
+<div class="custom-badge-heading"><span class="custom-badge">분포</span>온도에 따라 흐려지는 경계</div>
 
 <p class="th-gist">절대 영도에서는 페르미 준위 아래만 채워진다. 온도가 오르면 이 경계가 조금 흐려진다.</p>
 
@@ -2664,14 +2664,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="fermi-dirac" data-cap="페르미-디랙 분포가 온도에 따라 흐려지는 모습과 n형에서 E_F가 올라가는 효과"></figure>
 
 <p>전도대 바닥은 $E_F$에서 멀기 때문에 이 분포의 꼬리 부분에 해당하고, 꼬리에서는 확률이 에너지에 따라 지수적으로 줄어든다. 반도체의 캐리어 농도가 $E_F$의 위치에 지수적으로 민감한 이유가 이것이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 위치</span>진성, n형, p형의 페르미 준위</div>
+<div class="custom-badge-heading"><span class="custom-badge">위치</span>진성, n형, p형의 페르미 준위</div>
 
 <p class="th-gist">도핑하지 않으면 밴드갭 가운데에 있고, n형은 전도대 쪽, p형은 가전자대 쪽으로 옮겨 간다.</p>
 
 <p>진성 반도체에서는 전자와 정공 수가 같아야 하므로 $E_F$가 밴드갭의 거의 가운데에 있으며, 이 자리를 $E_i$라고도 쓴다. 전도대와 가전자대의 상태 밀도가 조금 다르기 때문에 정확한 가운데에서는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="실리콘의 Nc가 Nv보다 커서 Ei는 갭 가운데보다 약 7 meV 아래에 있다(물성 데이터베이스의 Nc, Nv로 계산).">수 meV</button> 벗어나지만, 그림에서는 가운데로 그려도 충분하다.</p>
 <p>도너를 넣으면 전도대에 전자가 늘어나야 하고, 전자를 많이 만들려면 $E_F$가 전도대 쪽으로 올라가야 한다. 도핑이 진할수록 더 가까워진다. 억셉터를 넣으면 반대로 $E_F$가 가전자대 쪽으로 내려간다. 얼마나 올라가는지는 캐리어 농도로 정해진다. 상온 실리콘에서 도너 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="전자 농도가 10¹⁶ cm⁻³이면 Ec − EF는 kT·ln(Nc/n)이고, Nc = 3.2×10¹⁹을 쓰면 약 0.21 eV이다. 10¹⁸ cm⁻³이면 약 0.09 eV이다(계산).">10¹⁶ cm⁻³</button>을 넣으면 $E_F$는 전도대 바닥보다 0.2 eV쯤 아래에 놓이고, 도핑이 두 자릿수 늘면 0.1 eV 아래까지 올라온다.</p>
 <p>도핑이 유효 상태 밀도(10¹⁹ cm⁻³대)에 가까울 만큼 아주 진해지면 $E_F$가 전도대나 가전자대 안으로 들어가고, 이런 반도체를 축퇴 반도체라고 한다. 캐리어가 금속처럼 많아서, 소스·드레인이나 금속과 닿는 부분은 일부러 이렇게 진하게 도핑해 접촉 저항을 낮춘다. 이 영역에서는 지수 꼬리를 쓰는 근사식이 맞지 않는다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 온도</span>온도에 따른 이동</div>
+<div class="custom-badge-heading"><span class="custom-badge">온도</span>온도에 따른 이동</div>
 
 <p class="th-gist">온도가 오를수록 밴드갭의 가운데로 돌아간다.</p>
 
@@ -2679,27 +2679,17 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="fermi-shift" data-cap="n형에서 온도가 오를 때 페르미 준위가 동결, 소진, 진성 영역을 거치며 이동하는 모습"></figure>
 
 <p>p형은 방향만 반대이다. 이런 이동 때문에 같은 도핑이라도 온도가 오르면 소자의 특성이 달라진다. 문턱 전압이 온도에 따라 변하는 이유의 하나이기도 하다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 평형</span>접촉한 재료에서의 페르미 준위</div>
+<div class="custom-badge-heading"><span class="custom-badge">평형</span>접촉한 재료에서의 페르미 준위</div>
 
 <p class="th-gist">두 재료가 맞닿으면 페르미 준위가 같아질 때까지 전자가 옮겨 가고, 그만큼 밴드가 휜다.</p>
 
 <p>서로 다른 두 재료를 붙이면 $E_F$가 높은 쪽의 전자가 낮은 쪽으로 옮겨 가고, 두 $E_F$가 같아질 때까지 이동이 계속된다. 열평형에서는 한 계 안의 $E_F$가 어디서나 하나의 값이다. 이 때문에 PN 접합에서는 n쪽과 p쪽이 원래 서로 다른 $E_F$를 가지고 있다가 맞닿으면서 접합부의 밴드가 휘고, 휜 정도가 내장 전위가 된다. MOS 구조에서는 게이트 전압이 게이트의 $E_F$를 반도체에 대해 움직여, 표면의 밴드를 휘게 하는 방식으로 작용한다.</p>
 <p>$E_F$가 위치에 따라 달라지는 것은 평형이 아니라는 뜻이다. 평형에서는 드리프트 전류와 확산 전류가 서로 정확히 상쇄되어 순전류가 0이고, $E_F$가 평평하다는 말은 이 상쇄를 다르게 표현한 것이다. 전압을 걸어 전류가 흐르면 $E_F$가 평평하지 않게 되고, 이때는 전자와 정공에 각각 따로 준(準)페르미 준위를 쓴다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무</span>소자에서 페르미 준위가 쓰이는 곳</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무</span>소자에서 페르미 준위가 쓰이는 곳</div>
 
 <p class="th-gist">문턱 전압, 도핑 상태, 금속과 닿는 곳의 장벽 높이가 모두 페르미 준위의 위치와 이어진다.</p>
 
-<p>문턱 전압은 기판의 $E_F$와 $E_i$의 차이로 정해지는 페르미 전위에서 출발한다. 기판 도핑이 진해지면 $E_F$가 밴드 끝으로 이동하고, 표면을 뒤집는 데 필요한 밴드의 휨이 커져 문턱 전압이 오른다. 이온 주입 에너지, 주입량, 열처리가 도핑 농도를 달라지게 하면 $E_F$ 위치와 함께 문턱 전압과 저항이 설계에서 벗어나므로, 면저항과 C–V로 농도를 확인한다. 금속-반도체 접촉에서는 두 재료의 $E_F$가 맞춰지는 과정에서 생기는 장벽의 높이가 접촉의 성질을 정한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>페르미 준위는 열평형에서 전자가 상태를 차지할 확률이 1/2인 에너지이다.</li>
-<li>진성은 밴드갭의 거의 가운데, n형은 전도대 쪽, p형은 가전자대 쪽에 있고, 도핑이 진할수록 밴드 끝에 가까워진다.</li>
-<li>캐리어 농도는 $E_F$와 밴드 끝의 거리에 지수적으로 민감하다. 전도대에서는 분포의 꼬리만 쓰기 때문이다.</li>
-<li>상온 이상에서 온도가 오르면 도핑한 반도체의 $E_F$는 갭 가운데($E_i$)로 다가간다.</li>
-<li>열평형에서는 접촉한 재료의 $E_F$가 하나로 같아지고, 전류가 흐를 때는 준페르미 준위를 쓴다.</li>
-</ul>
-<div class="custom-highlight-box">[면접 팁] "n형에서 페르미 준위가 전도대 쪽으로 가는 이유"를 물으면, 전자를 많이 만들려면 전도대에서 채워질 확률이 커야 하므로 $E_F$가 올라가야 한다고 확률 분포와 연결해 답한다. 온도가 오르면 가운데로 돌아오는 이유와 접합에서 $E_F$가 일치하는 이유가 꼬리 질문으로 자주 나온다.</div></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-32ed38c1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">드리프트와 확산 전류</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-900d0317/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">캐리어 농도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-9f216132/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">유효 질량</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-cde4e3c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">에너지 밴드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li></ul></nav></div>
+<p>문턱 전압은 기판의 $E_F$와 $E_i$의 차이로 정해지는 페르미 전위에서 출발한다. 기판 도핑이 진해지면 $E_F$가 밴드 끝으로 이동하고, 표면을 뒤집는 데 필요한 밴드의 휨이 커져 문턱 전압이 오른다. 이온 주입 에너지, 주입량, 열처리가 도핑 농도를 달라지게 하면 $E_F$ 위치와 함께 문턱 전압과 저항이 설계에서 벗어나므로, 면저항과 C–V로 농도를 확인한다. 금속-반도체 접촉에서는 두 재료의 $E_F$가 맞춰지는 과정에서 생기는 장벽의 높이가 접촉의 성질을 정한다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-32ed38c1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">드리프트와 확산 전류</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-900d0317/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">캐리어 농도</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-9f216132/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">유효 질량</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li><li><a href="../th-cde4e3c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">에너지 밴드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 반도체 물리</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

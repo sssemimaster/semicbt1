@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "이온 주입", "description": "예전에는 웨이퍼를 고온에서 도펀트 기체에 노출해 불순물이 안으로 퍼져 들어가게 하는 확산으로 도핑했다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-8f966f95/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "이온 주입"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "이온 주입", "description": "예전에는 웨이퍼를 고온에서 도펀트 기체에 노출해 불순물이 안으로 퍼져 들어가게 하는 확산으로 도핑했다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-8f966f95/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "이온 주입"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,17 +2648,17 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">이온 주입</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#이온주입</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>이온 주입</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">이온 주입</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#이온주입</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>이온 주입</div>
 
 <p class="th-gist">도펀트를 이온으로 만들어 전기장으로 가속해 실리콘에 박아 넣는 도핑 공정이다.</p>
 
 <p><strong>이온 주입</strong>(Ion Implantation)은 도펀트 원자를 이온으로 만들어 전기장으로 가속한 뒤 웨이퍼 표면에 쏘아 넣는 도핑 공정이다. 실리콘은 그대로 두고 붕소(B)를 넣으면 p형, 인(P)이나 비소(As)를 넣으면 n형 영역이 된다. 소스·드레인, 웰, 문턱 전압 조절용 채널 도핑처럼 트랜지스터의 전기적 성질을 정하는 대부분의 도핑이 이 방식으로 이루어진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🌱 배경</span>확산 도핑과 무엇이 다른가</div>
+<div class="custom-badge-heading"><span class="custom-badge">배경</span>확산 도핑과의 차이</div>
 
 <p class="th-gist">확산과 달리 깊이는 에너지로, 양은 도즈로 따로 정할 수 있다. 대신 결정이 손상되어 열처리가 필요하다.</p>
 
 <p>예전에는 웨이퍼를 고온에서 도펀트 기체에 노출해 불순물이 안으로 퍼져 들어가게 하는 확산으로 도핑했다. 확산은 농도 차이로 퍼지는 현상이라 깊이와 농도를 따로 정하기 어렵고, 표면 농도가 가장 높은 모양이 되며, 고온이 필요하다. 이온 주입은 이 둘을 분리한다. 깊이는 이온의 에너지로, 농도는 넣은 이온의 개수(도즈)로 정하고, 주입 자체는 상온 근처에서 하며, 포토레지스트만으로도 원하는 자리만 막을 수 있다. 대신 이온이 실리콘 결정을 부수기 때문에 반드시 뒤따르는 열처리로 손상을 고쳐야 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 장비</span>이온을 만들고, 고르고, 가속하는 길</div>
+<div class="custom-badge-heading"><span class="custom-badge">장비</span>이온을 만들고, 고르고, 가속하는 길</div>
 
 <p class="th-gist">이온을 만들고, 자석으로 원하는 이온만 고르고, 가속해 웨이퍼에 쏜다. 들어간 양은 전하량으로 센다.</p>
 
@@ -2666,7 +2666,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>장비는 전류와 에너지 범위에 따라 나뉜다. 소스·드레인처럼 도즈가 큰 공정에는 빔 전류가 큰 <strong>고전류</strong> 장비를, 문턱 전압 조절처럼 도즈가 작은 공정에는 <strong>중전류</strong> 장비를, 깊은 웰이나 특수 구조에는 수백 keV 이상의 <strong>고에너지</strong> 장비를 쓴다. 주입 에너지의 범위는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="초박 접합용 0.5 keV 안팎에서 웰 형성용 1 MeV 안팎까지로 소개한 특허 문서가 있다. 장비 종류와 공정에 따라 다르다.">약 0.5 keV에서 1 MeV</button>까지 넓고, 도즈가 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="특정 자료에서 매우 높은 도즈(very high dose)를 이렇게 구분한다. 일반 소스·드레인 도즈는 이보다 낮은 영역이다.">10의 16승 개/cm² 이상</button>이면 매우 높은 도즈로 분류한다.</p>
 <figure class="dg" data-dg="ion-implant" data-cap="이온 주입기의 구성과 주입 결과"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>이온이 멈추는 과정</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>이온이 멈추는 과정</div>
 
 <p class="th-gist">이온은 실리콘 원자핵, 전자와 부딪히며 멈춘다. 농도는 표면이 아니라 평균 깊이(Rp) 부근에서 가장 높다.</p>
 
@@ -2676,14 +2676,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>각 이온은 충돌을 거치며 조금씩 다른 경로로 멈추기 때문에 멈추는 깊이에는 분포가 생긴다. 비정질 물질에서는 이 분포가 종 모양(가우스 분포)에 가깝고, 평균 깊이를 <strong>투영 거리</strong>(Rp), 퍼진 정도를 표준편차(ΔRp)라고 부른다. 에너지를 높이면 Rp가 깊어지고 ΔRp도 커져서 분포가 넓고 낮아지며, 도즈를 늘리면 모양은 그대로 높이만 올라간다. 그래서 깊이와 농도를 서로 건드리지 않고 정할 수 있다는 것이 이온 주입의 가장 큰 장점이다. 이 분포의 최고 농도는 표면이 아니라 Rp 부근에 있고, 표면은 오히려 낮다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$N(x)=\dfrac{Q}{\sqrt{2\pi}\,\Delta R_p}\exp\!\left[-\dfrac{(x-R_p)^2}{2\Delta R_p^{2}}\right]$ · 도즈 $Q$는 분포 전체의 넓이이고, 최고 농도는 $Q/(\sqrt{2\pi}\,\Delta R_p)$이다. Rp와 ΔRp는 이온의 종류와 에너지에 따라 표나 시뮬레이션으로 얻는다.</div></details>
 
-<div class="custom-highlight-box">[면접 팁] 이온 주입의 장점을 "깊이는 에너지, 농도는 도즈로 따로 정한다"로 시작하고, 단점으로 격자 손상과 채널링을 말한 뒤, 그 대책으로 후속 어닐링과 웨이퍼 기울임·사전 비정질화를 연결하면 흐름이 깔끔하다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 결정</span>채널링과 기울임</div>
+<div class="custom-badge-heading"><span class="custom-badge">결정</span>채널링과 기울임</div>
 
 <p class="th-gist">결정의 빈 통로로 들어간 이온은 예상보다 깊이 박힌다. 웨이퍼를 살짝 기울여 이를 줄인다.</p>
 
 <p>실제 웨이퍼는 비정질이 아니라 단결정이어서 원자가 늘어선 사이에 길쭉한 빈 통로가 있다. 이온이 이 통로 방향으로 들어가면 원자핵과 거의 부딪히지 않고 훨씬 깊이 달려가, 분포에 긴 꼬리가 생긴다. 이것이 <strong>채널링</strong>이며, 의도한 것보다 깊이 도펀트가 들어가 접합이 깊어진다. 이를 막으려고 웨이퍼를 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="웨이퍼를 0~7° 범위로 기울인다고 설명한 특허 문서와, 7° 입사를 기준으로 서술한 자료가 있다. 소자와 공정에 따라 다르다.">약 7° 기울여</button> 주입하는 것이 일반적이다. 기울이면 이온이 표면 근처에서 곧바로 원자와 부딪혀 통로에 들어가지 못한다. 반대로 너무 작게 기울이면 도펀트 농도에 혹이 생기는 경우도 있다. 이 밖에 실리콘을 먼저 때려 표면을 비정질로 만든 뒤(사전 비정질화) 도펀트를 넣는 방법도 채널링을 없애는 데 쓰인다. 기울임은 마스크 가장자리에서 이온이 닿지 않는 그림자 영역을 만들기도 해서, 입사각과 마스크 두께는 함께 고려한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 손상</span>격자를 부순다</div>
+<div class="custom-badge-heading"><span class="custom-badge">손상</span>격자 손상</div>
 
 <p class="th-gist">이온이 원자를 밀어내 결정이 부서지고, 심하면 비정질층이 된다. 이 상태의 도펀트는 어닐링을 해야 활성화된다.</p>
 
@@ -2691,27 +2689,18 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="implant-damage" data-cap="주입 손상과 비정질층, 재결정과 활성화"></figure>
 
 <p>손상된 결정 속에서는 도펀트가 대부분 격자 자리가 아닌 틈새에 있어서 전기적으로 일하지 않고, 캐리어의 이동도도 크게 떨어진다. 그래서 주입은 도펀트를 위치시키는 단계이고, 도펀트를 일하게 만드는 것은 어닐링이다. 가열하면 비정질층이 아래의 결정을 본떠서 다시 결정이 되고, 이때 도펀트가 격자 자리를 차지해 활성화된다. 이 과정과 활성화·확산의 균형은 어닐링 이론에서 이어서 다룬다.</p>
-<div class="custom-highlight-box">[흔한 오해] 이온 주입 후 어닐링을 해서 이온이 균일하게 퍼진다고 생각하기 쉽다. 어닐링의 첫 번째 목적은 손상 복구와 활성화이며, 도펀트가 퍼지는 것은 오히려 억제해야 할 부작용이다.</div>
+<aside class="th-note"><b>어닐링의 목적</b>이온 주입 후 어닐링을 해서 이온이 균일하게 퍼진다고 생각하기 쉽다. 어닐링의 첫 번째 목적은 손상 복구와 활성화이며, 도펀트가 퍼지는 것은 오히려 억제해야 할 부작용이다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 제어</span>정확도가 요구되는 항목</div>
+<div class="custom-badge-heading"><span class="custom-badge">제어</span>정확도가 요구되는 항목</div>
 
 <p class="th-gist">도즈, 에너지, 입사각이 정확해야 결과가 재현된다.</p>
 
 <p>이온 주입의 재현성은 도즈와 에너지, 그리고 입사각의 정밀도에서 나온다. 한 자료는 도즈 균일도와 반복도를 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="PAC 2013 발표 자료가 정리한 주입기 요구 사항이다. 에너지 정확도는 1% 이내로 소개되어 있다.">1σ 기준 0.5% 이하</button>로 요구한다고 정리한다. 도즈는 웨이퍼에 들어간 이온의 전하량으로 재므로, 빔이 웨이퍼를 때리며 만드는 2차 전자나 표면의 전하 쌓임이 측정과 소자 모두에 오차를 만든다. 이를 줄이려고 전자를 뿌려 주는 전자 샤워(플러드 건) 같은 장치를 쓴다. 웨이퍼를 회전판에 올려 빔을 고정하고 돌리는 방식으로 열과 전하를 분산하는 장비도 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 측정</span>주입 결과 확인</div>
+<div class="custom-badge-heading"><span class="custom-badge">측정</span>주입 결과 확인</div>
 
 <p class="th-gist">깊이별 농도는 SIMS로 재고, 공정 중에는 열처리 후의 면저항으로 감시한다.</p>
 
-<p>주입한 도펀트의 깊이별 농도는 <strong>SIMS</strong>(2차 이온 질량 분석)로 얻는다. 표면을 이온 빔으로 조금씩 깎으면서 튀어나온 2차 이온의 질량을 분석하므로, 시료가 파괴되고 시료 한 점에서만 잴 수 있다. 공정 중에는 보통 열처리 후의 면저항을 네 탐침으로 재서 도즈와 활성화 정도를 간접적으로 감시한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>이온 주입은 도펀트를 이온화·가속해 웨이퍼에 박아 넣는 도핑 공정이다. 깊이는 에너지, 농도는 도즈가 정한다.</li>
-<li>이온은 핵 저지와 전자 저지로 멈추며, 깊이 분포는 투영 거리 Rp와 표준편차 ΔRp를 갖는 종 모양에 가깝다.</li>
-<li>채널링은 결정의 빈 통로로 이온이 깊이 가는 현상이고, 웨이퍼를 약 7° 기울여 막는다.</li>
-<li>주입은 격자를 부수고 도펀트를 비활성 상태로 두므로, 어닐링으로 손상을 고치고 활성화한다.</li>
-<li>SIMS는 깊이별 농도를 주지만 시료를 파괴한다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-1b001cd2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-a749ea08/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-f360b13a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">ALD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-2c6a2107/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">단차 피복성</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
+<p>주입한 도펀트의 깊이별 농도는 <strong>SIMS</strong>(2차 이온 질량 분석)로 얻는다. 표면을 이온 빔으로 조금씩 깎으면서 튀어나온 2차 이온의 질량을 분석하므로, 시료가 파괴되고 시료 한 점에서만 잴 수 있다. 공정 중에는 보통 열처리 후의 면저항을 네 탐침으로 재서 도즈와 활성화 정도를 간접적으로 감시한다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-1b001cd2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-a749ea08/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-f360b13a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">ALD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-2c6a2107/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">단차 피복성</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

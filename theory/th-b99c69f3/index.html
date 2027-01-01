@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LOCOS와 STI 소자 격리", "description": "칩에는 트랜지스터가 수십억 개 들어 있고, 이웃한 트랜지스터는 서로 전기적으로 끊어져 있어야 한다. 끊어 주지 않으면 이웃 소자 사이로 기생 전류가 흐르거나 원하지 않는 채널이 생겨 회로가 오동작한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-b99c69f3/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "LOCOS와 STI 소자 격리"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LOCOS와 STI 소자 격리", "description": "칩에는 트랜지스터가 수십억 개 들어 있고, 이웃한 트랜지스터는 서로 전기적으로 끊어져 있어야 한다. 끊어 주지 않으면 이웃 소자 사이로 기생 전류가 흐르거나 원하지 않는 채널이 생겨 회로가 오동작한다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-b99c69f3/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "LOCOS와 STI 소자 격리"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,12 +2648,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">LOCOS와 STI 소자 격리</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#LOCOS와STI소자격리</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>소자 격리</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">LOCOS와 STI 소자 격리</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#LOCOS와STI소자격리</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>소자 격리</div>
 
 <p class="th-gist">이웃한 트랜지스터 사이를 절연물로 채워 전기적으로 끊는 공정이다. 대표 방법이 LOCOS와 STI이다.</p>
 
 <p>칩에는 트랜지스터가 수십억 개 들어 있고, 이웃한 트랜지스터는 서로 전기적으로 끊어져 있어야 한다. 끊어 주지 않으면 이웃 소자 사이로 기생 전류가 흐르거나 원하지 않는 채널이 생겨 회로가 오동작한다. <strong>소자 격리</strong>(Isolation)는 트랜지스터를 만들 영역(활성 영역)들 사이의 영역(필드 영역)을 절연물로 채워 서로를 분리하는 공정이다. 대표적인 방법이 <strong>LOCOS</strong>(LOCal Oxidation of Silicon)와 <strong>STI</strong>(Shallow Trench Isolation)이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ LOCOS</span>질화막으로 가리고 산화하기</div>
+<div class="custom-badge-heading"><span class="custom-badge">LOCOS</span>질화막을 마스크로 쓴 국부 산화</div>
 
 <p class="th-gist">활성 영역을 질화막으로 가리고, 열린 자리만 열산화해 두꺼운 산화막을 키운다.</p>
 
@@ -2661,7 +2661,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="locos-beak" data-cap="LOCOS의 마스크, 필드 산화, 그리고 새 부리"></figure>
 
 <p>필드 산화막은 실리콘을 소모하며 자라므로 약 절반은 원래 표면 아래로 파고들고 나머지는 위로 솟는다. 두꺼운 막이 필요하므로 보통 습식 산화로 키운다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚖️ 한계</span>새 부리와 응력</div>
+<div class="custom-badge-heading"><span class="custom-badge">한계</span>새 부리와 응력</div>
 
 <p class="th-gist">산화가 질화막 밑으로 번져 새 부리 모양이 생긴다. 이 때문에 격리 폭을 좁히기 어렵다.</p>
 
@@ -2673,7 +2673,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>비평탄 표면</strong>: 필드 산화막이 활성 영역보다 높게 솟아 이후 공정에서 단차가 생긴다.</li>
 <li><strong>응력 결함</strong>: 필드 산화막 가장자리에 응력이 집중되면 결정 결함과 누설 전류가 생길 수 있다.</li>
 </ul>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ STI</span>홈을 파고 산화막으로 채우기</div>
+<div class="custom-badge-heading"><span class="custom-badge">STI</span>트렌치 식각과 산화막 채움</div>
 
 <p class="th-gist">실리콘에 홈을 파고 산화막으로 채운 뒤 CMP로 평탄하게 만든다. 옆으로 번지지 않아 폭을 좁게 만들 수 있다.</p>
 
@@ -2681,9 +2681,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="sti-flow" data-cap="STI 공정의 순서"></figure>
 
 <p>순서는 다음과 같다. 먼저 패드 산화막과 질화막을 올리고 포토 공정으로 활성 영역을 정한 뒤, 열린 자리의 실리콘을 건식 식각으로 판다. 질화막은 식각 마스크와 이후 연마의 기준층을 겸한다. 다음에 트렌치 벽면을 얇게 열산화하는 라이너 산화를 한다. 식각으로 상한 표면을 정리하고 모서리를 둥글게 하는 단계이다. 그 뒤 증착으로 트렌치를 산화막으로 채우는데, 좁고 깊은 홈을 빈틈없이 채우려면 HDP-CVD처럼 홈을 잘 메우는 증착이 필요하다. 이어서 CMP로 위의 산화막을 갈아내 질화막에서 멈추고, 뜨거운 인산으로 질화막을, 불산 계열 약액으로 패드 산화막을 벗기면 격리가 완성된다.</p>
-<div class="custom-highlight-box">[흔한 오해] STI는 열산화를 전혀 쓰지 않는 공정이 아니다. 트렌치를 채우기 전에 벽면에 라이너 산화를 하고, 이 산화가 모서리 모양에 영향을 준다.</div>
+<aside class="th-note"><b>STI 속의 열산화</b>STI는 열산화를 전혀 쓰지 않는 공정이 아니다. 트렌치를 채우기 전에 벽면에 라이너 산화를 하고, 이 산화가 모서리 모양에 영향을 준다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>모서리와 디봇과 보이드</div>
+<div class="custom-badge-heading"><span class="custom-badge">문제</span>모서리와 디봇과 보이드</div>
 
 <p class="th-gist">STI의 과제는 모서리의 전계 집중, 가장자리가 파이는 디봇, 속이 비는 보이드이다.</p>
 
@@ -2697,26 +2697,15 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>응력과 CMP</strong>: 트렌치를 채운 산화막이 실리콘에 응력을 주어 이동도와 도펀트 분포에 영향을 줄 수 있다. 넓은 트렌치는 CMP에서 가운데가 더 갈리는 디싱이 생기기 쉽다.</li>
 </ul>
 <p>트렌치를 깊게 팔수록 격리 능력은 좋아지지만 홈의 종횡비가 커져 채우기가 어려워진다. 깊이는 격리 성능과 채우기 난이도 사이에서 정한다.</p>
-<div class="custom-highlight-box">[실무 코멘트] STI 불량은 소자 특성과 직접 이어진다. 트렌치 모서리 모양과 디봇 깊이는 문턱 전압의 폭 의존성을 좌우하므로, 라이너 산화 조건과 질화막 제거 공정을 함께 점검한다.</div>
+<aside class="th-note"><b>트렌치 모서리와 문턱 전압</b>STI 불량은 소자 특성과 직접 이어진다. 트렌치 모서리 모양과 디봇 깊이는 문턱 전압의 폭 의존성을 좌우하므로, 라이너 산화 조건과 질화막 제거 공정을 함께 점검한다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>LOCOS와 STI</div>
+<div class="custom-badge-heading"><span class="custom-badge">비교</span>LOCOS와 STI</div>
 
 <p class="th-gist">LOCOS는 단순하지만 폭이 넓어지고, STI는 복잡하지만 좁고 평탄하다. 오늘날의 로직과 메모리는 STI를 쓴다.</p>
 
 <figure class="dg" data-dg="sti-locos" data-cap="LOCOS의 새 부리와 STI의 좁은 격리 비교"></figure>
 
-<p>LOCOS는 공정이 단순하고 폭이 서로 다른 격리 영역을 한꺼번에 만들 수 있다. 하지만 새 부리 때문에 격리 폭이 넓어지고 표면이 평평하지 않으며 응력 결함이 생긴다. STI는 홈의 폭이 식각으로 정해져 미세화에 유리하고 표면이 평탄하지만, 식각·채움·연마가 모두 필요해 공정이 복잡하고 모서리·디봇·보이드를 관리해야 한다. 미세 공정이 요구하는 격리 폭은 LOCOS로는 얻기 어려워서 오늘날의 로직과 메모리는 STI를 쓴다.</p>
-<div class="custom-highlight-box">[면접 팁] "STI가 LOCOS보다 좋다"에서 끝내지 말고 이유를 말한다. 새 부리가 없어 격리 폭이 좁고 표면이 평탄하다는 장점과, 대신 모서리·디봇·갭 필 문제를 관리해야 한다는 대가를 함께 말하면 균형 있는 답이 된다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>LOCOS는 질화막으로 활성 영역을 가리고 필드 영역을 열산화해 두꺼운 산화막을 만든다.</li>
-<li>LOCOS의 한계는 새 부리(옆으로 번지는 산화), 표면 단차, 응력 결함, 쿠이 효과이다.</li>
-<li>STI는 트렌치 식각, 라이너 산화, 산화막 채움, CMP, 질화막 제거 순서로 만든다.</li>
-<li>STI의 문제는 모서리 모양(역협폭 효과), 디봇, 보이드, 응력이다.</li>
-<li>오늘날의 미세 공정은 격리 폭이 좁고 표면이 평탄한 STI를 쓴다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-c43c6705/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">어닐링과 RTP</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c9ab4d6b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Deal-Grove 모델</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c23a5bb2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">게이트 산화막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-170e1b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">건식 산화</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li></ul></nav></div>
+<p>LOCOS는 공정이 단순하고 폭이 서로 다른 격리 영역을 한꺼번에 만들 수 있다. 하지만 새 부리 때문에 격리 폭이 넓어지고 표면이 평평하지 않으며 응력 결함이 생긴다. STI는 홈의 폭이 식각으로 정해져 미세화에 유리하고 표면이 평탄하지만, 식각·채움·연마가 모두 필요해 공정이 복잡하고 모서리·디봇·보이드를 관리해야 한다. 미세 공정이 요구하는 격리 폭은 LOCOS로는 얻기 어려워서 오늘날의 로직과 메모리는 STI를 쓴다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-c43c6705/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">어닐링과 RTP</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c9ab4d6b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Deal-Grove 모델</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c23a5bb2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">게이트 산화막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-170e1b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">건식 산화</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

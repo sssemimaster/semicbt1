@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2.5D 인터포저", "description": "대표적인 쓰임은 AI 가속기이다. 연산 칩 옆에 HBM을 여러 개 붙이고 실리콘 인터포저로 잇는다. 연산 칩이 빨라져도 데이터가 제때 오지 않으면 쉬어야 한다.", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2026-12-28", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-8529cc0e/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "2.5D 인터포저"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2.5D 인터포저", "description": "대표적인 쓰임은 AI 가속기이다. 연산 칩 옆에 HBM을 여러 개 붙이고 실리콘 인터포저로 잇는다. 연산 칩이 빨라져도 데이터가 제때 오지 않으면 쉬어야 한다.", "inLanguage": "ko", "articleSection": "차세대 첨단 기술", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-8529cc0e/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "2.5D 인터포저"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,7 +2648,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 어드밴스드 패키징 <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">2.5D 인터포저</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#2.5D인터포저</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>2.5D 인터포저</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 어드밴스드 패키징 <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">2.5D 인터포저</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#2.5D인터포저</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>2.5D 인터포저</div>
 
 <p class="th-gist">여러 칩을 얇은 판 위에 나란히 올리고, 판 속의 촘촘한 배선으로 잇는 구조이다. 그 판이 인터포저이다.</p>
 
@@ -2656,14 +2656,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>대표적인 쓰임은 AI 가속기이다. 연산 칩 옆에 HBM을 여러 개 붙이고 실리콘 인터포저로 잇는다.</p>
 <figure class="dg" data-dg="interposer-25d" data-cap="인터포저가 필요한 이유, 칩-인터포저-기판 단면, 신호 경로, 크기 한계와 브리지"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">🌱 필요성</span>기판으로는 이을 수 없는 신호의 수</div>
+<div class="custom-badge-heading"><span class="custom-badge">필요성</span>기판으로는 이을 수 없는 신호의 수</div>
 
 <p class="th-gist">HBM 하나에는 신호선이 천 개 넘게 필요하다. 패키지 기판의 굵은 배선으로는 이만큼을 좁은 폭에 넣을 수 없다.</p>
 
 <p>연산 칩이 빨라져도 데이터가 제때 오지 않으면 쉬어야 한다. 데이터를 많이 보내려면 선 하나를 빠르게 쓰거나 선을 많이 놓아야 한다. 선을 빠르게 쓰면 전력이 많이 들고 신호를 되살리는 회로가 복잡해진다. HBM은 선을 아주 많이 놓고 하나하나는 무리하지 않는 속도로 쓴다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="HBM3까지 스택 하나의 데이터 신호는 1,024개이고, HBM4에서 2,048개로 늘었다. 전원과 제어 신호는 따로 있다.">HBM의 신호선 수</button></p>
 <p>문제는 이 선들을 놓을 자리이다. 패키지 기판의 배선은 폭과 간격이 보통 10 µm 안팎이라, 칩 가장자리에서 나오는 수천 개의 선을 받을 수 없다. 실리콘 인터포저는 반도체 공정으로 배선을 만들어 폭과 간격을 1 µm 안팎까지 줄일 수 있다. 같은 폭에 훨씬 많은 선을 놓을 수 있고, 칩 사이의 거리도 짧아 신호 하나에 드는 전력이 줄어든다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🔬 구조</span>칩에서 기판까지의 층</div>
+<div class="custom-badge-heading"><span class="custom-badge">구조</span>칩에서 기판까지의 층</div>
 
 <p class="th-gist">칩은 마이크로 범프로 인터포저에, 인터포저는 더 큰 범프로 기판에 붙는다. 인터포저 속은 배선층과 TSV이다.</p>
 
@@ -2675,16 +2675,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>패키지 기판</strong>: 인터포저를 받치고 메인보드에 맞는 넓은 간격으로 신호를 펼친다.</li>
 </ul>
 <p>인터포저에 트랜지스터를 넣지 않고 배선만 두면 <strong>수동 인터포저</strong>, 회로까지 넣으면 <strong>능동 인터포저</strong>라고 한다. 지금 널리 쓰는 것은 만들기 쉽고 수율이 높은 수동 쪽이다.</p>
-<div class="custom-highlight-box">[면접 팁] 신호를 둘로 나눠 말하면 정리된다. 칩과 칩 사이의 신호는 인터포저의 배선층에서 끝나고, 전원과 외부 신호만 TSV를 지나 기판으로 내려간다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">⚖️ 한계</span>커질수록 어려워지는 실리콘 인터포저</div>
+<div class="custom-badge-heading"><span class="custom-badge">한계</span>커질수록 어려워지는 실리콘 인터포저</div>
 
 <p class="th-gist">노광 장비가 한 번에 찍는 면적보다 큰 인터포저는 나눠 찍어 이어야 한다. 커질수록 휘고 비싸진다.</p>
 
 <p>HBM을 여러 개 붙이려면 인터포저가 커져야 한다. 노광 장비가 한 번에 찍을 수 있는 면적에는 한계가 있어서, 이보다 큰 인터포저는 나눠 찍은 배선을 경계에서 이어 붙인다. 웨이퍼 한 장에서 나오는 수도 줄어든다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="현재 노광 장비의 최대 노광 영역은 26 mm × 33 mm로 약 858 mm²이다.">한 번에 찍는 면적</button></p>
 <p>크고 얇은 판은 잘 휜다. 실리콘 인터포저와 유기 재료 기판은 열팽창이 달라서, 솔더를 녹이는 온도에 올렸다가 식히면 휘면서 범프가 떨어지거나 눌린다. 열도 문제이다. 뜨거운 연산 칩과 온도에 민감한 HBM이 가까이 있어서, 한쪽의 열이 다른 쪽으로 넘어간다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 비교</span>실리콘, 유기 재료, 브리지</div>
+<div class="custom-badge-heading"><span class="custom-badge">비교</span>실리콘, 유기 재료, 브리지</div>
 
 <p class="th-gist">실리콘은 촘촘하지만 비싸고, 유기 인터포저는 싸지만 배선이 굵다. 필요한 곳만 실리콘으로 잇는 브리지가 절충안이다.</p>
 
@@ -2715,21 +2713,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tbody>
 </table></div>
 <p>브리지 방식은 칩과 칩이 맞닿는 경계에만 작은 실리콘 조각을 묻는다. 큰 실리콘 판이 필요 없어서 면적의 한계를 피할 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>조립 뒤의 불량이 비싼 이유</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>조립 뒤의 불량이 비싼 이유</div>
 
 <p class="th-gist">이미 비싼 칩과 HBM을 올린 뒤에 불량이 나면 모두 버려야 한다. 올리기 전의 검사가 중요하다.</p>
 
 <p>2.5D 패키지는 연산 칩과 여러 개의 HBM이 한 몸이 된다. 조립한 뒤에 범프 하나가 끊어져도 전체를 버리게 될 수 있다. 그래서 칩은 양품으로 확인된 것만 쓰고, 인터포저도 칩을 올리기 전에 배선이 끊기거나 붙은 곳이 없는지 전기로 검사한다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 배선 간격을 좁히면 저항이 커지고 이웃 선의 신호가 섞인다. 그래서 신호선 사이에 접지선을 넣고, 배선 길이를 짧게 잡고, 선 하나의 속도를 무리하게 올리지 않는다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>2.5D는 칩을 인터포저 위에 나란히 놓고 미세 배선으로 잇는 구조이다. 3D는 칩을 위아래로 쌓는다.</li>
-<li>HBM처럼 신호선이 천 개가 넘는 연결은 패키지 기판의 배선으로 감당하기 어렵다.</li>
-<li>칩 사이의 신호는 인터포저의 배선층을, 전원과 외부 신호는 TSV를 지난다.</li>
-<li>실리콘 인터포저의 한계는 노광 면적, 휨, 비용이고, 대안은 유기 인터포저와 실리콘 브리지이다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-aa6a5304/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">칩렛과 UCIe</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-2ed0b60b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">팬아웃 웨이퍼 레벨 패키지 (FOWLP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8f8e019c/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">HBM 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-331f30c3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">하이브리드 본딩</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li></ul></nav></div>
+<aside class="th-note"><b>배선 간격의 한계</b>배선 간격을 좁히면 저항이 커지고 이웃 선의 신호가 섞인다. 그래서 신호선 사이에 접지선을 넣고, 배선 길이를 짧게 잡고, 선 하나의 속도를 무리하게 올리지 않는다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-aa6a5304/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">칩렛과 UCIe</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-2ed0b60b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">팬아웃 웨이퍼 레벨 패키지 (FOWLP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8f8e019c/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">HBM 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-331f30c3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">하이브리드 본딩</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

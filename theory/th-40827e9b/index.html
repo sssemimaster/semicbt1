@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "전자 이동(Electromigration)", "description": "고체 금속이 녹는 것이 아니라 고체 상태의 원자가 확산하는 현상이라는 점이 중요하다. 이 현상은 배선이 뜨거워서 녹는 것과는 다르다. 원자가 한쪽으로 이동하려면 두 가지가 필요하다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-40827e9b/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "전자 이동(Electromigration)"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "전자 이동(Electromigration)", "description": "고체 금속이 녹는 것이 아니라 고체 상태의 원자가 확산하는 현상이라는 점이 중요하다. 이 현상은 배선이 뜨거워서 녹는 것과는 다르다. 원자가 한쪽으로 이동하려면 두 가지가 필요하다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-40827e9b/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "전자 이동(Electromigration)"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,7 +2648,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">전자 이동(Electromigration)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#전자이동(Electromigration)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">✏️ 현상</span>전자 이동</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">전자 이동(Electromigration)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#전자이동(Electromigration)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">현상</span>전자 이동</div>
 
 <p class="th-gist">큰 전류가 오래 흐를 때 금속 원자가 전자에 밀려 이동하는 현상이다. 빠져나간 곳은 끊어지고 쌓인 곳은 이웃 배선과 붙는다.</p>
 
@@ -2656,16 +2656,16 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>고체 금속이 녹는 것이 아니라 고체 상태의 원자가 확산하는 현상이라는 점이 중요하다. 이 현상은 배선이 뜨거워서 녹는 것과는 다르다.</p>
 <figure class="dg" data-dg="electromigration" data-cap="전자 바람이 만드는 보이드·힐록과 이를 줄이는 대책"></figure>
 
-<div class="custom-highlight-box">[흔한 오해] 전자 이동은 전류의 열 때문에 배선이 녹아서 끊어지는 현상이 아니다. 고체 상태에서 원자가 확산으로 천천히 이동해 보이드가 자라는 현상이고, 열은 확산을 빠르게 하는 요인일 뿐이다.</div>
+<aside class="th-note"><b>용융과의 차이</b>전자 이동은 전류의 열 때문에 배선이 녹아서 끊어지는 현상이 아니다. 고체 상태에서 원자가 확산으로 천천히 이동해 보이드가 자라는 현상이고, 열은 확산을 빠르게 하는 요인일 뿐이다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 원인</span>구동력과 확산</div>
+<div class="custom-badge-heading"><span class="custom-badge">원인</span>구동력과 확산</div>
 
 <p class="th-gist">전자가 원자를 미는 힘과, 원자가 움직일 수 있게 하는 온도가 함께 작용한다.</p>
 
 <p>원자가 한쪽으로 이동하려면 두 가지가 필요하다. 하나는 원자를 한 방향으로 미는 <strong>구동력</strong>이고, 다른 하나는 원자가 실제로 움직일 수 있게 하는 <strong>확산</strong>이다.</p>
 <p>구동력은 두 가지 힘의 합이다. 전기장이 금속 이온을 끄는 직접적인 힘과, 움직이는 전자가 원자에 부딪히며 운동량을 넘기는 <strong>전자 바람</strong> 힘이다. 금속 배선에서는 전자 바람이 더 크므로 원자는 전자가 가는 방향, 곧 전류의 반대 방향으로 밀려 양극 쪽으로 이동한다. 그래서 전자가 들어오는 음극 쪽에서 원자가 모자라 보이드가 생기고, 양극 쪽에서는 원자가 쌓여 힐록이 생긴다.</p>
 <p>확산은 온도의 영향을 크게 받는다. 온도가 높으면 원자가 격자 자리에서 벗어나 움직이기 쉬워진다. 이동이 가장 쉬운 길은 격자 안쪽이 아니라 계면과 결정립 경계처럼 원자가 느슨하게 놓인 곳이다. 그래서 전류 밀도가 크고 온도가 높을수록, 그리고 빠른 확산 경로가 많을수록 전자 이동이 심해진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 경로</span>알루미늄과 구리의 차이</div>
+<div class="custom-badge-heading"><span class="custom-badge">경로</span>알루미늄과 구리의 차이</div>
 
 <p class="th-gist">알루미늄은 결정립 경계로, 구리는 주로 캡핑막과 만나는 윗면 계면으로 원자가 이동한다.</p>
 
@@ -2675,7 +2675,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="구리 배선에서 캡 계면을 따른 이동은 약 0.6~0.8 eV로 보고된다. 결정립 경계 이동도 비슷하게 약 0.7~0.8 eV로 보고되며, 구조에 따라 어느 경로가 지배하는지가 달라진다.">활성화 에너지</button></p>
 <p>선폭이 좁아지면 결정립 경계가 이어진 길이 늘어나 결정립 경계 이동의 비중이 커진다. 배선 폭에 따라 지배적인 경로가 달라질 수 있어서 한 가지 대책만으로는 충분하지 않다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 수명</span>수명 모델과 가속 시험</div>
+<div class="custom-badge-heading"><span class="custom-badge">수명</span>수명 모델과 가속 시험</div>
 
 <p class="th-gist">수명은 전류 밀도와 온도가 높을수록 짧아진다. 가혹한 조건에서 시험한 뒤 사용 조건의 수명을 예측한다.</p>
 
@@ -2685,9 +2685,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>식이 말하는 내용은 두 가지이다. 전류 밀도가 커지면 수명이 거듭제곱으로 줄고, 온도가 올라가면 수명이 지수적으로 줄어든다. 따라서 전류 밀도와 온도 모두 수명 설계에서 중요하다. 고장 시간은 같은 조건에서도 배선마다 퍼져 있어서 대수 정규 분포로 다루고, 평균 대신 절반이 고장 나는 시간(t50)과 분포의 폭으로 나타낸다.</p>
 <figure class="dg" data-dg="em-black" data-cap="전류 밀도와 온도가 수명에 미치는 영향, 가속 시험과 외삽"></figure>
 
-<div class="custom-highlight-box">[면접 팁] 수명이 전류 밀도의 거듭제곱에 반비례하고 온도에는 지수적으로 민감하다는 Black 식의 경향을 알아 두면 좋다. 식을 외우기보다 전류 밀도와 온도가 둘 다 중요한 이유를 말로 설명하면 된다. 가속 시험으로 얻은 수명을 사용 조건으로 연장해 예측한다는 점도 덧붙인다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 블레치 효과</span>짧은 배선은 견딘다</div>
+<div class="custom-badge-heading"><span class="custom-badge">블레치 효과</span>짧은 배선의 내성</div>
 
 <p class="th-gist">짧은 배선에서는 쌓인 원자가 되미는 힘이 생겨 이동이 멈춘다. 그래서 더 큰 전류를 견딘다.</p>
 
@@ -2696,14 +2694,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="전류 밀도와 길이의 곱이 한계값보다 작은 배선은 전자 이동으로 고장 나지 않는 것으로 취급한다. 한계 길이는 대략 10~100 μm 정도로 알려져 있고, 공정과 구조에 따라 다르다.">블레치 길이의 크기</button></p>
 <p>그래서 짧은 배선은 같은 선폭에서 더 큰 전류를 허용할 수 있다. 다만 이 효과는 양 끝이 원자를 막아 주는 구조일 때만 성립한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>구리 배선에서 불량이 생기는 곳</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>구리 배선에서 불량이 생기는 곳</div>
 
 <p class="th-gist">전류가 몰리는 비아 바닥에서 보이드가 가장 먼저 생긴다.</p>
 
 <p>가장 흔한 곳은 <strong>비아 바닥</strong>이다. 아래 배선으로 전류가 들어가는 비아 바닥은 전류가 모퉁이로 몰리고 원자의 이동 길이 막혀 있지 않아 보이드가 먼저 생긴다. 구리와 캡핑막의 계면, 구리와 배리어가 만나는 모서리도 보이드가 시작되는 자리이다.</p>
 <p>전류가 없어도 비슷한 보이드가 생길 수 있다. 구리와 층간 절연막의 열팽창 차이로 비아에 응력이 걸리고, 이 응력 때문에 구리 원자가 이동해 비아 바닥에 보이드가 생기는 현상을 <strong>스트레스 마이그레이션</strong>이라고 한다. 전자 이동과는 독립된 원인이지만 둘이 겹쳐서 보이드 형성을 가속할 수 있다.</p>
 <p>미세 배선에서는 같은 이유로 문제가 커진다. 단면이 작아 전류 밀도가 커지고, low-k 막은 열이 잘 빠지지 않아 온도가 오르기 쉽다. 수율 면에서도 초기에 불량이 나타나지 않고 사용 중에 고장 나는 형태라서 출하 후 신뢰성 문제로 이어진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 개선</span>전자 이동을 줄이는 방법</div>
+<div class="custom-badge-heading"><span class="custom-badge">개선</span>전자 이동을 줄이는 방법</div>
 
 <p class="th-gist">구리 윗면의 계면을 단단하게 하고, 전류 밀도와 온도를 낮추면 수명이 길어진다.</p>
 
@@ -2712,16 +2710,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>합금</strong>: 구리에 망간이나 알루미늄을 소량 넣으면 구리와 캡 계면에서의 확산이 느려지고 활성화 에너지가 약 0.2 eV 올라간다는 보고가 있다.</li>
 <li><strong>배선 설계</strong>: 배선을 넓혀 전류 밀도를 낮추고, 전류가 많이 흐르는 곳에는 비아를 여러 개 둔다. 블레치 효과를 이용해 배선을 짧게 끊어 놓기도 한다.</li>
 <li><strong>온도 관리</strong>: 열이 쌓이지 않도록 설계해 배선 온도를 낮춘다.</li>
-</ul>
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>전자 바람이 금속 원자를 전자 흐름 방향으로 밀어, 음극 쪽에 보이드, 양극 쪽에 힐록이 생긴다.</li>
-<li>높은 전류 밀도와 높은 온도가 수명을 줄이고, Black 식은 전류 밀도의 거듭제곱과 온도의 지수 함수로 나타낸다.</li>
-<li>알루미늄은 결정립 경계가 주된 길이고 Al-Cu 합금과 대나무 구조로 개선했다. 구리는 캡 계면이 가장 빠른 길이다.</li>
-<li>금속 캡, 구리 합금, 계면 처리로 계면 이동을 줄인다.</li>
-<li>양 끝이 막힌 짧은 배선은 되밀림 응력으로 버틴다(블레치 효과).</li>
-<li>비아 바닥이 가장 취약하고, 열응력에 의한 스트레스 마이그레이션도 구분해서 안다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-5ecb8601/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Low-k 절연막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-e60ec1a1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">금속 실리사이드와 콘택</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-875b276d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">구리 다마신 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-262a617f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">배리어 메탈</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

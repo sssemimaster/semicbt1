@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "습식 식각", "description": "습식 식각은 세 단계로 진행된다. 먼저 약액 속의 반응 물질이 막 표면까지 이동하고, 표면에서 반응해 막이 녹으며, 반응 부산물이 표면에서 멀어진다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d61158aa/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "습식 식각"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "습식 식각", "description": "습식 식각은 세 단계로 진행된다. 먼저 약액 속의 반응 물질이 막 표면까지 이동하고, 표면에서 반응해 막이 녹으며, 반응 부산물이 표면에서 멀어진다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d61158aa/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "습식 식각"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,12 +2648,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 4. 식각 공정 (Etching) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">습식 식각</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#습식식각</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>습식 식각</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 4. 식각 공정 (Etching) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">습식 식각</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#습식식각</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>습식 식각</div>
 
 <p class="th-gist">약액으로 막을 녹여 내는 식각이다. 단순하고 선택비가 높지만 방향성이 없어 미세 패턴에는 맞지 않는다.</p>
 
 <p><strong>습식 식각</strong>(Wet etching)은 웨이퍼를 약액에 담그거나 약액을 뿌려, 마스크가 가리지 않은 막을 화학 반응으로 녹여 내는 식각이다. 막이 약액과 반응해 용액에 녹는 물질로 바뀌어 떨어져 나간다. 장비가 단순하고 빠르며 플라즈마 손상이 없고, 약액이 녹이는 물질이 정해져 있어 선택비가 높다. 반면 방향성이 없어서 미세한 패턴을 만드는 데는 한계가 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>식각이 진행되는 세 단계</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>식각이 진행되는 세 단계</div>
 
 <p class="th-gist">약액이 표면에 닿고, 반응하고, 부산물이 빠져나간다. 가장 느린 단계가 속도를 정한다.</p>
 
@@ -2664,14 +2664,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">반응이 속도를 정하는 경우 식각 속도는 $R = R_0 \, e^{-E_a/kT}$로 온도에 지수적으로 의존한다. 여기서 $E_a$는 활성화 에너지, $k$는 볼츠만 상수, $T$는 절대 온도이다. 확산이 속도를 정하는 경우에는 표면 근처의 경계층이 얇을수록 속도가 커지므로 교반에 의존한다.</div></details>
 
 <p>식각 중 수소 같은 기체 부산물이 거품이 되어 표면에 붙으면 그 자리의 식각이 막히므로, 교반이나 초음파로 거품을 떼어 내기도 한다. 또 좁은 구멍 속으로 약액이 잘 들어가도록 계면활성제를 약액에 섞는다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 등방성</span>모든 방향으로 깎이는 식각</div>
+<div class="custom-badge-heading"><span class="custom-badge">등방성</span>모든 방향으로 깎이는 식각</div>
 
 <p class="th-gist">모든 방향으로 비슷하게 깎여서 마스크 밑까지 파이는 언더컷이 생긴다.</p>
 
 <p>대부분의 습식 식각은 방향 없이 모든 방향으로 비슷한 속도로 깎는 <strong>등방성</strong> 식각이다. 아래로 파고드는 만큼 옆으로도 파고들어서 마스크 아래까지 깎이는 언더컷이 생긴다. 막 두께만큼 파면 옆으로도 그만큼 깎이므로, 선폭이 막 두께보다 작은 미세 패턴에는 쓰기 어렵다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="강의 자료에서는 습식 식각이 약 3 µm보다 좁은 패턴을 정의하기에 적합하지 않다고 설명한다.">습식 식각이 적합하지 않은 선폭</button> 오늘날 미세한 패턴을 만드는 일은 건식 식각이 맡는다.</p>
 <figure class="dg" data-dg="wet-etch" data-cap="습식 식각의 등방성, 언더컷, 높은 선택비"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 약액</span>막마다 정해진 약액</div>
+<div class="custom-badge-heading"><span class="custom-badge">약액</span>막마다 정해진 약액</div>
 
 <p class="th-gist">막마다 쓰는 약액이 정해져 있다. 산화막은 불산, 질화막은 뜨거운 인산이 대표적이다.</p>
 
@@ -2682,7 +2682,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>알루미늄</strong>: 인산, 질산, 아세트산, 물을 섞은 용액이 쓰인다. 질산이 알루미늄을 산화시키고 인산이 그 산화물을 녹이는 방식이다.</li>
 <li><strong>실리콘</strong>: 아래에서 따로 설명한다. HF만으로는 실리콘을 깎을 수 없다.</li>
 </ul>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 실리콘</span>둥근 식각과 각진 식각</div>
+<div class="custom-badge-heading"><span class="custom-badge">실리콘</span>둥근 식각과 각진 식각</div>
 
 <p class="th-gist">질산과 불산의 혼합액은 둥글게, KOH 같은 알칼리는 결정 방향을 따라 각지게 깎는다.</p>
 
@@ -2690,22 +2690,22 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="we-si" data-cap="질산·불산 혼합액의 둥근 식각과 KOH의 각진 식각"></figure>
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="(100) 결정면이 (111) 결정면보다 400배 가까이 빠르게 깎인다고 서술한 자료가 있다. 용액 조성과 온도에 따라 달라진다.">KOH의 방향 선택비</button> 다만 KOH는 칼륨 이온이 산화막에 들어가 이동성 이온 오염을 일으킬 수 있어, 트랜지스터를 만드는 공정에는 쓰지 않고 센서나 MEMS처럼 깊은 홈이 필요한 곳에서 쓴다.</p>
-<div class="custom-highlight-box">[흔한 오해] HF는 산화막을 녹이지만 실리콘은 거의 깎지 않는다. 실리콘을 습식으로 깎으려면 질산을 섞거나 KOH 같은 알칼리 용액을 써야 한다.</div>
+<aside class="th-note"><b>HF와 실리콘</b>HF는 산화막을 녹이지만 실리콘은 거의 깎지 않는다. 실리콘을 습식으로 깎으려면 질산을 섞거나 KOH 같은 알칼리 용액을 써야 한다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 관리</span>약액 조건의 관리</div>
+<div class="custom-badge-heading"><span class="custom-badge">관리</span>약액 조건의 관리</div>
 
 <p class="th-gist">약액의 조성, 온도, 교반, 시간이 곧 공정 변수이다. 이 값을 일정하게 지켜야 식각 속도가 흔들리지 않는다.</p>
 
 <p>습식 식각은 약액이 곧 공정 변수이다. 식각 속도는 약액의 조성, 온도, 교반, 시간에 좌우되므로 이 값들을 일정하게 유지해야 한다. 약액은 쓰는 동안 소모되고 부산물이 쌓이므로 정해진 주기로 갈거나 보충한다. 뜨거운 인산 용액이 대표적이다. 물은 계속 증발하고, 질화막이 녹으며 생긴 실리카가 쌓인다. 용액에 녹아 있는 실리콘이 많으면 산화막 식각 속도가 크게 낮아져 선택비가 오르지만, 포화 한계를 넘으면 실리카가 입자로 석출되어 불량의 원인이 된다. 그래서 물의 양과 실리콘 농도를 감시하며 관리한다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="문헌에서는 165 ℃에서 실리콘 포화 농도가 약 120 ppm이라고 서술한다. 온도마다 값이 다르다.">실리카 석출의 한계</button></p>
 <p>여러 장을 약액 조에 한꺼번에 담그는 방식 외에, 웨이퍼를 한 장씩 돌리며 약액을 뿌리는 단일 웨이퍼 방식이 첨단 공정에서 늘고 있다. 오염이 적고 공정 제어가 유연하며, 회전 속도와 약액을 머무르게 하는 시간, 온도가 식각 속도와 균일도에 영향을 준다. 약액은 화학 물질이므로 취급과 배기의 안전 문제와 약액·초순수 비용도 부담이다.</p>
-<div class="custom-highlight-box">[실무 코멘트] 같은 인산 조에서도 새 약액과 오래 쓴 약액은 식각 속도와 선택비가 다르다. 그래서 약액을 갈아 주는 주기와 첫 웨이퍼 영향도 공정 관리 항목이다.</div>
+<aside class="th-note"><b>약액의 수명</b>같은 인산 조에서도 새 약액과 오래 쓴 약액은 식각 속도와 선택비가 다르다. 그래서 약액을 갈아 주는 주기와 첫 웨이퍼 영향도 공정 관리 항목이다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>패턴 쓰러짐</div>
+<div class="custom-badge-heading"><span class="custom-badge">문제</span>패턴 쓰러짐</div>
 
 <p class="th-gist">가늘고 높은 구조는 말리는 동안 액체의 표면장력에 끌려 쓰러질 수 있다.</p>
 
 <p>패턴이 작아지고 구조가 높아지면 습식 공정에서 새로운 문제가 생긴다. 식각 뒤 린스하고 말리는 동안 좁은 구조 사이의 액체가 표면장력으로 구조를 끌어당겨 쓰러뜨리는 <strong>패턴 쓰러짐</strong>이다. 3D 낸드는 산화막과 질화막을 번갈아 쌓은 뒤 질화막만 옆으로 녹여 내는데, 이때 뜨거운 인산을 쓰므로 남은 산화막 층이 약해지고 쓰러지기 쉽다. 이 문제를 줄이려고 말리는 방법을 바꾸거나, 약액이 필요 없는 건식 방식으로 질화막을 제거하는 방법도 연구된다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 쓰임</span>막을 통째로 벗기거나 씻어 낼 때</div>
+<div class="custom-badge-heading"><span class="custom-badge">쓰임</span>막을 통째로 벗기거나 씻어 낼 때</div>
 
 <p class="th-gist">패턴을 새기기보다 막을 통째로 벗기거나 표면을 씻어 낼 때 쓴다.</p>
 
@@ -2715,17 +2715,6 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li>박막을 쌓기 전 표면의 자연 산화막 제거(HF 처리)</li>
 <li>3D 낸드의 희생 질화막을 옆으로 녹여 내기</li>
 <li>실리콘 표면 손상층과 오염층 제거</li>
-</ul>
-<div class="custom-highlight-box">[면접 팁] 습식 식각의 장점(선택비, 단순함)과 단점(등방성, 언더컷, 약액 관리)을 짝지어 말하고, 건식 식각과 역할을 나누어 쓴다는 점까지 답하면 좋다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>습식 식각은 반응 물질 이동, 표면 반응, 부산물 이동의 세 단계이며 가장 느린 단계가 속도를 정한다.</li>
-<li>반응이 느리면 온도에, 확산이 느리면 교반에 민감하다.</li>
-<li>대체로 등방성이라 언더컷이 생겨 미세 패턴에는 부적합하지만 선택비가 높다.</li>
-<li>산화막은 HF나 BOE, 질화막은 뜨거운 인산, 알루미늄은 인산·질산·아세트산 혼합액으로 깎는다.</li>
-<li>실리콘은 질산+불산(둥글게)이나 KOH(결정면 따라 각지게)로 깎는다. HF만으로는 깎지 못한다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-edea9c66/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Bowing 현상</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-b942bbf5/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">식각 선택비</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-bf6c60f4/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">건식 식각</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li><li><a href="../th-38867/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">플라즈마 식각</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 4. 식각 공정 (Etching)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

@@ -400,7 +400,7 @@
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
     @media (min-width: 1000px) {
       .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .th-row { display: block; } .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PVD 공정", "description": "PVD는 원료에서 원자를 떼어 내는 방법에 따라 크게 둘로 나뉜다. 증발은 재료를 가열해 증기로 만들고, 스퍼터링은 이온으로 원료를 때려서 원자를 튕겨 낸다. 두 방식의 가장 큰 차이는 원자가 가진 에너지이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-1b001cd2/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "PVD 공정"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PVD 공정", "description": "PVD는 원료에서 원자를 떼어 내는 방법에 따라 크게 둘로 나뉜다. 증발은 재료를 가열해 증기로 만들고, 스퍼터링은 이온으로 원료를 때려서 원자를 튕겨 낸다. 두 방식의 가장 큰 차이는 원자가 가진 에너지이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-1b001cd2/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "PVD 공정"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,14 +2648,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 9분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">PVD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#PVD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">📘 정의</span>PVD</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">PVD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#PVD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>PVD</div>
 
 <p class="th-gist">고체 원료에서 원자를 떼어 내 웨이퍼에 그대로 옮겨 쌓는 증착이다. 금속 막에 주로 쓴다.</p>
 
 <p><strong>PVD</strong>(Physical Vapor Deposition, 물리적 기상 증착)는 고체 재료를 물리적인 방법으로 원자 단위까지 떼어 내 웨이퍼 위에 옮겨 쌓는 증착 방식이다. CVD나 ALD는 가스끼리 화학 반응을 일으켜 새로운 물질을 막으로 만들지만, PVD는 쌓을 재료가 이미 원료(타깃)에 들어 있고 그 재료가 그대로 웨이퍼로 옮겨 간다. 그래서 막의 조성이 원료와 거의 같고 순도를 높게 유지하기 쉽다. 반도체에서는 주로 금속 막을 만드는 데 쓰인다. 구리 배선의 배리어와 시드층, 알루미늄 배선, 접촉부의 티타늄·탄탈럼·텅스텐 계열 막이 대표적이다.</p>
-<div class="custom-highlight-box">[흔한 오해] PVD는 오래된 방식이라 대체되었다고 생각하기 쉽다. 단차 피복성이 필요한 곳은 CVD와 ALD로 넘어갔지만, 금속 막의 순도와 밀착, 낮은 공정 온도가 필요한 배리어·시드층이나 배선용 막에는 이온화 PVD가 지금도 쓰인다.</div>
+<aside class="th-note"><b>PVD가 남아 있는 자리</b>PVD는 오래된 방식이라 대체되었다고 생각하기 쉽다. 단차 피복성이 필요한 곳은 CVD와 ALD로 넘어갔지만, 금속 막의 순도와 밀착, 낮은 공정 온도가 필요한 배리어·시드층이나 배선용 막에는 이온화 PVD가 지금도 쓰인다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 방식</span>증발과 스퍼터링</div>
+<div class="custom-badge-heading"><span class="custom-badge">방식</span>증발과 스퍼터링</div>
 
 <p class="th-gist">증발은 원료를 가열하고, 스퍼터링은 이온으로 때린다. 막이 치밀하고 조성이 유지되는 스퍼터링이 주류이다.</p>
 
@@ -2664,7 +2664,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p>두 방식의 가장 큰 차이는 원자가 가진 에너지이다. 증발한 원자는 열에너지 수준의 낮은 에너지로 날아오지만, 스퍼터링으로 튕겨 나온 원자는 훨씬 넓은 범위의 큰 에너지를 갖는다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="증발 원자는 대략 0.1~0.3 eV, 스퍼터링 원자는 대략 5~50 eV 범위로 알려져 있다. 교육용 자료에서 가져온 대략적인 범위이며 재료와 조건에 따라 달라진다.">에너지 차이의 크기</button> 에너지가 큰 원자는 웨이퍼 표면에 부딪히며 조금 더 단단히 자리를 잡으므로, 스퍼터링 막은 대체로 치밀하고 밑의 층에 잘 붙는다. 증발 막은 에너지가 낮아 밀착이 약한 편이다.</p>
 <p>합금을 만들 때도 차이가 난다. 원료가 두 원소의 합금이면 증발에서는 증기압이 높은 원소가 먼저 많이 날아가 막의 조성이 원료와 달라진다. 스퍼터링은 충돌로 원자를 떼어 내는 방식이어서 막의 조성이 타깃과 거의 같다. 다만 이를 두고 증발이 열등하다고 할 수는 없다. 증발은 아주 낮은 압력에서 이루어져 순도가 높은 막을 얻기 쉽다는 장점이 있다. 반도체 양산에서 금속 막을 쌓는 데에는 주로 스퍼터링을 쓴다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">⚙️ 원리</span>스퍼터링</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>스퍼터링</div>
 
 <p class="th-gist">아르곤 이온이 타깃을 때리면 금속 원자가 튕겨 나와 웨이퍼에 쌓인다.</p>
 
@@ -2673,7 +2673,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p>이온 하나가 때릴 때 튕겨 나오는 원자의 평균 개수를 <strong>스퍼터링 수율</strong>이라 한다. 수율은 타깃 재료, 부딪히는 이온의 종류, 이온의 에너지와 입사 각도에 따라 달라지며, 수율이 클수록 같은 이온 수로 더 많은 원자가 나와 증착 속도가 빨라진다. 아르곤을 쓰는 것은 타깃과 화학 반응을 하지 않고 다루기 쉬운 비활성 기체이기 때문이다. 질소나 산소를 아르곤과 함께 넣으면 타깃 원자가 날아오는 도중이나 웨이퍼 위에서 이 가스와 반응해 질화물이나 산화물 막이 되는데, 이를 <strong>반응성 스퍼터링</strong>이라 한다. 티타늄 타깃에 질소를 섞어 TiN을 만드는 것이 대표적이다. 이때 타깃 표면에도 질화막이 생기면 스퍼터링이 잘 안 되어 증착 속도가 크게 떨어지므로, 전력과 가스 유량을 정밀하게 맞춰야 한다.</p>
 <p>원자가 튕겨 나오는 방향도 중요하다. 타깃에서 나온 원자는 한 방향이 아니라 타깃 면의 수직 방향을 중심으로 넓게 퍼지는 분포를 갖는다. 이 넓은 퍼짐이 뒤에서 다룰 깊은 구멍 안쪽 증착 문제의 원인이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 장치</span>마그네트론</div>
+<div class="custom-badge-heading"><span class="custom-badge">장치</span>마그네트론</div>
 
 <p class="th-gist">타깃 뒤의 자석이 전자를 표면 가까이 붙들어 이온을 늘린다. 그만큼 증착이 빨라진다.</p>
 
@@ -2681,7 +2681,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="sp-magnet" data-cap="자기장이 전자를 가두어 타깃 앞에 플라즈마를 모은다"></figure>
 
 <p>자기장이 센 자리에 이온이 몰리므로 타깃이 균일하게 닳지 않고 고리 모양으로 깊게 파인다. 이를 줄이려고 자석을 타깃 뒤에서 회전시키거나 훑게 하며, 타깃이 닳을수록 막 두께 균일도와 증착 속도가 달라지므로 타깃 수명 관리가 중요하다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">🎚️ 변수</span>증착 속도와 막 성질을 정하는 조건</div>
+<div class="custom-badge-heading"><span class="custom-badge">변수</span>증착 속도와 막 성질을 정하는 조건</div>
 
 <p class="th-gist">전력은 증착 속도를, 압력과 거리는 원자가 날아오는 방향을, 웨이퍼 온도와 바이어스는 막질을 바꾼다.</p>
 
@@ -2696,7 +2696,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">증착 속도는 타깃에 부딪히는 이온의 흐름과 수율에 비례한다. $R \propto J_{ion} \cdot Y$ ($J_{ion}$: 이온 전류 밀도, $Y$: 스퍼터링 수율). 전력을 올리면 $J_{ion}$이 커져 $R$이 오르고, 수율은 타깃 재료와 이온 에너지가 정한다.</div></details>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 문제</span>깊은 구멍 안쪽의 막</div>
+<div class="custom-badge-heading"><span class="custom-badge">문제</span>깊은 구멍 안쪽의 막</div>
 
 <p class="th-gist">비스듬히 오는 원자가 구멍 입구에 먼저 쌓여 바닥이 얇아진다. 원자를 수직으로 모으는 이온화 PVD 등으로 보완한다.</p>
 
@@ -2710,9 +2710,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>증착과 식각 번갈아 하기</strong>: 입구에 쌓인 막을 깎아 내면서 쌓으면 입구가 닫히는 것을 늦출 수 있다.</li>
 </ul>
 <p>그래도 구멍이 더 깊어지고 좁아지면 PVD로는 한계가 생기므로, 표면 반응이 한 층씩 일어나는 ALD나 CVD가 그 자리를 맡는다.</p>
-<div class="custom-highlight-box">[면접 팁] 증발과 스퍼터링을 비교할 때는 원자 에너지, 합금 조성 유지, 밀착, 방향성의 네 가지를 묶어 말한다. 이어서 스퍼터링의 약점인 단차 피복성을 먼저 짚고 이온화 PVD로 어떻게 보완하는지까지 말하면 한 번에 정리된다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🛠️ 실무 이슈</span>균일도와 입자, 막 응력</div>
+<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>균일도와 입자, 막 응력</div>
 
 <p class="th-gist">타깃이 닳으면서 변하는 균일도, 벽에서 떨어지는 입자, 막의 응력을 관리한다.</p>
 
@@ -2721,17 +2719,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>입자 오염</strong>: 챔버 안쪽 벽과 가림판에도 막이 쌓이는데 이 막이 두꺼워지면 갈라져 떨어지며 입자가 된다. 그래서 벽을 가리는 방착판을 정기적으로 교체하고 닦아 낸다. 타깃 표면에서 일어나는 방전(아킹)도 입자를 만든다.</li>
 <li><strong>막 응력</strong>: 압력과 원자 에너지에 따라 막이 안쪽으로 당겨지거나 밀리는 응력이 생긴다. 응력이 크면 웨이퍼가 휘거나 막이 벗겨진다.</li>
 </ul>
-<div class="custom-highlight-box">[실무 코멘트] 같은 PVD 장비에서도 레시피는 막의 용도에 따라 완전히 달라진다. 구멍 바닥을 채우는 배리어는 방향성과 바이어스에 맞추고, 넓은 면에 쌓는 배선용 알루미늄은 증착 속도와 균일도에 맞춘다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">🧠 암기 포인트</span>시험·면접 직전 체크</div>
-
-<ul>
-<li>PVD는 쌓을 재료를 물리적으로 떼어 옮기는 증착이며, 증발과 스퍼터링이 대표적이다.</li>
-<li>스퍼터링은 Ar⁺ 이온이 타깃을 때려 원자를 튕겨 내는 방식으로, 증발보다 원자 에너지가 커서 막이 치밀하고 밀착이 좋으며 합금 조성이 유지된다.</li>
-<li>마그네트론은 자기장으로 전자를 가두어 플라즈마 밀도와 증착 속도를 높인다.</li>
-<li>증착 속도는 전력(이온 전류)과 스퍼터링 수율이 정하고, 압력과 거리는 원자가 오는 방향을 정한다.</li>
-<li>약점은 단차 피복성이다. 입구 오버행과 보이드가 생기며, 롱 스로·콜리메이터·이온화 PVD로 방향성을 높여 보완한다.</li>
-</ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-8f966f95/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">이온 주입</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-a749ea08/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-f360b13a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">ALD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-2c6a2107/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">단차 피복성</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
+<aside class="th-note"><b>용도별 레시피</b>같은 PVD 장비에서도 레시피는 막의 용도에 따라 완전히 달라진다. 구멍 바닥을 채우는 배리어는 방향성과 바이어스에 맞추고, 넓은 면에 쌓는 배선용 알루미늄은 증착 속도와 균일도에 맞춘다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-8f966f95/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">이온 주입</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-a749ea08/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CVD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-f360b13a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">ALD 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li><li><a href="../th-2c6a2107/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">단차 피복성</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 5. 박막 증착 공정 (Deposition)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
