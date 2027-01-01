@@ -2657,40 +2657,49 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p class="th-gist">이온 주입 직후에는 결정이 손상되고 도펀트가 비활성 상태이다. 열을 가하면 결정이 복구되고 도펀트가 활성화된다.</p>
 
-<p>이온 주입 직후의 실리콘에는 두 가지 문제가 있다. 결정이 부서져 있어서(손상) 전자의 이동이 방해받고, 도펀트는 대부분 격자 자리가 아닌 틈새에 있어서 전기적으로 일하지 않는다(비활성). 열을 가하면 원자들이 움직일 수 있게 되어 결정이 복구되고, 도펀트가 격자 자리로 들어가 활성화된다.</p>
+<p>이온 주입 직후의 실리콘에는 두 가지 문제가 있다. 결정이 부서져 있어서(손상) 전자의 이동이 방해받고, 도펀트는 대부분 격자 자리가 아닌 틈새에 있어서 전기적으로 일하지 않는다(비활성). 열을 가하면 원자들이 움직일 수 있게 되어 결정이 복구되고, 도펀트가 격자 자리로 들어가 활성화된다. 무거운 이온을 많이 주입해 표면이 비정질이 된 경우에는, 아래의 온전한 결정을 본떠 층이 다시 결정으로 자란다.</p>
+<figure class="lv-fig" data-lv="anl-recover"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">딜레마</span>활성화와 확산의 상충</div>
 
 <p class="th-gist">열은 도펀트를 활성화하는 동시에 퍼뜨린다. 그래서 높은 온도로 아주 짧게 가열해 열 예산을 줄인다.</p>
 
-<p>열은 활성화를 돕지만 동시에 도펀트를 퍼뜨린다. 소자가 작아질수록 접합이 얕아야 해서 도펀트가 퍼지는 양을 아주 작게 억제해야 한다. 퍼지는 양은 온도와 시간을 함께 반영하므로, 같은 활성화를 얻는다면 더 높은 온도에서 더 짧게 가열하는 쪽이 확산이 적다. 이것이 어닐링 기술이 노(furnace)에서 RTP, 스파이크, 밀리초 어닐로 발전해 온 방향이다. 온도와 시간을 합쳐 도펀트가 움직일 수 있는 양을 <strong>열 예산</strong>이라고 부른다.</p>
-<figure class="dg" data-dg="anneal-budget" data-cap="열 예산과 과도 증속 확산, 준안정 활성화"></figure>
+<p>열은 활성화를 돕지만 동시에 도펀트를 퍼뜨린다. 소자가 작아질수록 접합이 얕아야 해서 도펀트가 퍼지는 양을 아주 작게 억제해야 한다. 퍼지는 거리는 대략 $\sqrt{Dt}$로, 확산 계수 $D$와 시간 $t$가 함께 정한다. $D$는 온도에 지수적으로 커지지만, 손상 복구와 활성화도 온도가 높을수록 훨씬 빨라진다. 그래서 더 높은 온도에서 더 짧게 가열하는 쪽이 같은 활성화를 얻으면서 확산이 적다. 이것이 어닐링 기술이 노(furnace)에서 스파이크, 밀리초 어닐로 발전해 온 방향이다. 온도와 시간을 합쳐 도펀트가 움직일 수 있는 양을 <strong>열 예산</strong>이라고 부른다.</p>
+<figure class="lv-fig" data-lv="anl-budget"></figure>
 
-<p>노 어닐은 웨이퍼 수십 장을 석영관에 넣고 수십 분 이상 가열하므로 확산이 크지만 온도가 고르다. RTP의 스파이크 어닐은 수 초 안에 1000~1100 ℃까지 올렸다 내리고, 장비 사양으로 램프 가열의 상승 속도는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="특허 문서에서는 스파이크 어닐 장비의 상승 속도 한계를 초당 150 ℃ 정도로 서술한다. 장비에 따라 다르며 램프 기반 장비가 초당 수백 ℃에 이른다는 논문 초록도 있다.">초당 수십~수백 ℃</button>에 이른다. 더 줄이려면 플래시 램프나 레이저로 표면만 밀리초 동안 가열하는 방법이 쓰이는데, 확산은 거의 없지만 손상 복구가 부족해서 스파이크와 함께 쓰는 경우가 많다고 알려져 있다.</p>
+<p>노 어닐은 웨이퍼 수십 장을 석영관에 넣고 수십 분 이상 가열하므로 확산이 크지만 온도가 고르다. RTP의 스파이크 어닐은 수 초 안에 1000~1100 ℃까지 올렸다 곧바로 내린다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="특허 문서에서는 스파이크 어닐 장비의 상승 속도 한계를 초당 150 ℃ 정도로 서술한다. 장비에 따라 다르며 램프 기반 장비가 초당 수백 ℃에 이른다는 논문 초록도 있다.">승온 속도</button> 더 줄이려면 플래시 램프나 레이저로 표면만 밀리초 동안 가열한다. 확산은 거의 없지만 손상 복구가 부족할 수 있어 스파이크와 함께 쓰는 경우가 많다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">현상</span>과도 증속 확산</div>
 
 <p class="th-gist">주입 때 생긴 틈새 원자가 붕소를 끌고 다녀, 열처리 초기에 붕소가 예상보다 깊이 퍼진다.</p>
 
 <p>주입 때 생긴 틈새 원자는 어닐링 초기에 붕소와 짝을 이루어 붕소를 평소보다 훨씬 빠르게 움직인다. 이 때문에 열을 받는 처음 짧은 시간 동안 붕소가 정상 확산으로 예상한 것보다 깊이 퍼지는데, 틈새 원자가 소진되면 멈추므로 <strong>과도 증속 확산</strong>(TED)이라고 부른다. 접합이 얕은 소자에서 TED는 접합 깊이를 정하는 핵심 변수이다. 상승 속도를 빠르게 해서 짧은 시간에 활성화하면 TED의 영향이 줄어든다는 보고가 있다. 또 탄소나 불소, 질소를 함께 주입해 틈새 원자를 붙잡아 두는 방법(공동 주입)도 쓰인다.</p>
+<aside class="th-note"><b>그림의 확산 거리</b>위 그림의 거리는 평상시 확산 계수만으로 계산한 값이다. 실제 주입 웨이퍼에서는 TED 때문에 이보다 깊이 퍼질 수 있다.</aside>
+
 <div class="custom-badge-heading"><span class="custom-badge">활성</span>고용도를 넘는 활성화</div>
 
 <p class="th-gist">면저항을 낮추려면 평형 용해도보다 많은 도펀트를 활성화해야 한다. 이 상태는 이후의 열에 풀릴 수 있다.</p>
 
 <p>도펀트가 격자 자리에 들어갈 수 있는 양에는 평형 용해도라는 한계가 있다. 그런데 면저항을 낮추려면 이 한계보다 많은 도펀트가 활성화되어야 한다. 이때 실리콘을 먼저 비정질로 만든 뒤 비교적 낮은 온도에서 다시 결정화시키는 <strong>고상 에피택시 재성장</strong>이나 밀리초 어닐을 쓰면, 평형보다 훨씬 많은 도펀트를 격자 자리에 가둘 수 있다. 이 상태는 평형이 아니라서 준안정이라고 하고, 이후 공정의 열을 받으면 도펀트가 다시 비활성 쪽으로 되돌아간다. 그래서 후속 열 이력까지 계산해서 공정을 짠다.</p>
+<figure class="dg" data-dg="anneal-budget" data-cap="열 예산과 과도 증속 확산, 준안정 활성화"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">장비</span>램프로 가열하는 RTP</div>
 
 <p class="th-gist">RTP는 램프로 웨이퍼 한 장만 빠르게 가열한다. 온도를 정확히 재고 고르게 맞추는 일이 가장 어렵다.</p>
 
-<p>RTP 장비는 석영 창 너머의 램프(주로 텅스텐 할로겐)로 웨이퍼 한 장을 직접 가열하고, 챔버 벽은 차갑게 둔다. 열용량이 작아 빠르게 올리고 내릴 수 있다. 온도는 웨이퍼가 내는 적외선을 읽는 고온계(파이로미터)로 재서 램프 출력을 조절한다. 그런데 고온계의 값은 웨이퍼 표면의 방사율에 영향을 받고, 방사율은 막의 종류와 패턴, 온도에 따라 달라진다.</p>
+<p>RTP 장비는 석영 창 너머의 램프(주로 텅스텐 할로겐)로 웨이퍼 한 장을 직접 가열하고, 챔버 벽은 차갑게 둔다. 열용량이 작아 빠르게 올리고 내릴 수 있다.</p>
 <figure class="dg" data-dg="rtp-chamber" data-cap="램프 가열 RTP의 구조와 온도 균일성 문제"></figure>
 
-<p>그래서 RTP에서 가장 어려운 문제는 온도의 재현성과 균일성이다. 웨이퍼 위의 패턴이 달라지면 같은 램프 빛에도 구역마다 다른 온도로 오르고, 가장자리는 열이 더 많이 빠져나가 중심과 차이가 난다. 온도 차이가 크면 열 응력으로 결정에 미끄럼선(슬립)이 생기기도 한다. 이를 줄이려고 램프를 여러 구역으로 나눠 독립적으로 제어하고, 여러 지점의 온도를 동시에 읽는다.</p>
-<aside class="th-note"><b>어닐링과 RTP의 관계</b>RTP를 어닐링과 별개의 공정으로 생각하거나, RTP가 표면 처리용이라고 알기 쉽다. RTP는 어닐링의 한 방식이며, 이온 주입 뒤의 활성화처럼 확산을 억제해야 하는 열처리에 가장 중요하게 쓰인다.</aside>
+<p>온도는 웨이퍼가 내는 적외선을 읽는 고온계(파이로미터)로 재서 램프 출력을 조절한다. 그런데 고온계의 값은 웨이퍼 표면의 <strong>방사율</strong>에 영향을 받는다. 방사율은 같은 온도의 흑체에 견주어 빛을 얼마나 내는지를 나타내며, 막의 종류와 두께, 패턴, 온도에 따라 달라진다.</p>
+<figure class="lv-fig" data-lv="anl-emis"></figure>
+
+<p>그래서 RTP에서 가장 어려운 문제는 온도의 재현성과 균일성이다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="방사율을 보정하면 웨이퍼 사이 온도 편차가 ±6 ℃ 미만이지만, 보정하지 않으면 ±100 ℃에 이를 수 있다고 보고한 논문 초록이 있다.">방사율 보정의 효과</button> 웨이퍼 위의 패턴이 달라지면 같은 램프 빛에도 구역마다 다른 온도로 오르고, 가장자리는 열이 더 많이 빠져나가 중심과 차이가 난다. 온도 차이가 크면 열 응력으로 결정에 미끄럼선(슬립)이 생기기도 한다. 이를 줄이려고 램프를 여러 구역으로 나눠 독립적으로 제어하고, 여러 지점의 온도와 반사율을 함께 읽는다.</p>
+<aside class="th-note"><b>어닐링과 RTP의 관계</b>RTP는 어닐링과 별개의 공정이 아니라 어닐링의 한 방식이다. 이온 주입 뒤의 활성화처럼 확산을 억제해야 하는 열처리에 가장 중요하게 쓰인다.</aside>
 
 <div class="custom-badge-heading"><span class="custom-badge">응용</span>주입 이후의 다른 쓰임</div>
 
-<p class="th-gist">실리사이드 형성, 얇은 산화막 성장, 계면 결함을 막는 수소 열처리에도 쓰인다.</p>
+<p class="th-gist">실리사이드 형성, 얇은 산화막 성장, 계면 결함을 막는 수소 열처리에도 열처리를 쓴다.</p>
 
-<p>RTP는 이온 주입 후 활성화 외에도 쓰인다. 금속을 입힌 뒤 짧게 가열해 실리사이드를 만드는 공정이 대표적이다. 또 얇은 산화막이나 질화막을 짧게 형성하는 데도 쓰이고, 제조 마지막에 수소 분위기로 200~450 ℃대에서 진행하는 열처리로 계면의 결함을 수소로 막는 것도 같은 어닐링의 하나이다. 목적에 따라 온도와 분위기가 모두 달라진다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-b99c69f3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">LOCOS와 STI 소자 격리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c9ab4d6b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Deal-Grove 모델</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c23a5bb2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">게이트 산화막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-170e1b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">건식 산화</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li></ul></nav></div>
+<p>RTP는 이온 주입 후 활성화 외에도 쓰인다. 금속을 입힌 뒤 짧게 가열해 실리사이드를 만드는 공정이 대표적이다. 또 얇은 산화막이나 질화막을 짧게 형성하는 데도 쓰인다. 제조 마지막에 수소 분위기에서 200~450 ℃로 진행해 계면의 결함을 막는 열처리도 어닐링의 하나이며, 이 단계는 주로 노에서 한다. 목적에 따라 온도와 분위기가 모두 달라진다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-b99c69f3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">LOCOS와 STI 소자 격리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c9ab4d6b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Deal-Grove 모델</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c23a5bb2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">게이트 산화막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-170e1b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">건식 산화</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
