@@ -2,12 +2,14 @@
   {
     "date": "2027-01-01",
     "ko": [
+      "분해 도감 8종 추가로 모두 38종: 포토 트랙, 매엽 세정기, ALD 챔버, ECP 구리 도금 장비, RTP 급속 열처리, 광학 결함 검사기, 다이싱 장비, TC 본더",
       "분해 도감 10종 추가로 모두 30종: 평면 MOSFET, CMOS 인버터, 구리 배선층, 잉곳 성장로, 스크러버, 포토마스크·펠리클, 드라이 펌프, RF 매칭 박스, 와이어 본딩 패키지, OHT·로드 포트",
       "분해 도감 10종 추가로 모두 20종: 이온 주입기, EUV 노광기, ICP 식각 챔버, CD-SEM, 질량 유량 제어기, 프로브 카드, FinFET, DRAM 셀, 이미지 센서, SiC 전력 MOSFET",
       "분해 도감 추가: 장비·소자·패키지 10종을 3D로 분해해 부품별 구조, 작동, 고장, 면접 질문 정리 (식각 챔버 무료)",
       "사이트 가이드 간소화: 첫 장면의 웨이퍼·버튼과 배치도 장 삭제"
     ],
     "en": [
+      "Teardown atlas grown to 38 objects: photo track, single-wafer cleaner, ALD chamber, copper electroplating tool, rapid thermal processor, optical defect inspector, dicing saw and TC bonder (Korean only)",
       "Teardown atlas grown to 30 objects: planar MOSFET, CMOS inverter, copper interconnect, crystal puller, scrubber, photomask and pellicle, dry pump, RF matcher, wire-bond package, OHT and load port (Korean only)",
       "Teardown atlas grown to 20 objects: ion implanter, EUV scanner, ICP etch chamber, CD-SEM, mass flow controller, probe card, FinFET, DRAM cell, image sensor and SiC power MOSFET (Korean text only)",
       "Teardown atlas added: 10 tools, devices and packages taken apart in 3D with structure, operation, faults and interview questions per part (etch chamber free, Korean text only)",
