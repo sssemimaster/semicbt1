@@ -1541,14 +1541,14 @@
               <div><dt>분류</dt><dd>${escH(t.category)} / ${escH(t.subject)}</dd></div>
               ${fldK ? `<div><dt>등급</dt><dd>${escH(FLD_TIER[fldK].n)} · ${FLD_TIER[fldK].p ? '이용권' : '무료'}</dd></div>` : `<div><dt>대상 장비</dt><dd>${escH(t.equip || '-')}</dd></div>`}
               <div><dt>읽는 시간</dt><dd>약 ${t0.premium && t0.mins ? t0.mins : Math.max(1, Math.round(String(t.content).length / MIN_CH))}분</dd></div>
-              ${fldK ? `<div><dt>눌러 보는 그림</dt><dd>${t0.premium && t0.figs ? t0.figs : (String(t.content).match(/\{\{diagram:/g) || []).length}개</dd></div>` : `<div><dt>연계 체험</dt><dd>${labK ? escH(LABS[labK].title) : '준비 중'}</dd></div>`}
+              ${fldK ? `<div><dt>눌러 보는 그림</dt><dd>${t0.premium && t0.figs ? t0.figs : (String(t.content).match(/\{\{(?:diagram|live):/g) || []).length}개</dd></div>` : `<div><dt>연계 체험</dt><dd>${labK ? escH(LABS[labK].title) : '준비 중'}</dd></div>`}
             </dl>
           </header>
           ${locked && !t.content ? '' : `<div class="adv-bodywrap"><div class="custom-table-container theory-body adv-body prose prose-slate dark:prose-invert max-w-none">${math.restore(safeHtml(marked.parse(rawMarkdown)))}</div>${locked ? '<p class="adv-tz-end">미리보기 끝</p>' : ''}</div>`}
           ${t0.premium ? `<div id="gqBox" data-id="${escH(t0.id)}"></div>` : ''}
           ${fldK && !locked ? `<div class="adv-cta"><div><b>다음 글로 이어 가기</b><p>${t.subject} 로드맵에서 다음 글을 골라 이어서 읽어 보세요.</p></div><button type="button" onclick="navTo('view-learning',{level:'subject',category:'${ADV_CAT}',subject:'${t.subject}'})">${t.subject} 로드맵 보기 →</button></div>` : ''}
           ${labK && !locked ? `<div class="adv-cta"><div><b>직접 다뤄 보고 싶다면</b><p>${escH(LABS[labK].title)}에서 이 글의 내용을 직접 조작해 볼 수 있어요.</p></div><button type="button" onclick="labOpen('${labK}')">${escH(LABS[labK].title)} 열기 →</button></div>` : ''}`;
-        card.dataset.fxo = fxOn() ? '1' : ''; container.appendChild(card); fxPrepare(); appendTheoryExp(t, card); hydrateDiagrams(card, true); advIndex(card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (t0.premium) gqFill(t0.id, locked);
+        card.dataset.fxo = fxOn() ? '1' : ''; container.appendChild(card); fxPrepare(); appendTheoryExp(t, card); liveLoad(card); hydrateDiagrams(card, true); advIndex(card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (t0.premium) gqFill(t0.id, locked);
       if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
       }
       
@@ -1596,7 +1596,7 @@
     function liveLoad(card) {
       const fs = [...card.querySelectorAll('figure[data-lv]')]; if (!fs.length) return;
       const get = (src) => liveP[src] || (liveP[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + src; s.onload = ok; s.onerror = () => { delete liveP[src]; s.remove(); no(); }; document.head.appendChild(s); }));
-      const more = [[/^(mos|fet|vth)-/, 'live-fet.js?v=6246896535'], [/^(band|fermi|carrier|drift|mass)-/, 'live-phys.js?v=5820532816'], [/^(sub|leak|sce|clm|hci)-/, 'live-dev.js?v=6160836715'], [/^(dram|ref|sram|nand|v3d)-/, 'live-mem.js?v=5360523276'], [/^(ing|cz|cmp|cln|epi)-/, 'live-wafer.js?v=6322181925'], [/^(ox|dg|gox|iso|anl)-/, 'live-ox.js?v=6891908668'], [/^(pho|mp|opc|pr|res|exp|euv)-/, 'live-litho.js?v=5604092936'], [/^(pls|dry|wet|sel|bow)-/, 'live-etch.js?v=8691936131'], [/^(imp|pvd|cvd|ald|sc)-/, 'live-dep.js?v=2753368002'], [/^(rc|lowk|cu|bm|sil|em)-/, 'live-metal.js?v=7376063108'], [/^(eds|rep|burn|yld)-/, 'live-eds.js?v=2461815052'], [/^(hk|bs|fin|gaa)-/, 'live-ng.js?v=4997753494'], [/^(chip|fan|hbm|hyb|ip|tsv)-/, 'live-apk.js?v=4160898796'], [/^(inv|tally)-/, 'live-cmos.js?v=1137622664'], [/^(grind|dice|pkg|wire|mold|heat|flip)-/, 'live-pkg.js?v=5782226639']];   // 기본 엔진과 PN 접합 그림은 live.js, 나머지는 주제별 파일
+      const more = [[/^(mos|fet|vth)-/, 'live-fet.js?v=6246896535'], [/^(band|fermi|carrier|drift|mass)-/, 'live-phys.js?v=5820532816'], [/^(sub|leak|sce|clm|hci)-/, 'live-dev.js?v=6160836715'], [/^(dram|ref|sram|nand|v3d)-/, 'live-mem.js?v=5360523276'], [/^(ing|cz|cmp|cln|epi)-/, 'live-wafer.js?v=6322181925'], [/^(ox|dg|gox|iso|anl)-/, 'live-ox.js?v=6891908668'], [/^(pho|mp|opc|pr|res|exp|euv)-/, 'live-litho.js?v=5604092936'], [/^(pls|dry|wet|sel|bow)-/, 'live-etch.js?v=8691936131'], [/^(imp|pvd|cvd|ald|sc)-/, 'live-dep.js?v=2753368002'], [/^(rc|lowk|cu|bm|sil|em)-/, 'live-metal.js?v=7376063108'], [/^(eds|rep|burn|yld)-/, 'live-eds.js?v=2461815052'], [/^(hk|bs|fin|gaa)-/, 'live-ng.js?v=4997753494'], [/^(chip|fan|hbm|hyb|ip|tsv)-/, 'live-apk.js?v=4160898796'], [/^fab-/, 'live-fab.js?v=9056062122'], [/^(inv|tally)-/, 'live-cmos.js?v=1137622664'], [/^(grind|dice|pkg|wire|mold|heat|flip)-/, 'live-pkg.js?v=5782226639']];   // 기본 엔진과 PN 접합 그림은 live.js, 나머지는 주제별 파일
       get('live.js?v=5011005744').then(() => Promise.all(more.filter(([re]) => fs.some((f) => re.test(f.dataset.lv))).map(([, src]) => get(src)))).then(() => fs.forEach((f) => LIVE.mount(f))).catch(() => {});
     }
     // 핵심 문장({{gist:}})이 있는 글은 두 가지로 볼 수 있다. 핵심만: 절마다 핵심 문장·그림·목록만 보이고 설명은 절마다 펼친다 / 전체: 모두 펼친 글.
