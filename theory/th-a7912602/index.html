@@ -2650,7 +2650,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">수율(Yield)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#수율(Yield)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>수율의 개념</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 7. EDS 공정 (Testing) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">수율(Yield)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#수율(Yield)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>수율의 개념</div>
 
 <p class="th-gist">만든 칩 가운데 정상으로 동작하는 칩의 비율이다. 낮을수록 칩 하나의 원가가 올라간다.</p>
 
@@ -2681,6 +2681,46 @@ $$</p>
 <li>$\text{Total Number of Dies}$: 웨이퍼에서 검사한 전체 칩의 개수</li>
 </ul>
 <p>실제 총 수율은 웨이퍼 제조 수율, 조립(패키징) 수율, 최종 테스트 수율을 곱한 값으로 본다.</p>
+<p>분모가 되는 웨이퍼당 칩 수(gross die)는 칩이 작을수록 많다. 둥근 웨이퍼에 네모난 칩을 놓으면 가장자리에 온전하지 않은 칩이 생기므로, 설계 단계에서는 흔히 다음 식으로 어림한다.</p>
+<p>$$
+N \approx \frac{\pi d^{2}}{4A} - \frac{\pi d}{\sqrt{2A}}
+$$</p>
+<ul>
+<li>$N$: 웨이퍼당 칩 수</li>
+<li>$d$: 칩을 놓을 수 있는 유효 지름</li>
+<li>$A$: 칩 한 개의 면적</li>
+</ul>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="유효 지름 294 mm에 10 × 10 mm 칩을 놓으면 약 614개이다.">계산 예</button></p>
+<div class="custom-badge-heading"><span class="custom-badge">분류</span>수율 손실의 종류</div>
+
+<p class="th-gist">무작위로 생기는 손실과 설계·공정 조건 때문에 되풀이되는 손실은 대책이 다르다.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>종류</th>
+<th>원인과 모습</th>
+<th>대책</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>무작위 결함</td>
+<td>입자와 결정 결함. 위치가 흩어진다.</td>
+<td>청정도 관리</td>
+</tr>
+<tr>
+<td>체계적 결함</td>
+<td>특정 패턴이나 위치에서 되풀이된다.</td>
+<td>설계와 공정 조건 수정</td>
+</tr>
+<tr>
+<td>파라메트릭 손실</td>
+<td>단선·단락은 없지만 속도, 누설 같은 특성이 규격을 벗어난다.</td>
+<td>공정 산포 축소</td>
+</tr>
+</tbody>
+</table></div>
 <div class="custom-badge-heading"><span class="custom-badge">변수 영향</span>수율에 영향을 미치는 변수</div>
 
 <p class="th-gist">결함이 많을수록, 칩이 클수록 수율이 떨어진다.</p>
@@ -2714,6 +2754,9 @@ $$</p>
 </table></div>
 <aside class="th-note"><b>칩 면적과 칩렛</b>같은 결함 밀도에서도 면적이 큰 칩(대형 GPU 등)이 작은 칩보다 수율이 훨씬 낮다. 그래서 큰 칩을 작은 칩 여러 개로 나누는 방식(칩렛)이 주목받는다.</aside>
 
+<p>아래 그림은 지름 300 mm 웨이퍼에 결함을 무작위로 뿌리고, 가장자리 3 mm를 뺀 안쪽의 온전한 칩만 센 것이다.</p>
+<figure class="lv-fig" data-lv="yld-map"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">수식</span>수율 계산식의 이해</div>
 
 <p class="th-gist">결함이 무작위로 퍼져 있다고 보면 수율은 면적과 결함 밀도의 곱에 따라 지수적으로 줄어든다.</p>
@@ -2728,6 +2771,25 @@ $$</p>
 <li>$D$: 결함 밀도(단위 면적당 결함 수)</li>
 </ul>
 <p>$e^{-AD}$는 다이 하나에 결함이 전혀 없을 확률이다. 결함 밀도 $D$나 면적 $A$가 커지면 지수 값이 작아져 수율이 급격히 떨어진다. 그래서 면적이 큰 칩일수록 결함 밀도를 낮추는 것이 훨씬 중요하다.</p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="결함 밀도가 0.5개/cm²일 때 1 cm² 칩의 수율은 약 61%, 2 cm² 칩은 약 37%이다.">계산 예</button></p>
+<p>실제 결함은 고르게 흩어지지 않고 뭉치는 경향이 있다. 뭉치면 한 칩에 결함이 여러 개 겹치는 대신 멀쩡한 칩이 늘어, 같은 결함 수에서도 수율이 흩어진 경우보다 높다.</p>
+<figure class="lv-fig" data-lv="yld-cluster"></figure>
+
+<p>이를 반영한 것이 머피 모형과 음이항 모형이다. 머피 모형은 결함 밀도가 자리마다 다르다고 보고 평균한 식이며, 음이항 모형은 뭉침의 정도를 지수 $\alpha$로 나타낸다.</p>
+<p>$$
+Y_{M}=\left(\frac{1-e^{-AD}}{AD}\right)^{2},\qquad Y_{NB}=\left(1+\frac{AD}{\alpha}\right)^{-\alpha}
+$$</p>
+<p>$\alpha$가 작을수록 심하게 뭉친 상태이다. $\alpha=1$이면 Seeds 모형과 같고, $\alpha$가 아주 커지면 포아송 모형에 가까워진다.</p>
+<figure class="lv-fig" data-lv="yld-model"></figure>
+
+<div class="custom-badge-heading"><span class="custom-badge">비교</span>적층 제품의 수율</div>
+
+<p class="th-gist">여러 칩을 쌓으면 수율이 곱해진다. 쌓기 전에 양품을 골라야 하는 이유이다.</p>
+
+<p>칩 여러 개를 쌓은 제품은 모든 칩이 정상이고 접합도 모두 성공해야 쓸 수 있다. 검사 없이 수율 90%인 칩 8개를 쌓으면 0.9⁸ ≈ 43%만 남고, 접합 손실까지 곱하면 더 낮아진다. 미리 검사한 양품(KGD)만 쌓으면 남는 손실은 대부분 접합에서 나온다.</p>
+<figure class="lv-fig" data-lv="yld-stack"></figure>
+
+<p>그림은 접합 한 번의 성공률을 99.5%, 쌓기 전 검사의 검출률을 99%로 둔 모형값이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>현업에서의 수율 문제</div>
 
 <p class="th-gist">불량이 웨이퍼의 어느 자리에 몰리는지가 원인 공정을 찾는 단서이다.</p>
