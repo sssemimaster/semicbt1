@@ -2,6 +2,7 @@
   {
     "date": "2027-01-01",
     "ko": [
+      "증착 공정 이론 보강: 이온 주입·PVD·CVD·ALD·단차 피복성에 직접 움직여 보는 그림 16개와 새 내용 추가",
       "식각 공정 이론 보강: 플라즈마·건식·습식 식각, 선택비, 보잉에 직접 움직여 보는 그림 20개와 새 내용 추가",
       "포토 공정 이론 보강: 공정 흐름·멀티 패터닝·OPC·포토레지스트·해상도와 초점 심도·노광·EUV에 직접 움직여 보는 그림 21개와 새 내용 추가",
       "산화 공정 이론 보강: 건식·습식 산화, Deal-Grove, 게이트 산화막, 소자 격리, 어닐링에 직접 움직여 보는 그림 18개와 새 내용 추가",
@@ -22,6 +23,7 @@
       "사이트 가이드 간소화: 첫 장면의 웨이퍼·버튼과 배치도 장 삭제"
     ],
     "en": [
+      "Deposition theory expanded: 16 new interactive figures and added content for ion implantation, PVD, CVD, ALD and step coverage",
       "Etching theory expanded: 20 interactive figures and new content for plasma, dry and wet etching, selectivity and bowing",
       "Photolithography theory expanded: 21 interactive figures and new content for process flow, multi-patterning, OPC, photoresist, resolution and depth of focus, exposure and EUV",
       "Oxidation theory expanded: dry and wet oxidation, Deal-Grove, gate oxide, device isolation and annealing now have 18 interactive figures and new content",
