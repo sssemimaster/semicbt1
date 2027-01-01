@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>SRAM 셀 구조 정리 — 메모리 반도체 | 반도체 새김</title>
-  <meta name="description" content="읽고 쓰는 속도가 빨라 CPU와 GPU의 캐시에 쓴다. 대신 트랜지스터가 여섯 개라 DRAM보다 셀이 훨씬 크다. 비트라인을 한 쌍 두는 이유는 차이를 보기 위해서이다."><link rel="canonical" href="https://semicarve.com/theory/th-f9ac60c0/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="SRAM 셀 구조 정리 — 메모리 반도체 | 반도체 새김"><meta property="og:description" content="읽고 쓰는 속도가 빨라 CPU와 GPU의 캐시에 쓴다. 대신 트랜지스터가 여섯 개라 DRAM보다 셀이 훨씬 크다. 비트라인을 한 쌍 두는 이유는 차이를 보기 위해서이다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-f9ac60c0/">
+  <meta name="description" content="읽고 쓰는 속도가 빠르고 논리 회로와 같은 공정으로 만들 수 있어, CPU와 GPU 안의 캐시와 레지스터에 쓴다. 대신 트랜지스터가 여섯 개라 DRAM보다 셀이 훨씬 크고, 같은 면적에 담는 용량이 작다."><link rel="canonical" href="https://semicarve.com/theory/th-f9ac60c0/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="SRAM 셀 구조 정리 — 메모리 반도체 | 반도체 새김"><meta property="og:description" content="읽고 쓰는 속도가 빠르고 논리 회로와 같은 공정으로 만들 수 있어, CPU와 GPU 안의 캐시와 레지스터에 쓴다. 대신 트랜지스터가 여섯 개라 DRAM보다 셀이 훨씬 크고, 같은 면적에 담는 용량이 작다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-f9ac60c0/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SRAM 셀 구조", "description": "읽고 쓰는 속도가 빨라 CPU와 GPU의 캐시에 쓴다. 대신 트랜지스터가 여섯 개라 DRAM보다 셀이 훨씬 크다. 비트라인을 한 쌍 두는 이유는 차이를 보기 위해서이다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f9ac60c0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "SRAM 셀 구조"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SRAM 셀 구조", "description": "읽고 쓰는 속도가 빠르고 논리 회로와 같은 공정으로 만들 수 있어, CPU와 GPU 안의 캐시와 레지스터에 쓴다. 대신 트랜지스터가 여섯 개라 DRAM보다 셀이 훨씬 크고, 같은 면적에 담는 용량이 작다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f9ac60c0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "SRAM 셀 구조"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,45 +2648,56 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">SRAM 셀 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#SRAM셀구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>SRAM 셀</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">SRAM 셀 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#SRAM셀구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>SRAM 셀</div>
 
 <p class="th-gist">인버터 두 개를 서로 물려 값을 붙잡는 메모리이다. 전원이 있는 동안 리프레시 없이 값을 지킨다.</p>
 
-<p><strong>SRAM</strong> 셀은 트랜지스터 여섯 개로 1비트를 저장한다. 인버터 두 개의 출력과 입력을 서로 이어 놓으면, 한쪽이 1일 때 다른 쪽은 0이 되고 이 상태를 서로 붙잡아 준다. DRAM처럼 전하가 새어 나가 값이 흐려지지 않으므로 <strong>리프레시가 필요 없다</strong>. 전원을 끄면 값은 사라진다.</p>
-<p>읽고 쓰는 속도가 빨라 CPU와 GPU의 캐시에 쓴다. 대신 트랜지스터가 여섯 개라 DRAM보다 셀이 훨씬 크다.</p>
-<figure class="dg" data-dg="sram-6t" data-cap="6T 셀의 구조와 유지·읽기·쓰기에서 노드 전압이 바뀌는 모습"></figure>
-
+<p><strong>SRAM</strong>(Static Random Access Memory) 셀은 보통 트랜지스터 여섯 개(6T)로 1비트를 저장한다. 인버터 두 개의 출력과 입력을 서로 이어 놓으면, 한쪽이 1일 때 다른 쪽은 0이 되고 이 상태를 서로 붙잡아 준다. 전하를 가두어 두는 것이 아니라 트랜지스터가 계속 전원 쪽 또는 접지 쪽으로 당겨 주므로, 값이 서서히 흐려지지 않고 <strong>리프레시가 필요 없다</strong>. 전원을 끄면 값은 사라진다.</p>
+<p>읽고 쓰는 속도가 빠르고 논리 회로와 같은 공정으로 만들 수 있어, CPU와 GPU 안의 캐시와 레지스터에 쓴다. 대신 트랜지스터가 여섯 개라 DRAM보다 셀이 훨씬 크고, 같은 면적에 담는 용량이 작다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">구조</span>여섯 개의 트랜지스터가 맡은 일</div>
 
-<p class="th-gist">풀업 PMOS 2개, 풀다운 NMOS 2개가 인버터를 이루고, 패스게이트 NMOS 2개가 비트라인으로 가는 문이 된다.</p>
+<p class="th-gist">풀업 PMOS 2개와 풀다운 NMOS 2개가 인버터를 이루고, 패스게이트 NMOS 2개가 비트라인으로 가는 문이 된다.</p>
 
 <ul>
 <li><strong>풀업(PU)</strong>: PMOS 두 개. 1인 쪽 노드를 전원 전압으로 붙잡는다.</li>
 <li><strong>풀다운(PD)</strong>: NMOS 두 개. 0인 쪽 노드를 접지로 붙잡는다.</li>
 <li><strong>패스게이트(PG)</strong>: NMOS 두 개. 워드라인이 켜지면 두 노드를 비트라인과 반대 비트라인에 잇는다.</li>
 </ul>
-<p>비트라인을 한 쌍 두는 이유는 차이를 보기 위해서이다. 두 선의 작은 전압 차이만으로 값을 알 수 있어 빠르고, 두 선에 똑같이 섞이는 잡음은 지워진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">원리</span>유지·읽기·쓰기 동작</div>
+<p>두 저장 노드는 보통 Q와 QB(Q의 반대 값)로 부른다. 비트라인을 한 쌍(BL, BLB) 두는 이유는 차이를 보기 위해서이다. 두 선의 작은 전압 차이만으로 값을 알 수 있어 빠르고, 두 선에 똑같이 섞이는 잡음은 지워진다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">동작</span>유지·읽기·쓰기</div>
 
 <p class="th-gist">읽을 때는 0인 쪽 비트라인이 조금 내려가고, 쓸 때는 비트라인이 노드를 강제로 뒤집는다.</p>
 
 <p><strong>유지</strong>: 워드라인이 꺼져 있다. 두 인버터가 서로를 붙잡아 값이 그대로 있다.</p>
-<p><strong>읽기</strong>: 두 비트라인을 전원 전압으로 채워 놓고 워드라인을 켠다. 0을 저장한 쪽에서는 비트라인의 전하가 패스게이트와 풀다운을 지나 접지로 빠지므로 전압이 조금 내려간다. 감지 증폭기가 이 차이를 읽는다. 값이 바뀌지 않으므로 DRAM처럼 다시 쓸 필요가 없다.</p>
-<p><strong>쓰기</strong>: 한쪽 비트라인을 0으로 내리고 워드라인을 켠다. 1을 붙잡고 있던 노드가 비트라인 쪽으로 끌려 내려가고, 절반쯤 내려가면 반대쪽 인버터가 뒤집히면서 새 값이 자리 잡는다.</p>
+<p><strong>읽기</strong>: 두 비트라인을 전원 전압으로 채워 놓고 워드라인을 켠다. 0을 저장한 쪽에서는 비트라인의 전하가 패스게이트와 풀다운을 지나 접지로 빠지므로 전압이 조금 내려간다. 감지 증폭기가 두 비트라인의 차이를 읽는다. 비트라인이 다 내려갈 때까지 기다리지 않아도 되므로 빠르다. 읽어도 값이 남아 있으므로 DRAM처럼 다시 쓸 필요가 없다.</p>
+<p><strong>쓰기</strong>: 한쪽 비트라인을 0 V로 내리고 반대쪽은 전원 전압에 둔 채 워드라인을 켠다. 1을 붙잡고 있던 노드가 0인 비트라인 쪽으로 끌려 내려가고, 반대쪽 인버터의 뒤집힘 기준 아래로 내려가면 되먹임이 방향을 바꿔 새 값이 자리 잡는다.</p>
+<figure class="lv-fig" data-lv="sram-cell"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">설계</span>읽기와 쓰기의 엇갈린 요구</div>
 
-<p class="th-gist">읽을 때는 풀다운이 패스게이트보다, 쓸 때는 패스게이트가 풀업보다 강해야 한다.</p>
+<p class="th-gist">읽을 때는 풀다운이 패스게이트보다 강해야 하고, 쓸 때는 패스게이트가 풀업보다 강해야 한다.</p>
 
-<p>읽는 동안 0인 노드는 패스게이트를 통해 들어온 전하 때문에 전압이 조금 올라간다. 많이 올라가면 반대쪽 인버터가 뒤집혀 읽다가 값이 바뀐다. 이를 막으려면 풀다운이 패스게이트보다 강해야 한다. 이 비를 <strong>베타비</strong>라고 한다.</p>
-<p>쓸 때는 반대이다. 1을 붙잡는 풀업을 패스게이트가 이겨야 값이 바뀐다. 패스게이트와 풀업의 비를 <strong>감마비</strong>라고 한다.</p>
+<p>읽는 동안 0인 노드는 비트라인에서 패스게이트를 통해 들어온 전류 때문에 전압이 조금 올라간다. 많이 올라가면 반대쪽 인버터가 뒤집혀 읽다가 값이 바뀐다. 이를 막으려면 풀다운이 패스게이트보다 강해야 한다. 두 트랜지스터의 세기 비를 <strong>베타비</strong>(셀 비)라고 한다.</p>
+<p>쓸 때는 반대이다. 1을 붙잡는 풀업을 패스게이트가 이겨야 값이 바뀐다. 패스게이트와 풀업의 세기 비를 <strong>감마비</strong>(풀업 비를 뒤집은 값)라고 한다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="풀다운 &gt; 패스게이트 &gt; 풀업의 순으로 강하게 만든다. PMOS는 같은 크기의 NMOS보다 전류가 작아 풀업을 약하게 만들기 쉽다.">힘의 순서</button></p>
-<p>패스게이트를 키우면 쓰기는 쉬워지지만 읽기가 불안해진다. FinFET에서는 핀의 수로만 크기를 정할 수 있어서 이 비를 세밀하게 맞추기 어렵다. 그래서 읽을 때와 쓸 때 워드라인이나 비트라인의 전압을 조금 바꿔 주는 보조 회로를 쓴다.</p>
+<p>패스게이트를 키우면 쓰기는 쉬워지지만 읽기가 불안해지고, 줄이면 그 반대이다. 설계가 어려운 더 큰 이유는 편차이다. 같게 그린 트랜지스터라도 불순물 원자의 수와 선의 거칠기가 조금씩 달라 문턱 전압이 어긋난다. 평균으로는 안전한 셀도 하필 불리한 방향으로 어긋나면 읽다가 뒤집히거나 써지지 않는다.</p>
+<figure class="lv-fig" data-lv="sram-ratio"></figure>
+
+<p>FinFET에서는 핀의 수로만 크기를 정할 수 있어 세기의 비를 세밀하게 맞추기 어렵다. 폭을 연속으로 고를 수 있는 나노시트는 이 점에서 유리하다. 그래도 남는 부족분은 <strong>보조 회로</strong>가 메운다. 읽을 때 워드라인 전압을 조금 낮춰 패스게이트를 약하게 하거나, 쓸 때 비트라인을 0 V보다 약간 낮추거나 셀의 전원을 잠깐 내려 풀업을 약하게 하는 방식이다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">배치</span>고밀도 셀과 고성능 셀</div>
+
+<p class="th-gist">같은 6T 구조라도 트랜지스터의 핀 수를 달리해 면적을 아낀 셀과 전류를 키운 셀을 따로 만든다.</p>
+
+<p>한 공정에는 보통 두 종류 이상의 SRAM 셀이 준비된다. <strong>고밀도 셀</strong>은 FinFET 기준으로 풀업, 패스게이트, 풀다운의 핀 수를 1:1:1로 두어 가장 작게 만든다. 큰 용량이 필요한 하위 캐시에 쓴다. <strong>고전류 셀</strong>은 패스게이트와 풀다운의 핀을 둘로 늘려(1:2:2) 비트라인을 빨리 끌어내린다. 면적은 커지지만 속도가 중요한 상위 캐시에 쓴다.</p>
+<p>고밀도 셀은 세 트랜지스터의 세기가 비슷해져 읽기와 쓰기의 여유가 빠듯하다. 그래서 보조 회로에 더 많이 기댄다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">측정</span>나비 곡선과 SNM</div>
 
 <p class="th-gist">두 인버터의 특성 곡선을 겹치면 나비 모양이 된다. 날개 속에 들어가는 가장 큰 정사각형의 한 변이 SNM이다.</p>
 
-<p><strong>SNM</strong>(Static Noise Margin, 정적 잡음 여유)은 셀이 값을 잃지 않고 견디는 잡음 전압의 크기이다. 인버터 하나의 입출력 곡선과, 다른 하나의 축을 바꾼 곡선을 겹쳐 그리면 나비 날개 같은 빈 공간이 두 개 생긴다. 작은 쪽 날개에 들어가는 가장 큰 정사각형의 한 변이 SNM이다.</p>
-<p>읽을 때는 0인 노드의 전압이 올라가 날개가 작아지므로, 읽기 SNM이 유지 SNM보다 작다. 전원 전압을 낮춰도 날개가 작아진다.</p>
+<p><strong>SNM</strong>(Static Noise Margin, 정적 잡음 여유)은 셀이 값을 잃지 않고 견디는 잡음 전압의 크기이다. 인버터 하나의 입출력 곡선과, 다른 하나의 곡선을 두 축을 바꿔 겹쳐 그리면 나비 날개 같은 빈 공간이 두 개 생긴다. 작은 쪽 날개에 들어가는 가장 큰 정사각형의 한 변이 SNM이다. 잡음이 이보다 커지면 날개 하나가 닫혀 안정한 상태가 하나만 남는다.</p>
+<figure class="lv-fig" data-lv="sram-snm"></figure>
+
+<p>읽을 때는 패스게이트가 켜져 0인 노드가 0 V까지 내려가지 못하므로 날개가 작아진다. 그래서 읽기 SNM이 유지 SNM보다 작고, 셀이 가장 약해지는 순간은 읽을 때이다. 그림의 모형(0.8 V, 베타비 1.5)에서는 유지 때 345 mV이던 여유가 읽을 때 202 mV로 줄어든다. 전원 전압을 낮추면 날개가 함께 작아지므로, SRAM이 동작할 수 있는 가장 낮은 전압(Vmin)이 칩 전체의 전원 전압을 제한하곤 한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">비교</span>DRAM과의 차이</div>
 
 <p class="th-gist">SRAM은 빠르고 리프레시가 없지만 크고 비싸다. DRAM은 작고 싸지만 리프레시와 재기록이 필요하다.</p>
@@ -2721,22 +2732,39 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <td>다시 써야 함</td>
 </tr>
 <tr>
+<td>만드는 곳</td>
+<td>논리 칩 안</td>
+<td>전용 공정의 메모리 칩</td>
+</tr>
+<tr>
 <td>쓰임</td>
 <td>캐시, 레지스터 파일</td>
 <td>주기억장치</td>
 </tr>
 </tbody>
 </table></div>
-<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>가만히 있어도 드는 전력</div>
+<div class="custom-badge-heading"><span class="custom-badge">확장</span>8T 셀과 다중 포트</div>
+
+<p class="th-gist">읽는 길을 따로 두면 읽기 교란이 없어진다. 대신 트랜지스터와 배선이 늘어난다.</p>
+
+<p>6T 셀의 약점은 읽기와 쓰기가 같은 문(패스게이트)을 지난다는 데 있다. <strong>8T 셀</strong>은 저장 노드의 값을 게이트로만 전달받는 읽기 전용 트랜지스터 두 개를 더해, 읽는 동안 저장 노드에 전류가 흐르지 않게 한다. 읽기 여유를 걱정하지 않고 쓰기에 맞춰 설계할 수 있고 낮은 전압에 강하다. 읽기와 쓰기를 동시에 해야 하는 레지스터 파일은 이런 식으로 포트를 늘린 셀을 쓴다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">배열</span>셀을 모아 캐시로</div>
+
+<p class="th-gist">셀은 워드라인과 비트라인의 격자로 놓이고, 여러 열이 감지 증폭기 하나를 나눠 쓴다.</p>
+
+<p>SRAM도 셀을 격자로 배열한다. 비트라인 한 쌍에 매달린 셀이 많을수록 주변 회로가 차지하는 비율은 줄지만, 비트라인의 용량이 커져 읽기가 느려진다. 그래서 큰 캐시는 작은 블록 여러 개로 나눈다. 여러 열이 감지 증폭기 하나를 돌려 쓰는 경우가 많은데, 이때 워드라인이 켜졌지만 선택되지 않은 열의 셀은 읽기와 같은 교란을 받는다(<strong>반선택</strong>). 쓰기 동작 중에도 읽기 여유를 지켜야 하는 이유이다.</p>
+<p>우주선 중성자나 알파 입자가 셀의 값을 뒤집는 <strong>소프트 에러</strong>는 SRAM에서도 중요하다. 캐시는 패리티나 ECC를 두고, 같은 데이터 묶음의 비트를 물리적으로 떨어뜨려 놓아(비트 인터리빙) 입자 하나가 두 비트를 함께 망가뜨려도 바로잡을 수 있게 한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">전력</span>가만히 있어도 드는 전력</div>
 
 <p class="th-gist">리프레시는 없지만 누설 전류가 늘 흐른다. 캐시가 클수록 대기 전력이 커진다.</p>
 
 <p>SRAM은 값을 지키는 동안에도 전원이 켜져 있어야 하고, 꺼진 트랜지스터로 조금씩 전류가 샌다. 셀이 수억 개면 이 누설이 대기 전력의 큰 몫이 된다. 줄이는 방법은 세 가지이다. 쓰지 않는 블록의 전원을 끊거나, 값을 지킬 수 있는 가장 낮은 전압까지 내리거나, 셀에 문턱 전압이 높은 트랜지스터를 쓴다. 전원을 끊으면 값이 사라지므로 필요한 데이터는 먼저 옮긴다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>줄어들지 않는 셀 크기</div>
+<div class="custom-badge-heading"><span class="custom-badge">미세화</span>더디게 줄어드는 셀 크기</div>
 
 <p class="th-gist">SRAM은 공정의 편차에 가장 민감하다. 로직이 작아져도 SRAM 셀은 그만큼 작아지지 못하고 있다.</p>
 
-<p>셀 하나가 칩에 수억 개 들어가므로 아주 드문 편차도 불량으로 나타난다. 이웃한 트랜지스터의 문턱 전압이 조금만 달라도 SNM이 줄어 낮은 전압에서 값을 잃는다. 그래서 셀을 가장 작게 그리면서도 편차를 견딜 여유를 남겨야 한다. 최근 공정에서는 로직의 밀도가 오르는 동안 SRAM 셀 면적은 조금밖에 줄지 않아, 캐시만 따로 만든 칩을 쌓거나 옆에 붙이는 방식이 나왔다.</p>
+<p>셀 하나가 칩에 수억 개 들어가므로 아주 드문 편차도 불량으로 나타난다. 이웃한 트랜지스터의 문턱 전압이 조금만 달라도 SNM이 줄어 낮은 전압에서 값을 잃는다. 그래서 셀을 가장 작게 그리면서도 편차를 견딜 여유를 남겨야 한다.</p>
+<p>최근 공정에서는 로직의 밀도가 오르는 동안 SRAM 셀 면적은 조금밖에 줄지 않았다. 발표된 고밀도 셀의 면적은 5 nm와 3 nm급에서 약 0.02 μm²로 거의 같고, 나노시트를 쓰는 2 nm급에서 약 0.018 μm²이다. 그래서 캐시를 별도의 칩으로 만들어 위에 쌓거나 옆에 붙이는 설계가 나왔다.</p>
 <aside class="th-note"><b>시험용 칩으로서의 SRAM</b>새 공정을 개발할 때 SRAM을 시험용 칩으로 먼저 만든다. 구조가 되풀이되어 불량의 위치를 주소로 바로 찾을 수 있고, 편차에 민감해 공정의 문제가 가장 먼저 드러난다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-2db3a428/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">3D NAND 적층 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-70ee80b0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">리프레시 동작</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-c78add93/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">NAND 플래시 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-00391f63/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">DRAM 동작 원리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

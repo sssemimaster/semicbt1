@@ -2648,58 +2648,117 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">3D NAND 적층 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#3DNAND적층구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">배경</span>평면에서 수직으로</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">3D NAND 적층 구조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#3DNAND적층구조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">배경</span>평면에서 수직으로</div>
 
 <p class="th-gist">평면에서 셀을 더 줄이면 이웃 셀끼리 간섭하고 담는 전자도 너무 적어진다. 그래서 셀을 위로 쌓기 시작했다.</p>
 
-<p>평면 NAND는 셀을 작게 만들어 용량을 늘렸다. 그런데 셀이 작아지고 서로 가까워질수록 한 셀에 갇힌 전하가 이웃 셀의 문턱 전압을 흔드는 간섭이 커졌고, 한 상태를 구분하는 전자의 수도 수십 개 수준까지 줄었다. 패턴을 새기는 포토 공정도 더 이상 쉽게 따라가지 못했다. 가로 방향으로 더 줄이기가 한계에 이르자 셀을 위로 쌓는 길이 열렸다.</p>
-<p>삼성전자는 2013년에 24단을 쌓은 128 Gb 3D V-NAND를 양산했다고 발표했고, 이듬해에는 32단 3비트 제품을 내놓았다. 이때부터 3D NAND가 주류가 되었다.</p>
-<aside class="th-note"><b>셀 적층과 칩 적층</b>3D NAND는 칩을 여러 장 쌓아 붙인 것이 아니다. 한 장의 웨이퍼 위에서 셀 층을 한꺼번에 쌓고 구멍을 한꺼번에 뚫는다. 칩을 쌓는 것은 HBM이나 패키징 단계의 적층이다. 또 3D NAND의 셀이 모두 플로팅 게이트인 것도 아니다. 주류는 전하 트랩이다.</aside>
+<p>평면 NAND는 셀을 작게 만들어 용량을 늘렸다. 그런데 셀이 작아지고 서로 가까워질수록 한 셀에 갇힌 전하가 이웃 셀의 문턱 전압을 흔드는 간섭이 커졌고, 한 상태를 구분하는 전자의 수도 수십 개 수준까지 줄었다. 패턴을 새기는 포토 공정의 비용도 빠르게 올랐다. 가로 방향으로 더 줄이기가 한계에 이르자 셀을 위로 쌓는 길이 열렸다.</p>
+<p>2013년에 24단을 쌓은 128 Gb 3D NAND의 양산이 발표되었고, 이듬해에는 32단 3비트 제품이 나왔다. 이때부터 3D NAND가 주류가 되었으며, 지금은 200~300단대 제품이 양산되고 400단을 넘는 제품이 발표되고 있다.</p>
+<aside class="th-note"><b>셀 적층과 칩 적층</b>3D NAND는 칩을 여러 장 쌓아 붙인 것이 아니다. 한 장의 웨이퍼 위에서 셀 층을 한꺼번에 쌓고 구멍을 한꺼번에 뚫는다. 다 만든 칩을 여러 장 쌓는 것은 패키징 단계의 일이다.</aside>
 
 <div class="custom-badge-heading"><span class="custom-badge">구조</span>수직 채널 셀</div>
 
 <p class="th-gist">게이트 층을 겹겹이 쌓고 수직으로 구멍을 뚫어, 구멍 안쪽 벽을 채널로 쓴다. 층마다 셀이 하나씩 생긴다.</p>
 
-<p>3D NAND의 셀은 평면 트랜지스터를 90도 세워 둔 모양이다. 게이트 역할을 하는 워드라인 층이 수평으로 겹겹이 쌓여 있고, 이 층들을 수직으로 관통하는 구멍(채널 홀)이 뚫려 있다. 구멍 안쪽 벽에는 바깥쪽부터 블로킹 산화막, 전하를 가두는 질화막, 터널 산화막이 입혀지고, 한가운데에는 실리콘 채널이 지나간다. 구멍과 워드라인 층이 만나는 자리가 셀 하나가 된다. 그래서 층이 늘어나는 만큼 같은 면적에서 셀이 늘어난다.</p>
-<p>채널이 구멍을 따라 이어진 한 줄이 곧 스트링이고, 그 위아래에 선택 트랜지스터가 달린다. 평면 NAND의 직렬 스트링을 세워 둔 셈이다.</p>
-<figure class="dg" data-dg="v3d-cell" data-cap="수직 채널 셀의 구조와 전하 저장"></figure>
+<p>3D NAND의 셀은 평면 트랜지스터를 세워 원통으로 감아 놓은 모양이다. 게이트 역할을 하는 워드라인 층이 수평으로 겹겹이 쌓여 있고, 이 층들을 수직으로 관통하는 구멍(<strong>채널 홀</strong>)이 뚫려 있다. 구멍 안쪽 벽에는 바깥쪽부터 블로킹 산화막, 전하를 가두는 질화막, 터널 산화막이 입혀지고, 그 안쪽에 실리콘 채널이 지나간다. 채널 가운데는 절연체로 채운 얇은 원통 모양이 많다. 구멍과 워드라인 층이 만나는 자리가 셀 하나이므로, 층이 늘어나는 만큼 같은 면적에서 셀이 늘어난다.</p>
+<p>채널이 구멍을 따라 이어진 한 줄이 곧 스트링이고, 그 위아래에 선택 트랜지스터가 달린다. 평면 NAND의 직렬 스트링을 세워 둔 셈이다. 게이트가 채널을 한 바퀴 감싸므로 채널을 다루는 힘도 평면보다 좋다.</p>
+<figure class="lv-fig" data-lv="v3d-cell"></figure>
 
-<p>전하를 가두는 층은 대부분의 제조사가 질화막(전하 트랩 방식)을 쓴다. 질화막은 도체가 아니라 절연체이기 때문에 전하가 놓인 자리에 머무르고, 위아래 셀의 질화막으로 쉽게 이어지지 않는다. 덕분에 이웃 셀과의 정전기적 간섭이 평면 플로팅 게이트보다 줄어든다. 다만 전하가 질화막을 따라 옆으로 천천히 퍼지는 현상이 보존 특성의 약점이 된다. 플로팅 게이트를 3D에 쓰는 방식도 제안되었고, 마이크론이 한동안 이 방식을 썼다가 이후 전하 트랩 기반의 대체 게이트 구조로 옮겼다.</p>
-<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="3D NAND는 셀의 가로 크기를 평면보다 넉넉하게 잡고도 위로 쌓아서 집적도를 낼 수 있다. 삼성전자는 첫 V-NAND가 20 nm급 평면 NAND보다 2배 이상의 집적도를 낸다고 발표했다. 셀이 커서 간섭이 줄고 신뢰성이 좋아진다는 것이 회사들의 설명이다.">3D가 평면보다 나은 점</button></p>
+<p>전하를 가두는 층은 대부분 질화막(<strong>전하 트랩</strong> 방식)을 쓴다. 질화막은 절연체이기 때문에 전하가 놓인 자리에 머무르고, 위아래 셀 쪽으로 쉽게 이어지지 않는다. 덕분에 이웃 셀과의 정전기적 간섭이 평면 플로팅 게이트보다 줄어든다. 다만 질화막이 층 사이로 끊기지 않고 이어져 있어 전하가 옆으로 천천히 퍼지는 현상이 보존 특성의 약점이 된다. 플로팅 게이트를 3D에 쓰는 방식도 제품화된 적이 있다.</p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="3D NAND는 셀의 치수를 평면의 마지막 세대보다 넉넉하게 잡고도 위로 쌓아서 집적도를 낼 수 있다. 셀이 크면 담는 전자가 많고 간섭이 줄어 신뢰성이 좋아진다.">3D가 평면보다 나은 점</button></p>
 <div class="custom-badge-heading"><span class="custom-badge">제조</span>적층, 홀 식각, 치환</div>
 
-<p class="th-gist">산화막과 질화막을 번갈아 쌓고, 구멍을 한 번에 뚫은 뒤, 질화막을 금속으로 바꿔 채운다. 가장 어려운 단계는 깊은 구멍의 식각이다.</p>
+<p class="th-gist">산화막과 질화막을 번갈아 쌓고, 구멍을 한 번에 뚫은 뒤, 질화막을 금속으로 바꿔 채운다.</p>
 
-<p>3D NAND의 제조 순서는 평면과 크게 다르다. 핵심은 모든 층을 한꺼번에 쌓고 한꺼번에 뚫는다는 점이다.</p>
+<p>3D NAND의 제조 순서는 평면과 크게 다르다. 핵심은 모든 층을 한꺼번에 쌓고 한꺼번에 뚫는다는 점이다. 층마다 포토 공정을 되풀이하지 않으므로, 층을 늘려도 비용이 층수만큼 늘지 않는다.</p>
 <ol>
-<li><strong>교대 적층</strong>: 산화막과 질화막을 번갈아 수십~수백 겹 쌓는다. 이 질화막은 나중에 워드라인이 될 자리를 잡아 주는 희생층이다.</li>
-<li><strong>채널 홀 식각</strong>: 적층 전체를 한 번에 수직으로 뚫는다. 구멍 안에 블로킹 산화막, 질화막, 터널 산화막, 채널 실리콘을 차례로 입히고 가운데를 채운다(구조에 따라 블로킹 산화막은 게이트 교체 뒤에 입히기도 한다).</li>
+<li><strong>교대 적층</strong>: 산화막과 질화막을 번갈아 수백 겹 쌓는다. 이 질화막은 나중에 워드라인이 될 자리를 잡아 주는 희생층이다.</li>
+<li><strong>채널 홀 식각</strong>: 적층 전체를 수직으로 뚫는다. 구멍 안에 블로킹 산화막, 질화막, 터널 산화막, 채널 실리콘을 차례로 입히고 가운데를 채운다(구조에 따라 블로킹 산화막은 게이트 교체 때 입히기도 한다).</li>
 <li><strong>계단 식각</strong>: 가장자리를 계단 모양으로 깎아서 층마다 가장자리가 위로 드러나게 한다. 이 계단에서 층 하나하나에 접점을 내려 워드라인에 전압을 준다.</li>
-<li><strong>희생층 교체</strong>: 적층에 슬릿(긴 틈)을 내고 약품으로 질화막만 녹여 낸 뒤, 빈 자리를 텅스텐으로 채워 워드라인을 만든다.</li>
+<li><strong>희생층 교체</strong>: 적층에 슬릿(긴 틈)을 내고 약품으로 질화막만 녹여 낸 뒤, 빈 자리를 텅스텐 같은 금속으로 채워 워드라인을 만든다.</li>
 </ol>
-<p>마지막 단계를 게이트 교체라고 한다. 처음부터 금속을 쌓지 않고 질화막으로 자리만 잡은 이유는, 금속 층이 구멍 식각과 뒤이은 고온의 막 증착 공정을 견디기 어렵기 때문이다. 폴리실리콘 워드라인은 저항이 높아 층이 늘수록 신호가 느려지므로, 금속으로 바꿔 저항을 낮춘다.</p>
+<p>마지막 단계를 <strong>게이트 교체</strong>라고 한다. 처음부터 금속을 쌓지 않고 질화막으로 자리만 잡는 이유는, 금속 층이 섞인 적층은 깊은 구멍을 곧게 뚫기 어렵고 뒤따르는 고온의 막 증착도 견디기 어렵기 때문이다. 폴리실리콘을 워드라인으로 남기면 저항이 높아 층이 늘수록 신호가 느려지므로, 금속으로 바꿔 저항을 낮춘다.</p>
 <figure class="dg" data-dg="v3d-flow" data-cap="3D NAND의 제조 순서"></figure>
 
-<p>가장 어려운 곳은 채널 홀 식각이다. 지름은 100 nm 안팎인데 깊이는 수 μm 이상에 이르러, 종횡비가 50을 넘는 구멍을 위에서 아래까지 곧고 일정한 굵기로 뚫어야 한다. 구멍이 중간에서 불룩해지거나(보잉) 비틀어지면 셀 크기가 달라져 특성이 흔들린다.</p>
-<p>계단 쪽에서는 층마다 깊이가 다른 접점 구멍을 함께 뚫어야 하고, 층 수가 늘면 마스크와 식각 횟수도 늘어난다. 또 서로 응력이 다른 막을 수백 겹 쌓으므로 웨이퍼가 휘어서 이후 공정의 정렬과 균일도가 나빠진다. 쌓는 높이가 올라갈수록 이 문제가 커진다.</p>
-<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="채널 홀 식각은 깊이와 폭의 비가 50:1을 넘는 구멍을 수십억 개 뚫는 일로 소개된다. 웨이퍼 휨은 막의 응력에 두께를 곱하고 기판 두께의 제곱으로 나눈 값에 비례한다고 특허에서 서술한다.">구멍의 종횡비</button></p>
-<div class="custom-badge-heading"><span class="custom-badge">단수 확대</span>분할 적층과 회로 배치 변경</div>
+<p>계단에서는 층마다 깊이가 다른 접점 구멍을 뚫어야 하고, 층수가 늘면 계단이 차지하는 면적과 식각 횟수가 늘어난다. 또 응력이 다른 막을 수백 겹 쌓으므로 웨이퍼가 휘어 이후 공정의 정렬과 균일도가 나빠진다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">식각</span>깊고 좁은 채널 홀</div>
 
-<p class="th-gist">스택을 나누어 쌓고 이어 붙이거나, 주변 회로를 셀 아래나 다른 웨이퍼로 옮겨 단수를 늘린다.</p>
+<p class="th-gist">층이 늘수록 구멍의 깊이와 폭의 비가 커진다. 위에서 아래까지 곧고 일정하게 뚫는 것이 가장 어려운 단계이다.</p>
 
-<p>층을 더 올리려는 방법은 두 가지이다.</p>
-<p>하나는 <strong>스트링 적층</strong>이다. 한 번에 뚫을 수 있는 높이에 한계가 있으므로, 100단 이상짜리 스택을 두세 번 나누어 쌓고 위아래 구멍을 이어 붙인다. SK하이닉스의 321단은 이렇게 세 덩어리를 쌓았고, 키옥시아의 332단(BiCS10)도 같은 방식으로 알려져 있다. 공정은 늘지만 구멍의 종횡비와 휨을 낮출 수 있다.</p>
-<p>다른 하나는 <strong>주변 회로의 위치</strong>를 바꾸는 것이다. 페이지 버퍼와 워드라인 구동 회로 같은 주변 회로를 셀 배열 옆에 두면 칩 면적이 늘어난다. 그래서 셀 배열 아래에 주변 회로를 만드는 CMOS 언더 어레이(CuA)가 등장했다. 최근에는 주변 회로 웨이퍼와 셀 웨이퍼를 따로 만든 다음 맞붙이는 방식이 가세했다. 주변 회로가 셀 쪽의 고온 열 공정을 겪지 않아서 트랜지스터 성능을 따로 최적화할 수 있다.</p>
+<p>가장 어려운 곳은 채널 홀 식각이다. 지름 약 100 nm의 구멍을 10 μm 안팎의 깊이까지 곧게 뚫어야 한다. 깊이를 폭으로 나눈 값(종횡비)이 50을 훌쩍 넘고, 이런 구멍이 한 웨이퍼에 수없이 많다.</p>
+<p>깊어질수록 식각에 필요한 이온과 라디칼이 바닥까지 닿기 어렵고 반응 생성물이 빠져나오기도 어렵다. 그 결과 아래로 갈수록 구멍이 좁아지고 느리게 파이며, 중간이 불룩해지거나(보잉) 휘거나 비틀어진다. 구멍의 굵기가 달라지면 층마다 셀의 특성이 달라져, 같은 전압으로 써도 문턱 전압이 다르게 올라간다. 웨이퍼를 0 ℃보다 훨씬 낮게 식혀 식각하는 극저온 식각은 바닥까지의 식각 속도와 수직성을 높이려는 방법이다.</p>
+<figure class="lv-fig" data-lv="v3d-hole"></figure>
+
+<div class="custom-badge-heading"><span class="custom-badge">적층</span>단수를 늘리는 방법</div>
+
+<p class="th-gist">스택을 나누어 쌓고 이어 붙이거나, 층 간격을 줄이거나, 주변 회로를 셀 아래나 다른 웨이퍼로 옮긴다.</p>
+
+<p>한 번에 뚫을 수 있는 깊이에는 한계가 있으므로, 100단 이상의 덩어리(덱)를 두세 번 나누어 쌓고 뚫어 위아래 구멍을 이어 붙인다(<strong>스트링 적층</strong>). 공정은 늘지만 구멍 하나의 종횡비가 낮아진다. 대신 이음매에서 구멍이 어긋나지 않아야 하고, 이음 부근의 셀은 특성이 달라 따로 다뤄야 한다.</p>
+<p>전체 높이를 덜 늘리려면 층 하나의 두께를 줄여야 한다. 그러나 워드라인이 얇아지면 저항이 커지고, 사이의 절연막이 얇아지면 위아래 셀의 간섭과 누설이 늘어난다. 셀 배열 옆의 빈 공간을 줄이는 가로 방향의 축소도 함께 쓴다.</p>
+<p>또 하나는 <strong>주변 회로의 위치</strong>를 바꾸는 것이다. 페이지 버퍼와 워드라인 구동 회로를 셀 배열 옆에 두면 칩 면적이 늘어난다. 그래서 셀 배열 아래에 주변 회로를 만드는 CMOS 언더 어레이(CuA)가 등장했고, 최근에는 주변 회로 웨이퍼와 셀 웨이퍼를 따로 만들어 맞붙이는 <strong>웨이퍼 본딩</strong> 방식이 쓰인다. 주변 회로가 셀 쪽의 고온 열 공정을 겪지 않아 트랜지스터 성능을 따로 최적화할 수 있다.</p>
 <figure class="dg" data-dg="v3d-stack" data-cap="단수를 늘리는 방법과 주변 회로의 위치"></figure>
 
-<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="삼성전자 V9는 286단, SK하이닉스는 321단, 키옥시아와 샌디스크의 BiCS10은 332단(샘플 출하)으로 보도된다. 현재 400단 이상을 목표로 하는 제품도 로드맵에 올라 있다.">대표 제품의 단수</button></p>
+<p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="제품에 붙는 단수는 보통 데이터를 저장하는 워드라인 층의 수를 말한다. 선택 트랜지스터와 더미 층까지 더하면 실제로 쌓는 층은 더 많다.">단수를 세는 방법</button></p>
+<div class="custom-badge-heading"><span class="custom-badge">배열</span>블록의 모양과 크기</div>
+
+<p class="th-gist">워드라인 한 층을 여러 줄의 스트링이 나눠 쓰고, 층이 늘수록 한 번에 지우는 블록이 커진다.</p>
+
+<p>위에서 내려다보면 채널 홀은 벌집처럼 촘촘히 놓여 있다. 워드라인 한 층은 넓은 판 모양이어서 여러 줄의 스트링이 같은 층을 공유한다. 그중 어느 줄을 쓸지는 맨 위의 선택 게이트를 여러 조각으로 나눠 고른다. 비트라인은 이 구멍들 위를 가로질러 지나간다.</p>
+<p>지우기 단위인 블록은 한 판의 워드라인 적층 전체이므로, 층이 늘면 블록의 용량도 함께 커진다. 블록이 클수록 가비지 컬렉션 때 옮겨야 할 데이터가 많아질 수 있어서, 블록 일부만 지우는 기능이나 데이터를 성격별로 모아 쓰는 관리가 중요해진다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">신뢰성</span>3D 구조의 새로운 변수</div>
+
+<p class="th-gist">층마다 구멍의 굵기가 다르고, 이어진 저장층을 따라 전하가 번진다.</p>
+
+<p>3D NAND는 셀이 커서 평면의 마지막 세대보다 간섭과 마모에서 유리하지만, 새로 챙겨야 할 것이 생겼다.</p>
+<ul>
+<li><strong>층간 편차</strong>: 구멍이 위는 넓고 아래는 좁아, 층마다 써지는 속도와 문턱 전압 분포가 다르다. 컨트롤러와 칩은 층별로 전압을 다르게 준다.</li>
+<li><strong>초기 전하 손실</strong>: 전하 트랩층에 쓴 직후 얕은 트랩의 전자가 먼저 빠지거나 자리를 옮겨, 문턱 전압이 쓴 직후에 조금 내려간다.</li>
+<li><strong>수평 전하 이동</strong>: 이어진 질화막을 따라 전하가 위아래 셀 사이로 서서히 번진다. 온도가 높을수록 빠르다.</li>
+</ul>
+<div class="custom-badge-heading"><span class="custom-badge">검사</span>보이지 않는 바닥</div>
+
+<p class="th-gist">깊은 구멍의 바닥은 표면에서 잘 보이지 않아, 측정과 불량 분석이 어려워진다.</p>
+
+<p>구멍이 수 μm 깊이로 내려가면 위에서 찍는 전자현미경만으로는 바닥의 모양과 뚫림 여부를 알기 어렵다. 그래서 높은 가속 전압의 전자빔, X선 산란, 광학 스펙트럼을 이용한 계측을 함께 쓰고, 표본은 잘라서 단면을 직접 확인한다. 층수가 늘수록 한 번의 불량이 버리게 하는 셀도 많아지므로 공정 중의 감시가 중요하다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>평면 NAND</th>
+<th>3D NAND</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>채널</td>
+<td>기판 표면, 단결정</td>
+<td>수직 구멍 안, 폴리실리콘</td>
+</tr>
+<tr>
+<td>저장층</td>
+<td>주로 플로팅 게이트</td>
+<td>주로 전하 트랩</td>
+</tr>
+<tr>
+<td>용량을 늘리는 방법</td>
+<td>선폭 축소</td>
+<td>층수 증가</td>
+</tr>
+<tr>
+<td>어려운 공정</td>
+<td>미세 패터닝</td>
+<td>깊은 구멍 식각, 두꺼운 적층</td>
+</tr>
+</tbody>
+</table></div>
 <div class="custom-badge-heading"><span class="custom-badge">전기적 과제</span>채널과 워드라인</div>
 
 <p class="th-gist">층이 늘수록 채널에 흐르는 전류는 줄고, 얇아진 워드라인은 신호가 느려진다.</p>
 
-<p>채널은 구멍 안쪽 벽에 증착한 폴리실리콘이라 결정립 경계가 많다. 전자는 결정립 경계에서 잘 흩어져서 이동도가 단결정 실리콘보다 훨씬 낮고, 층이 늘어 스트링이 길어질수록 읽을 때 흐르는 전류가 줄어든다. 전류가 작으면 읽기 여유가 줄어서 단수를 늘리는 데 걸림돌이 된다. 채널을 얇게 하거나 결정립을 키우는 연구가 이어지고, 단결정 실리콘을 에피택셜로 키운 채널도 제안되었다.</p>
-<p>워드라인은 층이 얇아지면서 저항이 커지고, 이웃 층과의 용량도 커져 RC 지연이 늘어난다. 텅스텐보다 저항이 낮은 금속(몰리브덴 등)을 쓰려는 시도가 거론된다.</p>
-<p>지우기도 평면과 다르다. 평면에서는 기판에 높은 전압을 걸어 지웠지만, 3D NAND는 채널이 수직으로 길고 기판과 이어진 길이 가늘다. 그래서 채널 끝의 선택 트랜지스터 근처에서 GIDL로 정공을 만들어 채널에 공급하는 방식이 알려져 있다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-70ee80b0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">리프레시 동작</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-f9ac60c0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">SRAM 셀 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-c78add93/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">NAND 플래시 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-00391f63/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">DRAM 동작 원리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li></ul></nav></div>
+<p>채널은 구멍 안쪽 벽에 증착한 폴리실리콘이라 결정립 경계가 많다. 전자는 결정립 경계에서 잘 흩어져 이동도가 단결정 실리콘보다 훨씬 낮고, 층이 늘어 스트링이 길어질수록 읽을 때 흐르는 전류가 줄어든다. 전류가 작으면 읽기 여유가 줄어 단수를 늘리는 데 걸림돌이 된다. 결정립을 키우는 열처리나 단결정에 가까운 채널을 만드는 연구가 이어진다.</p>
+<p>워드라인은 층이 얇아지면서 저항이 커지고, 이웃 층과의 용량도 커져 RC 지연이 늘어난다. 얇은 두께에서 텅스텐보다 저항이 낮은 몰리브덴 같은 금속이 대안으로 쓰이기 시작했다.</p>
+<p>지우기도 평면과 다를 수 있다. 평면에서는 기판에 높은 전압을 걸어 지웠지만, 주변 회로를 아래에 둔 3D NAND는 채널이 기판의 p-웰과 곧바로 이어지지 않는 구조가 있다. 이때는 채널 끝의 선택 트랜지스터 근처에서 GIDL로 정공을 만들어 채널에 공급해 지운다.</p>
+<aside class="th-note"><b>층수와 성능</b>단수가 높다고 곧 좋은 제품은 아니다. 면적당 비트 수는 층수뿐 아니라 구멍의 간격, 셀당 비트 수, 주변 회로의 배치가 함께 정한다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-70ee80b0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">리프레시 동작</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-f9ac60c0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">SRAM 셀 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-c78add93/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">NAND 플래시 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-00391f63/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">DRAM 동작 원리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
