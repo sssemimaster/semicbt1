@@ -2669,9 +2669,12 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p class="th-gist">게이트가 채널을 감싸는 면이 하나에서 셋, 넷으로 늘어 왔다. 다음 후보는 트랜지스터를 위아래로 쌓는 CFET이다.</p>
 
-<p>소자가 작아지면 게이트가 채널을 덜 제어해서 꺼져 있어도 전류가 샌다. 이를 막으려고 게이트가 채널을 감싸는 면을 늘려 왔다. 평면은 한 면, FinFET은 세 면, GAA 나노시트는 네 면이다. 삼성이 2022년에 3nm에서 GAA를 먼저 양산했고, TSMC와 인텔도 2025년부터 2nm급 공정에 도입했다.</p>
+<p>소자가 작아지면 게이트가 채널을 덜 제어해서 꺼져 있어도 전류가 샌다. 이를 막으려고 게이트가 채널을 감싸는 면을 늘려 왔다. 평면은 한 면, FinFET은 세 면, GAA 나노시트는 네 면이다. GAA는 2022년 3nm급에서 처음 양산되었고, 2025년부터는 2nm급 공정에 널리 도입되고 있다.</p>
 <p>다음 후보는 CFET이다. n형과 p형 트랜지스터를 나란히 놓는 대신 위아래로 쌓아 면적을 줄인다. 아직 연구 단계이고, 2030년대 도입이 전망된다.</p>
 <figure class="dg" data-dg="transistor-roadmap" data-cap="평면에서 CFET까지, 게이트가 채널을 감싸는 방식의 변화"></figure>
+
+<p>나노시트는 시트를 넓히거나 더 쌓아 같은 바닥 면적에서 채널 폭을 늘린다.</p>
+<figure class="lv-fig" data-lv="gaa-weff"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">2갈래</span>노광: 더 가는 선폭의 단일 노광</div>
 
@@ -2683,13 +2686,18 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <aside class="th-note"><b>High-NA 장비의 도입</b>High-NA 장비는 가격이 매우 높아서, 도입 시점은 회사마다 다르다.</aside>
 
+<p>NA를 키우면 더 가는 선을 새기지만 초점이 맞는 깊이가 얕아진다. 그래서 감광막을 얇게 하고 표면을 더 평평하게 만들어야 한다.</p>
+<figure class="lv-fig" data-lv="res-na"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">3갈래</span>배선: 웨이퍼 뒷면으로 옮긴 전원</div>
 
 <p class="th-gist">전원선을 웨이퍼 뒷면으로 옮겨, 신호선과 자리를 다투는 문제와 전압이 떨어지는 문제를 줄인다.</p>
 
 <p>소자가 작아질수록 배선도 문제가 된다. 기존에는 전원선과 신호선이 모두 트랜지스터 위쪽 배선층에 있어서 서로 공간을 다투고, 전원이 여러 층을 내려오며 전압이 떨어진다. 후면 전력은 전원선을 웨이퍼 뒷면으로 옮겨 이 문제를 줄인다.</p>
-<p>인텔은 18A에서 PowerVia로 먼저 도입했고, TSMC는 A16의 Super Power Rail로 2026년 하반기 양산을 목표로 한다.</p>
+<p>2nm급 안팎의 세대에서 양산 도입이 시작되었고, 그다음 세대에 넣는 계획도 나와 있다.</p>
 <figure class="dg" data-dg="power-delivery" data-cap="전원선의 위치에 따른 배선 구조 비교"></figure>
+
+<figure class="lv-fig" data-lv="bs-drop"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">4갈래</span>메모리: 가까이 붙이기, 쌓기, 새로 만들기</div>
 
@@ -2711,6 +2719,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>칩이 커질수록 불량이 한 곳만 생겨도 전체를 버려야 해서 비용이 오른다. 그래서 기능별로 작은 칩(칩렛)을 따로 만들어 인터포저 위에 나란히 붙이는 2.5D 패키징이 쓰인다. 더 나아가 칩을 위로 쌓고 구리 패드로 직접 접합하는 하이브리드 본딩이 도입되기 시작했다. 칩렛을 잇는 표준으로는 UCIe가 있다.</p>
 <figure class="dg" data-dg="packaging-evolution" data-cap="큰 칩 하나에서 칩렛, 3D 적층으로의 변화"></figure>
 
+<p>칩을 나누면 결함이 있는 조각만 버리면 되므로 같은 기능을 만드는 데 드는 실리콘이 줄어든다.</p>
+<figure class="lv-fig" data-lv="chip-yield"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">흐름</span>지금과 다음, 그리고 공통 방향</div>
 
 <p class="th-gist">공통된 방향은 평면에서 입체로 가는 것이고, 목표는 집적도에서 전력 효율로 옮겨 가고 있다.</p>
@@ -2722,6 +2733,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </ul>
 <p>네 갈래에 공통된 방향은 평면에서 입체로 가는 것이다. 트랜지스터는 위아래로 쌓고, 메모리는 층을 늘리고, 칩은 위로 쌓는다. 목표도 단순한 집적도에서 전력 효율로 옮겨 가고 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">다음 읽기</span>갈래별로 깊이 들어가는 글</div>
+
+<p class="th-gist">다섯 갈래마다 구조와 원리를 다룬 글이 따로 있다.</p>
 
 <ul>
 <li>소자: 차세대 소자 기술 개요, FinFET 구조, GAA 나노시트, High-k/Metal Gate</li>
