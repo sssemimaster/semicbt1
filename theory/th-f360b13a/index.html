@@ -2650,7 +2650,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">ALD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#ALD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>ALD</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 5. 박막 증착 공정 (Deposition) <span class="opacity-50">·</span> 약 9분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">ALD 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#ALD공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>ALD</div>
 
 <p class="th-gist">두 가지 가스를 번갈아 넣어 막을 한 겹씩 쌓는 증착이다. 두께는 시간이 아니라 사이클 수로 정한다.</p>
 
@@ -2676,6 +2676,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="ald-surf" data-cap="TMA와 물로 산화막을 한 층 쌓는 네 단계"></figure>
 
 <p>퍼지 단계가 중요한 이유는 두 가스가 웨이퍼 위가 아닌 공간에서 만나는 것을 막기 위해서이다. 공간에서 만나면 CVD처럼 기상 반응이 일어나 입자가 생기고, 표면 반응만으로 두께를 정한다는 ALD의 전제가 무너진다.</p>
+<p>퍼지는 길수록 안전하지만 처리량이 줄어든다. 특히 물은 표면과 챔버 벽에 잘 달라붙어 낮은 온도일수록 빠지는 데 오래 걸린다. 그래서 가스별로 퍼지 시간을 따로 정하고, 챔버의 빈 부피를 작게 만들고, 빠르게 여닫는 ALD 전용 밸브를 쓴다.</p>
+<figure class="lv-fig" data-lv="ald-purge"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">원리</span>자기 제한</div>
 
 <p class="th-gist">표면의 반응 자리가 다 차면 더 이상 붙지 않는다. 그래서 가스를 더 넣어도 두께가 늘지 않는다.</p>
@@ -2683,9 +2686,15 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>각 단계가 스스로 멈추는 성질을 <strong>자기 제한</strong>이라 한다. 전구체 분자는 표면에 반응할 자리가 남아 있는 동안만 붙고, 자리가 모두 차면 더 이상 붙지 않는다. 전구체 분자끼리는 반응하지 않도록 안정한 물질을 고르므로, 표면에 이미 붙은 층 위에 다시 쌓이지 않는다. 그 결과 전구체를 더 많이 넣어도 두께가 늘지 않는 포화 상태가 되고, 이 포화 구간에서 공정을 운영하면 주입량이 조금 흔들려도 두께가 같다.</p>
 <figure class="dg" data-dg="ald-curve" data-cap="전구체 주입량을 늘려도 한 사이클의 두께는 포화되어 일정하다"></figure>
 
-<p>그렇다면 한 사이클에 정확히 원자 한 층이 쌓일까. 그렇지 않다. 한 사이클에 쌓이는 두께(GPC, 사이클당 성장량)는 보통 원자 한 층보다 얇다. 전구체 분자가 크면 이웃한 자리를 가려서 모든 반응 자리를 채우지 못하고, 표면의 반응 자리 수도 한정되어 있기 때문이다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="TMA와 물로 만드는 Al₂O₃는 사이클당 약 1 Å로, 벌크 단일 층의 두께를 쌓는 데 세 사이클에서 네 사이클이 든다고 알려져 있다.">알루미늄 산화막의 예</button> 그래서 ALD를 두고 한 사이클에 정확히 한 층이라고 말하면 틀리며, 사이클당 성장량이 일정하다고 말해야 정확하다.</p>
+<p>그렇다면 한 사이클에 정확히 원자 한 층이 쌓일까. 그렇지 않다. 한 사이클에 쌓이는 두께(GPC, 사이클당 성장량)는 보통 원자 한 층보다 얇다. 전구체 분자가 크면 이웃한 자리를 가려서 모든 반응 자리를 채우지 못하고, 표면의 반응 자리 수도 한정되어 있기 때문이다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="TMA와 물로 만드는 Al₂O₃는 사이클당 약 1 Å로, 벌크 단일 층의 두께를 쌓는 데 세 사이클에서 네 사이클이 든다고 알려져 있다.">알루미늄 산화막의 예</button> 그래서 ALD를 두고 한 사이클에 정확히 한 층이라고 말하면 틀리며, 사이클당 성장량이 일정하다고 말해야 정확하다.</p>
 <aside class="th-note"><b>한 사이클의 두께</b>ALD가 한 사이클에 원자 한 층씩 쌓는다고 단순화해서 알고 있는 경우가 많다. 실제로는 한 층보다 얇게 쌓이며, 사이클마다 두께가 같다는 점이 핵심이다.</aside>
 
+<div class="custom-badge-heading"><span class="custom-badge">초기 성장</span>핵생성 지연</div>
+
+<p class="th-gist">처음 몇 사이클은 밑바닥 표면에 따라 다르게 자란다. 얇은 막일수록 이 구간이 중요하다.</p>
+
+<p>사이클당 성장량이 일정하다는 것은 막이 자기 자신 위에서 자랄 때의 이야기이다. 처음 몇 사이클은 밑바닥 재료 위에서 자라므로 반응 자리의 수가 달라 빠를 수도, 느릴 수도 있다. 수산기가 적은 표면에서는 전구체가 드문드문 붙어 섬 모양으로 자라기 시작해, 섬이 서로 만날 때까지 성장이 늦다. 이를 <strong>핵생성 지연</strong>이라 한다. 2~3 nm 막에서는 이 구간이 전체의 상당 부분이므로, 증착 전에 표면을 처리해 반응 자리를 만든다.</p>
+<p>이 성질을 거꾸로 이용하기도 한다. 한 재료 위에서는 자라고 다른 재료 위에서는 한동안 자라지 않게 하면, 패턴 없이 원하는 곳에만 막을 올릴 수 있다. 이를 <strong>영역 선택 증착</strong>이라 하며 활발히 연구되고 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">온도 창</span>자기 제한이 유지되는 온도</div>
 
 <p class="th-gist">사이클당 두께가 일정한 온도 범위가 있다. 너무 낮으면 응결하거나 반응이 끝나지 않고, 너무 높으면 분해되거나 떨어진다.</p>
@@ -2697,7 +2706,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </ul>
 <figure class="dg" data-dg="ald-temp" data-cap="ALD 창 안에서는 사이클당 두께가 일정하다"></figure>
 
-<p>창의 위치는 전구체와 반응물의 조합마다 다르다. 예를 들어 DMAI와 산소 플라즈마로 알루미늄 산화막을 만들 때는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 연구에서 이 조합이 약 1.5 Å/사이클의 성장 창을 보인 범위이다. 전구체와 반응물에 따라 창은 크게 달라진다.">25~220 ℃</button>가 보고되었다.</p>
+<p>창의 위치는 전구체와 반응물의 조합마다 다르다. 예를 들어 DMAI와 산소 플라즈마로 알루미늄 산화막을 만들 때는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 연구에서 이 조합이 약 1.5 Å/사이클의 성장 창을 보인 범위이다. 전구체와 반응물에 따라 창은 크게 달라진다.">25~220 ℃</button>가 보고되었다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">깊은 홈</span>바닥까지 덮는 조건</div>
 
 <p class="th-gist">가스가 바닥까지 닿을 만큼 오래, 충분히 넣어야 깊은 홈이 고르게 덮인다.</p>
@@ -2707,18 +2716,24 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">바닥까지 포화시키는 데 필요한 노출은 종횡비의 제곱에 비례한다. $E \propto AR^2$ ($E$: 필요한 전구체 노출, $AR$: 종횡비). 종횡비가 10배가 되면 노출은 약 100배가 필요하다.</div></details>
 
-<p>열을 쓰는 ALD(열 ALD)에서는 전구체가 표면에 붙는 확률이 이 과정을 정한다. 반응물로 플라즈마의 라디칼을 쓰는 ALD(플라즈마 ALD)는 낮은 온도에서도 반응하는 장점이 있지만, 라디칼이 홈 안쪽 벽에서 서로 결합해 사라지는 재결합 때문에 깊은 곳에 닿기 어렵다. 종횡비가 수십에서 수백 정도까지는 재결합이 크게 문제 되지 않는다는 연구도 있으나, 아주 깊은 구조에서는 플라즈마 ALD의 바닥 덮임이 열 ALD보다 나빠지기 쉽다.</p>
+<p>원통형 홀에 대해 널리 쓰는 고든(Gordon) 모형에서는, 바닥까지 덮는 데 필요한 노출이 평평한 면의 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="a는 홀의 깊이를 지름으로 나눈 값이다. 전구체가 빈자리에 닿으면 반드시 붙는다고 가정한 고든 등의 2003년 모형이다. 긴 홈에는 계수가 다르다.">1 + (19/4)a + (3/2)a² 배</button>이다. 종횡비 20이면 약 700배, 60이면 약 5,700배이다. DRAM 커패시터처럼 종횡비가 수십인 구조에서 노출 시간이 처리량을 좌우하는 이유이다.</p>
+<figure class="lv-fig" data-lv="ald-dose"></figure>
+
+<p>열을 쓰는 ALD(열 ALD)에서는 전구체가 표면에 붙는 확률이 이 과정을 정한다. 반응물로 플라즈마의 라디칼을 쓰는 ALD(플라즈마 ALD)는 낮은 온도에서도 반응하는 장점이 있지만, 라디칼이 홈 안쪽 벽에서 서로 결합해 사라지는 재결합 때문에 깊은 곳에 닿기 어렵다. 종횡비가 수십에서 수백 정도까지는 재결합이 크게 문제 되지 않는다는 연구도 있고, SiO₂와 TiO₂에서는 플라즈마 노출을 길게 해 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="2019년 연구에서 플라즈마 노출을 길게 한 조건으로 SiO₂와 TiO₂ 막이 들어간 깊이이다.">종횡비 약 900</button> 부근까지 막이 들어간 결과도 있다. 그러나 아주 깊은 구조에서는 플라즈마 ALD의 바닥 덮임이 열 ALD보다 나빠지기 쉽다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">장비 방식</span>느린 속도를 보완하는 방법</div>
 
 <p class="th-gist">약점은 느린 속도이다. 여러 장을 함께 처리하거나, 가스를 공간으로 나누어 시간을 줄인다.</p>
 
 <p>ALD의 가장 큰 약점은 느린 속도이다. 한 사이클이 네 단계를 거치고 한 번에 한 층 미만이 쌓이기 때문이다. 이를 보완하려고 장비 방식이 갈린다.</p>
 <ul>
-<li><strong>단일 웨이퍼 장비</strong>: 웨이퍼를 한 장씩 처리하며 균일도와 제어가 좋다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 연구자는 단일 웨이퍼 공정에서 웨이퍼당 2분을 비용 면에서 허용되는 한계로 보았고, 그 시간에 쌓이는 막은 2 nm 정도라고 추정했다.">처리 시간의 한계</button></li>
+<li><strong>단일 웨이퍼 장비</strong>: 웨이퍼를 한 장씩 처리하며 균일도와 제어가 좋다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="한 연구자는 단일 웨이퍼 공정에서 웨이퍼당 2분을 비용 면에서 허용되는 한계로 보았고, 그 시간에 쌓이는 막은 2 nm 정도라고 추정했다.">처리 시간의 한계</button></li>
 <li><strong>배치(퍼니스) 장비</strong>: 많은 웨이퍼를 한꺼번에 처리해 웨이퍼당 시간을 줄이며, 상대적으로 두꺼운 막에도 쓴다.</li>
 <li><strong>공간 분할 장비</strong>: 가스를 시간 순서가 아니라 공간의 영역으로 나누고 웨이퍼가 영역을 지나가게 해 가스 전환 시간을 없앤다. 시간 분할 방식보다 증착 속도가 훨씬 빠르다.</li>
 </ul>
 <p>그래서 ALD는 얇고 정밀해야 하는 층에 쓰고, 두꺼운 막은 CVD로 쌓는 분업이 일반적이다.</p>
+<p>막 두께를 사이클 수로 정한다는 것은, 필요한 시간도 두께에 비례해 정해진다는 뜻이다. 사이클당 1 Å에 한 사이클이 4초라면 3 nm는 2분이지만 30 nm는 20분이다.</p>
+<figure class="lv-fig" data-lv="ald-count"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">용도</span>적용 분야</div>
 
 <p class="th-gist">얇고 고른 막이 꼭 필요한 곳에 쓴다.</p>
