@@ -2654,25 +2654,27 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p class="th-gist">얇은 시트 모양의 채널을 여러 장 쌓고, 게이트가 네 면을 모두 감싼 트랜지스터이다.</p>
 
-<p><strong>GAA</strong>(Gate-All-Around)는 게이트가 채널의 네 면을 모두 감싸는 트랜지스터이다. 그 가운데 채널을 얇고 넓은 시트 모양으로 만들어 여러 장 쌓은 것이 <strong>나노시트</strong> 트랜지스터이다. 삼성전자는 MBCFET, 인텔은 RibbonFET이라는 이름으로 부른다. FinFET은 게이트가 채널의 윗면과 양옆 세 면만 닿았지만, GAA는 아랫면까지 게이트가 감싸서 채널 전위를 가장 단단히 잡는다.</p>
+<p><strong>GAA</strong>(Gate-All-Around)는 게이트가 채널의 네 면을 모두 감싸는 트랜지스터이다. 그 가운데 채널을 얇고 넓은 시트 모양으로 만들어 여러 장 쌓은 것이 <strong>나노시트</strong> 트랜지스터이다. 제조사에 따라 서로 다른 상품 이름을 붙여 부른다. FinFET은 게이트가 채널의 윗면과 양옆 세 면만 닿았지만, GAA는 아랫면까지 게이트가 감싸서 채널 전위를 가장 단단히 잡는다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">필요</span>FinFET에서 넘어가는 이유</div>
 
 <p class="th-gist">핀을 더 좁히면 이동도와 균일성이 나빠진다. 그래서 채널을 눕혀 쌓고 사방에서 감싸는 구조가 나왔다.</p>
 
-<p>소자가 더 작아지면 핀 폭을 줄여야 하는데 한계가 있다. 핀이 너무 좁아지면 이동도가 떨어지고 변동성이 커진다. 또 핀은 구동 전류를 개수로만 조절할 수 있어서, 면적을 세밀하게 쓰기 어렵다. GAA는 네 면에서 게이트가 제어하기 때문에 같은 게이트 길이에서 단채널 효과를 더 잘 누르고, 채널을 위로 여러 장 쌓아서 같은 바닥 면적에서 더 많은 전류를 얻는다. 삼성전자는 2022년 6월 말 3 nm급 GAA의 양산을 시작했다고 발표했다. 5 nm 대비 전력 45% 감소, 성능 23% 향상, 면적 16% 감소가 목표 수치였다.</p>
+<p>소자가 더 작아지면 핀 폭을 줄여야 하는데 한계가 있다. 핀이 너무 좁아지면 이동도가 떨어지고 변동성이 커진다. 또 핀은 구동 전류를 개수로만 조절할 수 있어서, 면적을 세밀하게 쓰기 어렵다. GAA는 네 면에서 게이트가 제어하기 때문에 같은 게이트 길이에서 단채널 효과를 더 잘 누르고, 채널을 위로 여러 장 쌓아서 같은 바닥 면적에서 더 많은 전류를 얻는다. 2022년에 3 nm급에서 GAA 트랜지스터의 양산이 시작되었다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">구조</span>적층 시트를 감싸는 게이트</div>
 
 <p class="th-gist">시트 사이의 틈까지 게이트가 채워져 있다. 보통 3~4장을 쌓고, 더 쌓으면 이득이 줄어든다.</p>
 
-<p>나노시트 소자에서는 실리콘 시트 여러 장이 소스와 드레인 사이를 다리처럼 잇고 있고, 시트와 시트 사이의 틈까지 게이트가 채워져 있다. 시트의 두께는 약 5 nm, 폭은 로직용에서 20~30 nm 정도로 알려져 있다. 폭이 10 nm 이하로 좁아지면 나노와이어에 가까워진다. 채널이 단면에서 네 면 모두 게이트에 접하므로 전류가 시트 전체에서 흐른다.</p>
+<p>나노시트 소자에서는 실리콘 시트 여러 장이 소스와 드레인 사이를 다리처럼 잇고 있고, 시트와 시트 사이의 틈까지 게이트가 채워져 있다. 시트의 두께는 약 5 nm, 폭은 로직용에서 20~30 nm 정도로 알려져 있다. 폭이 10 nm 이하로 좁아지면 나노와이어에 가까워진다. 채널이 단면에서 네 면 모두 게이트에 접하므로 전류가 시트 전체에서 흐른다.</p>
 <figure class="dg" data-dg="gaa-nanosheet" data-cap="나노시트를 네 면에서 감싸는 GAA 구조와 FinFET과의 차이, 만드는 방법"></figure>
 
 <p>시트를 쌓는 장수는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="SemiEngineering의 설계 해설에서는 3장에서 4장으로 늘리면 거의 같은 면적에서 성능이 33% 가까이 오르고, 5장 이상은 소스·드레인과 구조의 저항 때문에 이득이 줄어든다고 설명한다.">3~4장</button>이 적당하다고 알려져 있다. 많이 쌓을수록 전류는 늘지만, 아래쪽 시트로 가는 소스·드레인 접촉 저항과 구조 전체의 높이 때문에 이득이 사라지는 지점이 있다.</p>
+<figure class="lv-fig" data-lv="gaa-weff"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">폭</span>시트 폭의 자유</div>
 
 <p class="th-gist">핀은 개수로만 전류를 조절하지만, 시트는 폭을 바꿀 수 있어 설계가 자유롭다.</p>
 
-<p>FinFET은 핀 높이가 고정되어 개수로만 전류를 골랐다. 나노시트는 시트의 <strong>폭</strong>을 설계에서 정할 수 있어서, 같은 소자 안에서 폭이 넓은 시트는 전류를 많이 내고 좁은 시트는 면적과 전력을 아낀다. 이론적으로는 폭을 연속적으로 바꿀 수 있지만, 실제 제조사는 정해진 몇 가지 폭만 허용할 것으로 보인다. 삼성의 공정 설계 키트도 나노시트 폭을 네 가지로 제공한다고 알려져 있다. 반대로 SRAM은 넓은 시트가 면적을 키워 불리하다는 평가가 있다.</p>
+<p>FinFET은 핀 높이가 고정되어 개수로만 전류를 골랐다. 나노시트는 시트의 <strong>폭</strong>을 설계에서 정할 수 있어서, 같은 소자 안에서 폭이 넓은 시트는 전류를 많이 내고 좁은 시트는 면적과 전력을 아낀다. 이론적으로는 폭을 연속적으로 바꿀 수 있지만, 실제 제조사는 정해진 몇 가지 폭만 허용할 것으로 보인다. 공정 설계 키트가 몇 가지 폭 가운데에서 고르게 하는 식이다. 반대로 SRAM은 넓은 시트가 면적을 키워 불리하다는 평가가 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">공정</span>시트를 공중에 띄우는 방법</div>
 
 <p class="th-gist">실리콘과 SiGe를 번갈아 쌓은 뒤 SiGe만 녹여 내고, 그 빈틈을 게이트로 채운다.</p>
@@ -2681,16 +2683,61 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="dg" data-dg="nanosheet-flow" data-cap="나노시트를 만드는 순서"></figure>
 
 <p>핵심은 두 단계이다. 첫째는 <strong>안쪽 스페이서</strong>이다. 임시 게이트 아래의 SiGe 층 끝을 옆에서 조금 파낸 뒤 절연체로 채워 두면, 나중에 들어올 게이트와 소스·드레인 사이에 절연 벽이 생겨 기생 용량이 줄어든다. 둘째는 <strong>채널 해방</strong>이다. 임시 게이트를 걷어 내고 실리콘은 두고 SiGe만 골라 식각하면 시트가 공중에 떠 있는 틈이 생긴다. 실리콘 대비 SiGe의 선택비가 매우 높아야 하며, 한 연구는 비플라즈마 기체 식각으로 선택비를 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="MDPI Nanomaterials 16권 12호 논문이 보고한 SiGe 대 Si의 식각 선택비 최댓값이다. 조건에 따라 크게 다르다.">최대 87</button>까지 얻었다고 한다. 그 틈으로 ALD로 게이트 절연막(HfO₂)과 금속(TiN, W 등)을 채우면 게이트가 시트를 사방에서 감싼다.</p>
+<figure class="lv-fig" data-lv="gaa-release"></figure>
+
+<p>SiGe를 옆에서 녹여 내는 동안 먼저 드러난 실리콘도 식각 기체에 계속 노출된다. 선택비가 낮거나 시트가 넓어 식각 시간이 길어지면, 남아야 할 실리콘이 그만큼 얇아지고 위아래 시트의 두께도 달라질 수 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">난제</span>새로 생긴 어려움</div>
 
 <p class="th-gist">좁은 틈을 빈 곳 없이 채우고, 시트의 두께와 간격을 원자 수준으로 고르게 맞춰야 한다.</p>
 
 <p>시트 사이의 좁은 틈으로 막과 금속을 빈틈없이 채워야 하고, 시트의 두께와 간격을 원자 수준으로 균일하게 제어해야 한다. 안쪽 스페이서의 깊이가 고르지 않으면 소자마다 특성이 달라진다. 게이트와 소스·드레인 사이의 기생 용량을 줄이려면 시트 간격과 스페이서를 정밀하게 다뤄야 한다. 표면 방위도 달라진다. FinFET의 옆면은 (110) 방향이어서 정공 이동도가 높았지만, 나노시트의 윗면은 (100)이어서 PMOS에서 이 이점이 줄고, 따로 응력을 주는 방법을 쓴다. 또 얇은 시트에 열이 갇히기 쉬워서 자체 발열이 신뢰성에 주는 영향도 연구된다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">비교</span>평면, FinFET, 나노시트</div>
+
+<p class="th-gist">감싸는 면이 늘수록 채널 제어는 좋아지고, 만드는 공정은 복잡해진다.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>평면</th>
+<th>FinFET</th>
+<th>GAA 나노시트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게이트가 닿는 면</td>
+<td>1면</td>
+<td>3면</td>
+<td>4면</td>
+</tr>
+<tr>
+<td>채널 두께를 정하는 것</td>
+<td>공핍 깊이(도핑)</td>
+<td>핀 식각 폭</td>
+<td>에피택시 층 두께</td>
+</tr>
+<tr>
+<td>폭 조절</td>
+<td>연속적</td>
+<td>핀 개수</td>
+<td>시트 폭</td>
+</tr>
+<tr>
+<td>추가되는 핵심 공정</td>
+<td>-</td>
+<td>핀 식각, 다중 패터닝</td>
+<td>Si/SiGe 적층, 안쪽 스페이서, 채널 해방</td>
+</tr>
+</tbody>
+</table></div>
+<p>눈여겨볼 점은 채널 두께를 정하는 방법이다. FinFET의 핀 폭은 포토와 식각으로 정해지지만, 나노시트의 두께는 에피택시로 쌓은 층의 두께로 정해진다. 층을 쌓는 두께는 선을 깎는 것보다 고르게 제어하기 쉽다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">전망</span>이후의 구조</div>
 
 <p class="th-gist">다음 단계로는 NMOS와 PMOS를 위아래로 쌓는 CFET이 연구되고 있다.</p>
 
-<p>GAA 다음 단계로 NMOS와 PMOS를 위아래로 쌓는 <strong>CFET</strong> 등이 연구되고 있다. 2나노급에서는 삼성이 GAA를 이어 가고, 인텔은 RibbonFET과 후면 전력 공급(PowerVia)을 함께 도입하는 계획을 내놓았으며, 선두 파운드리 모두 2나노급 양산을 향해 움직이고 있다. 구체적인 일정은 바뀔 수 있으니 확인이 필요하다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-7de81ff2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">High-k/Metal Gate</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 차세대 소자 기술</span></a></li><li><a href="../th-21e973db/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">BSPDN 후면 전력</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 차세대 소자 기술</span></a></li><li><a href="../th-9956cde7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">FinFET 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 차세대 소자 기술</span></a></li></ul></nav></div>
+<p>GAA 구조 안에서도 다음 단계가 있다. <strong>포크시트</strong>는 NMOS와 PMOS의 시트 사이에 얇은 절연벽을 세워 둘을 더 가까이 붙이려는 구조이다. 그다음으로는 NMOS와 PMOS를 위아래로 쌓는 <strong>CFET</strong>이 연구되고 있다. 두 소자가 같은 바닥 면적을 쓰므로 셀을 크게 줄일 수 있지만, 위아래 소자를 따로 만들고 잇는 공정이 훨씬 복잡해진다.</p>
+<p>2 nm급에서는 GAA가 널리 쓰이는 구조가 되고 있고, 후면 전력 공급과 함께 도입하는 계획도 나와 있다. 구체적인 일정은 바뀔 수 있다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-7de81ff2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">High-k/Metal Gate</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 차세대 소자 기술</span></a></li><li><a href="../th-21e973db/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">BSPDN 후면 전력</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 차세대 소자 기술</span></a></li><li><a href="../th-9956cde7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">FinFET 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 차세대 소자 기술</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

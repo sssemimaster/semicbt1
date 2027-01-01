@@ -24,7 +24,7 @@ jobs:
       run: |
         npm install --no-save --no-audit --no-fund eslint@8.57.1
         npx eslint --no-eslintrc -c scripts/eslint.check.json --rule '{"no-undef":"off"}' figs.js figs-adv.js
-        cat site.js figs.js figs-adv.js > /tmp/all.js && npx eslint --no-eslintrc -c scripts/eslint.check.json --no-ignore /tmp/all.js jx.js live.js live-fet.js live-phys.js live-dev.js live-mem.js live-wafer.js live-ox.js live-litho.js live-etch.js live-dep.js live-metal.js live-eds.js live-pkg.js live-cmos.js live-apk.js roadmap.js formula.js board.js i18n.js legal-en.js biz-info.js sw.js
+        cat site.js figs.js figs-adv.js > /tmp/all.js && npx eslint --no-eslintrc -c scripts/eslint.check.json --no-ignore /tmp/all.js jx.js live.js live-fet.js live-phys.js live-dev.js live-mem.js live-wafer.js live-ox.js live-litho.js live-etch.js live-dep.js live-metal.js live-eds.js live-pkg.js live-cmos.js live-apk.js live-ng.js roadmap.js formula.js board.js i18n.js legal-en.js biz-info.js sw.js
     - uses: actions/setup-python@v5
       with:
         python-version: '3.12'
