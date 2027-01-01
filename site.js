@@ -1596,7 +1596,7 @@
     function liveLoad(card) {
       const fs = [...card.querySelectorAll('figure[data-lv]')]; if (!fs.length) return;
       const get = (src) => liveP[src] || (liveP[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + src; s.onload = ok; s.onerror = () => { delete liveP[src]; s.remove(); no(); }; document.head.appendChild(s); }));
-      const more = [[/^(mos|fet|vth)-/, 'live-fet.js?v=6246896535'], [/^(band|fermi|carrier|drift|mass)-/, 'live-phys.js?v=5820532816'], [/^(sub|leak|sce|clm|hci)-/, 'live-dev.js?v=6160836715']];   // 기본 엔진과 PN 접합 그림은 live.js, 나머지는 주제별 파일
+      const more = [[/^(mos|fet|vth)-/, 'live-fet.js?v=6246896535'], [/^(band|fermi|carrier|drift|mass)-/, 'live-phys.js?v=5820532816'], [/^(sub|leak|sce|clm|hci)-/, 'live-dev.js?v=6160836715'], [/^(dram|ref|sram|nand|v3d)-/, 'live-mem.js?v=5360523276']];   // 기본 엔진과 PN 접합 그림은 live.js, 나머지는 주제별 파일
       get('live.js?v=3145566285').then(() => Promise.all(more.filter(([re]) => fs.some((f) => re.test(f.dataset.lv))).map(([, src]) => get(src)))).then(() => fs.forEach((f) => LIVE.mount(f))).catch(() => {});
     }
     // 핵심 문장({{gist:}})이 있는 글은 두 가지로 볼 수 있다. 핵심만: 절마다 핵심 문장·그림·목록만 보이고 설명은 절마다 펼친다 / 전체: 모두 펼친 글.
