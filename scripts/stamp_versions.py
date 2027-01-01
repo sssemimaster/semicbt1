@@ -29,6 +29,7 @@ STEPS = [
     ("site.js", r"(roadmap\.js\?v=)\d+", lambda: ver("roadmap.js")),
     ("site.js", r"(formula\.js\?v=)\d+", lambda: ver("formula.js")),
     ("site.js", r"(board\.js\?v=)\d+", lambda: ver("board.js")),
+    ("site.js", r"('live\.js\?v=)\d+", lambda: ver("live.js")),
     ("site.js", r"('jx\.js\?v=)\d+", lambda: ver("jx.js")),
     ("site.js", r"(biz-info\.js\?v=)\d+", lambda: ver("biz-info.js")),
     ("site.js", r"(const FIG_V = )\d+", lambda: ver("figs.js", "figs-adv.js", "i18n/en-figs.js", "i18n/en-figs-adv.js")),

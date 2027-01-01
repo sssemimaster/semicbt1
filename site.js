@@ -1378,6 +1378,7 @@
     const TRY_RE = /^[ \t]*\{\{\s*try:(lab|jx):([a-z0-9-]+)\|([^|}\n]+)(?:\|([^}\n]*))?\}\}[ \t]*$/gm;   // 이론 글 속 '직접 해 보기' 버튼 (장비 체험 또는 직무 체험으로 바로가기)
     // 용어 풀이·접는 설명: 비전문가가 모를 말이나 본문에 넣기엔 애매한 곁가지 설명을 눌러서 보게 한다.
     //   문장 속 어디서나  {{term:용어|풀이}}   /   한 줄로  {{toggle:제목|내용}}
+    const LIVE_RE = /^[ \t]*\{\{\s*live:([a-z0-9-]+)\}\}[ \t]*$/gm;   // 움직이는 그림(live.js)  {{live:pn-bias}}
     const GIST_RE = /^[ \t]*\{\{\s*gist:([^}\n]+)\}\}[ \t]*$/gm;   // 절의 핵심 문장. 소제목 바로 아래 한 줄로 쓴다  {{gist:핵심 문장}}  → '핵심만' 보기에서는 이 문장과 그림만 보이고 설명은 눌러서 펼친다
     const VAL_RE = /\{\{\s*val:([^|}\n]+)\|([^}\n]+)\}\}/g;   // 글 속 수치·조건: 문장에는 말로만 쓰고 정확한 값은 눌러서 본다  {{val:보이는 말|정확한 값}}
     const TERM_RE = /\{\{\s*term:([^|}\n]+)\|([^}\n]+)\}\}/g, TOGGLE_RE = /^[ \t]*\{\{\s*toggle:([^|}\n]+)\|([^}\n]+)\}\}[ \t]*$/gm;
@@ -1513,6 +1514,7 @@
       rawMarkdown = rawMarkdown.replace(TOGGLE_RE, (m, ti, body) => !adv && fxHasEq(body, math) ? fxToggle(ti, body) : `\n\n<details class="th-toggle"><summary>${escH(ti.trim())}</summary><div class="th-tg-body">${safeHtml(marked.parseInline(body.trim()))}</div></details>\n\n`);
       rawMarkdown = rawMarkdown.replace(GIST_RE, (m, g) => `\n\n<p class="th-gist">${safeHtml(marked.parseInline(g.trim()))}</p>\n\n`);
       rawMarkdown = rawMarkdown.replace(DG_RE, (m, id, cap) => `\n\n<figure class="dg" data-dg="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
+      rawMarkdown = rawMarkdown.replace(LIVE_RE, (m, id) => `\n\n<figure class="lv-fig" data-lv="${id}"></figure>\n\n`);
       rawMarkdown = rawMarkdown.replace(PR_RE, (m, id, cap) => `\n\n<figure class="dg" data-pr="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
       rawMarkdown = rawMarkdown.replace(TRY_RE, (m, k, id, label, desc) => `\n\n<div class="th-try"><button type="button" class="th-go" data-go="${k}:${id}"><span class="th-go-k">${k === 'jx' ? '직무 체험' : '장비 체험'}</span>${escH(label.trim())}</button>${desc ? `<p>${escH(desc.trim())}</p>` : ''}</div>\n\n`);
       if (adv) {   // 장비 사용 가이드 전용 블록: 상황별 대처(case)
@@ -1522,11 +1524,12 @@
       // 심화 글은 '> ⚠️' 도 '> 💡' 처럼 상자로 보여 준다(⚠️ 는 항상 주의 색). 일반 글은 💡 만
       rawMarkdown = rawMarkdown.replace(adv ? />\s*(💡|⚠\uFE0F?)\s*(.*?)(?=\n\n|\n###|$)/gs : />\s*(💡)\s*(.*?)(?=\n\n|\n###|$)/gs, (match, mk, p1) => {
         const lb = adv && /^\[([^\]]+)\]\s*([\s\S]*)$/.exec(p1.trim());
+        if (!adv) { const nt = /^\[([^\]]+)\]\s*([\s\S]*)$/.exec(p1.trim()); return `<aside class="th-note">${nt ? `<b>${escH(nt[1])}</b>` : ''}${safeHtml(marked.parseInline((nt ? nt[2] : p1).trim()))}</aside>\n\n`; }
         if (!lb) return `<div class="custom-highlight-box">${safeHtml(marked.parseInline(p1.trim()))}</div>\n\n`;
         const kind = mk !== '💡' || /주의|실수|caution|warning|mistake/i.test(lb[1]) ? 'warn' : /팁|\btip\b/i.test(lb[1]) ? 'tip' : 'info';
         return `<div class="custom-highlight-box adv-note adv-note-${kind}"><b class="adv-nl">${escH(lb[1])}</b>${safeHtml(marked.parseInline(lb[2].trim()))}</div>\n\n`;
       });
-      rawMarkdown = rawMarkdown.replace(/###\s*\[(.*?)\]\s*(.*)/g, (match, badgeText, titleText) => `<div class="custom-badge-heading"><span class="custom-badge">${adv ? escH(badgeText) : badgeEmoji(badgeText) + ' ' + badgeText}</span>${titleText}</div>`);
+      rawMarkdown = rawMarkdown.replace(/###\s*\[(.*?)\]\s*(.*)/g, (match, badgeText, titleText) => `<div class="custom-badge-heading"><span class="custom-badge">${escH(badgeText)}</span>${titleText}</div>`);
       const labK = t.lab && LABS[t.lab] ? t.lab : '';
       const fldK = adv ? jobKey(t) : '';
       if (adv) {
@@ -1574,12 +1577,26 @@
       appendTheoryFormula(t, card);
       appendTheoryExp(t, card);
       appendTheoryCareers(t, card);
-      hydrateDiagrams(card);
+      thNotes(card); liveLoad(card); hydrateDiagrams(card);
       linkTheoryTerms(t, card);
       if (t.content.includes('{{term:') || t.content.includes('{{ term:')) loadGlossary();
       buildMobileToc(card);
       theoryView(card, t);
       applyMathRendering();
+    }
+    // 옆 주석(> 💡 [제목] 내용): PC에서는 글 오른쪽 여백에, 폰에서는 그 문단 바로 아래에 작은 글씨로 둔다.
+    // 원고에서는 문단 다음에 적고, 여기서 그 문단과 한 묶음(.th-row)으로 만든다. 주석이 먼저 오는 순서여야 여백에서 문단 첫 줄과 나란히 선다
+    function thNotes(card) {
+      card.querySelectorAll('.theory-body > .th-note').forEach((n) => {
+        const p = n.previousElementSibling; if (!p || !p.matches('p:not(.th-gist), ul, ol')) return;
+        const r = document.createElement('div'); r.className = 'th-row'; p.before(r); r.append(n, p);
+      });
+    }
+    let liveP = null;
+    function liveLoad(card) {
+      const fs = card.querySelectorAll('figure[data-lv]'); if (!fs.length) return;
+      if (!liveP) liveP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + 'live.js?v=8283237315'; s.onload = ok; s.onerror = () => { liveP = null; s.remove(); no(); }; document.head.appendChild(s); });
+      liveP.then(() => fs.forEach((f) => LIVE.mount(f))).catch(() => {});
     }
     // 핵심 문장({{gist:}})이 있는 글은 두 가지로 볼 수 있다. 핵심만: 절마다 핵심 문장·그림·목록만 보이고 설명은 절마다 펼친다 / 전체: 모두 펼친 글.
     // 고른 보기는 기억해서 다음 글에도 쓴다.
@@ -4828,7 +4845,7 @@ ${end}</div>`;
     }
     // 본문에서 용어가 처음 쓰인 자리에 점선 밑줄을 긋는다. 누르면 그 자리에서 뜻 말풍선이 뜬다. (글 하나에 용어마다 한 번)
     // 제목·표·그림·버튼 안과, 글쓴이가 {{term:}} 으로 이미 풀이를 단 말은 건드리지 않는다.
-    const GL_SKIP = 'button, a, summary, h1, h2, h3, h4, h5, h6, table, figure, nav, svg, code, pre, script, style, dt, .katex, .th-try, .th-fms, .custom-badge-heading, .custom-badge, .adv-nl';
+    const GL_SKIP = 'button, a, summary, h1, h2, h3, h4, h5, h6, table, figure, nav, svg, code, pre, script, style, dt, .katex, .th-try, .th-fms, .custom-badge-heading, .custom-badge, .adv-nl, .th-note';
     // 한글 이름 뒤에는 끝·공백·기호나 조사·'하다/되다' 꼴만 허용한다 ('이온' 이 '이온화' 안에서 잡히지 않게)
     const GL_TAIL = /^(?:$|[^가-힣A-Za-z0-9]|[은는이가을를의에로와과도만란라다인일입한할하해했함합되된될됨돼됩적들뿐나며고야면랑든씩였여]|으로|부터|까지|처럼|보다|마다)/;
     function linkTheoryTerms(t, card) {
