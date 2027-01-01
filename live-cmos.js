@@ -56,4 +56,35 @@
       tx(g, L('빨강: 이번 장면에서 늘어난 횟수', 'Red: added in this scene'), W / 2, H - 6, { c: P.p, s: 11, w: 800, a: 'center' });
     }
   };
+
+  // ========== 단계마다의 작은 손실이 곱해지는 전체 수율 ==========
+  REG['tally-yield'] = {
+    title: () => L('단계가 쌓이면 손실도 곱해진다', 'Losses multiply with every step'), h: () => 230, st: { p: 99.9, n: 500 },
+    ctl: [{ k: 'p', n: () => L('한 단계를 정상으로 지날 비율', 'Good ratio per step'), min: 99, max: 99.99, step: 0.01, f: (s) => s.p.toFixed(2) + ' %' }, { k: 'n', n: () => L('단계 수', 'Number of steps'), min: 100, max: 1000, step: 50, f: (s) => s.n + L('단계', '') }],
+    auto(s, t) { s.p = 99.9; s.n = 100 + 50 * Math.floor(cyc(t, 12) * 19); },
+    read(s) { const y = Math.pow(s.p / 100, s.n); return [[L('전체 수율', 'Overall yield'), (y * 100).toFixed(y < 0.1 ? 1 : 0) + ' %'], [L('칩 100개 중 양품', 'Good out of 100'), Math.round(y * 100) + L('개', '')]]; },
+    say: (s) => (Math.pow(s.p / 100, s.n) < 0.5 ? L('단계마다의 손실은 작아 보여도 절반 넘게 사라진다.', 'Each loss looks small, yet more than half is gone.') : L('비율을 곱한 값이라, 단계가 늘수록 양품이 줄어든다.', 'Ratios multiply, so more steps mean fewer good chips.')),
+    draw(g, W, H, s, t, P) {
+      const good = Math.round(Math.pow(s.p / 100, s.n) * 100), side = Math.min(H - 16, W - 20), c = side / 10, x0 = (W - side) / 2;
+      for (let i = 0; i < 100; i++) { const q = i % 10, r = Math.floor(i / 10), ok = ((i * 37 + 11) % 100) < good; rect(g, x0 + q * c + 1.5, 8 + r * c + 1.5, c - 3, c - 3, ok ? P.ac : P.p, ok ? 0.75 : 0.3); }
+    }
+  };
+
+  // ========== 가동률과 웨이퍼 한 장의 원가: 고정비 60, 변동비 40 (가동률 100%에서 100) ==========
+  const fab = (u) => 60 / (u / 100) + 40;
+  REG['tally-fab'] = {
+    title: () => L('공장이 비면 한 장이 비싸진다', 'An emptier fab costs more per wafer'), h: () => 220, st: { u: 90 },
+    ctl: [{ k: 'u', n: () => L('공장 가동률', 'Fab utilization'), min: 30, max: 100, step: 5, f: (s) => s.u + ' %' }],
+    auto(s, t) { const v = cyc(t, 14) * 2; s.u = Math.round((30 + 70 * (v < 1 ? v : 2 - v)) / 5) * 5; },
+    read(s) { return [[L('웨이퍼 한 장의 원가', 'Cost per wafer'), String(Math.round(fab(s.u)))], [L('그중 설비 같은 고정비', 'Of which fixed'), String(Math.round(fab(s.u) - 40))]]; },
+    say: (s) => (s.u < 70 ? L('설비 비용은 그대로인데 나눠 가질 웨이퍼가 줄어 원가가 뛴다.', 'Equipment cost stays while fewer wafers share it.') : L('가동률 100%의 원가를 100으로 둔 가정값이다.', 'Assumed figures: cost is 100 at full utilization.')),
+    draw(g, W, H, s, t, P) {
+      const x0 = 40, x1 = W - 14, y0 = 16, y1 = H - 34, px = (u) => x0 + (u - 30) / 70 * (x1 - x0), py = (v) => y1 - v / 250 * (y1 - y0);
+      ln(g, [[x0, y0], [x0, y1], [x1, y1]], P.line, 1.2);
+      const pts = []; for (let u = 30; u <= 100; u += 2) pts.push([px(u), py(fab(u))]); ln(g, pts, P.ac, 2.4);
+      ln(g, [[x0, py(100)], [x1, py(100)]], P.sub, 1, [4, 4]); tx(g, '100', x0 - 6, py(100) + 4, { c: P.sub, s: 10.5, a: 'right' });
+      ln(g, [[px(s.u), y1], [px(s.u), py(fab(s.u))]], P.p, 1.4, [3, 3]); disc(g, px(s.u), py(fab(s.u)), 5, P.p);
+      tx(g, L('원가', 'Cost'), x0 + 6, y0 + 6, { c: P.sub, s: 10.5, w: 800 }); tx(g, '30 %', x0, y1 + 14, { c: P.sub, s: 10.5 }); tx(g, '100 %', x1, y1 + 14, { c: P.sub, s: 10.5, a: 'right' }); tx(g, L('가동률', 'Utilization'), (x0 + x1) / 2, y1 + 28, { c: P.sub, s: 11, w: 800, a: 'center' });
+    }
+  };
 })();

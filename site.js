@@ -1406,7 +1406,7 @@
     // ===== 글 속 그림 불러오기 =====
     // 그림 코드는 글자로만 3 MB 가까이 되어 따로 둔다. figs.js(공통 도우미·기초 이론), figs-adv.js(장비·직무 글과 집중 연습)를 글을 열 때 받는다.
     // 두 파일은 이 파일의 escH·T·glFind 같은 도우미를 그대로 쓰므로 항상 site.js 다음에 불러와야 한다.
-    const FIG_V = 4042168868;   // figs.js·figs-adv.js 를 고치면 올린다
+    const FIG_V = 5833330862;   // figs.js·figs-adv.js 를 고치면 올린다
     const figFile = {};
     const figGet = (f) => figFile[f] || (figFile[f] = new Promise((ok, no) => {
       const s = document.createElement('script'); s.src = ROOT + f + '?v=' + FIG_V; s.async = false; s.onload = ok; s.onerror = () => { delete figFile[f]; s.remove(); no(new Error(f)); }; document.head.appendChild(s);
@@ -1596,7 +1596,7 @@
     function liveLoad(card) {
       const fs = [...card.querySelectorAll('figure[data-lv]')]; if (!fs.length) return;
       const get = (src) => liveP[src] || (liveP[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + src; s.onload = ok; s.onerror = () => { delete liveP[src]; s.remove(); no(); }; document.head.appendChild(s); }));
-      const more = [[/^(mos|fet|vth)-/, 'live-fet.js?v=6246896535'], [/^(band|fermi|carrier|drift|mass)-/, 'live-phys.js?v=5820532816'], [/^(sub|leak|sce|clm|hci)-/, 'live-dev.js?v=6160836715'], [/^(dram|ref|sram|nand|v3d)-/, 'live-mem.js?v=5360523276'], [/^(ing|cz|cmp|cln|epi)-/, 'live-wafer.js?v=6322181925'], [/^(ox|dg|gox|iso|anl)-/, 'live-ox.js?v=6891908668'], [/^(pho|mp|opc|pr|res|exp|euv)-/, 'live-litho.js?v=5604092936'], [/^(pls|dry|wet|sel|bow)-/, 'live-etch.js?v=8691936131'], [/^(imp|pvd|cvd|ald|sc)-/, 'live-dep.js?v=2753368002'], [/^(rc|lowk|cu|bm|sil|em)-/, 'live-metal.js?v=7376063108'], [/^(eds|rep|burn|yld)-/, 'live-eds.js?v=2461815052'], [/^(hk|bs|fin|gaa)-/, 'live-ng.js?v=4997753494'], [/^(chip|fan|hbm|hyb|ip|tsv)-/, 'live-apk.js?v=4160898796'], [/^(inv|tally)-/, 'live-cmos.js?v=4968997208'], [/^(grind|dice|pkg|wire|mold|heat|flip)-/, 'live-pkg.js?v=5782226639']];   // 기본 엔진과 PN 접합 그림은 live.js, 나머지는 주제별 파일
+      const more = [[/^(mos|fet|vth)-/, 'live-fet.js?v=6246896535'], [/^(band|fermi|carrier|drift|mass)-/, 'live-phys.js?v=5820532816'], [/^(sub|leak|sce|clm|hci)-/, 'live-dev.js?v=6160836715'], [/^(dram|ref|sram|nand|v3d)-/, 'live-mem.js?v=5360523276'], [/^(ing|cz|cmp|cln|epi)-/, 'live-wafer.js?v=6322181925'], [/^(ox|dg|gox|iso|anl)-/, 'live-ox.js?v=6891908668'], [/^(pho|mp|opc|pr|res|exp|euv)-/, 'live-litho.js?v=5604092936'], [/^(pls|dry|wet|sel|bow)-/, 'live-etch.js?v=8691936131'], [/^(imp|pvd|cvd|ald|sc)-/, 'live-dep.js?v=2753368002'], [/^(rc|lowk|cu|bm|sil|em)-/, 'live-metal.js?v=7376063108'], [/^(eds|rep|burn|yld)-/, 'live-eds.js?v=2461815052'], [/^(hk|bs|fin|gaa)-/, 'live-ng.js?v=4997753494'], [/^(chip|fan|hbm|hyb|ip|tsv)-/, 'live-apk.js?v=4160898796'], [/^(inv|tally)-/, 'live-cmos.js?v=1137622664'], [/^(grind|dice|pkg|wire|mold|heat|flip)-/, 'live-pkg.js?v=5782226639']];   // 기본 엔진과 PN 접합 그림은 live.js, 나머지는 주제별 파일
       get('live.js?v=5011005744').then(() => Promise.all(more.filter(([re]) => fs.some((f) => re.test(f.dataset.lv))).map(([, src]) => get(src)))).then(() => fs.forEach((f) => LIVE.mount(f))).catch(() => {});
     }
     // 핵심 문장({{gist:}})이 있는 글은 두 가지로 볼 수 있다. 핵심만: 절마다 핵심 문장·그림·목록만 보이고 설명은 절마다 펼친다 / 전체: 모두 펼친 글.
