@@ -43,6 +43,7 @@ STEPS = [
     ("site.js", r"('live-eds\.js\?v=)\d+", lambda: ver("live-eds.js")),
     ("site.js", r"('live-pkg\.js\?v=)\d+", lambda: ver("live-pkg.js")),
     ("site.js", r"('live-cmos\.js\?v=)\d+", lambda: ver("live-cmos.js")),
+    ("site.js", r"('live-fab\.js\?v=)\d+", lambda: ver("live-fab.js")),
     ("site.js", r"('live-apk\.js\?v=)\d+", lambda: ver("live-apk.js")),
     ("site.js", r"('live-ng\.js\?v=)\d+", lambda: ver("live-ng.js")),
     ("site.js", r"('jx\.js\?v=)\d+", lambda: ver("jx.js")),
