@@ -952,6 +952,7 @@
       if (viewId === 'view-experience' || (viewId.startsWith('view-jx-') && viewId !== 'view-jx-run')) jxHub(viewId);
       if (!(viewId === 'view-lab' || (viewId === 'view-learning' && state && state.level === 'detail'))) { pmGateId = null; pmGateClose(); }   // 유료 화면을 떠나면 잠금 팝업도 닫는다
       if (viewId === 'view-lab') enterLab();
+      if (viewId === 'view-equip') labMarks();
       if (viewId === 'view-flow') enterFlow();
       if (viewId === 'view-glossary') enterGlossary();
       if (viewId === 'view-path') enterPath();
@@ -2957,8 +2958,8 @@
       } else {
         const k = id.slice(4), L = LABS[k], gt = allTheories.find((x) => x.category === ADV_CAT && x.lab === k);
         title = L.title; sub = L.desc; tick = 'EQUIPMENT LAB'; ic = ico('flask');
-        pts = ['<b>직접 조작</b> — 공정 조건을 바꿔 가며 결과가 어떻게 달라지는지 바로 확인해요', '<b>단면과 수치로 확인</b> — 읽기만으로는 잡히지 않는 장비 감각을 손으로 익혀요']
-          .concat(gt ? [`<b>짝이 되는 가이드</b> — “${escH(gt.title)}”와 같은 조건으로 따라 해 볼 수 있어요`] : []);
+        pts = ['<b>업무 3건</b> — 정비 후 기준 확인, 불량 원인 찾기, 제약 안에서 조건 만들기', '<b>직접 운전</b> — 조건을 정하고 장비를 단계대로 돌려 단면과 측정값 확인', '<b>보고와 결과</b> — 동료의 질문에 답하고 작업 보고서와 실험 기록 확인']
+          .concat(gt ? [`<b>짝이 되는 가이드</b> — ${escH(gt.title)}`] : []);
       }
       const body = passScope(false) + priceLine() + `<button type="button" class="pmg-cta" onclick="payFromGate()">이용권 보기</button>`
         + (acct.user ? '' : '<button type="button" class="pm-have" onclick="pmGateLogin()">이용권이 있으면 로그인</button>');
@@ -4178,24 +4179,24 @@
         el.style.display = el.textContent ? '' : 'none';
       });
     }
-    // ===== 🧪 장비 체험(식각): 화면을 처음 열 때만 three.js(vendor/)와 lab3d.js 를 불러온다 =====
+    // ===== 🧪 공정 장비 체험 =====
     // 장비 체험은 같은 화면(#view-lab)을 쓰고, 장비마다 모듈 파일이 따로 있다. 열 때 그 장비 모듈만 불러온다.
     const LABS = {
-      etch: { file: ['lab2d.js', 'etch2d.js'], g: 'LAB_ETCH', flat: true, multi: true, title: '플라즈마 식각(RIE) 장비 체험', sub: '4. 식각 공정 (Etching)', desc: '식각 장비를 직접 조작해 보세요. 가스·압력·파워·시간을 정하고, 장비를 단계대로 켜면서 단면이 깎이는 모습과 결과 수치를 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      lpcvd: { file: ['lab2d.js', 'lpcvd2d.js'], g: 'LAB_LPCVD', flat: true, title: 'LPCVD(저압 CVD) 장비 체험', sub: '5. 박막 증착 공정 (Deposition)', desc: 'LPCVD 튜브 퍼니스를 직접 조작해 보세요. 웨이퍼 50장을 보트에 꽂아 한 번에 넣고, 온도·온도 기울기·압력·가스량·시간을 정해 폴리실리콘을 입힌 뒤, 앞뒤 웨이퍼의 두께가 고른지 확인해요. 가스가 줄어드는 만큼 뒤쪽을 더 뜨겁게 해 맞추는 게 핵심이에요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      pecvd: { file: ['lab2d.js', 'pecvd2d.js'], g: 'LAB_PECVD', flat: true, title: 'PECVD(플라즈마 CVD) 장비 체험', sub: '5. 박막 증착 공정 (Deposition)', desc: 'PECVD 장비를 직접 조작해 보세요. 온도·압력·RF 파워·시간을 정하고, 웨이퍼를 넣어 진공을 뽑고 가스를 흘려 플라즈마로 낮은 온도에서 절연막을 쌓은 뒤, 두께와 배선 사이 단면을 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      ald: { file: ['lab2d.js', 'ald2d.js'], g: 'LAB_ALD', flat: true, title: 'ALD(원자층 증착) 장비 체험', sub: '5. 박막 증착 공정 (Deposition)', desc: 'ALD 장비를 직접 조작해 보세요. 온도·전구체 펄스·퍼지·사이클 수를 정하고, 두 가스를 번갈아 넣어 원자 한 층씩 쌓은 뒤, 깊은 구멍 바닥까지 고르게 덮였는지 확인해요. 가운데 표면 확대 그림에서 분자가 붙고 반응하는 모습을 볼 수 있어요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      ion: { file: ['lab2d.js', 'ion2d.js'], g: 'LAB_ION', flat: true, title: '이온 주입 장비 체험', sub: '5. 박막 증착 공정 (Deposition)', desc: '이온 주입기를 직접 조작해 보세요. 불순물 종류·에너지·도즈·기울기·어닐 온도를 정하고, 이온을 만들어 가속해 웨이퍼에 박은 뒤 어닐링해서 접합 깊이와 면저항을 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      cmp: { file: ['lab2d.js', 'cmp2d.js'], g: 'LAB_CMP', flat: true, title: 'CMP(화학적 기계 연마) 장비 체험', sub: '1. 웨이퍼 제조 공정', desc: 'CMP 장비를 직접 조작해 보세요. 슬러리·패드·압력·속도·시간을 정하고 웨이퍼를 패드에 눌러 구리를 간 뒤, 남은 구리·디싱·침식·단차를 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      furn: { file: ['lab2d.js', 'furn2d.js'], g: 'LAB_FURN', flat: true, title: '확산로(열산화) 장비 체험', sub: '2. 산화 공정 (Oxidation)', desc: '확산로(퍼니스)를 직접 조작해 보세요. 분위기·온도·시간·어닐·보트 투입 속도를 정하고, 웨이퍼를 보트에 싣고 데운 뒤 산화막을 키워 두께와 품질을 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      wet: { file: ['lab2d.js', 'wet2d.js'], g: 'LAB_WET', flat: true, title: '습식 세정(RCA) 장비 체험', sub: '1. 웨이퍼 제조 공정', desc: '습식 세정 장비(웨트 벤치)를 직접 조작해 보세요. 세정 순서·약액 온도·담금 시간·헹굼·건조 방법을 정하고, 카세트를 약액조와 린스조에 차례로 담가 씻은 뒤 말려서 입자·유기물·금속 오염이 얼마나 남았는지 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      met: { file: ['lab2d.js', 'met2d.js'], g: 'LAB_MET', flat: true, title: '계측(CD-SEM) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '계측 장비(CD-SEM)를 직접 조작해 보세요. 가속전압·프레임 수·측정 지점 수·로트에서 재는 웨이퍼 수를 정하고, 웨이퍼를 넣어 진공을 뽑고 지점마다 전자빔으로 선폭을 잰 뒤, 이상이 생긴 웨이퍼를 잡아내는지 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      pvd: { file: ['lab2d.js', 'pvd2d.js'], g: 'LAB_PVD', flat: true, title: 'PVD(스퍼터링) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'PVD 스퍼터링 장비를 직접 조작해 보세요. 타깃 금속·Ar 압력·전력·바이어스·시간을 정하고, 웨이퍼를 넣어 진공을 뽑고 아르곤 플라즈마로 금속 원자를 떼어 내 쌓은 뒤, 깊은 구멍(비아) 안쪽까지 막이 고르게 입혀졌는지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      ecp: { file: ['lab2d.js', 'ecp2d.js'], g: 'LAB_ECP', flat: true, title: 'ECP(전해도금) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: 'ECP 구리 전해도금 장비를 직접 조작해 보세요. 입수 방법·첨가제 보충·전류·회전·보조 음극·시간을 정하고, 웨이퍼를 홀더에 물려 약액에 담근 뒤 좁은 트렌치가 바닥부터 빈틈없이 차는지, 두께가 고른지 확인해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      probe: { file: ['lab2d.js', 'probe2d.js'], g: 'LAB_PROBE', flat: true, title: '프로버·테스터(웨이퍼 테스트) 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '웨이퍼 프로버와 테스터를 직접 조작해 보세요. 오버드라이브·동시 검사 수·탐침 세정 간격·열 안정 시간을 정하고, 카드를 결합해 정렬과 접촉 확인을 거쳐 다이 600개를 검사한 뒤 웨이퍼 맵과 자국을 판정해요. 2D 단면 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      insp: { file: ['lab2d.js', 'insp2d.js'], g: 'LAB_INSP', flat: true, title: '결함 검사 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '광학 결함 검사 장비와 리뷰 SEM을 직접 조작해 보세요. 조명 방식·픽셀 크기·문턱값·리뷰 개수를 정하고, 웨이퍼를 정렬해 시험 검사와 전체 검사를 한 뒤 전자 현미경으로 결함의 정체를 확인해요. 2D 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      tcb: { file: ['lab2d.js', 'tcb2d.js'], g: 'LAB_TCB', flat: true, title: 'TC 본더 장비 체험', sub: '8. 패키징 공정 (Packaging)', desc: 'TC 본더를 직접 조작해 보세요. 헤드 온도·스테이지 온도·승온 속도·누르는 힘·유지 시간을 정하고, 카메라로 칩을 정렬해 시험 접합을 한 뒤 여러 단을 쌓아 X선과 단면으로 접합 상태를 확인해요. 2D 그림으로 원리를 보여 줘요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
-      photo: { file: ['lab2d.js', 'photo2d.js'], g: 'LAB_PHOTO', flat: true, multi: true, title: '노광(스캐너) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '노광 장비(스캐너)를 직접 조작해 보세요. 광원·렌즈·노광량·초점·정렬을 정하고, 웨이퍼를 정렬하고 찍고 현상해서 선폭과 정렬 오차를 확인해요. 수치는 원리를 이해하기 위해 단순화한 값이에요.' },
+      etch: { g: 'LAB_ETCH', title: '플라즈마 식각(RIE) 장비 체험', sub: '4. 식각 공정 (Etching)', desc: '가스·압력·파워·시간을 정하고, 장비를 단계대로 켜면서 단면이 깎이는 모습과 결과 수치를 확인한다.' },
+      lpcvd: { g: 'LAB_LPCVD', title: 'LPCVD(저압 CVD) 장비 체험', sub: '5. 박막 증착 공정 (Deposition)', desc: '웨이퍼 50장을 보트에 꽂아 한 번에 넣고, 온도·온도 기울기·압력·가스량·시간을 정해 폴리실리콘을 입힌 뒤, 앞뒤 웨이퍼의 두께가 고른지 확인한다. 가스가 줄어드는 만큼 뒤쪽을 더 뜨겁게 해 맞추는 게 핵심이다.' },
+      pecvd: { g: 'LAB_PECVD', title: 'PECVD(플라즈마 CVD) 장비 체험', sub: '5. 박막 증착 공정 (Deposition)', desc: '온도·압력·RF 파워·시간을 정하고, 웨이퍼를 넣어 진공을 뽑고 가스를 흘려 플라즈마로 낮은 온도에서 절연막을 쌓은 뒤, 두께와 배선 사이 단면을 확인한다.' },
+      ald: { g: 'LAB_ALD', title: 'ALD(원자층 증착) 장비 체험', sub: '5. 박막 증착 공정 (Deposition)', desc: '온도·전구체 펄스·퍼지·사이클 수를 정하고, 두 가스를 번갈아 넣어 원자 한 층씩 쌓은 뒤, 깊은 구멍 바닥까지 고르게 덮였는지 확인한다. 가운데 표면 확대 그림에서 분자가 붙고 반응하는 모습을 볼 수 있다.' },
+      ion: { g: 'LAB_ION', title: '이온 주입 장비 체험', sub: '5. 박막 증착 공정 (Deposition)', desc: '불순물 종류·에너지·도즈·기울기·어닐 온도를 정하고, 이온을 만들어 가속해 웨이퍼에 박은 뒤 어닐링해서 접합 깊이와 면저항을 확인한다.' },
+      cmp: { g: 'LAB_CMP', title: 'CMP(화학적 기계 연마) 장비 체험', sub: '1. 웨이퍼 제조 공정', desc: '슬러리·패드·압력·속도·시간을 정하고 웨이퍼를 패드에 눌러 구리를 간 뒤, 남은 구리·디싱·침식·단차를 확인한다.' },
+      furn: { g: 'LAB_FURN', title: '확산로(열산화) 장비 체험', sub: '2. 산화 공정 (Oxidation)', desc: '분위기·온도·시간·어닐·보트 투입 속도를 정하고, 웨이퍼를 보트에 싣고 데운 뒤 산화막을 키워 두께와 품질을 확인한다.' },
+      wet: { g: 'LAB_WET', title: '습식 세정(RCA) 장비 체험', sub: '1. 웨이퍼 제조 공정', desc: '세정 순서·약액 온도·담금 시간·헹굼·건조 방법을 정하고, 카세트를 약액조와 린스조에 차례로 담가 씻은 뒤 말려서 입자·유기물·금속 오염이 얼마나 남았는지 확인한다.' },
+      met: { g: 'LAB_MET', title: '계측(CD-SEM) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '가속전압·프레임 수·측정 지점 수·로트에서 재는 웨이퍼 수를 정하고, 웨이퍼를 넣어 진공을 뽑고 지점마다 전자빔으로 선폭을 잰 뒤, 이상이 생긴 웨이퍼를 잡아내는지 확인한다.' },
+      pvd: { g: 'LAB_PVD', title: 'PVD(스퍼터링) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: '타깃 금속·Ar 압력·전력·바이어스·시간을 정하고, 웨이퍼를 넣어 진공을 뽑고 아르곤 플라즈마로 금속 원자를 떼어 내 쌓은 뒤, 깊은 구멍(비아) 안쪽까지 막이 고르게 입혀졌는지 확인한다. 2D 단면 그림으로 원리를 보여 준다.' },
+      ecp: { g: 'LAB_ECP', title: 'ECP(전해도금) 장비 체험', sub: '6. 금속 배선 공정 (Metallization)', desc: '입수 방법·첨가제 보충·전류·회전·보조 음극·시간을 정하고, 웨이퍼를 홀더에 물려 약액에 담근 뒤 좁은 트렌치가 바닥부터 빈틈없이 차는지, 두께가 고른지 확인한다. 2D 단면 그림으로 원리를 보여 준다.' },
+      probe: { g: 'LAB_PROBE', title: '프로버·테스터(웨이퍼 테스트) 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '오버드라이브·동시 검사 수·탐침 세정 간격·열 안정 시간을 정하고, 카드를 결합해 정렬과 접촉 확인을 거쳐 다이 600개를 검사한 뒤 웨이퍼 맵과 자국을 판정한다. 2D 단면 그림으로 원리를 보여 준다.' },
+      insp: { g: 'LAB_INSP', title: '결함 검사 장비 체험', sub: '7. EDS 공정 (Testing)', desc: '조명 방식·픽셀 크기·문턱값·리뷰 개수를 정하고, 웨이퍼를 정렬해 시험 검사와 전체 검사를 한 뒤 전자 현미경으로 결함의 정체를 확인한다. 2D 그림으로 원리를 보여 준다.' },
+      tcb: { g: 'LAB_TCB', title: 'TC 본더 장비 체험', sub: '8. 패키징 공정 (Packaging)', desc: '헤드 온도·스테이지 온도·승온 속도·누르는 힘·유지 시간을 정하고, 카메라로 칩을 정렬해 시험 접합을 한 뒤 여러 단을 쌓아 X선과 단면으로 접합 상태를 확인한다. 2D 그림으로 원리를 보여 준다.' },
+      photo: { g: 'LAB_PHOTO', title: '노광(스캐너) 장비 체험', sub: '3. 포토 공정 (Photo)', desc: '광원·렌즈·노광량·초점·정렬을 정하고, 웨이퍼를 정렬하고 찍고 현상해서 선폭과 정렬 오차를 확인한다.' },
     };
     let labKind = (() => { try { return LABS[sessionStorage.getItem('labKind')] ? sessionStorage.getItem('labKind') : 'etch'; } catch (e) { return 'etch'; } })();
     const labLoads = {};
@@ -4218,69 +4219,28 @@
       if (currentViewId === 'view-lab') { labStop(); enterLab(); } else navTo('view-lab');
     }
     function enterLab() {
-      const xp = document.getElementById('labXs'); if (xp) { xp.classList.remove('big', 'fl', 'min'); xp.style.left = xp.style.top = ''; }   // 단면 팝업은 들어올 때마다 기본 크기·자리로
       const kind = labKind, L = LABS[kind], el = document.getElementById('labLoading');
       const t = document.getElementById('labTitle'), d = document.getElementById('labDesc'); if (t) t.textContent = L.title; if (d) d.textContent = L.desc;
       const gb = document.getElementById('labGuideBtn'), gt = allTheories.find(x => x.category === ADV_CAT && x.lab === kind); if (gb) { gb.classList.toggle('hidden', !gt); gb.dataset.id = gt ? gt.id : ''; }
       Object.keys(LABS).forEach((k) => { if (k !== kind && window[LABS[k].g]) window[LABS[k].g].stop(); });
       if (!window[L.g] && !PRM.unlocked.has('lab-' + kind)) { if (el) { el.style.display = 'flex'; el.innerHTML = ''; el.appendChild(premiumLock('lab-' + kind, 'lab')); } try { pmGateMaybe('lab-' + kind, 'lab'); } catch (e) {} return; }   // 열기 전: 잠금 화면 + 잠금 팝업
-      if (!window[L.g] && el) { el.style.display = 'flex'; el.textContent = '장비를 불러오는 중…'; }
-      labLoad(kind).then(() => { if (currentViewId === 'view-lab' && labKind === kind) window[L.g].start(); })
-        .catch(() => { if (el) { el.style.display = 'flex'; el.textContent = '체험 화면을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'; } });
+      const vw = document.getElementById('view-lab'), wait = (on) => vw.classList.toggle('wait', on);
+      if (!window[L.g] && el) { el.style.display = 'flex'; el.textContent = '장비를 불러오는 중'; wait(true); }
+      labLoad(kind).then(() => { wait(false); if (currentViewId === 'view-lab' && labKind === kind) window[L.g].start(); })
+        .catch(() => { wait(false); if (el) { el.style.display = 'flex'; el.textContent = '체험 화면을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'; } });
+    }
+    // 장비 목록에 끝낸 업무 수를 보여 준다(기록은 체험 코드가 semiLab_<장비> 에 남긴다)
+    const LAB_JOBS = 3;
+    function labMarks() {
+      document.querySelectorAll('#view-equip .ex-it').forEach((b) => {
+        const m = /labOpen\('([a-z]+)'\)/.exec(b.getAttribute('onclick') || ''); if (!m) return;
+        let n = 0; try { n = Object.keys((JSON.parse(localStorage.getItem('semiLab_' + m[1]) || 'null') || {}).j || {}).length; } catch (e) {}
+        let i = b.querySelector('.ex-jb'); if (!i) { i = document.createElement('i'); i.className = 'ex-jb'; b.querySelector('.ex-tx').after(i); }
+        i.classList.toggle('on', n > 0); i.textContent = jW('업무 ' + n + '/' + LAB_JOBS, n + '/' + LAB_JOBS + ' jobs');
+      });
     }
     function labStop() { Object.keys(LABS).forEach((k) => { if (window[LABS[k].g]) window[LABS[k].g].stop(); }); }
     function labGuide() { const gb = document.getElementById('labGuideBtn'); if (gb && gb.dataset.id) openTheory(gb.dataset.id); }
-    // 장비 체험을 마친 뒤 나오는 '이론 보기' 버튼: 그 장비의 심화 이론(장비 사용 가이드)으로 바로 간다. 가이드가 없는 장비만 옛 방식(기초 공정 목록)으로 간다.
-    function labLearn() {
-      const gt = allTheories.find(x => x.category === ADV_CAT && x.lab === labKind);
-      if (gt) { openTheory(gt.id); return; }
-      returnCtx = { view: 'view-lab', label: RETURN_LABEL['view-lab'] }; navTo('view-learning', { level: 'subject', category: '반도체 8대 공정', subject: LABS[labKind].sub });
-    }
-    // 팝업(#labXs.lab-pop): 머리글을 끌면 화면 어디로든 옮기고(살짝 누르면 접기), 크기는 고정이에요
-    (function () {
-      let d = null, moved = false;
-      // 창 기준(left/top)으로 놓는다. 조상에 transform 이 있으면 fixed 가 그 조상 기준이 되므로, 실제 위치를 재서 어긋난 만큼 보정한다
-      const place = (x, L, T) => {
-        const q = x.getBoundingClientRect(); L = Math.max(0, Math.min(innerWidth - q.width, L)); T = Math.max(0, Math.min(innerHeight - q.height, T)); x.classList.add('fl');   // 크기는 줄어든 화면상 크기(q)로 잰다
-        x.style.left = L + 'px'; x.style.top = T + 'px'; const r = x.getBoundingClientRect(); x.style.left = (2 * L - r.left) + 'px'; x.style.top = (2 * T - r.top) + 'px';
-      };
-      document.addEventListener('click', (e) => {   // ⤢ 버튼: 작게(기본) ↔ 크게
-        const b = e.target.closest('#labXbig'); if (!b) return; const x = b.parentNode; x.classList.toggle('big'); x.classList.remove('min');
-        if (x.classList.contains('fl')) { const r = x.getBoundingClientRect(); place(x, r.left, r.top); }
-      });
-      document.addEventListener('pointerdown', (e) => {
-        const h = e.target.closest('#labXs.lab-pop .lab-xhead'); if (!h || e.button) return;
-        const x = h.parentNode, r = x.getBoundingClientRect();
-        d = { x, dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId, sx: e.clientX, sy: e.clientY }; moved = false; h.setPointerCapture(e.pointerId);
-      });
-      document.addEventListener('pointermove', (e) => {
-        if (!d || e.pointerId !== d.id) return; if (!moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 4) return; moved = true;
-        place(d.x, e.clientX - d.dx, e.clientY - d.dy);
-      });
-      const up = (e) => { if (d && e.pointerId === d.id) d = null; };
-      document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
-      document.addEventListener('click', (e) => { if (moved && e.target.closest('#labXs .lab-xhead')) { e.stopPropagation(); e.preventDefault(); } moved = false; }, true);
-      // 창이 줄어 팝업이 밖으로 밀리면 안으로 당겨 와요
-      addEventListener('resize', () => { const x = document.getElementById('labXs'); if (!x || !x.classList.contains('fl')) return; const r = x.getBoundingClientRect(); place(x, r.left, r.top); });
-    })();
-    // 휴대폰: 단면 미니 그림도 컴퓨터 팝업처럼 끌어서 화면 어디로든 옮겨요(장비 화면 박스 밖으로도, 머리글 아래·화면 안에서)
-    (function () {
-      let d = null;
-      const fit = (m, L, T) => {
-        const hd = document.querySelector('header'), top = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
-        L = Math.max(0, Math.min(innerWidth - m.offsetWidth, L)); T = Math.max(top, Math.min(innerHeight - m.offsetHeight, T)); m.classList.add('fl');
-        m.style.left = L + 'px'; m.style.top = T + 'px'; const r = m.getBoundingClientRect(); m.style.left = (2 * L - r.left) + 'px'; m.style.top = (2 * T - r.top) + 'px';   // 조상에 transform 이 있어 어긋나면 보정
-      };
-      document.addEventListener('pointerdown', (e) => {
-        const m = e.target.closest('.lab-miniwrap'); if (!m || e.button) return; const r = m.getBoundingClientRect();
-        d = { m, id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top }; m.setPointerCapture(e.pointerId);
-      });
-      document.addEventListener('pointermove', (e) => { if (d && e.pointerId === d.id) fit(d.m, e.clientX - d.dx, e.clientY - d.dy); });
-      const up = (e) => { if (d && e.pointerId === d.id) d = null; };
-      document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
-      // 화면이 바뀌면(회전 등) 밖으로 밀린 미니 그림을 안으로 당겨 와요
-      addEventListener('resize', () => { const m = document.querySelector('.lab-miniwrap.fl'); if (m && m.offsetParent) { const r = m.getBoundingClientRect(); fit(m, r.left, r.top); } });
-    })();
     // ===== 📖 반도체 용어 단어장 =====
     // 용어 내용은 data/glossary.json 에서 이 화면을 처음 열 때 한 번만 받는다.
     let glData = null, glLoad = null, glFailed = false;

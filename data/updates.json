@@ -2,6 +2,7 @@
   {
     "date": "2027-01-01",
     "ko": [
+      "공정 장비 체험 전면 개편: 의뢰를 받아 조건을 정하고 장비를 돌려 보고까지 하는 업무 45건, 장비·단면·조건을 한눈에 보는 전체 화면, 실험 기록 비교, 장비 그림 새 단장 (장비 15대)",
       "직무 체험 전면 개편: 업무함에서 의뢰를 받아 작업하고, 상사의 질문에 답하고, 며칠 뒤 결과와 업무 보고서까지 확인. 작업 화면 그림도 모두 새로 제작 (체험 12종, 과제 61개)",
       "분해 도감 8종 추가로 모두 38종: 포토 트랙, 매엽 세정기, ALD 챔버, ECP 구리 도금 장비, RTP 급속 열처리, 광학 결함 검사기, 다이싱 장비, TC 본더",
       "오답 노트·학습 통계 전면 개편: 복습 단계와 7일 일정, 문제 가리고 다시 풀기, 요점 인쇄, 주제 지도, 14일 추이, 난이도·유형별 정답률",
@@ -12,6 +13,7 @@
       "사이트 가이드 간소화: 첫 장면의 웨이퍼·버튼과 배치도 장 삭제"
     ],
     "en": [
+      "Process equipment labs rebuilt: 45 jobs that run from request to recipe, tool run and report, a full-screen view of the tool, cross-section and settings, side-by-side run history, and redrawn machines (15 tools)",
       "Job practice rebuilt: take a request from your inbox, do the work, answer your lead’s question, then see the outcome and your work report. Every work screen is redrawn (12 practices, 61 tasks)",
       "Teardown atlas grown to 38 objects: photo track, single-wafer cleaner, ALD chamber, copper electroplating tool, rapid thermal processor, optical defect inspector, dicing saw and TC bonder (Korean only)",
       "Review notes and study stats rebuilt: review steps and 7-day plan, retry with answers hidden, printable key points, topic map, 14-day trend, accuracy by difficulty and type",
