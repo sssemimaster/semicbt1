@@ -36,6 +36,7 @@ STEPS = [
     ("site.js", r"('live-mem\.js\?v=)\d+", lambda: ver("live-mem.js")),
     ("site.js", r"('live-wafer\.js\?v=)\d+", lambda: ver("live-wafer.js")),
     ("site.js", r"('live-ox\.js\?v=)\d+", lambda: ver("live-ox.js")),
+    ("site.js", r"('live-litho\.js\?v=)\d+", lambda: ver("live-litho.js")),
     ("site.js", r"('jx\.js\?v=)\d+", lambda: ver("jx.js")),
     ("site.js", r"(biz-info\.js\?v=)\d+", lambda: ver("biz-info.js")),
     ("site.js", r"(const FIG_V = )\d+", lambda: ver("figs.js", "figs-adv.js", "i18n/en-figs.js", "i18n/en-figs-adv.js")),
