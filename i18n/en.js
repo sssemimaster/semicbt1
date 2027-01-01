@@ -1,6 +1,8 @@
 /* 영어 사전 (한국어 원문 → 영어). 직접 고쳐도 돼요: 키는 화면에 보이는 한국어 그대로, 숫자는 {0} {1} 자리로. */
 window.I18N_EN = {
   "면접 대비 질문": "Interview prep questions",
+  "틀린 문제 자동 저장 · 1·3·7·14·30일 간격 복습": "Missed questions saved automatically · spaced review at 1, 3, 7, 14 and 30 days",
+  "정답률 · 약한 주제 · 학습 추이": "Accuracy · weak topics · trends",
   "읽고 답해 보기": "Check yourself",
   "본문 내용으로 만든 연습 질문": "Practice questions written from this article",
   "로그인 후 결제": "Log in to pay",
