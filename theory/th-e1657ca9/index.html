@@ -20,7 +20,7 @@
   <!-- 앱 설치 정보. PWABuilder 같은 도구는 스크립트를 실행하지 않고 HTML 에서 찾으므로 여기에 그대로 적는다 -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <meta name="description" content="웨이퍼에서 잘라 낸 칩은 그대로 쓸 수 없다. 얇고 잘 깨지며, 패드의 간격이 수십 µm라 메인보드에 직접 붙이기 어렵다. 패키지는 네 가지 일을 맡는다."><link rel="canonical" href="https://semicarve.com/theory/th-e1657ca9/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="패키지 종류와 구조 (BGA·QFP·CSP) 정리 — 8. 패키징 공정 (Packaging) | 반도체 새김"><meta property="og:description" content="웨이퍼에서 잘라 낸 칩은 그대로 쓸 수 없다. 얇고 잘 깨지며, 패드의 간격이 수십 µm라 메인보드에 직접 붙이기 어렵다. 패키지는 네 가지 일을 맡는다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-e1657ca9/">
+  <meta name="description" content="웨이퍼에서 잘라 낸 칩은 그대로 쓸 수 없다. 얇고 잘 깨지며, 패드의 간격이 수십 µm라 메인보드에 직접 붙이기 어렵다. 패키지는 네 가지 일을 맡는다. 메인보드에 붙이는 방식으로도 나눈다."><link rel="canonical" href="https://semicarve.com/theory/th-e1657ca9/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="패키지 종류와 구조 (BGA·QFP·CSP) 정리 — 8. 패키징 공정 (Packaging) | 반도체 새김"><meta property="og:description" content="웨이퍼에서 잘라 낸 칩은 그대로 쓸 수 없다. 얇고 잘 깨지며, 패드의 간격이 수십 µm라 메인보드에 직접 붙이기 어렵다. 패키지는 네 가지 일을 맡는다. 메인보드에 붙이는 방식으로도 나눈다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-e1657ca9/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -2018,7 +2018,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "패키지 종류와 구조 (BGA·QFP·CSP)", "description": "웨이퍼에서 잘라 낸 칩은 그대로 쓸 수 없다. 얇고 잘 깨지며, 패드의 간격이 수십 µm라 메인보드에 직접 붙이기 어렵다. 패키지는 네 가지 일을 맡는다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-e1657ca9/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "패키지 종류와 구조 (BGA·QFP·CSP)"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "패키지 종류와 구조 (BGA·QFP·CSP)", "description": "웨이퍼에서 잘라 낸 칩은 그대로 쓸 수 없다. 얇고 잘 깨지며, 패드의 간격이 수십 µm라 메인보드에 직접 붙이기 어렵다. 패키지는 네 가지 일을 맡는다. 메인보드에 붙이는 방식으로도 나눈다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-e1657ca9/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "패키지 종류와 구조 (BGA·QFP·CSP)"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2650,7 +2650,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">패키지 종류와 구조 (BGA·QFP·CSP)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#패키지종류와구조(BGA·QFP·CSP)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>패키지의 역할</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">패키지 종류와 구조 (BGA·QFP·CSP)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#패키지종류와구조(BGA·QFP·CSP)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>패키지의 역할</div>
 
 <p class="th-gist">패키지는 칩을 보호하고, 칩의 좁은 간격을 기판에 붙일 수 있는 넓은 간격으로 펼치고, 열을 내보낸다.</p>
 
@@ -2669,7 +2669,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p><strong>리드프레임형</strong>은 얇은 금속 틀에 칩을 붙이고 와이어로 틀의 다리(리드)와 잇는다. 구조가 단순하고 값이 싸다. DIP, SOP, QFP, QFN이 여기에 든다.</p>
 <p><strong>기판형</strong>은 배선이 들어 있는 작은 기판 위에 칩을 올린다. 신호가 기판 속의 배선을 지나 밑면의 솔더 볼로 나간다. BGA와 많은 CSP가 여기에 든다. 단자를 밑면 전체에 놓을 수 있어 수를 크게 늘릴 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">비교</span>QFP, BGA, CSP</div>
+<p>메인보드에 붙이는 방식으로도 나눈다. 다리를 구멍에 꽂아 납땜하면 <strong>삽입 실장</strong>(DIP), 표면의 패드에 올려 납땜하면 <strong>표면 실장</strong>이다. 오늘날의 전자 제품은 대부분 표면 실장이다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">비교</span>QFP, QFN, BGA, CSP</div>
 
 <p class="th-gist">QFP는 네 변에 다리, BGA는 밑면 전체에 볼, CSP는 칩과 거의 같은 크기이다.</p>
 
@@ -2714,24 +2715,67 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p class="th-gist">QFP의 핀 수는 둘레에, BGA의 볼 수는 면적에 비례한다. 핀이 많아질수록 BGA가 유리하다.</p>
 
-<p>한 변이 20 mm인 패키지를 생각해 보자. QFP에 0.5 mm 간격으로 다리를 놓으면 한 변에 40개쯤, 네 변에 약 160개이다. 같은 크기의 BGA에 1 mm 간격으로 볼을 깔면 가로세로 약 19개씩 361개가 들어간다. 간격이 두 배 넓은데도 단자는 두 배가 넘는다.</p>
+<p>한 변이 20 mm인 패키지를 생각해 보자. QFP에 0.5 mm 간격으로 다리를 놓으면 한 변에 40개쯤, 네 변에 약 160개이다. 같은 크기의 BGA에 1 mm 간격으로 볼을 깔면 가로세로 19개씩 361개가 들어간다. 간격이 두 배 넓은데도 단자는 두 배가 넘는다.</p>
+<figure class="lv-fig" data-lv="pkg-pins"></figure>
+
 <p>패키지가 커질수록 차이는 더 벌어진다. 신호가 지나는 길도 BGA가 짧아 고속 신호에 유리하고, 볼은 리플로우에서 녹을 때 표면 장력으로 제자리를 찾아가므로 조금 어긋나도 바로잡힌다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">개선 방법</span>웨이퍼 레벨 패키지와 그다음</div>
 
 <p class="th-gist">칩을 자르기 전에 웨이퍼째 패키지하면 칩 크기 그대로가 된다. 단자가 모자라면 칩 밖까지 배선을 넓힌다.</p>
 
-<p><strong>WLP</strong>(웨이퍼 레벨 패키지)는 칩을 자르기 전에 웨이퍼 위에서 배선과 볼을 만들고 나서 자른다. 기판과 와이어가 없어 얇고 작다. 볼을 칩 안쪽에만 놓을 수 있는 것을 <strong>팬인</strong>이라고 한다.</p>
-<p>단자가 더 필요하면 칩을 잘라 간격을 벌려 다시 늘어놓고 주위를 몰드로 채운 뒤, 칩 바깥까지 배선을 넓힌다. 이것이 <strong>팬아웃</strong>이다. 스마트폰의 프로세서에 쓰인다. 여러 칩을 한 패키지에 넣는 SiP와 2.5D, 칩을 쌓는 3D까지 이어진다.</p>
+<p><strong>WLP</strong>(웨이퍼 레벨 패키지)는 칩을 자르기 전에 웨이퍼 위에서 배선과 볼을 만들고 나서 자른다. 기판과 와이어가 없어 얇고 작다. 볼을 칩 안쪽에만 놓는 것을 <strong>팬인</strong>이라고 한다.</p>
+<p>단자가 더 필요하면 칩을 잘라 간격을 벌려 다시 늘어놓고 주위를 몰드로 채운 뒤, 칩 바깥까지 배선을 넓힌다. 이것이 <strong>팬아웃</strong>이다. 스마트폰의 프로세서 같은 칩에 쓴다.</p>
+<p>여러 칩을 한 패키지에 넣는 방식도 늘고 있다. 여러 칩과 수동 부품을 한 패키지에 담는 <strong>SiP</strong>, 칩들을 <button type="button" class="th-term" data-def="칩과 기판 사이에 두어 칩끼리를 가는 배선으로 잇는 중간판">인터포저</button> 위에 나란히 놓는 <strong>2.5D</strong>, 칩을 위로 쌓는 <strong>3D</strong>가 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">설계</span>열이 나가는 길</div>
 
 <p class="th-gist">몰드는 열을 잘 전하지 못한다. 금속판과 기판의 구멍으로 열의 길을 따로 만든다.</p>
 
-<p>칩을 감싼 몰드는 열을 잘 전하지 못하므로, 열은 주로 칩 아래의 기판과 솔더 볼을 지나 메인보드로 빠진다. 열이 많은 칩은 길을 더 만들어 준다. 칩 바로 아래 기판에 구리를 채운 구멍(서멀 비아)을 촘촘히 뚫고, 그 아래에 볼을 놓는다. 칩 위에는 넓은 금속판(히트 스프레더)을 붙여 열을 퍼뜨린다. 플립칩은 칩의 뒷면이 위를 향하므로 방열판을 바로 댈 수 있어 유리하다.</p>
+<p>칩을 감싼 몰드는 열을 잘 전하지 못하므로, 열은 주로 칩 아래의 기판과 솔더 볼을 지나 메인보드로 빠진다. 열이 많은 칩은 길을 더 만들어 준다. 칩 바로 아래 기판에 구리를 채운 구멍(<strong>서멀 비아</strong>)을 촘촘히 뚫고, 그 아래에 볼을 놓는다. 칩 위에는 넓은 금속판(<strong>히트 스프레더</strong>)을 붙여 열을 퍼뜨린다. 플립칩은 칩의 뒷면이 위를 향하므로 방열판을 바로 댈 수 있어 유리하다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>습기와 휨</div>
 
 <p class="th-gist">패키지가 머금은 물이 리플로우의 열에 끓으면 속이 벌어진다. 재료의 열팽창 차이는 패키지를 휘게 한다.</p>
 
-<p>몰드와 기판은 공기 속의 습기를 조금씩 머금는다. 메인보드에 납땜할 때 온도가 갑자기 오르면 이 물이 수증기가 되어 안에서 터진다. 팝콘처럼 부풀어 갈라진다고 해서 팝콘 현상이라고 한다. 그래서 습기에 약한 정도를 등급으로 나누고, 밀봉 포장을 뜯은 뒤 쓸 수 있는 시간을 정한다. 시간을 넘기면 오븐에서 말린 뒤에 쓴다.</p>
+<p>몰드와 기판은 공기 속의 습기를 조금씩 머금는다. 메인보드에 납땜할 때 온도가 260℃ 가까이 급히 오르면 이 물이 수증기가 되어 안에서 부풀고 경계가 벌어진다. 이를 <strong>팝콘 현상</strong>이라고 한다. 그래서 습기에 약한 정도를 <strong>MSL</strong>(습기 민감 등급)로 나누고, 밀봉 포장을 뜯은 뒤 쓸 수 있는 시간을 정한다. 시간을 넘기면 오븐에서 말린 뒤에 쓴다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>등급</th>
+<th>개봉 뒤 허용 시간(30℃, 상대 습도 60% 이하)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSL 1</td>
+<td>제한 없음(상대 습도 85% 이하)</td>
+</tr>
+<tr>
+<td>MSL 2</td>
+<td>1년</td>
+</tr>
+<tr>
+<td>MSL 2a</td>
+<td>4주</td>
+</tr>
+<tr>
+<td>MSL 3</td>
+<td>168시간</td>
+</tr>
+<tr>
+<td>MSL 4</td>
+<td>72시간</td>
+</tr>
+<tr>
+<td>MSL 5 / 5a</td>
+<td>48시간 / 24시간</td>
+</tr>
+<tr>
+<td>MSL 6</td>
+<td>사용 전에 반드시 건조</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="lv-fig" data-lv="pkg-msl"></figure>
+
 <p>칩, 몰드, 기판의 열팽창이 달라 온도가 변하면 패키지가 휜다. 크고 얇은 패키지일수록 심하고, 가장자리의 볼이 떠서 납땜이 안 되는 원인이 된다.</p>
 <aside class="th-note"><b>접촉 불량의 분포</b>메인보드에서 접촉 불량이 났을 때 가장자리의 볼에 몰려 있으면 휨을, 위치가 제멋대로면 볼의 오염이나 솔더 페이스트의 인쇄 상태를 먼저 본다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-06f971c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 백그라인딩과 다이싱</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-d25be160/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">와이어 본딩</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-dfd15a32/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">몰딩 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-f17f4387/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 열 방출</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li></ul></nav></div>
     </div>

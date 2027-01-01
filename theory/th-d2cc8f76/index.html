@@ -2654,7 +2654,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p class="th-gist">칩을 뒤집어 회로 면이 기판을 향하게 붙인다. 와이어 대신 칩 전체에 깔린 범프로 잇는다.</p>
 
-<p><strong>플립칩</strong>은 칩의 회로 면에 작은 금속 돌기(범프)를 만들고, 칩을 뒤집어 기판의 패드에 바로 붙이는 접합 방식이다. 와이어 본딩은 칩 가장자리의 패드에서 금속선을 길게 뻗지만, 플립칩은 범프가 칩 바로 아래에서 기판과 만난다.</p>
+<p><strong>플립칩</strong>은 칩의 회로 면에 작은 금속 돌기(<strong>범프</strong>)를 만들고, 칩을 뒤집어 기판의 패드에 바로 붙이는 접합 방식이다. 와이어 본딩은 칩 가장자리의 패드에서 금속선을 길게 뻗지만, 플립칩은 범프가 칩 바로 아래에서 기판과 만난다.</p>
 <figure class="dg" data-dg="flip-chip" data-cap="솔더 범프 형성, 뒤집어 정렬, 리플로우, 언더필까지의 접합 과정"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">비교</span>와이어 본딩과의 차이</div>
@@ -2673,7 +2673,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <tr>
 <td>연결 길이</td>
 <td>수 mm</td>
-<td>0.1 mm 안팎</td>
+<td>0.1 mm 안팎</td>
 </tr>
 <tr>
 <td>단자의 자리</td>
@@ -2709,18 +2709,34 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>리플로우</strong>: 가열해 솔더를 녹인다. 녹은 솔더의 표면 장력이 칩을 제자리로 끌어당긴다.</li>
 <li><strong>세정과 언더필</strong>: 남은 플럭스를 씻어 내고, 칩과 기판 사이에 수지를 흘려 넣어 굳힌다.</li>
 </ol>
+<figure class="lv-fig" data-lv="flip-reflow"></figure>
+
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="주석-은-구리 무연 솔더(SAC305)는 약 217℃에서 녹기 시작한다. 실제로는 이보다 20~40℃ 높게 올려 완전히 녹인다.">리플로우 온도</button></p>
 <div class="custom-badge-heading"><span class="custom-badge">원리</span>언더필이 필요한 이유</div>
 
 <p class="th-gist">칩과 기판의 열팽창 차이를 범프가 혼자 받으면 끊어진다. 언더필이 힘을 접합면 전체로 나눈다.</p>
 
-<p>실리콘의 열팽창 계수는 약 2.6 ppm/℃인데 유기 기판은 약 15~20 ppm/℃이다. 온도가 오르내릴 때마다 기판이 칩보다 많이 늘었다 줄어든다. 그 차이는 칩의 가운데에서 멀수록 커지므로 <strong>모서리의 범프</strong>가 가장 큰 힘을 받는다. 이것이 되풀이되면 솔더에 금이 간다.</p>
-<p><strong>언더필</strong>은 칩과 기판의 틈을 채워 둘을 한 덩어리로 묶는다. 힘이 범프 몇 개에 몰리지 않고 접합면 전체로 나뉜다. 습기와 오염도 막는다.</p>
+<p>실리콘의 열팽창 계수는 약 2.6 ppm/℃인데 유기 기판은 약 15~20 ppm/℃이다. 온도가 오르내릴 때마다 기판이 칩보다 많이 늘었다 줄어든다. 그 차이는 칩의 가운데에서 멀수록 커지므로 <strong>모서리의 범프</strong>가 가장 큰 힘을 받는다.</p>
+<p>$$
+\gamma \approx \frac{\Delta\alpha \cdot \Delta T \cdot d}{h}
+$$</p>
+<ul>
+<li>$\gamma$: 범프의 전단 변형률</li>
+<li>$\Delta\alpha$: 두 재료의 열팽창 계수 차</li>
+<li>$\Delta T$: 온도 변화폭</li>
+<li>$d$: 변형이 없는 중심점에서의 거리, $h$: 범프의 높이</li>
+</ul>
+<p>변형이 되풀이되면 솔더에 금이 간다. 끊어질 때까지의 횟수는 변형률이 클수록 가파르게 줄어든다(<strong>코핀-맨슨 관계</strong>). 변형률이 두 배면 수명은 대략 4분의 1이 된다.</p>
+<figure class="lv-fig" data-lv="flip-cte"></figure>
+
+<p><strong>언더필</strong>은 칩과 기판의 틈을 채워 둘을 한 덩어리로 묶는다. 힘이 범프 몇 개에 몰리지 않고 접합면 전체로 나뉜다. 습기와 오염도 막는다. 리플로우 뒤에 칩 옆에 수지를 짜 두면 좁은 틈이 빨아들이는 <strong>모세관 언더필</strong>이 널리 쓰인다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">개선 방법</span>구리 기둥과 더 좁은 간격</div>
 
 <p class="th-gist">간격이 좁아지면 녹은 솔더끼리 붙는다. 구리 기둥 위에 솔더를 조금만 얹어 해결한다.</p>
 
 <p>솔더만으로 만든 범프는 녹으면 옆으로 퍼진다. 간격이 좁으면 이웃과 붙어 단락이 난다. 그래서 구리로 기둥을 세우고 끝에만 솔더를 얹은 <strong>구리 필러 범프</strong>를 쓴다. 기둥은 녹지 않아 높이가 유지되고 옆으로 퍼지는 솔더도 적다.</p>
+<figure class="lv-fig" data-lv="flip-bridge"></figure>
+
 <p>간격이 더 좁아지면 리플로우로 한꺼번에 가열할 때 칩과 기판이 휘어 어긋난다. 이때는 칩을 누른 채 위에서 가열하는 <strong>열압착 본딩</strong>(TCB)을 쓴다. 솔더를 아예 없애고 구리와 구리를 바로 붙이는 하이브리드 본딩으로 이어진다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>대표적인 불량</div>
 
@@ -2730,7 +2746,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>미접합</strong>: 칩이나 기판이 휘거나 표면이 산화되어 솔더가 닿지 않는다.</li>
 <li><strong>높이의 불균일</strong>: 도금 두께가 자리마다 다르면 낮은 범프는 닿지 않거나 약하게 붙는다. 제품마다 저항이 들쭉날쭉해진다.</li>
 <li><strong>브리지</strong>: 솔더의 양이 많거나 정렬이 어긋나 이웃 범프와 붙는다.</li>
-<li><strong>보이드</strong>: 플럭스에서 나온 기체가 솔더 속에 갇힌다. 전류가 좁은 곳으로 몰린다.</li>
+<li><strong>보이드</strong>: 플럭스에서 나온 기체가 솔더 속에 갇힌다. 전류가 좁은 곳으로 몰려 전자 이동이 빨라진다.</li>
 <li><strong>언더필 보이드와 박리</strong>: 플럭스가 남아 있으면 수지가 제대로 채워지거나 붙지 않는다.</li>
 </ul>
 <p>접합부가 칩 아래에 가려져 있으므로 엑스선으로 솔더의 모양을, 초음파로 언더필의 빈틈과 박리를 본다.</p>
