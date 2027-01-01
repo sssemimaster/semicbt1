@@ -2650,7 +2650,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">구리 다마신 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#구리다마신공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">배경</span>알루미늄에서 구리로</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">구리 다마신 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#구리다마신공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">배경</span>알루미늄에서 구리로</div>
 
 <p class="th-gist">구리는 저항이 낮지만 식각이 어렵고 절연막과 실리콘 속으로 잘 퍼진다. 그래서 알루미늄과 다른 방식이 필요하다.</p>
 
@@ -2677,6 +2677,15 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>CMP</strong>: 넘친 구리와 윗면의 배리어를 연마로 걷어 홈 안에만 남기고 표면을 평탄하게 만든다. 이 과정에서 배선들이 서로 분리된다.</li>
 <li><strong>캡핑막 증착</strong>: 구리 윗면을 덮는 절연막(SiN, SiCN 등)을 입혀 구리가 위로 퍼지는 것을 막는다. 이 막은 다음 층의 비아를 식각할 때 정지층 역할도 한다.</li>
 </ol>
+<div class="custom-badge-heading"><span class="custom-badge">도금</span>전기도금의 원리</div>
+
+<p class="th-gist">웨이퍼를 음극으로 두고 황산구리 용액에서 전류를 흘리면 구리 이온이 원자로 쌓인다. 두께는 흘린 전하량에 비례한다.</p>
+
+<p>구리 전기도금에는 황산구리와 황산에 소량의 염소 이온과 첨가제를 넣은 용액을 쓴다. 시드층이 덮인 웨이퍼를 음극으로, 구리를 양극으로 두고 전류를 흘리면 음극에서 $\mathrm{Cu^{2+} + 2e^- \rightarrow Cu}$ 반응이 일어나 구리가 쌓이고, 양극에서는 구리가 녹아 이온을 보충한다.</p>
+<p>쌓이는 양은 패러데이 법칙을 따른다. 이온 하나에 전자 두 개가 필요하므로 두께는 전류 밀도와 시간의 곱에 비례한다. 거의 모든 전류가 구리를 만드는 데 쓰인다고 보면, 10 mA/cm²에서는 1분에 약 220 nm가 쌓인다.</p>
+<figure class="lv-fig" data-lv="cu-plate"></figure>
+
+<p>전류는 웨이퍼 가장자리의 접점에서 얇은 시드층을 타고 가운데로 흐른다. 시드가 얇을수록 이 길의 저항이 커서 처음에는 가장자리가 더 빨리 도금되기 쉬우므로(단자 효과), 전류를 단계별로 조절하고 가장자리의 전기장을 가리는 구조를 둔다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">충진</span>구리 도금과 슈퍼필링</div>
 
 <p class="th-gist">첨가제가 구리를 바닥부터 차오르게 해서 빈 공간 없이 홈을 채운다.</p>
@@ -2685,6 +2694,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>도금액에는 보통 세 가지 첨가제가 들어간다. 폴리에터 계열의 <strong>억제제</strong>는 염소 이온과 함께 표면에 붙어 구리가 자라는 속도를 늦춘다. 황을 포함한 <strong>가속제</strong>는 억제제를 밀어내고 성장을 빠르게 한다. 질소를 포함한 <strong>평탄제</strong>는 튀어나온 곳의 성장을 눌러 표면을 고르게 한다. 억제제와 가속제는 표면에 서로 경쟁하며 붙는다.</p>
 <p>슈퍼필링이 일어나는 이유는 곡률 효과로 설명된다. 성장 속도는 표면에 붙은 가속제의 덮임 정도에 비례한다. 홈 바닥처럼 오목한 면이 위로 올라오면 표면적이 줄어들면서 그 위의 가속제가 한곳에 모여 더 촘촘해지고, 그러면 성장이 더 빨라진다. 반대로 볼록한 면에서는 가속제가 묽어진다. 이 되먹임 덕분에 바닥이 입구보다 빠르게 자란다.</p>
 <figure class="dg" data-dg="dam-fill" data-cap="구리 도금이 홈을 채우는 방식: 첨가제가 없으면 보이드, 있으면 바닥부터 차오름"></figure>
+
+<p>아래 그림은 세 가지 성장 방식의 차이를 보여 준다. 입구가 더 빨리 자라면 보이드가, 모든 면이 같은 속도로 자라면 가운데에 이음매(심)가 남고, 바닥이 가장 빨리 자라야 둘 다 생기지 않는다.</p>
+<figure class="lv-fig" data-lv="cu-fill"></figure>
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="가속제는 SPS(비스(3-설포프로필) 이황화물), 억제제는 PEG(폴리에틸렌 글리콜)와 염소 이온의 조합이 가장 많이 연구되었다.">대표 첨가제</button></p>
 <p>이 밖에 두 가지 조건이 충진에 영향을 준다. 시드층이 입구에서 두껍게 쌓여 입구를 좁히면(오버행) 도금액이 안쪽까지 들어가지 못한다. 배리어가 두꺼우면 홈 안에서 구리가 차지하는 단면이 줄어 저항이 커진다. 그래서 두 층은 끊김 없이 얇게 입혀야 한다.</p>
@@ -2707,6 +2719,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p><strong>디싱과 침식</strong>: 구리는 주변의 배리어와 절연막보다 연마에서 더 쉽게 깎인다. 폭이 넓은 배선 윗면이 접시처럼 움푹 패이는 것이 디싱이고, 가는 배선이 촘촘히 모인 구역의 절연막까지 함께 얇아지는 것이 침식이다. 디싱은 배선 한 가닥의 중앙과 가장자리 높이 차이, 침식은 배선 밀도가 높은 구역과 주변 평탄한 구역의 두께 차이로 잰다. 둘 다 배선 단면적과 평탄도가 달라져 저항 변동과 다음 층 공정 불량으로 이어진다.</p>
 <figure class="dg" data-dg="dam-cmp" data-cap="CMP가 만드는 디싱과 침식"></figure>
+
+<p>구리 CMP는 보통 두껍게 덮인 구리를 빠르게 걷는 단계, 배리어를 제거해 선과 선을 분리하는 단계로 나누고, 남은 잔여물을 없애려고 조금 더 연마한다. 디싱과 침식은 이 더 연마하는 시간이 길수록 커진다. 그래서 광학 신호나 와전류로 남은 막을 살피며 끝점을 잡는다.</p>
+<figure class="lv-fig" data-lv="cu-cmp"></figure>
 
 <p>두 결함은 배선의 폭과 밀도에 따라 달라지므로, 레이아웃에서 배선이 없는 빈 자리에 더미 패턴을 넣어 밀도를 고르게 맞춘다.</p>
 <p><strong>보이드와 심</strong>: 도금 중 입구가 먼저 닫히면 홈 안에 빈 공간이나 이음매(심)가 남는다. 이런 곳은 저항이 크고 전류가 흐를 때 원자 이동 불량이 먼저 생긴다.</p>

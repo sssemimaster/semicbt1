@@ -2650,7 +2650,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">배리어 메탈</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#배리어메탈</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>구리 확산 문제</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 6. 금속 배선 공정 (Metallization) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">배리어 메탈</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#배리어메탈</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">배경</span>구리 확산 문제</div>
 
 <p class="th-gist">구리는 절연막과 실리콘으로 쉽게 퍼져 누설과 단락을 일으킨다. 이를 막는 얇은 막이 배리어 메탈이다.</p>
 
@@ -2666,11 +2666,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li>저항이 낮고 매우 얇게 만들 수 있어야 한다.</li>
 <li>깊고 좁은 홈에서도 고르게 덮여야 한다.</li>
 </ul>
-<div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>직관적 이해: 방수막</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>확산 차단과 누설 경로</div>
 
-<p class="th-gist">벽에 물이 스미지 않게 까는 방수막과 같다. 한 곳이라도 끊어지면 그 자리로 구리가 새어 나간다.</p>
+<p class="th-gist">배리어는 끊김 없는 차단막이어야 한다. 한 곳이라도 끊기면 그 자리가 구리의 통로가 된다.</p>
 
-<p>물이 스미지 않도록 벽 안쪽에 깔아 두는 방수막과 같다. 구리를 홈에 채우기 전에 홈 안쪽 벽과 바닥에 방수막을 먼저 입혀서 구리가 벽 속으로 스며들지 못하게 한다. 방수막이 얇거나 끊어진 곳으로는 물이 새듯이, 배리어가 끊어진 곳으로 구리가 새어 나간다.</p>
+<p>구리는 열만으로도 확산하지만, 이웃 배선과의 사이에 전압이 걸리면 구리 이온이 전기장을 따라 절연막 속으로 더 쉽게 이동한다. 배리어는 이 두 가지를 함께 막아야 한다. 막 안에서 확산이 빠른 곳은 결정립 경계이므로, 경계가 두께 방향으로 곧게 이어지지 않는 비정질이나 아주 작은 결정립의 막, 그리고 성질이 다른 두 막을 겹친 구조가 유리하다.</p>
+<p>차단은 가장 약한 한 곳에서 무너진다. 면적의 대부분이 잘 덮여 있어도 홈 모서리나 벽면의 한 곳이 끊겨 있으면 구리는 그 틈으로 들어가 둘레로 번진다.</p>
+<figure class="lv-fig" data-lv="bm-diffuse"></figure>
+
 <figure class="dg" data-dg="barrier-metal" data-cap="배리어가 구리 확산을 막는 모습과 두 겹 구조, 미세화에서의 문제"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">분류</span>재료의 종류와 쓰임</div>
@@ -2735,6 +2738,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tr>
 </tbody>
 </table></div>
+<p>배리어와 라이너는 저항이 구리보다 훨씬 커서 전류를 거의 나르지 못하면서 홈의 단면을 차지한다. 홈 높이가 폭의 두 배라고 보면, 한쪽 3 nm의 막은 폭 30 nm 홈에서 단면의 약 4분의 1을 차지해 구리는 76 %만 남는다. 폭 12 nm에서는 44 %만 남는다. 크기 효과까지 넣은 모형에서는 배리어가 없을 때보다 저항이 각각 약 1.5배와 4배가 된다.</p>
+<figure class="lv-fig" data-lv="bm-fraction"></figure>
+
 <aside class="th-note"><b>배리어가 차지하는 비중</b>배리어는 배선이 가늘어져도 같은 비율로 얇아지지 않는다. 그래서 선폭이 줄수록 배리어가 홈 단면에서 차지하는 비중이 커지고 구리의 몫이 줄어 저항이 오른다.</aside>
 
 <div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>박막화의 어려움</div>
@@ -2749,7 +2755,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <ul>
 <li>ALD로 TaN을 증착해 깊은 홈의 벽면까지 고른 두께로 덮는다.</li>
 <li>구리와 접착이 좋은 Co나 Ru 라이너를 써서 배리어를 얇게 해도 구리가 잘 채워지게 한다.</li>
-<li>구리 합금 시드나 스스로 배리어를 만드는 방식 등 새로운 구조를 연구한다.</li>
+<li>구리 합금 시드로 배리어를 스스로 만들게 하는 방식을 연구한다. 망간을 섞은 구리 시드는 열처리 때 망간이 절연막과의 계면으로 이동해 산소, 실리콘과 반응하면서 수 nm의 망간 규산염 계열 막을 만든다.</li>
 <li>증착 전 표면 세정으로 계면의 산화물과 오염을 제거한다.</li>
 </ul></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-5ecb8601/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Low-k 절연막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-e60ec1a1/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">금속 실리사이드와 콘택</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-40827e9b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">전자 이동(Electromigration)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li><li><a href="../th-875b276d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">구리 다마신 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 6. 금속 배선 공정 (Metallization)</span></a></li></ul></nav></div>
     </div>
