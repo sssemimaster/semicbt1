@@ -54,9 +54,25 @@
       const tk = (q.category || '기타') + '||' + (q.topic || '기타');
       bump(stats.cats, q.category || '기타'); bump(stats.topics, tk); stats.total.t++; if (ok) stats.total.r++;
       stats.topics[tk].h = ((stats.topics[tk].h || '') + (ok ? '1' : '0')).slice(-6);   // 최근 6번의 결과 (1=정답, 0=오답)
+      // 일별 [맞힌 수, 푼 수](최근 120일)와 문제별 마지막 결과: 학습 통계의 추이·풀어 본 문제·난이도별에 쓴다
+      const days = stats.days || (stats.days = {}), today = dateStr(), d = days[today] || (days[today] = [0, 0]); d[1]++; if (ok) d[0]++;
+      const ks = Object.keys(days); if (ks.length > 120) ks.sort().slice(0, ks.length - 120).forEach(k => delete days[k]);
+      if (q.id) (stats.seen || (stats.seen = {}))[q.id] = ok ? 1 : 0;
       try { localStorage.setItem('semiCbtStats', JSON.stringify(stats)); } catch (e) {}
     }
     function saveWrong() { try { localStorage.setItem('semiCbtWrong', JSON.stringify(wrongNotes)); } catch (e) {} }
+    // 지운 오답·해제한 즐겨찾기를 남겨 둔다. 이게 없으면 계정 동기화가 두 기록을 합치면서 지운 항목을 되살린다
+    //  { w: { 문제ID: [1=지움|0=되살림, 시각] }, s: { 같은 모양 } }
+    const GONE_KEY = 'semiCbtGone';
+    const goneGet = () => { try { return JSON.parse(localStorage.getItem(GONE_KEY)) || {}; } catch (e) { return {}; } };
+    function markGone(kind, id, gone) { const g = goneGet(); (g[kind] || (g[kind] = {}))[id] = [gone ? 1 : 0, Date.now()]; try { localStorage.setItem(GONE_KEY, JSON.stringify(g)); } catch (e) {} }
+    // 합친 결과에서 지운 항목을 뺀다. 지운 뒤에 다시 틀린 오답은 남긴다
+    function pruneGone(key, m) {
+      const g = goneGet();
+      if (key === 'semiCbtWrong') Object.entries(g.w || {}).forEach(([id, [on, at]]) => { if (on && m[id] && (m[id].last || 0) <= at) delete m[id]; });
+      if (key === 'semiCbtStarred') return m.filter(id => !(g.s && g.s[id] && g.s[id][0]));
+      return m;
+    }
     // 이론 글(마크다운 변환 결과)은 화면에 넣기 전에 걸러서, 글에 섞인 스크립트·이벤트 속성이 실행되지 않게 한다.
     const safeHtml = (h) => (window.DOMPurify ? DOMPurify.sanitize(String(h), { ADD_ATTR: ['data-dg', 'data-cap', 'data-pr'] }) : String(h).replace(/<[^>]*>/g, ''));
     const escH = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1980,7 +1996,7 @@
       if (h.length >= 3) return [...h].filter(c => c === '1').length / h.length;
       const v = stats.cats[cat]; return v && v.t >= 3 ? v.r / v.t : null;
     }
-    function resetStats() { if (!confirm('통계를 초기화할까요? (오답 노트는 유지돼요)')) return; stats = { cats: {}, topics: {}, total: { r: 0, t: 0 } }; try { localStorage.removeItem('semiCbtStats'); } catch (e) {} renderHomeSubjects(); }
+    function resetStats() { if (!confirm('통계를 초기화할까요? (오답 노트는 유지돼요)')) return; stats = { cats: {}, topics: {}, total: { r: 0, t: 0 }, reset: Date.now() }; try { localStorage.setItem('semiCbtStats', JSON.stringify(stats)); } catch (e) {} renderHomeSubjects(); }
     // 채점 결과를 오답 노트 + 통계에 기록
     // =====================================================
     // 🔁 오답 간격 반복: 틀린 문제는 1일 → 3일 → 7일 → 14일 → 30일 간격으로 다시 나오고, 마지막까지 맞히면 '익힘'이 된다.
@@ -2102,11 +2118,6 @@
       currentKeyword = null; currentIndex = 0; correctCount = 0; sessionLog = []; currentMode = 'quiz';
       reviewCtx = { ref: filteredSession }; navTo('view-quiz'); renderQuiz();
     }
-    function srsLabel(n) {
-      if (n.done) return '✅ 익힘';
-      const today = dateStr(), due = n.due || today; if (due <= today) return '🔁 오늘 복습';
-      const d = Math.round((Date.parse(due) - Date.parse(today)) / 864e5); return d === 1 ? '⏰ 내일 복습' : `⏰ ${d}일 뒤 복습`;
-    }
     function gradeRecord(q, ok) {
       const n = wrongNotes[q.id] || (ok ? null : { wrong: 0, right: 0, memo: '' });
       if (n) { if (ok) n.right = (n.right || 0) + 1; else n.wrong = (n.wrong || 0) + 1; srsUpdate(n, ok); n.last = Date.now(); wrongNotes[q.id] = n; saveWrong(); }
@@ -2194,57 +2205,157 @@
       examMeta = { used: Math.min(exam.limit, (Date.now() - exam.start) / 1000), limit: exam.limit, blank, auto };
       exam = null; showResult('quiz');
     }
-    function setNoteTab(t) { noteTab = t; renderNoteDOM(); }
+    // =====================================================
+    // 📒 오답 노트: 복습 단계(1·3·7·14·30일 → 익힘) 작업판 + 문제 카드(가리고 다시 풀기) + 요점 모아보기
+    // =====================================================
+    const nb = { view: 'card', cat: -1, stage: null, topic: '', q: '', sort: 'recent', n: 20, open: new Set(), pick: {}, undo: null, undoT: 0 };
+    const nbRoot = () => document.getElementById('noteContainer');
+    const nbDue = (n) => !!n && !n.done && (n.due || dateStr()) <= dateStr();
+    const nbStage = (n) => n.done ? SRS_DAYS.length : Math.min(SRS_DAYS.length - 1, n.box || 0);
+    const nbCatName = (c) => { const i = catIdx(c); return i < 0 ? c : CATS[i].s; };
+    // 주제 이름의 번호·군더더기를 덜어 낸다 (영어 화면은 사전이 원래 이름으로 찾으므로 그대로 둔다)
+    const nbTopic = (t) => window.LANG === 'en' ? String(t || '') : String(t || '').replace(/^\d+\.\s*/, '').replace(/ 내부 세부 토픽$/, '').replace(/\s*\([A-Za-z ]+\)$/, '');
+    const nbStageName = (s) => s === 'due' ? jW('오늘 복습', 'Due today') : s === SRS_DAYS.length ? jW('익힘', 'Mastered') : jW(`${SRS_DAYS[s]}일 단계`, `${SRS_DAYS[s]}-day step`);
+    function setNoteTab(t) { noteTab = t; Object.assign(nb, { cat: -1, stage: null, topic: '', q: '', n: 20 }); renderNoteDOM(); }
+    // 탭에 담긴 전체 문제 (거르기 전)
+    const nbAll = () => allQuizData.filter(q => noteTab === 'star' ? starredIds.includes(q.id) : wrongNotes[q.id]);
     function noteItems() {
-      if (noteTab === 'star') return allQuizData.filter(q => starredIds.includes(q.id));
-      return allQuizData.filter(q => wrongNotes[q.id]).sort((a, b) => (wrongNotes[b.id].last || 0) - (wrongNotes[a.id].last || 0));
+      const key = nb.q.trim().toLowerCase(), last = (q) => (wrongNotes[q.id] || {}).last || 0;
+      const list = nbAll().filter(q => {
+        const n = wrongNotes[q.id];
+        if (nb.cat >= 0 && catIdx(q.category) !== nb.cat) return false;
+        if (nb.topic && q.topic !== nb.topic) return false;
+        if (nb.stage !== null && noteTab === 'wrong' && !(nb.stage === 'due' ? nbDue(n) : nbStage(n) === nb.stage)) return false;
+        return !key || [q.question, q.topic, q.category, (n || {}).memo].concat(q.options).join(' ').toLowerCase().includes(key);
+      });
+      const due = (q) => { const n = wrongNotes[q.id]; return !n || n.done ? '9999' : n.due || dateStr(); };
+      return list.sort((a, b) => nb.sort === 'wrong' ? ((wrongNotes[b.id] || {}).wrong || 0) - ((wrongNotes[a.id] || {}).wrong || 0) || last(b) - last(a)
+        : nb.sort === 'due' ? due(a).localeCompare(due(b)) || last(b) - last(a) : last(b) - last(a));
+    }
+    // 맨 위 작업판: 단계별 개수, 앞으로 7일 복습량, 되풀이해 틀린 주제
+    function nbBoard() {
+      const rows = allQuizData.filter(q => wrongNotes[q.id]).map(q => ({ q, n: wrongNotes[q.id] })), today = dateStr();
+      if (!rows.length) return '';
+      const due = rows.filter(r => nbDue(r.n)).length, cnt = [0, 0, 0, 0, 0, 0]; rows.forEach(r => cnt[nbStage(r.n)]++);
+      const days = [0, 1, 2, 3, 4, 5, 6].map(k => { const d = addDays(today, k); return { d, n: rows.filter(r => !r.n.done && (k ? r.n.due === d : nbDue(r.n))).length }; }), max = Math.max(1, ...days.map(x => x.n));
+      const tp = {}; rows.forEach(r => { if (!r.n.done && r.q.topic) tp[r.q.topic] = (tp[r.q.topic] || 0) + (r.n.wrong || 0); });
+      const hot = Object.entries(tp).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const step = (s) => `<button type="button" class="nb-step${s === SRS_DAYS.length ? ' end' : ''}" data-a="stage" data-v="${s}" aria-pressed="${nb.stage === s}" style="--k:${s / SRS_DAYS.length}" ${cnt[s] ? '' : 'data-zero'}><i><b>${cnt[s]}</b></i><span>${s === SRS_DAYS.length ? jW('익힘', 'Done') : jW(SRS_DAYS[s] + '일', SRS_DAYS[s] + 'd')}</span></button>`;
+      return `<section class="an-card nb-board">
+        <div class="nb-top"><button type="button" class="nb-due" data-a="stage" data-v="due" aria-pressed="${nb.stage === 'due'}"><small>${jW('오늘 복습', 'Due today')}</small><b>${due}</b></button>
+          <button type="button" class="an-btn solid" data-a="srs" ${due ? '' : 'disabled'}>${due ? jW('복습 시작', 'Start review') : jW('오늘 복습 완료', 'All caught up')}</button></div>
+        <div class="nb-line" role="group" aria-label="${jW('복습 단계', 'Review steps')}">${[0, 1, 2, 3, 4, 5].map(step).join('')}</div>
+        <div class="nb-sub"><h3>${jW('7일 복습 일정', 'Next 7 days')}</h3><div class="nb-cal">${days.map((x, k) => `<div><em>${x.n || ''}</em><i style="height:${x.n ? Math.max(8, Math.round(x.n / max * 100)) : 0}%"></i><span>${k ? dMd(x.d) : jW('오늘', 'Today')}</span></div>`).join('')}</div></div>
+        ${hot.length ? `<div class="nb-sub"><h3>${jW('반복 오답 주제', 'Repeated misses')}</h3><div class="an-chips wrap">${hot.map(([t, n]) => `<button type="button" data-a="topic" data-v="${escH(t)}" aria-pressed="${nb.topic === t}">${escH(nbTopic(t))}<em>${n}</em></button>`).join('')}</div></div>` : ''}</section>`;
     }
     function renderNoteDOM() {
-      const on = 'pbtn border-transparent', off = 'bg-white dark:bg-[#0f1729] text-slate-500 dark:text-slate-300 border-slate-200 dark:border-white/15';
-      const wc = allQuizData.filter(q => wrongNotes[q.id]).length, sc = allQuizData.filter(q => starredIds.includes(q.id)).length;
-      const tw = document.getElementById('noteTabWrong'), ts = document.getElementById('noteTabStar');
-      tw.textContent = `❌ 틀린 문제 ${wc}`; ts.textContent = `★ 즐겨찾기 ${sc}`;
-      tw.className = 'py-2.5 rounded-xl text-sm font-bold border transition ' + (noteTab === 'wrong' ? on : off);
-      ts.className = 'py-2.5 rounded-xl text-sm font-bold border transition ' + (noteTab === 'star' ? on : off);
-      const items = noteItems();
-      const pb = document.getElementById('notePracticeBtn');
-      pb.classList.toggle('hidden', items.length === 0);
-      pb.textContent = (noteTab === 'wrong' ? '🔁 틀린 문제 다시 풀기' : '🔁 즐겨찾기 문제 풀기') + ` (${Math.min(items.length, 20)}문항)`;
-      const c = document.getElementById('noteContainer'); c.innerHTML = '';
-      if (items.length === 0) {
-        c.innerHTML = `<div class="bg-white dark:bg-[#0f1729] p-6 rounded-2xl text-center text-slate-400 border border-slate-200 dark:border-white/10">${noteTab === 'wrong' ? '틀린 문제가 아직 없어요. 문제를 풀면 오답이 자동으로 쌓여요.' : '즐겨찾기한 문제가 없어요. 문제 풀이 중 ☆를 눌러 보세요.'}</div>`;
-        return;
+      const root = nbRoot(), all = nbAll(), wc = allQuizData.filter(q => wrongNotes[q.id]).length, sc = allQuizData.filter(q => starredIds.includes(q.id)).length;
+      if (!allQuizData.length) { root.innerHTML = `<p class="an-empty">${jW('문제를 불러오는 중', 'Loading questions')}</p>`; return; }
+      const cats = [...new Set(all.map(q => catIdx(q.category)))].filter(i => i >= 0).sort();
+      const tab = (v, ko, en, n) => `<button type="button" data-a="tab" data-v="${v}" aria-pressed="${noteTab === v}">${jW(ko, en)}<em>${n}</em></button>`;
+      const opt = (v, ko, en) => `<option value="${v}" ${nb.sort === v ? 'selected' : ''}>${jW(ko, en)}</option>`;
+      const filt = nb.stage !== null && noteTab === 'wrong' ? [nbStageName(nb.stage), 'stage'] : null;
+      root.innerHTML = `<div class="an-seg">${tab('wrong', '틀린 문제', 'Missed', wc)}${tab('star', '즐겨찾기', 'Starred', sc)}</div>`
+        + (noteTab === 'wrong' ? nbBoard() : '')
+        + (all.length ? `<div class="nb-tools"><div class="an-chips">${[[-1, jW('전체', 'All')]].concat(cats.map(i => [i, nbCatName(RING_CATS[i][0])])).map(([i, t]) => `<button type="button" data-a="cat" data-v="${i}" aria-pressed="${nb.cat === i}">${t}</button>`).join('')}</div>
+          <div class="nb-find"><input type="search" id="nbQ" value="${escH(nb.q)}" placeholder="${jW('문제·주제·메모 검색', 'Search questions, topics, notes')}" aria-label="${jW('노트 검색', 'Search notes')}"><select id="nbSort" aria-label="${jW('정렬', 'Sort')}">${opt('recent', '최근 순', 'Latest')}${opt('wrong', '많이 틀린 순', 'Most missed')}${opt('due', '복습 임박 순', 'Due first')}</select></div>
+          <div class="nb-bar"><div class="an-seg mini">${[['card', '문제', 'Cards'], ['sum', '요점', 'Key points']].map(([v, ko, en]) => `<button type="button" data-a="view" data-v="${v}" aria-pressed="${nb.view === v}">${jW(ko, en)}</button>`).join('')}</div>
+            ${filt ? `<button type="button" class="nb-filt" data-a="clear" data-v="${filt[1]}">${filt[0]} ✕</button>` : ''}${nb.topic ? `<button type="button" class="nb-filt" data-a="clear" data-v="topic">${escH(nbTopic(nb.topic))} ✕</button>` : ''}</div></div>` : '')
+        + '<div id="nbList"></div>';
+      nbList();
+    }
+    function nbCard(q) {
+      const n = wrongNotes[q.id], open = nb.open.has(q.id), pick = nb.pick[q.id], id = escH(q.id), star = starredIds.includes(q.id);
+      const label = !n ? '' : n.done ? jW('익힘', 'Mastered') : nbDue(n) ? jW('오늘 복습', 'Due today') : (() => { const d = Math.round((Date.parse(n.due) - Date.parse(dateStr())) / 864e5); return jW(d === 1 ? '내일 복습' : `${d}일 뒤 복습`, d === 1 ? 'Due tomorrow' : `Due in ${d} days`); })();
+      const lv = !n ? 0 : n.done ? 5 : n.box || 0;
+      let body = '';
+      if (open) {
+        const shown = pick !== undefined;
+        body = `<div class="nb-body"><ol class="nb-opts">${q.options.map((o, i) => `<li><button type="button" data-a="pick" data-v="${i}" ${shown ? 'disabled' : ''} class="${shown && i === q.answer ? 'ok' : shown && i === pick ? 'no' : ''}"><i>${i + 1}</i><span>${o}</span></button></li>`).join('')}</ol>
+          ${shown ? `${pick >= 0 ? `<p class="nb-res ${pick === q.answer ? 'ok' : 'no'}">${pick === q.answer ? jW('정답', 'Correct') : jW('오답', 'Incorrect')}</p>` : ''}${explainHtml(q, pick, false)}${theoryLinkHtml(q)}` : `<button type="button" class="an-link" data-a="reveal">${jW('정답 바로 보기', 'Show answer')}</button>`}
+          ${n && noteTab === 'wrong' ? `<textarea data-memo="${id}" rows="2" maxlength="300" placeholder="${jW('메모: 헷갈린 이유, 외울 점', 'Note: why you missed it')}">${escH(n.memo || '')}</textarea>` : ''}
+          <div class="nb-acts">${shown ? `<button type="button" class="an-link" data-a="hide">${jW('다시 가리기', 'Hide answer')}</button>` : '<span></span>'}${noteTab === 'wrong' ? `<button type="button" class="an-link del" data-a="del">${jW('노트에서 삭제', 'Remove')}</button>` : ''}</div></div>`;
       }
-      items.forEach(q => {
-        const n = wrongNotes[q.id] || {};
-        const stat = noteTab === 'wrong' ? `<span class="text-xs text-slate-400 dark:text-slate-500">틀림 ${n.wrong || 0} · 맞힘 ${n.right || 0} · ${srsLabel(n)}</span>` : '';
-        const d = document.createElement('div'); d.className = 'bg-white dark:bg-[#0f1729] rounded-2xl p-5 border border-slate-200 dark:border-white/10';
-        d.innerHTML = `<div class="flex justify-between items-center mb-3 gap-2"><div class="flex items-center gap-2 min-w-0"><span class="bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 text-xs px-2 py-1 rounded font-bold shrink-0">${escH(q.category)}</span>${stat}</div><button data-del="${escH(q.id)}" class="text-xs text-rose-500 dark:text-rose-400 font-bold shrink-0">${noteTab === 'wrong' ? '노트에서 삭제' : '즐겨찾기 해제'}</button></div>
-          <h3 class="mb-4 font-bold dark:text-white">${q.question}</h3>
-          <button data-toggle="ans-${escH(q.id)}" class="w-full bg-slate-100 dark:bg-[#0a1020] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 py-2 rounded-lg text-sm font-bold">해설 보기 ↕</button>
-          <div id="ans-${escH(q.id)}" class="hidden mt-3">${explainHtml(q, -1, true)}${theoryLinkHtml(q)}</div>
-          ${noteTab === 'wrong' ? `<textarea data-memo="${escH(q.id)}" rows="2" maxlength="300" placeholder="나만의 메모 (헷갈린 이유, 외울 포인트…)" class="w-full mt-3 bg-slate-50 dark:bg-[#0a1020] border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 rounded-lg p-3 text-sm outline-none focus:border-amber-400">${escH(n.memo || '')}</textarea>` : ''}`;
-        c.appendChild(d);
-      });
+      return `<article class="an-card nb-item${open ? ' open' : ''}" data-id="${id}">
+        <button type="button" class="nb-head" data-a="open" aria-expanded="${open}"><span class="nb-meta"><b style="--c:var(--cat${Math.max(0, catIdx(q.category))})">${nbCatName(q.category)}</b><span>${escH(nbTopic(q.topic))}</span></span><span class="nb-q">${q.question}</span>
+          ${n ? `<span class="nb-foot"><span class="nb-dots" role="img" aria-label="${jW('복습 단계', 'Step')} ${lv}/5">${[0, 1, 2, 3, 4].map(i => `<i${i < lv ? ' class="on"' : ''}></i>`).join('')}</span><span class="${nbDue(n) ? 'due' : ''}">${label}</span><span>${jW(`틀림 ${n.wrong || 0} · 맞힘 ${n.right || 0}`, `Missed ${n.wrong || 0} · Right ${n.right || 0}`)}</span>${!open && n.memo ? `<span class="memo">${jW('메모', 'Note')}</span>` : ''}</span>` : ''}</button>
+        <button type="button" class="nb-star" data-a="star" aria-pressed="${star}" aria-label="${jW('즐겨찾기', 'Star')}">${star ? '★' : '☆'}</button>${body}</article>`;
+    }
+    // 요점 모아보기: 해설의 '기억 포인트'(없으면 정답)와 내 메모만 과목별로
+    function nbSummary(items) {
+      const by = {}; items.forEach(q => { (by[q.category] || (by[q.category] = [])).push(q); });
+      return `<section class="an-card nb-sum" id="nbSum">${Object.entries(by).sort((a, b) => catIdx(a[0]) - catIdx(b[0])).map(([c, qs]) => `<h3 style="--c:var(--cat${Math.max(0, catIdx(c))})">${nbCatName(c)}</h3><ul>${qs.map(q => { const k = parseExp(q.explanation).k, memo = (wrongNotes[q.id] || {}).memo; return `<li><b>${escH(nbTopic(q.topic))}</b><p>${k ? escH(k) : q.options[q.answer]}</p>${memo ? `<p class="m">${escH(memo)}</p>` : ''}</li>`; }).join('')}</ul>`).join('')}</section>
+        <button type="button" class="an-btn wide" data-a="print">${jW('요점 인쇄 · PDF 저장', 'Print or save as PDF')}</button>`;
+    }
+    function nbList() {
+      const box = document.getElementById('nbList'); if (!box) return;
+      const items = noteItems(), all = nbAll();
+      const undo = nb.undo ? `<div class="nb-undo" role="status"><span>${jW('노트에서 삭제', 'Removed')}</span><button type="button" data-a="undo">${jW('되돌리기', 'Undo')}</button></div>` : '';
+      if (!items.length) {
+        box.innerHTML = `<div class="an-card an-empty">${all.length ? jW('조건에 맞는 문제 없음', 'No matching questions') : noteTab === 'wrong' ? jW('틀린 문제 없음. 문제를 풀면 오답이 자동으로 저장', 'Nothing missed yet. Wrong answers are saved automatically') : jW('즐겨찾기 없음. 문제 풀이의 ☆로 추가', 'No starred questions. Tap ☆ while solving')}${all.length ? '' : `<button type="button" class="an-btn solid" data-a="new">${jW('문제 풀기', 'Start a quiz')}</button>`}</div>` + undo; return;
+      }
+      const size = Math.min(items.length, 20);
+      box.innerHTML = `<button type="button" class="an-btn solid wide" data-a="practice">${jW(`이 목록 풀기 · ${size}문항`, `Practice this list · ${size}`)}</button>`
+        + (nb.view === 'sum' ? nbSummary(items) : items.slice(0, nb.n).map(nbCard).join('') + (items.length > nb.n ? `<button type="button" class="an-btn wide" data-a="more">${jW(`더 보기 · ${items.length - nb.n}문제 남음`, `Show more · ${items.length - nb.n} left`)}</button>` : '')) + undo;
       applyMathRendering();
     }
-    // 노트 화면 이벤트(삭제 / 해설 토글 / 메모 저장)는 한 곳에서 처리
+    // 카드 하나만 다시 그린다 (목록 전체를 다시 그리면 읽던 자리가 흔들린다)
+    function nbRedraw(id) { const el = [...nbRoot().querySelectorAll('.nb-item')].find(x => x.dataset.id === id), q = allQuizData.find(x => x.id === id); if (!el || !q) return; el.outerHTML = nbCard(q); applyMathRendering(); }
+    function nbAnswer(id, idx) {
+      const q = allQuizData.find(x => x.id === id); if (!q) return;
+      const wasDue = nbDue(wrongNotes[id]), counted = (reviewCtx && reviewCtx.ref === filteredSession) || (mixReview && mixReview.ref === filteredSession && mixReview.ids.has(id));
+      nb.pick[id] = idx; gradeRecord(q, idx === q.answer); if (wasDue && !counted) srsCount();
+      nbRedraw(id);
+      const board = nbRoot().querySelector('.nb-board'); if (board) board.outerHTML = nbBoard();
+    }
+    function nbPrint() {
+      const src = document.getElementById('nbSum'); if (!src) return;
+      const sheet = document.createElement('div'); sheet.id = 'nbPrint'; sheet.innerHTML = `<h1>${jW('반도체 새김 · 오답 요점', 'Semicarve · Key points')} (${dateStr()})</h1>${src.innerHTML}`;
+      document.body.appendChild(sheet); document.body.classList.add('nb-printing');
+      const done = () => { document.body.classList.remove('nb-printing'); sheet.remove(); window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done); window.print();
+    }
     document.getElementById('noteContainer').addEventListener('click', (e) => {
-      const del = e.target.closest('[data-del]'), tg = e.target.closest('[data-toggle]');
-      if (del) { removeNote(del.dataset.del); } else if (tg) { document.getElementById(tg.dataset.toggle).classList.toggle('hidden'); }
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      const a = b.dataset.a, v = b.dataset.v, card = b.closest('.nb-item'), id = card && card.dataset.id;
+      if (a === 'tab') setNoteTab(v);
+      else if (a === 'view') { nb.view = v; renderNoteDOM(); }
+      else if (a === 'cat') { nb.cat = +v; nb.n = 20; renderNoteDOM(); }
+      else if (a === 'stage') { const s = v === 'due' ? 'due' : +v; noteTab = 'wrong'; nb.stage = nb.stage === s ? null : s; nb.n = 20; renderNoteDOM(); }
+      else if (a === 'topic') { nb.topic = nb.topic === v ? '' : v; nb.cat = -1; nb.n = 20; renderNoteDOM(); }
+      else if (a === 'clear') { if (v === 'stage') nb.stage = null; else nb.topic = ''; renderNoteDOM(); }
+      else if (a === 'srs') srsStart();
+      else if (a === 'new') openSetup('quiz');
+      else if (a === 'practice') practiceNotes();
+      else if (a === 'more') { nb.n += 20; nbList(); }
+      else if (a === 'print') nbPrint();
+      else if (a === 'undo') { const u = nb.undo; if (u) { wrongNotes[u.id] = u.note; markGone('w', u.id, false); saveWrong(); nb.undo = null; renderNoteDOM(); } }
+      else if (a === 'open') { nb.open.has(id) ? nb.open.delete(id) : (nb.open.add(id), delete nb.pick[id]); nbRedraw(id); }
+      else if (a === 'pick') nbAnswer(id, +v);
+      else if (a === 'reveal') { nb.pick[id] = -1; nbRedraw(id); }
+      else if (a === 'hide') { delete nb.pick[id]; nbRedraw(id); }
+      else if (a === 'star') { const had = starredIds.includes(id); starredIds = had ? starredIds.filter(x => x !== id) : starredIds.concat(id); markGone('s', id, had); localStorage.setItem('semiCbtStarred', JSON.stringify(starredIds)); renderNoteDOM(); }
+      else if (a === 'del') removeNote(id);
     });
     document.getElementById('noteContainer').addEventListener('input', (e) => {
+      if (e.target.id === 'nbQ') { nb.q = e.target.value; nb.n = 20; nbList(); return; }
+      if (e.target.id === 'nbSort') { nb.sort = e.target.value; nbList(); return; }
       const id = e.target.dataset && e.target.dataset.memo; if (!id || !wrongNotes[id]) return;
       wrongNotes[id].memo = e.target.value; saveWrong();
     });
     function removeNote(id) {
-      if (noteTab === 'wrong') { delete wrongNotes[id]; saveWrong(); }
-      else { starredIds = starredIds.filter(x => x !== id); localStorage.setItem('semiCbtStarred', JSON.stringify(starredIds)); }
-      renderNoteDOM();
+      if (!wrongNotes[id]) return;
+      nb.undo = { id, note: wrongNotes[id] }; delete wrongNotes[id]; markGone('w', id, true); saveWrong(); renderNoteDOM();
+      clearTimeout(nb.undoT); nb.undoT = setTimeout(() => { nb.undo = null; const el = nbRoot().querySelector('.nb-undo'); if (el) el.remove(); }, 6000);
     }
     function practiceNotes() {
       const items = noteItems(); if (!items.length) return;
-      filteredSession = items.slice().sort(() => Math.random() - 0.5).slice(0, 20);
+      quizFrom(items.slice(0, 20));
+    }
+    // 고른 문제 묶음으로 바로 풀기
+    function quizFrom(list) {
+      if (!list.length) return;
+      filteredSession = list.slice().sort(() => Math.random() - 0.5); reviewCtx = null; mixReview = null;
       currentKeyword = null; currentIndex = 0; correctCount = 0; sessionLog = []; currentMode = 'quiz'; navTo('view-quiz'); renderQuiz();
     }
     // 방금 푼 세션에서 틀린 문제만 다시 풀기
@@ -2297,6 +2408,7 @@
     document.getElementById('resultHero').addEventListener('click', wmGo); document.getElementById('resultHero').addEventListener('keydown', wmGo);
     function toggleStar() {
       const id = filteredSession[currentIndex].id; const s = document.getElementById('starBtn');
+      markGone('s', id, starredIds.includes(id));
       if(starredIds.includes(id)) { starredIds = starredIds.filter(x=>x!==id); s.innerText="☆"; s.className="text-3xl text-slate-300 dark:text-slate-600"; } else { starredIds.push(id); s.innerText="★"; s.className="text-3xl text-amber-400"; }
       localStorage.setItem('semiCbtStarred', JSON.stringify(starredIds));
     }
@@ -2626,7 +2738,7 @@
     // 로그인하면 출석·학습 기록·오답 노트·통계·즐겨찾기가 계정에 저장돼 기기가 바뀌어도 이어진다.
     // =====================================================
     const GAME_KEYS = ['semicarve-forest-v1', 'semicarve-dust-v1'];
-    const SYNC_KEYS = ['semiCbtWafer', 'semiCbtDayLog', 'semiCbtWrong', 'semiCbtStats', 'semiCbtStarred', 'semiCbtPath', 'semiCbtGloss', 'semiCbtIv', 'semiCbtTrack'];
+    const SYNC_KEYS = ['semiCbtGone', 'semiCbtWafer', 'semiCbtDayLog', 'semiCbtWrong', 'semiCbtStats', 'semiCbtStarred', 'semiCbtPath', 'semiCbtGloss', 'semiCbtIv', 'semiCbtTrack'];
     const _lsSet = Storage.prototype.setItem;
     let acct = { user: null, ready: false, busy: false, last: 0, err: '' }, fb = null, pushTimer = null;
     Storage.prototype.setItem = function (k, v) { _lsSet.call(this, k, v); if (this === window.localStorage && acct.user && fb && SYNC_KEYS.includes(k)) { clearTimeout(pushTimer); pushTimer = setTimeout(() => syncNow(), 2500); } };
@@ -2637,6 +2749,7 @@
     }
     // 같은 기록이 두 기기에 있을 때 합치는 방법: 출석일·즐겨찾기는 합집합, 오답 노트는 더 최근 것, 날짜별 기록은 항목별로 큰 값, 통계는 문제 수가 더 많은 쪽
     const MERGE = {
+      semiCbtGone: (a, b) => { const mg = (k) => { const o = Object.assign({}, b[k]); Object.entries(a[k] || {}).forEach(([id, v]) => { if (!o[id] || v[1] >= o[id][1]) o[id] = v; }); return o; }; return { w: mg('w'), s: mg('s') }; },
       semiCbtTrack: (a, b) => { const o = Object.assign({}, b.k); Object.entries(a.k || {}).forEach(([k, v]) => { if (!o[k] || v[1] >= o[k][1]) o[k] = v; }); return { k: o }; },   // 전공 로드맵에서 익힌 개념: 더 최근에 바꾼 쪽
       semiCbtIv: (a, b) => { const o = Object.assign({}, b); Object.entries(a).forEach(([k, v]) => { if (!o[k] || v[1] >= o[k][1]) o[k] = v; }); return o; },
       semiCbtWafer: (a, b) => ({ days: [...new Set([...(a.days || []), ...(b.days || [])])].sort() }),
@@ -2647,8 +2760,10 @@
       semiCbtDayLog: (a, b) => { const o = Object.assign({}, b); Object.entries(a).forEach(([d, e]) => { o[d] = o[d] ? mergeDay(e, o[d]) : e; }); return o; },
       semiCbtStats: (a, b) => {
         if (!a.cats) return b; if (!b.cats) return a;
+        if ((a.reset || 0) !== (b.reset || 0)) return (a.reset || 0) > (b.reset || 0) ? a : b;   // 초기화한 쪽이 이긴다
         const big = (p, q) => { const o = Object.assign({}, q); Object.entries(p).forEach(([k, v]) => { if (!o[k] || v.t > o[k].t) o[k] = v; }); return o; };
-        return { cats: big(a.cats, b.cats), topics: big(a.topics || {}, b.topics || {}), total: (a.total.t >= b.total.t ? a.total : b.total) };
+        const days = Object.assign({}, b.days); Object.entries(a.days || {}).forEach(([d, v]) => { if (!days[d] || v[1] >= days[d][1]) days[d] = v; });
+        return { cats: big(a.cats, b.cats), topics: big(a.topics || {}, b.topics || {}), total: (a.total.t >= b.total.t ? a.total : b.total), days, seen: Object.assign({}, b.seen, a.seen), reset: a.reset || 0 };
       },
     };
     function reloadFromStorage() {
@@ -2660,6 +2775,9 @@
       const gs = jparse(localStorage.getItem(GM_KEY)); if (gs && gs.t) { gmState = gmMigrate(gs); if (currentViewId === 'view-glossary' && !gmSess) glRender(); }
       const pp = jparse(localStorage.getItem(PATH_KEY)); if (pp && typeof pp === 'object') { pathState = Object.assign({ pace: 2, read: {}, quiz: {}, plan: null }, pp); if (currentViewId === 'view-path') ptRender(); }
       if (currentViewId === 'view-roadmap' && window.RM) window.RM.sync();
+      const typing = document.activeElement && document.activeElement.closest('#noteContainer textarea, #noteContainer input');
+      if (currentViewId === 'view-note' && !typing) renderNoteDOM();
+      if (currentViewId === 'view-subjects') renderHomeSubjects();
       if (!attendBusy) { try { renderWaferPanel(); updateHeaderChip(); if (currentViewId === 'view-lobby') renderHome(); if (currentViewId === 'view-log') renderLog(); } catch (e) {} }
     }
     const ACCT_ERR = { 'auth/unauthorized-domain': '이 사이트 주소가 Firebase의 승인된 도메인에 없어요. 관리자 설정이 필요해요.', 'permission-denied': '저장 권한이 없어요. Firestore 보안 규칙 설정이 필요해요.', 'auth/network-request-failed': '네트워크 연결을 확인해 주세요.', 'unavailable': '네트워크 연결을 확인해 주세요.', 'auth/operation-not-allowed': '구글 로그인이 아직 켜져 있지 않아요. 관리자 설정이 필요해요.' };
@@ -2672,7 +2790,7 @@
         // 미니게임(숲속의 반도체공장, 먼지에 묻힌 팹) 저장은 게임 화면이 직접 맞춘다. 여기서는 그대로 둔다.
         let localChanged = false, remoteChanged = !snap.exists(); const out = {}; GAME_KEYS.forEach((k) => { if (cloud[k]) out[k] = cloud[k]; });
         SYNC_KEYS.forEach((k) => {
-          const lraw = localStorage.getItem(k), l = jparse(lraw), r = jparse(cloud[k]); const m = l == null ? r : r == null ? l : MERGE[k](l, r); if (m == null) return;
+          const lraw = localStorage.getItem(k), l = jparse(lraw), r = jparse(cloud[k]); let m = l == null ? r : r == null ? l : MERGE[k](l, r); if (m == null) return; m = pruneGone(k, m);
           const s = JSON.stringify(m); out[k] = s; if (s !== lraw) { _lsSet.call(localStorage, k, s); localChanged = true; } if (s !== cloud[k]) remoteChanged = true;
         });
         if (remoteChanged) { if (JSON.stringify(out).length > 900000) throw { code: 'too-large' }; await fb.setDoc(ref, { v: 1, updatedAt: Date.now(), data: out }); }
@@ -2997,23 +3115,119 @@
       updateHeaderChip();
     }
     function startCategory(kind, cat) { folderCtx = { category: cat, subject: null }; startFolder(kind); }
+    // =====================================================
+    // 📊 학습 통계: 요약 · 다음 할 일 · 2주 추이 · 주제 지도 · 과목별 · 난이도/유형 · 학습 폭
+    // =====================================================
+    const an = { topic: '', day: '', subj: -1, all: false };
+    const anPct = (r, t) => t ? Math.round(r / t * 100) : null;
+    const anLv = (p) => p === null ? 'none' : p >= 80 ? 'ok' : p >= 50 ? 'mid' : 'low';
+    // 주제별 성적: 최근 6번의 결과(h)가 있으면 그것으로, 없으면 누적
+    function anTopic(cat, topic) {
+      const v = stats.topics[cat + '||' + topic]; if (!v || !v.t) return { t: 0, p: null, h: '' };
+      const h = v.h || ''; return { t: v.t, r: v.r, h, p: h ? anPct([...h].filter(c => c === '1').length, h.length) : anPct(v.r, v.t) };
+    }
+    // 풀어 본 문제: 이번 개편 뒤의 기록(seen) + 오답 노트에 있는 문제
+    const anSeen = (q) => !!((stats.seen && q.id in stats.seen) || wrongNotes[q.id]);
+    function anTopicQuiz(key) {
+      const [c, t] = key.split('||'), pool = allQuizData.filter(q => (q.category || '기타') === c && (q.topic || '기타') === t);
+      quizFrom(pool.sort((a, b) => anSeen(a) - anSeen(b)).slice(0, 10));
+    }
+    function anSummary() {
+      const T = stats.total, p = anPct(T.r, T.t), seen = allQuizData.filter(anSeen).length, done = allQuizData.filter(q => (wrongNotes[q.id] || {}).done).length, today = dateStr();
+      const sum = (from) => { let n = 0; for (let i = from; i < from + 7; i++) n += dayAmt(dayLog[dShift(today, -i)]); return n; }, now = sum(0), before = sum(7), diff = now - before;
+      const kpi = (label, val, sub) => `<div><small>${label}</small><b>${val}</b><span>${sub}</span></div>`;
+      const r = 42, c = 2 * Math.PI * r;
+      return `<section class="an-card an-sum"><div class="an-ring" data-lv="${anLv(p)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}"/>${p ? `<circle class="v" cx="50" cy="50" r="${r}" stroke-dasharray="${(c * p / 100).toFixed(1)} ${c.toFixed(1)}"/>` : ''}</svg><div><b>${p === null ? '–' : p + '<i>%</i>'}</b><small>${jW('누적 정답률', 'Accuracy')}</small></div></div>
+        <div class="an-kpi">${kpi(jW('푼 문제', 'Answered'), T.t, jW('누적', 'All time'))}${kpi(jW('풀어 본 문제', 'Covered'), `${seen}<i>/${allQuizData.length}</i>`, jW('전체의 ', '') + (anPct(seen, allQuizData.length) || 0) + '%')}${kpi(jW('최근 7일 학습량', 'Last 7 days'), now, before || now ? jW(`이전 7일 대비 ${diff >= 0 ? '+' : ''}${diff}`, `${diff >= 0 ? '+' : ''}${diff} vs prior week`) : jW('기록 없음', 'No records'))}${kpi(jW('익힌 오답', 'Mastered'), done, jW(`연속 출석 ${streakNow()}일`, `${streakNow()}-day streak`))}</div></section>`;
+    }
+    function anNext() {
+      const rows = [], due = srsDue().length;
+      if (due) rows.push([jW('복습 대기', 'Due for review'), jW(`${due}문제`, `${due} questions`), 'srs', jW('복습', 'Review')]);
+      const weak = Object.keys(stats.topics).map(k => { const [c, t] = k.split('||'); return Object.assign({ k, t2: t }, anTopic(c, t)); }).filter(x => x.t >= 2 && x.p < 70 && allQuizData.some(q => q.topic === x.t2)).sort((a, b) => a.p - b.p || b.t - a.t);
+      if (weak.length) rows.push([jW('가장 약한 주제', 'Weakest topic'), `${escH(nbTopic(weak[0].t2))} <em>${weak[0].p}%</em>`, 'weak', jW('풀기', 'Practice'), weak[0].k]);
+      const fresh = allQuizData.filter(q => !anSeen(q)).length;
+      if (fresh) rows.push([jW('안 푼 문제', 'Not tried yet'), jW(`${fresh}문제`, `${fresh} questions`), 'fresh', jW('10문제', 'Try 10')]);
+      rows.push([jW('실력 점검', 'Check yourself'), jW('시간 제한 모의고사', 'Timed mock exam'), 'exam', jW('응시', 'Start')]);
+      return `<section class="an-card"><h3 class="an-h">${jW('다음 할 일', 'Next up')}</h3><ul class="an-next">${rows.slice(0, 3).map(([k, v, a, b, x]) => `<li><div><small>${k}</small><b>${v}</b></div><button type="button" class="an-btn" data-a="${a}"${x ? ` data-v="${escH(x)}"` : ''}>${b}</button></li>`).join('')}</ul></section>`;
+    }
+    // 최근 14일: 학습량 막대(문제·면접·이론)와 일별 정답률
+    function anTrend() {
+      const today = dateStr(), days = []; for (let i = 13; i >= 0; i--) { const d = dShift(today, -i), e = dayLog[d] || {}, a = (stats.days || {})[d]; days.push({ d, q: e.q || 0, iv: e.iv || 0, th: (e.th || []).length, a: a && a[1] ? anPct(a[0], a[1]) : null, an: a ? a[1] : 0 }); }
+      if (!days.some(x => x.q + x.iv + x.th)) return `<section class="an-card"><div class="an-hrow"><h3 class="an-h">${jW('최근 14일', 'Last 14 days')}</h3><button type="button" class="an-link" data-a="log">${jW('날짜별 기록', 'Daily log')} ›</button></div><p class="an-note">${jW('문제·면접·이론을 학습하면 날짜별로 표시', 'Your daily quiz, interview and reading activity appears here')}</p></section>`;
+      const max = Math.max(5, ...days.map(x => x.q + x.iv + x.th)), sel = days.find(x => x.d === an.day) || days[13];
+      const pts = days.map((x, i) => x.a === null ? null : [(i + .5) * 20, 44 - x.a * .38]).filter(Boolean);
+      return `<section class="an-card"><div class="an-hrow"><h3 class="an-h">${jW('최근 14일', 'Last 14 days')}</h3><button type="button" class="an-link" data-a="log">${jW('날짜별 기록', 'Daily log')} ›</button></div>
+        <p class="an-cap"><b>${dMd(sel.d)}</b><span class="q">${jW('문제', 'Quiz')} ${sel.q}</span><span class="iv">${jW('면접', 'Interview')} ${sel.iv}</span><span class="th">${jW('이론', 'Theory')} ${sel.th}</span><span>${sel.a === null ? jW('정답률 –', 'Accuracy –') : jW('정답률 ', 'Accuracy ') + sel.a + '%'}</span></p>
+        <div class="an-bars">${days.map((x, i) => `<button type="button" data-a="day" data-v="${x.d}" aria-pressed="${x.d === sel.d}" aria-label="${dMd(x.d)} ${x.q + x.iv + x.th}"><span>${['th', 'iv', 'q'].map(k => x[k] ? `<i class="${k}" style="height:${(x[k] / max * 100).toFixed(1)}%"></i>` : '').join('')}</span><em>${i % 2 ? dMd(x.d) : ''}</em></button>`).join('')}</div>
+        ${pts.length > 1 ? `<h4 class="an-h4">${jW('일별 정답률', 'Daily accuracy')}</h4><svg class="an-line" viewBox="0 0 280 48" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 6H280M0 25H280M0 44H280"/><polyline points="${pts.map(p => p.join(',')).join(' ')}"/>${pts.map(p => `<path class="d" d="M${p[0]} ${p[1].toFixed(1)}h.01"/>`).join('')}</svg>` : ''}</section>`;
+    }
+    // 주제 지도: 과목마다 주제 하나가 칩 한 칸. 색은 최근 정답률
+    function anMap() {
+      const groups = RING_CATS.map(([c], i) => ({ c, i, ts: [...new Set(allQuizData.filter(q => q.category === c).map(q => q.topic || '기타'))] })).filter(g => g.ts.length);
+      let sel = '';
+      const html = groups.map(g => {
+        const cells = g.ts.map(name => Object.assign({ name }, anTopic(g.c, name))), tried = cells.filter(x => x.t).length, here = cells.find(x => g.c + '||' + x.name === an.topic);
+        if (here) {
+          const pool = allQuizData.filter(q => q.category === g.c && (q.topic || '기타') === here.name), th = pool.map(theoryFor).find(Boolean);
+          sel = `<div class="an-pick"><div><b>${escH(nbTopic(here.name))}</b><p>${here.t ? jW(`최근 ${here.p}% · 누적 ${here.r}/${here.t}`, `Recent ${here.p}% · total ${here.r}/${here.t}`) : jW('아직 안 푼 주제', 'Not tried yet')} · ${jW(`${pool.length}문제`, `${pool.length} questions`)}</p>${here.h ? `<span class="an-hist" aria-label="${jW('최근 결과', 'Recent results')}">${[...here.h].map(c => `<i class="${c === '1' ? 'ok' : 'low'}">${c === '1' ? '○' : '×'}</i>`).join('')}</span>` : ''}</div>
+            <div class="an-acts">${th ? `<button type="button" class="an-btn" data-a="theory" data-v="${escH(th.id)}">${jW('이론', 'Read')}</button>` : ''}<button type="button" class="an-btn solid" data-a="weak" data-v="${escH(g.c + '||' + here.name)}">${jW('풀기', 'Practice')}</button></div></div>`;
+        }
+        return `<div class="an-grp"><p><b>${nbCatName(g.c)}</b><span>${tried}/${g.ts.length}</span></p><div class="an-dies">${cells.map(x => `<button type="button" class="${anLv(x.p)}" data-a="die" data-v="${escH(g.c + '||' + x.name)}" aria-pressed="${g.c + '||' + x.name === an.topic}" title="${escH(nbTopic(x.name))}" aria-label="${escH(nbTopic(x.name))} ${x.p === null ? jW('안 풂', 'not tried') : x.p + '%'}"></button>`).join('')}</div>${here ? sel : ''}</div>`;
+      }).join('');
+      return `<section class="an-card"><h3 class="an-h">${jW('주제 지도', 'Topic map')} <small>${jW('칸 하나가 주제 하나 · 눌러서 보기', 'One die per topic · tap to inspect')}</small></h3><p class="an-legend"><span class="ok">80% ${jW('이상', 'and up')}</span><span class="mid">50–79%</span><span class="low">50% ${jW('미만', 'below')}</span><span class="none">${jW('안 풂', 'Not tried')}</span></p>${html}</section>`;
+    }
+    function anSubjects() {
+      const rows = RING_CATS.map(([c], i) => {
+        const qs = allQuizData.filter(q => q.category === c), st = stats.cats[c] || { r: 0, t: 0 }, p = anPct(st.r, st.t), recent = subjectAcc(c), seen = qs.filter(anSeen).length;
+        const topics = an.subj === i ? [...new Set(qs.map(q => q.topic || '기타'))].map(t => Object.assign({ n: t }, anTopic(c, t))).filter(x => x.t).sort((a, b) => a.p - b.p || b.t - a.t) : [];
+        return { c, i, qs, st, p, recent, seen, topics };
+      }).filter(x => x.qs.length).sort((a, b) => (a.p === null) - (b.p === null) || (a.p || 0) - (b.p || 0));
+      return `<section class="an-card"><h3 class="an-h">${jW('과목별', 'By subject')} <small>${jW('정답률 낮은 순', 'Weakest first')}</small></h3>${rows.map(x => `<div class="an-row">
+        <div class="an-rtop"><b>${nbCatName(x.c)}</b>${x.recent !== null && x.recent < .7 ? `<em>${jW('보충 필요', 'Needs work')}</em>` : ''}<span>${x.p === null ? jW('기록 없음', 'No records') : `${x.st.r}/${x.st.t} · ${x.p}%`}</span></div>
+        <div class="an-bar ${anLv(x.p)}"><i style="width:${x.p || 0}%"></i></div>
+        <div class="an-rsub"><span>${jW(`풀어 본 문제 ${x.seen}/${x.qs.length}`, `Covered ${x.seen}/${x.qs.length}`)}${x.recent === null ? '' : ' · ' + jW('최근 ', 'Recent ') + Math.round(x.recent * 100) + '%'}</span></div>
+        <div class="an-acts"><button type="button" class="an-link" data-a="subj" data-v="${x.i}" aria-expanded="${an.subj === x.i}">${jW('주제별', 'Topics')} ${an.subj === x.i ? '▴' : '▾'}</button><button type="button" class="an-btn" data-a="read" data-v="${escH(x.c)}">${jW('이론', 'Read')}</button><button type="button" class="an-btn solid" data-a="cat" data-v="${escH(x.c)}">${jW('문제 풀기', 'Quiz')}</button></div>
+        ${an.subj === x.i ? (x.topics.length ? `<ul class="an-tl">${x.topics.slice(0, an.all ? undefined : 6).map(t => `<li><button type="button" data-a="weak" data-v="${escH(x.c + '||' + t.n)}"><span>${escH(nbTopic(t.n))}</span><i class="an-bar ${anLv(t.p)}"><i style="width:${t.p}%"></i></i><em>${t.p}%</em></button></li>`).join('')}</ul>${x.topics.length > 6 ? `<button type="button" class="an-link" data-a="all">${an.all ? jW('접기', 'Show less') : jW(`주제 ${x.topics.length}개 모두 보기`, `All ${x.topics.length} topics`)}</button>` : ''}` : `<p class="an-note">${jW('이 과목은 아직 푼 문제 없음', 'Nothing answered in this subject yet')}</p>`) : ''}</div>`).join('')}</section>`;
+    }
+    // 난이도·유형별: 문제마다 마지막으로 푼 결과
+    function anKinds() {
+      const done = allQuizData.filter(q => stats.seen && q.id in stats.seen);
+      const group = (key, order) => order.map(([v, ko, en]) => { const l = done.filter(q => q[key] === v), r = l.filter(q => stats.seen[q.id]).length, p = anPct(r, l.length); return l.length ? `<li><span>${jW(ko, en)}</span><i class="an-bar ${anLv(p)}"><i style="width:${p}%"></i></i><em>${p}%<small>${r}/${l.length}</small></em></li>` : ''; }).join('');
+      const body = done.length < 10 ? `<p class="an-note">${jW(`10문제 이상 풀면 표시 (지금 ${done.length}문제)`, `Shown after 10 questions (${done.length} so far)`)}</p>`
+        : `<div class="an-two"><div><h4 class="an-h4">${jW('난이도', 'Difficulty')}</h4><ul class="an-kl">${group('difficulty', [['초급', '초급', 'Beginner'], ['기초', '기초', 'Basic'], ['중급', '중급', 'Intermediate'], ['응용', '응용', 'Applied'], ['고급', '고급', 'Advanced']])}</ul></div><div><h4 class="an-h4">${jW('문제 유형', 'Question type')}</h4><ul class="an-kl">${group('type', [['concept', '개념', 'Concept'], ['compare', '비교', 'Compare'], ['calc', '계산', 'Calculation'], ['cause', '원인 분석', 'Cause'], ['scenario', '상황 판단', 'Scenario']])}</ul></div></div>`;
+      return `<section class="an-card"><h3 class="an-h">${jW('난이도 · 유형', 'Difficulty and type')} <small>${jW('문제별 마지막 결과', 'Latest result per question')}</small></h3>${body}</section>`;
+    }
+    function anBreadth() {
+      const ths = allTheories.filter(t => t.category !== ADV_CAT && t.content && !t.content.includes('채워질 예정')), read = ths.filter(t => pathState.read[t.id]).length;
+      const words = Object.values(gmState.t || {}).filter(s => s.m).length, iv = allInterviewData.filter(q => !q.locked), rec = ivGet(), said = iv.filter(q => rec[q.id] && rec[q.id][0] !== 1).length;
+      const tile = (a, label, val, w) => `<button type="button" data-a="${a}"><small>${label}</small><b>${val}</b>${w === null ? '' : `<i class="an-bar"><i style="width:${w}%"></i></i>`}</button>`;
+      return `<section class="an-card"><h3 class="an-h">${jW('학습 폭', 'Breadth')}</h3><div class="an-tiles">${tile('goth', jW('읽은 이론', 'Articles read'), `${read}<i>/${ths.length}</i>`, anPct(read, ths.length) || 0)}${tile('goiv', jW('말할 수 있는 면접', 'Interview ready'), `${said}<i>/${iv.length}</i>`, anPct(said, iv.length) || 0)}${tile('gogl', jW('외운 용어', 'Terms learned'), words, null)}${tile('log', jW('누적 출석', 'Days attended'), attendDays.length, null)}</div></section>`;
+    }
     function renderHomeSubjects() {
       const box = document.getElementById('homeSubjects'); if (!box) return;
-      const col = (p) => p >= 80 ? '#10b981' : p >= 50 ? '#f59e0b' : '#f43f5e';
-      const cats = FIXED_CATEGORIES.filter(c => c !== ADV_CAT && (CATEGORY_TREE[c] || allTheories.some(t => t.category === c) || allQuizData.some(q => q.category === c)));
-      const T = stats.total, card = 'sj-card', q = (c) => escH(c).replace(/'/g, '&#39;');
-      const info = cats.map(cat => { const st = stats.cats[cat], recent = subjectAcc(cat); return { cat, th: allTheories.filter(t => t.category === cat).length, qn: allQuizData.filter(x => x.category === cat).length, t: st ? st.t : 0, r: st ? st.r : 0, p: st && st.t ? Math.round(st.r / st.t * 100) : null, recent }; });
-      const weak = info.filter(x => x.recent !== null && x.recent < 0.7).sort((a, b) => a.recent - b.recent);
-      const order = info.slice().sort((a, b) => (a.p === null) - (b.p === null) || (a.p === null ? 0 : a.p - b.p));
-      const rb = document.getElementById('subReset'); if (rb) rb.classList.toggle('hidden', !T.t);
-      const act = (x) => `<div class="sj-act"><button type="button" onclick="navTo('view-learning',{level:'category',category:'${q(x.cat)}'})">📖 이론</button><button type="button" class="on" ${x.qn ? '' : 'disabled'} onclick="startCategory('quiz','${q(x.cat)}')">✏️ 문제 풀기</button></div>`;
-      const kpi = T.t ? `<div class="${card}"><div class="sj-kpi"><div><small>푼 문제</small><b>${T.t}</b></div><div><small>정답률</small><b style="color:${col(Math.round(T.r / T.t * 100))}">${Math.round(T.r / T.t * 100)}%</b></div><div><small>오답 노트</small><b>${allQuizData.filter(x => wrongNotes[x.id]).length}</b></div></div></div>` : '';
-      const rows = order.map(x => `<div class="sj-row"><div class="sj-top"><b>${escH(x.cat)}</b>${weak.includes(x) ? '<span class="sj-weak">약점</span>' : ''}<span class="sj-p">${x.p === null ? '아직 안 풀었어요' : `${x.r}/${x.t} · ${x.p}%`}</span></div>
-        <div class="sj-bar"><i style="width:${x.p === null ? 0 : x.p}%;background:${x.p === null ? 'transparent' : col(x.p)}"></i></div>
-        <div class="sj-sub"><span>이론 ${x.th} · 문제 ${x.qn}</span>${act(x)}</div></div>`).join('');
-      const wk = !T.t ? '' : `<div class="${card}"><h3 class="sj-h">🎯 약점 리포트 <small>과목별 · 최근 풀이 정답률 70% 미만</small></h3>${weak.length ? weak.map(x => `<div class="sj-wk"><div class="sj-top"><b>${escH(x.cat)}</b><span class="sj-p" style="color:${col(Math.round(x.recent * 100))}">최근 ${Math.round(x.recent * 100)}%</span></div><div class="sj-sub"><span>이론을 다시 읽고 풀면 약점에서 빠져요</span><div class="sj-act"><button type="button" class="on" onclick="startCategory('quiz','${q(x.cat)}')">✏️ 이 과목 풀기</button></div></div></div>`).join('') : '<p class="sj-ok">아직 뚜렷한 약점이 없어요. 잘하고 있어요! 👍</p>'}</div>`;
-      box.innerHTML = kpi + (rows ? `<div class="${card}"><h3 class="sj-h">과목별 정답률 <small>약한 순</small></h3>${rows}</div>` : '<div class="sj-card sj-ok">콘텐츠를 불러오는 중이에요.</div>') + wk;
+      const rb = document.getElementById('subReset'); if (rb) rb.classList.toggle('hidden', !stats.total.t);
+      if (!allQuizData.length) { box.innerHTML = `<p class="an-card an-empty">${jW('콘텐츠를 불러오는 중', 'Loading')}</p>`; return; }
+      box.innerHTML = anSummary() + anNext() + `<div class="an-grid"><div>${anTrend()}${anSubjects()}</div><div>${anMap()}${anKinds()}${anBreadth()}</div></div>`;
     }
+    document.getElementById('homeSubjects').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      const a = b.dataset.a, v = b.dataset.v;
+      if (a === 'srs') srsStart();
+      else if (a === 'weak') anTopicQuiz(v);
+      else if (a === 'fresh') quizFrom(allQuizData.filter(q => !anSeen(q)).sort(() => Math.random() - 0.5).slice(0, 10));
+      else if (a === 'exam') openSetup('quiz', true);
+      else if (a === 'day') { an.day = v; renderHomeSubjects(); }
+      else if (a === 'die') { an.topic = an.topic === v ? '' : v; renderHomeSubjects(); }
+      else if (a === 'subj') { an.subj = an.subj === +v ? -1 : +v; an.all = false; renderHomeSubjects(); }
+      else if (a === 'all') { an.all = !an.all; renderHomeSubjects(); }
+      else if (a === 'theory') openTheory(v);
+      else if (a === 'read') navTo('view-learning', { level: 'category', category: v });
+      else if (a === 'cat') startCategory('quiz', v);
+      else if (a === 'goth') navTo('view-learning', { level: 'home' });
+      else if (a === 'goiv') openSetup('interview');
+      else if (a === 'gogl') glOpenView();
+      else if (a === 'log') openWaferLog();
+    });
 
     // =====================================================
     // 아이콘 시스템: 텍스트 속 이모지를 사이트 톤에 맞는 라인 SVG로 자동 교체
