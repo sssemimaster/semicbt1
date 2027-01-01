@@ -120,7 +120,13 @@ def inline_md(text):
     return re.sub(r"^<p>|</p>$", "", out.strip())
 
 
-def render_markdown(src):
+def side_note(text):
+    """기초 이론의 옆 주석(> 💡 [제목] 내용). site.js 가 만드는 모양과 같다."""
+    m = re.match(r"^\[([^\]]+)\]\s*([\s\S]*)$", text.strip())
+    return f'<aside class="th-note">{"<b>" + esc(m.group(1)) + "</b>" if m else ""}{inline_md(m.group(2) if m else text)}</aside>'
+
+
+def render_markdown(src, adv=False):
     stash = []
 
     def hold(m):
@@ -145,8 +151,9 @@ def render_markdown(src):
         return f'\n\n<div class="{cls}"><div class="adv-case-h">{inline_md(title)}</div><dl>{dl}</dl></div>\n\n'
     t = re.sub(r"^[ \t]*\{\{\s*case:([^|}\n]+)\|([^|}\n]+)\|([^|}\n]+)\|([^|}\n]+)\|([^}\n]+)\}\}[ \t]*$",
                lambda m: adv_block("adv-case", m.group(1), [("증상", m.group(2), 0), ("원인 후보", m.group(3), 0), ("확인 순서", m.group(4), 0), ("조치", m.group(5), 1)]), t, flags=re.M)
-    t = re.sub(r">\s*💡\s*(.*?)(?=\n\n|\n###|$)", lambda m: f'\n\n<div class="custom-highlight-box">{inline_md(m.group(1))}</div>\n\n', t, flags=re.S)
-    t = re.sub(r"###\s*\[(.*?)\]\s*(.*)", lambda m: f'\n\n<div class="custom-badge-heading"><span class="custom-badge">{badge_emoji(m.group(1))} {esc(m.group(1))}</span>{m.group(2)}</div>\n\n', t)
+    t = re.sub(r"^[ \t]*\{\{\s*live:([a-z0-9-]+)\}\}[ \t]*$", lambda m: f'\n\n<figure class="lv-fig" data-lv="{m.group(1)}"></figure>\n\n', t, flags=re.M)   # 움직이는 그림(live.js)
+    t = re.sub(r">\s*💡\s*(.*?)(?=\n\n|\n###|$)", lambda m: f'\n\n<div class="custom-highlight-box">{inline_md(m.group(1))}</div>\n\n' if adv else f'\n\n{side_note(m.group(1))}\n\n', t, flags=re.S)
+    t = re.sub(r"###\s*\[(.*?)\]\s*(.*)", lambda m: f'\n\n<div class="custom-badge-heading"><span class="custom-badge">{badge_emoji(m.group(1)) + " " if adv else ""}{esc(m.group(1))}</span>{m.group(2)}</div>\n\n', t)
     out = markdown.markdown(t, extensions=["tables", "sane_lists"])
     out = out.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     return re.sub(r"@@MATH(\d+)@@", lambda m: esc(stash[int(m.group(1))], quote=False), out)
@@ -306,7 +313,7 @@ def main():
             ld[0]["hasPart"] = {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".paywall"}
         page = make_shell(tpl, title=f'{t["title"]} 정리 — {it["sub"] if it["sub"] != "일반" else it["cat"]} | {SITE_NAME}', desc=it["desc"], canonical=url, ld=ld, root="../../", depth=2,
                           boot_js=f"window.BOOT_THEORY={json.dumps(str(it['id']), ensure_ascii=False)};",
-                          container_html=detail_html(it, render_markdown(it["text"]), minutes, rel, paid_extra_html(it["q"], it["locked"]) if t.get("premium") else ""))
+                          container_html=detail_html(it, render_markdown(it["text"], it["cat"] == "심화 이론"), minutes, rel, paid_extra_html(it["q"], it["locked"]) if t.get("premium") else ""))
         d = os.path.join(OUT_DIR, slug); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page)

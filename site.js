@@ -1592,11 +1592,11 @@
         const r = document.createElement('div'); r.className = 'th-row'; p.before(r); r.append(n, p);
       });
     }
-    let liveP = null;
+    const liveP = {};
     function liveLoad(card) {
-      const fs = card.querySelectorAll('figure[data-lv]'); if (!fs.length) return;
-      if (!liveP) liveP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + 'live.js?v=8283237315'; s.onload = ok; s.onerror = () => { liveP = null; s.remove(); no(); }; document.head.appendChild(s); });
-      liveP.then(() => fs.forEach((f) => LIVE.mount(f))).catch(() => {});
+      const fs = [...card.querySelectorAll('figure[data-lv]')]; if (!fs.length) return;
+      const get = (src) => liveP[src] || (liveP[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + src; s.onload = ok; s.onerror = () => { delete liveP[src]; s.remove(); no(); }; document.head.appendChild(s); }));
+      get('live.js?v=3982711508').then(() => (fs.some((f) => !LIVE.REG[f.dataset.lv]) ? get('live-fet.js?v=6246896535') : 0)).then(() => fs.forEach((f) => LIVE.mount(f))).catch(() => {});   // 기본 엔진과 PN 접합 그림은 live.js, MOS·MOSFET 그림은 live-fet.js
     }
     // 핵심 문장({{gist:}})이 있는 글은 두 가지로 볼 수 있다. 핵심만: 절마다 핵심 문장·그림·목록만 보이고 설명은 절마다 펼친다 / 전체: 모두 펼친 글.
     // 고른 보기는 기억해서 다음 글에도 쓴다.

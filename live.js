@@ -308,5 +308,7 @@
     ins.forEach((i) => i.addEventListener('input', () => hand(i.dataset.k, +i.value))); sg.forEach((b) => b.addEventListener('click', () => hand(b.dataset.k, b.dataset.v)));
     fig._lf = v; live.add(v); ro.observe(cv); io.observe(fig);
   }
-  window.LIVE = { REG, mount, all: (root) => (root || document).querySelectorAll('figure[data-lv]').forEach(mount), jn, jV };
+  // 다른 그림 파일(live-fet.js …)이 함께 쓰는 도우미
+  const kit = { L, clamp, mix, ease, hsh, tx, rr, ln, arw, hole, elec, flash, wig, sci, sup, dope, Q, EPS, NI, EG, VT0, TAU };
+  window.LIVE = { REG, kit, mount, all: (root) => (root || document).querySelectorAll('figure[data-lv]').forEach(mount), jn, jV };
 })();
