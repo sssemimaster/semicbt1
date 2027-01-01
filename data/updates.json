@@ -2,6 +2,7 @@
   {
     "date": "2027-01-02",
     "ko": [
+      "입문 이론 보강: 제조 공정·소자·차세대 기술·산업 구조 글에 직접 움직여 보는 그림 14개와 새 설명 추가",
       "차세대 소자 이론 보강: High-k/Metal Gate·BSPDN·FinFET·GAA에 직접 움직여 보는 그림 8개와 새 내용 추가",
       "어드밴스드 패키징 이론 보강: 칩렛·팬아웃·HBM·하이브리드 본딩·인터포저·TSV에 직접 움직여 보는 그림 13개와 새 내용 추가",
       "통합 공정 이론 보강: CMOS 인버터 제작 과정에 직접 움직여 보는 그림 2개와 새 내용 추가",
@@ -9,6 +10,7 @@
       "EDS 이론 보강: EDS 테스트·리페어·번인·수율에 직접 움직여 보는 그림 14개와 새 내용 추가"
     ],
     "en": [
+      "Introductory theory expanded: 14 interactive figures and new notes in the process, device, next-generation and industry overviews",
       "Next-generation device theory expanded: 8 interactive figures and new material on high-k/metal gate, backside power, FinFET and GAA",
       "Advanced packaging theory expanded: 13 interactive figures and new material on chiplets, fan-out, HBM, hybrid bonding, interposers and TSV",
       "Process integration theory expanded: 2 interactive figures and new material on how a CMOS inverter is made",
