@@ -2648,65 +2648,77 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">핫 캐리어 효과</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핫캐리어효과</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>핫 캐리어 효과</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">핫 캐리어 효과</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핫캐리어효과</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>핫 캐리어 효과</div>
 
 <p class="th-gist">강한 전계에서 큰 에너지를 얻은 캐리어가 소자를 서서히 망가뜨리는 현상이다.</p>
 
 <p>트랜지스터 안에서 전자와 정공은 격자와 끊임없이 부딪히면서 열평형에 가까운 에너지를 유지한다. 그런데 강한 전계가 걸리면 캐리어가 부딪히기 전에 전계에서 에너지를 얻어, 평균보다 훨씬 큰 에너지를 가진 상태가 된다. 이 캐리어를 <strong>핫 캐리어</strong>라고 부르고, 이들이 소자를 서서히 망가뜨리는 현상을 <strong>핫 캐리어 효과</strong>(Hot Carrier Effect)라고 한다. 소자가 갑자기 죽는 것이 아니라 문턱 전압과 전류가 시간에 따라 조금씩 변해 가는 열화(aging)라는 점이 특징이다.</p>
 <p>전원 전압은 소자 크기만큼 빨리 줄지 못했다. 채널이 짧아질수록 같은 전압이 더 짧은 거리에 걸려서 전계가 커지고, 핫 캐리어는 소자를 줄일 때마다 반복해서 등장한 신뢰성 문제가 되었다.</p>
+<aside class="th-note"><b>&#x27;핫&#x27;의 의미</b>핫 캐리어는 "채널이 뜨거워지는 것"이 아니다. 온도가 높은 상태를 말하는 것이 아니라, 열평형에서 벗어나 에너지가 큰 일부 캐리어를 가리킨다. 실제로 핫 캐리어 열화는 낮은 온도에서 더 심한 경우가 많다.</aside>
+
 <div class="custom-badge-heading"><span class="custom-badge">원인</span>드레인 끝에 몰린 가로 전계</div>
 
 <p class="th-gist">전계는 드레인 가장자리에서 가장 세다. 전자가 그곳에서 가속되어 뜨거워진다.</p>
 
-<p>NMOS를 포화 영역에서 쓰면 채널의 전위는 소스에서 드레인으로 갈수록 가파르게 올라가고, 드레인 가장자리에서 가로 방향 전계가 가장 세진다. 소스에서 출발한 전자는 채널을 달리며 이 전계에 가속되어 드레인 끝에 이를 즈음 가장 뜨거워진다. 전자가 충분한 에너지를 얻고, 방향이 계면 쪽으로 틀어지고, 그 사이에 한 번도 산란되지 않아야 산화막 쪽으로 넘어갈 수 있다. 이 조건을 모두 만족하는 전자가 드문 만큼 "운 좋은 전자"라는 뜻으로 럭키 일렉트론(lucky electron) 모형이라고 부른다. Hu 등이 정리한 이 모형은 지금도 핫 캐리어를 설명하는 기본 틀이다.</p>
-<figure class="dg" data-dg="hot-carrier" data-cap="드레인 끝에서 뜨거워진 전자가 충돌 이온화와 산화막 주입으로 소자를 열화시키는 과정"></figure>
+<p>NMOS를 포화 영역에서 쓰면 채널의 전위는 소스에서 드레인으로 갈수록 가파르게 올라가고, 드레인 가장자리에서 가로 방향 전계가 가장 세진다. 소스에서 출발한 전자는 채널을 달리며 이 전계에 가속되어 드레인 끝에 이를 즈음 가장 뜨거워진다. 전자가 충분한 에너지를 얻고, 방향이 계면 쪽으로 틀어지고, 그 사이에 한 번도 산란되지 않아야 산화막 쪽으로 넘어갈 수 있다. 이 조건을 모두 만족하는 전자가 드물다는 생각에서 나온 것이 "운 좋은 전자"라는 뜻의 <strong>럭키 일렉트론</strong>(lucky electron) 모형이다. Hu 등이 정리한 이 모형은 지금도 핫 캐리어를 설명하는 기본 틀이다.</p>
+<figure class="lv-fig" data-lv="hci-field"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">경로</span>뜨거워진 캐리어가 하는 일</div>
 
 <p class="th-gist">뜨거운 전자는 전자와 정공을 새로 만들거나, 산화막에 들어가 갇히거나, 계면의 결합을 끊는다.</p>
 
-<p>뜨거운 전자는 세 가지로 쓰인다. 첫째, 격자와 세게 부딪혀 전자-정공 쌍을 새로 만든다(<strong>충돌 이온화</strong>). 이때 생긴 정공이 기판으로 빠져나가는 전류가 <strong>기판 전류</strong>이고, 이 값이 클수록 핫 캐리어가 많이 만들어지고 있다는 뜻이다. 둘째, 실리콘과 산화막 사이의 에너지 장벽을 넘어 산화막으로 들어가 갇힌다. 셋째, 계면의 결합을 끊어 결함을 만든다.</p>
-<p>어디서 어떻게 뜨거워지는가에 따라 흔히 네 가지로 나눈다. 채널을 달리는 전자가 직접 주입되는 채널 핫 일렉트론, 충돌 이온화로 불어난 캐리어가 주입되는 드레인 애벌란시 핫 캐리어, 충돌 이온화로 생긴 정공이 기판에서 다시 전자를 끌어내는 2차 생성 핫 캐리어, 기판 쪽에서 들어오는 기판 핫 캐리어이다. 실제로 소자에서 이들은 섞여 나타나지만 가장 문제가 되는 것은 대개 앞의 둘이다.</p>
+<p>뜨거운 전자는 세 가지 일을 일으킨다. 첫째, 격자와 세게 부딪혀 전자-정공 쌍을 새로 만든다(<strong>충돌 이온화</strong>). 이때 생긴 정공이 기판으로 빠져나가는 전류가 <strong>기판 전류</strong>이고, 이 값이 클수록 핫 캐리어가 많이 만들어지고 있다는 뜻이다. 둘째, 실리콘과 산화막 사이의 에너지 장벽을 넘어 산화막으로 들어가 갇힌다. 셋째, 계면의 결합을 끊어 결함을 만든다.</p>
+<p>어디서 어떻게 뜨거워지는가에 따라 흔히 네 가지로 나눈다. 채널을 달리는 전자가 직접 주입되는 채널 핫 일렉트론, 충돌 이온화로 불어난 캐리어가 주입되는 드레인 애벌란시 핫 캐리어, 충돌 이온화의 연쇄에서 생긴 캐리어가 다시 주입되는 2차 생성 핫 캐리어, 기판 쪽에서 들어오는 기판 핫 캐리어이다. 실제 소자에서 이들은 섞여 나타나지만 가장 문제가 되는 것은 대개 앞의 둘이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">열화</span>수소 결합의 파괴</div>
 
 <p class="th-gist">계면의 수소 결합이 끊겨 결함이 쌓이면 문턱 전압이 오르고 전류가 줄어든다. 한 번 생긴 손상은 잘 회복되지 않는다.</p>
 
-<p>핫 캐리어로 인한 열화는 주로 <strong>계면 결함</strong>이 늘어나는 형태로 나타난다. 실리콘 표면 원자에는 산화막과 만나는 자리에 결합 손이 하나씩 남기 쉽고, 제조 마지막의 수소 열처리가 여기에 수소를 붙여 막아 둔다. 뜨거운 전자가 이 실리콘-수소 결합에 부딪히면 수소가 떨어져 나가고, 결합 손이 다시 열려 전자를 붙잡는 결함이 된다. 한 번의 충돌이 아니라 여러 번의 충돌이 이어져 끊는 경우도 많다고 알려져 있다. 산화막 안에 전하가 갇히는 현상이 보태지기도 한다.</p>
+<p>핫 캐리어로 인한 열화는 주로 <strong>계면 결함</strong>이 늘어나는 형태로 나타난다. 실리콘 표면 원자에는 산화막과 만나는 자리에 짝 없는 결합이 남기 쉽고, 제조 마지막의 수소 열처리가 여기에 수소를 붙여 막아 둔다. 뜨거운 전자가 이 실리콘-수소 결합에 에너지를 주면 수소가 떨어져 나가고, 결합이 다시 열려 전자를 붙잡는 결함이 된다. 한 번의 충돌이 아니라 여러 번의 충돌이 이어져 끊는 경우도 많다고 알려져 있다. 산화막 안에 전하가 갇히는 현상이 보태지기도 한다.</p>
 <figure class="dg" data-dg="hci-bond" data-cap="수소 결합이 끊겨 생기는 계면 결함과 그 영향"></figure>
 
-<p>결함이 쌓이면 전자가 계면에 붙잡혀 문턱 전압이 올라가고, 이동도가 떨어져 전류와 상호 컨덕턴스(gm)가 줄어든다. 결함은 드레인 끝 근처에 몰려 있다. BTI처럼 스트레스를 멈추면 상당 부분 되돌아오는 열화와 달리, 핫 캐리어 열화는 회복이 적은 편이다. 한 번 끊어진 결합은 대체로 그대로 남는다.</p>
-<aside class="th-note"><b>&#x27;핫&#x27;의 의미</b>핫 캐리어는 "채널이 뜨거워지는 것"이 아니다. 온도가 높은 상태를 말하는 것이 아니라, 열평형에서 벗어나 에너지가 큰 일부 캐리어를 가리킨다. 실제로 핫 캐리어 열화는 낮은 온도에서 더 심한 경우가 많다.</aside>
-
+<p>결함이 쌓이면 전자가 계면에 붙잡혀 NMOS의 문턱 전압이 올라가고, 이동도가 떨어져 전류와 상호 컨덕턴스(gm)가 줄어든다. 결함은 드레인 끝 근처에 몰려 있다. BTI처럼 스트레스를 멈추면 상당 부분 되돌아오는 열화와 달리, 핫 캐리어 열화는 회복이 적은 편이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">변수</span>바이어스·길이·온도</div>
 
-<p class="th-gist">드레인 전압이 높고 채널이 짧을수록 심하다. 긴 채널에서는 낮은 온도에서 오히려 나빠진다.</p>
+<p class="th-gist">드레인 전압이 높고 채널이 짧을수록 심하다. 게이트 전압에는 가장 해로운 중간값이 있다.</p>
 
-<p>가장 중요한 변수는 <strong>바이어스 조건</strong>이다. 드레인 전압이 크면 전계가 세져서 핫 캐리어가 늘어난다. 게이트 전압에는 최악의 값이 있다. 기판 전류가 가장 큰 곳이 대체로 게이트 전압이 드레인 전압의 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="기판 전류가 최대가 되는 게이트 전압을 VDS의 1/3~1/2로 적은 논문과 0.4~0.5배로 적은 학위논문이 있다. 소자와 길이에 따라 달라진다.">약 1/3~1/2</button>인 지점이다. 게이트 전압이 낮으면 흐르는 전자가 적고, 높으면 포화 전압이 올라 드레인 끝의 전계가 약해지기 때문이다. 그래서 신뢰성 시험은 이 정점 부근에서 스트레스를 건다.</p>
-<figure class="dg" data-dg="hci-bias" data-cap="기판 전류의 정점, LDD의 전계 완화, 온도 의존성"></figure>
+<p>가장 중요한 변수는 <strong>바이어스 조건</strong>이다. 드레인 전압이 크면 전계가 세져서 핫 캐리어가 늘어난다. 게이트 전압에는 최악의 값이 있다. 긴 채널 NMOS에서는 기판 전류가 게이트 전압이 드레인 전압의 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="기판 전류가 최대가 되는 게이트 전압을 VDS의 1/3~1/2로 적은 논문과 0.4~0.5배로 적은 학위논문이 있다. 소자와 길이에 따라 달라진다.">약 1/3~1/2</button>인 지점에서 가장 크다. 게이트 전압이 낮으면 흐르는 전자가 적고, 높으면 포화 전압이 올라 드레인 끝의 전계가 약해지기 때문이다. 그래서 신뢰성 시험은 이 정점 부근에서 스트레스를 건다.</p>
+<figure class="lv-fig" data-lv="hci-isub"></figure>
 
-<p><strong>채널 길이</strong>는 짧을수록 불리하다. 같은 전압이 걸리는 거리가 줄어 전계가 커지기 때문이다. 전계가 클수록 열화가 심해진다는 원리는 같고, 다만 최악의 바이어스 조건은 소자 길이에 따라 달라진다.</p>
-<p><strong>온도</strong>는 다른 열화와 반대 방향으로 작용한다. 낮은 온도에서는 격자 진동이 줄어 전자가 부딪히지 않고 달리는 거리(평균 자유 행로)가 길어져서, 같은 전계에서 더 뜨거워진다. 그래서 저온에서 핫 캐리어 열화가 훨씬 나쁘다고 보고한 연구가 있다. 다만 채널이 짧은 소자에서는 이 경향이 복잡해져서, 온도에 따라 단순하게 판정하지 못한다고 알려져 있다.</p>
-<p><strong>NMOS와 PMOS</strong>의 차이도 있다. 전통적으로는 NMOS가 주된 걱정거리였다. 전자가 정공보다 가벼워서 같은 전계에서 더 큰 에너지를 얻기 때문이다. PMOS의 핫 정공은 산화막으로 들어가는 양이 적다고 정리한 자료가 많다. 다만 최신 소자에서는 PMOS에서도 무시하기 어렵다는 보고가 있다.</p>
+<p><strong>채널 길이</strong>는 짧을수록 불리하다. 같은 전압이 걸리는 거리가 줄어 전계가 커지기 때문이다. 다만 최악의 바이어스 조건은 소자 길이에 따라 달라지며, 아주 짧은 소자에서는 게이트 전압과 드레인 전압이 같을 때가 더 나쁘기도 하다.</p>
+<p><strong>온도</strong>는 다른 열화와 반대 방향으로 작용한다. 낮은 온도에서는 격자 진동이 줄어 전자가 부딪히지 않고 달리는 거리(평균 자유 행로)가 길어져서, 같은 전계에서 더 뜨거워진다. 그래서 저온에서 핫 캐리어 열화가 훨씬 나쁘다고 보고한 연구가 있다. 다만 채널이 짧고 전압이 낮은 소자에서는 이 경향이 뒤집히기도 해서, 온도에 따라 단순하게 판정하지 못한다.</p>
+<p><strong>NMOS와 PMOS</strong>의 차이도 있다. 전통적으로는 NMOS가 주된 걱정거리였다. 같은 조건에서 전자가 정공보다 에너지를 얻기 쉽고, 산화막으로 넘어가는 장벽도 전자 쪽이 낮기 때문이다. 다만 최신 소자에서는 PMOS에서도 무시하기 어렵다는 보고가 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">측정</span>기판 전류와 가속 수명</div>
 
 <p class="th-gist">높은 전압으로 열화를 빠르게 일으켜 재고, 실제 사용 전압에서의 수명을 예측한다.</p>
 
-<p>소자를 직접 오래 쓰며 수명을 재는 것은 현실적이지 않으므로 <strong>가속 시험</strong>을 한다. 정해진 고전압을 걸어 열화를 빠르게 일으키고, 문턱 전압이나 선형 영역 전류가 정해진 비율만큼 변하는 시간을 잰 뒤 실제 사용 전압으로 외삽한다. 이때 기판 전류가 핫 캐리어의 양을 알려 주는 지표 역할을 한다. 수명이 기판 전류와 드레인 전류의 비율에 반비례해 줄어드는 관계를 쓰는 방법이 널리 알려져 있다.</p>
+<p>소자를 직접 오래 쓰며 수명을 재는 것은 현실적이지 않으므로 <strong>가속 시험</strong>을 한다. 정해진 고전압을 걸어 열화를 빠르게 일으키고, 문턱 전압이나 선형 영역 전류가 정해진 비율만큼 변하는 시간을 잰 뒤 실제 사용 전압으로 외삽한다. 이때 기판 전류가 핫 캐리어의 양을 알려 주는 지표 역할을 한다. 수명이 기판 전류와 드레인 전류 비율의 거듭제곱에 반비례해 줄어드는 관계를 쓰는 방법이 널리 알려져 있고, 수명의 로그를 $1/V_{DS}$에 대해 그리면 거의 직선이 되는 성질도 외삽에 쓴다.</p>
 <details class="th-toggle"><summary>수명 모형으로 보기</summary><div class="th-tg-body">$\tau \propto \left(\dfrac{I_{sub}}{I_{DS}}\right)^{-m}$ · 수명 τ가 기판 전류와 드레인 전류의 비의 거듭제곱에 반비례한다는 형태로, 지수 m은 소자마다 스트레스를 걸어 구한다. PMOS는 기판 전류 대신 게이트 전류를 지표로 쓴다.</div></details>
 
-<p>열화가 얼마나 진행됐는지는 문턱 전압의 이동량, 선형 영역 드레인 전류의 감소율, 상호 컨덕턴스 감소율로 읽는다. 수명 기준은 회사마다 다르며, 상호 컨덕턴스가 20% 줄어드는 시간을 기준으로 한 실험도 있다.</p>
+<figure class="lv-fig" data-lv="hci-life"></figure>
+
+<p>열화가 얼마나 진행됐는지는 문턱 전압의 이동량, 선형 영역 드레인 전류의 감소율, 상호 컨덕턴스 감소율로 읽는다. 수명 기준은 회사와 제품마다 다르며, 상호 컨덕턴스가 20% 줄어드는 시간을 기준으로 한 실험도 있다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">대책</span>전계를 낮추는 설계</div>
 
 <p class="th-gist">전원 전압을 낮추거나, 드레인 옆을 옅게 도핑해(LDD) 전계를 약하게 만든다.</p>
 
-<p>핫 캐리어를 막는 가장 직접적인 길은 전계를 낮추는 것이다. 가장 쉬운 방법은 전원 전압을 낮추는 것이고, 그래서 소자가 작아지며 전원 전압이 내려오는 것이 핫 캐리어 완화에 가장 크게 기여했다.</p>
+<p>핫 캐리어를 막는 가장 직접적인 길은 전계를 낮추는 것이다. 가장 효과가 큰 방법은 전원 전압을 낮추는 것이고, 그래서 소자가 작아지며 전원 전압이 내려온 것이 핫 캐리어 완화에 크게 기여했다.</p>
 <p>구조로는 <strong>LDD</strong>(Lightly Doped Drain)가 대표적이다. 드레인 옆에 옅게 도핑한 연장 영역을 두면 전압이 더 넓은 거리에 나뉘어 전계의 정점이 낮아지고, 산화막으로 들어가는 전자가 크게 준다. 대신 직렬 저항이 늘어서 구동 전류가 조금 줄어드는 대가를 치른다.</p>
-<p>계면 쪽 대책으로는 수소 대신 <strong>중수소</strong>로 열처리하는 방법이 있다. 중수소는 수소보다 무거워서 실리콘-중수소 결합이 끊기기 어렵다. 중수소로 열처리한 소자의 수명이 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="후지쯔의 보고에서는 중수소 열처리 시료의 수명이 열처리하지 않은 시료의 약 5~17배였고, 특허 문서의 실험에서는 상호 컨덕턴스 20% 저하 기준으로 수소 열처리의 약 10배였다.">수 배에서 10여 배</button>로 늘었다고 한다. 구조 면에서 FinFET 같은 구조 변경은 전압을 낮추는 것과 함께 쓰이지만, 구조만 바꾼다고 핫 캐리어가 사라지는 것은 아니다. 핀이 얇아질수록 핫 캐리어 열화가 다시 신뢰성 걱정으로 부각된다는 서술이 특허 문서에 나올 정도이다.</p>
+<p>계면 쪽 대책으로는 수소 대신 <strong>중수소</strong>로 열처리하는 방법이 있다. 실리콘-중수소 결합은 수소 결합보다 끊기기 어렵다. 중수소로 열처리한 소자의 수명이 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="후지쯔의 보고에서는 중수소 열처리 시료의 수명이 열처리하지 않은 시료의 약 5~17배였고, 특허 문서의 실험에서는 상호 컨덕턴스 20% 저하 기준으로 수소 열처리의 약 10배였다.">수 배에서 10여 배</button>로 늘었다고 한다. FinFET 같은 구조 변경만으로 핫 캐리어가 사라지지는 않는다. 핀이 얇아질수록 열이 빠지기 어렵고 전계가 몰려 다시 신뢰성 과제로 다뤄진다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">구분</span>다른 열화와의 비교</div>
+
+<p class="th-gist">핫 캐리어 열화는 드레인 전압과 전류가 함께 있을 때 쌓인다. BTI, TDDB, 전자 이동과 조건이 다르다.</p>
+
+<p>칩의 수명을 볼 때는 몇 가지 열화를 함께 따진다. <strong>BTI</strong>는 게이트에 전압이 오래 걸릴 때 드레인 전류가 없어도 문턱 전압이 이동하는 현상이며, 전압을 풀면 일부 회복된다. <strong>TDDB</strong>는 산화막에 결함이 쌓이다가 어느 순간 절연이 깨지는 파괴이다. <strong>전자 이동</strong>(EM)은 배선의 금속 원자가 전류에 밀려 끊기거나 쌓이는 현상이다. 이와 달리 핫 캐리어 열화는 드레인 전압이 높고 전류가 흐르는 순간, 곧 회로가 스위칭하는 동안 주로 쌓인다. 그래서 자주 바뀌는 신호를 다루는 소자일수록 불리하다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">이용</span>핫 전자로 쓰는 메모리</div>
+
+<p class="th-gist">NOR 플래시는 핫 전자를 일부러 만들어 부유 게이트에 넣는다.</p>
+
+<p>해로운 현상과 같은 원리를 데이터를 쓰는 데 이용하기도 한다. NOR 플래시 메모리와 예전의 EPROM은 드레인에 높은 전압을 걸어 채널에서 핫 전자를 만들고, 컨트롤 게이트의 높은 전압으로 끌어 절연막 너머 부유 게이트에 가둔다(<strong>채널 핫 전자 주입</strong>). 빠르게 쓸 수 있지만 주입되는 전자가 전체 전류의 아주 일부여서 전류를 많이 쓴다. 많은 셀을 한꺼번에 써야 하는 NAND 플래시는 전류가 적게 드는 터널링 방식을 쓴다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">실무</span>설계 규칙과 수명 보증</div>
 
 <p class="th-gist">소자마다 허용 전압을 정해, 정해진 기간 동안 열화가 한계를 넘지 않게 설계한다.</p>
 
-<p>제품에서는 소자마다 허용 전압을 정해 두고, 그 전압에서 일정 연수 동안 핫 캐리어 열화가 한계를 넘지 않도록 설계 규칙을 만든다. 높은 전압을 쓰는 입출력 소자는 얇은 코어 소자보다 열화에 불리해서 따로 평가한다. 나노미터급 소자에서는 발열(self-heating)이 열화에 미치는 영향도 연구되는데, n형에서는 열화를 조금 억제하고 p형에서는 가속한다는 KU Leuven·imec 연구진의 모델링 결과가 있다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-11d46005/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">MOS 커패시터 (축적·공핍·반전)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-de1dee15/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">서브스레숄드 전류와 스윙</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-d16eb481/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">문턱 전압</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-10579be8/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">누설 전류</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li></ul></nav></div>
+<p>제품에서는 소자마다 허용 전압을 정해 두고, 그 전압에서 보증 기간 동안 핫 캐리어 열화가 한계를 넘지 않도록 설계 규칙을 만든다. 높은 전압을 쓰는 입출력 소자는 얇은 코어 소자보다 열화에 불리해서 따로 평가한다. 나노미터급 소자에서는 발열(self-heating)이 열화에 미치는 영향도 연구되는데, n형에서는 열화를 조금 억제하고 p형에서는 가속한다는 KU Leuven·imec 연구진의 모델링 결과가 있다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-11d46005/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">MOS 커패시터 (축적·공핍·반전)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-de1dee15/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">서브스레숄드 전류와 스윙</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-d16eb481/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">문턱 전압</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-10579be8/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">누설 전류</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
