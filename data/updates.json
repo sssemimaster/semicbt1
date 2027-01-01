@@ -2,6 +2,7 @@
   {
     "date": "2027-01-01",
     "ko": [
+      "산화 공정 이론 보강: 건식·습식 산화, Deal-Grove, 게이트 산화막, 소자 격리, 어닐링에 직접 움직여 보는 그림 18개와 새 내용 추가",
       "웨이퍼 제조 이론 보강: 실리콘 잉곳·초크랄스키·CMP·웨이퍼 세정·에피택시에 직접 움직여 보는 그림 17개와 새 내용 추가",
       "메모리 소자 이론 보강: DRAM·리프레시·SRAM·NAND·3D NAND에 직접 움직여 보는 그림 16개와 새 내용 추가",
       "반도체 소자 이론 보강: 서브스레숄드 전류·누설 전류·단채널 효과·채널 길이 변조·핫 캐리어에 직접 움직여 보는 그림 15개와 새 내용 추가",
@@ -19,6 +20,7 @@
       "사이트 가이드 간소화: 첫 장면의 웨이퍼·버튼과 배치도 장 삭제"
     ],
     "en": [
+      "Oxidation theory expanded: dry and wet oxidation, Deal-Grove, gate oxide, device isolation and annealing now have 18 interactive figures and new content",
       "Wafer fabrication theory expanded: silicon ingot, Czochralski, CMP, wafer cleaning and epitaxy now have 17 interactive figures and new content",
       "Memory device theory expanded: 16 interactive figures and new sections for DRAM, refresh, SRAM, NAND and 3D NAND",
       "Device theory expanded: subthreshold current, leakage, short-channel effects, channel length modulation and hot carriers get 15 interactive figures and new sections",
