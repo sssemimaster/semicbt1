@@ -584,6 +584,13 @@
     const ico = (n, c) => `<svg class="ic ln${c ? ' ' + c : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
     const PAY = { view: 'store', policy: null, rf: null, passes: [{ id: 'pass30', days: 30, amount: 4900 }, { id: 'pass90', days: 90, amount: 11900 }], orders: null, busy: false, busyPack: '', faqOpen: false, err: '', note: '', sdkP: null, cfgP: null, key: undefined, resuming: false };   // 금액은 화면 안내용일 뿐, 실제 금액은 서버가 정한다
     const PAY_PENDING = 'semiPayPending', PAY_BACK = 'semiPayBack';
+    // 구글 플레이 앱(TWA) 안에서는 결제를 보여 주지 않는다(플레이 결제 정책). 웹에서 산 이용권은 로그인하면 그대로 열린다.
+    // 앱은 시작 주소에 ?app=android 를 붙여 연다. 저장은 sessionStorage 만 쓴다(localStorage 는 크롬 브라우저와 함께 써서 웹까지 앱으로 보인다)
+    const IN_PLAY_APP = (() => {
+      let on = new URLSearchParams(location.search).get('app') === 'android' || document.referrer.startsWith('android-app://com.semicarve.app');
+      try { if (on) sessionStorage.setItem('semiPlayApp', '1'); else on = sessionStorage.getItem('semiPlayApp') === '1'; } catch (e) {}
+      return on;
+    })();
     // 영어 화면에서는 달러 환산액을 같이 보여 준다(실제 결제는 원화, 카드사가 환산). 환율은 표시용 고정값
     const USD_KRW = 1500;
     const usd = (n) => '$' + (Number(n) / USD_KRW).toFixed(2);
@@ -592,7 +599,7 @@
     // 내 이용권 상태 한 줄 (사용 중이 아니면 빈 문자열)
     // unlimited: 운영자 계정(서버가 정한다). 만료일 대신 '무기한'
     const passLine = (cls) => PRM.pass.active && (PRM.pass.until || PRM.pass.unlimited) ? `<p class="${cls}">${ico('unlock')} <b>이용권 사용 중</b> <span>${PRM.pass.unlimited ? '무기한' : payDate(PRM.pass.until) + '까지'}</span></p>` : '';
-    const priceLine = () => `<p class="pm-price">${PAY.passes.map((p) => `<span><i>${p.days}일 이용권</i> <b>${won(p.amount)}</b></span>`).join('')}<small>자동 결제 없음</small></p>`;
+    const priceLine = () => IN_PLAY_APP ? '' : `<p class="pm-price">${PAY.passes.map((p) => `<span><i>${p.days}일 이용권</i> <b>${won(p.amount)}</b></span>`).join('')}<small>자동 결제 없음</small></p>`;
     // 이용권으로 열리는 항목. 개수와 이름은 화면이 가진 목록에서 센다(심화 이론은 premium 글, 체험은 LABS·JX_PAID). full 이면 이름까지 펼쳐 볼 수 있다
     function passScope(full) {
       let adv = [], labs = [], jxs = [];
@@ -660,6 +667,15 @@
       const pend = (() => { try { return !!sessionStorage.getItem(PAY_PENDING); } catch (e) { return false; } })();
       const pendMsg = pend ? '<p class="pay-msg ok"><b>결제를 마무리하는 중이에요.</b> 오래 걸리면 <button type="button" class="underline" onclick="payResume()">다시 확인</button>을 눌러 주세요.</p>' : '';
       const msgs = `${PAY.err ? `<p class="pay-msg err">${escH(PAY.err)}</p>` : ''}${PAY.note ? `<p class="pay-msg ok">${escH(PAY.note)}</p>` : ''}`;
+      // 앱 안: 가격·구매 버튼·결제 안내 없이 이용권 상태만. 다른 결제 경로를 알리는 문구도 넣지 않는다
+      if (IN_PLAY_APP) {
+        o.innerHTML = `<div class="pmg-card pay-card"><button type="button" class="pmg-x" aria-label="닫기" onclick="payClose()">✕</button>
+          <span class="pmg-tick"><i></i>PASS</span><h3>이용권</h3>
+          ${passLine('pay-pass-on') || `<p class="pay-desc">앱에서는 이용권을 구매할 수 없어요. 이용권이 있는 계정으로 로그인하면 바로 열려요.</p>`}
+          ${passScope(true)}
+          ${acct.user ? '' : '<button type="button" class="pay-open" onclick="payClose(); openAcct()">로그인</button>'}</div>`;
+        return;
+      }
       const FAQ = `<details class="pay-faq"${PAY.faqOpen ? ' open' : ''} ontoggle="PAY.faqOpen = this.open"><summary>환불 문의</summary><div class="pay-faq-b">
           <ul class="pmg-pts pay-pts"><li>결제 후 7일 이내에 한 번도 열어 보지 않았으면 <b>전액</b> 환불받을 수 있어요</li><li>그 밖에는 <b>남은 날만큼</b> 환불받을 수 있어요</li><li>환불은 30일에 2번까지 바로 처리돼요. 신청할 때 환불 이유를 적어 주세요</li><li>카드 취소가 반영되기까지는 카드사에 따라 며칠 걸릴 수 있어요</li><li>한도를 넘었거나 화면에서 안 될 때는 semicarve313@naver.com 으로 문의해 주세요</li></ul>
           ${rfList}</div></details>`;
@@ -711,7 +727,7 @@
         ${acct.user ? `<button type="button" class="earn-link" onclick="payView('history')">${ico('info')} 결제 내역 · 환불 문의</button>` : ''}</div>`;
     }
     async function payStart(packId) {
-      if (PAY.busy) return; const P = PAY.passes.find((x) => x.id === packId); if (!P) return;
+      if (IN_PLAY_APP || PAY.busy) return; const P = PAY.passes.find((x) => x.id === packId); if (!P) return;
       const key = await payClientKey(); if (!key) { PAY.err = '결제 기능을 준비 중이에요.'; payRender(); return; }
       PAY.busy = true; PAY.busyPack = packId; PAY.err = ''; PAY.note = ''; payRender();
       try {
@@ -3526,7 +3542,7 @@
         paid: () => (acct.user && PRM.loaded && PRM.unlocked.has('track') ? 'on' : (acct.user && !PRM.loaded) || (!acct.user && hintGet()) ? 'wait' : 'off'),
         premium: () => apiJson('/content/track').then((r) => { if (r.status !== 200 || !r.body.body) throw new Error('track ' + r.status); return JSON.parse(r.body.body); }),
         buy: () => payOpen(), login: () => openAcct(), signed: () => !!acct.user,
-        lockIcon: () => ico('lock'), prices: () => PAY.passes.map((p) => ({ days: p.days, amount: won(p.amount) })),
+        lockIcon: () => ico('lock'), prices: () => (IN_PLAY_APP ? [] : PAY.passes).map((p) => ({ days: p.days, amount: won(p.amount) })),
         open: rmOpenSheet, close: rmCloseSheet, openTheory, openLab: labOpen, openJx: jxOpen, practice: rmPractice
       };
     }
@@ -4253,7 +4269,7 @@
         + row(L('이론', 'Theory'), n('theoryFree', 'gd-v'), n('theory', 'gd-v')) + row(L('문제 · 단어장 · 직무 지도', 'Quiz · glossary · career map'), all, all) + row(L('면접', 'Interview'), n('ivFree', 'gd-v'), n('iv', 'gd-v'))
         + row(L('수식 암기', 'Formulas'), n('formulaFree', 'gd-v'), n('formula', 'gd-v')) + row(L('직무 체험', 'Job practice'), n('jxFree', 'gd-v'), n('jx', 'gd-v')) + row(L('장비 체험', 'Equipment lab'), n('labFree', 'gd-v'), n('lab', 'gd-v'))
         + row(L('분해 도감', 'Teardown atlas (Korean)'), L('1종', '1 object'), L(`${PARTS_PAID.length + 1}종`, `${PARTS_PAID.length + 1} objects`)) + row(L('로드맵 해설', 'Roadmap notes'), L('일부', 'Some'), all) + row(L('로그인', 'Sign-in'), L('불필요', 'Not needed'), L('구글 로그인', 'Google'))
-        + `</tbody></table></div><aside class="gd-ps gd-rv"><h3>${L('이용권 하나로 전부', 'One pass opens everything')}</h3><p>${L('기간 안에는 횟수 제한 없이 모두 이용', 'Unlimited use during the period')}</p><ul>${PAY.passes.map((p) => `<li><span>${L(`${p.days}일`, `${p.days} days`)}</span><b>${won(p.amount)}</b></li>`).join('')}</ul><button type="button" class="gd-btn" onclick="gdDo('pass')">${L('이용권 보기', 'View passes')}</button><small>${L('자동 결제 없음', 'No auto-renewal')}</small></aside></div>
+        + `</tbody></table></div><aside class="gd-ps gd-rv"><h3>${L('이용권 하나로 전부', 'One pass opens everything')}</h3><p>${L('기간 안에는 횟수 제한 없이 모두 이용', 'Unlimited use during the period')}</p><ul>${(IN_PLAY_APP ? [] : PAY.passes).map((p) => `<li><span>${L(`${p.days}일`, `${p.days} days`)}</span><b>${won(p.amount)}</b></li>`).join('')}</ul><button type="button" class="gd-btn" onclick="gdDo('pass')">${L('이용권 보기', 'View passes')}</button><small>${IN_PLAY_APP ? '' : L('자동 결제 없음', 'No auto-renewal')}</small></aside></div>
 <p class="gd-note gd-rv">${L('무료로 먼저 볼 수 있는 것: 플라즈마 식각 장비 글과 체험, 분해 도감의 식각 챔버, 알람 대응 콘솔, 파형 디버거, 수식 일부, 전공별 먼저 볼 개념', 'Free to try first: the plasma etch guide and lab, the etch chamber teardown, the alarm console, the waveform debugger, some formulas and each major’s first concepts')}</p>`;
 
       const end = `<section class="gd-ch gd-end" id="gd-c6"><div class="gd-rv"><p class="gd-k">${L('준비 완료', 'All set')}</p><h2>${L('이제 새겨 볼까요?', 'Ready to engrave?')}</h2><p class="gd-p">${L('이론 한 편과 문제 세 개면 오늘의 회로 한 칸', 'One article and three quiz items make today’s circuit')}</p><div class="gd-cta"><button type="button" class="gd-btn" onclick="gdDo('home')">${L('오늘의 학습 시작하기', 'Start today’s study')}</button><button type="button" class="gd-btn ghost" onclick="gdDo('course')">${L('학습 코스 보기', 'View study course')}</button><button type="button" class="gd-btn ghost" onclick="gdDo('experience')">${L('직무 체험하기', 'Try a job')}</button></div><p class="gd-note">${L('메뉴 ‘더보기’의 사이트 가이드에서 언제든 다시 보기', 'Find this guide any time under More in the menu')}</p></div></section>`;
