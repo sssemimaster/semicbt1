@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>채널 길이 변조 정리 — 트랜지스터 소자 | 반도체 새김</title>
-  <meta name="description" content="MOSFET이 포화 영역에 들어서면 드레인 전압을 더 올려도 전류가 변하지 않는다고 배운다. 실제 소자에서는 이 전류가 드레인 전압에 따라 조금씩 계속 늘어난다."><link rel="canonical" href="https://semicarve.com/theory/th-b3ef7bb0/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="채널 길이 변조 정리 — 트랜지스터 소자 | 반도체 새김"><meta property="og:description" content="MOSFET이 포화 영역에 들어서면 드레인 전압을 더 올려도 전류가 변하지 않는다고 배운다. 실제 소자에서는 이 전류가 드레인 전압에 따라 조금씩 계속 늘어난다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-b3ef7bb0/">
+  <meta name="description" content="이상적인 MOSFET의 식에서는 포화 영역에 들어선 뒤 드레인 전압을 더 올려도 전류가 변하지 않는다. 실제 소자에서는 이 전류가 드레인 전압에 따라 조금씩 계속 늘어난다."><link rel="canonical" href="https://semicarve.com/theory/th-b3ef7bb0/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="채널 길이 변조 정리 — 트랜지스터 소자 | 반도체 새김"><meta property="og:description" content="이상적인 MOSFET의 식에서는 포화 영역에 들어선 뒤 드레인 전압을 더 올려도 전류가 변하지 않는다. 실제 소자에서는 이 전류가 드레인 전압에 따라 조금씩 계속 늘어난다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-b3ef7bb0/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "채널 길이 변조", "description": "MOSFET이 포화 영역에 들어서면 드레인 전압을 더 올려도 전류가 변하지 않는다고 배운다. 실제 소자에서는 이 전류가 드레인 전압에 따라 조금씩 계속 늘어난다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-b3ef7bb0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "채널 길이 변조"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "채널 길이 변조", "description": "이상적인 MOSFET의 식에서는 포화 영역에 들어선 뒤 드레인 전압을 더 올려도 전류가 변하지 않는다. 실제 소자에서는 이 전류가 드레인 전압에 따라 조금씩 계속 늘어난다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-b3ef7bb0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "채널 길이 변조"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,34 +2648,49 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">채널 길이 변조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#채널길이변조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>채널 길이 변조</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">채널 길이 변조</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#채널길이변조</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>채널 길이 변조</div>
 
 <p class="th-gist">포화 영역에서도 드레인 전압을 올리면 전류가 조금씩 늘어나는 현상이다.</p>
 
-<p>MOSFET이 포화 영역에 들어서면 드레인 전압을 더 올려도 전류가 변하지 않는다고 배운다. 실제 소자에서는 이 전류가 드레인 전압에 따라 조금씩 계속 늘어난다. 이 현상을 <strong>채널 길이 변조</strong>(Channel Length Modulation, CLM)라고 부르고, 그 크기를 나타내는 계수를 λ(람다)라고 한다. 이 때문에 트랜지스터는 완벽한 전류원이 되지 못하고, 아날로그 회로의 이득과 정확도를 제한하는 요인이 된다.</p>
+<p>이상적인 MOSFET의 식에서는 포화 영역에 들어선 뒤 드레인 전압을 더 올려도 전류가 변하지 않는다. 실제 소자에서는 이 전류가 드레인 전압에 따라 조금씩 계속 늘어난다. 이 현상을 <strong>채널 길이 변조</strong>(Channel Length Modulation, CLM)라고 부르고, 그 크기를 나타내는 계수를 λ(람다)라고 한다. 이 때문에 트랜지스터는 완벽한 전류원이 되지 못하고, 아날로그 회로의 이득과 정확도가 제한된다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">원인</span>채널이 끊기는 자리의 이동</div>
 
 <p class="th-gist">드레인 전압이 오르면 핀치오프 지점이 소스 쪽으로 밀려 채널이 짧아진다. 짧아진 만큼 전류가 늘어난다.</p>
 
-<p>채널은 소스에서 드레인으로 갈수록 전위가 올라가서, 드레인 쪽으로 갈수록 게이트와 채널 사이의 전압 차이가 줄어든다. 드레인 전압이 충분히 커지면 드레인 끝에서는 이 차이가 문턱 전압 아래로 떨어져 반전층이 사라진다. 이 지점을 <strong>핀치오프</strong> 점이라고 한다.</p>
-<p>포화 영역에서 드레인 전압이 더 올라가면 핀치오프 점은 소스 쪽으로 조금씩 밀려난다. 올라간 전압의 대부분은 핀치오프 점과 드레인 사이의 좁은 공핍 구간이 떠맡는다. 그러면 반전층이 이어진 구간, 곧 전류를 실제로 정하는 <strong>유효 채널 길이</strong>가 그만큼 짧아진다. 전류는 길이에 반비례하므로 길이가 줄어든 만큼 전류가 늘어난다.</p>
-<figure class="dg" data-dg="channel-length-mod" data-cap="드레인 전압이 커질 때 핀치오프점이 이동하며 유효 채널 길이가 줄어드는 모습"></figure>
+<p>채널은 소스에서 드레인으로 갈수록 전위가 올라가서, 드레인 쪽으로 갈수록 게이트와 채널 사이의 전압 차이가 줄어든다. 드레인 전압이 충분히 커지면 드레인 끝에서는 이 차이가 문턱 전압 아래로 떨어져 반전층이 사라진다. 이 지점을 <strong>핀치오프</strong> 점이라고 한다. 길게 늘어선 채널 전하의 두께가 드레인 쪽에서 먼저 0이 되는 것이다.</p>
+<p>포화 영역에서 드레인 전압이 더 올라가면 핀치오프 점은 소스 쪽으로 조금씩 밀려난다. 올라간 전압은 핀치오프 점과 드레인 사이의 좁은 공핍 구간이 떠맡는다. 그러면 반전층이 이어진 구간, 곧 전류를 실제로 정하는 <strong>유효 채널 길이</strong>가 그만큼 짧아진다. 핀치오프 점의 전압은 거의 그대로인데 그 전압이 걸리는 길이가 줄었으므로 전류가 늘어난다.</p>
+<figure class="lv-fig" data-lv="clm-pinch"></figure>
 
+<aside class="th-note"><b>끊겨도 흐르는 전류</b>핀치오프 점부터 드레인까지에 반전층이 없다고 전류가 끊기지는 않는다. 채널 끝에 도착한 전자는 공핍 구간의 강한 전계에 휩쓸려 드레인으로 건너간다. PN 접합의 공핍층을 소수 캐리어가 건너가는 것과 같은 모습이다.</aside>
+
+<div class="custom-badge-heading"><span class="custom-badge">폭</span>줄어드는 길이의 크기</div>
+
+<p class="th-gist">늘어나는 공핍 구간은 수십 nm이며, 채널이 짧을수록 전체에서 차지하는 몫이 크다.</p>
+
+<p>핀치오프 점과 드레인 사이의 폭 $\Delta L$은 드레인 전압이 포화 전압을 넘은 만큼 커진다. 널리 쓰는 근사는 PN 접합의 공핍층 식을 빌린 것이다.</p>
+<details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$\Delta L=\sqrt{\dfrac{2\varepsilon_{Si}}{qN_a}}\left(\sqrt{\phi_{fp}+V_{DS}}-\sqrt{\phi_{fp}+V_{DS,sat}}\right)$ · $I_D'=I_D\,\dfrac{L}{L-\Delta L}$ · $N_a$ 채널 도핑, $\phi_{fp}$ 기판의 페르미 전위</div></details>
+
+<p>위 그림의 조건(도핑 4×10¹⁷ cm⁻³, 포화 전압 0.8 V)에서 채널 400 nm에 드레인 전압 1.5 V를 걸면 ΔL은 약 16 nm이고, 전류는 포화가 시작될 때보다 약 4% 크다. 채널 200 nm에 2.5 V를 걸면 ΔL이 약 34 nm로 커지고 채널은 짧아져서 전류가 약 21% 늘어난다. 도핑이 진할수록 공핍층이 덜 늘어나 ΔL이 작아진다. 이 식은 드레인 끝의 전계가 이차원으로 퍼지는 것을 빼고 만든 근사여서, 아주 짧은 채널에서는 실측과 어긋난다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">결과</span>포화 영역의 기울기와 출력 저항</div>
 
 <p class="th-gist">포화 곡선이 수평이 아니라 완만하게 기운다. 기울기가 클수록 출력 저항이 작아진다.</p>
 
-<p>전류가 드레인 전압에 비례해 조금씩 늘면 전류-전압 곡선의 포화 영역이 수평이 아니라 완만한 기울기를 가진다. 이 기울기가 <strong>출력 전도도</strong>이고, 그 역수가 <strong>출력 저항</strong>이다. 출력 저항이 클수록 트랜지스터가 이상적인 전류원에 가깝다.</p>
-<figure class="dg" data-dg="clm-output" data-cap="이상적·실제 출력 곡선과 채널 길이에 따른 기울기"></figure>
+<p>전류가 드레인 전압에 따라 조금씩 늘면 전류-전압 곡선의 포화 영역이 수평이 아니라 완만한 기울기를 가진다. 이 기울기가 <strong>출력 전도도</strong>이고, 그 역수가 <strong>출력 저항</strong>이다. 출력 저항이 클수록 트랜지스터가 이상적인 전류원에 가깝다.</p>
+<p>기울기의 크기는 전류에 거의 비례한다. 게이트 전압을 올려 전류를 늘린 곡선일수록 같은 비율의 변화가 더 큰 전류 변화를 만들기 때문이다. 그래서 같은 소자라도 큰 전류로 쓸수록 출력 저항이 작아진다. 포화 구간의 직선들을 왼쪽으로 늘이면 전압축의 거의 한 점에 모이는데, 이 점의 크기가 $1/\lambda$이다.</p>
+<figure class="lv-fig" data-lv="clm-out"></figure>
 
-<p>기울기의 크기는 전류에 거의 비례한다. 게이트 전압을 올려 전류를 늘린 곡선일수록 같은 비율의 변화가 더 큰 전류 변화를 만들기 때문이다. 그래서 같은 소자라도 큰 전류로 쓸수록 출력 저항이 작아진다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$I_D \approx I_{D,sat}\,(1+\lambda V_{DS})$ · 포화 전류에 드레인 전압에 비례하는 항을 곱한 근사이다. 출력 저항은 $r_o = \dfrac{1}{\lambda I_D}$이고, 곡선을 왼쪽으로 연장했을 때 전압축과 만나는 점의 크기 $V_A = 1/\lambda$를 얼리 전압처럼 부르기도 한다.</div></details>
 
 <div class="custom-badge-heading"><span class="custom-badge">길이</span>채널 길이의 영향</div>
 
 <p class="th-gist">채널이 짧을수록 같은 변화가 차지하는 비율이 커져 더 심해진다.</p>
 
-<p>핀치오프 점과 드레인 사이의 공핍 구간은 채널 길이와 상관없이 비슷한 폭으로 늘어난다. 채널이 길면 그만큼의 변화가 전체 길이에서 차지하는 비율이 작지만, 채널이 짧으면 같은 변화가 전체의 큰 몫이 된다. 그래서 λ는 대략 채널 길이에 반비례한다. 회로 설계자가 높은 이득이 필요한 곳에 일부러 긴 채널을 쓰는 이유가 여기에 있다. 최소 길이로 만들면 면적은 줄지만 출력 저항이 작아져 이득이 떨어진다.</p>
+<p>공핍 구간의 늘어난 폭은 채널 길이와 거의 상관없이 드레인 전압과 도핑이 정한다. 채널이 길면 그만큼의 변화가 전체 길이에서 차지하는 비율이 작지만, 채널이 짧으면 같은 변화가 전체의 큰 몫이 된다. 그래서 λ는 대략 채널 길이에 반비례한다. 회로 설계자가 높은 이득이 필요한 곳에 일부러 긴 채널을 쓰는 이유가 여기에 있다. 최소 길이로 만들면 면적은 줄지만 출력 저항이 작아져 이득이 떨어진다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">측정</span>λ를 읽는 법</div>
+
+<p class="th-gist">포화 구간의 두 점을 이어 기울기를 구한다. 그 역수가 출력 저항이다.</p>
+
+<p>출력 곡선의 포화 구간에서 드레인 전압이 다른 두 점의 전류를 읽으면 출력 저항은 전압 차를 전류 차로 나눈 값이다. λ는 그 기울기를 전류로 나누어 얻는다. 위 그림의 예에서 채널 400 nm는 λ가 0.06 V⁻¹, 출력 저항이 26 kΩ이고, 200 nm는 λ가 0.12 V⁻¹, 출력 저항이 6.5 kΩ이다. 드레인 전압 1 V가 바뀔 때 전류가 각각 약 6%, 12% 변하는 셈이다. 측정한 값에는 DIBL 같은 다른 원인도 함께 섞여 있어서, 같은 소자라도 바이어스와 채널 길이에 따라 λ가 달라진다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">구분</span>비슷해 보이는 현상들</div>
 
 <p class="th-gist">DIBL은 드레인 전압이 소스 쪽 장벽을 낮추는 현상이다. 전류가 느는 결과는 비슷하지만 원인이 다르다.</p>
@@ -2683,11 +2698,18 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p><strong>얼리 효과</strong>는 BJT에서 컬렉터 전압이 올라 베이스 폭이 줄어드는 현상으로, 원리가 닮아서 출력 저항을 같은 식으로 다룬다. <strong>DIBL</strong>은 드레인 전압이 소스 쪽 장벽을 낮추는 현상이며, 채널 길이 변조와는 원인이 다르다. 다만 둘 다 드레인 전압이 올라 전류가 늘어나게 하기 때문에 짧은 채널에서는 합쳐서 출력 전도도에 기여한다. 강반전에서는 속도 포화와 채널 길이 변조가, 약반전(문턱 전압 아래)에서는 DIBL이 출력 전도도를 주로 정한다고 정리한 연구도 있다. 시뮬레이터의 소자 모형에서도 이 둘은 별개의 항으로 다룬다.</p>
 <aside class="th-note"><b>단채널 효과와의 구분</b>채널 길이 변조와 단채널 효과를 같은 말로 쓰기 쉽다. 채널 길이 변조는 포화 영역에서 드레인 전압에 따라 전류가 조금씩 느는 현상이고, 단채널 효과는 문턱 전압과 꺼짐 누설을 흔드는 문제이다. 둘 다 짧은 채널에서 두드러지지만 증상이 다르다.</aside>
 
+<div class="custom-badge-heading"><span class="custom-badge">전류 거울</span>복사 오차와 캐스코드</div>
+
+<p class="th-gist">입력과 출력의 드레인 전압이 다르면 전류가 똑같이 복사되지 않는다. 트랜지스터를 위아래로 쌓으면 오차가 크게 준다.</p>
+
+<p><strong>전류 거울</strong>은 한 트랜지스터에 흐르는 기준 전류를, 게이트 전압을 함께 쓰는 다른 트랜지스터에 그대로 옮기는 회로이다. 두 트랜지스터의 게이트-소스 전압이 같아도 드레인 전압이 다르면 채널 길이 변조 때문에 전류가 어긋난다. 채널을 길게 하면 오차가 줄고, 트랜지스터를 위아래로 쌓은 <strong>캐스코드</strong> 구조를 쓰면 아래 트랜지스터의 드레인 전압이 거의 고정되어 오차가 훨씬 작아진다. 대신 두 트랜지스터가 모두 포화에 있으려면 필요한 최소 출력 전압이 높아진다.</p>
+<figure class="lv-fig" data-lv="clm-mirror"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">실무</span>아날로그 설계에서의 의미</div>
 
 <p class="th-gist">증폭기의 이득을 깎고 전류 복사를 부정확하게 만든다. 채널을 길게 하거나 트랜지스터를 쌓아 보완한다.</p>
 
-<p>증폭기의 최대 전압 이득은 대략 상호 컨덕턴스에 출력 저항을 곱한 값이고, 그래서 출력 저항이 작으면 이득이 곧바로 깎인다. 전류 거울은 입력 쪽과 출력 쪽 전압이 다르면 채널 길이 변조 때문에 전류가 정확히 복사되지 않는다. 이를 줄이려고 트랜지스터를 위아래로 쌓은 캐스코드 구조를 쓰거나 채널을 길게 잡는다. 디지털 회로에서는 큰 문제가 아니지만, 소자를 줄일수록 출력 저항이 나빠지는 점은 아날로그 설계에서 계속 부담으로 남는다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-15816e5b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">핫 캐리어 효과</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-11d46005/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">MOS 커패시터 (축적·공핍·반전)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-de1dee15/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">서브스레숄드 전류와 스윙</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-d16eb481/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">문턱 전압</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li></ul></nav></div>
+<p>트랜지스터 하나가 낼 수 있는 최대 전압 이득은 상호 컨덕턴스에 출력 저항을 곱한 값이고, 이를 <strong>고유 이득</strong>이라고 한다. 출력 저항이 작으면 이득이 곧바로 깎인다. 디지털 회로에서는 큰 문제가 아니지만, 소자를 줄일수록 고유 이득이 낮아지는 것은 아날로그 설계의 계속되는 부담이다. 설계자는 긴 채널, 캐스코드, 여러 단의 증폭으로 이를 보완한다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-15816e5b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">핫 캐리어 효과</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-11d46005/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">MOS 커패시터 (축적·공핍·반전)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-de1dee15/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">서브스레숄드 전류와 스윙</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li><li><a href="../th-d16eb481/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">문턱 전압</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 트랜지스터 소자</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

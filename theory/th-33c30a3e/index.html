@@ -2648,35 +2648,54 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">단채널 효과 (SCE)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#단채널효과(SCE)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>단채널 효과</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 트랜지스터 소자 <span class="opacity-50">·</span> 약 8분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">단채널 효과 (SCE)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#단채널효과(SCE)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>단채널 효과</div>
 
 <p class="th-gist">채널이 짧아져 소스와 드레인이 채널에 영향을 주면서, 게이트의 제어력이 약해지는 현상을 묶어 부르는 말이다.</p>
 
-<p>채널이 충분히 길면 채널의 상태는 게이트 전압이 거의 혼자 정한다. 게이트가 만드는 전계가 채널 면에 수직이고, 소스와 드레인 주변의 영향은 채널 길이에 비해 너무 작아서 무시할 수 있기 때문이다. 채널 길이 $L$이 줄어 소스와 드레인의 공핍 영역이 채널 길이와 비슷해지면 사정이 달라진다. 채널 아래 전하의 일부를 소스와 드레인이 대신 만들고, 드레인 전압이 만드는 전계가 소스 쪽까지 파고든다. 게이트의 제어력이 약해져서 생기는 이런 이상 현상을 묶어 <strong>단채널 효과</strong>(Short-Channel Effects, SCE)라고 한다.</p>
+<p>채널이 충분히 길면 채널의 상태는 게이트 전압이 거의 혼자 정한다. 게이트가 만드는 전계가 채널 면에 수직이고, 소스와 드레인 주변의 영향은 채널 길이에 비해 너무 작아서 무시할 수 있기 때문이다. 채널 길이 $L$이 줄어 소스와 드레인의 공핍 영역이 채널 길이와 비슷해지면 사정이 달라진다. 채널 아래 전하의 일부를 소스와 드레인이 대신 만들고, 드레인 전압이 만드는 전계가 소스 쪽까지 파고든다. 게이트의 제어력이 약해져서 생기는 이런 현상을 묶어 <strong>단채널 효과</strong>(Short-Channel Effects, SCE)라고 한다.</p>
 <p>채널을 줄이면 같은 면적에 트랜지스터를 더 많이 넣을 수 있고 동작도 빨라진다. 그 대가로 소자가 의도대로 꺼지지 않아 대기 전류가 늘고, 문턱 전압이 채널 길이에 따라 달라지며, 설계 여유가 줄어든다. FinFET과 GAA 같은 구조 변화도 이 문제를 풀기 위해 나왔다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">원인</span>이차원으로 휘어지는 전계</div>
+<div class="custom-badge-heading"><span class="custom-badge">전하 공유</span>소스·드레인이 대신 만드는 전하</div>
+
+<p class="th-gist">채널 아래 공핍 전하의 일부를 소스·드레인 접합이 이미 만들어 두므로, 게이트가 만들 몫이 줄고 문턱 전압이 내려간다.</p>
+
+<p>채널이 켜지려면 게이트가 먼저 채널 아래에 공핍층을 만들어야 하고, 그 안의 이온 전하를 받치는 전압이 문턱 전압의 한 몫이다. 그런데 소스와 드레인 접합도 둘레에 공핍층을 만든다. 채널 양 끝의 이온 전하는 접합이 이미 책임지고 있어서 게이트가 받칠 필요가 없다. 게이트 몫을 사다리꼴로 나타내면, 채널이 길 때는 양 끝의 삼각형이 전체에 비해 작지만 채널이 짧을수록 그 비중이 커진다.</p>
+<figure class="lv-fig" data-lv="sce-share"></figure>
+
+<p>이 <strong>전하 공유</strong> 모형은 1974년 Yau가 제시한 것으로, 문턱 전압이 채널 길이에 따라 내려가는 까닭을 그림 한 장으로 설명한다. 접합이 얕을수록, 공핍층이 얇을수록(채널 도핑이 진할수록) 접합이 가져가는 몫이 작다. 다만 드레인 전압이 만드는 전계까지는 담지 못한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">장벽</span>드레인이 낮추는 에너지 장벽</div>
 
 <p class="th-gist">드레인의 전계가 채널까지 파고들어 소스 쪽 장벽을 낮춘다. 그래서 게이트가 끄고 있어도 전류가 샌다.</p>
 
-<p>긴 채널에서는 전계선이 게이트에서 기판으로 수직으로 뻗고, 채널 길이 방향의 변화는 따질 필요가 없다. 짧은 채널에서는 소스·드레인 접합에서 나온 전계선이 채널 아래로 파고들어, 전계를 위아래 한 방향이 아니라 이차원으로 풀어야 한다. 그 영향은 두 갈래로 나타난다.</p>
-<p>하나는 <strong>전하 공유</strong>이다. 채널 아래 공핍층의 전하 가운데 일부는 소스와 드레인 접합이 이미 만들어 놓은 것이어서, 게이트가 만들어야 할 전하가 줄어든다. 그만큼 낮은 게이트 전압에서도 채널이 반전되어 문턱 전압이 내려간다. 다른 하나는 드레인 전압의 직접적인 영향이다. 드레인 전압이 높아지면 드레인의 전계가 소스 쪽의 에너지 장벽을 낮추고, 같은 게이트 전압에서 전류가 늘어난다.</p>
-<p>이 영향이 얼마나 먼 곳까지 미치는지를 하나의 길이로 정리한 것이 <strong>척도 길이</strong>이다. 1992년 Yan 등이 구조를 설계하는 기준으로 정리한 길이이다. 채널 길이가 척도 길이보다 충분히 길면 단채널 효과가 지수적으로 줄어든다. 척도 길이는 게이트 산화막 두께와 공핍층 깊이 같은 수직 방향 구조가 정한다. 따라서 채널을 짧게 만들면서도 단채널 효과를 막으려면 채널 길이를 늘리는 대신 척도 길이를 줄여야 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">현상</span>채널 길이에 따라 나타나는 변화</div>
+<p>긴 채널에서는 전계선이 게이트에서 기판으로 수직으로 뻗고, 채널 길이 방향의 변화는 따질 필요가 없다. 짧은 채널에서는 소스·드레인 접합에서 나온 전계선이 채널 아래로 파고들어, 전위를 위아래 한 방향이 아니라 이차원으로 풀어야 한다. 드레인 전압이 높아지면 드레인의 전위가 소스 쪽의 에너지 장벽까지 끌어내리고, 같은 게이트 전압에서 전류가 늘어난다.</p>
+<figure class="lv-fig" data-lv="fet-short"></figure>
 
-<p class="th-gist">문턱 전압이 낮아지고, 드레인 전압에 흔들리고(DIBL), 덜 날카롭게 꺼진다. 심하면 펀치스루가 일어난다.</p>
+<p>이 영향이 얼마나 먼 곳까지 미치는지를 하나의 길이로 정리한 것이 <strong>척도 길이</strong>이다. 1992년 Yan 등이 구조를 설계하는 기준으로 정리했다. 드레인의 영향은 거리가 척도 길이만큼 늘 때마다 일정한 비율로 줄어들므로, 채널 길이가 척도 길이보다 충분히 길면 단채널 효과가 거의 나타나지 않는다. 척도 길이는 게이트 산화막 두께와 공핍층 깊이(또는 몸체 두께) 같은 수직 방향 구조가 정한다. 따라서 채널을 짧게 만들면서도 단채널 효과를 막으려면 척도 길이를 함께 줄여야 한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">척도 길이</span>구조에 따른 크기</div>
+
+<p class="th-gist">척도 길이는 산화막과 몸체가 얇을수록, 게이트가 감싸는 면이 많을수록 짧아진다.</p>
+
+<p>평면 트랜지스터의 척도 길이 $l$은 산화막 두께 $t_{ox}$와 공핍층 깊이 $X_{dep}$로 어림한다. 산화막 2 nm, 공핍층 35 nm이면 약 14.5 nm이다. 얇은 몸체를 쓰는 구조에서는 공핍층 깊이 자리에 몸체 두께 $t_{Si}$가 들어가고, 게이트가 채널을 잡는 면의 수 $n$이 분모에 붙는다.</p>
+<details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">평면 $l=\sqrt{\dfrac{\varepsilon_{Si}}{\varepsilon_{ox}}\,t_{ox}X_{dep}}$ · 얇은 몸체 $l=\sqrt{\dfrac{\varepsilon_{Si}}{n\,\varepsilon_{ox}}\,t_{Si}t_{ox}}$ · n은 한 면 게이트 1, 양면 2, 네 면을 감싸면 약 4</div></details>
+
+<p>몸체 6 nm, 등가 산화막 1 nm라면 척도 길이는 한 면 게이트에서 4.2 nm, 양면에서 3.0 nm, 네 면에서 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="√(3 × 6 × 1 ÷ n) nm. 3은 실리콘과 산화막의 유전율 비의 어림값이다 (계산).">2.1 nm</button>이다. 채널 길이가 척도 길이의 5~10배는 되어야 긴 채널에 가깝게 동작한다고 본다. 평면에서 FinFET으로, 다시 GAA로 게이트가 감싸는 면을 늘려 온 이유가 이 식에 담겨 있다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">롤오프</span>문턱 전압 감소와 DIBL</div>
+
+<p class="th-gist">채널이 짧아지면 문턱 전압이 지수적으로 내려가고, 드레인 전압이 높을수록 더 내려간다.</p>
 
 <p>가장 먼저 <strong>문턱 전압 롤오프</strong>가 보인다. 채널 길이를 줄여 가다 보면 어느 길이 아래에서 문턱 전압이 급격히 내려간다. 롤오프가 가파른 구간에서는 공정에서 생기는 게이트 선폭의 작은 편차가 그대로 문턱 전압의 편차가 된다.</p>
-<p><strong>DIBL</strong>(드레인 유기 장벽 낮춤)은 드레인 전압이 높을수록 문턱 전압이 낮아지는 현상이다. 로그 전류 곡선이 왼쪽으로 평행 이동하는 것으로 보이고, 게이트 전압이 0인 꺼짐 상태의 전류가 이만큼 커진다. 단위는 mV/V이며 작을수록 좋다. 인텔의 22 nm 트라이게이트는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="최소 게이트 길이 소자에서 약 50 mV/V를 보고했다. 전원 전압이 0.8 V라면 문턱 전압이 약 40 mV 낮아지고, 스윙이 70 mV/dec일 때 꺼짐 전류가 약 3.7배가 된다(계산).">약 50 mV/V</button>를 보고했다.</p>
+<p><strong>DIBL</strong>(드레인 유기 장벽 낮춤)은 드레인 전압이 높을수록 문턱 전압이 낮아지는 현상이다. 로그 전류 곡선이 왼쪽으로 평행 이동하는 것으로 보이고, 게이트 전압이 0인 꺼짐 상태의 전류가 그만큼 커진다. 단위는 mV/V이며 작을수록 좋다. 인텔의 22 nm 트라이게이트는 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="최소 게이트 길이 소자에서 약 50 mV/V를 보고했다. 전원 전압이 0.8 V라면 문턱 전압이 약 40 mV 낮아지고, 스윙이 70 mV/dec일 때 꺼짐 전류가 약 3.7배가 된다(계산).">약 50 mV/V</button>를 보고했다.</p>
 <details class="th-toggle"><summary>수식으로 보기</summary><div class="th-tg-body">$\mathrm{DIBL}=\dfrac{V_{th,lin}-V_{th,sat}}{V_{DS,sat}-V_{DS,lin}}$ · 낮은 드레인 전압(수십 mV)과 높은 드레인 전압(전원 전압 부근)에서 각각 잰 문턱 전압의 차이를 드레인 전압의 차이로 나눈 값</div></details>
 
-<p>게이트가 채널 전위를 단단히 잡지 못하면 <strong>스윙이 나빠진다</strong>. 곡선이 완만해져서, 문턱 전압이 같아도 게이트 전압 0에서의 전류가 훨씬 크다. 채널이 더 짧아져 소스와 드레인의 공핍 영역이 서로 맞닿으면 <strong>펀치스루</strong>가 일어난다. 게이트와 상관없는 누설 경로가 생겨 전류가 급증한다.</p>
-<figure class="dg" data-dg="sce-curves" data-cap="문턱 전압 롤오프, DIBL, 스윙 악화 곡선과 구조별 척도 길이"></figure>
-
-<p>전계가 강해져서 생기는 문제도 있다. 채널 방향 전계가 세지면 캐리어의 속도가 일정한 값에서 더 오르지 못하는 <strong>속도 포화</strong>가 일어나고, 실리콘에서 이 값은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="전자의 포화 속도는 약 1×10⁷ cm/s이다(물성 데이터베이스의 식으로 계산). 이동도가 1350 cm²/Vs이면 포화가 시작되는 전계는 대략 7 kV/cm이다(계산).">약 10⁷ cm/s</button>이다. 채널을 줄여도 전류가 길이에 반비례해서 늘지 않는 이유이다. 또 전계에서 큰 에너지를 얻은 핫 캐리어가 게이트 산화막으로 들어가 박히면 시간이 지나면서 문턱 전압이 이동한다.</p>
-<figure class="dg" data-dg="short-channel" data-cap="채널이 짧아질 때 공핍층이 파고드는 모습과 DIBL, 대책"></figure>
+<figure class="lv-fig" data-lv="sce-rolloff"></figure>
 
 <aside class="th-note"><b>채널 길이 변조와의 구분</b>채널 길이 변조와 단채널 효과를 같은 말로 쓰기 쉽다. 채널 길이 변조는 포화 영역에서 드레인 전압이 오를수록 전류가 조금씩 늘어나는 현상이고, 단채널 효과는 문턱 전압과 꺼짐 상태의 누설을 흔드는 문제이다. 둘 다 짧은 채널에서 두드러지지만 증상이 다르다.</aside>
 
+<div class="custom-badge-heading"><span class="custom-badge">그 밖의 현상</span>스윙 악화·펀치스루·속도 포화</div>
+
+<p class="th-gist">곡선이 완만해져 덜 날카롭게 꺼지고, 심하면 펀치스루가 일어난다. 강한 가로 전계는 속도 포화와 핫 캐리어를 만든다.</p>
+
+<p>게이트가 채널 전위를 단단히 잡지 못하면 <strong>스윙이 나빠진다</strong>. 곡선이 완만해져서, 문턱 전압이 같아도 게이트 전압 0에서의 전류가 훨씬 크다. 채널이 더 짧아져 소스와 드레인의 공핍 영역이 서로 맞닿으면 <strong>펀치스루</strong>가 일어난다. 게이트가 막지 못하는 깊은 곳에 누설 경로가 생겨 전류가 급증한다.</p>
+<p>전계가 강해져서 생기는 문제도 있다. 채널 방향 전계가 세지면 캐리어의 속도가 일정한 값에서 더 오르지 못하는 <strong>속도 포화</strong>가 일어나고, 실리콘에서 이 값은 <button type="button" class="th-term th-val" data-t="정확한 값" data-def="전자의 포화 속도는 약 1×10⁷ cm/s이다(물성 데이터베이스의 식으로 계산). 이동도가 1350 cm²/Vs이면 포화가 시작되는 전계는 대략 7 kV/cm이다(계산).">약 10⁷ cm/s</button>이다. 채널을 줄여도 전류가 길이에 반비례해서 늘지 않는 이유이다. 또 전계에서 큰 에너지를 얻은 핫 캐리어가 게이트 산화막으로 들어가 박히면 시간이 지나면서 문턱 전압이 이동한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">측정</span>채널 길이별 비교</div>
 
 <p class="th-gist">채널 길이만 다른 트랜지스터를 나란히 재서 문턱 전압, DIBL, 스윙이 어떻게 변하는지 비교한다.</p>
@@ -2687,8 +2706,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p class="th-gist">산화막을 전기적으로 얇게 하고, 도핑을 조절하고, 게이트가 채널을 여러 면에서 감싸게 한다. 구조를 바꾸는 방법이 가장 근본적이다.</p>
 
 <p>척도 길이를 줄이는 방법은 세 갈래이다. 첫째는 산화막이다. 산화막을 얇게 하면 게이트와 채널의 결합이 강해져 드레인의 영향이 상대적으로 줄어든다. 너무 얇아지면 터널링 누설이 커지므로 유전율이 높은 high-k로 같은 용량을 두꺼운 막으로 만든다.</p>
-<p>둘째는 도핑이다. 채널과 웰의 도핑을 높이면 공핍 영역이 좁아져 소스와 드레인의 침투가 줄어든다. 대신 이동도가 떨어지고 접합 누설과 문턱 전압의 변동이 커진다. 그래서 소스·드레인 끝 근처 채널에만 도핑을 높이는 <strong>할로 도핑</strong>이나 깊이에 따라 도핑을 달리하는 역행 웰, 얕은 접합을 쓴다. 할로 도핑은 롤오프를 줄이지만, 어떤 길이에서는 오히려 문턱 전압이 길이에 따라 올라가는 역방향 효과를 만들기도 한다.</p>
-<p>셋째는 구조이다. 이 방법이 가장 근본적이다. SOI나 FinFET, GAA는 얇은 몸체를 게이트가 여러 면에서 감싸 드레인 전계가 채널 안으로 파고들기 어렵게 한다. 척도 길이가 짧아져서 채널 도핑을 높이지 않고도 제어력을 확보하고, 도핑을 낮출 수 있어서 이동도와 스윙에도 유리하다.</p>
+<p>둘째는 도핑이다. 채널과 웰의 도핑을 높이면 공핍 영역이 좁아져 소스와 드레인의 침투가 줄어든다. 대신 이동도가 떨어지고 접합 누설과 문턱 전압의 변동이 커진다. 그래서 소스·드레인 끝 근처 채널에만 도핑을 높이는 <strong>할로 도핑</strong>이나 깊이에 따라 도핑을 달리하는 역행 웰, 얕은 접합을 쓴다. 할로 도핑은 롤오프를 줄이지만, 어떤 길이에서는 오히려 채널이 짧아질수록 문턱 전압이 올라가는 <strong>역단채널 효과</strong>를 만들기도 한다.</p>
+<p>셋째는 구조이다. 이 방법이 가장 근본적이다. SOI나 FinFET, GAA는 얇은 몸체를 게이트가 한 면 또는 여러 면에서 붙잡아 드레인 전계가 채널 안으로 파고들기 어렵게 한다. 척도 길이가 짧아져서 채널 도핑을 높이지 않고도 제어력을 확보하고, 도핑을 낮출 수 있어서 이동도와 스윙에도 유리하다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">실무</span>선폭 변동과 문턱 전압</div>
 
 <p class="th-gist">게이트 선폭이 조금만 달라져도 문턱 전압이 흔들린다. 그래서 선폭의 균일도를 엄격하게 관리한다.</p>

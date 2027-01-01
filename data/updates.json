@@ -2,6 +2,7 @@
   {
     "date": "2027-01-01",
     "ko": [
+      "반도체 소자 이론 보강: 서브스레숄드 전류·누설 전류·단채널 효과·채널 길이 변조·핫 캐리어에 직접 움직여 보는 그림 15개와 새 내용 추가",
       "반도체 물리 이론 보강: 에너지 밴드·페르미 준위·캐리어 농도·드리프트와 확산·유효 질량에 직접 움직여 보는 그림 16개와 새 내용 추가",
       "기초 이론 글 새 단장: PN 접합·MOS 커패시터·MOSFET·문턱 전압을 새로 쓰고 직접 움직여 보는 그림 14개 추가. 기초 이론 전체에서 시험·면접 직전 체크를 없애고 보충 설명은 글 옆 주석으로 정리",
       "공정 장비 체험 휴대폰 화면 개선: 운전 중에도 장비 크기 고정, 단면은 장비 그림 안 한 곳에서 보고 눌러서 확대, 레시피·결과는 아래에서 올라오는 창으로 정리. 장비 고르는 화면도 실제 장비 그림 카드로 개편",
@@ -16,6 +17,7 @@
       "사이트 가이드 간소화: 첫 장면의 웨이퍼·버튼과 배치도 장 삭제"
     ],
     "en": [
+      "Device theory expanded: subthreshold current, leakage, short-channel effects, channel length modulation and hot carriers get 15 interactive figures and new sections",
       "Semiconductor physics articles expanded: energy bands, Fermi level, carrier concentration, drift and diffusion, and effective mass gain 16 interactive figures and new material",
       "Basic theory articles refreshed: PN junction, MOS capacitor, MOSFET and threshold voltage rewritten with 14 moving figures you can control. Exam and interview recaps removed from all basic articles, and extra explanations moved to side notes",
       "Equipment labs on phones: the tool keeps one size while it runs, the cross-section lives in one place inside the tool picture (tap to enlarge), and recipe and results open in a sheet from the bottom. The tool list is now picture cards of the real tools",
