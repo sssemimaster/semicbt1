@@ -17,17 +17,27 @@ const STUB = [
   { id: 'furn', n: '수직 확산로', cat: '장비', parts: 8, sub: 0, ids: ['furn'], one: '웨이퍼 100장 안팎을 세워 쌓아 한꺼번에 가열하는 장비' },
   { id: 'cmp', n: 'CMP 장비', cat: '장비', parts: 8, sub: 0, ids: ['cmp'], one: '슬러리와 패드로 웨이퍼 표면을 평평하게 가는 장비' },
   { id: 'sem', n: 'CD-SEM', cat: '장비', parts: 9, sub: 0, ids: ['sem'], one: '가는 전자빔으로 선폭을 재는 계측 장비' },
+  { id: 'grow', n: '잉곳 성장로', cat: '장비', parts: 11, sub: 0, ids: ['grow'], one: '녹인 실리콘에서 단결정 기둥을 끌어올리는 장비' },
+  { id: 'scrub', n: '스크러버', cat: '장비', parts: 10, sub: 0, ids: ['scrub'], one: '공정에서 나온 유해 가스를 태우고 물로 씻는 장비' },
   { id: 'turbo', n: '터보펌프', cat: '부품', parts: 8, sub: 0, ids: ['turbo'], one: '회전 날개로 기체 분자를 쳐 내 고진공을 만드는 펌프' },
   { id: 'mfc', n: 'MFC', cat: '부품', parts: 8, sub: 0, ids: ['mfc'], one: '가스의 질량 유량을 재고 밸브로 맞추는 부품' },
   { id: 'probe', n: '프로브 카드', cat: '부품', parts: 8, sub: 0, ids: ['probe'], one: '바늘 수천 개로 웨이퍼 위 칩과 검사 장비를 잇는 부품' },
+  { id: 'mask', n: '포토마스크·펠리클', cat: '부품', parts: 9, sub: 0, ids: ['mask'], one: '회로 무늬의 원판과 그 앞을 덮는 먼지막이' },
+  { id: 'dry', n: '드라이 펌프', cat: '부품', parts: 10, sub: 0, ids: ['dry'], one: '기름 없이 챔버의 공기와 공정 가스를 빼내는 펌프' },
+  { id: 'match', n: 'RF 매칭 박스', cat: '부품', parts: 10, sub: 0, ids: ['match'], one: '고주파 전력이 플라즈마로 잘 들어가게 맞춰 주는 장치' },
+  { id: 'mosfet', n: '평면 MOSFET', cat: '소자', parts: 9, sub: 0, ids: ['mosfet'], one: '게이트 전압으로 전류를 켜고 끄는 가장 기본 트랜지스터' },
   { id: 'finfet', n: 'FinFET', cat: '소자', parts: 8, sub: 0, ids: ['finfet'], one: '얇게 세운 실리콘 벽을 게이트가 세 면에서 감싸는 트랜지스터' },
   { id: 'gaa', n: 'GAA 나노시트 트랜지스터', cat: '소자', parts: 9, sub: 0, ids: ['gaa'], one: '게이트가 얇은 채널 판의 네 면을 모두 감싸는 트랜지스터' },
+  { id: 'inv', n: 'CMOS 인버터', cat: '소자', parts: 10, sub: 0, ids: ['inv'], one: 'NMOS와 PMOS를 짝지어 0과 1을 뒤집는 기본 회로' },
+  { id: 'beol', n: '구리 배선층', cat: '소자', parts: 10, sub: 0, ids: ['beol'], one: '수십억 트랜지스터를 잇는 여러 층의 금속 길' },
   { id: 'dram', n: 'DRAM 셀', cat: '소자', parts: 9, sub: 0, ids: ['dram'], one: '트랜지스터 하나와 축전기 하나로 1비트를 담는 메모리' },
   { id: 'nand', n: '3D NAND', cat: '소자', parts: 14, sub: 1, ids: ['nand', 'hole'], one: '워드라인을 수직으로 쌓고 구멍을 뚫어 셀을 만든 메모리' },
   { id: 'cis', n: '이미지 센서', cat: '소자', parts: 8, sub: 0, ids: ['cis'], one: '빛을 전자로 바꿔 화소마다 세는 반도체' },
   { id: 'sic', n: 'SiC 전력 MOSFET', cat: '소자', parts: 10, sub: 0, ids: ['sic'], one: '큰 전압과 전류를 적은 손실로 여닫는 스위치' },
+  { id: 'wb', n: '와이어 본딩 패키지', cat: '패키지', parts: 9, sub: 0, ids: ['wb'], one: '칩과 기판을 가는 금속선으로 잇는 가장 널리 쓰는 패키지' },
   { id: 'pkg', n: 'HBM 2.5D 패키지', cat: '패키지', parts: 13, sub: 1, ids: ['pkg', 'stack'], one: '로직 칩과 HBM을 인터포저 위에 나란히 놓은 패키지' },
-  { id: 'foup', n: 'FOUP', cat: '운반', parts: 9, sub: 0, ids: ['foup'], one: '300 mm 웨이퍼 25장을 담아 장비 사이로 나르는 밀폐 용기' }
+  { id: 'foup', n: 'FOUP', cat: '운반', parts: 9, sub: 0, ids: ['foup'], one: '300 mm 웨이퍼 25장을 담아 장비 사이로 나르는 밀폐 용기' },
+  { id: 'oht', n: 'OHT·로드 포트', cat: '운반', parts: 10, sub: 0, ids: ['oht'], one: '천장을 달리며 웨이퍼 용기를 장비에 내려 주는 운반 설비' }
 ];
 const OBJ = {}, MODEL = {}, FLOW = {}, F = {};
 // 그리기 도구: 재질, 모서리를 다듬은 도형, 겹쳐 쌓는 부드러운 그림자
