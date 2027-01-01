@@ -3757,7 +3757,7 @@
     function jxLoad() {
       if (window.JX) return Promise.resolve();
       if (jxLoading) return jxLoading;
-      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=2391083877'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
+      jxLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'jx.js?v=3925983377'; sc.onload = ok; sc.onerror = () => no(new Error('jx.js')); document.head.appendChild(sc); }).catch((e) => { jxLoading = null; throw e; });
       return jxLoading;
     }
     // 유료 체험 코드는 공개 파일이 아니라 서버(권한 확인 후)에서 받아 실행한다
@@ -3778,6 +3778,7 @@
     function enterJx(state) {
       const root = document.getElementById('jxRoot'), id = (state && state.jx) || learnState.jx, pid = JX_PAID[id];
       jxGuideSet(id);
+      if (window.JX) window.JX.stop();   // 앞 체험의 타이머가 새 화면을 건드리지 않게
       const fail = () => { root.innerHTML = '<div class="jx-load">' + escH(T('체험을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.')) + '</div>'; };
       if (pid && !(window.JX && window.JX.exp[id]) && !PRM.unlocked.has(pid)) {   // 열기 전: 잠금 화면 + 잠금 팝업
         if (window.JX) window.JX.stop();
