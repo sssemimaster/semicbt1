@@ -281,7 +281,7 @@
 .lf-y{min-height:3.4em;margin:0!important;padding:.55rem 1.15rem 1rem;font-size:.94rem;line-height:1.7;color:var(--lf-m)}.lf-y:first-letter{margin:0}`;
   const IC = { play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>', pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.600v14H7zM13.400 5H17v14h-3.600z"/></svg>' };
   const live = new Set(); let raf = 0, last = 0;
-  function loop(now) { raf = 0; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; live.forEach((v) => { if (v.on && v.seen) v.step(dt); }); kick(); }
+  function loop(now) { raf = 0; const dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0.016)); last = now; live.forEach((v) => { if (v.on && v.seen) v.step(dt); }); kick(); }
   function kick() { if (!raf && !document.hidden && [...live].some((v) => v.on && v.seen)) { raf = requestAnimationFrame(loop); } }
   document.addEventListener('visibilitychange', () => { last = performance.now(); kick(); });
   const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target._lf; if (!v) return; if (!e.target.isConnected) { live.delete(v); io.unobserve(e.target); return; } v.seen = e.isIntersecting; if (v.seen) { last = performance.now(); v.paint(0); } kick(); }), { rootMargin: '80px 0px' });
