@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="반도체 새김">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>리프레시 동작 정리 — 메모리 반도체 | 반도체 새김</title>
-  <meta name="description" content="메모리 반도체에서 리프레시 동작이란 저장된 데이터를 주기적으로 새로 고치는 과정을 말한다. 이는 주로 휘발성 메모리인 DRAM에서 필수적이다."><link rel="canonical" href="https://semicarve.com/theory/th-70ee80b0/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="리프레시 동작 정리 — 메모리 반도체 | 반도체 새김"><meta property="og:description" content="메모리 반도체에서 리프레시 동작이란 저장된 데이터를 주기적으로 새로 고치는 과정을 말한다. 이는 주로 휘발성 메모리인 DRAM에서 필수적이다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-70ee80b0/">
+  <meta name="description" content="DRAM 셀은 커패시터의 전하로 1과 0을 구분한다. 트랜지스터가 꺼져 있어도 전하는 접합과 채널, 유전막을 통해 조금씩 새기 때문에, 그대로 두면 채워진 상태와 빈 상태를 구별할 수 없게 된다."><link rel="canonical" href="https://semicarve.com/theory/th-70ee80b0/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="리프레시 동작 정리 — 메모리 반도체 | 반도체 새김"><meta property="og:description" content="DRAM 셀은 커패시터의 전하로 1과 0을 구분한다. 트랜지스터가 꺼져 있어도 전하는 접합과 채널, 유전막을 통해 조금씩 새기 때문에, 그대로 두면 채워진 상태와 빈 상태를 구별할 수 없게 된다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-70ee80b0/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -2016,7 +2016,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "리프레시 동작", "description": "메모리 반도체에서 리프레시 동작이란 저장된 데이터를 주기적으로 새로 고치는 과정을 말한다. 이는 주로 휘발성 메모리인 DRAM에서 필수적이다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-70ee80b0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "리프레시 동작"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "리프레시 동작", "description": "DRAM 셀은 커패시터의 전하로 1과 0을 구분한다. 트랜지스터가 꺼져 있어도 전하는 접합과 채널, 유전막을 통해 조금씩 새기 때문에, 그대로 두면 채워진 상태와 빈 상태를 구별할 수 없게 된다.", "inLanguage": "ko", "articleSection": "반도체 소자", "dateModified": "2027-01-01", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-70ee80b0/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "리프레시 동작"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2648,68 +2648,111 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">리프레시 동작</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#리프레시동작</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>리프레시 동작의 개념</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 소자 <span class="opacity-50">/</span> 메모리 반도체 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">리프레시 동작</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#리프레시동작</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>리프레시 동작</div>
 
-<p class="th-gist">DRAM에 저장된 값이 사라지기 전에 주기적으로 읽어서 다시 쓰는 동작이다.</p>
+<p class="th-gist">DRAM에 저장된 값이 사라지기 전에 모든 행을 주기적으로 읽어 다시 쓰는 동작이다.</p>
 
-<p>메모리 반도체에서 <strong>리프레시 동작</strong>이란 저장된 데이터를 주기적으로 새로 고치는 과정을 말한다. 이는 주로 휘발성 메모리인 DRAM에서 필수적이다. DRAM은 각 셀이 <button type="button" class="th-term" data-def="전하를 모아 두는 부품이다. DRAM에서는 여기에 전하가 있는지 없는지로 0과 1을 저장한다.">커패시터</button>로 구성되어 있으며, 시간이 지나면서 이 커패시터에 저장된 전하가 자연적으로 누출된다. 리프레시 동작은 이러한 전하의 손실을 막기 위해 정기적으로 데이터를 읽고 다시 쓰는 과정이다.</p>
-<figure class="dg" data-dg="dram-refresh" data-cap="전하가 새는 모습, 주기적으로 다시 쓰는 방식, 리프레시의 비용"></figure>
+<p>DRAM 셀은 커패시터의 전하로 1과 0을 구분한다. 트랜지스터가 꺼져 있어도 전하는 접합과 채널, 유전막을 통해 조금씩 새기 때문에, 그대로 두면 채워진 상태와 빈 상태를 구별할 수 없게 된다. <strong>리프레시</strong>는 그렇게 되기 전에 값을 읽어 원래의 전압으로 다시 써 넣는 동작이다.</p>
+<p>방법은 읽기와 같다. 워드라인을 열면 그 행의 셀이 비트라인과 전하를 나누고, 센스 앰프가 작은 차이를 끝까지 키우며, 그 전압이 다시 셀을 채운다. 열 주소를 골라 밖으로 내보내는 일만 없다. 따라서 리프레시 한 번은 한 행(실제로는 여러 행) 전체를 새로 채우고, 모든 행을 빠짐없이 돌아야 한 바퀴가 끝난다.</p>
+<aside class="th-note"><b>복원과 리프레시의 구분</b>읽기 뒤의 복원은 읽은 행에만 일어난다. 리프레시는 프로그램이 한 번도 읽지 않는 행까지 포함해 모든 행을 정해진 시간 안에 돌아가며 다시 쓴다.</aside>
 
-<div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>리프레시 동작이 필요한 이유</div>
+<div class="custom-badge-heading"><span class="custom-badge">원리</span>유지 시간과 갱신 주기</div>
 
-<p class="th-gist">커패시터의 전하는 시간이 지나면 저절로 샌다. 다시 채우지 않으면 값을 읽을 수 없게 된다.</p>
+<p class="th-gist">셀이 값을 지키는 시간보다 갱신 주기가 짧아야 한다. 온도가 오르면 누설이 늘어 유지 시간이 줄어든다.</p>
 
-<p>DRAM의 데이터 저장 방식 때문에 리프레시 동작이 필요하다. DRAM 셀은 작은 커패시터와 <button type="button" class="th-term" data-def="전기 신호로 전류를 켜고 끄는 반도체 스위치이다.">트랜지스터</button>로 구성되어 있어, 시간이 지나면서 전하가 누출되어 데이터가 손실될 수 있다. 리프레시 동작을 통해 이러한 전하 손실을 막고 데이터를 유지한다. 이 과정이 없으면, 저장된 데이터가 점차 손상되어 결국에는 읽을 수 없게 된다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">핵심 개념</span>리프레시가 데이터 유지에 미치는 영향</div>
+<p>셀의 전압이 센스 앰프가 옳게 판정할 수 있는 선 아래로 내려가기까지의 시간이 <strong>유지 시간</strong>(리텐션 시간)이다. 갱신 주기가 이보다 짧으면 전압은 톱니 모양으로 내려갔다 올라오기를 되풀이하며 값이 유지된다. 주기가 더 길면 다음 리프레시가 1을 0으로 읽고, 그 틀린 값을 그대로 다시 써 넣는다. 한번 놓친 값은 리프레시로는 돌아오지 않는다.</p>
+<figure class="lv-fig" data-lv="ref-decay"></figure>
 
-<p class="th-gist">주기가 너무 길면 값이 사라지고, 알맞으면 DRAM도 데이터를 안정적으로 유지한다.</p>
+<p>누설 전류는 온도에 민감하다. 그림은 온도가 10 ℃ 오를 때마다 유지 시간이 절반이 된다고 가정한 것이다. 실제 비율은 누설의 종류와 셀마다 다르지만, 뜨거울수록 빨리 새는 방향은 같다. 그래서 DRAM은 온도 범위에 따라 갱신 주기를 다르게 정한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">규격</span>갱신 주기와 명령 간격</div>
 
-<p>리프레시 동작은 DRAM의 데이터 안정성에 직접적인 영향을 미친다. 주기적으로 데이터를 새로 고침으로써, DRAM 셀에 저장된 데이터의 무결성을 보장한다. 리프레시 주기가 적절하지 않으면 데이터 손실이 발생할 수 있으므로, 시스템 설계에서 리프레시 주기를 정확히 설정하는 것이 중요하다. 리프레시 동작 덕분에 DRAM은 휘발성 메모리임에도 불구하고 안정적으로 데이터를 저장하고 읽을 수 있다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">측정 방법</span>리프레시 주기 측정 방법</div>
+<p class="th-gist">DDR5는 85 ℃ 이하에서 32 ms 안에 모든 행을 갱신하며, 이를 8,192번의 명령으로 나눠 약 3.9 μs마다 한 번씩 보낸다.</p>
 
-<p class="th-gist">셀이 값을 얼마나 오래 유지하는지 재서 정한다. 온도가 높으면 누설이 늘어 주기를 줄여야 한다.</p>
-
-<p>리프레시 주기는 메모리 셀에 저장된 데이터가 유효하게 유지되는 시간을 의미한다. 이 주기를 측정하는 방법은 주로 <strong>데이터 보존 시간</strong>을 기준으로 한다. 데이터 보존 시간은 특정 온도와 전압 조건에서 메모리 셀이 데이터를 잃지 않고 유지할 수 있는 최대 시간을 측정하여 얻는다. 이때 온도와 전압의 변화는 데이터 보존 시간에 큰 영향을 미치므로, 다양한 환경에서 측정이 필요하다. 특히, 온도가 높아지면 리프레시 주기가 짧아지는데, 이는 열에 의한 <button type="button" class="th-term" data-def="꺼져 있어야 할 소자에서 의도하지 않게 새어 흐르는 전류이다.">누설 전류</button> 증가 때문이다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">변수 영향</span>리프레시 동작의 성능 지표</div>
-
-<p class="th-gist">자주 할수록 데이터는 안전하지만 전력을 더 쓴다.</p>
-
-<p>리프레시 동작의 성능을 평가할 때는 주로 <strong>전력 소모</strong>, <strong>데이터 보존 시간</strong>, <strong>리프레시 주기</strong> 등의 지표를 사용한다. 전력 소모는 리프레시 주기가 짧을수록 커지며, 이는 메모리 셀을 자주 리프레시해야 하기 때문이다. 데이터 보존 시간은 메모리의 안정성과 직결되며, 긴 보존 시간은 리프레시 주기를 늘릴 수 있어 전력 소모를 줄일 수 있다. 이들 지표는 서로 상호작용하며, 최적화 과정에서 균형을 맞추는 것이 중요하다.</p>
+<p>규격은 모든 행을 한 바퀴 도는 시간(tREFW)을 정하고, 이를 한꺼번에 처리하지 않고 여러 번의 리프레시 명령으로 나눈다. 명령 사이의 평균 간격이 <strong>tREFI</strong>, 명령 하나를 처리하는 데 걸리는 시간이 <strong>tRFC</strong>이다.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>변수</th>
-<th>영향 결과</th>
+<th>세대·조건</th>
+<th>한 바퀴(tREFW)</th>
+<th>평균 명령 간격(tREFI)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>전력 소모</td>
-<td>리프레시 주기 짧아질수록 증가</td>
+<td>DDR4, 85 ℃ 이하</td>
+<td>64 ms</td>
+<td>7.8 μs</td>
 </tr>
 <tr>
-<td>데이터 보존 시간</td>
-<td>길어질수록 리프레시 주기 증가</td>
+<td>DDR4, 85~95 ℃</td>
+<td>32 ms</td>
+<td>3.9 μs</td>
+</tr>
+<tr>
+<td>DDR5, 85 ℃ 이하</td>
+<td>32 ms</td>
+<td>3.9 μs</td>
+</tr>
+<tr>
+<td>DDR5, 85~95 ℃</td>
+<td>16 ms</td>
+<td>1.95 μs</td>
 </tr>
 </tbody>
 </table></div>
-<aside class="th-note"><b>고온의 리프레시</b>온도가 높으면 누설이 커져 리프레시를 더 자주 해야 하므로, 고온에서는 주기를 짧게 하는 규격이 있다. 리프레시 중에는 해당 영역에 접근할 수 없어 성능이 떨어지고, 용량이 커질수록 이 부담도 커진다.</aside>
+<p>명령 하나는 여러 행을 한꺼번에 갱신한다. 칩 용량이 커지면 행의 수가 늘어 한 명령이 맡는 행이 많아지고, 그만큼 tRFC가 길어진다. 16 Gb DDR5의 전체 뱅크 갱신은 약 295 ns가 걸린다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">방식</span>자동 리프레시와 셀프 리프레시</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">측정 방법</span>리프레시 실패율 정의</div>
+<p class="th-gist">동작 중에는 컨트롤러가 명령을 보내고, 쉬는 동안에는 DRAM이 스스로 갱신한다.</p>
 
-<p class="th-gist">리프레시를 해도 값이 사라지는 비율이다. 주기 설정과 온도, 전압의 변화가 원인이다.</p>
+<p>평소에는 메모리 컨트롤러가 주기에 맞춰 리프레시 명령을 보낸다(<strong>자동 리프레시</strong>). 어느 행을 갱신할지는 DRAM 내부의 카운터가 정하므로 컨트롤러는 행 주소를 주지 않는다. 컴퓨터가 절전 상태에 들어가면 컨트롤러가 멈추어도 값을 지킬 수 있도록 DRAM이 자체 타이머로 갱신한다(<strong>셀프 리프레시</strong>).</p>
+<p>명령이 미치는 범위에도 차이가 있다. <strong>전체 뱅크 갱신</strong>은 모든 뱅크를 비워야 하므로 그동안 칩 전체에 접근할 수 없다. DDR5의 <strong>동일 뱅크 갱신</strong>은 뱅크 그룹마다 같은 번호의 뱅크만 갱신하고 나머지 뱅크는 계속 일하게 한다. 저전력 DRAM(LPDDR)의 뱅크별 갱신도 같은 생각에서 나왔다. 명령 횟수는 늘지만 멈추는 범위가 좁아진다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">계산</span>명령 하나가 맡는 행</div>
 
-<p>리프레시 실패율은 리프레시 동작 중 데이터가 손실되는 확률을 의미한다. 이는 주로 <strong>리프레시 주기의 설정 오류</strong>나 <strong>환경 변화</strong>로 인해 발생한다. 리프레시 실패율은 메모리의 신뢰성과 직결되며, 이를 최소화하기 위해서는 정확한 주기 설정과 환경 변화에 대한 대응이 필요하다. 환경 변화에는 온도, 전압, 그리고 전자기적 간섭 등이 포함된다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>리프레시 동작의 현업 문제</div>
+<p class="th-gist">행의 수를 명령 횟수로 나누면 명령 하나가 갱신해야 하는 행의 수가 나온다.</p>
 
-<p class="th-gist">리프레시하는 동안 전력을 쓰고, 그 시간에는 읽고 쓰지 못해 성능이 떨어진다.</p>
+<p>16 Gb DDR5(×8 구성)를 예로 들면 뱅크가 32개이고 뱅크마다 65,536개의 행이 있다. 한 바퀴를 8,192번의 명령으로 나누므로 명령 하나는 뱅크마다 8행, 칩 전체로는 256행을 갱신해야 한다. 행 하나를 열고 증폭해 닫는 데 수십 ns가 걸리는데, 여러 뱅크를 조금씩 시차를 두고 동시에 처리해 tRFC 안에 끝낸다. 한꺼번에 너무 많은 행을 열면 순간 전류가 커져 전원이 흔들리기 때문에 시차를 둔다.</p>
+<p>용량이 두 배가 되어도 명령 횟수는 그대로인 경우가 많아, 늘어난 행은 명령 하나의 일로 쌓인다. tRFC가 용량과 함께 길어지는 까닭이다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">성능</span>접근할 수 없는 시간</div>
 
-<p>리프레시 동작은 DRAM에서 데이터 보존을 위해 필수적이지만, 실무에서는 여러 문제가 발생한다. 가장 큰 문제는 <strong>전력 소모</strong> 증가다. 리프레시 주기가 짧아질수록 전력 소모가 커지며, 이는 배터리 수명에 직접적인 영향을 준다. 또한, 리프레시 주기의 설정 오류는 데이터 무결성을 해칠 수 있다. 너무 긴 주기는 데이터 손실을 초래하고, 너무 짧은 주기는 불필요한 전력 소모를 유발한다. 환경 변화, 특히 온도 변화는 리프레시 주기에 영향을 미쳐, 온도가 높아질수록 더 짧은 주기를 요구한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">개선 방법</span>리프레시 동작 개선 기술</div>
+<p class="th-gist">리프레시를 하는 동안에는 읽고 쓸 수 없다. 막히는 비율은 tRFC를 tREFI로 나눈 값이다.</p>
 
-<p class="th-gist">온도에 맞춰 주기를 바꾸거나 필요한 부분만 리프레시해 전력을 아낀다.</p>
+<p>전체 뱅크 갱신이 차지하는 시간의 비율은 tRFC ÷ tREFI이다. 16 Gb DDR5를 85 ℃ 이하에서 쓰면 295 ns ÷ 3.9 μs로 약 7.6%이고, 고온에서는 간격이 절반이 되어 약 15%가 된다. 비율만큼 대역폭이 주는 것에 더해, 갱신 중에 도착한 요청은 끝날 때까지 기다려야 하므로 지연도 들쭉날쭉해진다.</p>
+<figure class="lv-fig" data-lv="ref-cost"></figure>
 
-<p>리프레시 동작의 단점을 보완하기 위한 여러 기술이 연구되고 있다. 하나의 방법은 <strong>적응형 리프레시(adaptive refresh)</strong> 기술로, 환경 조건에 따라 리프레시 주기를 동적으로 조절한다. 이 기술은 불필요한 리프레시를 줄여 전력 소모를 감소시킬 수 있다. 또 다른 방법은 <strong>온도 센서</strong>를 사용해 온도에 따라 주기를 조절하는 방식이다. 이러한 방법들은 모두 데이터 무결성을 유지하면서도 전력 효율을 높이는 데 기여한다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-2db3a428/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">3D NAND 적층 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-f9ac60c0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">SRAM 셀 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-c78add93/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">NAND 플래시 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-00391f63/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">DRAM 동작 원리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li></ul></nav></div>
+<p>칩이 커질수록 이 부담은 무거워진다. 한 연구는 64 Gb급 칩을 고온에서 쓰면 리프레시 때문에 처리량의 절반 가까이를 잃을 수 있다고 추산했다.</p>
+<aside class="th-note"><b>갱신 명령의 지연 허용</b>규격은 바쁜 구간에서 리프레시 명령 몇 개를 뒤로 미루고 한가할 때 몰아서 보내는 것을 일정 한도까지 허용한다. 컨트롤러는 이 여유를 이용해 요청이 몰리는 순간을 피한다. 다만 한 바퀴를 도는 시간은 지켜야 한다.</aside>
+
+<div class="custom-badge-heading"><span class="custom-badge">분포</span>셀마다 다른 유지 시간</div>
+
+<p class="th-gist">대부분의 셀은 주기보다 훨씬 오래 버틴다. 주기를 정하는 것은 극소수의 약한 셀이다.</p>
+
+<p>같은 칩 안에서도 유지 시간은 셀마다 크게 다르다. 대부분은 규격의 주기보다 훨씬 오래 버티지만, 결함이나 공정 편차 때문에 누설이 큰 셀이 드물게 섞여 있다. 규격의 갱신 주기는 이 가장 약한 셀에 맞춘 것이어서, 멀쩡한 셀까지 필요 이상으로 자주 다시 쓰는 셈이다.</p>
+<p>60 nm대 DRAM의 측정 자료를 바탕으로 한 RAIDR 연구(2012)에 따르면, 32 GB 시스템에서 128 ms를 버티지 못하는 셀은 약 30개, 256 ms를 버티지 못하는 셀은 약 1,000개에 그친다. 그래서 행을 유지 시간에 따라 나눠 약한 행만 자주 갱신하면 갱신 횟수를 약 75% 줄일 수 있다고 제안했다.</p>
+<figure class="lv-fig" data-lv="ref-bins"></figure>
+
+<p>이 방식이 널리 쓰이기 어려운 까닭은 약한 셀을 미리 다 찾기가 어렵기 때문이다. 어떤 셀은 유지 시간이 시간에 따라 길어졌다 짧아지고(VRT, 가변 유지 시간), 이웃 셀에 어떤 값이 들어 있는지에 따라서도 달라진다. 그래서 검사에서 통과한 셀이 나중에 실패할 수 있고, 실제 제품은 여유를 둔 주기와 ECC, 예비 행으로의 교체를 함께 쓴다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">전력</span>쉬는 동안의 소모</div>
+
+<p class="th-gist">아무 일을 하지 않아도 리프레시는 계속된다. 휴대 기기는 온도와 사용 영역에 맞춰 갱신을 줄인다.</p>
+
+<p>메모리를 읽고 쓰지 않는 대기 상태에서 DRAM이 쓰는 전력의 상당 부분이 셀프 리프레시이다. 배터리로 동작하는 기기에서는 이 값이 곧 대기 시간과 이어진다.</p>
+<ul>
+<li><strong>온도 보상 셀프 리프레시</strong>: 칩 안의 온도 센서를 읽어, 차가울 때는 주기를 늘리고 뜨거울 때는 줄인다.</li>
+<li><strong>부분 배열 셀프 리프레시</strong>: 값을 지켜야 하는 영역만 갱신하고, 비어 있는 영역은 갱신을 멈춘다. 멈춘 영역의 값은 사라진다.</li>
+</ul>
+<div class="custom-badge-heading"><span class="custom-badge">보안</span>로우 해머 대책의 갱신</div>
+
+<p class="th-gist">자주 열린 행의 이웃은 정해진 주기보다 먼저 갱신해야 한다.</p>
+
+<p>정기 리프레시는 모든 행을 공평하게 돌지만, 어떤 행을 집중해서 여닫으면 이웃 행의 전하는 다음 차례가 오기 전에 빠져 버릴 수 있다. 그래서 최근의 DRAM은 활성화가 몰린 행을 추적해 그 이웃을 추가로 갱신한다. DDR5의 RFM 명령은 이런 추가 갱신에 쓸 시간을 DRAM에 주는 명령이고, PRAC는 행마다 활성화 횟수를 세어 한계에 가까워지면 컨트롤러에 시간을 요청한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">방향</span>리프레시 부담을 줄이는 길</div>
+
+<p class="th-gist">누설을 줄이거나, 필요한 만큼만 갱신하거나, 갱신과 접근을 겹치는 방향으로 나아간다.</p>
+
+<p>부담을 줄이는 방법은 크게 세 갈래이다. 첫째는 셀에서 줄이는 것이다. 커패시터 용량을 지키고 접합 누설을 낮춰 유지 시간을 늘린다. 둘째는 갱신 횟수를 줄이는 것이다. 온도에 맞춰 주기를 바꾸고, 칩 안의 ECC로 드문 실패를 바로잡아 여유를 확보하며, 약한 행만 자주 갱신하는 방법이 연구된다. 셋째는 멈추는 시간을 숨기는 것이다. 한 뱅크, 나아가 뱅크 안의 한 부분 배열을 갱신하는 동안 다른 곳은 계속 읽고 쓰게 한다.</p>
+<p>어느 길이든 전제는 값을 절대 잃지 않는 것이다. 평균적인 셀이 아니라 가장 약한 셀, 가장 높은 온도, 가장 불리한 데이터 배치를 기준으로 검증해야 한다.</p>
+<aside class="th-note"><b>리프레시가 없는 메모리</b>SRAM은 인버터의 되먹임으로 값을 붙잡으므로 리프레시가 필요 없다. NAND 플래시는 절연막 속에 전하를 가두어 전원 없이도 오래 지키지만, 수개월에서 수년 단위로는 전하가 빠지므로 SSD 컨트롤러가 오래된 데이터를 옮겨 적는 관리를 하기도 한다.</aside></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-2db3a428/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">3D NAND 적층 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-f9ac60c0/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">SRAM 셀 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-c78add93/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">NAND 플래시 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li><li><a href="../th-00391f63/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">DRAM 동작 원리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 소자 · 메모리 반도체</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">
