@@ -2655,7 +2655,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p class="th-gist">칩이 작아지면 단자를 놓을 자리가 모자란다. FOWLP는 칩 바깥까지 단자를 넓혀 이 문제를 푼다.</p>
 
 <p>웨이퍼 상태에서 바로 포장하는 웨이퍼 레벨 패키지는 원래 솔더 볼을 칩 면적 안에만 놓았다. 이 방식이 <strong>팬인</strong>(fan-in)이다. 패키지가 칩과 같은 크기라서 작지만, 볼 사이의 간격은 메인보드에 맞춰야 하므로 마음대로 좁힐 수 없다. 공정이 미세해져 칩이 작아지거나 기능이 늘어 단자가 많아지면 칩 면적 안에 볼을 다 놓을 수 없다.</p>
-<p><strong>팬아웃</strong>(fan-out)은 칩 둘레를 수지로 넓힌 뒤, 넓어진 면까지 배선과 볼을 펼친다. 인피니언이 2007년에 eWLB라는 이름으로 처음 내놓았고, TSMC가 2016년 아이폰 7의 프로세서에 InFO를 쓰면서 널리 퍼졌다.</p>
+<p><strong>팬아웃</strong>(fan-out)은 칩 둘레를 수지로 넓힌 뒤, 넓어진 면까지 배선과 볼을 펼친다. 2000년대 후반에 양산이 시작되었고, 2010년대 중반 스마트폰의 프로세서에 쓰이면서 널리 퍼졌다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">정의</span>팬아웃 웨이퍼 레벨 패키지(FOWLP)</div>
 
 <p class="th-gist">칩 둘레까지 배선을 넓혀 단자를 놓는 웨이퍼 레벨 패키지이다. 패키지는 칩보다 크지만, 기판이 없어 얇다.</p>
@@ -2684,6 +2684,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p>패키지의 뼈대는 세 부분이다. 가운데에 칩이 있고, 칩의 둘레를 몰딩 수지가 채운다. 칩의 패드가 있는 면에는 재배선층이 칩과 수지 위에 걸쳐 놓인다. 재배선층은 절연막과 구리 배선을 번갈아 쌓은 얇은 층으로, 간격이 좁은 칩의 패드를 간격이 넓은 솔더 볼까지 이어 준다.</p>
 <p>솔더 볼은 칩 아래에도, 바깥의 수지 아래에도 놓인다. 칩 바깥에 놓을 수 있는 볼의 수는 수지 영역을 얼마나 넓히느냐로 정해진다. 넓힐수록 단자는 늘지만 패키지가 커지고 웨이퍼 한 장에서 나오는 개수가 줄어든다.</p>
+<figure class="lv-fig" data-lv="fan-io"></figure>
+
 <div class="custom-badge-heading"><span class="custom-badge">장단점</span>FOWLP의 장단점</div>
 
 <p class="th-gist">얇으면서 단자가 많고 신호 경로가 짧다. 대신 칩이 밀리거나 휘는 문제를 다스려야 하고 공정 비용이 든다.</p>
@@ -2752,6 +2754,9 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p class="th-gist">밀린 만큼 배선의 위치를 보정하고, 덜 휘는 수지를 쓰고, 사각 패널로 한 번에 더 많이 만든다.</p>
 
 <p>칩이 밀리는 문제는 칩마다 실제 위치를 잰 뒤 노광 패턴을 그만큼 옮겨 맞춘다. 휨은 열팽창이 실리콘과 비슷한 수지를 쓰고, 수지의 두께와 굳히는 조건을 조절해 줄인다. 재배선 불량으로 칩을 버리는 손실은 재배선층을 먼저 만들어 검사한 뒤 칩을 올리는 방식으로 줄인다.</p>
+<figure class="lv-fig" data-lv="fan-shift"></figure>
+
+<p>보정은 노광 장비가 칩마다 위치를 읽고 패턴을 옮겨 찍는 방식이다. 마스크를 쓰지 않고 빔이나 빛으로 직접 그리는 직접 노광을 쓰면 칩마다 다른 위치에 맞춰 그리기 쉽다.</p>
 <p>비용은 둥근 웨이퍼 대신 큰 사각 패널을 써서 낮추려 한다. 버리는 가장자리가 적고 한 번에 만드는 개수가 많기 때문이다. 다만 판이 클수록 휨과 정렬을 다스리기 어렵다.</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-aa6a5304/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">칩렛과 UCIe</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8f8e019c/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">HBM 구조</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-331f30c3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">하이브리드 본딩</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li><li><a href="../th-8529cc0e/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">2.5D 인터포저</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">차세대 첨단 기술 · 어드밴스드 패키징</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
