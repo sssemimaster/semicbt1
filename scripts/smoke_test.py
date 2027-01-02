@@ -137,8 +137,8 @@ async def check(browser, base, lang, width, dark):
     for i in ids:
         await pg.evaluate(f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})")
         await pg.wait_for_timeout(120)
-        for k in range(await pg.evaluate("document.querySelectorAll('.th-fmb, .th-fx, .fm-th-btn button').length")):
-            await pg.evaluate(f"document.querySelectorAll('.th-fmb, .th-fx, .fm-th-btn button')[{k}].click()")
+        for k in range(await pg.evaluate("document.querySelectorAll('.th-fmb, .th-fx').length")):
+            await pg.evaluate(f"document.querySelectorAll('.th-fmb, .th-fx')[{k}].click()")
             await pg.wait_for_timeout(150)
             r = await pg.evaluate(peek, free)
             if not r or r["lock"] == (r["card"] or r["note"]) or r["leak"]:
@@ -267,8 +267,8 @@ async def check(browser, base, lang, width, dark):
     for i in ids:
         await pg.evaluate(f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})")
         await pg.wait_for_timeout(120)
-        for k in range(await pg.evaluate("document.querySelectorAll('.th-fmb, .th-fx, .fm-th-btn button').length")):
-            await pg.evaluate(f"document.querySelectorAll('.th-fmb, .th-fx, .fm-th-btn button')[{k}].click()")
+        for k in range(await pg.evaluate("document.querySelectorAll('.th-fmb, .th-fx').length")):
+            await pg.evaluate(f"document.querySelectorAll('.th-fmb, .th-fx')[{k}].click()")
             await pg.wait_for_timeout(150)
             r = await pg.evaluate("(()=>{const o=document.querySelector('#fxOv .fm-pb');return o?[o.querySelectorAll('.katex').length,o.querySelectorAll('.katex-error').length,/\\$|@@MATH/.test(o.innerText),o.scrollWidth-o.clientWidth]:null})()")
             if not r or not r[0] or r[1] or r[2] or r[3] > 1:

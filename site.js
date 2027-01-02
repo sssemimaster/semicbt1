@@ -1616,20 +1616,18 @@
             ${math.restore(safeHtml(marked.parse(rawMarkdown)))}
           </div>
         </div>
-        <div class="bg-slate-50 dark:bg-[#0f2233] p-6 border-t border-slate-200 dark:border-[#1e3a5f]">
-          <p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">📌 배운 내용 점검하기</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button onclick="startMiniQuiz('${kwAttr}')" ${qN ? '' : 'disabled'} class="w-full pbtn font-bold text-sm py-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
-              <span class="text-lg">🧩</span> 실전 문제 풀기 <span class="text-xs font-bold opacity-80">${qN ? qN + '문항' : '준비 중'}</span>
-            </button>
-            <button onclick="startMiniInterview('${kwAttr}')" ${iN ? '' : 'disabled'} class="w-full bg-white dark:bg-[#0a1020] border-2 border-indigo-600 dark:border-[#67e8f9] text-indigo-700 dark:text-[#67e8f9] hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-sm py-4 rounded-xl ibtn flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
-              <span class="text-lg">🗣️</span> 실전 면접 대비 <span class="text-xs font-bold opacity-80">${iN ? iN + '문항' : '준비 중'}</span>
-            </button>
-          </div>
+        <div class="th-foot flex flex-wrap items-center gap-2 bg-slate-50 dark:bg-[#0f2233] px-5 md:px-8 py-3 border-t border-slate-200 dark:border-[#1e3a5f]">
+          <p class="text-xs font-bold text-slate-400 dark:text-slate-500 w-full sm:w-auto sm:mr-auto">📌 배운 내용 점검하기</p>
+          <button onclick="startMiniQuiz('${kwAttr}')" ${qN ? '' : 'disabled'} class="pbtn font-bold text-xs px-3 py-2 rounded-lg transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            🧩 실전 문제 풀기 <span class="font-bold opacity-75">${qN ? qN + '문항' : '준비 중'}</span>
+          </button>
+          <button onclick="startMiniInterview('${kwAttr}')" ${iN ? '' : 'disabled'} class="bg-white dark:bg-[#0a1020] border border-indigo-600 dark:border-[#67e8f9] text-indigo-700 dark:text-[#67e8f9] hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-xs px-3 py-2 rounded-lg ibtn flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            🗣️ 실전 면접 대비 <span class="font-bold opacity-75">${iN ? iN + '문항' : '준비 중'}</span>
+          </button>
         </div>
       `;
       card.dataset.fxo = fxOn() ? '1' : ''; container.appendChild(card);
-      appendTheoryFormula(t, card);
+      fxPrepare();   // 글 속 식을 수식 카드와 잇는다
       appendTheoryExp(t, card);
       appendTheoryCareers(t, card);
       thNotes(card); liveLoad(card); hydrateDiagrams(card);
@@ -3877,7 +3875,7 @@
       };
     }
     // ===== 이론 글 위 수식 창: 글을 떠나지 않고 수식 카드(formula.js)를 아래에서 올려 보여 준다 =====
-    //  여는 곳: 글 속 '수식으로 보기'(.th-fmb), 수식 카드가 있는 식(.th-fx), 용어 말풍선의 '수식 보기', 글 아래 수식 단추.
+    //  여는 곳: 글 속 '수식으로 보기'(.th-fmb), 수식 카드가 있는 식(.th-fx), 용어 말풍선의 '수식 보기'.
     //  지금 열린 창은 learnState.fx = { ids, i, t } 에 담아 방문 기록에 쌓는다(t: 글 속 몇 번째 풀이인지). 그래서 휴대폰의 뒤로가기는 창만 닫는다.
     //  글 속 식과 카드는 formulas.json 의 tex 와 eq(글에 쓰인 다른 표기, 잠긴 수식은 eq 만)를 견주어 잇는다.
     //  창은 누구에게나 올라온다. 이용권이 없으면 맛보기(data.free) 수식만 내용이 보이고, 나머지와 그 풀이는 잠금으로 보인다(formula.js).
@@ -3967,21 +3965,6 @@
       if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('th-fx')) { e.preventDefault(); fxOpenId(e.target.dataset.fx, e.target); }
     });
     // 이론 아래 수식 단추: 이 이론에 연결된 수식 카드가 있을 때만 보인다 (수식 목록은 처음 한 번만 불러온다)
-    function appendTheoryFormula(t, card) {
-      fxPrepare().then((list) => {
-        const mine = list.filter((f) => f.th === t.title); const grid = card.querySelector('.grid');
-        if (!mine.length || !grid || grid.querySelector('.fm-th-btn')) return;
-        const on = fxOn(), box = document.createElement('div'); box.className = 'fm-th-btn'; box.style.cssText = 'grid-column:1/-1;display:grid;grid-template-columns:repeat(' + (mine.length > 1 ? 2 : 1) + ',minmax(0,1fr));gap:.5rem';
-        mine.forEach((f, k) => {   // 이 이론의 수식마다 단추 하나
-          const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog'); if (mine.length % 2 && mine.length > 1 && !k) b.style.gridColumn = '1 / -1';
-          b.className = 'w-full bg-white dark:bg-[#0a1020] border-2 border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-[#0f2233] font-bold text-sm py-3 px-2 rounded-xl transition leading-snug';
-          b.innerHTML = '<span class="block text-[11px] font-bold opacity-60">수식' + (on || fxFree.includes(f.id) ? '' : ' ' + ico('lock')) + '</span><span>' + escH(window.LANG === 'en' ? f.en : f.name) + '</span>';
-          b.onclick = () => fxOpenId(f.id, b);
-          box.appendChild(b);
-        });
-        grid.appendChild(box);
-      });
-    }
     function enterFormula() {
       const root = document.getElementById('fmRoot');
       if (!window.FM) root.innerHTML = '<div class="jx-load">' + escH('수식 암기창을 불러오는 중…') + '</div>';
