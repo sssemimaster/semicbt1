@@ -152,6 +152,15 @@ def render_markdown(src, adv=False):
     t = re.sub(r"^[ \t]*\{\{\s*case:([^|}\n]+)\|([^|}\n]+)\|([^|}\n]+)\|([^|}\n]+)\|([^}\n]+)\}\}[ \t]*$",
                lambda m: adv_block("adv-case", m.group(1), [("증상", m.group(2), 0), ("원인 후보", m.group(3), 0), ("확인 순서", m.group(4), 0), ("조치", m.group(5), 1)]), t, flags=re.M)
     t = re.sub(r"^[ \t]*\{\{\s*live:([a-z0-9-]+)\}\}[ \t]*$", lambda m: f'\n\n<figure class="lv-fig" data-lv="{m.group(1)}"></figure>\n\n', t, flags=re.M)   # 움직이는 그림(live.js)
+    def quiz(m):   # 확인 문제: 정적 페이지에서는 질문과 펼쳐 보는 정답만 둔다
+        items = re.findall(r"\{\{\s*quiz:(ox|pick|order)\|([^|\n]+)\|([^|\n]+)\|([^\n]+?)\}\}[ \t]*(?=\n|$)", m.group(0))
+        out = []
+        for kind, q, ans, ex in items:
+            a = ans.strip() if kind == "ox" else (ans.split(";")[0] if kind == "pick" else " → ".join(ans.split(";")))
+            opts = "" if kind == "ox" else "<ul>" + "".join(f"<li>{inline_md(o)}</li>" for o in sorted(ans.split(";"))) + "</ul>"
+            out.append(f'<li><p>{inline_md(q)}</p>{opts}<details><summary>정답</summary><p>{inline_md(a)} · {inline_md(ex)}</p></details></li>')
+        return f'\n\n<figure class="th-qz"><figcaption class="qz-head"><b>확인 문제</b></figcaption><ol>{"".join(out)}</ol></figure>\n\n'
+    t = re.sub(r"(?:^[ \t]*\{\{\s*quiz:(?:ox|pick|order)\|[^\n]*\}\}[ \t]*(?:\n|$))+", quiz, t, flags=re.M)
     t = re.sub(r">\s*💡\s*(.*?)(?=\n\n|\n###|$)", lambda m: f'\n\n<div class="custom-highlight-box">{inline_md(m.group(1))}</div>\n\n' if adv else f'\n\n{side_note(m.group(1))}\n\n', t, flags=re.S)
     t = re.sub(r"###\s*\[(.*?)\]\s*(.*)", lambda m: f'\n\n<div class="custom-badge-heading"><span class="custom-badge">{badge_emoji(m.group(1)) + " " if adv else ""}{esc(m.group(1))}</span>{m.group(2)}</div>\n\n', t)
     out = markdown.markdown(t, extensions=["tables", "sane_lists"])

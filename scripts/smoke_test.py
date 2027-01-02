@@ -109,6 +109,21 @@ async def check(browser, base, lang, width, dark):
     ids = await pg.evaluate("allTheories.map(t=>t.id)")
     for i in ids:
         await look(f"이론 {i}", f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})", 150)
+    # 글 끝 확인 문제: 공개 글마다 3문항이고, 정답만 차례로 누르면 만점이 나와야 한다
+    quizzed = await pg.evaluate("allTheories.filter(t=>/\\{\\{quiz:/.test(t.content||'')).map(t=>t.id)")
+    for i in quizzed:
+        await pg.evaluate(f"navTo('view-learning',{{level:'detail',theoryId:{json.dumps(i)}}})")
+        await pg.wait_for_timeout(60)
+        r = await pg.evaluate("""(()=>{const f=document.querySelector('#learningContainer .th-qz');if(!f)return null;
+            const items=[...f.querySelectorAll('.qz-item')];
+            items.forEach(it=>{const o=[...it.querySelectorAll('.qz-o')];
+                if(it.dataset.type==='order')o.slice().sort((a,b)=>a.dataset.ok-b.dataset.ok).forEach(b=>b.click());else (o.find(b=>b.dataset.ok==='1')||{click(){}}).click()});
+            return [items.length,f.querySelector('.qz-score').textContent.replace(/\\D/g,''),/\\{\\{\\s*quiz/.test(document.getElementById('learningContainer').innerText)]})()""")
+        if r != [3, "33", False]:
+            fails.append(f"[{tag}] 이론 {i}: 확인 문제 이상 {r}")
+    if not quizzed:
+        fails.append(f"[{tag}] 확인 문제가 있는 글이 없음")
+    print(f"{tag}: 확인 문제 {len(quizzed)}편 확인")
     # 글 위에 뜨는 수식 창: 글마다 열리고, 식이 제대로 그려지고, 뒤로가기로 창만 닫혀야 한다
     errs.clear()
     # 이용권이 없어도 창은 올라오고, 맛보기 밖의 수식과 풀이는 잠금만 보여야 한다
