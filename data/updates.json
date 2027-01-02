@@ -2,6 +2,11 @@
   {
     "date": "2027-01-02",
     "ko": [
+      "PC 화면 배치 개선: 수식 연습과 결과, 단어장을 넓은 화면에 맞게 2단으로 정리",
+      "PC 이론 글의 옆 주석을 글 상자 밖으로 옮겨 본문을 가운데 배치",
+      "수식 연습 4종 화면을 문제 풀이와 같은 구성으로 정리, 결과를 웨이퍼 맵으로 표시",
+      "수식·단어장 버튼 색과 모양 통일",
+      "넘치지 않는 수식 아래에 보이던 스크롤 막대 제거",
       "수식 카드 개편: 값을 움직여 결과·그래프·증감을 확인하는 계산 칸, 유도 과정, 헷갈리기 쉬운 점을 한 화면에 배치 (수식 44개)",
       "단어장 암기 카드 손질: 뒤집기 효과, 복습 단계와 다음 복습 시점 표시, 초성 힌트, 함께 보는 용어의 뜻",
       "이용권 이론 47편 다듬기: 되풀이되는 정리 절 삭제, 문장과 옆 메모 제목 손질, 장비 글 요약을 제원표로 정리",
@@ -27,6 +32,11 @@
       "EDS 이론 보강: EDS 테스트·리페어·번인·수율에 직접 움직여 보는 그림 14개와 새 내용 추가"
     ],
     "en": [
+      "Wider PC layouts: two columns for formula practice, results and vocabulary",
+      "Theory side notes on PC now sit outside the article box, keeping the text centered",
+      "Formula practice screens now match the quiz layout, with results shown as a wafer map",
+      "Consistent button colors and shapes in formulas and vocabulary",
+      "Removed the scroll bar under formulas that fit on screen",
       "Formula cards rebuilt: live calculator with graph and direction arrows, derivation and pitfalls on one screen (44 formulas)",
       "Glossary flashcards refined: flip effect, memory level and next review date, first-letter hint, meanings of related terms",
       "Tidied 47 pass theory articles: repeated recap sections removed, notes retitled, equipment summaries turned into spec tables",

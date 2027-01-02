@@ -10,7 +10,6 @@
 (function () {
   'use strict';
   const KEY = 'semiCbtFormula', DAYS = [1, 3, 7, 14, 30];
-  const TYPE_NAME = { cloze: '빈칸 채우기', trend: '방향 감각', scene: '상황 → 수식', recall: '떠올리기', say: '말하기', look: '새 수식' };
   const UD = ['증가', '감소', '변화 없음'];
   let ctx = null, root = null, data = null, loading = null, full = null, fullLoading = null, S = null, sess = null, openIv = {};
   const wideQ = window.matchMedia('(min-width:1024px)'), wide = () => wideQ.matches;
@@ -57,10 +56,17 @@
   }
   // 큰 수식이 판보다 넓으면 잘리지 않을 만큼만 줄인다
   function fit(el) {
-    const box = el.closest('.fm-big, .fm-eq'); if (!box) return;
+    const box = el.closest('.fm-big, .fm-eq, .fp-ot, .fm-lt'); if (!box) return;
     el.style.fontSize = '';
     const cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), k = el.querySelector('.katex'); if (!k || room <= 0) return;
-    const w = Math.max(k.getBoundingClientRect().width, k.scrollWidth); if (w > room) el.style.fontSize = Math.max(.6, room / w * .97).toFixed(3) + 'em';
+    const w = Math.max(k.getBoundingClientRect().width, k.scrollWidth); if (w > room) el.style.fontSize = Math.max(.45, room / w * .97).toFixed(3) + 'em';
+  }
+  // 몇 px 넘치는 것은 글자 끝 여백이라 가리고, 실제로 잘릴 만큼 긴 식만 밀 수 있게 한다
+  const BOXES = '.fm-tex, .fm-big, .fm-eq, .fm-strip, .fm-lt, .eq';
+  function settle(scope) {
+    const boxes = [...scope.querySelectorAll(BOXES)];
+    boxes.forEach((b) => b.classList.remove('fm-wide'));
+    boxes.filter((b) => b.clientWidth && b.scrollWidth - b.clientWidth > 4).forEach((b) => b.classList.add('fm-wide'));
   }
   function paint(scope) {
     mathReady(() => {
@@ -68,8 +74,9 @@
         if (el.dataset.done === el.dataset.tex) return;
         tex(el, el.dataset.tex, el.dataset.disp === '1'); el.dataset.done = el.dataset.tex; fit(el);
       });
+      settle(scope || root);
       // 수식 글꼴이 늦게 오면 너비가 달라지므로 그때 다시 맞춘다
-      if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => (scope || root).querySelectorAll('.fm-big [data-tex], .fm-eq [data-tex]').forEach(fit));
+      if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { (scope || root).querySelectorAll('.fm-big [data-tex], .fm-eq [data-tex], .fp-ot [data-tex], .fm-lt [data-tex]').forEach(fit); settle(scope || root); });
     });
   }
   const T = (s, disp) => '<span class="fm-tex" data-tex="' + A(s) + '"' + (disp ? ' data-disp="1"' : '') + '></span>';
@@ -198,14 +205,10 @@ html.dark .fm-tile{background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1px 
 .fm-btn{border:0;border-radius:.9rem;padding:.85rem 1rem;font-weight:700;font-size:.95rem;background:var(--fm-acc);color:var(--fm-onacc)}
 .fm-btn.line{background:var(--fm-card);border:1px solid var(--fm-line);color:var(--fm-ink)}
 .fm-btn.full{flex:1}.fm-btn:disabled{opacity:.4}
-/* 어두운 화면: 넓은 버튼이 눈부시지 않게 가라앉은 색 */
-html.dark :is(#fmRoot,.fm-host) .fm-btn:not(.line){background:#173444;color:#b5ecf7;box-shadow:inset 0 0 0 1px #2b5366}
 .fm-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--fm-card) 65%,transparent);display:flex;gap:.5rem;justify-content:center}
 .fm-dock>*{max-width:520px}
 body:not([data-view="view-formula"]) .fm-dock{display:none}
 .fm-card{background:var(--fm-card);border:1px solid var(--fm-line);border-radius:1.1rem;padding:1.1rem}
-.fm-prog{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem;font-size:.78rem;color:var(--fm-mute)}.fm-prog div{flex:1;height:3px;background:var(--fm-line);border-radius:9px;overflow:hidden}.fm-prog i{display:block;height:100%;background:var(--fm-acc);transition:width .25s}
-.fm-tag{display:block;font-size:.74rem;font-weight:700;color:var(--fm-mute);margin-bottom:.55rem}
 .fm-q{font-size:1rem;line-height:1.65;font-weight:700;margin:.1rem 0 .9rem;letter-spacing:-.01em}
 .fm-opts{display:grid;gap:.45rem}
 .fm-opt{border:1.5px solid var(--fm-line);background:var(--fm-card);color:var(--fm-ink);border-radius:.85rem;padding:.7rem .8rem;text-align:left;font-size:.9rem;line-height:1.5;min-height:2.9rem;display:flex;align-items:center;justify-content:center}
@@ -235,7 +238,6 @@ body:not([data-view="view-formula"]) .fm-dock{display:none}
 .fm-tr[open] summary::after{transform:rotate(-135deg);top:1.3rem}
 .fm-tr .fm-a{padding:0 0 .9rem;font-size:.86rem;line-height:1.7;color:var(--fm-sub)}.fm-tr .fm-a b{color:var(--fm-ink)}
 .fm-mem{font-size:.92rem;line-height:1.75;margin:0}
-.fm-end{text-align:center;padding:1.7rem 1rem 1.5rem;border-radius:1.3rem}.fm-end strong{display:block;font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}.fm-end strong small{font-size:1.2rem;font-weight:600;opacity:.6}.fm-end h3{font-size:.95rem;margin:.25rem 0 0;font-weight:600}.fm-end p{margin:.9rem 0 0;font-size:.8rem;color:var(--fm-sub)}
 .fm-sheet-g{display:grid;gap:.5rem}
 .fm-sheet-g .fm-card{padding:.8rem .9rem;text-align:left;width:100%;color:var(--fm-ink)}.fm-sheet-g h4{font-size:.88rem;margin:0 0 .35rem;font-weight:600}.fm-sheet-g p{margin:.35rem 0 0;font-size:.78rem;color:var(--fm-sub);line-height:1.55}
 .fm-ov{position:fixed;inset:0;z-index:140;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,14,22,0);transition:background .2s}
@@ -284,6 +286,71 @@ body.fm-lock{overflow:hidden}
 }
 @media (min-width:1024px) and (min-height:860px){.fm-two>.fm-lside{position:sticky;top:5.5rem}}
 @media (prefers-reduced-motion:reduce){.fm-bar u,.fm-pn,.fm-ov{transition:none}}
+/* 수식 연습 화면 */
+/* 수식 연습: 사이트 '문제 풀이' 화면과 같은 카드·보기·버튼 */
+.fp-card{padding:1.5rem;border:1px solid #e2e8f0;border-radius:1rem;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+html.dark .fp-card{background:#0f1729;border-color:rgba(255,255,255,.1)}
+.fp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .55rem;margin-bottom:1rem}
+.fp-badge{padding:.25rem .625rem;border-radius:.3rem;background:#e0e7ff;color:#4338ca;font-size:.75rem;font-weight:600}html.dark .fp-badge{background:rgba(49,46,129,.5);color:#a5b4fc}
+.fp-n{font-size:.75rem;font-weight:500;color:#94a3b8;font-variant-numeric:tabular-nums}
+.fp-card .eyebrow{margin:0 0 .5rem}
+.fp-q{margin:0 0 1.2rem;font-size:1.22rem;font-weight:700;line-height:1.45;letter-spacing:-.015em}
+.fp-sub{margin:-.7rem 0 1rem;font-size:.86rem;line-height:1.7;color:var(--fm-sub)}
+#fmRoot .fp .fm-big{margin:0 0 1rem;padding:1.35rem .55rem;border:1px solid var(--fm-line);border-radius:.75rem;background:var(--fm-page);box-shadow:none;font-size:1.35rem;overflow:hidden}
+#fmRoot .fp .fm-big.fm-wide{overflow-x:auto}
+#fmRoot .fp-stage.done>.fm-big{border-color:#10b981}
+.fp-stage.shake{animation:fpShake .34s}@keyframes fpShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fp-tip{margin:0 0 .8rem;text-align:center}
+.fp-opts{display:grid;gap:.75rem}
+#fmRoot .fp .opt{display:flex;align-items:center;width:100%;min-height:3.5rem;margin:0;padding:.85rem 1rem;border:1px solid #e2e8f0;border-radius:.75rem;background:#fff;color:#334155;font-size:.94rem;font-weight:400;line-height:1.4;text-align:left;opacity:1}
+html.dark #fmRoot .fp .opt{background:#0f1729;border-color:rgba(255,255,255,.15);color:#e2e8f0}
+#fmRoot .fp .opt:disabled{cursor:default}
+#fmRoot .fp .opt-num{display:flex;flex:none;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;margin-right:.75rem;border-radius:.5rem;background:#f1f5f9;color:#64748b;font-size:.75rem;font-style:normal;font-weight:700}
+html.dark #fmRoot .fp .opt-num{background:rgba(255,255,255,.1);color:#cbd5e1}
+.fp-ot{display:block;flex:1;min-width:0}.fp-ot u{display:inline-block;width:1.4rem;text-decoration:none;font-weight:700;color:var(--fm-acc)}
+.fp-ot b{display:block;margin-bottom:.25rem;font-size:.8rem;font-weight:700;color:var(--fm-sub)}.fp-ot>.fm-tex{display:inline-block;max-width:100%;font-size:1.02rem}.fp-ot .katex{white-space:nowrap}
+.fp-exp{margin-top:1.5rem;padding:1.15rem 1.1rem;border:1px solid #e2e8f0;border-radius:.75rem;background:#f8fafc;animation:fpIn .25s ease-out}@keyframes fpIn{from{opacity:0;transform:translateY(.5rem)}}
+html.dark .fp-exp{background:#0a1020;border-color:rgba(255,255,255,.15)}
+.fp-st{display:flex;align-items:center;gap:.4rem;margin:0 0 .65rem;font-size:.9rem;font-weight:700;color:#059669}.fp-st.no{color:#f43f5e}html.dark .fp-st{color:#818cf8}html.dark .fp-st.no{color:#fb7185}
+#fmRoot .fp .fp-st svg{flex:none;width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fp-exp .ex p{margin:0}.fp-exp .ex p+p{margin-top:.45rem}
+#fmRoot .fp .fp-exp .fm-big{margin:.8rem 0 0;padding:1rem .6rem;background:var(--fm-card);font-size:1.15rem}
+.fp-piece{display:flex;gap:.7rem;align-items:center}.fp-piece+.fp-piece{margin-top:.55rem}.fp-piece>.fm-lt{flex:none;min-width:3.4rem;max-width:45%;text-align:center}
+.fp-exp .fm-sec4:first-child{margin-top:0}.fp-exp .fm-par{font-size:.86rem;color:var(--fm-sub)}
+.fp-timer{position:relative;width:7rem;height:7rem;margin:.4rem auto .8rem}.fp-timer svg{width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:4}.fp-timer circle{stroke:color-mix(in srgb,var(--fm-mute) 18%,transparent)}.fp-timer .run{stroke:var(--fm-acc);stroke-linecap:round;stroke-dasharray:100;animation:fpRun 30s linear forwards}@keyframes fpRun{to{stroke-dashoffset:100}}
+.fp-timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.75rem;font-weight:800;font-variant-numeric:tabular-nums}
+.fp-ask{margin:0;text-align:center;font-size:.8rem;color:var(--fm-mute)}
+.fp-cover{display:grid;place-items:center;height:6rem;margin-bottom:1rem;border:1px dashed #cbd5e1;border-radius:.75rem;background:var(--fm-page);color:#94a3b8;font-size:1.6rem;font-weight:700}html.dark .fp-cover{border-color:rgba(255,255,255,.2)}
+.fp-card .fm-leg{margin:0 0 .2rem}.fp-card .fm-vars{margin:0}
+/* 결과 */
+.fp-end .fp-card{text-align:center}.fp-end h2{margin:0 0 1rem;font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.fp-end .wm{width:min(240px,66vw);margin:0 auto}.fp-end .wm-d{cursor:default}.fp-end .wm-sc{display:none}
+.fp-pct{display:flex;justify-content:center;align-items:baseline;margin:1.1rem 0 0}.fp-pct b{font-size:3.4rem;font-weight:800;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.fp-pct i{margin-left:.2rem;font-style:normal;font-size:1.4rem;font-weight:700;color:var(--fm-mute)}
+.fp-say{margin:.55rem 0 0;font-size:.95rem;font-weight:600;color:var(--fm-sub)}
+.fp-kv{display:flex;justify-content:center;gap:2.2rem;margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--fm-line)}.fp-kv span{display:block;font-size:.78rem;color:var(--fm-mute)}.fp-kv b{display:block;font-size:1.12rem;font-weight:800;font-variant-numeric:tabular-nums}
+.fp-act{display:grid;grid-template-columns:1.7fr 1fr;gap:.55rem;margin-top:1.3rem}
+.fp-end .fm-lb{margin-top:1.2rem}
+/* 아래 버튼 줄: 문제 풀이의 '제보 · 다음'과 같은 모양 */
+#fmRoot .fp .fm-dock:empty{display:none}
+#fmRoot .fp .fm-dock{background:rgba(255,255,255,.96);border-top:1px solid #e2e8f0;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom))}html.dark #fmRoot .fp .fm-dock{background:rgba(10,16,32,.96);border-top-color:rgba(255,255,255,.1)}
+:is(#fmRoot,.fm-host) .fm-btn{min-height:3rem;border-radius:.85rem}
+:is(#fmRoot,.fm-host) .fm-btn:active:not(:disabled){transform:scale(.98)}
+:is(#fmRoot,.fm-host) .fm-btn:not(.line,.no){background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
+html.dark :is(#fmRoot,.fm-host) .fm-btn:not(.line,.no){background:linear-gradient(90deg,#22d3ee,#818cf8 58%,#e879f9);color:#0a1020}
+:is(#fmRoot,.fm-host) .fm-btn.no{background:var(--fm-card);border:1px solid var(--fm-line);color:#e11d48}html.dark :is(#fmRoot,.fm-host) .fm-btn.no{color:#fda4af}
+body[data-view="view-formula"]:has(#fmRoot[data-pg=study] .fp:not(.fp-end)) #mTabs{display:none}
+/* PC: 왼쪽에 문제·수식·풀이, 오른쪽에 보기 */
+@media (min-width:1024px){#fmRoot[data-pg=study]{max-width:64rem}.fp-q{font-size:1.35rem}#fmRoot .fp .opt:not(:disabled):hover{border-color:var(--fm-acc)}
+.fp-card{padding:2rem}.fp-card .qbar-wrap{margin:-2rem -2rem 1.6rem}
+#fmStep{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:2.25rem;align-items:start}
+#fmStep>.fp-l{grid-column:1;grid-row:1}#fmStep>.fp-r{grid-column:2;grid-row:1 / span 2}#fmStep>#fmFb:not(.fp-r),#fmStep>.fp-after{grid-column:1;grid-row:2}
+#fmStep.fp-solo>.fp-l{grid-column:1 / -1}#fmStep.fp-solo>.fp-r{display:none}#fmStep>.fp-r .fp-exp{margin-top:0}
+#fmRoot .fp .fm-dock{background:none;border:0;padding:1rem 0 0;justify-content:flex-end}#fmRoot .fp .fm-dock>*{max-width:18rem}#fmRoot .fp .fm-hint{text-align:right}
+.fp-end .fp-card{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;align-items:center}.fp-end .fp-card>.eyebrow,.fp-end .fp-card>h2{grid-column:1 / -1}.fp-end .wm{width:100%;max-width:300px}.fp-end .fp-card:not(:has(.wm))>.fp-res{grid-column:1 / -1}.fp-end .fp-pct{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.fp-stage.shake,.fp-exp{animation:none}}
+:is(#fmRoot,.fm-host) :is(.fm-tex,.fm-big,.fm-eq,.fm-strip,.fm-lt,.eq){overflow:hidden}
+:is(#fmRoot,.fm-host) :is(.fm-tex,.fm-big,.fm-eq,.fm-strip,.fm-lt,.eq).fm-wide{overflow-x:auto}
+:is(#fmRoot,.fm-host) .katex-display{overflow:visible;margin:0!important;padding:.15rem 0}
 `;
   function injectCss() { let s = document.getElementById('fmCss'); if (!s) { s = document.createElement('style'); s.id = 'fmCss'; document.head.appendChild(s); } s.textContent = CSS; }
 
@@ -588,7 +655,7 @@ body.fm-lock{overflow:hidden}
     if (!steps.length) return;
     // 같은 수식의 단계를 모두 맞혀야 기억 단계가 한 칸 오른다
     const left = {}, bad = {}; steps.forEach((s) => { if (s.type !== 'look') left[s.id] = (left[s.id] || 0) + 1; });
-    sess = { steps, i: 0, left, bad, right: 0, wrong: 0, kind, arg };
+    sess = { steps, i: 0, left, bad, res: [], right: 0, wrong: 0, kind, arg };
     ctx.go({ p: 'study' });
   }
   function finishStep(ok) {
@@ -602,84 +669,116 @@ body.fm-lock{overflow:hidden}
   function study() {
     if (!sess) return home();
     if (sess.i >= sess.steps.length) return endView();
-    const s = sess.steps[sess.i], f = byId(s.id);
-    let h = '<div class="fm-prog"><div><i style="width:' + Math.round(sess.i / sess.steps.length * 100) + '%"></i></div><span>' + (sess.i + 1) + ' / ' + sess.steps.length + '</span></div>';
-    h += '<div class="fm-card"><span class="fm-tag">' + TYPE_NAME[s.type] + ' · ' + E(f.name) + '</span><div id="fmStep"></div></div><div class="fm-dock" id="fmDock"></div><p class="fm-hint">숫자 키로 고르기 · Enter로 다음</p>';
-    root.innerHTML = h;
+    const s = sess.steps[sess.i], f = byId(s.id), n = sess.steps.length;
+    const no = (sess.i < 9 ? '0' : '') + (sess.i + 1);
+    let h = '<div class="fp"><div class="fp-card qcard"><div class="qbar-wrap"><div class="qbar" style="width:' + (sess.i / n * 100) + '%"></div></div>';
+    h += '<div class="fp-meta"><span class="fp-badge">' + E(s.type === 'look' ? folder(f.f).name : f.name) + '</span><span class="fp-n">' + (sess.i + 1) + ' / ' + n + '</span></div>';
+    h += '<p class="eyebrow">' + (s.type === 'look' ? 'KEY FORMULA' : 'QUESTION ' + no) + '</p><div id="fmStep"></div></div>';
+    h += '<div class="fm-dock" id="fmDock"></div><p class="fm-hint">숫자 키로 고르기 · Enter로 다음</p></div>';
+    root.innerHTML = h; window.scrollTo(0, 0);
     ({ look: stLook, cloze: stCloze, trend: stTrend, scene: stScene, recall: stRecall, say: stSay }[s.type])(s, f, document.getElementById('fmStep'), document.getElementById('fmDock'));
     paint();
+    if (ctx.bar) ctx.bar();   // 상단 바 제목을 '수식 연습'으로
+  }
+  // 답한 즉시 위 진행 막대를 채우고, 풀이가 보이게 화면을 내린다
+  function mark(ok) {
+    sess.res[sess.i] = ok;
+    const bar = root.querySelector('.fp .qbar'); if (bar) bar.style.width = ((sess.i + 1) / sess.steps.length * 100) + '%';
+    const fb = root.querySelector('#fmFb'); if (fb) setTimeout(() => { if (fb.isConnected) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
   }
   function next(ok) { finishStep(ok); sess.i++; render(); }
   const dockBtn = (dock, label, fn, cls) => { const b = document.createElement('button'); b.className = 'fm-btn full ' + (cls || ''); b.textContent = label; b.onclick = fn; dock.appendChild(b); return b; };
   const legend = (f) => '<div class="fm-leg">' + legendRows(f, 'div') + '</div>';
+  const ICON = (ok) => '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="' + (ok ? 'M8 12.5l2.7 2.7L16 9.8' : 'M9 9l6 6M15 9l-6 6') + '"/></svg>';
+  const plate = (f, o) => '<div class="fm-big">' + T(build(f, o || { color: true }), 1) + '</div>';
+  const note = (head, body) => '<div class="ex"><div class="ex-a"><div class="ex-h">' + head + '</div>' + body + '</div></div>';
+  const verdict = (ok, title, body) => '<div class="fp-exp"><p class="fp-st' + (ok ? '' : ' no') + '">' + ICON(ok) + '<span>' + title + '</span></p>' + body + '</div>';
+  const opt = (i, inner, cls) => '<button type="button" class="opt fm-opt ' + (cls || '') + '" data-i="' + i + '"><span class="opt-num">' + (i + 1) + '</span><span class="fp-ot">' + inner + '</span></button>';
+  // 보기를 누르면 정답·오답을 칠하고 풀이를 연다
+  function choose(el, dock, answer, explain) {
+    let done = false;
+    el.querySelectorAll('.fm-opt').forEach((b) => { b.onclick = () => {
+      if (done) return; done = true; const ok = +b.dataset.i === answer;
+      el.querySelectorAll('.fm-opt').forEach((x) => { x.disabled = true; if (+x.dataset.i === answer) x.classList.add('opt-correct'); else if (x === b) x.classList.add('opt-wrong'); });
+      el.querySelector('#fmFb').innerHTML = explain(ok); paint(el); mark(ok);
+      dockBtn(dock, '다음', () => next(ok));
+    }; });
+  }
 
   function stLook(s, f, el, dock) {
-    el.innerHTML = '<p class="fm-q">' + E(f.hook) + '</p><div class="fm-big fm-plate">' + T(build(f, { color: true }), 1) + '</div>' + legend(f) + '<p class="fm-note" style="border:0;padding:0">' + E(f.mem) + '</p>';
+    el.innerHTML = '<div class="fp-l"><h2 class="fp-q">' + E(f.name) + '</h2><p class="fp-sub">' + E(f.hook) + '</p>' + plate(f) + '</div><div class="fp-r">' + legend(f) + '</div><div class="fp-after"><p class="fm-memline"><b>암기</b>' + E(f.mem) + '</p></div>';
     dockBtn(dock, '다음', () => next(true));
   }
   function stCloze(s, f, el, dock) {
     const ks = shuffle(f.pieces.map((p) => p.k)).slice(0, s.n), filled = [], wrongHit = {};
-    let cur = 0, anyWrong = false;
-    const draw = () => {
+    let cur = 0, anyWrong = false, hint = false, opts = null;
+    const draw = (shake) => {
       const k = ks[cur], pc = f.pieces.find((p) => p.k === k), done = cur >= ks.length;
-      let h = '<p class="fm-q">' + (done ? '완성' : '빈칸에 들어갈 조각') + '</p><div class="fm-big fm-plate">' + T(build(f, { gaps: ks, filled, active: done ? '' : k, color: true }), 1) + '</div>';
+      let h = '<div class="fp-l"><h2 class="fp-q">' + (done ? '완성된 식' : '빈칸에 들어갈 조각은?') + (ks.length > 1 && !done ? ' <span class="fp-n">' + (cur + 1) + ' / ' + ks.length + '</span>' : '') + '</h2>';
+      h += '<div class="fp-stage' + (shake ? ' shake' : '') + (done ? ' done' : '') + '">' + plate(f, { gaps: ks, filled, active: done ? '' : k, color: true }) + '</div></div>';
       if (!done) {
-        const opts = shuffle([{ t: pc.tex, ok: 1 }].concat(pc.decoys.map((d) => ({ t: d, ok: 0 }))));
-        h += '<div class="fm-opts" style="margin-top:.9rem;grid-template-columns:1fr 1fr">' + opts.map((o, i) => '<button class="fm-opt' + (wrongHit[o.t] ? ' no' : '') + '" data-o="' + i + '"' + (wrongHit[o.t] ? ' disabled' : '') + '>' + T(o.t) + '</button>').join('') + '</div>';
+        // 보기 순서는 같은 빈칸을 다시 그려도 바뀌지 않는다
+        if (!opts) opts = shuffle([{ t: pc.tex, ok: 1 }].concat(pc.decoys.map((d) => ({ t: d, ok: 0 }))));
+        h += '<div class="fp-r">' + (pc.tag ? '<p class="fp-tip">' + (hint ? '<span class="fm-chip k">' + E(pc.tag) + '</span>' : '<button type="button" class="fm-chip" data-hint>힌트</button>') + '</p>' : '');
+        h += '<div class="fp-opts">' + opts.map((o, i) => opt(i, T(o.t), wrongHit[o.t] ? 'opt-wrong' : '')).join('') + '</div></div>';
         el.innerHTML = h; paint(el);
-        el.querySelectorAll('.fm-opt').forEach((b) => { b.onclick = () => { const o = opts[+b.dataset.o]; if (o.ok) { filled.push(k); cur++; draw(); } else { anyWrong = true; wrongHit[o.t] = 1; draw(); } }; });
+        const tip = el.querySelector('[data-hint]'); if (tip) tip.onclick = () => { hint = true; draw(); };
+        el.querySelectorAll('.fm-opt').forEach((b) => { const o = opts[+b.dataset.i]; b.disabled = !!wrongHit[o.t]; b.onclick = () => { if (o.ok) { filled.push(k); cur++; opts = null; hint = false; draw(); } else { anyWrong = true; wrongHit[o.t] = 1; draw(true); } }; });
       } else {
-        h += '<div class="fm-fb ' + (anyWrong ? 'no' : 'ok') + '"><b>' + (anyWrong ? '오답 있음' : '정답') + '</b>' + ks.map((q) => { const p = f.pieces.find((x) => x.k === q); return '<div style="margin-top:.35rem"><span class="fm-lt">' + T(p.tex) + '</span> ' + E(p.role) + '</div>'; }).join('') + '</div>';
-        el.innerHTML = h; paint(el);
+        h += '<div id="fmFb" class="fp-r">' + verdict(!anyWrong, anyWrong ? '오답 있음' : '정답', note('빈칸 풀이', ks.map((q) => { const p = f.pieces.find((x) => x.k === q); return '<div class="fp-piece"><span class="fm-lt">' + T(p.tex) + '</span><span>' + E(p.role) + '</span></div>'; }).join(''))) + '</div>';
+        el.innerHTML = h; paint(el); mark(!anyWrong);
         dock.innerHTML = ''; dockBtn(dock, '다음', () => next(!anyWrong));
       }
     };
     draw();
   }
   function stTrend(s, f, el, dock) {
-    const t = s.t, ch = t.ch || UD; let done = false;
-    el.innerHTML = '<p class="fm-q">' + E(t.q) + '</p><div class="fm-opts">' + ch.map((c, i) => '<button class="fm-opt l" data-i="' + i + '">' + E(c) + '</button>').join('') + '</div><div id="fmFb"></div><div style="margin-top:.9rem;overflow-x:auto;text-align:center">' + T(build(f, { color: true })) + '</div>';
-    el.querySelectorAll('.fm-opt').forEach((b) => { b.onclick = () => {
-      if (done) return; done = true; const ok = +b.dataset.i === t.a;
-      el.querySelectorAll('.fm-opt').forEach((x) => { if (+x.dataset.i === t.a) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
-      document.getElementById('fmFb').innerHTML = '<div class="fm-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '정답' : '오답 · 정답은 ' + E(ch[t.a])) + '</b>' + E(t.why) + '</div>';
-      dockBtn(dock, '다음', () => next(ok));
-    }; });
+    const t = s.t, ch = t.ch || UD, arrow = { '증가': '↑', '감소': '↓', '변화 없음': '–', 'Increases': '↑', 'Decreases': '↓', 'No change': '–' };
+    el.innerHTML = '<div class="fp-l"><h2 class="fp-q">' + E(t.q) + '</h2>' + plate(f) + '</div><div class="fp-r"><div class="fp-opts">' + ch.map((c, i) => opt(i, (arrow[c] ? '<u>' + arrow[c] + '</u>' : '') + '<span>' + E(c) + '</span>')).join('') + '</div></div><div id="fmFb"></div>';
+    choose(el, dock, t.a, (ok) => verdict(ok, ok ? '정답' : '오답 (정답: ' + (t.a + 1) + '번)', note('정답 해설', '<p>' + E(t.why) + '</p>')));
   }
   function stScene(s, f, el, dock) {
-    const others = shuffle(F().filter((x) => x.id !== f.id)).sort((a, b) => (b.f === f.f) - (a.f === f.f)).slice(0, 3);
-    const opts = shuffle([f].concat(others)); let done = false;
-    el.innerHTML = '<p class="fm-q">' + E(s.s) + '</p><div class="fm-opts">' + opts.map((o, i) => '<button class="fm-opt l" data-i="' + i + '">' + E(o.name) + '</button>').join('') + '</div><div id="fmFb"></div>';
-    el.querySelectorAll('.fm-opt').forEach((b) => { b.onclick = () => {
-      if (done) return; done = true; const ok = opts[+b.dataset.i].id === f.id;
-      el.querySelectorAll('.fm-opt').forEach((x) => { if (opts[+x.dataset.i].id === f.id) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
-      document.getElementById('fmFb').innerHTML = '<div class="fm-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '정답' : '오답 · 정답은 ' + E(f.name)) + '</b>' + E(f.hook) + '<div class="fm-big fm-plate" style="margin-top:.7rem">' + T(build(f, { color: true }), 1) + '</div><p style="margin:.6rem 0 0">' + E(f.when) + '</p></div>';
-      paint(el); dockBtn(dock, '다음', () => next(ok));
-    }; });
+    const others = shuffle(F().filter((x) => x.id !== f.id && can(x.id))).sort((a, b) => (b.f === f.f) - (a.f === f.f)).slice(0, 3);
+    const opts = shuffle([f].concat(others)), a = opts.findIndex((o) => o.id === f.id);
+    el.innerHTML = '<div class="fp-l"><h2 class="fp-q">' + E(s.s) + '</h2><p class="fp-sub">이 상황에서 꺼낼 식</p></div><div class="fp-r"><div class="fp-opts">' + opts.map((o, i) => opt(i, '<b>' + E(o.name) + '</b>' + T(build(o, { plain: true })))).join('') + '</div></div><div id="fmFb"></div>';
+    // 보기에 식 이름이 있으므로 위 배지의 이름은 답하기 전까지 가린다
+    const badge = root.querySelector('.fp-badge'), name = badge.textContent; badge.textContent = folder(f.f).name;
+    choose(el, dock, a, (ok) => { badge.textContent = name; return verdict(ok, ok ? '정답' : '오답 (정답: ' + (a + 1) + '번)', note('정답 해설', '<p>' + E(f.hook) + '</p><p>' + E(f.when) + '</p>') + plate(f)); });
   }
   function stRecall(s, f, el, dock) {
-    el.innerHTML = '<p class="fm-q">' + E(f.name) + '의 식과 각 조각의 의미</p><p class="fm-par" style="color:var(--fm-sub)">' + E(f.hook) + '</p><div class="fm-vars" style="margin-top:.9rem">' + f.vars.map((v) => '<div class="fm-var">' + T(v[0]) + '<span>' + E(v[1]) + '</span></div>').join('') + '</div><div id="fmFb"></div>';
+    el.innerHTML = '<div class="fp-l"><h2 class="fp-q">식과 각 조각의 의미 떠올리기</h2><p class="fp-sub">' + E(f.hook) + '</p><div class="fp-cover">?</div></div><div class="fp-r"><div class="fm-vars">' + f.vars.map((v) => '<div class="fm-var">' + T(v[0]) + '<span>' + E(v[1]) + '</span></div>').join('') + '</div></div>';
     dockBtn(dock, '정답 보기', () => {
-      document.getElementById('fmFb').innerHTML = '<div class="fm-big fm-plate" style="margin-top:.9rem">' + T(build(f, { color: true }), 1) + '</div>' + legend(f);
+      el.querySelector('.fp-cover').outerHTML = plate(f); el.querySelector('.fp-r').innerHTML = legend(f);
       paint(el); dock.innerHTML = '';
-      dockBtn(dock, '틀림', () => next(false), 'line'); dockBtn(dock, '맞음', () => next(true));
+      dockBtn(dock, '틀림', () => { mark(false); next(false); }, 'no'); dockBtn(dock, '맞음', () => { mark(true); next(true); });
     });
   }
   function stSay(s, f, el, dock) {
     const q = s.q;
-    el.innerHTML = '<p class="fm-q">' + E(q.q) + '</p><p class="fm-par" style="color:var(--fm-sub);font-size:.86rem">30초 안에 소리 내어 답한 뒤 뼈대와 비교</p><div id="fmFb"></div>';
+    el.classList.add('fp-solo');
+    el.innerHTML = '<div class="fp-l"><h2 class="fp-q">' + E(q.q) + '</h2><div class="fp-timer" role="timer"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><circle class="run" cx="40" cy="40" r="36" pathLength="100"/></svg><b>30</b></div><p class="fp-ask">30초 안에 소리 내어 답한 뒤 뼈대와 비교</p></div><div id="fmFb" class="fp-r"></div>';
+    const num = el.querySelector('.fp-timer b'), end = Date.now() + 30000;
+    const tick = setInterval(() => { if (!num.isConnected) return clearInterval(tick); const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); num.textContent = left; if (!left) clearInterval(tick); }, 250);
     dockBtn(dock, '뼈대 보기', () => {
-      document.getElementById('fmFb').innerHTML = '<div class="fm-fb"><b>설명 순서</b><ol class="fm-st" style="margin-top:.4rem">' + f.say.map((x) => '<li><span><b>' + E(x[0]) + '</b> · ' + E(x[1]) + '</span></li>').join('') + '</ol><div class="fm-sec4" style="margin-top:1rem">답변 핵심</div><ul class="fm-pts">' + q.pts.map((x) => '<li>' + E(x) + '</li>').join('') + '</ul>' + (q.follow && q.follow.length ? '<div class="fm-sec4" style="margin-top:.9rem">꼬리질문</div><p class="fm-par" style="font-size:.86rem;color:var(--fm-sub)">' + q.follow.map(E).join('<br>') + '</p>' : '') + '</div>';
-      dock.innerHTML = ''; dockBtn(dock, '부족', () => next(false), 'line'); dockBtn(dock, '충분', () => next(true));
+      clearInterval(tick); el.querySelector('.fp-timer').remove(); el.querySelector('.fp-ask').remove();
+      el.querySelector('#fmFb').innerHTML = '<div class="fp-exp"><div class="fm-sec4">설명 순서</div><ol class="fm-st">' + f.say.map((x) => '<li><span><b>' + E(x[0]) + '</b> · ' + E(x[1]) + '</span></li>').join('') + '</ol><div class="fm-sec4">답변 핵심</div><ul class="fm-pts">' + q.pts.map((x) => '<li>' + E(x) + '</li>').join('') + '</ul>' + (q.follow && q.follow.length ? '<div class="fm-sec4">꼬리질문</div><p class="fm-par">' + q.follow.map(E).join('<br>') + '</p>' : '') + '</div>';
+      el.insertAdjacentHTML('beforeend', '<div class="fp-after">' + plate(f) + '</div>'); el.classList.remove('fp-solo');
+      paint(el); dock.innerHTML = ''; dockBtn(dock, '부족', () => { mark(false); next(false); }, 'no'); dockBtn(dock, '충분', () => { mark(true); next(true); });
     });
   }
+  // 결과: 문제 풀이 결과처럼 문항 하나를 웨이퍼의 칩 하나로 보여 준다
   function endView() {
-    const tot = sess.right + sess.wrong, c = counts();
-    const weak = Object.keys(sess.bad).map(byId).filter(Boolean);
-    let h = '<div class="fm-plate fm-end">' + (tot ? '<strong>' + sess.right + '<small> / ' + tot + '</small></strong><h3>정답</h3>' : '<h3>학습 완료</h3>') + '<p>외운 수식 ' + c.mast + ' / ' + c.total + ' · 연속 ' + streak() + '일</p></div>';
-    if (weak.length) h += '<div class="fm-lb">다시 볼 수식</div><div class="fm-list">' + weak.map((f) => '<button class="fm-it" data-a="card" data-id="' + f.id + '"><span class="fm-t"><b>' + E(f.name) + '</b><span>' + E(f.hook) + '</span></span>' + CHEV + '</button>').join('') + '</div>';
-    h += '<div class="fm-dock"><button class="fm-btn full" data-a="home">홈으로</button></div>';
-    root.innerHTML = h;
+    const tot = sess.right + sess.wrong, c = counts(), pct = tot ? Math.round(sess.right / tot * 100) : 100;
+    const weak = Object.keys(sess.bad).map(byId).filter(Boolean), again = { kind: sess.kind, arg: sess.arg }, first = !sess.shown; sess.shown = true;
+    const rows = sess.steps.map((x, k) => ({ x, ok: sess.res[k] })).filter((r) => r.x.type !== 'look').map((r) => ({ ok: r.ok === true, picked: r.ok === undefined ? -1 : 0 }));
+    let h = '<div class="fp fp-end"><div class="fp-card qcard"><p class="eyebrow">RESULT</p><h2>수식 연습 결과</h2>' + (rows.length && ctx.wafer ? ctx.wafer(rows) : '');
+    h += '<div class="fp-res"><p class="fp-pct"><b>' + pct + '</b><i>%</i></p><p class="fp-say">' + (!weak.length ? '모든 문제 정답' : pct >= 70 ? '틀린 식만 다시 보기 권장' : '수식 카드를 다시 읽고 재도전 권장') + '</p>';
+    h += '<div class="fp-kv"><div><span>정답</span><b>' + sess.right + '/' + tot + '</b></div><div><span>외운 수식</span><b>' + c.mast + '</b></div><div><span>연속 학습일</span><b>' + streak() + '</b></div></div>';
+    h += '<div class="fp-act">' + (again.kind === 'one' ? '<button class="fm-btn" data-a="one" data-id="' + again.arg + '">다시 풀기</button>' : '<button class="fm-btn" data-a="mode" data-m="' + again.arg + '">한 번 더</button>') + '<button class="fm-btn line" data-a="home">홈으로</button></div></div></div>';
+    if (weak.length) h += '<div class="fm-lb">다시 볼 수식</div><div class="fm-list">' + weak.map((f) => '<button class="fm-it" data-a="card" data-id="' + f.id + '"><span class="fm-t"><b>' + E(f.name) + '</b><span class="fm-pv">' + T(build(f, { color: true })) + '</span></span>' + CHEV + '</button>').join('') + '</div>';
+    root.innerHTML = h + '</div>';
+    if (ctx.bar) ctx.bar();
+    if (first && tot && pct >= 80 && ctx.cheer) setTimeout(ctx.cheer, 500);
   }
 
   // ---------- 진행 ----------

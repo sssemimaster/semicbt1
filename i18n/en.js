@@ -1,5 +1,17 @@
 /* 영어 사전 (한국어 원문 → 영어). 직접 고쳐도 돼요: 키는 화면에 보이는 한국어 그대로, 숫자는 {0} {1} 자리로. */
 window.I18N_EN = {
+/* 수식 연습 */
+  "빈칸 풀이": "Missing pieces",
+  "빈칸에 들어갈 조각은?": "Which piece fills the blank?",
+  "완성된 식": "Completed formula",
+  "수식 연습": "Formula practice",
+  "수식 연습 결과": "Formula practice results",
+  "수식 카드를 다시 읽고 재도전 권장": "Reread the formula cards and try again",
+  "틀린 식만 다시 보기 권장": "Review the formulas you missed",
+  "이 상황에서 꺼낼 식": "Which formula fits this situation",
+  "정답 해설": "Explanation",
+  "한 번 더": "One more round",
+  "식과 각 조각의 의미 떠올리기": "Recall the formula and what each piece means",
 /* 단어장 카드 */
 "풀이": "In plain words",
 "함께 보는 용어": "See also",
