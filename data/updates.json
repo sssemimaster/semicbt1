@@ -2,6 +2,7 @@
   {
     "date": "2027-01-02",
     "ko": [
+      "공정·패키징 이론 5편 다시 쓰기: 품질 용어·작업 표준서·에피택시·보잉·TSV",
       "패키징 이론 5편 다시 쓰기: 패키지 종류·팬아웃·와이어 본딩·몰딩·백그라인딩과 다이싱",
       "패키징·배선 이론 5편 다시 쓰기: 배리어 메탈·플립칩·하이브리드 본딩·패키지 열 방출·2.5D 인터포저",
       "공개 이론 글 끝에 확인 문제 3개 추가(O·X, 고르기, 순서 맞추기)",
@@ -16,6 +17,7 @@
       "EDS 이론 보강: EDS 테스트·리페어·번인·수율에 직접 움직여 보는 그림 14개와 새 내용 추가"
     ],
     "en": [
+      "Rewrote five articles: quality terms, work standards, epitaxy, bowing and TSV",
       "Rewrote five packaging articles: package types, fan-out, wire bonding, moulding, and backgrinding and dicing",
       "Rewrote five packaging and metallization articles: barrier metal, flip chip, hybrid bonding, package heat dissipation and 2.5D interposer",
       "Three quick-check questions at the end of each public theory article (true/false, choose, put in order)",
