@@ -8365,5 +8365,20 @@ Object.assign(window.I18N_EN, {
 "식각 챔버 무료": "Etch chamber free",
 "장비·소자·패키지를 3D로 분해": "Tools, devices and packages in 3D",
 "장비부터 소자까지, 안쪽을 열어 보는 반도체": "Open up tools and devices (text in Korean)",
-"분해 도감으로 돌아가기": "Back to the teardown atlas"
+"분해 도감으로 돌아가기": "Back to the teardown atlas",
+  // 이론 폴더 카드
+  "기초 · 소자 · 8대 공정 · 차세대 기술": "Fundamentals · Devices · 8 processes · Next-gen",
+  "장비 사용 · 현장 · 분석·품질 · 설계 직무": "Equipment · Field · Quality · Design",
+  "순서대로 읽는 하루 분량": "A daily portion, in order",
+  "모래에서 칩까지 8단계": "From sand to chip in 8 steps",
+  "반도체의 성질과 전류의 원리": "Material properties and how current flows",
+  "트랜지스터와 메모리의 동작": "How transistors and memory work",
+  "웨이퍼에서 칩까지의 제조 순서": "From wafer to chip, step by step",
+  "차세대 소자와 첨단 패키징": "Next-gen devices and advanced packaging",
+  "분류 밖의 글": "Other articles",
+  "장비 구조 · 레시피 · 이상 대응": "Tool structure · Recipes · Troubleshooting",
+  "안전 · 생산 용어 · 설비 · 알람": "Safety · Terms · Equipment · Alarms",
+  "이상 감지에서 재발 방지까지": "From detection to prevention",
+  "사양에서 테이프아웃까지": "From spec to tape-out",
+  "무료 · 이용권": "Free · Pass"
 });
