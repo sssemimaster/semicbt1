@@ -20,7 +20,7 @@
   <!-- 앱 설치 정보. PWABuilder 같은 도구는 스크립트를 실행하지 않고 HTML 에서 찾으므로 여기에 그대로 적는다 -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <meta name="description" content="설계 이야기에는 RTL, 넷리스트, GDS, PPA 같은 말이 계속 나온다. 이 말들은 따로 외우기보다 칩이 점점 구체적인 모양으로 바뀌는 순서의 이름으로 보면 쉽다."><link rel="canonical" href="https://semicarve.com/theory/th-f5a1304f/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="설계 용어 (RTL · Netlist · GDS · PPA) 정리 — 설계 직무 | 반도체 새김"><meta property="og:description" content="설계 이야기에는 RTL, 넷리스트, GDS, PPA 같은 말이 계속 나온다. 이 말들은 따로 외우기보다 칩이 점점 구체적인 모양으로 바뀌는 순서의 이름으로 보면 쉽다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-f5a1304f/">
+  <meta name="description" content="설계 이야기에는 RTL, 넷리스트, GDS, PPA 같은 말이 계속 나온다. 대부분은 칩이 점점 구체적인 모양으로 바뀌는 순서에 붙은 이름이다."><link rel="canonical" href="https://semicarve.com/theory/th-f5a1304f/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="설계 용어 (RTL · Netlist · GDS · PPA) 정리 — 설계 직무 | 반도체 새김"><meta property="og:description" content="설계 이야기에는 RTL, 넷리스트, GDS, PPA 같은 말이 계속 나온다. 대부분은 칩이 점점 구체적인 모양으로 바뀌는 순서에 붙은 이름이다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-f5a1304f/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -2048,7 +2048,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "설계 용어 (RTL · Netlist · GDS · PPA)", "description": "설계 이야기에는 RTL, 넷리스트, GDS, PPA 같은 말이 계속 나온다. 이 말들은 따로 외우기보다 칩이 점점 구체적인 모양으로 바뀌는 순서의 이름으로 보면 쉽다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f5a1304f/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "설계 용어 (RTL · Netlist · GDS · PPA)"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "설계 용어 (RTL · Netlist · GDS · PPA)", "description": "설계 이야기에는 RTL, 넷리스트, GDS, PPA 같은 말이 계속 나온다. 대부분은 칩이 점점 구체적인 모양으로 바뀌는 순서에 붙은 이름이다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-f5a1304f/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "설계 용어 (RTL · Netlist · GDS · PPA)"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2680,26 +2680,55 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">심화 이론 <span class="opacity-50">/</span> 설계 직무 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">설계 용어 (RTL · Netlist · GDS · PPA)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#설계 직무</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#RTL</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#넷리스트</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#GDS</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#PPA</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">✏️ 개요</span>설계 용어, 변환의 이름</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">심화 이론 <span class="opacity-50">/</span> 설계 직무 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">설계 용어 (RTL · Netlist · GDS · PPA)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#설계 직무</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#RTL</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#넷리스트</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#GDS</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#PPA</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">✏️ 개요</span>구체화 순서의 이름</div>
 
 <p class="th-gist">설계 용어는 칩이 점점 구체화되는 순서의 이름이다.</p>
 
-<p>설계 이야기에는 RTL, 넷리스트, GDS, PPA 같은 말이 계속 나온다. 이 말들은 따로 외우기보다 <strong>칩이 점점 구체적인 모양으로 바뀌는 순서의 이름</strong>으로 보면 쉽다. 같은 덧셈기도 처음에는 "두 수를 더한다"는 말이고, 그다음 코드가 되고, 게이트가 되고, 마지막에 도형이 된다. 낯선 용어를 만날 때마다 "이 말은 그 흐름의 어디를 가리키는가"를 물어보면 대부분 정리된다.</p>
+<p>설계 이야기에는 RTL, 넷리스트, GDS, PPA 같은 말이 계속 나온다. 대부분은 <strong>칩이 점점 구체적인 모양으로 바뀌는 순서</strong>에 붙은 이름이다. 같은 덧셈도 처음에는 "두 수를 더한다"는 말이고, 그다음 코드가 되고, 게이트가 되고, 마지막에 도형이 된다.</p>
 <figure class="dg" data-dg="dsn-abs" data-cap="같은 덧셈기를 네 가지 수준으로 본다: 동작, RTL, 넷리스트, GDS"></figure>
 
-<p>위에서 아래로 갈수록 <strong>정해진 것이 많아진다.</strong> 동작 수준에서는 어떤 회로로 만들지 정해지지 않았고, RTL에서는 레지스터와 계산이 정해지고, 넷리스트에서는 실제 게이트가 정해지고, GDS에서는 도형의 위치까지 정해진다. 이렇게 수준을 나누는 것을 <button type="button" class="th-term" data-def="같은 회로를 얼마나 자세히 보는지의 단계. 높을수록 간단하고 낮을수록 자세하다.">추상화 수준(Abstraction level)</button>이라고 한다.</p>
-<p>수준이 높을수록 사람이 다루기 쉽고, 낮을수록 도구와 제조가 다루기 쉽다. 설계자는 사람이 이해할 수 있는 가장 높은 수준(RTL)에서 일하고, 낮은 수준으로 내려가는 번역은 도구에 맡긴다. 이 분업이 수십억 개의 트랜지스터를 가진 칩을 설계할 수 있게 해 주는 힘이다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>수준</th>
+<th>정해진 것</th>
+<th>정해지지 않은 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>동작</td>
+<td>무엇을 계산하는가</td>
+<td>회로 구조</td>
+</tr>
+<tr>
+<td>RTL</td>
+<td>레지스터와 계산의 흐름</td>
+<td>어떤 게이트를 쓰는가</td>
+</tr>
+<tr>
+<td>넷리스트</td>
+<td>게이트의 종류와 연결</td>
+<td>칩 위의 위치</td>
+</tr>
+<tr>
+<td>GDS</td>
+<td>도형의 위치와 크기</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>이렇게 수준을 나누는 것을 <button type="button" class="th-term" data-def="같은 회로를 얼마나 자세히 보는지의 단계. 높을수록 간단하고 낮을수록 자세하다.">추상화 수준(Abstraction level)</button>이라고 한다. 수준이 높을수록 사람이 다루기 쉽고, 낮을수록 도구와 제조가 다루기 쉽다. 설계자는 RTL에서 일하고 아래로 내려가는 번역은 도구에 맡긴다. 이 분업이 수십억 트랜지스터 칩의 설계를 가능하게 한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 파일</span>RTL, 넷리스트, GDS</div>
 
 <p class="th-gist">RTL은 코드, 넷리스트는 게이트 연결, GDS는 도형이다.</p>
 
-<p>설계가 거치는 세 가지 주요 파일은 다음과 같다.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>용어</th>
 <th>한 줄 뜻</th>
-<th>누가 만드나</th>
+<th>만드는 쪽</th>
 </tr>
 </thead>
 <tbody>
@@ -2720,60 +2749,130 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tr>
 </tbody>
 </table></div>
-<p><strong>RTL</strong>은 Register Transfer Level의 줄임말로, 레지스터 사이로 데이터가 어떻게 오가는지를 코드로 적은 수준이다. 설계자가 직접 쓰는 가장 높은 수준의 파일이다. 사람이 읽을 수 있고 시뮬레이션으로 동작을 확인할 수 있어서, 검증도 이 수준에서 이루어진다.</p>
-<p><strong>넷리스트</strong>는 합성 도구가 RTL에서 만들어 내는 게이트의 연결 목록이다. 이 단계부터 속도와 면적을 숫자로 잴 수 있다. 코드에서는 "더한다"였던 것이 "어떤 게이트 몇 개가 이렇게 이어진다"로 바뀌기 때문이다. 사람이 읽을 수는 있지만 양이 방대해서 보통은 도구가 읽는다.</p>
-<p><strong>GDS</strong>는 칩 레이아웃을 담은 파일 형식이고, 이 파일이 마스크 제작의 입력이 된다. 게이트의 위치와 배선이 모두 도형의 좌표로 적혀 있다. 이 파일을 제조에 넘기는 일이 테이프아웃이다.</p>
-<div class="custom-highlight-box">[읽는 법] "RTL 나왔다", "넷리스트 받았다", "GDS 넘겼다"는 말은 곧 <strong>지금 흐름의 어디에 있다</strong>는 뜻이다. 회의에서 이 세 단어만 알아들어도 진행 상황이 보인다.</div>
+<p><strong>RTL</strong>(Register Transfer Level)은 레지스터 사이로 데이터가 어떻게 오가는지를 코드로 적은 수준이다. 사람이 읽을 수 있고 시뮬레이션으로 동작을 확인할 수 있어 검증도 이 수준에서 이루어진다.</p>
+<p><strong>넷리스트</strong>는 합성 도구가 RTL에서 만들어 내는 게이트 연결 목록이다. "더한다"가 "어떤 게이트 몇 개가 이렇게 이어진다"로 바뀌므로, 이 단계부터 속도와 면적을 숫자로 잴 수 있다.</p>
+<p><strong>GDS</strong>는 칩 레이아웃을 담는 파일 형식(GDSII)이며 마스크 제작의 입력이 된다. 게이트의 위치와 배선이 모두 층별 도형의 좌표로 적힌다. 이 파일을 제조에 넘기는 일이 테이프아웃이다.</p>
+<div class="custom-highlight-box">[언어와 파일 형식] RTL은 주로 Verilog와 SystemVerilog로 쓴다. 두 언어는 2009년부터 하나의 표준(IEEE 1800)으로 합쳐졌다. 레이아웃 파일은 GDSII보다 용량이 작은 OASIS 형식도 함께 쓰인다.</div>
 
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 대화</span>실제 대화에서 만나는 문장</div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 대화</span>회의에서 만나는 문장</div>
 
 <p class="th-gist">회의의 한 문장은 지금 흐름의 어디인지를 알려 준다.</p>
 
-<p>용어가 실제로 어떻게 쓰이는지 몇 문장으로 익혀 두면 이후 글이 훨씬 편하다.</p>
-<ul>
-<li>"RTL을 고쳤더니 검증이 다시 돈다" — 코드를 바꾸면 검증을 처음부터 다시 해야 한다는 뜻이다.</li>
-<li>"넷리스트 기준으로 타이밍이 안 맞는다" — 합성 결과에서 시간이 모자란다는 뜻이다. 코드 문제인지 제약 문제인지 가려야 한다.</li>
-<li>"GDS 전에 DRC를 돌린다" — 제조에 넘기기 전에 도형이 공정 규칙을 지키는지 확인한다는 뜻이다.</li>
-<li>"이번 칩은 전력이 우선이다" — PPA 중 전력에 무게를 둔다는 뜻이고, 속도 목표가 조금 낮아질 수 있다.</li>
-</ul>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 변환</span>변환을 돕는 약속과 점검</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>문장</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"RTL을 고쳐서 검증이 다시 돈다"</td>
+<td>코드가 바뀌었으니 테스트를 처음부터 다시 확인해야 한다</td>
+</tr>
+<tr>
+<td>"넷리스트에서 타이밍이 안 맞는다"</td>
+<td>합성 결과에서 시간이 모자란다. 코드와 제약 중 원인을 가려야 한다</td>
+</tr>
+<tr>
+<td>"GDS 전에 DRC를 돌린다"</td>
+<td>제조에 넘기기 전에 도형이 공정 규칙을 지키는지 확인한다</td>
+</tr>
+<tr>
+<td>"이번 칩은 전력이 우선이다"</td>
+<td>PPA 중 전력에 무게를 둔다. 속도 목표가 낮아질 수 있다</td>
+</tr>
+</tbody>
+</table></div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 약속</span>변환을 돕는 파일과 점검</div>
 
 <p class="th-gist">SDC는 속도 목표, PDK는 공정 설명서, STA와 DRC는 점검이다.</p>
 
-<p>세 파일 사이를 오가는 데는 몇 가지 약속과 점검이 곁든다.</p>
+<p>세 파일 사이를 오가는 데는 약속과 점검이 곁든다.</p>
 <figure class="dg" data-dg="dsn-terms" data-cap="자주 만나는 설계 용어 지도: RTL, 넷리스트, GDS와 SDC, PDK, STA·DRC"></figure>
 
-<p><button type="button" class="th-term" data-def="Synopsys Design Constraints. 클록 주기와 입출력 시간처럼 지켜야 할 속도 목표를 적은 제약 파일. 합성과 타이밍 점검이 모두 이 파일을 읽는다.">SDC</button>는 속도 목표를 적은 제약 파일이다. 도구는 이 목표에 맞춰 게이트를 고르고 배치한다. <button type="button" class="th-term" data-def="Process Design Kit. 파운드리가 설계자에게 주는 공정 설명서 묶음. 트랜지스터 모델, 설계 규칙, 표준 셀 라이브러리가 들어 있다.">PDK</button>는 파운드리가 주는 공정 설명서 묶음이다. 설계는 이 묶음에 있는 부품과 규칙으로만 만들 수 있다.</p>
-<p>STA와 DRC는 점검의 이름이다. STA는 모든 경로가 시간 안에 도착하는지를, DRC는 도형이 공정 규칙을 지키는지를 확인한다. 하나는 시간의 점검이고 하나는 모양의 점검이라고 기억해 두면 헷갈리지 않는다.</p>
+<p><button type="button" class="th-term" data-def="Synopsys Design Constraints. 클록 주기와 입출력 시간처럼 지켜야 할 속도 목표를 적은 제약 파일. 합성과 타이밍 점검이 모두 이 파일을 읽는다.">SDC</button>는 속도 목표를 적은 제약 파일로, 도구는 이 목표에 맞춰 게이트를 고르고 배치한다. <button type="button" class="th-term" data-def="Process Design Kit. 파운드리가 설계자에게 주는 공정 설명서 묶음. 트랜지스터 모델, 설계 규칙, 표준 셀 라이브러리가 들어 있다.">PDK</button>는 파운드리가 주는 공정 설명서 묶음이며, 설계는 이 안의 부품과 규칙으로만 만들 수 있다.</p>
+<p><strong>STA</strong>는 모든 경로가 시간 안에 도착하는지를, <strong>DRC</strong>는 도형이 공정 규칙을 지키는지를 확인한다. 하나는 시간의 점검, 하나는 모양의 점검이다.</p>
 <details class="th-toggle"><summary>표준 셀이란</summary><div class="th-tg-body">합성 도구가 게이트를 고를 때 쓰는 미리 만들어 둔 부품 모음이다. AND, OR, 플립플롭 같은 기본 게이트가 크기와 속도별로 갖춰져 있고, 파운드리나 라이브러리 회사가 PDK의 일부로 준다. 설계자가 게이트를 처음부터 그리지 않고 이 셀을 가져다 쓰기 때문에 '표준'이라고 부른다.</div></details>
+
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 재료</span>설계에 가져다 쓰는 부품</div>
+
+<p class="th-gist">칩은 전부 새로 그리지 않고 검증된 부품을 조립해 만든다.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>부품</th>
+<th>내용</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>표준 셀</td>
+<td>높이를 맞춘 작은 논리 부품</td>
+<td>NAND, 인버터, 플립플롭</td>
+</tr>
+<tr>
+<td>메모리 매크로</td>
+<td>크기를 지정해 생성하는 메모리 블록</td>
+<td>SRAM</td>
+</tr>
+<tr>
+<td>IP</td>
+<td>다른 곳에서 만들어 검증한 설계 블록</td>
+<td>프로세서 코어, 통신 인터페이스, PLL</td>
+</tr>
+<tr>
+<td>입출력 셀</td>
+<td>칩 바깥과 만나는 가장자리 회로</td>
+<td>핀 구동 회로, 정전기 보호</td>
+</tr>
+</tbody>
+</table></div>
+<p>IP는 코드 형태로 받는 <strong>소프트 IP</strong>와 특정 공정의 레이아웃으로 받는 <strong>하드 IP</strong>로 나뉜다. 소프트 IP는 공정을 바꾸기 쉽고, 하드 IP는 성능과 면적이 확정돼 있다.</p>
+<div class="custom-highlight-box">[라이브러리 파일] 도구는 부품 하나를 여러 파일로 읽는다. 지연과 전력은 타이밍 라이브러리(.lib)에, 크기와 핀 위치는 LEF에, 실제 도형은 GDS에 담긴다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 목표</span>PPA, 세 가지 목표</div>
 
 <p class="th-gist">속도, 전력, 면적은 서로 맞바꾸는 관계다.</p>
 
-<p>설계는 늘 세 가지를 동시에 저울질한다.</p>
 <figure class="dg" data-dg="dsn-ppa" data-cap="PPA: 속도(Performance), 전력(Power), 면적(Area)의 균형"></figure>
 
-<p><strong>속도</strong>는 칩이 얼마나 빨리 일하는지, <strong>전력</strong>은 얼마나 쓰는지, <strong>면적</strong>은 칩이 얼마나 큰지다. 영어 머리글자를 모아 PPA라고 부른다. 속도를 높이면 전력과 면적이 함께 늘기 쉽고, 전력을 줄이면 속도가 느려지기 쉽다. 면적을 줄이면 같은 웨이퍼에서 칩이 더 많이 나와 원가가 낮아지지만 속도 여유가 줄어든다. 그래서 설계 목표는 "PPA 중 무엇을 우선하는가"로 정해진다. 서버 칩은 속도, 배터리 기기는 전력, 가격이 중요한 칩은 면적에 무게를 둔다.</p>
-<p>예를 들어 스마트워치용 칩은 배터리가 곧 수명이라서 전력을 먼저 줄이고, 속도는 필요한 만큼만 맞춘다. 데이터센터용 칩은 전기 요금을 감수하고서라도 속도를 끌어올린다. 같은 덧셈기라도 어디에 쓰이느냐에 따라 다른 모양으로 설계된다. 이 선택이 곧 아키텍처 단계의 큰 결정이다.</p>
+<p><strong>속도</strong>는 칩이 얼마나 빨리 일하는지, <strong>전력</strong>은 얼마나 쓰는지, <strong>면적</strong>은 얼마나 큰지다. 영어 머리글자를 모아 PPA라 부른다. 속도를 높이면 전력과 면적이 함께 늘기 쉽고, 면적을 줄이면 웨이퍼당 칩이 늘어 원가는 낮아지지만 속도 여유가 줄어든다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>제품</th>
+<th>먼저 보는 것</th>
+<th>까닭</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서버 칩</td>
+<td>속도</td>
+<td>처리량이 곧 가치다</td>
+</tr>
+<tr>
+<td>배터리 기기</td>
+<td>전력</td>
+<td>사용 시간이 정해진다</td>
+</tr>
+<tr>
+<td>가격이 중요한 칩</td>
+<td>면적</td>
+<td>원가가 면적을 따라간다</td>
+</tr>
+</tbody>
+</table></div>
 <details class="th-toggle"><summary>PPA는 어느 단계에서 정해지나</summary><div class="th-tg-body">큰 방향은 스펙과 아키텍처 단계에서 정해지고, 합성과 물리설계에서 도구가 그 목표에 맞추어 세부를 다듬는다. 뒷단에서 목표를 바꾸면 앞 단계로 되돌아가야 하는 일이 많아서, 목표는 가능한 한 앞에서 분명히 정한다.</div></details>
 
-<div class="custom-highlight-box">[주의] PPA의 셋은 서로 독립이 아니다. 어느 한 가지만 좋다고 말하면 나머지가 어떤지 되묻는다. "좋다"는 말에는 <strong>무엇을 기준으로</strong> 좋은지가 함께 있어야 한다.</div>
+<div class="custom-highlight-box">[비교의 기준] PPA 셋은 서로 독립이 아니다. 한 가지만 좋다는 설명에는 나머지 둘의 조건이 함께 있어야 비교가 된다. 같은 전력에서의 속도, 같은 속도에서의 전력처럼 하나를 묶어 두고 본다.</div>
 
-<p>맞바꿈은 전원 전압 하나만 바꾸어도 드러난다. 동적 전력은 전압의 제곱과 주파수에 비례하므로, 전압을 올려 빨라지면 전력은 훨씬 크게 는다. 아래 모형에서 0.8 V를 1.0 V로 올리면 속도는 약 24 % 늘지만 전력은 약 두 배가 된다.</p>
+<p>맞바꿈은 전원 전압 하나만 바꾸어도 드러난다. 동적 전력은 전압의 제곱과 주파수에 비례하므로, 전압을 올려 빨라지면 전력은 훨씬 크게 는다. 아래 모형에서 0.8 V를 1.0 V로 올리면 속도는 약 24 % 늘지만 전력은 약 두 배가 된다.</p>
 <figure class="lv-fig" data-lv="dsn-vf"></figure>
 
-<div class="custom-badge-heading"><span class="custom-badge">🧠 정리</span>핵심 정리</div>
-
-<p class="th-gist">RTL, 넷리스트, GDS, PPA가 설계 대화의 기본 어휘다.</p>
-
-<ul>
-<li>설계 용어는 칩이 점점 구체화되는 순서의 이름이다. 동작에서 RTL, 넷리스트, GDS로 갈수록 정해진 것이 많아진다.</li>
-<li>RTL은 설계자가 쓴 코드, 넷리스트는 합성 도구가 만든 게이트 연결, GDS는 제조에 넘기는 도형 파일이다.</li>
-<li>SDC는 속도 목표, PDK는 공정 설명서, STA는 시간 점검, DRC는 모양 점검이다.</li>
-<li>PPA(속도·전력·면적)는 서로 맞바꾸는 관계라서, 좋은 설계인지는 무엇을 기준으로 보는지부터 정해야 한다.</li>
-<li>이 네 가지 말(RTL, 넷리스트, GDS, PPA)을 알면 설계 이야기의 절반은 따라갈 수 있다. 다음 글부터는 각 단계를 하나씩 깊이 살펴본다.</li>
-</ul>
 <figure class="th-qz"><figcaption class="qz-head"><b>확인 문제</b></figcaption><ol><li><p>칩이 구체화되는 순서대로 누르세요.</p><ul><li>GDS(도형)</li><li>Netlist(게이트 연결)</li><li>RTL(코드)</li></ul><details><summary>정답</summary><p>RTL(코드) → Netlist(게이트 연결) → GDS(도형) · 점점 실제 모양에 가까워진다.</p></details></li><li><p>PPA가 뜻하는 세 가지는?</p><ul><li>가격, 생산, 출하</li><li>공정, 패키지, 분석</li><li>속도(성능), 전력, 면적</li><li>압력, 전력, 정렬</li></ul><details><summary>정답</summary><p>속도(성능), 전력, 면적 · 서로 맞바꾸는 관계다.</p></details></li><li><p>설계에 속도 목표를 알려 주는 파일은?</p><ul><li>FOUP</li><li>GDS</li><li>SDC</li><li>SOP</li></ul><details><summary>정답</summary><p>SDC · PDK는 공정 설명서다.</p></details></li></ol></figure></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-728d20cb/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 설계 직무 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-12a1f01a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">칩 설계 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-71944c8d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">논리회로 복습</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-0d974c8b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">클록과 타이밍 기초</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

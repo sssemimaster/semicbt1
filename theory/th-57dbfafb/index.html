@@ -20,7 +20,7 @@
   <!-- 앱 설치 정보. PWABuilder 같은 도구는 스크립트를 실행하지 않고 HTML 에서 찾으므로 여기에 그대로 적는다 -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <meta name="description" content="웨이퍼 한 장에서 쓸 만한 칩이 몇 퍼센트나 나오는가가 수율이다. 수율은 공정 담당이 책임지는 숫자로 알려져 있지만, 같은 공정에서 같은 장비로 만들어도 어떤 설계인가에 따라 수율이 크게 다르다."><link rel="canonical" href="https://semicarve.com/theory/th-57dbfafb/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="설계가 수율에 미치는 영향 정리 — 설계 직무 | 반도체 새김"><meta property="og:description" content="웨이퍼 한 장에서 쓸 만한 칩이 몇 퍼센트나 나오는가가 수율이다. 수율은 공정 담당이 책임지는 숫자로 알려져 있지만, 같은 공정에서 같은 장비로 만들어도 어떤 설계인가에 따라 수율이 크게 다르다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-57dbfafb/">
+  <meta name="description" content="웨이퍼 한 장에서 쓸 만한 칩이 나오는 비율이 수율이다. 공정이 책임지는 숫자로 알려져 있지만, 같은 장비와 공정에서도 설계에 따라 수율이 크게 다르다. 불량의 원인은 크게 둘로 갈린다."><link rel="canonical" href="https://semicarve.com/theory/th-57dbfafb/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="설계가 수율에 미치는 영향 정리 — 설계 직무 | 반도체 새김"><meta property="og:description" content="웨이퍼 한 장에서 쓸 만한 칩이 나오는 비율이 수율이다. 공정이 책임지는 숫자로 알려져 있지만, 같은 장비와 공정에서도 설계에 따라 수율이 크게 다르다. 불량의 원인은 크게 둘로 갈린다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-57dbfafb/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -2048,7 +2048,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "설계가 수율에 미치는 영향", "description": "웨이퍼 한 장에서 쓸 만한 칩이 몇 퍼센트나 나오는가가 수율이다. 수율은 공정 담당이 책임지는 숫자로 알려져 있지만, 같은 공정에서 같은 장비로 만들어도 어떤 설계인가에 따라 수율이 크게 다르다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-57dbfafb/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "설계가 수율에 미치는 영향"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "설계가 수율에 미치는 영향", "description": "웨이퍼 한 장에서 쓸 만한 칩이 나오는 비율이 수율이다. 공정이 책임지는 숫자로 알려져 있지만, 같은 장비와 공정에서도 설계에 따라 수율이 크게 다르다. 불량의 원인은 크게 둘로 갈린다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-57dbfafb/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "설계가 수율에 미치는 영향"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2680,71 +2680,218 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">심화 이론 <span class="opacity-50">/</span> 설계 직무 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">설계가 수율에 미치는 영향</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#설계 직무</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#수율</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#면적</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#DFM</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">✏️ 개요</span>같은 공정에서 다른 수율이 나오는 이유</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">심화 이론 <span class="opacity-50">/</span> 설계 직무 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">설계가 수율에 미치는 영향</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#설계 직무</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#수율</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#면적</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#DFM</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">✏️ 개요</span>같은 공정, 다른 수율</div>
 
 <p class="th-gist">같은 공정에서도 면적, 여유, 모양이라는 설계 선택에 따라 수율이 달라진다.</p>
 
-<p>웨이퍼 한 장에서 <strong>쓸 만한 칩이 몇 퍼센트나 나오는가</strong>가 수율이다. 수율은 공정 담당이 책임지는 숫자로 알려져 있지만, 같은 공정에서 같은 장비로 만들어도 <strong>어떤 설계인가에 따라 수율이 크게 다르다.</strong> 설계가 수율의 출발점을 정하는 셈이다.</p>
-<p>설계가 수율을 바꾸는 길은 크게 세 가지다. <strong>칩의 면적</strong>, 규칙에 얼마나 <strong>여유</strong>를 두었는가, 그리고 모양이 얼마나 <strong>규칙적</strong>인가이다. 하나씩 보면 모두 앞선 글에서 본 선택이 수율로 돌아오는 모습이다.</p>
-<p><button type="button" class="th-term" data-def="yield. 웨이퍼 위에 만든 칩 중 정상 동작하는 칩의 비율. 면적이 작고 불량 원인이 적을수록 높다.">수율</button></p>
-<div class="custom-highlight-box">[읽는 법] 이 글은 <strong>설계 선택 하나가 수율에 어떻게 이어지는가</strong>를 세 장의 그림으로 짚는다. 정확한 수율 계산식보다 방향을 읽는 것이 목적이다.</div>
-
+<p>웨이퍼 한 장에서 쓸 만한 칩이 나오는 비율이 <button type="button" class="th-term" data-def="yield. 웨이퍼 위에 만든 칩 중 정상 동작하는 칩의 비율. 면적이 작고 불량 원인이 적을수록 높다.">수율</button>이다. 공정이 책임지는 숫자로 알려져 있지만, 같은 장비와 공정에서도 <strong>설계에 따라 수율이 크게 다르다.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>설계 선택</th>
+<th>수율에 좋은 방향</th>
+<th>치르는 대가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>면적</td>
+<td>작게</td>
+<td>기능이나 성능을 덜어야 할 수 있다</td>
+</tr>
+<tr>
+<td>규칙의 여유</td>
+<td>최솟값에서 물러나기</td>
+<td>면적과 지연이 늘 수 있다</td>
+</tr>
+<tr>
+<td>모양의 규칙성</td>
+<td>반복되게</td>
+<td>배치의 자유가 줄어든다</td>
+</tr>
+</tbody>
+</table></div>
+<p>불량의 원인은 크게 둘로 갈린다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>종류</th>
+<th>원인</th>
+<th>나타나는 모습</th>
+<th>설계의 대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>무작위 결함</td>
+<td>입자, 막의 핀홀</td>
+<td>위치가 흩어진다</td>
+<td>면적 줄이기, 예비 회로</td>
+</tr>
+<tr>
+<td>계통 결함</td>
+<td>특정 모양에서 되풀이되는 공정 한계</td>
+<td>같은 자리에 반복된다</td>
+<td>약한 모양 피하기, 여유 두기</td>
+</tr>
+</tbody>
+</table></div>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 면적</span>작은 칩의 높은 생존율</div>
 
 <p class="th-gist">칩이 클수록 결함을 맞을 확률이 커지고 웨이퍼당 개수도 준다.</p>
 
-<p>웨이퍼 위의 불량은 대체로 <strong>입자나 결함이 무작위로 떨어지는 것</strong>에서 시작한다. 결함이 칩 위에 떨어지면 그 칩은 불량이다. 칩이 클수록 결함이 떨어질 면적이 크므로 불량이 날 확률이 커진다.</p>
+<p>결함이 무작위로 떨어진다면, 칩이 클수록 결함을 맞을 확률이 커진다.</p>
 <figure class="dg" data-dg="dsn-yarea" data-cap="칩 면적과 수율: 같은 결함 수라도 큰 칩일수록 더 많이 맞아 불량이 된다"></figure>
 
-<p>그림처럼 같은 웨이퍼에 같은 수의 결함이 떨어져도, 작은 칩은 대부분 살아남고 큰 칩은 절반 넘게 불량이 된다. 그리고 큰 칩은 웨이퍼 한 장에서 <strong>나오는 개수 자체가 적다.</strong> 그래서 면적이 두 배가 되면 <strong>칩 값이 두 배보다 훨씬 더 오른다.</strong></p>
-<p>이것이 앞선 글에서 면적을 아끼려는 이유다. 합성에서 면적을 줄이고, 배치에서 사용률을 높이고, 필요 없는 기능을 덜어 내는 일은 모두 비용으로 돌아온다. 면적은 속도, 전력과 함께 설계의 세 번째 축이면서 <strong>가장 직접 돈으로 바뀌는 축</strong>이다.</p>
-<p>수율을 대략 가늠하는 식도 이 생각을 따른다. 결함이 웨이퍼 위에 무작위로 떨어진다고 보고, 칩 하나의 면적과 단위 면적당 결함 수를 곱한 값이 클수록 수율이 지수적으로 떨어진다. 정확한 값은 공정마다 다르지만, 읽을 것은 <strong>면적이 커질수록 수율이 직선이 아니라 곡선으로 꺾여 내려간다</strong>는 방향이다.</p>
+<p>큰 칩은 웨이퍼 한 장에서 <strong>나오는 개수 자체도 적다.</strong> 그래서 면적이 두 배가 되면 <strong>칩 값은 두 배보다 훨씬 더 오른다.</strong> 면적은 속도, 전력과 함께 설계의 세 축이면서 <strong>가장 직접 돈으로 바뀌는 축</strong>이다.</p>
+<p>가장 단순한 푸아송 모형에서 수율은 exp(−A·D)다. A는 칩 면적, D는 단위 면적당 치명 결함 수다. D가 0.2개/cm²일 때의 값은 다음과 같다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>칩 면적</th>
+<th>수율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 cm²</td>
+<td>약 82 %</td>
+</tr>
+<tr>
+<td>2 cm²</td>
+<td>약 67 %</td>
+</tr>
+<tr>
+<td>4 cm²</td>
+<td>약 45 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>실제 공정은 결함이 몰려 생기는 경향이 있어, 이 식보다 큰 칩의 수율이 덜 나쁘게 나오는 수정 모형도 쓴다.</p>
 <details class="th-toggle"><summary>왜 큰 칩의 값이 면적보다 더 크게 오를까</summary><div class="th-tg-body">면적이 커지면 세 가지가 함께 나빠진다. 웨이퍼 한 장에서 얻는 칩 수가 줄고, 칩 하나가 결함을 맞을 확률이 커져 수율이 떨어지고, 가장자리에서 잘려 버리는 낭비도 늘어난다. 이 셋이 곱해지므로 쓸 만한 칩 한 개의 값은 면적보다 가파르게 오른다.</div></details>
 
-<p>크기를 바꾸어 세어 보면 차이가 분명하다. 지름 300 mm 웨이퍼에 결함 밀도 0.2개/cm²를 가정하면 100 mm² 칩은 양품이 약 500개 나오지만, 200 mm²로 키우면 약 200개로 절반에도 못 미친다.</p>
+<p>크기를 바꾸어 세어 보면 차이가 분명하다. 지름 300 mm 웨이퍼에 결함 밀도 0.2개/cm²를 가정하면 100 mm² 칩은 양품이 약 500개 나오지만, 200 mm²로 키우면 약 200개로 절반에도 못 미친다.</p>
 <figure class="lv-fig" data-lv="dsn-die"></figure>
+
+<div class="custom-highlight-box">[칩렛] 큰 칩을 작은 조각 여럿으로 나눠 만든 뒤 패키지에서 잇는 <strong>칩렛</strong> 방식은 이 관계를 이용한다. 조각마다 수율이 높고, 검사를 통과한 조각만 골라 조립할 수 있다. 대신 조각을 잇는 회로와 패키지 비용이 든다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 여유</span>규칙의 최솟값에서 물러나기</div>
 
 <p class="th-gist">규칙의 최솟값에서 한 걸음 물러난 모양이 공정의 흔들림을 버틴다.</p>
 
-<p>앞선 글에서 DRC를 통과하면 <strong>만들 수는 있다</strong>고 했다. 규칙의 최솟값에 딱 맞춘 모양은 공정이 약간만 흔들려도 불량이 된다. 선이 조금 가늘게 나오면 끊기고, 두 선이 조금 가깝게 나오면 붙는다.</p>
+<p>DRC를 통과했다는 것은 <strong>만들 수 있다</strong>는 뜻이다. 최솟값에 딱 맞춘 모양은 공정이 약간만 흔들려도 불량이 된다. 선이 조금 가늘게 나오면 끊기고, 간격이 조금 좁게 나오면 붙는다.</p>
 <figure class="dg" data-dg="dsn-ymargin" data-cap="규칙의 여유: 최솟값에 맞춘 모양은 공정이 흔들리면 불량이 되고, 여유를 둔 모양은 버틴다"></figure>
 
-<p>그림에서 왼쪽은 규칙의 최솟값에 맞춘 간격이고, 가운데는 자리가 있는 곳에서 한 걸음 물러난 것이다. 공정의 흔들림을 같은 크기로 주면 왼쪽은 선이 붙고 가운데는 그대로 버틴다. 오른쪽 곡선처럼 여유를 늘릴수록 수율은 오르지만 점점 둔해진다. <strong>via를 둘로 놓고, 간격을 넓히고, 선을 조금 굵게</strong> 하는 DFM 방법이 모두 이 여유를 만드는 일이다.</p>
-<p>대가는 자리와 타이밍이다. 여유를 두려면 면적이 늘 수 있고, 선이 길어지면 지연도 늘 수 있다. 그래서 <strong>모든 곳이 아니라 불량이 날 확률이 큰 곳</strong>에만 여유를 둔다. via처럼 하나의 불량이 회로 전체를 끊는 곳이 첫 후보다.</p>
-<p>여유를 두는 곳을 정할 때는 <strong>공정이 약한 층과 약한 모양</strong>을 먼저 본다. 공정 쪽은 시험 칩에서 어느 층의 어느 모양이 가장 자주 불량이 되는지를 알고 있어서, 그 정보를 받아 설계에서 먼저 피한다. 같은 설계라도 이 정보를 반영했는지에 따라 첫 양산 수율이 달라진다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 반복</span>규칙적인 모양이 주는 안정</div>
+<p>같은 크기의 흔들림에도 여유를 둔 모양은 버틴다. 여유를 늘릴수록 수율은 오르지만 오르는 폭은 점점 둔해진다. 이렇게 제조하기 좋게 설계를 다듬는 일을 <strong>DFM</strong>(Design for Manufacturability)이라 한다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>DFM 방법</th>
+<th>막는 불량</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>비아를 두 개로</td>
+<td>비아 하나가 안 뚫려 회로가 끊기는 것</td>
+</tr>
+<tr>
+<td>선 간격 넓히기</td>
+<td>입자나 번짐으로 두 선이 붙는 것</td>
+</tr>
+<tr>
+<td>선 조금 굵게</td>
+<td>가늘어져 끊기는 것, 전류 밀도 상승</td>
+</tr>
+<tr>
+<td>밀도 채움(더미 패턴)</td>
+<td>CMP 뒤 높이가 고르지 않은 것</td>
+</tr>
+</tbody>
+</table></div>
+<p>여유는 자리와 타이밍을 대가로 하므로 <strong>불량이 날 확률이 큰 곳</strong>에 먼저 둔다. 공정 쪽은 시험 칩으로 어느 층의 어느 모양이 자주 불량이 되는지 알고 있어, 그 정보를 받아 설계에서 먼저 피한다. 같은 설계라도 이 정보를 반영했는지에 따라 초기 양산 수율이 달라진다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 반복</span>규칙적인 모양의 안정</div>
 
 <p class="th-gist">규칙적으로 반복되는 모양이 더 안정적으로 찍힌다.</p>
 
-<p>세 번째 길은 모양이 <strong>얼마나 반복적인가</strong>다. 노광은 빛으로 모양을 찍어 내는 일이어서, 같은 모양이 규칙적으로 반복되면 빛의 간섭이 일정하고 잘 찍힌다. 불규칙하게 생긴 모양은 이웃에 따라 다르게 찍혀 오차가 크다.</p>
+<p>노광은 빛으로 모양을 찍는 일이어서, 같은 모양이 규칙적으로 반복되면 간섭 조건이 일정해 잘 찍힌다. 불규칙한 모양은 이웃에 따라 다르게 찍혀 오차가 크다.</p>
 <figure class="dg" data-dg="dsn-yreg" data-cap="규칙적인 배열과 불규칙한 배열: 같은 간격으로 반복되는 모양이 더 안정적으로 찍힌다"></figure>
 
-<p>그래서 메모리처럼 같은 셀이 격자로 반복되는 회로는 공정이 가장 안정적으로 다듬어 둔 영역이고, 불규칙한 배선이 많은 논리 회로는 더 조심해서 다룬다. 같은 이유로 최신 공정은 <strong>선의 방향을 한 방향으로 통일</strong>하고 간격을 일정하게 유지하도록 규칙이 정해진다. 설계자가 규칙적인 배열을 그대로 쓰는 것이 수율에도 이득이다.</p>
-<p>같은 맥락에서 <strong>같은 모양을 여러 번 복사해 쓰는 것</strong>도 안정에 도움이 된다. 한 번 검증된 블록을 그대로 반복하면 처음 보는 모양이 줄고, 공정이 그 모양에 맞춰 다듬어진다. 새로 그린 모양은 처음 만나는 위험을 함께 가져온다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 맞바꿈</span>세 길의 상충</div>
+<p>메모리처럼 같은 셀이 격자로 반복되는 회로는 공정이 가장 세밀하게 다듬어 둔 영역이다. 같은 까닭으로 최신 공정은 층마다 <strong>선의 방향을 하나로 통일</strong>하고 간격을 일정하게 두도록 규칙을 정한다. 한 번 검증된 블록을 그대로 반복해 쓰면 처음 보는 모양이 줄어 위험도 줄어든다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 예비</span>고쳐 쓰는 회로</div>
+
+<p class="th-gist">메모리는 예비 행과 열로 불량 셀을 대체해 수율을 되살린다.</p>
+
+<p>결함을 피하는 것 말고도, <strong>결함이 생겨도 칩이 살아남게</strong> 설계하는 길이 있다. 메모리는 예비 행과 열을 미리 만들어 두고, 검사에서 불량 셀이 나오면 그 주소를 예비 쪽으로 돌린다. 이를 리페어라 한다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>방법</th>
+<th>쓰는 곳</th>
+<th>대가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>예비 행·열</td>
+<td>DRAM, 큰 SRAM</td>
+<td>면적, 검사와 퓨즈 기록 시간</td>
+</tr>
+<tr>
+<td>오류 정정 부호(ECC)</td>
+<td>메모리, 저장 장치</td>
+<td>추가 비트와 계산 회로</td>
+</tr>
+<tr>
+<td>일부 코어 끄기</td>
+<td>코어가 여러 개인 칩</td>
+<td>낮은 등급 제품으로 판매</td>
+</tr>
+</tbody>
+</table></div>
+<p>면적을 조금 더 쓰고 수율을 크게 얻는 경우라, 반복 구조가 많은 칩일수록 효과가 크다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 맞바꿈</span>세 선택의 상충</div>
 
 <p class="th-gist">면적, 여유, 규칙성은 서로 부딪히므로 제품에 맞게 맞바꾼다.</p>
 
-<p>세 길은 항상 같은 방향으로 가지 않는다. 면적을 줄이려면 모양을 빽빽하게 놓아야 하는데, 그러면 규칙의 여유가 줄어든다. 여유를 늘리면 면적이 커진다. 속도를 높이려고 굵고 짧은 선을 쓰면 규칙적인 배열이 흐트러지기도 한다.</p>
-<p>그래서 설계는 <strong>비용과 수율을 함께 놓고 맞바꾸는 일</strong>이다. 어떤 제품은 면적을 최소로 줄이는 쪽이 이득이고, 어떤 제품은 수율을 먼저 확보해야 값이 맞는다. 정답은 제품과 공정의 성숙도에 따라 달라진다. 공정이 성숙하면 결함이 줄어 여유를 덜 둬도 되지만, 새 공정의 초기에는 여유를 크게 두는 것이 안전하다.</p>
-<div class="custom-highlight-box">[주의] 수율을 높이려고 <strong>여유를 모든 곳에 크게 두면</strong> 면적이 늘어 오히려 손해가 날 수 있다. 위험이 큰 곳을 골라 쓰는 것이 핵심이고, 어디가 위험한지는 공정 담당과 함께 정한다.</div>
+<p>면적을 줄이려면 모양을 빽빽하게 놓아야 해 여유가 줄고, 여유를 늘리면 면적이 커진다. 속도를 위해 선 모양을 바꾸면 규칙적인 배열이 흐트러지기도 한다.</p>
+<p>그래서 설계는 <strong>비용과 수율을 함께 놓고 맞바꾸는 일</strong>이다. 공정이 성숙해 결함이 줄면 여유를 덜 두어도 되지만, 새 공정의 초기에는 여유를 크게 두는 편이 안전하다.</p>
+<div class="custom-highlight-box">[과한 여유] 모든 곳에 여유를 크게 두면 면적이 늘어 오히려 손해가 난다. 위험이 큰 곳을 골라 두며, 어디가 위험한지는 공정 담당과 함께 정한다.</div>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 오해</span>수율에 대한 오해</div>
 
 <p class="th-gist">수율은 공정만의 숫자가 아니며 설계에서 출발한다.</p>
 
-<p><strong>"수율은 공정 담당의 숫자이니 설계와 무관하다."</strong> 면적, 여유, 모양이 모두 설계에서 정해진다. 설계가 수율의 출발점이다.</p>
-<p><strong>"규칙을 통과하면 수율은 걱정할 필요가 없다."</strong> DRC는 만들 수 있다는 뜻일 뿐이다. 최솟값에 맞춘 모양은 약간의 흔들림에도 불량이 된다.</p>
-<p><strong>"면적은 조금 줄여 봐야 소용없다."</strong> 작은 칩은 웨이퍼 한 장에서 수만 개가 나오기도 해서 면적을 1퍼센트만 줄여도 수백 개가 더 나온다. 큰 칩은 개수 차이가 작아도 하나의 값이 크다.</p>
-<p><strong>"불량은 운이다."</strong> 불량의 일부는 무작위지만, 위치와 모양에 따라 <strong>불량이 잘 나는 곳이 정해져 있다.</strong> 이런 곳을 찾아 설계에서 피하는 것이 수율 설계의 대부분이다.</p>
-<p><strong>"여유를 두면 항상 손해다."</strong> 자리가 남는 곳에서 via를 하나 더 놓는 일은 면적을 거의 쓰지 않는다. 손해가 되는 것은 여유를 모든 곳에 무차별로 둘 때다. 어디에 두는가가 이득과 손해를 가른다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 이어지는 길</span>설계와 공정이 만나는 곳</div>
-
-<p class="th-gist">설계와 공정은 같은 비용을 양쪽에서 줄인다.</p>
-
-<p>여기까지 읽으면 설계의 선택이 제조에서 어떤 숫자로 돌아오는지가 보인다. 설계와 공정은 따로 일하는 두 팀이 아니라 <strong>같은 비용을 서로 다른 끝에서 줄이는 팀</strong>이다. 다음에는 신호를 다루는 쪽, 아날로그 회로의 세계로 넘어가 연속적인 신호가 어떻게 설계되는지를 볼 차례다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>흔한 오해</th>
+<th>실제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수율은 공정 담당의 숫자다</td>
+<td>면적, 여유, 모양은 설계에서 정해진다</td>
+</tr>
+<tr>
+<td>DRC를 통과하면 수율은 걱정 없다</td>
+<td>만들 수 있다는 뜻일 뿐, 최솟값 모양은 흔들림에 약하다</td>
+</tr>
+<tr>
+<td>면적은 조금 줄여 봐야 소용없다</td>
+<td>작은 칩은 웨이퍼당 수만 개라 1 %만 줄여도 수백 개가 는다</td>
+</tr>
+<tr>
+<td>불량은 운이다</td>
+<td>일부는 무작위지만, 모양에 따라 잘 나는 곳이 있다</td>
+</tr>
+<tr>
+<td>여유를 두면 항상 손해다</td>
+<td>빈자리에 비아를 더 놓는 일은 면적을 거의 쓰지 않는다</td>
+</tr>
+</tbody>
+</table></div>
 <figure class="th-qz"><figcaption class="qz-head"><b>확인 문제</b></figcaption><ol><li><p>같은 공정이라도 설계의 선택에 따라 수율이 달라진다.</p><details><summary>정답</summary><p>O · 면적, 여유, 모양이 영향을 준다.</p></details></li><li><p>공정의 흔들림에 강한 배치는?</p><ul><li>규칙의 최솟값에서 여유를 두고 규칙적으로 반복한 모양</li><li>면적을 무조건 크게</li><li>모든 선을 최솟값으로</li><li>모양을 제각각으로</li></ul><details><summary>정답</summary><p>규칙의 최솟값에서 여유를 두고 규칙적으로 반복한 모양 · 다만 면적과 맞바꿔야 한다.</p></details></li><li><p>칩 면적이 커지면 웨이퍼당 칩 수가 늘고 수율도 오른다.</p><details><summary>정답</summary><p>X · 개수가 줄고 결함을 맞을 확률이 커진다.</p></details></li></ol></figure></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-728d20cb/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 설계 직무 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-12a1f01a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">칩 설계 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-f5a1304f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">설계 용어 (RTL · Netlist · GDS · PPA)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-71944c8d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">논리회로 복습</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
