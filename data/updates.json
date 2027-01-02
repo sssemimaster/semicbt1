@@ -2,7 +2,7 @@
   {
     "date": "2027-01-02",
     "ko": [
-      "PECVD 장비 사용 가이드(이용권): 글 안에서 챔버를 분해하고 흐름·의심 부품을 보는 3D 창",
+      "장비 사용 가이드(이용권) 15편: 글 안의 3D 창에서 장비 분해·작동 순서 보기, 증상별 사례를 누르면 의심 부품 표시(진공·MFC·RF·DRAM 글에도 3D 창)",
       "공정·패키징 이론 5편 다시 쓰기: 품질 용어·작업 표준서·에피택시·보잉·TSV",
       "패키징 이론 5편 다시 쓰기: 패키지 종류·팬아웃·와이어 본딩·몰딩·백그라인딩과 다이싱",
       "패키징·배선 이론 5편 다시 쓰기: 배리어 메탈·플립칩·하이브리드 본딩·패키지 열 방출·2.5D 인터포저",
@@ -18,7 +18,7 @@
       "EDS 이론 보강: EDS 테스트·리페어·번인·수율에 직접 움직여 보는 그림 14개와 새 내용 추가"
     ],
     "en": [
-      "PECVD equipment guide (pass): 3D chamber windows inside the article (Korean only)",
+      "15 equipment guides (pass): 3D windows inside the article to take the tool apart and follow its sequence, with suspect parts shown for each trouble case (Korean only; also on the vacuum, MFC/RF and DRAM articles)",
       "Rewrote five articles: quality terms, work standards, epitaxy, bowing and TSV",
       "Rewrote five packaging articles: package types, fan-out, wire bonding, moulding, and backgrinding and dicing",
       "Rewrote five packaging and metallization articles: barrier metal, flip chip, hybrid bonding, package heat dissipation and 2.5D interposer",

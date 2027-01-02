@@ -257,8 +257,8 @@ function fit(boxes, a, t, asp, pad) {
   boxes.forEach((q) => { for (let i = 0; i < 8; i++) { const p = V3(i & 1 ? q.max.x : q.min.x, i & 2 ? q.max.y : q.min.y, i & 4 ? q.max.z : q.min.z).sub(c), x = p.dot(r), y = p.dot(u); m = [Math.min(m[0], x), Math.max(m[1], x), Math.min(m[2], y), Math.max(m[3], y), Math.max(m[4], p.dot(f))]; } });
   return { d: m[4] + Math.max((m[1] - m[0]) / 2 * pad / (k * asp), (m[3] - m[2]) / 2 * pad / k), c: c.addScaledVector(r, (m[0] + m[1]) / 2).addScaledVector(u, (m[2] + m[3]) / 2) };
 }
-const cases = (o) => o.cases || o.bad.map((b) => [b[0], [b[1]], b[2]]);   // 글 속 창의 고장 보기: [이름, [부품], 이유]
-const hi = () => (tab === 's' ? (sel ? [sel] : null) : tab === 'r' ? cur.o.run[step][2] : tab === 'b' ? [cur.o.bad[bad][1]] : tab === 'm' ? cases(cur.o)[bad][1] : null);
+const symptom = () => (mini && (mini.ext.parts || (cur.o.sym && cur.o.sym[mini.ext.th]) || [])[bad]) || null;   // 글 속 창의 사례별 의심 부품. [] 는 장비 밖 원인
+const hi = () => (tab === 's' ? (sel ? [sel] : null) : tab === 'r' ? cur.o.run[step][2] : tab === 'b' ? [cur.o.bad[bad][1]] : tab === 'm' ? symptom() && symptom().filter((i) => cur.parts[i]) : null);
 function goal() { // 화면 상태에 맞는 카메라 자리
   const o = cur.o, k = eTo, asp = St.cam.aspect, narrow = cv.clientWidth < 620; place(cur, k); const all = Object.values(cur.parts).map((q) => boxOf(q.h)); if (mode === 'cut') all.forEach((b) => { if (b.min.z < o.cz) b.max.z = Math.min(b.max.z, o.cz); });
   const names = tab === 's' && (k > .5 || mode === 'cut'), A = fit(all, azT, elT, asp, names ? (narrow ? (mode === 'cut' ? 1.62 : 1.42) : 1.24) : 1.16), q = A;
@@ -348,19 +348,20 @@ function panel() {
 const panelClick = (ev) => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset; if (d.go) return api.go(d.go); if (d.th) return api.theory(d.th); if (d.lab) return api.lab(d.lab); if (d.p) { tab = 's'; return pick(d.p); } if (d.tab) return toTab(d.tab); if (d.step) return runStep(+d.step); if (d.bad) return badCase(+d.bad); if (d.f) return figSet(+d.f); if (d.a === 'list') { sel = null; api.mark(''); sync(); } if (d.a === 'free') api.go(FREE); if (d.a === 'buy') api.buy(); if (d.a === 'login') api.login(); if (d.a === 'retry') enter(...want); };
 
 // ───────── 글 속 작은 창: 같은 보기 화면을 글 안에 넣어 쓴다. 창은 한 번에 하나만 켜진다.
-// cue = ['s'] 분해해서 부품 누르기 · ['r', 단계] 작동 흐름 · ['b'] 증상별 의심 부품
+// cue = ['s'] 분해해서 부품 누르기 · ['r', 단계] 작동 흐름 · ['b'] 글의 사례를 누르면 의심 부품 표시
+// ext = { th: 글 id, parts: 사례별 부품(없으면 물건의 sym), sel: 펼친 사례 번호, off: 창이 떠날 때 }
 let mini = null;
-function cue() { const [k, i] = mini.cue; sel = null; if (k === 'r') { tab = 'r'; runStep(i || 0); } else { tab = k === 'b' ? 'm' : 's'; bad = 0; setMode('open', 1); sync(); } }
+function cue() { const [k, i] = mini.cue; sel = null; if (k === 'r') { tab = 'r'; runStep(i || 0); } else { tab = k === 'b' ? 'm' : 's'; bad = k === 'b' ? mini.ext.sel : 0; setMode('open', 1); sync(); } }
 function miniPanel() {
-  const o = cur.o, k = mini.cue[0], box = $('.bh-cue'); let chips = [], on = 0, cap;
-  if (k === 's') { $('.bh-mode').hidden = false; segs(); const p = sel && cur.parts[sel].p; cap = p ? `<b>${E(p.n)}</b> ${E(p.f)}` : '부품이나 이름을 누르면 설명'; }
-  else { $('.bh-mode').hidden = true; if (k === 'r') { chips = o.run.map((r) => r[0]); on = step; cap = E(o.run[step][1]); } else { const C = cases(o), c = C[bad]; chips = C.map((x) => x[0]); on = bad; cap = `<b>의심 부품</b> ${c[1].map((i) => E(cur.parts[i].p.n)).join(' · ')}<br>${E(c[2])}`; } }
-  const x = box.querySelector('.bh-chips')?.scrollLeft || 0;
-  box.innerHTML = (chips.length ? `<div class="bh-chips">${chips.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === on}">${E(t)}</button>`).join('')}</div>` : '') + `<p>${cap}</p>`;
-  if (chips.length) box.querySelector('.bh-chips').scrollLeft = x; dirty = true;
+  const o = cur.o, k = mini.cue[0], box = $('.bh-cue'); let h = ''; $('.bh-mode').hidden = k !== 's';
+  if (k === 's') { segs(); const p = sel && cur.parts[sel].p; h = p ? `<p><b>${E(p.n)}</b> ${E(p.f)}</p>` : '<p>부품이나 이름을 누르면 설명</p>'; }
+  else if (k === 'r') h = `<div class="bh-chips">${o.run.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="${i === step}">${E(r[0])}</button>`).join('')}</div><p>${E(o.run[step][1])}</p>`;
+  else { const ids = symptom(); if (ids && !ids.length) h = '<p>원인이 이 장비 밖에 있는 사례</p>'; }
+  const x = box.querySelector('.bh-chips')?.scrollLeft || 0; box.innerHTML = h; box.hidden = !h; if (x) box.querySelector('.bh-chips').scrollLeft = x; dirty = true;
 }
-const cueClick = (ev) => { const b = ev.target.closest('button'); if (!b || !cur || !mini) return; const i = +b.dataset.i; if (mini.cue[0] === 'r') runStep(i); else { bad = i; sync(); } };
-function unmini() { if (!mini) return; mini.holder.classList.remove('on'); mini = null; drop(); want = null; lockS = null; room.classList.remove('bh-mini'); room.setAttribute('role', 'dialog'); room.hidden = true; document.body.appendChild(room); }
+const cueClick = (ev) => { const b = ev.target.closest('button'); if (b && cur && mini && mini.cue[0] === 'r') runStep(+b.dataset.i); };
+function leave() { mini.holder.classList.remove('on'); if (mini.ext.off) mini.ext.off(); }
+function unmini() { if (!mini) return; leave(); mini = null; drop(); want = null; lockS = null; room.classList.remove('bh-mini'); room.style.top = ''; $('.bh-cue').hidden = false; room.setAttribute('role', 'dialog'); room.hidden = true; document.body.appendChild(room); }
 
 // ───────── 손짓
 const ray = new T3.Raycaster(), PV = new T3.Vector2(), ptr = new Map(); let g0 = null;
@@ -400,10 +401,11 @@ function build1() { // 보는 화면은 처음 열 때 한 번만 만든다
 window.PARTS = {
   list: STUB, add,
   mount(el, a) { api = a; if (home !== el) { home = el; el.classList.add('bh'); el.onclick = homeClick; } shelf(); },
-  mini(holder, id, c, a) { api = a; if (!room) build1(); if (mini && mini.holder === holder) return; if (mini) mini.holder.classList.remove('on');
-    const y = holder.getBoundingClientRect().top, m = mini = { holder, cue: c, seen: true }; room.classList.add('bh-mini'); room.setAttribute('role', 'group'); room.hidden = false; document.body.classList.remove('bh-on'); holder.classList.add('on'); holder.insertBefore(room, holder.querySelector('.bh-art-full')); const d = holder.getBoundingClientRect().top - y; if (d) window.scrollBy(0, d);   // 위의 창이 접혀도 누른 자리는 그대로
+  mini(holder, id, c, a, ext) { api = a; if (!room) build1(); if (mini && mini.holder === holder) return false; if (mini) leave();
+    const y = holder.getBoundingClientRect().top, m = mini = { holder, cue: c, seen: true, ext: ext || {} }; room.style.top = ''; room.classList.add('bh-mini'); room.setAttribute('role', 'group'); room.hidden = false; document.body.classList.remove('bh-on'); holder.classList.add('on'); holder.insertBefore(room, holder.querySelector('.bh-art-full')); const d = holder.getBoundingClientRect().top - y; if (d) window.scrollBy(0, d);   // 위의 창이 접혀도 누른 자리는 그대로
     new IntersectionObserver((es, ob) => { if (mini !== m) return ob.disconnect(); m.seen = es[es.length - 1].isIntersecting; if (m.seen) dirty = true; }).observe(holder);
-    if (cur && cur.o.id === id && !lockS) { size(); cue(); } else enter(id); run(); },
+    if (cur && cur.o.id === id && !lockS) { size(); cue(); } else enter(id); run(); return true; },
+  pickCase(i) { if (!mini) return; mini.ext.sel = i; if (cur && tab === 'm') { bad = i; sync(); } },
   unmini,
   show(id, p) { unmini(); if (!room) build1(); room.hidden = false; document.body.classList.add('bh-on'); if (cur && cur.o.id === id && !lockS && isOpen(stubOf(id))) { if (p && p !== sel && cur.parts[p]) { tab = 's'; pick(p); } } else enter(id, p); run(); if (!room.contains(document.activeElement)) room.focus({ preventScroll: true }); },
   hide() { unmini(); if (room && !room.hidden) { drop(); want = null; lockS = null; room.hidden = true; } document.body.classList.remove('bh-on'); },
