@@ -1523,6 +1523,48 @@
     document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-dg-state]'); if (!b) return; const fig = b.closest('figure.dg'); if (fig) dgRender(fig, b.dataset.dgState); });
 
     const ADV_CASE_RE = /^[ \t]*\{\{\s*case:([^|}\n]+)\|([^|}\n]+)\|([^|}\n]+)\|([^|}\n]+)\|([^}\n]+)\}\}[ \t]*$/gm;
+    // 심화 글의 '실물 화면 창': 리포트 같은 현업 화면을 위에 붙여 두고, 본문을 내리면 설명 중인 줄을 강조한다. 화면 데이터는 본문의 {{screen}} 블록에 있다
+    const SCR_RE = /^\{\{screen\}\}[ \t]*\n([\s\S]*?)\n\{\{\/screen\}\}[ \t]*$/gm;
+    function scrParse(src) {
+      const S = { title: '', cols: [], views: [], steps: [] }; let v = null, st = null;
+      src.split('\n').forEach((raw) => {
+        const l = raw.trim(); if (!l) return;
+        if (l.startsWith('@title ')) S.title = l.slice(7);
+        else if (l.startsWith('@cols ')) S.cols = l.slice(6).split('|');
+        else if (l.startsWith('@view ')) { const [id, name, head] = l.slice(6).split('|'); v = { id, name, head: head || '', rows: [], sum: '', bad: false }; S.views.push(v); st = null; }
+        else if (l.startsWith('@step ')) { const [view, rows] = l.slice(6).split('|'); st = { view, rows: rows || '', text: [] }; S.steps.push(st); }
+        else if (st) st.text.push(l);
+        else if (v && l[0] === '=') { const [t, k] = l.slice(1).split('|'); v.sum = t; v.bad = k === 'bad'; }
+        else if (v) { const [id, ...cells] = l.split('|'); v.rows.push({ id, cells }); }
+      });
+      return S;
+    }
+    function scrHTML(S) {
+      const cells = (a, tag) => a.map((c) => `<${tag}>${escH(c)}</${tag}>`).join('');
+      const top = Math.max(0, ...S.views.flatMap((v) => v.rows.map((r) => parseFloat(r.cells[1]) || 0)));   // 둘째 칸이 숫자면 크기만큼 막대를 깐다
+      const body = (r) => r.cells.map((c, i) => `<td${i === 1 && parseFloat(c) > 0 ? ` style="--w:${Math.round(parseFloat(c) / top * 100)}%"` : ''}>${escH(c)}</td>`).join('');
+      return `<div class="scr not-prose"><div class="scr-win"><p class="scr-title">${escH(S.title)}</p><div class="scr-tabs">${S.views.map((v) => `<button type="button" data-v="${escH(v.id)}">${escH(v.name)}</button>`).join('')}</div><div class="scr-views">${S.views.map((v) => `<div class="scr-view" data-v="${escH(v.id)}">${v.head ? `<p class="scr-head">${escH(v.head)}</p>` : ''}<table><thead><tr>${cells(S.cols, 'th')}</tr></thead><tbody>${v.rows.map((r) => `<tr data-r="${escH(r.id)}">${body(r)}</tr>`).join('')}</tbody></table><p class="scr-sum${v.bad ? ' bad' : ''}">${escH(v.sum)}</p></div>`).join('')}</div></div>${S.steps.map((x) => `<div class="scr-step" data-v="${escH(x.view)}" data-rows="${escH(x.rows)}"><p>${safeHtml(marked.parseInline(x.text.join(' ')))}</p></div>`).join('')}</div>`;
+    }
+    function scrHydrate(card, list) {
+      card.querySelectorAll('.scr-slot').forEach((slot) => {
+        const S = list[+slot.dataset.i]; if (!S) return;
+        slot.insertAdjacentHTML('beforebegin', scrHTML(S));
+        const box = slot.previousElementSibling; slot.remove();
+        const win = box.querySelector('.scr-win'), steps = [...box.querySelectorAll('.scr-step')], head = document.querySelector('header');
+        const show = (id, rows) => {
+          box.querySelectorAll('.scr-tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === id));
+          box.querySelectorAll('.scr-view').forEach((v) => v.classList.toggle('on', v.dataset.v === id));
+          box.querySelectorAll('.scr-view.on tr[data-r]').forEach((tr) => tr.classList.toggle('on', rows.includes(tr.dataset.r)));
+        };
+        const pick = (x) => { steps.forEach((y) => y.classList.toggle('on', y === x)); show(x.dataset.v, x.dataset.rows.split(',')); };
+        box.querySelectorAll('.scr-tabs button').forEach((b) => { b.onclick = () => { steps.forEach((y) => y.classList.remove('on')); show(b.dataset.v, []); }; });
+        steps.forEach((x) => { x.onclick = () => pick(x); });
+        if (steps[0]) pick(steps[0]);
+        const top = head ? head.offsetHeight : 0, line = top + win.offsetHeight + 8; win.style.top = top + 'px';
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) pick(e.target); }), { rootMargin: `-${line}px 0px -${Math.max(0, window.innerHeight - line - 80)}px 0px` });
+        steps.forEach((x) => io.observe(x));
+      });
+    }
     // 심화 글: 절을 접고 펴는 묶음으로 만들고(폰에서는 첫 절만 펴 둠), 맨 위에 번호 칩 목차를 둔다 (누르면 그 절을 펴서 이동)
     function advIndex(card) {
       try {
@@ -1563,6 +1605,8 @@
       const math = stashMath(t.content); let rawMarkdown = math.text;
       // '**용어(영문)**는' 처럼 괄호 뒤에 한글이 바로 붙으면 marked가 굵게 처리를 못 해서 ** 가 그대로 보임 -> 직접 변환
       rawMarkdown = rawMarkdown.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+      const screens = [];
+      rawMarkdown = rawMarkdown.replace(SCR_RE, (m, body) => `\n\n<div class="scr-slot" data-i="${screens.push(scrParse(body)) - 1}"></div>\n\n`);
       rawMarkdown = rawMarkdown.replace(VAL_RE, (m, w, d) => `<button type="button" class="th-term th-val" data-t="정확한 값" data-def="${escH(d.trim())}">${escH(w.trim())}</button>`);
       rawMarkdown = rawMarkdown.replace(TERM_RE, (m, w, d) => `<button type="button" class="th-term" data-def="${escH(d.trim())}">${escH(w.trim())}</button>`);
       rawMarkdown = rawMarkdown.replace(TOGGLE_RE, (m, ti, body) => !adv && fxHasEq(body, math) ? fxToggle(ti, body) : `\n\n<details class="th-toggle"><summary>${escH(ti.trim())}</summary><div class="th-tg-body">${safeHtml(marked.parseInline(body.trim()))}</div></details>\n\n`);
@@ -1603,7 +1647,7 @@
           ${t0.premium ? `<div id="gqBox" data-id="${escH(t0.id)}"></div>` : ''}
           ${fldK && !locked ? `<div class="adv-cta"><div><b>다음 글로 이어 가기</b><p>${t.subject} 로드맵에서 다음 글을 골라 이어서 읽어 보세요.</p></div><button type="button" onclick="navTo('view-learning',{level:'subject',category:'${ADV_CAT}',subject:'${t.subject}'})">${t.subject} 로드맵 보기 →</button></div>` : ''}
           ${labK && !locked ? `<div class="adv-cta"><div><b>직접 다뤄 보고 싶다면</b><p>${escH(LABS[labK].title)}에서 이 글의 내용을 직접 조작해 볼 수 있어요.</p></div><button type="button" onclick="labOpen('${labK}')">${escH(LABS[labK].title)} 열기 →</button></div>` : ''}`;
-        card.dataset.fxo = fxOn() ? '1' : ''; container.appendChild(card); fxPrepare(); appendTheoryExp(t, card); liveLoad(card); hydrateDiagrams(card, true); advIndex(card); if (!locked) appendTheoryArt(t, card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (t0.premium) gqFill(t0.id, locked);
+        card.dataset.fxo = fxOn() ? '1' : ''; container.appendChild(card); fxPrepare(); appendTheoryExp(t, card); liveLoad(card); hydrateDiagrams(card, true); advIndex(card); scrHydrate(card, screens); if (!locked) appendTheoryArt(t, card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (t0.premium) gqFill(t0.id, locked);
       if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
       }
       
