@@ -72,7 +72,7 @@
     <h2>Article 11 (Inquiries and disputes)</h2>
     <p>Send inquiries to the support contact in the business information below; we reply after checking. Disputes about these terms are governed by the laws of the Republic of Korea, and the competent court is determined by the Civil Procedure Act.</p>
     <h2>Business information</h2>
-    <table id="bizTable"></table>
+    <div data-nosnippet><table id="bizTable"></table></div>
     <p class="mut">Addendum: these terms take effect on <span data-biz="termsEffective"></span>.</p>
   </div>`],
     refund: ['Refund Policy', `
@@ -108,7 +108,7 @@
     <h2>Tokens no longer sold</h2>
     <p>If you still have tokens you paid for, contact customer support and we will refund the amount paid, less ₩100 for each token used.</p>
     <h2>Business information</h2>
-    <table id="bizTable"></table>
+    <div data-nosnippet><table id="bizTable"></table></div>
   </div>`],
     privacy: ['Privacy Policy', `
   <p class="mut">Effective: <span data-biz="privacyEffective"></span> (previous version effective: December 24, 2026) · This site collects personal information only when you use the optional Google login. Without logging in, your study records are stored only on your device (browser) and are not sent to a server. Statistics on visitor numbers are collected whether or not you log in (see section 6).</p>${NOTE}
