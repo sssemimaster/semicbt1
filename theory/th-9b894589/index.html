@@ -20,7 +20,7 @@
   <!-- 앱 설치 정보. PWABuilder 같은 도구는 스크립트를 실행하지 않고 HTML 에서 찾으므로 여기에 그대로 적는다 -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <meta name="description" content="칩 한 장은 대부분 0과 1로 움직이는 디지털 회로로 채워져 있다. 그런데 그 칩이 바깥 세상과 만나는 자리에는 연속적인 값을 다루는 회로가 있다."><link rel="canonical" href="https://semicarve.com/theory/th-9b894589/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="아날로그 블록 지도 (PLL · ADC · LDO) 정리 — 설계 직무 | 반도체 새김"><meta property="og:description" content="칩 한 장은 대부분 0과 1로 움직이는 디지털 회로로 채워져 있다. 그런데 그 칩이 바깥 세상과 만나는 자리에는 연속적인 값을 다루는 회로가 있다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-9b894589/">
+  <meta name="description" content="칩 면적의 대부분은 0과 1로 움직이는 디지털 회로지만, 바깥 세상과 만나는 자리에는 연속적인 값을 다루는 회로가 있다. 소리와 온도와 빛은 매끄럽게 변하고, 칩에 들어오는 전원도 늘 조금씩 흔들린다."><link rel="canonical" href="https://semicarve.com/theory/th-9b894589/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="아날로그 블록 지도 (PLL · ADC · LDO) 정리 — 설계 직무 | 반도체 새김"><meta property="og:description" content="칩 면적의 대부분은 0과 1로 움직이는 디지털 회로지만, 바깥 세상과 만나는 자리에는 연속적인 값을 다루는 회로가 있다. 소리와 온도와 빛은 매끄럽게 변하고, 칩에 들어오는 전원도 늘 조금씩 흔들린다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-9b894589/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -2048,7 +2048,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "아날로그 블록 지도 (PLL · ADC · LDO)", "description": "칩 한 장은 대부분 0과 1로 움직이는 디지털 회로로 채워져 있다. 그런데 그 칩이 바깥 세상과 만나는 자리에는 연속적인 값을 다루는 회로가 있다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9b894589/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "아날로그 블록 지도 (PLL · ADC · LDO)"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "아날로그 블록 지도 (PLL · ADC · LDO)", "description": "칩 면적의 대부분은 0과 1로 움직이는 디지털 회로지만, 바깥 세상과 만나는 자리에는 연속적인 값을 다루는 회로가 있다. 소리와 온도와 빛은 매끄럽게 변하고, 칩에 들어오는 전원도 늘 조금씩 흔들린다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-9b894589/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "아날로그 블록 지도 (PLL · ADC · LDO)"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2684,73 +2684,208 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p class="th-gist">아날로그 블록은 작지만 칩이 바깥과 만나는 자리를 맡는다.</p>
 
-<p>칩 한 장은 대부분 0과 1로 움직이는 디지털 회로로 채워져 있다. 그런데 그 칩이 바깥 세상과 만나는 자리에는 <strong>연속적인 값을 다루는 회로</strong>가 있다. 소리와 온도와 빛은 0과 1이 아니라 매끄럽게 변하는 값이고, 칩에 전기를 넣어 주는 전원도 늘 조금씩 흔들린다. 이 연속적인 세계와 디지털 사이를 이어 주는 것이 아날로그 회로다.</p>
-<p>아날로그 블록은 면적으로는 칩의 작은 부분이지만, 하나가 잘못되면 <strong>칩 전체가 동작하지 않는다.</strong> 클록을 만드는 블록이 흔들리면 모든 디지털 회로가 영향을 받고, 신호를 읽는 블록이 부정확하면 칩이 세상을 잘못 본다. 그래서 규모에 비해 설계 부담이 크고, 전문 인력이 따로 있다.</p>
-<p>이 글은 아날로그 설계를 깊게 파고들기 전에, <strong>칩 안에 어떤 아날로그 블록이 있고 각각 무슨 일을 하는지</strong>를 한 장의 지도로 정리한다. 세 가지 대표 블록인 PLL, ADC, LDO를 중심으로 본다.</p>
-<p><button type="button" class="th-term" data-def="analog circuit. 전압과 전류처럼 연속적으로 변하는 값을 그대로 다루는 회로. 증폭, 변환, 전원 공급처럼 디지털로 처리하기 전후의 일을 맡는다.">아날로그 회로</button></p>
-<div class="custom-highlight-box">[읽는 법] 이 글은 <strong>각 블록이 무엇을 받아 무엇을 내놓는가</strong>만 따라간다. 회로의 내부 구조는 다음 글들에서 하나씩 다룬다.</div>
-
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 지도</span>칩 속 아날로그 블록</div>
+<p>칩 면적의 대부분은 0과 1로 움직이는 디지털 회로지만, 바깥 세상과 만나는 자리에는 <strong>연속적인 값을 다루는 회로</strong>가 있다. 소리와 온도와 빛은 매끄럽게 변하고, 칩에 들어오는 전원도 늘 조금씩 흔들린다. 이 연속적인 세계와 디지털 사이를 잇는 것이 <button type="button" class="th-term" data-def="analog circuit. 전압과 전류처럼 연속적으로 변하는 값을 그대로 다루는 회로. 증폭, 변환, 전원 공급처럼 디지털로 처리하기 전후의 일을 맡는다.">아날로그 회로</button>다.</p>
+<p>아날로그 블록은 면적이 작아도 하나가 잘못되면 <strong>칩 전체가 동작하지 않을 수 있다.</strong> 클록이 흔들리면 모든 디지털 회로가 영향을 받고, 신호를 읽는 회로가 부정확하면 칩이 바깥을 잘못 본다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>블록</th>
+<th>받는 것</th>
+<th>내놓는 것</th>
+<th>평가하는 숫자</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLL</td>
+<td>느린 기준 클록</td>
+<td>빠른 클록</td>
+<td>주파수, 지터</td>
+</tr>
+<tr>
+<td>ADC</td>
+<td>연속 전압</td>
+<td>숫자</td>
+<td>표본 속도, 유효 비트 수</td>
+</tr>
+<tr>
+<td>DAC</td>
+<td>숫자</td>
+<td>연속 전압·전류</td>
+<td>속도, 선형성</td>
+</tr>
+<tr>
+<td>LDO</td>
+<td>흔들리는 전원</td>
+<td>일정한 전원</td>
+<td>드롭아웃 전압, 잡음 제거</td>
+</tr>
+<tr>
+<td>밴드갭 기준</td>
+<td>전원</td>
+<td>온도에 덜 변하는 기준 전압</td>
+<td>온도 계수</td>
+</tr>
+</tbody>
+</table></div>
+<div class="custom-badge-heading"><span class="custom-badge">✏️ 지도</span>칩 속 아날로그의 자리</div>
 
 <p class="th-gist">전원, 클록, 신호 입출력의 블록이 디지털 코어를 둘러싼다.</p>
 
 <figure class="dg" data-dg="dsn-anamap" data-cap="칩 속 아날로그 블록 지도: 전원, 클록, 신호 입출력이 디지털 코어를 둘러싼다"></figure>
 
-<p>그림처럼 아날로그 블록은 디지털 코어의 <strong>가장자리</strong>에 있다. 바깥에서 들어오는 것을 안으로 가져오고, 안에서 만든 것을 바깥으로 내보내는 문 역할이다. 하는 일을 세 갈래로 나누면 이해가 쉽다.</p>
-<p>첫째는 <strong>전원을 다루는 블록</strong>이다. 바깥에서 들어온 전압을 칩이 쓰기 좋은 깨끗한 전압으로 바꿔 준다. 둘째는 <strong>클록을 만드는 블록</strong>이다. 느리고 정확한 기준 신호를 받아 칩이 쓰는 빠른 클록으로 키워 준다. 셋째는 <strong>신호를 오가게 하는 블록</strong>이다. 센서의 연속 신호를 디지털 숫자로 바꾸거나 그 반대로 바꾼다.</p>
-<p>한 가지 더 알아 둘 점은 아날로그와 디지털이 <strong>같은 실리콘 위에서 서로를 방해한다</strong>는 것이다. 디지털 회로는 클록이 뛸 때마다 전류를 크게 쓰며 전원과 기판을 흔드는데, 아날로그 블록은 아주 작은 신호를 다루므로 이 흔들림에 민감하다. 그래서 아날로그 블록은 별도의 전원을 받고, 주변을 띠로 둘러 떨어뜨려 놓는다. 이 거리와 분리가 배치의 큰 부분이다.</p>
+<p>아날로그 블록은 디지털 코어의 <strong>가장자리</strong>에 놓여, 바깥의 것을 안으로 들이고 안의 것을 바깥으로 내보낸다. 하는 일은 세 갈래다. 바깥 전압을 깨끗한 전압으로 바꾸는 <strong>전원</strong>, 느리고 정확한 기준을 빠른 클록으로 키우는 <strong>클록</strong>, 연속 신호와 숫자를 오가는 <strong>신호 입출력</strong>이다.</p>
+<p>아날로그와 디지털은 <strong>같은 실리콘 위에서 서로 방해한다.</strong> 디지털 회로는 클록이 뛸 때마다 전류를 크게 써 전원과 기판을 흔드는데, 아날로그 블록은 작은 신호를 다루어 이 흔들림에 민감하다. 그래서 전원을 따로 받고, 주변에 보호 링을 둘러 떨어뜨려 놓는다.</p>
+<div class="custom-highlight-box">[기준 전압] 칩 안의 LDO와 ADC는 "1 V가 얼마인가"를 알려 줄 기준이 있어야 한다. 온도가 오를 때 줄어드는 전압과 늘어나는 전압을 더해 상쇄하는 <strong>밴드갭 기준 회로</strong>가 이 일을 맡는다.</div>
+
 <div class="custom-badge-heading"><span class="custom-badge">✏️ PLL</span>클록을 만드는 블록</div>
 
 <p class="th-gist">PLL은 느린 기준 신호로부터 빠른 클록을 만든다.</p>
 
-<p>칩 안의 클록은 수 기가헤르츠로 뛰지만 바깥에서 줄 수 있는 기준 신호는 수십 메가헤르츠에 그친다. 이 간격을 메워 주는 것이 <strong>PLL</strong>이다. 느리고 정확한 기준을 받아 정수배로 빠르고 정확한 클록을 만들어 낸다.</p>
+<p>칩 안의 클록은 수 GHz로 뛰지만 바깥에서 주는 기준 신호는 수십 MHz에 그친다. 이 간격을 메우는 것이 <strong>PLL</strong>(Phase-Locked Loop)이다.</p>
 <figure class="dg" data-dg="dsn-pll" data-cap="PLL의 고리: 출력을 나눠 기준과 비교하고, 어긋난 만큼 발진기를 고친다"></figure>
 
-<p>원리는 되먹임이다. 만들어 낸 클록을 일정한 수로 나누어 기준과 <strong>위상을 비교</strong>한다. 어긋나면 그 차이를 전압으로 바꾸고 필터로 매끄럽게 만들어 <strong>발진기의 속도를 고친다.</strong> 이 일을 쉬지 않고 반복하면 출력이 기준에 맞춰 안정된다. 출력은 기준의 정수배, 즉 나눈 수만큼의 배수가 된다.</p>
-<p>기준에 맞춰 안정되기까지는 <strong>시간이 걸린다.</strong> 전원을 넣은 직후에는 출력이 기준과 맞지 않다가 고리가 돌면서 조금씩 맞춰지고, 완전히 맞았을 때를 "잠겼다"고 한다. 칩이 켜질 때 PLL이 잠기기 전에는 디지털 회로를 움직이지 않도록 순서를 정해 두는 이유다.</p>
-<p>PLL을 평가하는 숫자는 <strong>얼마나 정확히 뛰는가</strong>다. 클록이 이상적인 시각에서 조금씩 벗어나는 것을 <strong>지터</strong>라고 하며, 지터가 크면 디지털 회로의 타이밍 여유가 그만큼 줄어든다. 앞선 글에서 본 타이밍은 여기서 시작된다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>순서</th>
+<th>부분</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>분주기</td>
+<td>출력 클록을 N으로 나눈다</td>
+</tr>
+<tr>
+<td>2</td>
+<td>위상 비교기</td>
+<td>나눈 클록과 기준의 어긋남을 찾는다</td>
+</tr>
+<tr>
+<td>3</td>
+<td>전하 펌프·필터</td>
+<td>어긋남을 매끄러운 제어 전압으로 바꾼다</td>
+</tr>
+<tr>
+<td>4</td>
+<td>전압 제어 발진기(VCO)</td>
+<td>제어 전압에 따라 속도를 바꾼다</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 고리가 쉬지 않고 돌면 출력은 기준의 N배에 맞춰진다. 40 MHz 기준에 N이 50이면 2 GHz다. 전원을 넣은 직후에는 어긋나 있다가 차츰 맞춰지며, 완전히 맞은 상태를 "잠겼다(lock)"고 한다. 칩은 PLL이 잠긴 뒤에 디지털 회로를 움직이도록 순서를 정해 둔다.</p>
+<p>PLL의 품질은 <strong>얼마나 일정하게 뛰는가</strong>로 잰다. 클록 엣지가 이상적인 시각에서 벗어나는 흔들림을 <strong>지터</strong>라 하며, 지터가 크면 디지털 회로의 타이밍 여유가 그만큼 줄어든다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ ADC</span>연속 신호를 숫자로</div>
 
 <p class="th-gist">ADC는 일정한 간격으로 읽고 가까운 숫자를 고른다.</p>
 
-<p>센서가 보낸 전압은 매끄럽게 변하지만 디지털 회로는 숫자만 안다. <strong>ADC</strong>는 이 둘을 이어 준다. 일정한 시간마다 전압을 읽고(표본), 읽은 값을 가까운 숫자로 고른다(양자화).</p>
+<p><strong>ADC</strong>(Analog-to-Digital Converter)는 일정한 시간마다 전압을 읽고(표본화), 읽은 값을 가까운 계단 숫자로 고른다(양자화).</p>
 <figure class="dg" data-dg="dsn-adc" data-cap="ADC의 두 단계: 일정한 간격으로 읽고, 읽은 값을 계단 숫자로 고른다"></figure>
 
-<p>ADC의 성능은 두 숫자로 말한다. <strong>얼마나 자주 읽는가</strong>(표본 속도)와 <strong>얼마나 촘촘히 나누는가</strong>(비트 수)다. 비트가 하나 늘면 계단 수가 두 배가 되어 더 정밀하게 읽는다. 대신 회로가 복잡해지고 전력이 늘며, 둘 다 높이려면 비용이 크게 오른다.</p>
+<p>성능은 <strong>얼마나 자주 읽는가</strong>(표본 속도)와 <strong>얼마나 촘촘히 나누는가</strong>(비트 수)로 말한다. 비트가 하나 늘면 계단 수가 두 배가 되지만 회로와 전력이 함께 늘어난다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>특징</th>
+<th>흔한 쓰임</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>플래시</td>
+<td>비교기를 한꺼번에 써 가장 빠르고 비트가 낮다</td>
+<td>고속 통신</td>
+</tr>
+<tr>
+<td>SAR</td>
+<td>큰 값부터 한 비트씩 정한다. 전력이 적다</td>
+<td>센서, 마이크로컨트롤러</td>
+</tr>
+<tr>
+<td>파이프라인</td>
+<td>단계를 나눠 이어서 변환한다</td>
+<td>영상, 통신</td>
+</tr>
+<tr>
+<td>시그마-델타</td>
+<td>빠르게 많이 읽고 평균해 정밀도를 얻는다</td>
+<td>음향, 정밀 계측</td>
+</tr>
+</tbody>
+</table></div>
 <details class="th-toggle"><summary>왜 비트 수만 높이면 안 될까</summary><div class="th-tg-body">비트 수를 높여도 회로 자체의 잡음이 계단 하나보다 크면 아래쪽 비트는 의미가 없다. 그래서 실제 정밀도는 비트 수가 아니라 잡음을 포함한 유효 비트 수로 말한다. 읽는 속도와 정밀도는 서로 맞바꾸는 관계여서 쓰임새에 맞는 균형을 고른다.</div></details>
 
-<p>표본 속도에도 규칙이 있다. 바꾸려는 신호가 얼마나 빠르게 변하는지에 비해 <strong>읽는 속도가 충분히 빨라야</strong> 한다. 너무 느리게 읽으면 빠른 신호가 느린 신호처럼 보이는 착각이 생겨 원래 모양을 되살릴 수 없다. 그래서 신호의 속도에 맞춰 ADC의 속도를 정하고, 읽기 전에 불필요한 빠른 성분을 걸러 낸다.</p>
-<p>반대쪽에는 숫자를 연속 신호로 바꾸는 <strong>DAC</strong>가 있다. 소리를 내거나 바깥 장치를 움직일 때 쓴다. 두 블록은 한 쌍으로 다니는 경우가 많다.</p>
-<p>읽는 속도가 신호 주파수의 두 배를 넘지 못하면 다른 신호로 보인다. 9 kHz 신호는 1초에 18,000번보다 많이 읽어야 되살릴 수 있고, 12,000번 읽으면 3 kHz 신호처럼 나타난다.</p>
+<p>양자화만 있는 이상적인 N비트 ADC의 신호 대 잡음비는 약 6.02N + 1.76 dB다. 실제 ADC의 측정값을 이 식에 거꾸로 넣어 얻는 비트 수가 <strong>유효 비트 수(ENOB)</strong> 다.</p>
+<p>표본 속도에도 하한이 있다. 읽는 속도가 신호 주파수의 두 배를 넘지 못하면 다른 주파수의 신호로 보인다. 9 kHz 신호는 1초에 18,000번보다 많이 읽어야 되살릴 수 있고, 12,000번 읽으면 3 kHz 신호처럼 나타난다. 그래서 ADC 앞에는 불필요하게 빠른 성분을 거르는 필터를 둔다.</p>
 <figure class="lv-fig" data-lv="dsn-alias"></figure>
 
-<p>비트 수는 계단의 촘촘함을 정한다. 입력 범위가 1 V일 때 3비트는 계단 하나가 125 mV, 8비트는 약 3.9 mV다.</p>
+<p>비트 수는 계단의 촘촘함을 정한다. 입력 범위가 1 V일 때 3비트는 계단 하나가 125 mV, 8비트는 약 3.9 mV다.</p>
 <figure class="lv-fig" data-lv="dsn-quant"></figure>
 
+<p>반대 방향의 <strong>DAC</strong>는 숫자를 연속 신호로 바꿔 소리를 내거나 바깥 장치를 움직인다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">✏️ LDO</span>전원을 다듬는 블록</div>
 
 <p class="th-gist">LDO는 전압을 고정하는 대신 차이만큼을 열로 낸다.</p>
 
-<p>칩은 깨끗한 전압을 필요로 하지만 바깥에서 오는 전압은 흔들린다. <strong>LDO</strong>는 입력과 출력 전압 차이가 작아도 동작하는 전압 조정기로, 들어온 전압을 <strong>일정한 출력으로 고정</strong>해 준다. 출력이 조금 내려가면 내부 스위치를 더 열고, 올라가면 닫는 되먹임이 쉬지 않고 일한다.</p>
-<p>LDO의 장점은 <strong>잡음이 적고 단순하다</strong>는 점이다. 민감한 아날로그 블록이나 클록 회로 곁에 두면 디지털 회로가 만드는 전원의 흔들림이 전해지지 않는다. 대가는 <strong>효율</strong>이다. 입력과 출력의 전압 차이만큼은 열로 사라지므로, 차이가 클수록 전력 손실이 커진다.</p>
-<p>그래서 큰 전력을 옮기는 곳에는 효율이 좋은 다른 방식의 전원 변환기를, 깨끗함이 중요한 곳에는 LDO를 쓰는 식으로 나눈다. 같은 전원이라도 <strong>누가 받는가</strong>에 따라 방식이 달라진다.</p>
-<div class="custom-highlight-box">[주의] LDO는 <strong>입력과 출력의 전압 차이가 클수록 열이 많이 난다.</strong> 차이가 큰데 전류까지 많이 흘리면 LDO가 뜨거워지고 칩 전체에 열 문제가 번진다. 어느 전압에서 어느 전압으로, 얼마나 흘리는지를 먼저 확인한다.</div>
+<p><strong>LDO</strong>(Low-Dropout regulator)는 입력과 출력의 전압 차가 작아도 동작하는 전압 조정기다. 출력이 내려가면 내부 트랜지스터를 더 열고, 올라가면 닫는 되먹임이 쉬지 않고 일한다. 정상 동작에 필요한 최소 전압 차를 <strong>드롭아웃 전압</strong>이라 한다.</p>
+<p>잡음이 적고 단순해, 민감한 아날로그 블록이나 클록 회로 곁에 두면 디지털이 만드는 전원 흔들림을 줄여 준다. 입력의 흔들림을 출력에서 얼마나 줄이는지는 PSRR로 나타낸다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>장점</th>
+<th>단점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LDO</td>
+<td>잡음이 적고 작다</td>
+<td>전압 차만큼 열로 버린다</td>
+</tr>
+<tr>
+<td>스위칭 변환기</td>
+<td>효율이 높다</td>
+<td>스위칭 잡음, 인덕터 같은 큰 부품</td>
+</tr>
+</tbody>
+</table></div>
+<p>그래서 큰 전력을 옮기는 곳에는 스위칭 변환기를, 깨끗함이 중요한 곳에는 LDO를 쓰며, 둘을 앞뒤로 이어 쓰기도 한다.</p>
+<div class="custom-highlight-box">[발열] LDO는 전압 차와 전류를 곱한 만큼 열을 낸다. 차가 큰데 전류까지 크면 LDO가 뜨거워지므로, 어느 전압에서 어느 전압으로 얼마를 흘리는지부터 계산한다.</div>
 
-<p>효율은 아무리 좋아도 출력 전압을 입력 전압으로 나눈 값을 넘지 못한다. 1.8 V를 받아 1.0 V를 내면 약 56 %이고, 100 mA가 흐르면 80 mW가 열이 된다.</p>
+<p>효율은 출력 전압을 입력 전압으로 나눈 값을 넘지 못한다. 1.8 V를 받아 1.0 V를 내면 최대 약 56 %이고, 100 mA가 흐르면 80 mW가 열이 된다.</p>
 <figure class="lv-fig" data-lv="dsn-ldo"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">✏️ 오해</span>아날로그에 대한 오해</div>
 
 <p class="th-gist">아날로그는 옛 기술도, 합성으로 끝나는 일도 아니다.</p>
 
-<p><strong>"아날로그는 옛날 기술이다."</strong> 칩 속 아날로그는 줄지 않았다. 클록, 전원, 신호 입출력처럼 디지털이 대신할 수 없는 일이 있고, 속도가 빨라질수록 중요해진다.</p>
-<p><strong>"디지털처럼 합성하면 된다."</strong> 아날로그 블록은 대부분 사람이 회로를 직접 설계하고 배치한다. 크기와 모양 하나가 성능을 바꾸기 때문이다.</p>
-<p><strong>"비트 수와 속도는 높을수록 좋다."</strong> 높일수록 전력과 면적이 늘고, 잡음에 막혀 의미가 없어지기도 한다. 쓰임새가 요구하는 만큼만 하는 것이 설계다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">✏️ 이어지는 길</span>블록에서 회로로</div>
-
-<p class="th-gist">다음 글은 증폭기와 바이어스를 다룬다.</p>
-
-<p>이 글은 아날로그 블록을 한 장의 지도로 묶었다. 그 안의 PLL, ADC, LDO는 모두 같은 부품에서 출발한다. <strong>작은 신호를 키우고, 안정된 동작점에 맞추는 회로</strong>다. 다음 글에서는 그 가장 기본인 증폭기와 바이어스로 들어가 이득, 대역폭, 잡음이 서로 어떻게 맞바꿔지는지 본다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>흔한 오해</th>
+<th>실제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>아날로그는 옛날 기술이다</td>
+<td>클록, 전원, 신호 입출력은 디지털이 대신할 수 없고 속도가 빨라질수록 중요해진다</td>
+</tr>
+<tr>
+<td>디지털처럼 합성하면 된다</td>
+<td>크기와 배치 하나가 성능을 바꿔 사람이 직접 설계하는 비중이 크다</td>
+</tr>
+<tr>
+<td>비트와 속도는 높을수록 좋다</td>
+<td>전력과 면적이 늘고 잡음에 막힌다. 쓰임새가 요구하는 만큼이 알맞다</td>
+</tr>
+</tbody>
+</table></div>
 <figure class="th-qz"><figcaption class="qz-head"><b>확인 문제</b></figcaption><ol><li><p>느린 기준 신호로부터 빠른 클록을 만드는 블록은?</p><ul><li>ADC</li><li>LDO</li><li>PLL</li><li>SRAM</li></ul><details><summary>정답</summary><p>PLL · 위상을 맞춰 주파수를 곱한다.</p></details></li><li><p>ADC가 하는 일은?</p><ul><li>데이터를 저장한다</li><li>일정한 간격으로 읽어 가까운 숫자로 바꾼다</li><li>전압을 고정해 공급한다</li><li>클록을 곱한다</li></ul><details><summary>정답</summary><p>일정한 간격으로 읽어 가까운 숫자로 바꾼다 · 전압을 고정하는 것은 LDO다.</p></details></li><li><p>LDO는 입력과 출력의 전압 차이만큼을 열로 낸다.</p><details><summary>정답</summary><p>O · 차이가 클수록 효율이 낮아진다.</p></details></li></ol></figure></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-728d20cb/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 설계 직무 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-12a1f01a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">칩 설계 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-f5a1304f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">설계 용어 (RTL · Netlist · GDS · PPA)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-71944c8d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">논리회로 복습</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

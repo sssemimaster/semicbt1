@@ -2691,16 +2691,57 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p class="th-gist">순서는 여덟 단계이고, 그중 3~6단계는 층마다 되풀이된다.</p>
 
-<ol>
-<li><strong>웨이퍼 제조</strong>: 모래에서 단결정 실리콘 원판을 만든다.</li>
-<li><strong>산화</strong>: 표면에 절연막(SiO₂)을 입힌다.</li>
-<li><strong>포토</strong>: 회로 모양의 틀을 빛으로 새긴다.</li>
-<li><strong>식각</strong>: 틀이 가리지 않은 부분을 깎아낸다.</li>
-<li><strong>증착·이온 주입</strong>: 막을 쌓고 불순물을 넣어 전기적 성질을 만든다.</li>
-<li><strong>금속 배선</strong>: 소자들을 금속선으로 잇는다.</li>
-<li><strong>EDS</strong>: 웨이퍼째로 칩을 하나씩 검사한다.</li>
-<li><strong>패키징</strong>: 칩을 잘라 포장하고 외부와 연결한다.</li>
-</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>하는 일</th>
+<th>웨이퍼 한 장이 거치는 횟수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 웨이퍼 제조</td>
+<td>모래에서 단결정 실리콘 원판을 만든다</td>
+<td>한 번</td>
+</tr>
+<tr>
+<td>2. 산화</td>
+<td>표면에 절연막(SiO₂)을 입힌다</td>
+<td>필요한 층마다</td>
+</tr>
+<tr>
+<td>3. 포토</td>
+<td>회로 모양의 틀을 빛으로 새긴다</td>
+<td>층마다</td>
+</tr>
+<tr>
+<td>4. 식각</td>
+<td>틀이 가리지 않은 부분을 깎아 낸다</td>
+<td>층마다</td>
+</tr>
+<tr>
+<td>5. 증착·이온 주입</td>
+<td>막을 쌓고 불순물을 넣어 전기적 성질을 만든다</td>
+<td>층마다</td>
+</tr>
+<tr>
+<td>6. 금속 배선</td>
+<td>소자들을 금속선으로 잇는다</td>
+<td>배선층마다</td>
+</tr>
+<tr>
+<td>7. EDS</td>
+<td>웨이퍼째로 칩을 하나씩 검사한다</td>
+<td>한 번</td>
+</tr>
+<tr>
+<td>8. 패키징</td>
+<td>칩을 잘라 포장하고 외부와 연결한다</td>
+<td>한 번</td>
+</tr>
+</tbody>
+</table></div>
 <p>1단계와 7·8단계는 웨이퍼 한 장이 한 번씩 거치지만, 3~6단계는 층마다 되풀이된다. 순서는 틀 만들기(포토), 깎기(식각), 채우기와 성질 바꾸기(증착·이온 주입), 연결하기(배선)로 이어지며, 앞 단계의 결과가 뒤 단계의 입력이 되기 때문에 바꿀 수 없다. 식각은 포토가 만든 틀이 있어야 깎을 곳이 정해지고, 증착은 식각이 파 놓은 홈이 있어야 채울 곳이 생긴다. 산화는 주로 초반에 하지만 게이트 절연막을 만들 때처럼 중간에 다시 나오기도 한다.</p>
 <figure class="dg" data-dg="process-flow" data-cap="여덟 단계의 순서와, 단계를 누르면 웨이퍼에 층이 쌓여 가는 단면"></figure>
 
@@ -2787,30 +2828,36 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p class="th-gist">전체 수율은 단계별 정상 비율을 모두 곱한 값이다. 단계마다 1%만 잃어도 100단계 뒤에는 약 37%만 남는다.</p>
 
 <p>공정은 수백 단계에 이르고, 웨이퍼는 그 단계를 모두 정상으로 통과해야 양품이 된다. 각 단계의 정상 비율이 서로 독립이라고 단순화하면 전체 수율은 단계별 비율을 모두 곱한 값이다.</p>
-<ul>
-<li>단계별 정상 비율이 99%이면 100단계 뒤 전체 수율은 약 37%($0.99^{100}$)이다.</li>
-<li>99.9%이면 약 90%($0.999^{100}$)이다.</li>
-</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>단계별 정상 비율</th>
+<th>100단계 뒤</th>
+<th>500단계 뒤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99 %</td>
+<td>약 37 %</td>
+<td>약 0.7 %</td>
+</tr>
+<tr>
+<td>99.9 %</td>
+<td>약 90 %</td>
+<td>약 61 %</td>
+</tr>
+<tr>
+<td>99.99 %</td>
+<td>약 99 %</td>
+<td>약 95 %</td>
+</tr>
+</tbody>
+</table></div>
 <p>단계 하나에서 1%를 잃는 정도로는 사소해 보여도, 단계가 쌓이면 전체의 절반 이상이 사라진다. 이 때문에 공정은 먼지 같은 입자를 극도로 줄인 클린룸에서 진행되고, 단계마다 두께와 선폭을 재서 이상을 일찍 잡아낸다.</p>
 <figure class="lv-fig" data-lv="tally-yield"></figure>
 
 <p>단계 수는 칩이 미세해지고 층이 늘수록 많아진다. 같은 수율을 유지하려면 단계 하나하나의 정상 비율을 그만큼 더 높여야 한다.</p>
-<div class="custom-badge-heading"><span class="custom-badge">다음 읽기</span>단계별 이론으로 들어가는 순서</div>
-
-<p class="th-gist">단계마다 정리된 글을 공정 순서대로 읽으면 흐름이 이어진다.</p>
-
-<p>각 단계는 별도의 폴더에 이론이 정리되어 있다. 처음 공부한다면 단계 순서대로 폴더의 첫 글부터 읽는 것이 자연스럽다.</p>
-<ul>
-<li>웨이퍼 제조: 초크랄스키 공정</li>
-<li>산화: 건식 산화</li>
-<li>포토: 노광 공정</li>
-<li>식각: 건식 식각</li>
-<li>증착: CVD 공정</li>
-<li>금속 배선: 구리 다마신 공정</li>
-<li>EDS: EDS 테스트 흐름</li>
-<li>패키징: 와이어 본딩</li>
-</ul>
-<p>트랜지스터가 어떻게 동작하는지는 소자 폴더의 MOSFET에서 이어진다. 그 구조를 먼저 알고 있으면 3~6단계에서 무엇을 만드는지가 더 분명하게 보인다.</p>
 <figure class="th-qz"><figcaption class="qz-head"><b>확인 문제</b></figcaption><ol><li><p>전공정에서 회로 층 하나를 만드는 대표적인 흐름은?</p><ul><li>막 증착</li><li>식각</li><li>포토로 패턴 형성</li></ul><details><summary>정답</summary><p>막 증착 → 포토로 패턴 형성 → 식각 · 막을 깔고, 틀을 만들고, 열린 곳을 깎는다.</p></details></li><li><p>단계마다 1%씩만 잃어도 100단계를 거치면 양품 비율은 약 37%가 된다.</p><details><summary>정답</summary><p>O · 0.99를 100번 곱하면 약 0.37이다.</p></details></li><li><p>패키징 전에 웨이퍼 상태에서 칩을 검사하는 주된 이유는?</p><ul><li>배선을 추가하려고</li><li>불량 칩에 패키징 비용을 쓰지 않으려고</li><li>산화막을 키우려고</li><li>웨이퍼를 더 얇게 하려고</li></ul><details><summary>정답</summary><p>불량 칩에 패키징 비용을 쓰지 않으려고 · EDS에서 불량을 먼저 걸러낸다.</p></details></li></ol></figure></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-258c5b81/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 소자 한눈에 이해하기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li><li><a href="../th-843cc94b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">차세대 반도체 기술 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li><li><a href="../th-5a3b5410/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 종류와 산업 구조 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 기초 이론 · 입문 · 한눈에 보기</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
