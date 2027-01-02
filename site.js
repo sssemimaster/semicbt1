@@ -4093,7 +4093,7 @@
         .catch(fail);
     }
     // ===== 분해 도감: 화면과 무료 항목은 parts/ 에, 유료 모델·글은 서버(권한 확인 후)에 있다 =====
-    const PARTS_V = 3801843379;
+    const PARTS_V = 5795993142;
     const PARTS_PAID = [['icp', 'ICP 식각 챔버'], ['pecvd', 'PECVD 챔버'], ['ald', 'ALD 챔버'], ['pvd', '스퍼터링(PVD) 챔버'], ['ecp', 'ECP 구리 도금 장비'], ['ion', '이온 주입기'], ['euv', 'EUV 노광기'], ['track', '포토 트랙'], ['furn', '수직 확산로'], ['rtp', 'RTP 급속 열처리'], ['cmp', 'CMP 장비'], ['clean', '매엽 세정기'], ['sem', 'CD-SEM'], ['insp', '광학 결함 검사기'], ['grow', '잉곳 성장로'], ['scrub', '스크러버'], ['dice', '다이싱 장비'], ['tcb', 'TC 본더'], ['turbo', '터보펌프'], ['mfc', 'MFC'], ['probe', '프로브 카드'], ['mask', '포토마스크·펠리클'], ['dry', '드라이 펌프'], ['match', 'RF 매칭 박스'], ['mosfet', '평면 MOSFET'], ['finfet', 'FinFET'], ['gaa', 'GAA 나노시트 트랜지스터'], ['inv', 'CMOS 인버터'], ['beol', '구리 배선층'], ['dram', 'DRAM 셀'], ['nand', '3D NAND'], ['cis', '이미지 센서'], ['sic', 'SiC 전력 MOSFET'], ['wb', '와이어 본딩 패키지'], ['pkg', 'HBM 2.5D 패키지'], ['foup', 'FOUP'], ['oht', 'OHT·로드 포트']];
     let partsLoading = null; const partsLoads = {};
     function partsCss() { return new Promise((ok, no) => { if (document.getElementById('partsCss')) return ok(); const l = document.createElement('link'); l.id = 'partsCss'; l.rel = 'stylesheet'; l.href = APP_BASE + 'parts/parts.css?v=' + PARTS_V; l.onload = ok; l.onerror = () => { l.remove(); no(new Error('parts.css')); }; document.head.appendChild(l); }); }
@@ -4224,20 +4224,59 @@
       const n = id === 'etch' ? 'CCP 식각 챔버' : (PARTS_PAID.find((x) => x[0] === id) || [])[1]; if (!n) return;
       const box = document.createElement('div'); box.className = 'exp-rel'; box.innerHTML = `<p class="exp-h">3D로 보는 안쪽 구조</p><div class="exp-row">${expGoBtn('bh:' + id, n, id === 'etch' ? '분해 도감 · 무료' : '분해 도감')}</div>`; setTimeout(() => { if (card.isConnected) card.parentElement.appendChild(box); }, 0);   // 잠금 안내보다 아래, 글의 맨 끝
     }
-    // 유료 장비 글 속 3D 창: 글 → 분해 도감 물건과 [절 번호, 보기, 제목]. 절 번호는 0부터이고, 보기는 parts.js 의 cue 와 같다. 설명은 유료 파일에 있어 이용권이 있어야 열린다.
-    const BH_ART = { 'TH-a9bbdb24': ['pecvd', [[4, ['s'], '챔버를 분해해 부품 보기'], [5, ['r', 0], '가스와 플라즈마의 흐름 보기'], [8, ['r', 4], '챔버 세정 흐름 보기'], [11, ['b'], '증상별로 의심할 부품 보기']]] };
+    // 유료 글 속 3D 창: 글 id → [절 번호(0부터), 분해 도감 물건, 보기, 제목]. 보기는 parts.js 의 cue 와 같다. 설명과 사례별 부품(sym)은 유료 파일에 있어 이용권이 있어야 열린다.
+    const artS = (i, o, t) => [i, o, ['s'], t || '장비를 분해해 부품 보기'], artR = (i, o, k, t) => [i, o, ['r', k || 0], t || '작동 순서를 따라 보기'], artB = (i, o) => [i, o, ['b'], '3D를 보면서 증상과 원인 찾기'];
+    const BH_ART = {
+      'TH-a9bbdb24': [artS(4, 'pecvd', '챔버를 분해해 부품 보기'), artR(5, 'pecvd', 0, '가스와 플라즈마의 흐름 보기'), artR(8, 'pecvd', 4, '챔버 세정 흐름 보기'), artB(11, 'pecvd')],
+      'TH-10b2d1a1': [artS(4, 'probe', '프로브 카드를 분해해 보기'), artR(5, 'probe', 1, '탐침이 닿는 과정 보기'), artB(12, 'probe')],
+      'TH-2a6e0341': [artS(3, 'ecp', '도금 셀을 분해해 부품 보기'), artR(5, 'ecp', 2, '구리가 차오르는 순서 보기'), artB(11, 'ecp')],
+      'TH-2e93cdde': [artS(4, 'furn', '수직 확산로를 분해해 부품 보기'), artR(3, 'furn', 0, '배치 한 번의 흐름 보기'), artB(9, 'furn')],
+      'TH-394c37e8': [artS(4, 'ion', '빔라인을 분해해 부품 보기'), artR(3, 'ion', 0, '이온이 지나가는 길 보기'), artB(9, 'ion')],
+      'TH-48959d30': [artR(3, 'track', 0, '트랙의 도포·현상 순서 보기'), artS(9, 'euv', 'EUV 장비를 분해해 보기')],
+      // 식각은 누구나 여는 물건(etch)이라 사례별 부품도 여기에 둔다
+      'TH-543f9c26': [artS(4, 'etch', '챔버를 분해해 부품 보기'), artR(5, 'etch', 0, '플라즈마 식각의 순서 보기'), artB(9, 'etch')],
+      'TH-5e68799b': [artS(3, 'tcb', 'TC 본더를 분해해 부품 보기'), artR(2, 'tcb', 0, '접합 한 번의 흐름 보기'), artB(14, 'tcb')],
+      'TH-7c3e91d5': [artS(3, 'insp', '광학 검사 장비를 분해해 보기'), artR(4, 'insp', 0, '검사가 진행되는 순서 보기'), artB(13, 'insp')],
+      'TH-851e3d9a': [artS(2, 'clean', '매엽 세정기를 분해해 보기'), artR(5, 'clean', 1, '매엽 세정기의 작동 순서 보기'), artB(9, 'clean')],
+      'TH-9283a295': [artS(4, 'ald', 'ALD 챔버를 분해해 부품 보기'), artR(5, 'ald', 0, '한 사이클의 흐름 보기'), artB(9, 'ald')],
+      'TH-b2358c1b': [artS(3, 'pvd', '챔버를 분해해 부품 보기'), artR(4, 'pvd', 0, '스퍼터링 순서 보기'), artB(7, 'pvd')],
+      'TH-b2865de3': [artS(4, 'sem', 'CD-SEM을 분해해 부품 보기'), artR(5, 'sem', 0, '전자빔이 신호가 되는 과정 보기'), artB(9, 'sem')],
+      'TH-bb1a3ed9': [artS(4, 'furn', '튜브를 분해해 부품 보기'), artR(3, 'furn', 0, '배치 한 번의 흐름 보기'), artB(9, 'furn')],
+      'TH-e9cf52fa': [artS(4, 'cmp', '연마 스테이션을 분해해 보기'), artR(3, 'cmp', 0, '연마가 진행되는 순서 보기'), artB(12, 'cmp')],
+      'TH-86dd9980': [artS(3, 'turbo', '터보 펌프를 분해해 보기'), artS(11, 'dry', '드라이 펌프를 분해해 보기')],
+      'TH-f680dfa8': [artS(2, 'mfc', 'MFC를 분해해 보기'), artS(5, 'match', 'RF 매칭 박스를 분해해 보기')],
+      'TH-3c816f7a': [artS(4, 'dram', 'DRAM 셀을 분해해 보기')],
+    };
+    const BH_SYM = { 'TH-543f9c26': [['wall', 'shower'], ['ring', 'shower', 'esc'], ['rf', 'wafer'], ['rf', 'pump'], ['wall'], ['wall', 'conf', 'shower'], ['rf', 'pump'], ['wall', 'wafer']] };
     function appendTheoryArt(t, card) {
-      const art = t && BH_ART[t.id]; if (!art || !card || window.LANG === 'en' || !PRM.unlocked.has('parts-' + art[0])) return;
-      const gists = card.querySelectorAll('.theory-body .th-gist'); if (!gists.length) return; partsCss().catch(() => {});
-      art[1].forEach(([i, cue, name]) => {
-        const g = gists[i]; if (!g) return;
-        const f = document.createElement('figure'); f.className = 'bh bh-art not-prose';
-        f.innerHTML = `<button type="button" class="bh-art-go"><img alt="" loading="lazy" src="${APP_BASE}parts/img/${art[0]}.webp"><span><b>${name}</b><small>눌러서 3D 켜기</small></span></button><button type="button" class="bh-art-full">분해 도감에서 크게 보기</button>`;
+      const rows = t && BH_ART[t.id]; if (!rows || !card || window.LANG === 'en') return;
+      const gists = card.querySelectorAll('.theory-body .th-gist'); if (!gists.length) return;
+      rows.forEach(([i, obj, cue, name]) => {
+        const g = gists[i]; if (!g || !(obj === 'etch' || PRM.unlocked.has('parts-' + obj))) return; partsCss().catch(() => {});
+        const f = document.createElement('figure'); f.className = 'bh bh-art not-prose' + (cue[0] === 'b' ? ' cases' : '');
+        f.innerHTML = `<button type="button" class="bh-art-go"><img alt="" loading="lazy" src="${APP_BASE}parts/img/${obj}.webp"><span><b>${name}</b><small>눌러서 3D 켜기</small></span></button><button type="button" class="bh-art-full">분해 도감에서 크게 보기</button>`;
         const go = f.querySelector('.bh-art-go'), label = go.querySelector('small');
-        go.onclick = () => { label.textContent = '불러오는 중'; partsLoad().then(() => { label.textContent = '눌러서 3D 켜기'; if (!f.isConnected) return; window.PARTS.mini(f, art[0], cue, partsApi); }).catch(() => { label.textContent = '불러오지 못함. 다시 누르기'; }); };
-        f.querySelector('.bh-art-full').onclick = () => partsOpen(art[0]);
+        go.onclick = () => { label.textContent = '불러오는 중'; partsLoad().then(() => { label.textContent = '눌러서 3D 켜기'; if (!f.isConnected) return; const ext = { th: t.id, parts: BH_SYM[t.id], sel: 0 }; if (window.PARTS.mini(f, obj, cue, partsApi, ext) && cue[0] === 'b') artCases(f, card, ext); }).catch(() => { label.textContent = '불러오지 못함. 다시 누르기'; }); };
+        f.querySelector('.bh-art-full').onclick = () => partsOpen(obj);
         g.after(f);
       });
+    }
+    // 글의 사례 카드를 3D 창 아래로 옮겨, 펼친 사례의 의심 부품을 위 화면에 표시한다. 창이 꺼지면 제자리로 돌려놓는다.
+    function artCases(f, card, ext) {
+      const list = [...card.querySelectorAll('details.adv-case')]; if (!list.length) return;
+      const room = f.querySelector('.bh-room'), head = document.querySelector('header');
+      const box = document.createElement('div'); box.className = 'bh-cases'; f.insertBefore(box, f.querySelector('.bh-art-full'));
+      room.style.top = (head ? head.offsetHeight : 0) + 'px';   // 3D는 머리말 아래에 붙어 따라온다
+      const undo = list.map((d, i) => {
+        const mark = document.createComment('case'), sm = d.querySelector('summary'), was = d.open, flat = d.classList.contains('adv-flat'); d.before(mark); box.appendChild(d); d.open = i === 0; d.classList.remove('adv-flat');   // 폰에서도 눌러 펼치게
+        sm.onclick = (e) => {
+          e.preventDefault(); const open = !d.open, y = sm.getBoundingClientRect().top;
+          list.forEach((x) => { x.open = open && x === d; }); window.PARTS.pickCase(open ? i : -1);
+          const dy = sm.getBoundingClientRect().top - (open ? Math.max(y, room.getBoundingClientRect().bottom) : y); if (dy) window.scrollBy(0, dy);   // 누른 줄은 제자리에(3D 밑에 가리지 않게)
+        };
+        return () => { sm.onclick = null; d.open = was; d.classList.toggle('adv-flat', flat); mark.replaceWith(d); };
+      });
+      ext.off = () => { undo.forEach((u) => u()); box.remove(); };
     }
     // 이론 글 아래: 이 이론과 이어진 체험 버튼 묶음
     function appendTheoryExp(t, card) {

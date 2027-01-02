@@ -59,7 +59,7 @@ body.bh-on{overflow:hidden}.bh-room:focus{outline:none}
 .bh .bh-cue{display:none}
 .bh.bh-room.bh-mini{position:static;display:block;z-index:auto;background:var(--card);word-break:keep-all}
 .bh.bh-mini .bh-bar,.bh.bh-mini .bh-tabs,.bh.bh-mini .bh-panel{display:none}
-.bh.bh-mini .bh-stage{height:320px}.bh.bh-mini .bh-mode button{white-space:nowrap}.bh.bh-mini .bh-stage canvas{touch-action:pan-y}
+.bh.bh-mini .bh-stage{height:320px}.bh-art.cases .bh.bh-mini .bh-stage{height:min(34vh,340px);min-height:230px}.bh-art.cases .bh.bh-room.bh-mini{position:sticky;z-index:5;border-bottom:1px solid var(--line)}.bh-art.cases .bh.bh-mini .bh-cue{height:auto;border-top:0}.bh.bh-mini .bh-mode button{white-space:nowrap}.bh.bh-mini .bh-stage canvas{touch-action:pan-y}
 .bh.bh-mini .bh-cue{display:block;height:138px;overflow-y:auto;padding:10px 12px;border-top:1px solid var(--line)}
 .bh .bh-cue p{font-size:14px;line-height:1.6;color:var(--sub);margin:0}.bh .bh-cue p b{color:var(--ink)}
 .bh .bh-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:9px}.bh .bh-chips button{flex:none;min-height:40px;padding:0 13px;border-radius:11px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap}.bh .bh-chips button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--accbg)}
