@@ -388,6 +388,18 @@
     .th-core figure.dg { margin-top: .7rem; }
     .bh-art { margin: .9rem 0 1.2rem; border: 1px solid rgb(148 163 184 / .35); border-radius: 18px; overflow: hidden; }
     .bh-art.cases.on { overflow: visible; } .adv-doc:has(.bh-art.cases.on) { overflow: clip; } .bh-cases { padding: 0 10px 10px; } .bh-cases .adv-case { margin: .5rem 0 0; } .bh-cases .adv-case-h { scroll-margin-top: 45vh; }
+    .scr { margin: 1rem 0 1.5rem; } .adv-doc:has(.scr) { overflow: clip; }
+    .scr-win { position: sticky; z-index: 5; background: var(--adv-panel); border: 1px solid var(--adv-line); border-radius: 8px; padding: 8px 8px 6px; box-shadow: 0 6px 18px var(--adv-sh); }
+    .scr-title { margin: 0 0 6px; font: 700 .72rem var(--adv-mono); color: var(--adv-dim); }
+    .scr-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; } .scr-tabs button { flex: 1 0 auto; font-size: .72rem; font-weight: 700; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--adv-line); color: var(--adv-dim); } .scr-tabs button[aria-pressed="true"] { border-color: var(--adv-cy); color: var(--adv-cy); background: var(--adv-cyt); }
+    .scr-views { display: grid; } .scr-view { grid-area: 1 / 1; min-width: 0; visibility: hidden; } .scr-view.on { visibility: visible; }
+    .scr-head { margin: 0 0 2px; font: 600 .72rem var(--adv-mono); color: var(--adv-dim); text-align: right; }
+    .scr .scr-view table { display: table; width: 100%; margin: 0 !important; border: 0 !important; border-radius: 0 !important; border-collapse: collapse; font: .76rem/1.35 var(--adv-mono) !important; background: none; }
+    .scr .scr-view :is(th, td) { padding: 3px 6px; border: 0; border-bottom: 1px solid var(--adv-line); text-align: right; background: none; color: var(--adv-ink); white-space: nowrap; } .scr .scr-view :is(th, td):first-child { text-align: left; white-space: normal; } .scr .scr-view th { color: var(--adv-dim); font-weight: 600; }
+    .scr .scr-view tr.on td { background: var(--adv-amt); color: var(--adv-h); font-weight: 700; } .scr .scr-view tr.on td:first-child { box-shadow: inset 3px 0 0 var(--adv-am); }
+    .scr .scr-view tbody tr td[style] { background-image: linear-gradient(to left, rgba(217,119,6,.26) var(--w), transparent var(--w)); }
+    .scr-sum { margin: 6px 0 0; font: 700 .8rem var(--adv-mono); color: var(--adv-cy); } .scr-sum.bad { color: var(--adv-rd); }
+    .scr-step { min-height: 6.5rem; margin-top: .8rem; padding: .8rem .9rem; border-left: 3px solid var(--adv-line); cursor: pointer; opacity: .6; transition: opacity .2s, border-color .2s; } .scr-step.on { opacity: 1; border-left-color: var(--adv-am); } .scr-step p { margin: 0; line-height: 1.75; }
     .bh-art-go { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px; text-align: left; }
     .bh-art-go img { width: 88px; height: 78px; object-fit: contain; flex: none; margin: 0; }
     .bh-art-go b, .bh-art-go small { display: block; } .bh-art-go small { opacity: .65; }
@@ -2723,7 +2735,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="site.js?v=7045035702"></script>
+  <script src="site.js?v=3106916303"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
