@@ -2680,7 +2680,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">게이트 산화막</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#게이트산화막</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>게이트 산화막</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">게이트 산화막</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#게이트산화막</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>게이트 산화막</div>
 
 <p class="th-gist">게이트와 채널 사이의 얇은 절연막이다. 얇을수록 게이트가 채널을 더 강하게 제어한다.</p>
 
@@ -2699,11 +2699,91 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p>게이트 산화 전에는 웨이퍼를 세정해 파티클과 금속 오염, 남은 산화막을 없앤다. 세정 뒤 오래 두면 공기 중에서 자연 산화막이 다시 생기므로 대기 시간을 제한한다. 산화는 퍼니스나 급속 열처리 장치에서 하고, 필요하면 이어서 플라스마 질화와 열처리를 한다. 두께는 광학 장비로 재고, 전기적인 두께와 품질은 커패시터를 만들어 C–V 특성과 누설, 파괴 시험으로 확인한다.</p>
 <p>한 칩에 두께가 다른 게이트 산화막이 함께 필요하면, 먼저 두꺼운 막을 키운 뒤 얇은 막이 필요한 구역만 벗겨 내고 다시 산화한다. 이때 남겨 둔 두꺼운 막도 두 번째 산화에서 조금 더 두꺼워지므로 첫 두께를 정할 때 이를 반영한다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">두께</span>물리 두께와 전기적 두께</div>
+
+<p class="th-gist">회로가 느끼는 두께는 막의 실제 두께가 아니라 용량에서 거꾸로 계산한 전기적 두께이다.</p>
+
+<p>게이트 산화막은 커패시터의 절연막이다. 단위 면적 용량은 $C_{ox}=k\varepsilon_0/t$로, 유전율 $k$에 비례하고 두께 $t$에 반비례한다. 다른 재료는 SiO₂(k = 3.9)로 바꿔 생각한 <strong>등가 산화막 두께</strong> $\mathrm{EOT}=t\times 3.9/k$로 비교한다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>재료</th>
+<th>유전율 k(대략)</th>
+<th>EOT 1 nm를 내는 물리 두께</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SiO₂</td>
+<td>3.9</td>
+<td>1 nm</td>
+</tr>
+<tr>
+<td>Si₃N₄</td>
+<td>7</td>
+<td>약 1.8 nm</td>
+</tr>
+<tr>
+<td>Al₂O₃</td>
+<td>9</td>
+<td>약 2.3 nm</td>
+</tr>
+<tr>
+<td>HfO₂</td>
+<td>20~25</td>
+<td>약 5~6 nm</td>
+</tr>
+</tbody>
+</table></div>
+<p>동작 중인 트랜지스터에서는 용량이 막만으로 정해지지 않는다. 채널의 전하는 계면에서 조금 떨어진 곳에 모이고, 폴리실리콘 게이트도 계면 쪽이 얇게 공핍된다. 두 가지가 EOT에 수 Å를 더하므로, 반전 상태에서 잰 전기적 두께는 EOT보다 두껍다.</p>
+<aside class="th-note"><b>금속 게이트의 또 다른 이점</b>금속은 공핍층이 거의 생기지 않는다. 폴리실리콘을 금속으로 바꾸면 게이트 공핍만큼의 두께를 되찾는다.</aside>
+
+<div class="custom-badge-heading"><span class="custom-badge">평가</span>막을 확인하는 측정</div>
+
+<p class="th-gist">두께는 광학으로, 전기적 두께와 품질은 커패시터와 트랜지스터를 측정해 확인한다.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>측정</th>
+<th>보는 것</th>
+<th>이상이 의미하는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>엘립소미터</td>
+<td>물리 두께와 면내 균일도</td>
+<td>산화 조건, 세정 뒤 대기 시간의 변화</td>
+</tr>
+<tr>
+<td>C–V</td>
+<td>EOT, 고정 전하, 계면 트랩</td>
+<td>문턱 전압이 밀리거나 흔들릴 원인</td>
+</tr>
+<tr>
+<td>게이트 누설(J–V)</td>
+<td>터널링과 약한 자리</td>
+<td>두께 부족, 오염, 결함</td>
+</tr>
+<tr>
+<td>전압 상승 파괴 시험</td>
+<td>절연 내압의 분포</td>
+<td>낮은 값이 섞이면 파티클·금속 오염 의심</td>
+</tr>
+<tr>
+<td>정전압 수명 시험</td>
+<td>파괴까지의 시간(TDDB)</td>
+<td>장기 신뢰성</td>
+</tr>
+</tbody>
+</table></div>
+<p>파괴 시험에서는 평균보다 낮은 쪽의 꼬리를 본다. 대부분의 소자가 10 MV/cm 안팎을 견디는 SiO₂에서 몇 개만 훨씬 낮은 전압에 깨진다면, 막 전체가 아니라 특정 결함이 문제라는 뜻이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">한계</span>너무 얇아진 산화막</div>
 
 <p class="th-gist">산화막이 1.2 nm 수준까지 얇아지면 전자가 막을 그대로 건너는 직접 터널링 때문에 누설이 급증한다.</p>
 
-<p>산화막은 100 nm 수준에서 시작해 1.2 nm까지 얇아졌다. 인텔이 공개한 자료에서 1.2 nm는 원자 5개 층에 해당하는 두께였다. 이 정도까지 얇아지면 전자가 절연체를 그냥 건너가는 <strong>직접 터널링</strong>이 일어난다. 용량은 두께에 반비례해 늘 뿐이지만 누설은 지수적으로 늘어난다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="얇은 영역에서는 유효 두께가 0.2 nm 줄 때 게이트 누설 전류 밀도가 약 10배 늘어난다고 서술한 특허가 있다.">누설의 증가폭</button></p>
+<p>산화막은 100 nm 수준에서 시작해 1.2 nm까지 얇아졌다. 1.2 nm는 원자 몇 층에 지나지 않는 두께이다. 이 정도까지 얇아지면 전자가 절연체를 그냥 건너가는 <strong>직접 터널링</strong>이 일어난다. 용량은 두께에 반비례해 늘 뿐이지만 누설은 지수적으로 늘어난다. <button type="button" class="th-term th-val" data-t="정확한 값" data-def="얇은 영역에서는 유효 두께가 0.2 nm 줄 때 게이트 누설 전류 밀도가 약 10배 늘어난다고 서술한 특허가 있다.">누설의 증가폭</button></p>
 <figure class="lv-fig" data-lv="gox-leak"></figure>
 
 <p>초박막에서는 폴리실리콘 게이트의 붕소가 산화막을 뚫고 채널로 퍼져 나가는 문제도 생겼다. 이를 막으려고 180 nm 세대 무렵부터 산화막에 질소를 넣은 질화 산화막(SiON)을 썼다. 질소는 붕소 침투를 막고 유전율을 약간 높여 주었다. 그러나 이 방법으로도 두께를 더 줄일 수는 없었다.</p>
@@ -2711,7 +2791,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p class="th-gist">유전율이 높은 High-k 재료를 쓰면 막을 두껍게 하면서도 같은 용량을 얻는다. 금속 게이트와 함께 도입되었다.</p>
 
-<p>해결책은 유전율이 높은 재료로 같은 전기적 효과를 더 두꺼운 막으로 내는 것이다. 하프늄 산화물(HfO₂) 같은 <strong>High-k</strong> 재료를 쓰면 물리적으로는 두꺼워서 터널링이 줄고, 전기적으로는 얇은 SiO₂와 같은 용량이 나온다. 이 전기적 두께를 <strong>등가 산화막 두께</strong>(EOT)로 비교한다. 인텔은 2007년 45 nm 공정에 High-k와 금속 게이트를 도입하면서 게이트 누설을 NMOS에서 25배 이상, PMOS에서 1000배 가까이 줄였다고 발표했다. 22 nm 트라이게이트에서는 EOT가 0.9 nm 수준이었다.</p>
+<p>해결책은 유전율이 높은 재료로 같은 전기적 효과를 더 두꺼운 막으로 내는 것이다. 하프늄 산화물(HfO₂) 같은 <strong>High-k</strong> 재료를 쓰면 물리적으로는 두꺼워서 터널링이 줄고, 전기적으로는 얇은 SiO₂와 같은 용량이 나온다. 이 전기적 두께를 <strong>등가 산화막 두께</strong>(EOT)로 비교한다. 2007년 45 nm 세대에 High-k와 금속 게이트가 처음 양산에 들어갔고, 게이트 누설이 NMOS에서 25배 이상, PMOS에서 1000배 가까이 줄었다고 발표되었다. 핀 구조를 쓴 22 nm 세대에서는 EOT가 0.9 nm 수준이었다.</p>
 <figure class="lv-fig" data-lv="gox-hik"></figure>
 
 <p>High-k는 폴리실리콘 게이트와 어울리지 않아서 금속 게이트와 함께 도입되었다. 또 High-k와 실리콘 사이에는 아주 얇은 SiO₂ 층을 일부러 남겨 계면 품질을 지킨다. 이 계면층은 k가 낮아 EOT에 그대로 더해지므로, 얇고 고르게 만드는 것이 EOT를 줄이는 관건이다. High-k 막은 원자층 증착(ALD)으로 올리며, 열산화는 그 아래 계면층을 만드는 데 여전히 쓰인다.</p>
