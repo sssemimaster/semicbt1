@@ -2,6 +2,8 @@
   {
     "date": "2027-01-02",
     "ko": [
+      "분해 도감 작동 보기: 단계마다 흩어졌다 다시 합쳐지던 화면을 없애고 부품이 실제로 움직이는 모습으로 개선",
+      "분해 도감 설명 보강: 부품별 깊이 읽기·수치·점검 항목, 작동 단계 해설, 고장 사례 추가",
       "PC 화면 배치 개선: 수식 연습과 결과, 단어장을 넓은 화면에 맞게 2단으로 정리",
       "PC 이론 글의 옆 주석을 글 상자 밖으로 옮겨 본문을 가운데 배치",
       "수식 연습 4종 화면을 문제 풀이와 같은 구성으로 정리, 결과를 웨이퍼 맵으로 표시",
@@ -32,6 +34,8 @@
       "EDS 이론 보강: EDS 테스트·리페어·번인·수율에 직접 움직여 보는 그림 14개와 새 내용 추가"
     ],
     "en": [
+      "Teardown atlas operation view: parts now move as they work instead of exploding and reassembling at every step",
+      "Teardown atlas: deeper notes, figures and check points for each part, fuller step explanations and more trouble cases (Korean only)",
       "Wider PC layouts: two columns for formula practice, results and vocabulary",
       "Theory side notes on PC now sit outside the article box, keeping the text centered",
       "Formula practice screens now match the quiz layout, with results shown as a wafer map",

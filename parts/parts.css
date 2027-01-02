@@ -45,6 +45,7 @@ body.bh-on{overflow:hidden}.bh-room:focus{outline:none}
 .bh .dots{display:flex;gap:6px;margin-bottom:14px}.bh .dots button{flex:1;min-height:44px;border-radius:11px;background:var(--soft);text-align:center;font-weight:700;color:var(--mute)}.bh .dots button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
 .bh .cases{display:grid;gap:6px;margin-bottom:18px}.bh .cases button{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--sub);line-height:1.4}.bh .cases button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--accbg)}
 .bh .chk{padding-left:22px;color:var(--sub);display:grid;gap:7px}.bh .chk li::marker{font-weight:700;color:var(--ink)}
+.bh .pm{list-style:disc;padding-left:20px;color:var(--sub);display:grid;gap:6px}
 .bh .fig{margin-top:24px;padding:14px 14px 16px;border:1px solid var(--line);border-radius:18px}.bh .fig h3{margin:0 0 6px!important}.bh .fig svg{display:block;width:100%;max-width:460px;margin:auto}.bh .fig .cap{color:var(--sub);font-size:15px;min-height:3.3em;margin:6px 0 8px}.bh .fig .seg{display:flex}.bh .fig .seg button{flex:1;padding:0 6px}
 .bh .rg{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;color:var(--sub)}.bh .rg input{flex:1;height:44px;accent-color:var(--acc);margin:0}
 .bh .fig text{font-size:12px;fill:var(--sub);font-weight:500}.bh .fig text.w{fill:#fff;font-weight:600}.bh .fig text.q{fill:#fff;font-size:10px;font-weight:700}.bh .fig text.big{font-size:22px;font-weight:700;fill:var(--ink)}

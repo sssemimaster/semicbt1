@@ -4120,7 +4120,7 @@
         .catch(fail);
     }
     // ===== 분해 도감: 화면과 무료 항목은 parts/ 에, 유료 모델·글은 서버(권한 확인 후)에 있다 =====
-    const PARTS_V = 5795993142;
+    const PARTS_V = 8185721697;
     const PARTS_PAID = [['icp', 'ICP 식각 챔버'], ['pecvd', 'PECVD 챔버'], ['ald', 'ALD 챔버'], ['pvd', '스퍼터링(PVD) 챔버'], ['ecp', 'ECP 구리 도금 장비'], ['ion', '이온 주입기'], ['euv', 'EUV 노광기'], ['track', '포토 트랙'], ['furn', '수직 확산로'], ['rtp', 'RTP 급속 열처리'], ['cmp', 'CMP 장비'], ['clean', '매엽 세정기'], ['sem', 'CD-SEM'], ['insp', '광학 결함 검사기'], ['grow', '잉곳 성장로'], ['scrub', '스크러버'], ['dice', '다이싱 장비'], ['tcb', 'TC 본더'], ['turbo', '터보펌프'], ['mfc', 'MFC'], ['probe', '프로브 카드'], ['mask', '포토마스크·펠리클'], ['dry', '드라이 펌프'], ['match', 'RF 매칭 박스'], ['mosfet', '평면 MOSFET'], ['finfet', 'FinFET'], ['gaa', 'GAA 나노시트 트랜지스터'], ['inv', 'CMOS 인버터'], ['beol', '구리 배선층'], ['dram', 'DRAM 셀'], ['nand', '3D NAND'], ['cis', '이미지 센서'], ['sic', 'SiC 전력 MOSFET'], ['wb', '와이어 본딩 패키지'], ['pkg', 'HBM 2.5D 패키지'], ['foup', 'FOUP'], ['oht', 'OHT·로드 포트']];
     let partsLoading = null; const partsLoads = {};
     function partsCss() { return new Promise((ok, no) => { if (document.getElementById('partsCss')) return ok(); const l = document.createElement('link'); l.id = 'partsCss'; l.rel = 'stylesheet'; l.href = APP_BASE + 'parts/parts.css?v=' + PARTS_V; l.onload = ok; l.onerror = () => { l.remove(); no(new Error('parts.css')); }; document.head.appendChild(l); }); }
