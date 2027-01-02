@@ -2680,7 +2680,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 4분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">습식 산화</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#습식산화</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>습식 산화</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 2. 산화 공정 (Oxidation) <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">습식 산화</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#습식산화</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>습식 산화</div>
 
 <p class="th-gist">산소 대신 수증기로 실리콘을 산화시키는 방법이다. 약액에 담그는 것이 아니라 퍼니스에서 진행한다.</p>
 
@@ -2697,17 +2697,122 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>막 속을 확산하는 속도는 수증기 분자가 특별히 빠른 것이 아니다. 산화막의 그물 구조와 결합하며 움직이기 때문에 확산 계수는 산소보다 크지 않다. 또 SiO₂ 한 분자를 만드는 데 산소는 한 분자면 되지만 수증기는 두 분자가 필요하다. 이 불리함을 감안해도 녹는 양의 차이가 워낙 커서, 계면에 도착하는 산화제는 습식 쪽이 훨씬 많다.</p>
 <figure class="lv-fig" data-lv="ox-race"></figure>
 
+<div class="custom-badge-heading"><span class="custom-badge">두께</span>시간과 두께의 관계</div>
+
+<p class="th-gist">1000 ℃에서 500 nm를 키우는 데 건식은 약 35시간, 습식은 약 1시간 반이 걸린다.</p>
+
+<p>딜-그로브 모델의 상수로 계산한 (100) 실리콘의 산화막 두께이다. 1기압, 맨 실리콘에서 시작한 값이다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>온도·시간</th>
+<th>건식</th>
+<th>습식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>900 ℃, 1시간</td>
+<td>약 9 nm</td>
+<td>약 135 nm</td>
+</tr>
+<tr>
+<td>1000 ℃, 30분</td>
+<td>약 21 nm</td>
+<td>약 238 nm</td>
+</tr>
+<tr>
+<td>1000 ℃, 1시간</td>
+<td>약 39 nm</td>
+<td>약 388 nm</td>
+</tr>
+<tr>
+<td>1000 ℃, 4시간</td>
+<td>약 119 nm</td>
+<td>약 931 nm</td>
+</tr>
+<tr>
+<td>1100 ℃, 1시간</td>
+<td>약 99 nm</td>
+<td>약 642 nm</td>
+</tr>
+</tbody>
+</table></div>
+<p>습식도 시간을 네 배로 늘려서는 두께가 네 배가 되지 않는다. 1000 ℃에서 1시간의 388 nm가 4시간에 931 nm로, 약 2.4배이다. 막이 두꺼워질수록 수증기가 건너올 거리가 길어져 확산이 속도를 정하기 때문이다.</p>
+<aside class="th-note"><b>모델 값의 범위</b>표의 값은 설계 첫 추정에 쓰는 수치이다. 아주 얇은 건식 막은 이보다 두껍게 자라고, 도핑과 압력, 장비에 따라서도 달라져 시험 웨이퍼로 맞춘다.</aside>
+
+<div class="custom-badge-heading"><span class="custom-badge">조건</span>압력과 결정 방향, 도핑</div>
+
+<p class="th-gist">압력을 높이면 녹는 양이 늘어 빨라지고, 결정 방향과 도핑 농도도 속도를 바꾼다.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>조건</th>
+<th>산화 속도</th>
+<th>이유와 쓰임</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>압력 높임</td>
+<td>빨라짐</td>
+<td>산화막에 녹는 산화제가 압력에 비례. 같은 두께를 더 낮은 온도에서 얻음(고압 산화)</td>
+</tr>
+<tr>
+<td>(111) 면</td>
+<td>(100)보다 빠름</td>
+<td>표면에서 반응할 수 있는 결합이 많음. 막이 얇은 구간에서 차이가 큼</td>
+</tr>
+<tr>
+<td>고농도 도핑</td>
+<td>빨라짐</td>
+<td>특히 인을 많이 넣은 영역. 한 웨이퍼 안에서 두께 차이가 생김</td>
+</tr>
+<tr>
+<td>오목·볼록 모서리</td>
+<td>느려짐</td>
+<td>막이 부풀 자리가 좁아 응력이 생김. 모서리의 막이 얇아짐</td>
+</tr>
+</tbody>
+</table></div>
+<p>모델 값으로는 1000 ℃, 1시간의 습식 산화막이 1기압에서 약 390 nm, 10기압에서 약 1,600 nm이다. 압력 용기를 써야 해서 장비가 까다롭지만, 열 예산을 줄여야 하는 두꺼운 막에 쓰였다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">수증기 공급</span>버블러, 파이로제닉, ISSG</div>
 
 <p class="th-gist">수증기는 물을 끓이거나, 수소와 산소를 입구에서 태우거나, 웨이퍼 바로 위에서 반응시켜 공급한다.</p>
 
-<p>수증기를 만드는 방법은 크게 세 가지이다.</p>
-<ul>
-<li><strong>버블러(끓임)</strong>: 가열한 초순수에 기체를 통과시켜 수증기를 실어 보낸다. 장치가 단순하지만 물 속 불순물이 따라올 수 있고 수증기량을 일정하게 맞추기 어렵다.</li>
-<li><strong>파이로제닉(토치)</strong>: 퍼니스 입구에서 수소와 산소를 직접 반응시켜 수증기를 만든다. 순도와 재현성이 좋아 양산에서 널리 쓰인다. 대신 수소를 다루므로 안전 설계가 중요하다.</li>
-<li><strong>ISSG</strong>(In-Situ Steam Generation): 급속 열처리 장치 안에서 낮은 압력의 수소와 산소를 웨이퍼 가까이에서 반응시킨다. 반응 중간에 생기는 산소 원자가 산화력이 커서 결정 방향이나 모서리에 따른 두께 차이가 작은 막이 얻어지며, 게이트 산화막과 STI 라이너에 쓰인다.</li>
-</ul>
-<aside class="th-note"><b>수소 안전</b>습식 산화는 수소를 쓰거나 만들어 내는 공정이어서 가스 공급과 배기, 점화 상태의 감시 같은 안전 장치가 설비의 중요한 부분이다.</aside>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>수증기를 만드는 곳</th>
+<th>장점</th>
+<th>주의할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>버블러</td>
+<td>가열한 초순수에 기체를 통과</td>
+<td>장치가 단순</td>
+<td>물속 불순물, 수증기량의 흔들림</td>
+</tr>
+<tr>
+<td>파이로제닉</td>
+<td>퍼니스 입구에서 수소와 산소를 태움</td>
+<td>순도와 재현성, 양산에서 널리 쓰임</td>
+<td>수소의 안전 관리</td>
+</tr>
+<tr>
+<td>ISSG</td>
+<td>급속 열처리 장치 안, 웨이퍼 가까이</td>
+<td>방향·모서리에 따른 두께 차이가 작음</td>
+<td>저압 조건과 전용 장비</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ISSG</strong>(In-Situ Steam Generation)는 낮은 압력에서 수소와 산소를 웨이퍼 가까이에서 반응시킨다. 반응 중간에 생기는 산소 원자의 산화력이 커서 결정 방향이나 모서리에 따른 두께 차이가 작은 막이 얻어지며, 게이트 산화막과 STI 라이너에 쓰인다.</p>
+<aside class="th-note"><b>수소 안전</b>파이로제닉 방식은 산소를 넉넉히 흘려 수소가 남지 않게 태운다. 점화 상태의 감시, 수소 누설 검지, 배기와 연동 차단이 설비의 중요한 부분이다.</aside>
 
 <div class="custom-badge-heading"><span class="custom-badge">품질</span>빠른 대신 거친 막</div>
 
@@ -2723,16 +2828,65 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <figure class="lv-fig" data-lv="ox-dwd"></figure>
 
 <p>습식만 쓸 때보다 표면과 계면의 품질에 유리하고, 건식만 쓸 때보다 시간과 열 예산이 훨씬 적게 든다. 두꺼운 마스크 산화막이나 필드 산화막에 알맞은 방식이다.</p>
+<div class="custom-badge-heading"><span class="custom-badge">관리</span>두께를 맞추는 방법</div>
+
+<p class="th-gist">온도, 수증기 공급, 웨이퍼 위치를 관리하고 측정값으로 산화 시간을 보정한다.</p>
+
+<p>두께가 빨리 자라는 만큼 작은 조건 차이도 결과에 드러난다. 배치 퍼니스에서는 다음 항목을 함께 본다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>관리 항목</th>
+<th>흔들리면 생기는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구역별 온도</td>
+<td>보트의 위아래 웨이퍼 사이 두께 차이</td>
+</tr>
+<tr>
+<td>수증기 유량</td>
+<td>기체 흐름의 앞뒤에서 두께 차이</td>
+</tr>
+<tr>
+<td>투입·승온 속도</td>
+<td>웨이퍼 가장자리와 중심의 차이, 열 응력</td>
+</tr>
+<tr>
+<td>석영관과 보트의 오염</td>
+<td>금속 오염, 절연 불량</td>
+</tr>
+</tbody>
+</table></div>
+<p>산화가 끝나면 측정용 웨이퍼를 여러 위치에 두고 두께를 잰다. 목표에서 벗어난 만큼 다음 배치의 시간을 고치고, 한쪽으로 계속 움직이면 온도 구역과 유량을 점검한다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">쓰임</span>두께가 필요한 막</div>
 
-<p class="th-gist">두꺼운 막이 필요한 곳에 쓴다.</p>
+<p class="th-gist">두꺼운 막이 필요하고 계면 품질의 요구가 상대적으로 낮은 곳에 쓴다.</p>
 
-<ul>
-<li><strong>필드 산화막</strong>: LOCOS에서 소자 사이를 채우는 두꺼운 막이다.</li>
-<li><strong>마스크 산화막</strong>: 확산이나 이온 주입이 닿지 말아야 할 자리를 가리는 막이다.</li>
-<li><strong>두꺼운 패드·희생 산화막</strong>: 시간이 오래 걸리는 막을 짧은 시간에 얻을 때 쓴다.</li>
-</ul>
-<p>산화막의 두께는 막의 간섭을 이용하는 엘립소미터 같은 광학 장비로 재고, 산화 시간은 Deal-Grove 모델로 계산한 뒤 시험 웨이퍼로 확인한다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>막</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필드 산화막</td>
+<td>LOCOS에서 소자 사이를 갈라 놓는 두꺼운 막</td>
+</tr>
+<tr>
+<td>마스크 산화막</td>
+<td>확산이나 이온 주입이 닿지 말아야 할 자리를 가림</td>
+</tr>
+<tr>
+<td>두꺼운 패드·희생 산화막</td>
+<td>오래 걸리는 막을 짧은 시간에 얻음</td>
+</tr>
+</tbody>
+</table></div>
+<p>산화막의 두께는 간섭을 이용하는 엘립소미터 같은 광학 장비로 재고, 산화 시간은 딜-그로브 모델로 계산한 뒤 시험 웨이퍼로 확인한다.</p>
 <figure class="th-qz"><figcaption class="qz-head"><b>확인 문제</b></figcaption><ol><li><p>습식 산화는 웨이퍼를 약액에 담그는 것이 아니라 수증기로 산화하는 방법이다.</p><details><summary>정답</summary><p>O · 퍼니스에서 진행한다.</p></details></li><li><p>습식 산화가 건식보다 빠른 주된 이유는?</p><ul><li>수증기가 산화막에 훨씬 많이 녹아 계면에 많이 도달해서</li><li>실리콘이 소모되지 않아서</li><li>온도가 항상 두 배라서</li><li>플라즈마를 써서</li></ul><details><summary>정답</summary><p>수증기가 산화막에 훨씬 많이 녹아 계면에 많이 도달해서 · 산화제의 공급량이 크다.</p></details></li><li><p>품질과 속도를 함께 얻는 조합 순서는?</p><ul><li>건식–습식–건식</li><li>건식–습식–습식</li><li>습식–건식–습식</li><li>습식–습식–건식</li></ul><details><summary>정답</summary><p>건식–습식–건식 · 처음과 끝의 건식이 표면과 계면 품질을 지킨다.</p></details></li></ol></figure></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-b99c69f3/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">LOCOS와 STI 소자 격리</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c43c6705/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">어닐링과 RTP</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c9ab4d6b/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Deal-Grove 모델</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li><li><a href="../th-c23a5bb2/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">게이트 산화막</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 2. 산화 공정 (Oxidation)</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->

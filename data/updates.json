@@ -2,6 +2,7 @@
   {
     "date": "2027-01-02",
     "ko": [
+      "산화·열처리·EDS 이론 6편 보강: 비교 표·산화 두께 값·측정 방법·초기 고장률 추정 절 추가",
       "설계 직무·입문·통합 이론 11편 다시 쓰기: 표와 옆 메모 중심으로 정리, 정리·다음 읽기 절 삭제",
       "현장·분석 직무 이론 7편 다시 쓰기: 클린룸과 파티클·정전기·화학물질과 특수가스·생산 용어·현장 직무·품질 통계·분석 직무",
       "이론 글 아래 점검 영역 간소화: 수식 단추 제거, 문제·면접 버튼 축소 (수식은 본문의 식을 눌러 보기)",
@@ -22,6 +23,7 @@
       "EDS 이론 보강: EDS 테스트·리페어·번인·수율에 직접 움직여 보는 그림 14개와 새 내용 추가"
     ],
     "en": [
+      "Expanded six oxidation, anneal and EDS theory articles: comparison tables, oxide thickness values, measurement methods and early failure rate estimate",
       "Eleven design, introductory and integration theory articles rewritten around tables and side notes, without recap sections",
       "Seven field and analysis theory articles rewritten: cleanroom and particles, ESD, chemicals and gases, production terms, field roles, quality statistics, analysis roles",
       "Smaller review bar under theory articles: formula buttons removed, smaller quiz and interview buttons (tap a formula in the text to open it)",
