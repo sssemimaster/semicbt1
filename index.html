@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="i18n.js?v=4951041855"></script>
+  <script src="i18n.js?v=6119800883"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.nicepay.co.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://semicbt-api.semicarve.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseapp.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adservice.google.com https://*.nicepay.co.kr; frame-src 'self' https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://content.googleapis.com https://*.nicepay.co.kr; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.nicepay.co.kr">
   <!-- Google Tag Manager -->
@@ -685,21 +685,60 @@
       .adv-pt-l { padding: .7rem .55rem .8rem; } .adv-nd { width: 1.7rem; height: 1.7rem; font-size: .68rem; } .adv-sc-h { padding: .6rem .7rem; gap: .6rem; }
       .adv-it { padding: .6rem .7rem; gap: .6rem; } .adv-mo { min-width: 2.9rem; font-size: .62rem; } .adv-go { display: none; }
     }
-    /* 이론 백과사전 첫 화면·기본 이론 폴더 카드: 심화 이론의 폴더 카드(.adv-folder/.adv-sub)와 같은 크기, 테마는 일반(인디고) */
-    .bs-fd { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left; cursor: pointer; padding: 1.15rem 1.3rem; color: #0f172a; background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid #6366f1; border-radius: 6px; box-shadow: 0 1px 2px rgba(15,23,42,.05); transition: border-color .15s, transform .15s, box-shadow .15s; }
-    .bs-fd:hover { border-color: #a5b4fc; border-left-color: #4f46e5; box-shadow: 0 6px 24px rgba(79,70,229,.14); transform: translateY(-1px); }
-    .bs-fd-ic { flex: none; width: 3.1rem; height: 3.1rem; display: grid; place-items: center; font-size: 1.5rem; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; background: #eef2ff; }
-    .bs-fd-tk { display: flex; align-items: center; gap: .55rem; min-height: 1.35rem; font: 700 .7rem/1 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: .06em; color: #4338ca; text-transform: uppercase; }
-    .bs-fd-tk i { width: 8px; height: 8px; background: #6366f1; box-shadow: 0 0 0 3px #e0e7ff; flex: none; }
-    .bs-fd h3 { margin: .55rem 0 .25rem; font-size: 1.15rem; font-weight: 800; color: #0f172a; line-height: 1.3; letter-spacing: -.02em; }
-    .bs-fd p { margin: 0; font-size: .85rem; line-height: 1.55; color: #64748b; word-break: keep-all; }
-    .bs-fd-n { flex: none; font: 700 .78rem 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Consolas, monospace; color: #4f46e5; white-space: nowrap; }
-    html.dark .bs-fd { color: #e2e8f0; background: #0f1729; border-color: rgba(255,255,255,.1); border-left-color: #22d3ee; box-shadow: none; }
-    html.dark .bs-fd:hover { border-color: #1e3a5f; border-left-color: #67e8f9; box-shadow: 0 6px 24px rgba(8,16,36,.45); }
-    html.dark .bs-fd-ic { color: #67e8f9; background: #0f2233; border-color: #1e3a5f; }
-    html.dark .bs-fd-tk { color: #67e8f9; } html.dark .bs-fd-tk i { background: #22d3ee; box-shadow: 0 0 0 3px rgba(34,211,238,.15); }
-    html.dark .bs-fd h3 { color: #fff; } html.dark .bs-fd p { color: #94a3b8; } html.dark .bs-fd-n { color: #67e8f9; }
-    @media (max-width: 640px) { .bs-fd { padding: 1rem; gap: .8rem; } .bs-fd-n { display: none; } }
+    /* ===== 이론 백과사전 폴더 카드: 등각 모형 그림 + 이름 + 읽은 진도 ===== */
+    .vf-wrap { display: flex; flex-direction: column; gap: .8rem; }
+    .vf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .vf-grid.two { grid-template-columns: minmax(0, 1fr); }
+    .vf-card { --k: var(--hl); --a1: color-mix(in srgb, var(--k) 11%, #fff); --a2: color-mix(in srgb, var(--k) 24%, #fff); --a3: color-mix(in srgb, var(--k) 42%, #fff); --h1: color-mix(in srgb, var(--k) 55%, #fff); --h2: color-mix(in srgb, var(--k) 78%, #fff); --h3: var(--k); --edge: #fff; --plate: #fff; --bad: #fb7185; --gox: #fff;
+      position: relative; display: flex; flex-direction: column; min-width: 0; text-align: left; cursor: pointer; overflow: hidden; border-radius: 1.25rem; background: #fff; border: 1px solid #e8eaf1; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 18px 34px -26px rgba(16,24,40,.35); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; }
+    html.dark .vf-card { --k: var(--hd); --a1: color-mix(in srgb, var(--k) 26%, #141d33); --a2: color-mix(in srgb, var(--k) 38%, #111a2e); --a3: color-mix(in srgb, var(--k) 20%, #0d1424); --h1: color-mix(in srgb, var(--k) 92%, #0f1729); --h2: color-mix(in srgb, var(--k) 72%, #0f1729); --h3: color-mix(in srgb, var(--k) 52%, #0f1729); --edge: color-mix(in srgb, var(--k) 55%, transparent); --plate: #0f1729; --gox: color-mix(in srgb, var(--k) 45%, #fff); background: #0f1729; border-color: rgba(255,255,255,.08); box-shadow: none; }
+    .vf-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--k) 45%, transparent); box-shadow: 0 24px 40px -26px color-mix(in srgb, var(--k) 55%, transparent); }
+    .vf-card:active { transform: scale(.985); }
+    .vf-art { position: relative; display: block; aspect-ratio: 3 / 2; background: radial-gradient(90% 85% at 50% 30%, color-mix(in srgb, var(--k) 13%, var(--plate)), var(--plate) 78%); }
+    .vf-art::before { content: ''; position: absolute; inset: 0; background: radial-gradient(color-mix(in srgb, var(--k) 30%, transparent) .8px, transparent 1.2px) 0 0 / 14px 14px; -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); }
+    .vf-art svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    .vf-art .e { stroke: var(--edge); stroke-width: .7; stroke-linejoin: round; }
+    .vf-art .die { stroke: none; }
+    .vf-art .sh { fill: color-mix(in srgb, var(--k) 60%, #000); opacity: .14; filter: blur(7px); }
+    .vf-art .gl { fill: var(--k); opacity: .3; filter: blur(7px); }
+    .vf-art .hole { fill: var(--plate); opacity: .75; }
+    .vf-art .ln, .vf-art .dl, .vf-art .fl, .vf-art .bd, .vf-art .sl, .vf-art .ch, .vf-art .hd { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .vf-art .ln { stroke: var(--h3); stroke-width: 1.2; opacity: .55; }
+    .vf-art .dl { stroke: var(--k); stroke-width: 1; stroke-dasharray: 2 4; opacity: .6; }
+    .vf-art .fl { stroke: var(--k); stroke-width: 1.6; stroke-dasharray: 3 6; animation: vfFlow 1.4s linear infinite; }
+    .vf-art .fl.w { animation-duration: 2.1s; opacity: .65; }
+    .vf-art .bd { stroke: var(--k); stroke-width: .9; opacity: .3; }
+    .vf-art .sl { stroke: var(--plate); stroke-width: 1.6; opacity: .85; }
+    .vf-art .ch { stroke: var(--k); stroke-width: 2.4; stroke-dasharray: 5 5; animation: vfFlow 1.2s linear infinite; }
+    .vf-art .hd { stroke: var(--h3); stroke-width: 6; }
+    .vf-art .lens { fill: color-mix(in srgb, var(--plate) 72%, transparent); stroke: var(--h3); stroke-width: 3; }
+    .vf-art .at { fill: var(--h1); } .vf-art .at.hot { fill: var(--h3); } .vf-art .el { fill: var(--h3); } .vf-art .hl { fill: #fff; opacity: .6; }
+    html.dark .vf-art .at.hot, html.dark .vf-art .el { fill: color-mix(in srgb, var(--k) 40%, #fff); }
+    .vf-art .up { animation: vfUp 4.8s ease-in-out infinite; }
+    .vf-art .b { animation: vfGlow 2.4s ease-in-out infinite; }
+    @keyframes vfFlow { to { stroke-dashoffset: -18; } }
+    @keyframes vfUp { 50% { transform: translateY(-5px); } }
+    @keyframes vfGlow { 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .vf-art * { animation: none !important; } }
+    .vf-chip { flex: none; display: inline-flex; align-items: center; gap: .2rem; padding: .1rem .45rem; border-radius: 999px; font-size: .64rem; font-weight: 800; color: var(--k); border: 1px solid color-mix(in srgb, var(--k) 28%, transparent); }
+    .vf-chip .ic { width: .75rem; height: .75rem; }
+    .vf-bd { display: flex; flex-direction: column; flex: 1; gap: .2rem; padding: .75rem .85rem .85rem; border-top: 1px solid color-mix(in srgb, var(--k) 12%, transparent); }
+    .vf-bd b { font-size: .95rem; font-weight: 800; line-height: 1.4; letter-spacing: -.02em; color: #111827; word-break: keep-all; }
+    .vf-bd em { font-style: normal; font-size: .75rem; line-height: 1.55; color: #64748b; word-break: keep-all; }
+    html.dark .vf-bd b { color: #f1f5f9; } html.dark .vf-bd em { color: #94a3b8; }
+    .vf-ft { display: flex; align-items: center; gap: .6rem; margin-top: auto; padding-top: .55rem; font-size: .7rem; font-weight: 700; color: var(--k); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .vf-ft > i { flex: 1; height: 3px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--k) 14%, transparent); } .vf-ft > i > i { display: block; height: 100%; background: var(--k); }
+    .vf-card.big .vf-art { aspect-ratio: 2 / 1; }
+    .vf-card.big .vf-bd { padding: .95rem 1.1rem 1rem; } .vf-card.big .vf-bd b { font-size: 1.15rem; } .vf-card.big .vf-bd em { font-size: .82rem; }
+    .vf-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+    .vf-link { display: flex; align-items: center; gap: .8rem; width: 100%; padding: .75rem .9rem; text-align: left; cursor: pointer; border-radius: 1rem; background: #fff; border: 1px solid #e8eaf1; transition: border-color .15s; }
+    .vf-link:hover { border-color: #a5b4fc; }
+    .vf-li { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: .75rem; color: #4f46e5; background: #eef2ff; } .vf-li .ic { width: 1.15rem; height: 1.15rem; }
+    .vf-link b { display: block; font-size: .88rem; font-weight: 800; color: #111827; } .vf-link em { display: block; font-style: normal; font-size: .75rem; color: #64748b; }
+    .vf-link > i { margin-left: auto; font-style: normal; font-size: 1.2rem; color: #a5b4fc; }
+    html.dark .vf-link { background: #0f1729; border-color: rgba(255,255,255,.08); } html.dark .vf-link b { color: #f1f5f9; } html.dark .vf-link em { color: #94a3b8; } html.dark .vf-li { color: #a5b4fc; background: #17213d; }
+    @media (min-width: 640px) { .vf-grid.two, .vf-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vf-grid.two .vf-art { aspect-ratio: 3 / 2; } }
+    @media (min-width: 1024px) { body[data-view="view-learning"] #view-learning:has(.vf-grid) { max-width: 64rem; } .vf-grid.two .vf-art { aspect-ratio: 2 / 1; } .vf-grid:not(.two) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     /* 일반 이론 로드맵 — 흰 카드 + 인디고/시안 (심화 이론의 남색 도면과 구분) */
     .gr-rm { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .9rem; }
     .gr-rm .gr-top span { font-size: .72rem; margin-left: auto; }
@@ -2090,6 +2129,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.7v.1"/></symbol>
     <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v5.2L5.4 17.4a2 2 0 001.7 3.1h9.8a2 2 0 001.7-3.1L13.5 8.7V3.5"/><path d="M8 14h8"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0118 7v12.5H7.5A2.5 2.5 0 015 17z"/><path d="M5 17a2.5 2.5 0 012.5-2.5H18"/></symbol></svg>
   <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PM4J78PN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
 
@@ -2757,7 +2797,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="site.js?v=8314705637"></script>
+  <script src="site.js?v=6547527012"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

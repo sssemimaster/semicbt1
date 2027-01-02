@@ -1016,20 +1016,81 @@
     }
     window.addEventListener('scroll', mBarSync, { passive: true });
 
+    // ===== 이론 폴더 카드: 등각 투영으로 그린 작은 모형. 면 색은 CSS 변수(--a1 윗면 · --a2 왼쪽 면 · --a3 오른쪽 면) =====
+    const VF_ART = (() => {
+      const C = Math.cos(Math.PI / 6), f = (v) => +v.toFixed(1);
+      let oy = 88;
+      const P = (x, y, z) => [f(120 + (x - y) * C), f(oy + (x + y) / 2 - z)];
+      const poly = (pts, fill, cls = 'e') => `<path class="${cls}" d="M${pts.map((p) => p.join(' ')).join('L')}z" style="fill:${fill}"/>`;
+      const line = (pts, cls) => `<path class="${cls}" d="M${pts.map((p) => P(...p).join(' ')).join('L')}"/>`;
+      const top = (cx, cy, z, w, d, fill, cls) => poly([P(cx - w / 2, cy - d / 2, z), P(cx + w / 2, cy - d / 2, z), P(cx + w / 2, cy + d / 2, z), P(cx - w / 2, cy + d / 2, z)], fill, cls);
+      const box = (cx, cy, z, w, d, h, c = ['var(--a1)', 'var(--a2)', 'var(--a3)']) => { const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - d / 2, y1 = cy + d / 2, t = z + h;
+        return poly([P(x0, y1, t), P(x1, y1, t), P(x1, y1, z), P(x0, y1, z)], c[1]) + poly([P(x1, y0, t), P(x1, y1, t), P(x1, y1, z), P(x1, y0, z)], c[2]) + top(cx, cy, t, w, d, c[0]); };
+      const disc = (cx, cy, z, r, h, c = ['var(--a1)', 'var(--a2)'], cls = 'e') => { const [x, yb] = P(cx, cy, z), yt = f(yb - h), rx = f(r * 1.2247), ry = f(r * .7071);
+        return `<path class="${cls}" d="M${f(x - rx)} ${yt}V${yb}A${rx} ${ry} 0 0 0 ${f(x + rx)} ${yb}V${yt}z" style="fill:${c[1]}"/><ellipse class="${cls}" cx="${x}" cy="${yt}" rx="${rx}" ry="${ry}" style="fill:${c[0]}"/>`; };
+      const oval = (cx, cy, z, r, cls, st = '') => { const [x, y] = P(cx, cy, z); return `<ellipse class="${cls}" cx="${x}" cy="${y}" rx="${f(r * 1.2247)}" ry="${f(r * .7071)}"${st ? ` style="${st}"` : ''}/>`; };
+      const ball = (p, r, cls) => { const [x, y] = P(...p); return `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/><circle class="hl" cx="${f(x - r * .35)}" cy="${f(y - r * .38)}" r="${f(r * .3)}"/>`; };
+      const shadow = (z, r) => oval(0, 0, z, r, 'sh');
+      const up = (s, d = 0) => `<g class="up"${d ? ` style="animation-delay:-${d}s"` : ''}>${s}</g>`;
+      const HI = ['var(--h1)', 'var(--h2)', 'var(--h3)'];
+      // 웨이퍼 위의 칩 격자. pick(i, j) 가 돌려주는 클래스로 칩을 구분한다
+      const dies = (z, r, pick) => { let o = ''; const g = 13; for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) if (Math.hypot(i, j) * g < r - 7) o += top(i * g, j * g, z, g - 2.6, g - 2.6, pick(i, j) || 'var(--a2)', 'die'); return o; };
+      const S = {
+        basic() { oy = 100; return shadow(-14, 62) + disc(0, 0, 0, 60, 6) + dies(6, 60, (i, j) => (!i && !j ? 'var(--a3)' : (i + j) % 3 === 0 ? 'var(--a1)' : ''))
+          + line([[-9, 9, 6], [-9, 9, 46]], 'dl') + line([[9, 9, 6], [9, 9, 46]], 'dl') + line([[9, -9, 6], [9, -9, 46]], 'dl') + oval(0, 0, 8, 14, 'gl')
+          + up(box(0, 0, 46, 28, 28, 7, HI) + top(0, 0, 53.2, 14, 14, 'var(--h1)', 'die')); },
+        adv() { oy = 108; let dots = ''; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if (i * i + j * j < 6) dots += oval(i * 11, j * 11, 70, 2.2, 'hole');
+          return shadow(-14, 62) + box(0, 0, -6, 88, 88, 12) + disc(0, 0, 6, 30, 7, ['var(--a2)', 'var(--a3)']) + disc(0, 0, 13, 36, 3) + oval(0, 0, 32, 32, 'gl') + oval(0, 0, 32, 26, 'gl b')
+            + [[-40, 40], [40, 40], [40, -40]].map(([x, y]) => line([[x, y, 6], [x, y, 64]], 'ln')).join('') + [-14, 0, 14].map((x, k) => line([[x, -x / 2, 58], [x, -x / 2, 22]], 'fl' + (k === 1 ? ' w' : ''))).join('')
+            + disc(0, 0, 62, 36, 8, ['var(--h1)', 'var(--h3)']) + dots + disc(0, 0, 76, 8, 12, ['var(--a1)', 'var(--a3)']); },
+        phys() { oy = 82; const G = [-32, 0, 32]; let L = '', B = [];
+          for (const x of G) for (const y of G) { L += line([[x, y, -32], [x, y, 32]], 'bd'); L += line([[x, -32, y], [x, 32, y]], 'bd'); L += line([[-32, x, y], [32, x, y]], 'bd'); }
+          for (const x of G) for (const y of G) for (const z of G) B.push([x, y, z]);
+          B.sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]);
+          return oval(0, 0, -54, 46, 'sh') + L + B.map((p) => (p[0] === 32 && p[1] === 32 && p[2] === 0 ? oval(32, 32, 0, 12, 'gl') + ball(p, 8, 'at hot') : ball(p, 5.6, 'at'))).join('') + up(ball([58, 8, 30], 4, 'el')); },
+        dev() { oy = 90; return shadow(-30, 66) + box(0, 0, -22, 112, 72, 26) + box(-38, 0, 4, 30, 72, 5, HI) + box(38, 0, 4, 30, 72, 5, HI)
+          + top(0, 0, 4.4, 46, 72, 'var(--a2)') + line([[-22, 36, 5], [22, 36, 5]], 'ch') + box(0, 0, 9, 42, 72, 4, ['var(--gox)', 'var(--a1)', 'var(--a2)'])
+          + up(box(0, 0, 20, 40, 72, 20) + line([[0, 0, 40], [0, 0, 62]], 'ln') + ball([0, 0, 64], 3.6, 'el')); },
+        proc() { oy = 104; const stripe = (z, c) => [-30, -10, 10, 30].map((x) => box(x, 0, z, 10, 74, 4, c)).join('');
+          return shadow(-36, 58) + box(0, 0, -28, 82, 82, 12) + box(0, 0, -2, 82, 82, 7, ['var(--a2)', 'var(--a3)', 'var(--a3)']) + stripe(5, HI)
+            + up(box(0, 0, 30, 82, 82, 5, ['var(--a1)', 'var(--a2)', 'var(--a3)']) + [-30, -10, 10, 30].map((x) => top(x, 0, 35.2, 9, 70, 'var(--h2)', 'die')).join(''))
+            + up([-20, 0, 20].map((x) => line([[x, -x / 3, 72], [x, -x / 3, 42]], 'fl w')).join('') + disc(0, 0, 74, 14, 5, ['var(--h1)', 'var(--h3)']), .9); },
+        next() { oy = 98; let st = ''; for (let k = 0; k < 5; k++) { const z = 6 + k * 11; st += box(-28, 12, z, 42, 42, 6, k === 4 ? HI : undefined); }
+          return shadow(-18, 66) + box(0, 0, -6, 118, 92, 9) + box(30, -6, 3, 42, 56, 11) + top(30, -6, 14.2, 26, 38, 'var(--a2)', 'die') + up(st + [-1, 1].flatMap((a) => [-1, 1].map((b) => oval(-28 + a * 11, 12 + b * 11, 56.2, 2.8, 'hole'))).join(''))
+            + line([[-7, 33, 3], [-7, 33, 62]], 'dl') + [0, 1, 2].map((k) => line([[-7, -8 + k * 10, 3.4], [9, -8 + k * 10, 3.4]], 'fl')).join(''); },
+        tool() { oy = 100; return shadow(-22, 66) + box(0, 0, -12, 86, 72, 54) + poly([P(-34, 36.2, 32), P(14, 36.2, 32), P(14, 36.2, 2), P(-34, 36.2, 2)], 'var(--a1)') + oval(-12, 36, 16, 9, 'gl b') + line([[-28, 36.4, 10], [8, 36.4, 10]], 'ch')
+          + [0, 1, 2].map((k) => poly([P(43.2, -22 + k * 16, 30), P(43.2, -12 + k * 16, 30), P(43.2, -12 + k * 16, 22), P(43.2, -22 + k * 16, 22)], k === 1 ? 'var(--h2)' : 'var(--a1)')).join('')
+          + box(-24, -16, 42, 26, 26, 8, HI) + [0, 1, 2].map((k) => disc(26, -20, 42 + k * 9, 4.5, 8, k === 2 ? ['var(--h1)', 'var(--h2)'] : ['var(--a1)', 'var(--a2)'])).join('') + up(oval(26, -20, 72, 9, 'gl b')); },
+        field() { oy = 104; return oval(0, 0, -54, 44, 'sh') + box(0, 0, 66, 104, 9, 7) + up(box(0, 0, 52, 34, 30, 14, HI) + line([[-9, 9, 52], [-9, 9, 10]], 'ln') + line([[9, -9, 52], [9, -9, 10]], 'ln') + line([[9, 9, 52], [9, 9, 10]], 'ln')
+          + box(0, 0, -38, 54, 50, 42) + box(0, 0, 4, 26, 26, 6) + [0, 1, 2, 3, 4, 5].map((k) => line([[-21, 25.3, -32 + k * 6], [21, 25.3, -32 + k * 6]], 'sl')).join('') + poly([P(27.2, -14, -8), P(27.2, 14, -8), P(27.2, 14, -26), P(27.2, -14, -26)], 'var(--a2)')); },
+        qa() { oy = 104; const bad = { '2,0': 1, '3,0': 1, '2,1': 1, '1,2': 1, '-2,-1': 1 };
+          return shadow(-14, 62) + disc(0, 0, 0, 60, 6) + dies(6, 60, (i, j) => (bad[i + ',' + j] ? 'var(--bad)' : ''))
+            + up('<path class="hd" d="M170 56L197 82"/>' + oval(6, -22, 52, 27, 'lens') + top(-2, -30, 52, 11, 11, 'var(--bad)', 'die') + top(11, -30, 52, 11, 11, 'var(--a2)', 'die') + top(-2, -17, 52, 11, 11, 'var(--a2)', 'die') + top(11, -17, 52, 11, 11, 'var(--bad)', 'die')); },
+        dsn() { oy = 92; const pins = [-30, -15, 0, 15, 30];
+          return shadow(-22, 66) + pins.map((v) => box(v, -50, -4, 6, 14, 4)).join('') + pins.map((v) => box(-50, v, -4, 14, 6, 4)).join('') + box(0, 0, -10, 90, 90, 14) + pins.map((v) => box(v, 50, -4, 6, 14, 4)).join('') + pins.map((v) => box(50, v, -4, 14, 6, 4)).join('')
+            + up(box(0, 0, 14, 62, 62, 5, ['var(--a1)', 'var(--a2)', 'var(--a3)']) + box(-14, -14, 19, 22, 22, 3, HI) + top(15, -13, 19.4, 20, 24, 'var(--a2)', 'die') + top(-12, 15, 19.4, 26, 18, 'var(--a2)', 'die') + top(17, 17, 19.4, 16, 16, 'var(--h2)', 'die')
+              + line([[-3, -14, 19.6], [6, -14, 19.6]], 'fl') + line([[-14, -3, 19.6], [-14, 6, 19.6]], 'fl w') + line([[15, -1, 19.6], [15, 9, 19.6]], 'fl') + line([[1, 15, 19.6], [9, 15, 19.6]], 'fl w')); },
+        etc() { oy = 96; return shadow(-22, 56) + box(0, 0, -14, 72, 88, 6) + box(0, 0, 4, 72, 88, 6) + up(box(0, 0, 26, 72, 88, 6, HI)); }
+      };
+      const VB = { basic: '-8 10 255 170', adv: '-14 0 268 179', phys: '-17 -1 274 183', dev: '-8 9 256 171', proc: '-25 1 290 193', next: '-12 0 264 176', tool: '-14 4 267 178', field: '-38 -10 316 211', qa: '-8 8 255 170', dsn: '-8 16 255 170', etc: '-8 6 255 170' };   // 그림마다 위아래가 잘리지 않게 맞춘 보기 창 (3:2)
+      return (k) => { const id = S[k] ? k : 'etc'; return `<svg viewBox="${VB[id]}">${S[id]()}</svg>`; };
+    })();
+    // 카드 하나. c = [밝은 화면 색, 어두운 화면 색]
+    function vfCard({ art, c, title, desc, n, r, go, chip, big }) {
+      return `<button type="button" class="vf-card${big ? ' big' : ''}" style="--hl:${c[0]};--hd:${c[1]}" onclick="${go}"><span class="vf-art" aria-hidden="true">${VF_ART(art)}</span><span class="vf-bd"><b>${escH(title)}</b><em>${escH(desc)}</em><span class="vf-ft"><span>${r ? `읽음 ${r}/${n}편` : `${n}편`}</span><i aria-hidden="true"><i style="width:${n ? Math.round((r / n) * 100) : 0}%"></i></i>${chip ? `<span class="vf-chip">${chip}</span>` : ''}</span></span></button>`;
+    }
+    const vfRead = (list) => { const rd = (pathState && pathState.read) || {}; return { n: list.length, r: list.filter((t) => rd[t.id]).length }; };
+    const VF_COL = { indigo: ['#4f46e5', '#a5b4fc'], amber: ['#b45309', '#fbbf24'], blue: ['#2563eb', '#93c5fd'], cyan: ['#0e7490', '#67e8f9'], violet: ['#7c3aed', '#c4b5fd'], rose: ['#be185d', '#f9a8d4'], orange: ['#c2570c', '#fb923c'], teal: ['#0f766e', '#5eead4'] };
+
     // 📖 백과사전 뷰 (max-w-2xl 사이즈에 맞춘 레이아웃)
     function renderHomeDOM() {
-      renderBreadcrumb(); const container = document.getElementById('learningContainer'); container.className = "grid grid-cols-1 sm:grid-cols-2 gap-4"; container.innerHTML = '';
+      renderBreadcrumb(); const container = document.getElementById('learningContainer'); container.className = 'vf-wrap'; container.innerHTML = '';
       // 이론 백과사전 첫 화면: 기본 이론 / 심화 이론 두 갈래. 기본 이론 안에서 분류 폴더를 고른다.
-      const nBasic = basicCats().reduce((a, c) => a + allTheories.filter(t => t.category === c).length, 0), nAdv = allTheories.filter(t => t.category === ADV_CAT).length;
-      container.insertAdjacentHTML('beforeend', `<button type="button" class="bs-fd" onclick="navTo('view-learning',{level:'basic',category:'',subject:''})"><span class="bs-fd-ic" aria-hidden="true">📖</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>BASIC</span><h3>기본 이론</h3><p>반도체 기초 · 소자 · 8대 공정 · 차세대 기술을 폴더별로 정리했어요. 순서대로 읽으며 개념을 쌓아 가요.</p></div><span class="bs-fd-n">${nBasic}편 →</span></button>`);
-      if (CATEGORY_TREE[ADV_CAT] || nAdv) {   // 심화 이론: 어두운 기술 문서 테마의 넓은 카드
-        const btn = document.createElement('button');
-        btn.className = 'adv-folder'; btn.onclick = () => navTo('view-learning', { level: 'category', category: ADV_CAT });
-        btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">⚙</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>ADVANCED<span class="pm-lk">${ico('lock')} 이용권</span></span><h3>${escH(ADV_CAT)}</h3><p>장비 사용 · 레시피 설정 · 트러블슈팅 · 현장 직무 · 분석·품질 직무 · 설계 직무. 장비 체험에 들어가기 전에 읽는 현장 가이드예요.</p></div><span class="adv-folder-n">${nAdv}편 →</span>`;
-        container.appendChild(btn);
-      }
-      container.insertAdjacentHTML('beforeend', `<button onclick="fjOpen()" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">🧭</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">처음이세요?</b> 모래에서 칩이 되기까지 8단계 여정을 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">여정 보기 →</span></button>`);
-      container.insertAdjacentHTML('beforeend', `<button onclick="navTo('view-learning',{level:'courses'})" class="col-span-full group bg-white dark:bg-[#0f1729] border border-dashed border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-[#67e8f9] px-5 py-4 rounded-2xl text-left transition flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400"><span class="text-xl text-indigo-600 dark:text-cyan-300">📚</span><span class="min-w-0"><b class="text-slate-800 dark:text-slate-100">학습 코스</b> 뭐부터 할지 모르겠다면 순서대로 따라가 봐요</span><span class="ml-auto font-bold text-indigo-600 dark:text-cyan-300 shrink-0">코스 보기 →</span></button>`);
+      const basic = vfCard(Object.assign({ art: 'basic', c: VF_COL.indigo, big: true, title: '기본 이론', desc: '기초 · 소자 · 8대 공정 · 차세대 기술', go: "navTo('view-learning',{level:'basic',category:'',subject:''})" }, vfRead(allTheories.filter(t => basicCats().includes(t.category)))));
+      const adv = vfRead(allTheories.filter(t => t.category === ADV_CAT));
+      const advCard = CATEGORY_TREE[ADV_CAT] || adv.n ? vfCard(Object.assign({ art: 'adv', c: VF_COL.amber, big: true, title: ADV_CAT, desc: '장비 사용 · 현장 · 분석·품질 · 설계 직무', chip: `${ico('lock')} 이용권`, go: `navTo('view-learning',{level:'category',category:'${jsq(ADV_CAT)}'})` }, adv)) : '';
+      const link = (go, icon, t, d) => `<button type="button" class="vf-link" onclick="${go}"><span class="vf-li" aria-hidden="true">${ico(icon)}</span><span><b>${t}</b><em>${d}</em></span><i aria-hidden="true">›</i></button>`;
+      container.innerHTML = `<div class="vf-grid two">${basic}${advCard}</div><div class="vf-links">${link("navTo('view-learning',{level:'courses'})", 'book', '학습 코스', '순서대로 읽는 하루 분량')}${link('fjOpen()', 'compass', '웨이퍼 한 장의 여정', '모래에서 칩까지 8단계')}</div>`;
     }
 
     // 학습 코스 고르기: 전체 코스와, 단원을 묶은 짧은 코스들. 고른 코스가 오늘의 학습·코스 지도에 쓰인다 (읽은 기록은 코스와 상관없이 공유).
@@ -1072,46 +1133,34 @@
 
     // 기본 이론: 심화 이론을 뺀 분류들. 분류마다 폴더 카드 하나 (심화 이론의 폴더 카드와 같은 크기)
     const basicCats = () => FIXED_CATEGORIES.filter(c => c !== ADV_CAT && (CATEGORY_TREE[c] || allTheories.some(t => t.category === c)));
-    const BASIC_DESC = {
-      '반도체 기초 이론': '반도체가 무엇인지, 전기가 어떻게 흐르는지부터 차근차근 시작해요.',
-      '반도체 소자': '트랜지스터와 메모리처럼 칩 안의 소자가 동작하는 원리를 배워요.',
-      '반도체 8대 공정': '웨이퍼 제조부터 테스트까지, 칩이 만들어지는 순서대로 읽어요.',
-      '차세대 첨단 기술': '차세대 소자와 어드밴스드 패키징 같은 새로운 기술을 살펴봐요.',
-      '기타': '분류에 들지 않은 글을 모아 뒀어요.'
+    const BASIC_FD = {
+      '반도체 기초 이론': { art: 'phys', c: VF_COL.indigo, desc: '반도체의 성질과 전류의 원리' },
+      '반도체 소자': { art: 'dev', c: VF_COL.cyan, desc: '트랜지스터와 메모리의 동작' },
+      '반도체 8대 공정': { art: 'proc', c: VF_COL.violet, desc: '웨이퍼에서 칩까지의 제조 순서' },
+      '차세대 첨단 기술': { art: 'next', c: VF_COL.rose, desc: '차세대 소자와 첨단 패키징' },
+      '기타': { art: 'etc', c: VF_COL.blue, desc: '분류 밖의 글' }
     };
     function renderBasicDOM() {
-      renderBreadcrumb(); const container = document.getElementById('learningContainer'); container.className = "grid grid-cols-1 sm:grid-cols-2 gap-4"; container.innerHTML = '';
-      const rd = (pathState && pathState.read) || {}, cats = basicCats();
-      const all = allTheories.filter(t => t.category !== ADV_CAT), done = all.filter(t => rd[t.id]).length;
-      container.insertAdjacentHTML('beforeend', `<div class="gr-top col-span-full"><p>폴더를 골라 시작해 보세요</p><span>읽음 ${done}/${all.length}편</span></div>`);
-      cats.forEach(cat => {
-        const n = allTheories.filter(t => t.category === cat).length, btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'bs-fd'; btn.onclick = () => navTo('view-learning', { level: 'category', category: cat });
-        btn.innerHTML = `<span class="bs-fd-ic" aria-hidden="true">📁</span><div class="min-w-0 flex-1"><span class="bs-fd-tk"><i></i>FOLDER</span><h3>${escH(cat)}</h3><p>${escH(BASIC_DESC[cat] || '')}</p></div><span class="bs-fd-n">${n}편 →</span>`;
-        container.appendChild(btn);
-      });
+      renderBreadcrumb(); const container = document.getElementById('learningContainer'); container.className = 'vf-wrap'; container.innerHTML = '';
+      const cats = basicCats(), all = vfRead(allTheories.filter(t => t.category !== ADV_CAT));
+      container.insertAdjacentHTML('beforeend', `<div class="gr-top"><span>읽음 ${all.r}/${all.n}편</span></div><div class="vf-grid">${cats.map(cat => vfCard(Object.assign({ title: cat, go: `navTo('view-learning',{level:'category',category:'${jsq(cat)}'})` }, BASIC_FD[cat] || BASIC_FD['기타'], vfRead(allTheories.filter(t => t.category === cat))))).join('')}</div>`);
     }
 
+    const ADV_FD = {
+      '장비 사용': { art: 'tool', c: VF_COL.amber, desc: '장비 구조 · 레시피 · 이상 대응' },
+      '현장 직무': { art: 'field', c: VF_COL.orange, desc: '안전 · 생산 용어 · 설비 · 알람' },
+      '분석·품질 직무': { art: 'qa', c: VF_COL.teal, desc: '이상 감지에서 재발 방지까지' },
+      '설계 직무': { art: 'dsn', c: VF_COL.violet, desc: '사양에서 테이프아웃까지' }
+    };
     function renderSubjectsDOM(category) {
-      renderBreadcrumb(); const container = document.getElementById('learningContainer'); container.className = "grid grid-cols-1 sm:grid-cols-2 gap-4"; container.innerHTML = '';
+      renderBreadcrumb(); const container = document.getElementById('learningContainer'); container.className = 'flex flex-col'; container.innerHTML = '';
       const extra = [...new Set(allTheories.filter(t => t.category === category).map(t => t.subject))].filter(sub => !(CATEGORY_TREE[category] || []).includes(sub));
       const activeSubs = (CATEGORY_TREE[category] || []).concat(extra);
-      if (category === ADV_CAT) container.insertAdjacentHTML('beforeend', advHero('심화 이론', '장비를 실제로 다루는 사람의 눈으로 정리한 글이에요. 개요 · 구조 · 레시피 · 결과 읽기 · 트러블슈팅 순서로 되어 있고, 끝의 버튼으로 장비 체험에 바로 들어갈 수 있어요.'));
-      else { renderGenRoadmap(category, activeSubs, container); container.insertAdjacentHTML('beforeend', folderBar(category, null)); return; }   // 일반 이론: 폴더 카드 대신 읽는 순서 로드맵
-      activeSubs.forEach(sub => {
-        const btn = document.createElement('button');
-        if (category === ADV_CAT) {
-          const n = allTheories.filter(t => t.category === category && t.subject === sub).length, fld = !!JOB_CFG[sub], fN = fld ? jobTotal(sub) : 0;
-          btn.className = 'adv-sub'; btn.onclick = () => navTo('view-learning', { level: 'subject', category: category, subject: sub });
-          btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">📂</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>FOLDER<span class="pm-lk">${fld ? '무료 · 이용권' : ico('lock') + ' 이용권'}</span></span><h3>${escH(sub)}</h3><p>${fld ? JOB_CFG[sub].folder : '장비마다 개요 · 구조 · 레시피 · 트러블슈팅을 한 편에 담았어요.'}</p></div><span class="adv-folder-n">${fld ? (n ? `${n}/${fN}편 →` : '준비 중 →') : `${n}편 →`}</span>`;
-          container.appendChild(btn); return;
-        }
-        btn.className = "group bg-white dark:bg-[#0f1729] border border-slate-200 dark:border-white/10 hover:border-indigo-400 dark:hover:border-[#67e8f9] hover:shadow-md p-5 rounded-2xl text-left transition flex items-center gap-4 shadow-sm";
-        btn.onclick = () => navTo('view-learning', { level: 'subject', category: category, subject: sub });
-        btn.innerHTML = `<span class="w-14 h-14 shrink-0 rounded-2xl text-indigo-600 dark:text-cyan-300 bg-indigo-50 dark:bg-[#0f2233] border border-indigo-100 dark:border-[#1e3a5f] flex items-center justify-center text-2xl">📂</span><div class="min-w-0 flex-1"><h3 class="text-[17px] font-bold text-slate-900 dark:text-white leading-snug">${sub}</h3><span class="inline-block mt-1.5 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-300">문서 ${allTheories.filter(t => t.category === category && t.subject === sub).length}개</span></div><span class="text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 dark:group-hover:text-[#67e8f9] text-2xl leading-none transition">›</span>`;
-        container.appendChild(btn);
-      });
-      container.insertAdjacentHTML('beforeend', folderBar(category, null));
+      if (category !== ADV_CAT) { renderGenRoadmap(category, activeSubs, container); container.insertAdjacentHTML('beforeend', folderBar(category, null)); return; }   // 일반 이론: 폴더 카드 대신 읽는 순서 로드맵
+      container.className = 'vf-wrap';
+      const all = vfRead(allTheories.filter(t => t.category === category));
+      const cards = activeSubs.map(sub => vfCard(Object.assign({ title: sub, go: `navTo('view-learning',{level:'subject',category:'${jsq(category)}',subject:'${jsq(sub)}'})`, chip: JOB_CFG[sub] ? '무료 · 이용권' : `${ico('lock')} 이용권` }, ADV_FD[sub] || { art: 'etc', c: VF_COL.amber, desc: '' }, vfRead(allTheories.filter(t => t.category === category && t.subject === sub))))).join('');
+      container.insertAdjacentHTML('beforeend', `<div class="gr-top"><span>읽음 ${all.r}/${all.n}편</span></div><div class="vf-grid">${cards}</div>${folderBar(category, null)}`);
     }
 
     // 일반 이론 로드맵: 폴더(주제)를 읽는 순서의 단계로, 글을 그 안의 노드로 보여 준다. 순서·설명·아이콘은 학습 코스(data/course.json)와 같은 것을 쓴다
