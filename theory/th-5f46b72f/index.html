@@ -2672,7 +2672,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 어드밴스드 패키징 <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">TSV 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#TSV공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>TSV</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">차세대 첨단 기술 <span class="opacity-50">/</span> 어드밴스드 패키징 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">TSV 공정</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#TSV공정</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>TSV</div>
 
 <p class="th-gist">실리콘을 위아래로 뚫고 금속을 채운 통로이다. 쌓은 칩을 가장 짧은 거리로 잇는다.</p>
 
@@ -2680,28 +2680,20 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>와이어 본딩으로 쌓은 칩은 가장자리에서 금속선을 길게 늘어뜨려야 하고 선의 수도 칩 둘레에 묶인다. TSV는 칩 안쪽 어디에나 놓을 수 있어서 수천 개의 통로를 만들 수 있고, 길이도 칩의 두께만큼이면 된다.</p>
 <figure class="dg" data-dg="tsv-process" data-cap="구멍을 파고 구리를 채워 뒷면으로 드러내기까지의 TSV 형성 단계"></figure>
 
+<aside class="th-note"><b>관통 전극의 발상</b>실리콘에 구멍을 뚫어 앞뒤를 잇는 생각은 1950~60년대의 특허에 이미 나온다. 깊은 식각과 구리 도금, 웨이퍼를 얇게 다루는 기술이 갖춰진 2000년대 이후에야 양산할 수 있게 되었다.</aside>
+
 <div class="custom-badge-heading"><span class="custom-badge">공정</span>구멍을 파고 채우고 드러내는 순서</div>
 
 <p class="th-gist">깊은 식각, 절연막, 배리어와 시드, 구리 도금, CMP, 뒷면 노출의 순서로 만든다.</p>
 
-<ol>
-<li><strong>깊은 식각</strong>: 실리콘을 깊게 판다. 식각과 옆벽 보호를 짧게 번갈아 되풀이하는 방식(보쉬 공정)을 많이 쓴다.</li>
-<li><strong>절연막</strong>: 구멍의 벽에 산화막을 입힌다. 구리와 실리콘이 전기적으로 붙지 않게 한다.</li>
-<li><strong>배리어와 시드</strong>: 구리가 실리콘으로 퍼지는 것을 막는 막과, 도금이 시작될 얇은 구리막을 입힌다.</li>
-<li><strong>구리 도금</strong>: 바닥부터 위로 채운다.</li>
-<li><strong>열처리와 CMP</strong>: 구리를 안정시키고 넘친 부분을 갈아 낸다.</li>
-<li><strong>뒷면 노출</strong>: 웨이퍼를 캐리어에 붙이고 뒷면을 갈아 구멍 바닥의 구리를 드러낸다. 여기에 범프나 패드를 만들어 다음 칩과 잇는다.</li>
-</ol>
+<p>먼저 실리콘을 깊게 판다. 식각과 옆벽 보호를 짧게 번갈아 되풀이하는 <strong>보쉬 공정</strong>을 많이 쓰며, 그래서 벽에 물결 모양의 자국이 남는다. 다음으로 벽에 산화막을 입혀 구리와 실리콘이 전기적으로 붙지 않게 하고, 그 위에 구리가 퍼지는 것을 막는 배리어와 도금이 시작될 얇은 구리 <strong>시드</strong>를 입힌다.</p>
+<p>준비가 끝나면 구리 도금으로 바닥부터 위로 채운다. 열처리로 구리를 안정시킨 뒤 넘친 부분을 CMP로 갈아 낸다. 이때까지 구멍은 아직 막힌 구멍이다. 웨이퍼를 캐리어에 붙이고 뒷면을 갈아 바닥의 구리를 드러내야 비로소 관통 전극이 되며, 여기에 범프나 패드를 만들어 다음 칩과 잇는다.</p>
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="구멍의 지름은 보통 5~10 µm, 깊이는 50~100 µm 정도이다. 인터포저에 쓰는 것은 이보다 굵고 깊은 편이다.">크기</button></p>
 <div class="custom-badge-heading"><span class="custom-badge">분류</span>형성 시점에 따른 세 가지 방식</div>
 
 <p class="th-gist">트랜지스터보다 먼저면 비아 퍼스트, 트랜지스터와 배선 사이면 비아 미들, 배선까지 끝난 뒤면 비아 라스트이다.</p>
 
-<ul>
-<li><strong>비아 퍼스트</strong>: 트랜지스터를 만들기 전에 만든다. 뒤에 이어지는 높은 온도를 견뎌야 해서 구리를 쓰기 어렵다.</li>
-<li><strong>비아 미들</strong>: 트랜지스터를 만든 뒤, 배선을 쌓기 전에 만든다. 크기와 비용, 열의 균형이 좋아 HBM을 비롯해 가장 널리 쓰인다.</li>
-<li><strong>비아 라스트</strong>: 배선까지 모두 끝낸 뒤 뒷면에서 뚫는다. 앞 공정과 나누기 쉽지만 구멍이 굵어진다.</li>
-</ul>
+<p>언제 만드느냐에 따라 세 방식으로 나눈다. 트랜지스터를 만들기 전에 만드는 <strong>비아 퍼스트</strong>는 뒤에 이어지는 높은 온도를 견뎌야 해서 구리를 쓰기 어렵다. 트랜지스터를 만든 뒤 배선을 쌓기 전에 만드는 <strong>비아 미들</strong>은 크기와 비용, 열의 균형이 좋아 HBM을 비롯해 가장 널리 쓰인다. 배선까지 모두 끝낸 뒤 뒷면에서 뚫는 <strong>비아 라스트</strong>는 앞 공정과 나누기 쉽지만 구멍이 굵어진다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">원리</span>바닥부터 채우는 도금</div>
 
 <p class="th-gist">그냥 도금하면 입구가 먼저 막혀 속이 빈다. 첨가제로 바닥의 성장을 빠르게, 위쪽을 느리게 만든다.</p>
