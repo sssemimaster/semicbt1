@@ -1,5 +1,28 @@
 /* 영어 사전 (한국어 원문 → 영어). 직접 고쳐도 돼요: 키는 화면에 보이는 한국어 그대로, 숫자는 {0} {1} 자리로. */
 window.I18N_EN = {
+/* 단어장 카드 */
+"풀이": "In plain words",
+"함께 보는 용어": "See also",
+"고른 답": "Your pick",
+"초성 힌트": "First letters",
+"내일": "Tomorrow",
+"{0}일 뒤": "In {0} days",
+"외움 완료": "Mastered",
+/* 수식 카드 */
+"값 넣어 보기": "Try values",
+"식이 나오는 과정": "Where it comes from",
+"헷갈리기 쉬운 점": "Easy to get wrong",
+"쓰임과 한계": "Use and limits",
+"유도": "Derivation",
+"주의": "Pitfalls",
+"쓰임·기호": "Use and symbols",
+"계산 예": "Example",
+"조건 예": "Presets",
+"각 값을 키우면": "Raising each value",
+"증감 확인": "Which way?",
+"기호와 단위": "Symbols and units",
+"암기": "Memorize",
+"색으로 나눈 식, 값 넣어 보기, 유도 과정, 헷갈리기 쉬운 점, 면접 질문": "Color-coded equation, live calculator, derivation, pitfalls and interview questions",
 /* 공정 장비 체험 목록 (운전 화면 문구는 체험 코드가 함께 가져온다) */
 "약액·헹굼·건조로 웨이퍼의 먼지와 오염 제거": "Remove dust and contamination with chemicals, rinse and dry",
 "고온에서 실리콘 위에 산화막 성장": "Grow an oxide film on silicon at high temperature",
@@ -2370,7 +2393,6 @@ window.I18N_EN = {
 "계정에 영구": "permanently on your account",
 "적용돼요": ".",
 "무료 토큰은": "Free tokens: you can hold up to",
-"최대 {0}": "{0}",
 "까지 모을 수 있어요. 가득 차면 출석 보상이 그만큼만 들어와요": "tokens. When you are near the cap, check-in rewards only top you up to it.",
 "토큰을 쓸 때는": "When you spend tokens,",
 "무료 토큰이 먼저": "free tokens are used first",
@@ -6407,6 +6429,7 @@ Object.assign(window.I18N_EN, {
 "리뷰SEM": "Review SEM"
 });
 // '리뷰 {0}' 같은 짧은 틀은 다른 문장까지 삼키므로, 뒤가 숫자일 때만 바꾼다
+window.I18N_EN_RULES.push([/^최대 (.+?)( · 로그 눈금)?$/, function (m) { return 'max ' + m[1] + (m[2] ? ' · log scale' : ''); }]);
 window.I18N_EN_RULES.push([/^(후보|리뷰|문턱값|픽셀) (\d[\d.,]*(?: nm)?)$/, function (m) { return { '후보': 'Cand.', '리뷰': 'Rev.', '문턱값': 'Threshold', '픽셀': 'Pixel' }[m[1]] + ' ' + m[2]; }]);
 
 /* TC 본더 */
