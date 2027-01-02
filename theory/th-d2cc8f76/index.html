@@ -20,7 +20,7 @@
   <!-- 앱 설치 정보. PWABuilder 같은 도구는 스크립트를 실행하지 않고 HTML 에서 찾으므로 여기에 그대로 적는다 -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <meta name="description" content="짧은 연결은 인덕턴스가 작다. 전류가 갑자기 변할 때 전원 전압이 덜 흔들리므로 고속, 고전력 칩에 유리하다. CPU와 GPU가 플립칩을 쓰는 이유이다."><link rel="canonical" href="https://semicarve.com/theory/th-d2cc8f76/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="플립칩 패키지 정리 — 8. 패키징 공정 (Packaging) | 반도체 새김"><meta property="og:description" content="짧은 연결은 인덕턴스가 작다. 전류가 갑자기 변할 때 전원 전압이 덜 흔들리므로 고속, 고전력 칩에 유리하다. CPU와 GPU가 플립칩을 쓰는 이유이다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-d2cc8f76/">
+  <meta name="description" content="차이의 뿌리는 단자의 자리이다. 가장자리에만 단자를 두면 그 수는 칩 둘레의 길이에 비례하지만, 면 전체에 두면 넓이에 비례한다. 칩의 한 변이 두 배가 되면 둘레는 두 배, 넓이는 네 배가 된다."><link rel="canonical" href="https://semicarve.com/theory/th-d2cc8f76/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="플립칩 패키지 정리 — 8. 패키징 공정 (Packaging) | 반도체 새김"><meta property="og:description" content="차이의 뿌리는 단자의 자리이다. 가장자리에만 단자를 두면 그 수는 칩 둘레의 길이에 비례하지만, 면 전체에 두면 넓이에 비례한다. 칩의 한 변이 두 배가 되면 둘레는 두 배, 넓이는 네 배가 된다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-d2cc8f76/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -2040,7 +2040,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "플립칩 패키지", "description": "짧은 연결은 인덕턴스가 작다. 전류가 갑자기 변할 때 전원 전압이 덜 흔들리므로 고속, 고전력 칩에 유리하다. CPU와 GPU가 플립칩을 쓰는 이유이다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d2cc8f76/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "플립칩 패키지"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "플립칩 패키지", "description": "차이의 뿌리는 단자의 자리이다. 가장자리에만 단자를 두면 그 수는 칩 둘레의 길이에 비례하지만, 면 전체에 두면 넓이에 비례한다. 칩의 한 변이 두 배가 되면 둘레는 두 배, 넓이는 네 배가 된다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-d2cc8f76/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "플립칩 패키지"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2672,11 +2672,13 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 5분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">플립칩 패키지</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#플립칩패키지</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>플립칩</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 8. 패키징 공정 (Packaging) <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">플립칩 패키지</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#플립칩패키지</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>플립칩</div>
 
 <p class="th-gist">칩을 뒤집어 회로 면이 기판을 향하게 붙인다. 와이어 대신 칩 전체에 깔린 범프로 잇는다.</p>
 
-<p><strong>플립칩</strong>은 칩의 회로 면에 작은 금속 돌기(<strong>범프</strong>)를 만들고, 칩을 뒤집어 기판의 패드에 바로 붙이는 접합 방식이다. 와이어 본딩은 칩 가장자리의 패드에서 금속선을 길게 뻗지만, 플립칩은 범프가 칩 바로 아래에서 기판과 만난다.</p>
+<p><strong>플립칩</strong>은 칩의 회로 면에 작은 금속 돌기(<strong>범프</strong>)를 만들고, 칩을 뒤집어 기판의 패드에 바로 붙이는 접합 방식이다. 와이어 본딩에서는 칩이 회로 면을 위로 향한 채 놓이고, 가장자리의 패드에서 금속선이 길게 뻗어 기판에 닿는다. 플립칩에서는 범프가 칩 바로 아래에서 기판과 만난다. 선이 사라지고 칩의 면 전체가 접속에 쓰인다.</p>
+<aside class="th-note"><b>C4</b>플립칩은 1960년대에 컴퓨터용 회로 모듈에서 실용화되었다. 녹은 솔더가 무너져 내리는 높이를 조절한다는 뜻에서 C4(Controlled Collapse Chip Connection)라고 불렀고, 지금도 솔더 범프를 C4 범프라고 한다.</aside>
+
 <figure class="dg" data-dg="flip-chip" data-cap="솔더 범프 형성, 뒤집어 정렬, 리플로우, 언더필까지의 접합 과정"></figure>
 
 <div class="custom-badge-heading"><span class="custom-badge">비교</span>와이어 본딩과의 차이</div>
@@ -2695,7 +2697,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <tr>
 <td>연결 길이</td>
 <td>수 mm</td>
-<td>0.1 mm 안팎</td>
+<td>0.1 mm 안팎</td>
 </tr>
 <tr>
 <td>단자의 자리</td>
@@ -2719,26 +2721,26 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tr>
 </tbody>
 </table></div>
-<p>짧은 연결은 <strong>인덕턴스</strong>가 작다. 전류가 갑자기 변할 때 전원 전압이 덜 흔들리므로 고속, 고전력 칩에 유리하다. CPU와 GPU가 플립칩을 쓰는 이유이다. 단자가 적고 값이 중요한 칩에는 여전히 와이어 본딩을 쓴다.</p>
+<p>차이의 뿌리는 단자의 자리이다. 가장자리에만 단자를 두면 그 수는 칩 둘레의 길이에 비례하지만, 면 전체에 두면 넓이에 비례한다. 칩의 한 변이 두 배가 되면 둘레는 두 배, 넓이는 네 배가 된다. 신호와 전원 단자가 수천 개 필요한 칩은 둘레만으로는 감당할 수 없다.</p>
+<p>길이가 짧으면 <strong>인덕턴스</strong>가 작다. 수많은 회로가 한꺼번에 켜지면 전류가 급격히 변하고, 인덕턴스가 클수록 전원 전압이 크게 출렁인다. 긴 선을 가장자리에서 끌어오면 전류는 다시 칩 안의 가는 배선을 지나 한가운데까지 가야 하지만, 플립칩은 필요한 자리 바로 아래로 전원을 넣는다. CPU와 GPU가 플립칩을 쓰는 이유이다. 단자가 적고 값이 중요한 칩에는 여전히 와이어 본딩을 쓴다.</p>
+<aside class="th-note"><b>뒷면의 쓰임</b>칩을 뒤집으면 회로가 없는 실리콘 뒷면이 위를 향한다. 여기에 열 계면 재료를 바르고 금속 덮개와 방열판을 붙일 수 있다. 발열이 큰 칩에서는 전기적 이점만큼 중요한 이점이다.</aside>
+
 <div class="custom-badge-heading"><span class="custom-badge">공정</span>범프에서 언더필까지</div>
 
 <p class="th-gist">범프를 만들고, 뒤집어 맞추고, 솔더를 녹여 붙이고, 틈을 수지로 채운다.</p>
 
-<ol>
-<li><strong>UBM 형성</strong>: 칩 패드 위에 얇은 금속층을 쌓는다. 솔더가 잘 붙게 하고, 솔더와 패드의 금속이 서로 퍼지는 것을 막는다.</li>
-<li><strong>범프 형성</strong>: 감광막으로 자리를 정하고 도금으로 솔더나 구리 기둥을 올린다.</li>
-<li><strong>정렬</strong>: 칩을 잘라 뒤집고, 플럭스를 묻혀 기판의 패드에 맞춰 놓는다.</li>
-<li><strong>리플로우</strong>: 가열해 솔더를 녹인다. 녹은 솔더의 표면 장력이 칩을 제자리로 끌어당긴다.</li>
-<li><strong>세정과 언더필</strong>: 남은 플럭스를 씻어 내고, 칩과 기판 사이에 수지를 흘려 넣어 굳힌다.</li>
-</ol>
+<p>범프는 칩을 자르기 전, 웨이퍼 상태에서 만든다. 칩의 패드는 알루미늄이나 구리여서 솔더를 바로 올리면 잘 붙지 않거나 패드가 녹아 들어간다. 그래서 먼저 <strong>UBM</strong>(Under Bump Metallurgy)이라는 얇은 금속층을 쌓는다. 솔더가 잘 젖는 표면을 만들면서 두 금속이 서로 퍼지는 것을 막는 층이다. 이어서 감광막으로 자리를 정하고 도금으로 솔더나 구리 기둥을 올린다.</p>
+<p>자른 칩은 뒤집어 플럭스를 묻힌 뒤 기판의 패드에 맞춰 놓고 <strong>리플로우</strong> 오븐을 지난다. 플럭스는 가열되면서 금속 표면의 산화막을 걷어 낸다. 남은 플럭스를 씻어 내고 칩과 기판 사이에 수지를 채워 굳히면 접합이 끝난다.</p>
 <figure class="lv-fig" data-lv="flip-reflow"></figure>
+
+<aside class="th-note"><b>스스로 맞춰지는 칩</b>녹은 솔더는 표면적을 줄이려는 표면 장력 때문에 패드 한가운데로 모이려 한다. 수많은 범프가 함께 당기므로, 조금 어긋나게 놓인 칩이 제자리로 끌려온다. 이를 자기 정렬이라고 한다.</aside>
 
 <p><button type="button" class="th-term th-val" data-t="정확한 값" data-def="주석-은-구리 무연 솔더(SAC305)는 약 217℃에서 녹기 시작한다. 실제로는 이보다 20~40℃ 높게 올려 완전히 녹인다.">리플로우 온도</button></p>
 <div class="custom-badge-heading"><span class="custom-badge">원리</span>언더필이 필요한 이유</div>
 
 <p class="th-gist">칩과 기판의 열팽창 차이를 범프가 혼자 받으면 끊어진다. 언더필이 힘을 접합면 전체로 나눈다.</p>
 
-<p>실리콘의 열팽창 계수는 약 2.6 ppm/℃인데 유기 기판은 약 15~20 ppm/℃이다. 온도가 오르내릴 때마다 기판이 칩보다 많이 늘었다 줄어든다. 그 차이는 칩의 가운데에서 멀수록 커지므로 <strong>모서리의 범프</strong>가 가장 큰 힘을 받는다.</p>
+<p>실리콘의 열팽창 계수는 약 2.6 ppm/℃인데 유기 기판은 약 15~20 ppm/℃이다. 솔더가 굳은 뒤 식으면서, 또 제품을 켜고 끌 때마다 기판은 칩보다 많이 늘었다 줄어든다. 두 면을 잇는 범프는 그 어긋남만큼 옆으로 비틀린다. 어긋남은 칩의 가운데에서 멀수록 커지므로 <strong>모서리의 범프</strong>가 가장 큰 힘을 받는다.</p>
 <p>$$
 \gamma \approx \frac{\Delta\alpha \cdot \Delta T \cdot d}{h}
 $$</p>
@@ -2748,30 +2750,26 @@ $$</p>
 <li>$\Delta T$: 온도 변화폭</li>
 <li>$d$: 변형이 없는 중심점에서의 거리, $h$: 범프의 높이</li>
 </ul>
-<p>변형이 되풀이되면 솔더에 금이 간다. 끊어질 때까지의 횟수는 변형률이 클수록 가파르게 줄어든다(<strong>코핀-맨슨 관계</strong>). 변형률이 두 배면 수명은 대략 4분의 1이 된다.</p>
+<p>식은 칩이 클수록, 범프가 낮을수록 조건이 나빠진다는 것을 보여 준다. 변형이 되풀이되면 솔더에 금이 가고, 끊어질 때까지의 횟수는 변형률이 클수록 가파르게 줄어든다(<strong>코핀-맨슨 관계</strong>). 변형률이 두 배면 수명은 대략 4분의 1이 된다.</p>
 <figure class="lv-fig" data-lv="flip-cte"></figure>
 
-<p><strong>언더필</strong>은 칩과 기판의 틈을 채워 둘을 한 덩어리로 묶는다. 힘이 범프 몇 개에 몰리지 않고 접합면 전체로 나뉜다. 습기와 오염도 막는다. 리플로우 뒤에 칩 옆에 수지를 짜 두면 좁은 틈이 빨아들이는 <strong>모세관 언더필</strong>이 널리 쓰인다.</p>
+<p><strong>언더필</strong>은 칩과 기판의 틈을 채워 둘을 한 덩어리로 묶는다. 힘이 범프 몇 개에 몰리지 않고 접합면 전체로 나뉘고, 습기와 오염도 막는다. 리플로우 뒤에 칩 옆에 수지를 짜 두면 좁은 틈이 빨아들이는 <strong>모세관 언더필</strong>이 널리 쓰인다. 수지에는 실리카 알갱이를 섞어 열팽창을 솔더에 가깝게 낮춘다. 알갱이가 많을수록 덜 늘어나지만 끈적해져 좁은 틈에 흘려 넣기 어려워진다.</p>
+<aside class="th-note"><b>유기 기판과 언더필</b>초기의 플립칩은 열팽창이 실리콘에 가까운 세라믹 기판을 썼다. 1990년대 초 언더필이 자리 잡으면서 값싼 유기 기판에도 칩을 뒤집어 붙일 수 있게 되었다.</aside>
+
 <div class="custom-badge-heading"><span class="custom-badge">개선 방법</span>구리 기둥과 더 좁은 간격</div>
 
 <p class="th-gist">간격이 좁아지면 녹은 솔더끼리 붙는다. 구리 기둥 위에 솔더를 조금만 얹어 해결한다.</p>
 
-<p>솔더만으로 만든 범프는 녹으면 옆으로 퍼진다. 간격이 좁으면 이웃과 붙어 단락이 난다. 그래서 구리로 기둥을 세우고 끝에만 솔더를 얹은 <strong>구리 필러 범프</strong>를 쓴다. 기둥은 녹지 않아 높이가 유지되고 옆으로 퍼지는 솔더도 적다.</p>
+<p>솔더만으로 만든 범프는 녹으면 옆으로 퍼진다. 간격을 좁히려면 범프를 작게 해야 하는데, 작아진 범프는 높이도 낮아져 위 식의 변형률이 커진다. 옆으로는 덜 퍼지고 높이는 남아야 한다. <strong>구리 필러 범프</strong>는 구리로 기둥을 세우고 끝에만 솔더를 얹어 이 둘을 함께 얻는다. 기둥은 녹지 않아 높이가 유지되고 녹는 솔더의 양은 적다.</p>
 <figure class="lv-fig" data-lv="flip-bridge"></figure>
 
-<p>간격이 더 좁아지면 리플로우로 한꺼번에 가열할 때 칩과 기판이 휘어 어긋난다. 이때는 칩을 누른 채 위에서 가열하는 <strong>열압착 본딩</strong>(TCB)을 쓴다. 솔더를 아예 없애고 구리와 구리를 바로 붙이는 하이브리드 본딩으로 이어진다.</p>
+<p>간격이 더 좁아지면 전체를 한꺼번에 가열하는 리플로우에서 칩과 기판이 휘어 어긋난다. 이때는 칩을 한 개씩 누른 채 빠르게 가열하고 식히는 <strong>열압착 본딩</strong>(TCB)을 쓴다. 정밀하지만 하나씩 붙이므로 느리다. 간격이 10 µm 안팎 아래로 내려가면 솔더를 없애고 구리와 구리를 바로 붙이는 하이브리드 본딩으로 이어진다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">실무 이슈</span>대표적인 불량</div>
 
 <p class="th-gist">붙지 않음, 높이의 불균일, 옆과 붙음, 솔더 속의 빈 공간, 언더필의 빈틈이 대표적이다.</p>
 
-<ul>
-<li><strong>미접합</strong>: 칩이나 기판이 휘거나 표면이 산화되어 솔더가 닿지 않는다.</li>
-<li><strong>높이의 불균일</strong>: 도금 두께가 자리마다 다르면 낮은 범프는 닿지 않거나 약하게 붙는다. 제품마다 저항이 들쭉날쭉해진다.</li>
-<li><strong>브리지</strong>: 솔더의 양이 많거나 정렬이 어긋나 이웃 범프와 붙는다.</li>
-<li><strong>보이드</strong>: 플럭스에서 나온 기체가 솔더 속에 갇힌다. 전류가 좁은 곳으로 몰려 전자 이동이 빨라진다.</li>
-<li><strong>언더필 보이드와 박리</strong>: 플럭스가 남아 있으면 수지가 제대로 채워지거나 붙지 않는다.</li>
-</ul>
-<p>접합부가 칩 아래에 가려져 있으므로 엑스선으로 솔더의 모양을, 초음파로 언더필의 빈틈과 박리를 본다.</p>
+<p>접합 불량은 대개 닿지 않거나, 닿지 말아야 할 곳이 닿는 데에서 생긴다. 칩이나 기판이 휘거나 표면이 산화되면 솔더가 패드에 닿지 못해 <strong>미접합</strong>이 된다. 도금 두께가 자리마다 달라 <strong>높이가 불균일</strong>하면 낮은 범프가 뜨거나 약하게 붙는다. 반대로 솔더가 많거나 정렬이 어긋나면 이웃 범프가 이어지는 <strong>브리지</strong>가 생긴다.</p>
+<p>속의 불량은 시간이 지나며 드러난다. 플럭스에서 나온 기체가 솔더 속에 갇힌 <strong>보이드</strong>는 전류가 지나는 단면을 줄여 전자 이동을 앞당긴다. 플럭스 찌꺼기가 남은 자리는 언더필이 제대로 채워지거나 붙지 않아, 빈틈과 <strong>박리</strong>가 생기고 그 근처의 범프가 먼저 끊어진다. 접합부가 칩 아래에 가려져 있으므로 엑스선으로 솔더의 모양을, 초음파로 언더필의 빈틈과 박리를 본다.</p>
 <aside class="th-note"><b>끊어진 범프의 위치</b>온도 순환 시험에서 끊어진 범프가 모서리에 몰려 있으면 열팽창의 문제이다. 언더필의 물성과 채움 상태부터 확인한다. 자리가 제멋대로면 접합 조건이나 오염을 본다.</aside>
 
 <figure class="th-qz"><figcaption class="qz-head"><b>확인 문제</b></figcaption><ol><li><p>플립칩은 칩의 회로 면이 기판을 향하게 뒤집어 범프로 잇는다.</p><details><summary>정답</summary><p>O · 연결이 짧아진다.</p></details></li><li><p>언더필의 주된 역할은?</p><ul><li>열팽창 차이의 힘을 접합면 전체로 나눈다</li><li>웨이퍼를 자른다</li><li>칩에 전원을 공급한다</li><li>패턴을 노광한다</li></ul><details><summary>정답</summary><p>열팽창 차이의 힘을 접합면 전체로 나눈다 · 범프 혼자 힘을 받으면 끊어진다.</p></details></li><li><p>범프 간격이 좁을 때 솔더끼리 붙는 문제를 줄이는 방법은?</p><ul><li>구리 기둥 위에 솔더를 조금만 얹는다</li><li>범프를 없애고 와이어를 쓴다</li><li>솔더를 더 많이 얹는다</li><li>언더필을 생략한다</li></ul><details><summary>정답</summary><p>구리 기둥 위에 솔더를 조금만 얹는다 · 녹는 솔더의 양을 줄인다.</p></details></li></ol></figure></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-06f971c7/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 백그라인딩과 다이싱</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-e1657ca9/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">패키지 종류와 구조 (BGA·QFP·CSP)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-d25be160/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">와이어 본딩</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li><li><a href="../th-dfd15a32/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">몰딩 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 8. 패키징 공정 (Packaging)</span></a></li></ul></nav></div>

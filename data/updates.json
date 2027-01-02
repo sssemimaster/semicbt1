@@ -2,6 +2,7 @@
   {
     "date": "2027-01-02",
     "ko": [
+      "패키징·배선 이론 5편 다시 쓰기: 배리어 메탈·플립칩·하이브리드 본딩·패키지 열 방출·2.5D 인터포저",
       "공개 이론 글 끝에 확인 문제 3개 추가(O·X, 고르기, 순서 맞추기)",
       "심화 이론 47편 보강: 장비 사용 가이드·설계·분석·현장 글에 절마다 핵심 문장 추가, 일부 글에 직접 움직여 보는 그림 연결",
       "분석·품질·설계 직무 이론 보강: 9편에 직접 움직여 보는 그림 13개와 핵심 문장 추가",
@@ -14,6 +15,7 @@
       "EDS 이론 보강: EDS 테스트·리페어·번인·수율에 직접 움직여 보는 그림 14개와 새 내용 추가"
     ],
     "en": [
+      "Rewrote five packaging and metallization articles: barrier metal, flip chip, hybrid bonding, package heat dissipation and 2.5D interposer",
       "Three quick-check questions at the end of each public theory article (true/false, choose, put in order)",
       "47 advanced theory articles improved: a key sentence for each section in equipment, design, analysis and field-work articles, with interactive figures in many of them",
       "Quality and design theory expanded: 13 interactive figures and key sentences across 9 articles",
