@@ -147,8 +147,8 @@ function Studio(cv, R = 4) {
   const floor = new T3.Mesh(new T3.PlaneGeometry(1, 1).rotateX(-PI / 2), new T3.ShadowMaterial({ color: 0x1b2033, opacity: .26 })); floor.layers.set(2); cam.layers.enable(2); floor.receiveShadow = true; floor.renderOrder = -5; scene.add(floor);
   const quad = new T3.Mesh(new T3.PlaneGeometry(2, 2)), oc = new T3.OrthographicCamera(-1, 1, 1, -1, 0, 1), vs = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}'; quad.frustumCulled = false;
   const lineM = new T3.ShaderMaterial({ side: T3.DoubleSide, clipping: true, blending: T3.NoBlending, vertexShader: 'varying vec3 vN;varying float vZ;\n#include <common>\n#include <clipping_planes_pars_vertex>\nvoid main(){\n#include <beginnormal_vertex>\n#include <defaultnormal_vertex>\nvN=normalize(transformedNormal);\n#include <begin_vertex>\n#include <project_vertex>\n#include <clipping_planes_vertex>\nvZ=-mvPosition.z;}', fragmentShader: 'varying vec3 vN;varying float vZ;\n#include <common>\n#include <clipping_planes_pars_fragment>\nvoid main(){\n#include <clipping_planes_fragment>\nvec3 n=gl_FrontFacing?normalize(vN):vec3(0.,0.,1.);gl_FragColor=vec4(n*.5+.5,vZ);gl_FragDepth=gl_FragCoord.z-(gl_FrontFacing?0.:1e-5);}' });
-  const inkM = new T3.ShaderMaterial({ uniforms: { a: { value: null }, g: { value: null }, m: { value: null }, on: { value: 0 }, mr: { value: new T3.Vector2() }, hue: { value: new T3.Color(0x4f46e5) }, px: { value: new T3.Vector2() }, r: { value: 8 }, ink: { value: new T3.Color(0x26364a) }, k: { value: .72 } }, vertexShader: vs, fragmentShader: 'uniform sampler2D a,g,m;uniform vec2 px,mr;uniform float r,k,on;uniform vec3 ink,hue;varying vec2 u;vec4 G(vec2 o){vec4 t=texture2D(g,u+o*px);if(t.a<1.)t=vec4(.5,.5,.5,1e4);return t;}void main(){vec4 c=G(vec2(0.)),x0=G(vec2(-1.,0.)),x1=G(vec2(1.,0.)),y0=G(vec2(0.,-1.)),y1=G(vec2(0.,1.));float dn=max(max(length(x0.xyz-c.xyz),length(x1.xyz-c.xyz)),max(length(y0.xyz-c.xyz),length(y1.xyz-c.xyz)));float dz=max(max(x0.a+x1.a-2.*c.a,y0.a+y1.a-2.*c.a),0.);float e=0.;if(c.a<9e3){e=max(smoothstep(.1,.34,dn)*.8,smoothstep(r*.02,r*.05,dz));}vec4 b=texture2D(a,u);b.rgb=mix(b.rgb,ink*b.a,e*k);float mz=texture2D(m,u).a;if(on>0.&&mz>=1.&&mz<c.a+r*.03)b.rgb=mix(b.rgb,hue*b.a,.3);if(on>0.&&mz<1.){float h=0.;for(int i=0;i<12;i++){float t=float(i)*.5236;vec2 d=vec2(cos(t),sin(t))*mr;for(int j=1;j<3;j++){vec2 q=u+d*float(j)*.5;float z=texture2D(m,q).a;if(z>=1.){float f=texture2D(g,q).a;h=max(h,(f>=1.&&z>f+r*.03)?.28:1.);}}}b=mix(b,vec4(hue,1.),h);}gl_FragColor=b;}', blending: T3.NoBlending, depthTest: false, depthWrite: false, toneMapped: false });
-  const mixM = new T3.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, k: { value: 1 } }, vertexShader: vs, fragmentShader: 'uniform sampler2D a,b;uniform float k;varying vec2 u;void main(){gl_FragColor=mix(texture2D(a,u),texture2D(b,u),k);}', blending: T3.NoBlending, depthTest: false, depthWrite: false, toneMapped: false });
+  const inkM = new T3.ShaderMaterial({ uniforms: { a: { value: null }, g: { value: null }, m: { value: null }, on: { value: 0 }, mr: { value: new T3.Vector2() }, hue: { value: new T3.Color(0x4f46e5) }, px: { value: new T3.Vector2() }, r: { value: 8 }, ink: { value: new T3.Color(0x26364a) }, k: { value: .72 } }, vertexShader: vs, fragmentShader: 'uniform sampler2D a,g,m;uniform vec2 px,mr;uniform float r,k,on;uniform vec3 ink,hue;varying vec2 u;vec4 G(vec2 o){vec4 t=texture2D(g,u+o*px);if(t.a<1.)t=vec4(.5,.5,.5,1e4);return t;}void main(){vec4 c=G(vec2(0.)),x0=G(vec2(-1.,0.)),x1=G(vec2(1.,0.)),y0=G(vec2(0.,-1.)),y1=G(vec2(0.,1.));float dn=max(max(length(x0.xyz-c.xyz),length(x1.xyz-c.xyz)),max(length(y0.xyz-c.xyz),length(y1.xyz-c.xyz)));float dz=max(max(x0.a+x1.a-2.*c.a,y0.a+y1.a-2.*c.a),0.);float e=0.;if(c.a<9e3){e=max(smoothstep(.1,.34,dn)*.8,smoothstep(r*.02,r*.05,dz));}vec4 b=texture2D(a,u);for(int i=1;i<4;i++){if(any(isnan(b))||any(isinf(b)))b=texture2D(a,u+vec2(float(i)*2.,float(i))*px);}if(any(isnan(b))||any(isinf(b)))b=vec4(0.);b.rgb=mix(b.rgb,ink*b.a,e*k);float mz=texture2D(m,u).a;if(on>0.&&mz>=1.&&mz<c.a+r*.03)b.rgb=mix(b.rgb,hue*b.a,.3);if(on>0.&&mz<1.){float h=0.;for(int i=0;i<12;i++){float t=float(i)*.5236;vec2 d=vec2(cos(t),sin(t))*mr;for(int j=1;j<3;j++){vec2 q=u+d*float(j)*.5;float z=texture2D(m,q).a;if(z>=1.){float f=texture2D(g,q).a;h=max(h,(f>=1.&&z>f+r*.03)?.28:1.);}}}b=mix(b,vec4(hue,1.),h);}gl_FragColor=b;}', blending: T3.NoBlending, depthTest: false, depthWrite: false, toneMapped: false });
+  const mixM = new T3.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, k: { value: 1 } }, vertexShader: vs, fragmentShader: 'uniform sampler2D a,b;uniform float k;varying vec2 u;void main(){vec4 x=texture2D(a,u),y=texture2D(b,u);if(k>=1.||any(isnan(x))||any(isinf(x)))x=y;if(any(isnan(y))||any(isinf(y)))y=x;gl_FragColor=mix(x,y,k);}', blending: T3.NoBlending, depthTest: false, depthWrite: false, toneMapped: false });
   const outM = new T3.ShaderMaterial({ uniforms: { a: { value: null } }, vertexShader: vs, fragmentShader: 'uniform sampler2D a;varying vec2 u;void main(){vec4 c=texture2D(a,u);gl_FragColor=vec4(c.rgb/max(c.a,1e-4),c.a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\ngl_FragColor.rgb*=gl_FragColor.a;}', blending: T3.NoBlending, depthTest: false, depthWrite: false });
   let A, B, C, D, F, Q, w = 1, h = 1, n = 0;
   const size = (W, H, dpr) => { w = Math.max(1, Math.round(W * dpr)); h = Math.max(1, Math.round(H * dpr)); gl.setPixelRatio(1); gl.setSize(w, h, false); [A, B, C, D, F, Q].forEach((t) => t?.dispose()); const o = { type: T3.HalfFloatType, minFilter: T3.LinearFilter, magFilter: T3.LinearFilter, depthBuffer: false }; A = new T3.WebGLRenderTarget(w, h, { ...o, depthBuffer: true, samples: R }); B = new T3.WebGLRenderTarget(w, h, o); C = new T3.WebGLRenderTarget(w, h, o); F = new T3.WebGLRenderTarget(w, h, o); D = new T3.WebGLRenderTarget(w, h, { type: T3.HalfFloatType, minFilter: T3.NearestFilter, magFilter: T3.NearestFilter }); Q = new T3.WebGLRenderTarget(w, h, { type: T3.HalfFloatType, minFilter: T3.NearestFilter, magFilter: T3.NearestFilter }); PX = dpr; inkM.uniforms.px.value.set(Math.max(1, dpr * .62) / w, Math.max(1, dpr * .62) / h); cam.aspect = W / H; cam.updateProjectionMatrix(); n = 0; };
@@ -210,6 +210,15 @@ const parse = (t) => split(t, /^#/m).map((b, i) => {
 const LIB = { IRI, M, N_, OPEN, P2, PI, T3, V3, at, back, bellows, bodyWall, bolts, box, cells, cg, chipTex, circ, circle, clamp, crease, cyl, deg, extr, fa, face, fc, flat, fp, fr, ft, grain, grp, inst, lay, lift, mat, mesh, mv, once, phys, pipe, plate, polar, poly, pumpBody, radial, rev, ring, rnd, rrect, tex, turned, waferDisc, waferTex };
 function add(make) { const L = make(LIB); for (const id in L) { const x = L[id], o = x.o; o.id = id; o.parts = parse(x.text); OBJ[id] = o; MODEL[id] = x.model; FLOW[id] = x.flow; for (const k in x.fig) F[id + '/' + k] = x.fig[k]; } }
 
+// 작동 움직임(mv)과 보충 설명. p = { 부품: [깊이 읽기, '항목=값; …', '점검; …'] }, run = 단계별 보충 글, bad = 고장 사례 추가
+function more(data) {
+  for (const id in data) {
+    const o = OBJ[id], x = data[id]; if (!o) continue;
+    if (x.mv) o.mv = x.mv; if (x.rv) o.rv = x.rv; if (x.run) o.deep = x.run; if (x.bad) o.bad.push(...x.bad);
+    for (const k in x.p || {}) { const p = o.parts.find((q) => q.id === k); if (!p) continue; const [deep, spec, chk] = x.p[k]; p.deep = deep; if (spec) p.spec = p.spec.concat(split(spec, /;(?= )/).map((t) => { const j = t.indexOf('='); return [t.slice(0, j), t.slice(j + 1)]; })); if (chk) p.chk = split(chk, /;(?= )/); }
+  }
+}
+
 const E = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), $ = (s) => room.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, lite = !!window.PARTS_LITE;
 const load = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch (e) { return v; } };
@@ -235,21 +244,66 @@ function search() {
 const homeClick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { cat = b.dataset.c; shelf(); } else if (b.dataset.o) api.go(b.dataset.o, b.dataset.p); };
 
 // ───────── 3D
-let St = null, cur = null, tab = 's', mode = 'fit', sel = null, step = 0, bad = 0, e = 0, eTo = 0, az = 0, el = 0, azT = 0, elT = 0, zoom = 1, pan = V3(), C = null, G = null, still = 0, dirty = true, flow = null, plasma = null, guide = null, dprK = 1, full = true, pop = 0;
+let St = null, cur = null, tab = 's', mode = 'fit', sel = null, step = 0, bad = 0, e = 0, eTo = 0, az = 0, el = 0, azT = 0, elT = 0, zoom = 1, pan = V3(), C = null, G = null, still = 0, umode = null, tl = 0, cutK = 0, cutV = 0, eV = 0, dirty = true, flow = null, plasma = null, guide = null, dprK = 1, full = true, pop = 0;
 const isDark = () => document.documentElement.classList.contains('dark');
 let cv = null; const cut = new T3.Plane(V3(0, 0, -1), 0), INK = 0x26364a;
 function boot() { if (St) return true; try { St = Studio(cv, lite ? 0 : 4); } catch (err) { St = null; return false; } St.planes = [cut]; const t = tex(256, 256, (c) => { const g = c.createRadialGradient(128, 128, 10, 128, 128, 128); g.addColorStop(0, 'rgba(38,54,74,.95)'); g.addColorStop(.45, 'rgba(38,54,74,.5)'); g.addColorStop(1, 'rgba(38,54,74,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256); }); St.floor.material = new T3.MeshBasicMaterial({ map: t, transparent: true, opacity: .3, depthWrite: false }); return true; }
 function build(o) {
-  const raw = MODEL[o.id](), g = new T3.Group(), parts = {}, dk = isDark(), bg = new T3.Color(dk ? 0x59648c : 0xf1f3fd), gA = phys({ color: bg, roughness: .95 }), gB = phys({ color: bg, roughness: .9, transparent: true, opacity: .16, depthWrite: false }), mats = [gA, gB];
+  const raw = MODEL[o.id](), g = new T3.Group(), parts = {}, dk = isDark(), bg = new T3.Color(dk ? 0x59648c : 0xf1f3fd), gA = phys({ color: bg, roughness: .95 }), gB = phys({ color: bg, roughness: .9, transparent: true, opacity: .16, depthWrite: false }), gC = phys({ color: bg.clone().multiplyScalar(.9), roughness: .9, transparent: true, opacity: .3, depthWrite: false }), mats = [gA, gB, gC];
   for (const p of o.parts) {
     const h = raw[p.id], ms = [], cs = []; h.traverse((m) => { if (!m.isMesh) return; m.userData.pid = p.id; ms.push([m, m.material]); mats.push(m.material); });
     ms.forEach(([m, k]) => { if (m.isInstancedMesh || m.userData.decal) return; const col = k.color.clone().multiplyScalar(k.metalness > .5 ? .86 : .96), c = new T3.Mesh(m.geometry, new T3.MeshBasicMaterial({ color: col, side: T3.BackSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -120 })); c.raycast = () => {}; c.visible = false; c.userData.col = col; cs.push(c); mats.push(c.material); });
     let i = 0; ms.forEach(([m]) => { if (!m.isInstancedMesh && !m.userData.decal) m.add(cs[i++]); });
-    h.children.forEach((c) => { c.userData.p0 = c.position.clone(); }); parts[p.id] = { p, h, ms, cs, home: V3(...p.d) }; g.add(h);
+    h.children.forEach((c) => { Object.assign(c.userData, { p0: c.position.clone(), q0: c.quaternion.clone(), s0: c.scale.clone(), own: p.id }); }); h.userData.own = p.id; const home = V3(...p.d); parts[p.id] = { p, h, ms, cs, home, e: 0, ev: 0, w: 8 - Math.min(2.6, home.length() * .35) }; g.add(h);
   }
-  mats.forEach((m) => { m.clipShadows = true; }); return { o, g, parts, gA, gB, mats, bg, capBg: bg.clone().multiplyScalar(.8), dk };
+  mats.forEach((m) => { m.clipShadows = true; m.clippingPlanes = [cut]; }); return { o, g, parts, gA, gB, gC, mats, bg, capBg: bg.clone().multiplyScalar(.8), dk, act: new Map(), far: 10 };
 }
-const place = (M, k) => { for (const i in M.parts) { const q = M.parts[i]; q.h.position.copy(q.home).multiplyScalar(k); q.h.children.forEach((c) => { if (c.userData.v) c.position.copy(c.userData.p0).addScaledVector(c.userData.v, k); }); } M.g.updateMatrixWorld(true); };
+// ── 움직임: 부품(또는 부품 속 몇 번째 조각)마다 목표 자세를 두고 부드럽게 따라간다
+// 키 'part' 또는 'part:0-3,5'. 값 [x,y,z] 는 고정 자세, { k: [[x,y,z, sx,sy,sz, 각도]…], d: 구간 초, once, spin, swing, T, ax, at }
+const REST = [0, 0, 0, 1, 1, 1, 0], AXIS = { x: V3(1, 0, 0), y: V3(0, 1, 0), z: V3(0, 0, 1) }, RQ = new T3.Quaternion(), RV = V3();
+const full7 = (a) => REST.map((d, i) => (a[i] ?? d)), ease = (u) => u * u * (3 - 2 * u);
+function targetOf(sp, t) {
+  if (!sp) return REST;
+  if (Array.isArray(sp)) return full7(sp);
+  let v = REST;
+  if (sp.k) { const n = sp.k.length, d = sp.d || 1; let i, u; if (n < 2) { i = 0; u = 0; } else if (sp.once) { i = Math.min(n - 2, Math.floor(t / d)); u = clamp(t / d - i, 0, 1); } else { i = Math.floor(t / d) % n; u = (t / d) % 1; } const a = full7(sp.k[i]), b = full7(sp.k[sp.once ? Math.min(n - 1, i + 1) : (i + 1) % n]); v = a.map((q, j) => q + (b[j] - q) * ease(u)); }
+  if (sp.swing) { v = full7(v); v[6] += sp.swing * Math.sin(t / (sp.T || 3) * PI * 2); }
+  return v;
+}
+function spring(x, v, to, w, dt) { const ex = Math.exp(-w * dt), d = x - to, tmp = (v + w * d) * dt; v = (v - w * tmp) * ex; x = to + (d + tmp) * ex; if (Math.abs(x - to) < .0015 && Math.abs(v) < .01) return [to, 0, false]; return [x, v, true]; }
+const picks = (M, key) => { const [pid, ids] = key.split(':'), q = M.parts[pid]; if (!q) return []; if (!ids) return [q.h]; return ids.split(',').flatMap((r) => { const [a, b] = r.split('-').map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => q.h.children[a + i]); }).filter(Boolean); };
+// 지금 보이는 장면의 움직임 목록
+function specNow() { const o = cur.o, out = Object.assign({}, tab === 'r' && o.mv ? o.mv[step] : null); if (spin) for (const k in o.spin) if (!out[k]) out[k] = { spin: o.spin[k] }; return out; }
+function actor(key) { let a = cur.act.get(key); if (!a) { a = { key, list: picks(cur, key), x: REST.slice(), v: REST.map(() => 0), ang: 0, av: 0, sp: null, cfg: {} }; cur.act.set(key, a); } return a; }
+function assign() { const S = specNow(); tl = calm ? 1e4 : -.25; for (const a of cur.act.values()) a.sp = null; for (const k in S) { const a = actor(k); a.sp = S[k]; if (!Array.isArray(S[k])) a.cfg = { at: S[k].at || a.cfg.at, ax: S[k].ax || (S[k].k || S[k].swing || S[k].spin ? 'y' : a.cfg.ax) }; } }
+// 분해 정도(ex)와 움직임 자세(pose)를 모형에 반영
+function layout(M, ex, pose) {
+  for (const i in M.parts) { const q = M.parts[i], k = ex(q); q.h.position.copy(q.home).multiplyScalar(k); q.h.quaternion.identity(); q.h.scale.set(1, 1, 1); q.h.children.forEach((c) => { const u = c.userData; c.position.copy(u.p0); if (u.v) c.position.addScaledVector(u.v, k); c.quaternion.copy(u.q0); c.scale.copy(u.s0); }); }
+  for (const a of M.act.values()) {
+    const v = pose(a); if (!v) continue; const ax = AXIS[a.cfg.ax || 'y'], at = a.cfg.at || [0, 0, 0], ang = v[6] + v.spin;
+    RQ.setFromAxisAngle(ax, ang);
+    for (const ob of a.list) { const p = ob.position, part = M.parts[ob.userData.own], base = part ? RV.copy(part.home).multiplyScalar(ex(part)) : RV.set(0, 0, 0); p.sub(base); p.set((p.x - at[0]) * v[3], (p.y - at[1]) * v[4], (p.z - at[2]) * v[5]).applyQuaternion(RQ); p.x += at[0] + v[0]; p.y += at[1] + v[1]; p.z += at[2] + v[2]; p.add(base); ob.quaternion.premultiply(RQ); ob.scale.set(ob.scale.x * v[3], ob.scale.y * v[4], ob.scale.z * v[5]); const gone = v[3] * v[4] * v[5] < .002; if (gone) { ob.visible = false; ob.userData.off = 1; } else if (ob.userData.off) { ob.visible = true; ob.userData.off = 0; } }
+  }
+  M.g.updateMatrixWorld(true);
+}
+const poseNow = (a) => Object.assign(a.x.slice(), { spin: a.ang });
+const apply = () => layout(cur, (q) => q.e, poseNow);
+function motion(dt) { // 한 프레임 진행. 달라진 것이 있으면 true
+  let moved = false; tl += dt; const t = Math.max(0, tl);
+  { let m; [e, eV, m] = calm ? [eTo, 0, e !== eTo] : spring(e, eV, eTo, 6.5, dt); moved = moved || m; }
+  for (const i in cur.parts) { const q = cur.parts[i]; if (q.e === eTo && !q.ev) continue; [q.e, q.ev] = calm ? [eTo, 0] : spring(q.e, q.ev, eTo, q.w, dt); moved = true; }
+  for (const a of cur.act.values()) {
+    const to = targetOf(a.sp, t);
+    for (let i = 0; i < 7; i++) { if (a.x[i] === to[i] && !a.v[i]) continue; if (calm) { a.x[i] = to[i]; a.v[i] = 0; } else [a.x[i], a.v[i]] = spring(a.x[i], a.v[i], to[i], 9, dt); moved = true; }
+    const rate = !calm && a.sp && a.sp.spin;
+    if (rate) { a.av += (rate - a.av) * (1 - Math.exp(-dt * 3)); a.ang += a.av * dt; moved = true; }
+    else if (a.ang || a.av) { const turn = PI * 2, home = Math.round((a.ang + a.av * .35) / turn) * turn; [a.ang, a.av] = spring(a.ang, a.av, home, 5, dt); if (a.ang === home) a.ang = 0; moved = true; }
+  }
+  { const to = mode === 'cut' ? 1 : 0; if (cutK !== to || cutV) { let m; [cutK, cutV, m] = calm ? [to, 0, true] : spring(cutK, cutV, to, 5.5, dt); moved = true; cutAt(); if (!cutK) caps(); } }
+  return moved;
+}
+const cutAt = () => { cut.constant = cutK > .002 ? cur.far + (cur.o.cz + .001 - cur.far) * cutK : 1e4; };
+const caps = () => { const H = hi(), on = mode === 'cut' || cutK > .002; for (const k in cur.parts) { const q = cur.parts[k]; q.cs.forEach((c) => { c.visible = on; c.material.color.copy(!H || H.includes(k) ? c.userData.col : cur.capBg); }); } };
 const boxOf = (h) => { const b = new T3.Box3(), t = new T3.Box3(); h.updateMatrixWorld(true); h.traverse((c) => { if (!c.isMesh || c.userData.col) return; const g = c.isInstancedMesh ? c : c.geometry; if (!g.boundingBox) g.computeBoundingBox(); b.union(t.copy(g.boundingBox).applyMatrix4(c.matrixWorld)); }); return b; };
 const dirOf = (a, t) => V3(Math.sin(a) * Math.cos(t), Math.sin(t), Math.cos(a) * Math.cos(t));
 function fit(boxes, a, t, asp, pad) {
@@ -260,27 +314,32 @@ function fit(boxes, a, t, asp, pad) {
 const symptom = () => (mini && (mini.ext.parts || (cur.o.sym && cur.o.sym[mini.ext.th]) || [])[bad]) || null;   // 글 속 창의 사례별 의심 부품. [] 는 장비 밖 원인
 const hi = () => (tab === 's' ? (sel ? [sel] : null) : tab === 'r' ? cur.o.run[step][2] : tab === 'b' ? [cur.o.bad[bad][1]] : tab === 'm' ? symptom() && symptom().filter((i) => cur.parts[i]) : null);
 function goal() { // 화면 상태에 맞는 카메라 자리
-  const o = cur.o, k = eTo, asp = St.cam.aspect, narrow = cv.clientWidth < 620; place(cur, k); const all = Object.values(cur.parts).map((q) => boxOf(q.h)); if (mode === 'cut') all.forEach((b) => { if (b.min.z < o.cz) b.max.z = Math.min(b.max.z, o.cz); });
-  const names = tab === 's' && (k > .5 || mode === 'cut'), A = fit(all, azT, elT, asp, names ? (narrow ? (mode === 'cut' ? 1.62 : 1.42) : 1.24) : 1.16), q = A;
-  const wb = new T3.Box3(); all.forEach((b) => wb.union(b)); if (mode === 'cut') wb.max.z = Math.max(wb.max.z, o.cz); G = { ...q, box: wb, foot: boxOf(cur.g) }; place(cur, e); if (!C || calm) C = { d: q.d, c: q.c.clone() }; St.frameOn(wb); const s = wb.getSize(V3()); St.floor.scale.set(Math.max(s.x, 6) * 1.25, 1, Math.max(s.z, 6) * 1.25); St.floor.position.y = wb.min.y - s.length() * .1; dirty = true;
+  const o = cur.o, k = eTo, asp = St.cam.aspect, narrow = cv.clientWidth < 620, all = {};
+  const take = () => { for (const i in cur.parts) { const b = boxOf(cur.parts[i].h); all[i] ? all[i].union(b) : (all[i] = b); } };
+  // 작동 탭은 모든 단계의 자세를 합쳐 잡아, 단계를 넘길 때 화면이 흔들리지 않게 한다
+  const scenes = tab === 'r' && o.mv ? o.mv.map((m) => m || {}) : [specNow()];
+  for (const S of scenes) { for (const key in S) { const a = actor(key), sp = S[key]; if (!Array.isArray(sp)) a.cfg = { at: sp.at || a.cfg.at, ax: sp.ax || a.cfg.ax }; } const n = Math.max(1, ...Object.values(S).map((sp) => (sp.k ? sp.k.length : 1))); for (let f = 0; f < n; f++) { layout(cur, () => k, (a) => { const sp = S[a.key]; if (!sp) return null; const v = Array.isArray(sp) ? full7(sp) : sp.k ? full7(sp.k[Math.min(f, sp.k.length - 1)]) : REST.slice(); return Object.assign(v, { spin: 0 }); }); take(); } }
+  const boxes = Object.values(all); let far = 0; boxes.forEach((b) => { far = Math.max(far, b.max.z); }); cur.far = far + .3; if (mode === 'cut') boxes.forEach((b) => { if (b.min.z < o.cz) b.max.z = Math.min(b.max.z, o.cz); });
+  const names = tab === 's' && (k > .5 || mode === 'cut'), q = fit(boxes, azT, elT, asp, names ? (narrow ? (mode === 'cut' ? 1.62 : 1.42) : 1.24) : 1.16);
+  const wb = new T3.Box3(); boxes.forEach((b) => wb.union(b)); if (mode === 'cut') wb.max.z = Math.max(wb.max.z, o.cz); apply(); cutAt(); G = { ...q, box: wb, foot: boxOf(cur.g) }; if (!C || calm) C = { d: q.d, c: q.c.clone(), dv: 0, cv: V3() }; St.frameOn(wb); const s = wb.getSize(V3()); St.floor.scale.set(Math.max(s.x, 6) * 1.25, 1, Math.max(s.z, 6) * 1.25); St.floor.position.y = wb.min.y - s.length() * .1; dirty = true;
 }
 function paint() { // 고른 부품만 실제 재질, 나머지는 선화
-  const H = hi(), cu = mode === 'cut'; St.gl.localClippingEnabled = cu; cut.constant = cur.o.cz + .001; cur.mats.forEach((m) => { m.clippingPlanes = cu ? [cut] : null; });
-  for (const k in cur.parts) { const q = cur.parts[k], on = !H || H.includes(k); q.ms.forEach(([m, mt]) => { m.material = on ? mt : mt.transparent ? cur.gB : cur.gA; if (H && on) m.layers.enable(3); else m.layers.disable(3); m.castShadow = !m.userData.decal && (on || !mt.transparent); if (m.userData.decal) m.visible = on; }); q.cs.forEach((c) => { c.visible = cu; c.material.color.copy(on ? c.userData.col : cur.capBg); }); }
-  St.mark(!!H, tab === 'b' || tab === 'm' ? 0xe11d48 : cur.dk ? 0xa5b4fc : 0x4f46e5); pop = H && !calm ? 1 : 0; if (plasma) plasma.visible = false; dirty = true;
+  const H = hi(), ghost = mode === 'fit' ? cur.gC : null; St.gl.localClippingEnabled = true; cutAt();   // 조립 상태에서는 나머지를 비쳐 보이게 해서 안쪽 부품도 드러난다
+  for (const k in cur.parts) { const q = cur.parts[k], on = !H || H.includes(k); q.ms.forEach(([m, mt]) => { m.material = on ? mt : ghost || (mt.transparent ? cur.gB : cur.gA); if (H && on) m.layers.enable(3); else m.layers.disable(3); m.castShadow = !m.userData.decal && (on || (!ghost && !mt.transparent)); if (m.userData.decal) m.visible = on; }); }
+  caps(); St.mark(!!H, tab === 'b' || tab === 'm' ? 0xe11d48 : cur.dk ? 0xa5b4fc : 0x4f46e5); pop = H && !calm ? 1 : 0; if (plasma) plasma.visible = false; dirty = true;
 }
-function guides() { if (guide) { St.scene.remove(guide); guide.geometry.dispose(); } guide = null; if (e < .03 || (hi() && tab !== 's') || mode === 'cut') return; const p = []; for (const k in cur.parts) { const q = cur.parts[k]; if (q.home.lengthSq() < .5) continue; const c = q.c0 || (q.c0 = boxOf(q.h).getCenter(V3()).sub(q.h.position)); p.push(c.clone(), c.clone().addScaledVector(q.home, e)); } if (!p.length) return; guide = new T3.LineSegments(new T3.BufferGeometry().setFromPoints(p), new T3.LineDashedMaterial({ color: cur.dk ? 0xc7d0f5 : INK, transparent: true, opacity: .55, dashSize: .22, gapSize: .2 })); guide.computeLineDistances(); guide.layers.set(2); guide.raycast = () => {}; St.scene.add(guide); }
+function guides() { if (guide) { St.scene.remove(guide); guide.geometry.dispose(); } guide = null; if (e < .03 || (hi() && tab !== 's') || mode === 'cut') return; const p = []; for (const k in cur.parts) { const q = cur.parts[k]; if (q.home.lengthSq() < .5) continue; const c = q.c0 || (q.c0 = boxOf(q.h).getCenter(V3()).addScaledVector(q.home, -q.e)); p.push(c.clone(), c.clone().addScaledVector(q.home, q.e)); } if (!p.length) return; guide = new T3.LineSegments(new T3.BufferGeometry().setFromPoints(p), new T3.LineDashedMaterial({ color: cur.dk ? 0xc7d0f5 : INK, transparent: true, opacity: .55, dashSize: .22, gapSize: .2 })); guide.computeLineDistances(); guide.layers.set(2); guide.raycast = () => {}; St.scene.add(guide); }
 
 // 입자. FLOW[id][번호]() = [색, 점 목록, 수, 속도]
-let spin = false; const dot = new T3.SphereGeometry(1, 12, 10);
+let spin = false, fading = [], fadeIn = 0; const dot = new T3.SphereGeometry(1, 12, 10);
 function setFlow(n) {
-  if (flow) { St.scene.remove(flow.g); flow.r.forEach((r) => { r.m.material.dispose(); r.m.dispose(); }); flow = null; } if (plasma) { St.scene.remove(plasma); plasma = null; }
-  for (const k in cur.o.spin) cur.parts[k].h.rotation.y = 0; spin = n != null && n !== -1; if (!spin) return; const rad = cur.o.dot || .1, pl = cur.o.plasma;
-  if (n >= 0) { const g = new T3.Group(); flow = { g, t: 0, r: FLOW[cur.o.id][n]().map(([c, pts, k, v], j) => { const m = new T3.InstancedMesh(dot, new T3.MeshBasicMaterial({ color: c }), k); m.frustumCulled = false; m.raycast = () => {}; m.layers.set(2); g.add(m); return { s: new T3.CatmullRomCurve3(pts.map((p) => V3(...p)), false, 'catmullrom', .12).getSpacedPoints(160), m, n: k, v, o: (j * .618) % 1, rad }; }) }; St.scene.add(g); }
+  if (flow) { fading.push(flow); flow = null; } if (plasma) { St.scene.remove(plasma); plasma = null; } fadeIn = calm ? 1 : 0; spin = n != null && n !== -1; if (!spin) return; const rad = cur.o.dot || .1, pl = cur.o.plasma;
+  if (n >= 0) { const g = new T3.Group(); flow = { g, t: 0, k: fadeIn, r: FLOW[cur.o.id][n]().map(([c, pts, k, v], j) => { const m = new T3.InstancedMesh(dot, new T3.MeshBasicMaterial({ color: c }), k); m.frustumCulled = false; m.raycast = () => {}; m.layers.set(2); g.add(m); return { s: new T3.CatmullRomCurve3(pts.map((p) => V3(...p)), false, 'catmullrom', .12).getSpacedPoints(160), m, n: k, v, o: (j * .618) % 1, rad }; }) }; St.scene.add(g); }
   if (pl && (n === -2 || n === pl[3])) { const t = tex(256, 256, (c) => { const g = c.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.78, 'rgba(255,255,255,.85)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256); }); plasma = new T3.Group(); for (let i = 0; i < 14; i++) { const u = i / 13, m = new T3.Mesh(new T3.CircleGeometry(pl[2], 64).rotateX(-PI / 2), new T3.MeshBasicMaterial({ map: t, color: 0x8a5cf0, transparent: true, opacity: .13 * Math.sin(PI * (.12 + .76 * u)), depthWrite: false, side: T3.DoubleSide, clippingPlanes: [cut] })); m.position.y = pl[0] + u * (pl[1] - pl[0]); m.raycast = () => {}; m.layers.set(2); plasma.add(m); } St.scene.add(plasma); }
 }
 const M4 = new T3.Matrix4(), QI = new T3.Quaternion(), S1 = V3();
-function tick(dt) { flow.t += calm ? 0 : dt; for (const r of flow.r) { for (let i = 0; i < r.n; i++) { const u = (r.o + i / r.n + flow.t * r.v) % 1, x = u * 160, a = Math.floor(x), p = r.s[a].clone().lerp(r.s[Math.min(160, a + 1)], x - a); r.m.setMatrixAt(i, M4.compose(p, QI, S1.setScalar(r.rad * Math.min(1, u * 10, (1 - u) * 10)))); } r.m.instanceMatrix.needsUpdate = true; } }
+const killFlow = (f) => { St.scene.remove(f.g); f.r.forEach((r) => { r.m.material.dispose(); r.m.dispose(); }); };
+function tick(flow, dt) { flow.t += calm ? 0 : dt; for (const r of flow.r) { for (let i = 0; i < r.n; i++) { const u = (r.o + i / r.n + flow.t * r.v) % 1, x = u * 160, a = Math.floor(x), p = r.s[a].clone().lerp(r.s[Math.min(160, a + 1)], x - a); r.m.setMatrixAt(i, M4.compose(p, QI, S1.setScalar(r.rad * flow.k * Math.min(1, u * 10, (1 - u) * 10)))); } r.m.instanceMatrix.needsUpdate = true; } }
 
 // ───────── 이름표
 const tv = V3(), im = new T3.Matrix4();
@@ -297,7 +356,7 @@ function tags() {
 
 // ───────── 화면 전환
 let lockS = null;
-function drop() { if (!cur) return; setFlow(null); if (guide) { St.scene.remove(guide); guide = null; } St.scene.remove(cur.g); cur.g.traverse((m) => m.geometry?.dispose()); cur.mats.forEach((m) => m.dispose()); cur = null; G = null; }
+function drop() { if (!cur) return; setFlow(null); fading.forEach(killFlow); fading = []; if (guide) { St.scene.remove(guide); guide = null; } St.scene.remove(cur.g); cur.g.traverse((m) => m.geometry?.dispose()); cur.mats.forEach((m) => m.dispose()); cur = null; G = null; }
 function msg(t, retry) { if (mini) $('.bh-cue').innerHTML = `<p>${E(t)}</p>`; $('.bh-tabs').innerHTML = ''; $('.bh-mode').hidden = true; $('.bh-panel').innerHTML = `<p class="f">${E(t)}</p>${retry ? '<div class="nx"><button type="button" class="pri" data-a="retry">다시 불러오기</button></div>' : ''}`; }
 // 물건 열기. 잠긴 물건은 그림과 이용권 안내만 보여 준다
 let want = null;
@@ -307,22 +366,28 @@ function enter(id, p) {
   crumb();
   if (!OBJ[id]) { msg('모델을 불러오는 중'); api.load(s.id).then(() => { if (want && want[0] === id) { if (OBJ[id]) enter(id, p); else api.go(s.id); } }, () => { if (want && want[0] === id) msg('모델을 불러오지 못함. 인터넷 연결 확인 후 다시 시도', true); }); return; }
   const o = OBJ[id]; if (!boot()) { msg('이 브라우저에서는 3D 화면을 그릴 수 없음. 다른 브라우저에서 열기'); return; }
-  cur = build(o); St.scene.add(cur.g); tab = 's'; sel = null; step = bad = 0; zoom = 1; pan.set(0, 0, 0); [az, el] = [azT, elT] = o.view; C = null; e = eTo = 0; mode = 'fit'; size(); $('canvas').style.visibility = '';
+  cur = build(o); St.scene.add(cur.g); tab = 's'; sel = null; step = bad = 0; zoom = 1; pan.set(0, 0, 0); [az, el] = [azT, elT] = o.view; C = null; e = eTo = eV = 0; cutK = cutV = 0; umode = null; mode = 'fit'; size(); $('canvas').style.visibility = '';
   if (mini) return cue();
-  setMode(o.start || 'open', 1); if (p && cur.parts[p]) pick(p); else { panel(); hint('이름이나 부품을 누르면 설명'); }
+  setMode(homeView()); if (p && cur.parts[p]) pick(p); else { sync(); hint('이름이나 부품을 누르면 설명'); }
 }
 function crumb() { const l = []; if (cur || OBJ[want[0]]) for (let o = OBJ[want[0]]; o; o = OBJ[o.parent]) l.unshift(o); else l.push(stubOf(want[0])); $('.bh-crumb').innerHTML = l.map((o, i) => (i < l.length - 1 ? `<button type="button" data-o="${o.id}">${E(o.n)}</button><i>›</i>` : `<span>${E(o.n)}</span>`)).join(''); }
 const onBack = () => { if (cur && sel && tab === 's') { sel = null; api.mark(''); sync(); } else api.up(cur && cur.o.parent ? cur.o.parent : ''); };
 let ht; const hint = (s) => { const h = $('.bh-hint'); h.textContent = s; h.hidden = false; clearTimeout(ht); ht = setTimeout(() => { h.hidden = true; }, 3200); };
-function setMode(m, quiet) { mode = m; eTo = m === 'open' ? 1 : 0; if (calm) e = eTo; const v = cur.o.view; [azT, elT] = m === 'cut' ? [Math.min(v[0], .5), clamp(v[1], .3, .42)] : v; zoom = 1; pan.set(0, 0, 0); if (!quiet) { paint(); goal(); segs(); } else { paint(); goal(); } }
-function sync(top = true) { setFlow(tab === 'r' ? cur.o.run[step][4] : null); zoom = 1; pan.set(0, 0, 0); paint(); goal(); panel(); if (top) $('.bh-panel').scrollTop = 0; }
-function pick(id) { if (mini && mini.cue[0] !== 's') return; sel = id; seen.add(cur.o.id + '/' + id); saveSeen(); api.mark(id); if (mode === 'fit' && !cur.o.noFit) setMode('open', 1); sync(); }
+// 화면 전환 원칙: 조립·분해·단면은 사용자가 고른 대로 두고, 작동·고장에서는 흩뜨리지 않은 한 가지 보기로 고정한다
+const workView = () => cur.o.rv || (cur.o.noCut ? 'fit' : cur.o.start === 'cut' || cur.o.run.some((r) => r[3] === 'cut') ? 'cut' : 'fit');
+const homeView = () => umode || cur.o.start || 'open';
+function setMode(m) {
+  const changed = m !== mode; mode = m; eTo = m === 'open' ? 1 : 0; if (calm) { e = eTo; cutK = m === 'cut' ? 1 : 0; for (const k in cur.parts) cur.parts[k].e = e; }
+  if (changed) { const v = cur.o.view; [azT, elT] = m === 'cut' ? [Math.min(v[0], .5), clamp(v[1], .3, .42)] : v; zoom = 1; pan.set(0, 0, 0); }
+}
+function sync(top = true) { setFlow(tab === 'r' ? cur.o.run[step][4] : null); assign(); paint(); goal(); segs(); panel(); if (top) $('.bh-panel').scrollTop = 0; }
+function pick(id) { if (mini && mini.cue[0] !== 's') return; sel = id; seen.add(cur.o.id + '/' + id); saveSeen(); api.mark(id); sync(); }
 function segs() { const m = [['fit', '조립'], ['open', '분해'], ['cut', '단면']].filter(([k]) => k !== 'cut' || !cur.o.noCut); $('.bh-mode').hidden = tab !== 's'; $('.bh-mode').innerHTML = m.map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${k === mode}">${n}</button>`).join(''); }
-const modeClick = (ev) => { const m = ev.target.closest('button')?.dataset.m; if (!m) return; if (sel && m === 'fit') sel = null; setMode(m); panel(); };
+const modeClick = (ev) => { const m = ev.target.closest('button')?.dataset.m; if (!m) return; umode = m; if (sel && m === 'fit') { sel = null; api.mark(''); } setMode(m); sync(false); };
 const tabClick = (ev) => { const t = ev.target.closest('button')?.dataset.t; if (t) toTab(t); };
-function toTab(t) { tab = t; sel = null; api.mark(''); if (t === 'r') runStep(0); else if (t === 'b') badCase(0); else { setMode(t === 's' ? cur.o.start || 'open' : cur.o.noCut ? 'fit' : 'open', 1); sync(); } }
-function runStep(i) { step = i; const m = cur.o.run[i][3]; setMode(cur.o.noCut && m === 'cut' ? 'fit' : m, 1); sync(); }
-function badCase(i) { bad = i; setMode(cur.o.start === 'cut' ? 'cut' : 'open', 1); sync(); }
+function toTab(t) { tab = t; sel = null; api.mark(''); if (t === 'r') runStep(0); else if (t === 'b') badCase(0); else { if (t === 's') setMode(homeView()); sync(); } }
+function runStep(i) { tab = 'r'; step = i; setMode(workView()); sync(); }
+function badCase(i) { tab = 'b'; bad = i; setMode(workView()); sync(); }
 
 // ───────── 설명
 const list = (a) => `<ol class="how">${a.map(([t, x]) => `<li><b>${E(t)}</b><p>${E(x)}</p></li>`).join('')}</ol>`;
@@ -338,9 +403,9 @@ function panel() {
   const o = cur.o, T = [['s', '구조'], ['r', '작동'], ['b', '고장'], ['q', '면접']]; $('.bh-tabs').innerHTML = T.map(([k, n]) => `<button type="button" data-t="${k}" aria-pressed="${k === tab}">${n}</button>`).join(''); segs(); let h = '';
   if (tab === 's' && sel) {
     const p = cur.parts[sel].p, N = o.parts.length, sub = p.sub && OBJ[p.sub], nx = o.parts[p.i + 1];
-    h = `<div class="hd"><span class="no">${p.i + 1}/${N}</span><h2>${E(p.n)}</h2><p class="m">${E(p.m)}</p></div><p class="f">${E(p.f)}</p>${sub ? `<button type="button" class="in" data-go="${p.sub}"><span>${sub.parent === o.id ? '안쪽까지 분해' : `${E(sub.n)} 자세히`}</span><small>부품 ${sub.parts.length}개</small></button>` : ''}<h3>작동 원리</h3>${list(p.how)}${figHTML(o.id + '/' + sel)}<h3>핵심 수치</h3><dl class="spec">${p.spec.map(([a, b]) => `<div><dt>${E(a)}</dt><dd>${E(b)}</dd></div>`).join('')}</dl><h3>재료를 고른 이유</h3><p class="t">${E(p.why)}</p><h3>이상과 대응</h3>${p.bad.map(([a, b, c]) => `<div class="bad"><b>${E(a)}</b><dl><div><dt>원인</dt><dd>${E(b)}</dd></div><div><dt>대응</dt><dd>${E(c)}</dd></div></dl></div>`).join('')}<h3>면접 질문</h3>${qa(...p.q)}${qa(...p.q2, 'sub')}<h3>함께 볼 부품</h3><div class="rel">${p.rel.map(([i, x]) => `<button type="button" data-p="${i}"><b>${E(cur.parts[i].p.n)}</b><span>${E(x)}</span></button>`).join('')}</div><div class="nx">${p.i ? `<button type="button" data-p="${o.parts[p.i - 1].id}">이전</button>` : '<button type="button" data-a="list">목록</button>'}<button type="button" class="pri" ${nx ? `data-p="${nx.id}"` : 'data-tab="r"'}>다음: ${nx ? E(nx.n) : '작동 과정'}</button></div>`;
+    h = `<div class="hd"><span class="no">${p.i + 1}/${N}</span><h2>${E(p.n)}</h2><p class="m">${E(p.m)}</p></div><p class="f">${E(p.f)}</p>${sub ? `<button type="button" class="in" data-go="${p.sub}"><span>${sub.parent === o.id ? '안쪽까지 분해' : `${E(sub.n)} 자세히`}</span><small>부품 ${sub.parts.length}개</small></button>` : ''}<h3>작동 원리</h3>${list(p.how)}${figHTML(o.id + '/' + sel)}${p.deep ? `<h3>깊이 읽기</h3><p class="t">${E(p.deep)}</p>` : ''}<h3>핵심 수치</h3><dl class="spec">${p.spec.map(([a, b]) => `<div><dt>${E(a)}</dt><dd>${E(b)}</dd></div>`).join('')}</dl><h3>재료를 고른 이유</h3><p class="t">${E(p.why)}</p>${p.chk ? `<h3>점검 항목</h3><ul class="pm">${p.chk.map((x) => `<li>${E(x)}</li>`).join('')}</ul>` : ''}<h3>이상과 대응</h3>${p.bad.map(([a, b, c]) => `<div class="bad"><b>${E(a)}</b><dl><div><dt>원인</dt><dd>${E(b)}</dd></div><div><dt>대응</dt><dd>${E(c)}</dd></div></dl></div>`).join('')}<h3>면접 질문</h3>${qa(...p.q)}${qa(...p.q2, 'sub')}<h3>함께 볼 부품</h3><div class="rel">${p.rel.map(([i, x]) => `<button type="button" data-p="${i}"><b>${E(cur.parts[i].p.n)}</b><span>${E(x)}</span></button>`).join('')}</div><div class="nx">${p.i ? `<button type="button" data-p="${o.parts[p.i - 1].id}">이전</button>` : '<button type="button" data-a="list">목록</button>'}<button type="button" class="pri" ${nx ? `data-p="${nx.id}"` : 'data-tab="r"'}>다음: ${nx ? E(nx.n) : '작동 과정'}</button></div>`;
   } else if (tab === 's') h = `<h2>${E(o.n)}</h2><p class="f">${E(o.intro)}</p><h3>부품 ${o.parts.length}개</h3><div class="pl">${o.parts.map((p) => `<button type="button" data-p="${p.id}" class="${seen.has(o.id + '/' + p.id) ? 'ok' : ''}"><i>${p.i + 1}</i><span><b>${E(p.n)}</b><small>${E(p.f)}</small></span></button>`).join('')}</div>${links(o)}<p class="note">${E(o.note)}</p>`;
-  else if (tab === 'r') { const r = o.run[step]; h = `<div class="dots">${o.run.map((x, i) => `<button type="button" data-step="${i}" aria-pressed="${i === step}" aria-label="${i + 1}단계 ${E(x[0])}">${i + 1}</button>`).join('')}</div><h2>${E(r[0])}</h2><p class="f">${E(r[1])}</p><h3>이 단계의 부품</h3><div class="rel">${r[2].map((i) => `<button type="button" data-p="${i}"><b>${E(cur.parts[i].p.n)}</b><span>${E(cur.parts[i].p.f)}</span></button>`).join('')}</div><div class="nx">${step ? '<button type="button" data-step="' + (step - 1) + '">이전</button>' : ''}<button type="button" class="pri" ${step < o.run.length - 1 ? `data-step="${step + 1}"` : 'data-tab="b"'}>다음: ${step < o.run.length - 1 ? E(o.run[step + 1][0]) : '고장 사례'}</button></div>`; }
+  else if (tab === 'r') { const r = o.run[step]; h = `<div class="dots">${o.run.map((x, i) => `<button type="button" data-step="${i}" aria-pressed="${i === step}" aria-label="${i + 1}단계 ${E(x[0])}">${i + 1}</button>`).join('')}</div><h2>${E(r[0])}</h2><p class="f">${E(r[1])}</p>${o.deep && o.deep[step] ? `<p class="t">${E(o.deep[step])}</p>` : ''}<h3>이 단계의 부품</h3><div class="rel">${r[2].map((i) => `<button type="button" data-p="${i}"><b>${E(cur.parts[i].p.n)}</b><span>${E(cur.parts[i].p.f)}</span></button>`).join('')}</div><div class="nx">${step ? '<button type="button" data-step="' + (step - 1) + '">이전</button>' : ''}<button type="button" class="pri" ${step < o.run.length - 1 ? `data-step="${step + 1}"` : 'data-tab="b"'}>다음: ${step < o.run.length - 1 ? E(o.run[step + 1][0]) : '고장 사례'}</button></div>`; }
   else if (tab === 'b') { const b = o.bad[bad]; h = `${o.bad.length > 1 ? `<div class="cases">${o.bad.map((x, i) => `<button type="button" data-bad="${i}" aria-pressed="${i === bad}">${E(x[0])}</button>`).join('')}</div>` : ''}<h2>${E(b[0])}</h2><p class="m">의심 부품: ${E(cur.parts[b[1]].p.n)}</p><h3>생기는 이유</h3><p class="t">${E(b[2])}</p><h3>확인 순서</h3><ol class="chk">${b[3].map((x) => `<li>${E(x)}</li>`).join('')}</ol><h3>조치</h3><p class="t">${E(b[4])}</p><div class="nx"><button type="button" data-p="${b[1]}">부품 보기</button><button type="button" class="pri" ${bad < o.bad.length - 1 ? `data-bad="${bad + 1}"` : 'data-tab="q"'}>다음: ${bad < o.bad.length - 1 ? '다른 사례' : '면접 질문'}</button></div>`; }
   else h = `<h2>면접 질문 ${o.parts.length * 2}개</h2><p class="f">질문을 보고 먼저 답해 본 뒤 눌러서 확인</p>${o.parts.map((p) => `<h3>${E(p.n)}</h3>${qa(...p.q)}${qa(...p.q2, 'sub')}`).join('')}`;
   $('.bh-panel').innerHTML = h; dirty = true;
@@ -351,7 +416,7 @@ const panelClick = (ev) => { const b = ev.target.closest('button'); if (!b) retu
 // cue = ['s'] 분해해서 부품 누르기 · ['r', 단계] 작동 흐름 · ['b'] 글의 사례를 누르면 의심 부품 표시
 // ext = { th: 글 id, parts: 사례별 부품(없으면 물건의 sym), sel: 펼친 사례 번호, off: 창이 떠날 때 }
 let mini = null;
-function cue() { const [k, i] = mini.cue; sel = null; if (k === 'r') { tab = 'r'; runStep(i || 0); } else { tab = k === 'b' ? 'm' : 's'; bad = k === 'b' ? mini.ext.sel : 0; setMode('open', 1); sync(); } }
+function cue() { const [k, i] = mini.cue; sel = null; if (k === 'r') runStep(i || 0); else { tab = k === 'b' ? 'm' : 's'; bad = k === 'b' ? mini.ext.sel : 0; setMode(k === 'b' ? workView() : 'open'); sync(); } }
 function miniPanel() {
   const o = cur.o, k = mini.cue[0], box = $('.bh-cue'); let h = ''; $('.bh-mode').hidden = k !== 's';
   if (k === 's') { segs(); const p = sel && cur.parts[sel].p; h = p ? `<p><b>${E(p.n)}</b> ${E(p.f)}</p>` : '<p>부품이나 이름을 누르면 설명</p>'; }
@@ -372,9 +437,14 @@ let last = 0, slow = 0, on = false; const run = () => { if (!on) { on = true; re
 function frame(t) {
   if (mini && !room.isConnected) unmini();   // 글을 떠나면 창을 거둔다
   if (!room || room.hidden) { on = false; return; } requestAnimationFrame(frame); if (mini && !mini.seen) { last = t; return; } /* 화면 밖의 창은 그리지 않는다 */ const raw = t - last, dt = Math.min(.05, raw / 1000); last = t; if (!cur || !G || document.hidden) return; let mv = dirty; dirty = false; const k = calm ? 1 : 1 - Math.exp(-dt * 7);
-  if (Math.abs(eTo - e) > .002) { e += (eTo - e) * k; mv = true; place(cur, e); guides(); } else if (e !== eTo) { e = eTo; place(cur, e); guides(); mv = true; } else if (mv) guides();
-  if (Math.abs(G.d - C.d) > G.d * .001 || C.c.distanceTo(G.c) > .01) { C.d += (G.d - C.d) * k; C.c.lerp(G.c, k); mv = true; } if (Math.abs(azT - az) + Math.abs(elT - el) > .002) { az += (azT - az) * k; el += (elT - el) * k; mv = true; }
-  if (flow || plasma) { if (flow) tick(dt); if (!calm) for (const k in cur.o.spin) cur.parts[k].h.rotation.y += dt * cur.o.spin[k]; if (plasma) { const f = 1 + .05 * Math.sin(t / 130); plasma.children.forEach((m, i) => { m.material.opacity = .13 * Math.sin(PI * (.12 + .76 * i / 13)) * f; }); } if (!calm) mv = true; }
+  if (motion(dt)) { apply(); guides(); mv = true; } else if (mv) guides();
+  // 카메라도 천천히 출발해 천천히 멈춘다
+  if (Math.abs(G.d - C.d) > G.d * .001 || C.c.distanceTo(G.c) > .01) { if (calm) { C.d = G.d; C.c.copy(G.c); } else { [C.d, C.dv] = spring(C.d, C.dv, G.d, 6, dt); for (const a of ['x', 'y', 'z']) [C.c[a], C.cv[a]] = spring(C.c[a], C.cv[a], G.c[a], 6, dt); } mv = true; }
+  if (Math.abs(azT - az) + Math.abs(elT - el) > .002) { az += (azT - az) * k; el += (elT - el) * k; mv = true; }
+  // 입자와 플라즈마는 부품이 자리를 잡은 뒤에 켠다
+  const settled = Math.abs(eTo - e) < .06 && Math.abs((mode === 'cut' ? 1 : 0) - cutK) < .06 && tl > .15; if (settled && fadeIn < 1) fadeIn = Math.min(1, fadeIn + dt * 2.2);
+  for (let i = fading.length - 1; i >= 0; i--) { const f = fading[i]; f.k -= dt * 4; if (f.k <= 0) { killFlow(f); fading.splice(i, 1); } else tick(f, dt); mv = true; }
+  if (flow || plasma) { if (flow) { flow.k = fadeIn; tick(flow, dt); } if (plasma) { const f = (1 + .05 * Math.sin(t / 130)) * fadeIn; plasma.children.forEach((m, i) => { m.material.opacity = .13 * Math.sin(PI * (.12 + .76 * i / 13)) * f; }); } if (!calm) mv = true; }
   if (pop > 0) { pop = Math.max(0, pop - dt * 2.6); St.wide = 1 + 1.5 * pop * pop; mv = true; }
   if (plasma) plasma.visible = true;
   if (mv) { still = 0; if (full && dprK < 1) { full = false; size(); dirty = false; } if (!lite && raw > 48 && raw < 400) { if (++slow > 14 && dprK > .55) { dprK *= .75; slow = 0; full = false; size(); } } else slow = Math.max(0, slow - 1); const c = C.c.clone().add(pan); St.cam.position.copy(dirOf(az, el)).multiplyScalar(C.d * zoom).add(c); St.cam.lookAt(c); St.cam.updateMatrixWorld(); St.draw(true); St.show(); tags(); }
@@ -382,7 +452,7 @@ function frame(t) {
   else if (St.n < MAXN) { const n = raw < 24 ? 2 : 1; for (let i = 0; i < n; i++) St.draw(false); St.show(); }
 }
 // ───────── 사이트와 연결
-const theme = () => { if (!cur || cur.dk === isDark()) return; if (mini) return enter(cur.o.id); const s = sel, t = tab, i = step, b = bad, m = mode; enter(cur.o.id); if (!cur) return; if (t === 's') { setMode(m, 1); sel = s; sync(); } else if (t === 'r') { tab = t; runStep(i); } else if (t === 'b') { tab = t; badCase(b); } else toTab(t); };
+const theme = () => { if (!cur || cur.dk === isDark()) return; if (mini) return enter(cur.o.id); const s = sel, t = tab, i = step, b = bad, m = mode; enter(cur.o.id); if (!cur) return; if (t === 's') { umode = m; setMode(m); sel = s; sync(); } else if (t === 'r') runStep(i); else if (t === 'b') badCase(b); else toTab(t); };
 function build1() { // 보는 화면은 처음 열 때 한 번만 만든다
   room = document.createElement('div'); room.className = 'bh bh-room'; room.hidden = true; room.tabIndex = -1; room.setAttribute('role', 'dialog'); room.setAttribute('aria-label', '분해 도감'); room.dataset.noi18n = ''; room.dataset.noicon = '';
   room.innerHTML = '<div class="bh-bar"><button type="button" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><nav class="bh-crumb" aria-label="분해 단계"></nav></div><div class="bh-stage"><canvas tabindex="0" aria-label="3D 분해도. 화살표 키로 회전, 더하기와 빼기 키로 확대와 축소"></canvas><img class="bh-lock-img" alt="" hidden><svg class="bh-lines" aria-hidden="true"></svg><div class="bh-tags"></div><div class="bh-hint" hidden></div><div class="bh-mode" hidden></div></div><div class="bh-tabs"></div><section class="bh-panel" aria-live="polite"></section><div class="bh-cue"></div>';
@@ -399,7 +469,7 @@ function build1() { // 보는 화면은 처음 열 때 한 번만 만든다
   new ResizeObserver(() => { if (cur) { size(); goal(); } }).observe($('.bh-stage')); new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 }
 window.PARTS = {
-  list: STUB, add,
+  list: STUB, add, more,
   mount(el, a) { api = a; if (home !== el) { home = el; el.classList.add('bh'); el.onclick = homeClick; } shelf(); },
   mini(holder, id, c, a, ext) { api = a; if (!room) build1(); if (mini && mini.holder === holder) return false; if (mini) leave();
     const y = holder.getBoundingClientRect().top, m = mini = { holder, cue: c, seen: true, ext: ext || {} }; room.style.top = ''; room.classList.add('bh-mini'); room.setAttribute('role', 'group'); room.hidden = false; document.body.classList.remove('bh-on'); holder.classList.add('on'); holder.insertBefore(room, holder.querySelector('.bh-art-full')); const d = holder.getBoundingClientRect().top - y; if (d) window.scrollBy(0, d);   // 위의 창이 접혀도 누른 자리는 그대로
