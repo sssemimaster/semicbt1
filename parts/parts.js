@@ -257,7 +257,8 @@ function fit(boxes, a, t, asp, pad) {
   boxes.forEach((q) => { for (let i = 0; i < 8; i++) { const p = V3(i & 1 ? q.max.x : q.min.x, i & 2 ? q.max.y : q.min.y, i & 4 ? q.max.z : q.min.z).sub(c), x = p.dot(r), y = p.dot(u); m = [Math.min(m[0], x), Math.max(m[1], x), Math.min(m[2], y), Math.max(m[3], y), Math.max(m[4], p.dot(f))]; } });
   return { d: m[4] + Math.max((m[1] - m[0]) / 2 * pad / (k * asp), (m[3] - m[2]) / 2 * pad / k), c: c.addScaledVector(r, (m[0] + m[1]) / 2).addScaledVector(u, (m[2] + m[3]) / 2) };
 }
-const hi = () => (tab === 's' ? (sel ? [sel] : null) : tab === 'r' ? cur.o.run[step][2] : tab === 'b' ? [cur.o.bad[bad][1]] : null);
+const cases = (o) => o.cases || o.bad.map((b) => [b[0], [b[1]], b[2]]);   // 글 속 창의 고장 보기: [이름, [부품], 이유]
+const hi = () => (tab === 's' ? (sel ? [sel] : null) : tab === 'r' ? cur.o.run[step][2] : tab === 'b' ? [cur.o.bad[bad][1]] : tab === 'm' ? cases(cur.o)[bad][1] : null);
 function goal() { // 화면 상태에 맞는 카메라 자리
   const o = cur.o, k = eTo, asp = St.cam.aspect, narrow = cv.clientWidth < 620; place(cur, k); const all = Object.values(cur.parts).map((q) => boxOf(q.h)); if (mode === 'cut') all.forEach((b) => { if (b.min.z < o.cz) b.max.z = Math.min(b.max.z, o.cz); });
   const names = tab === 's' && (k > .5 || mode === 'cut'), A = fit(all, azT, elT, asp, names ? (narrow ? (mode === 'cut' ? 1.62 : 1.42) : 1.24) : 1.16), q = A;
@@ -266,7 +267,7 @@ function goal() { // 화면 상태에 맞는 카메라 자리
 function paint() { // 고른 부품만 실제 재질, 나머지는 선화
   const H = hi(), cu = mode === 'cut'; St.gl.localClippingEnabled = cu; cut.constant = cur.o.cz + .001; cur.mats.forEach((m) => { m.clippingPlanes = cu ? [cut] : null; });
   for (const k in cur.parts) { const q = cur.parts[k], on = !H || H.includes(k); q.ms.forEach(([m, mt]) => { m.material = on ? mt : mt.transparent ? cur.gB : cur.gA; if (H && on) m.layers.enable(3); else m.layers.disable(3); m.castShadow = !m.userData.decal && (on || !mt.transparent); if (m.userData.decal) m.visible = on; }); q.cs.forEach((c) => { c.visible = cu; c.material.color.copy(on ? c.userData.col : cur.capBg); }); }
-  St.mark(!!H, tab === 'b' ? 0xe11d48 : cur.dk ? 0xa5b4fc : 0x4f46e5); pop = H && !calm ? 1 : 0; if (plasma) plasma.visible = false; dirty = true;
+  St.mark(!!H, tab === 'b' || tab === 'm' ? 0xe11d48 : cur.dk ? 0xa5b4fc : 0x4f46e5); pop = H && !calm ? 1 : 0; if (plasma) plasma.visible = false; dirty = true;
 }
 function guides() { if (guide) { St.scene.remove(guide); guide.geometry.dispose(); } guide = null; if (e < .03 || (hi() && tab !== 's') || mode === 'cut') return; const p = []; for (const k in cur.parts) { const q = cur.parts[k]; if (q.home.lengthSq() < .5) continue; const c = q.c0 || (q.c0 = boxOf(q.h).getCenter(V3()).sub(q.h.position)); p.push(c.clone(), c.clone().addScaledVector(q.home, e)); } if (!p.length) return; guide = new T3.LineSegments(new T3.BufferGeometry().setFromPoints(p), new T3.LineDashedMaterial({ color: cur.dk ? 0xc7d0f5 : INK, transparent: true, opacity: .55, dashSize: .22, gapSize: .2 })); guide.computeLineDistances(); guide.layers.set(2); guide.raycast = () => {}; St.scene.add(guide); }
 
@@ -297,7 +298,7 @@ function tags() {
 // ───────── 화면 전환
 let lockS = null;
 function drop() { if (!cur) return; setFlow(null); if (guide) { St.scene.remove(guide); guide = null; } St.scene.remove(cur.g); cur.g.traverse((m) => m.geometry?.dispose()); cur.mats.forEach((m) => m.dispose()); cur = null; G = null; }
-function msg(t, retry) { $('.bh-tabs').innerHTML = ''; $('.bh-mode').hidden = true; $('.bh-panel').innerHTML = `<p class="f">${E(t)}</p>${retry ? '<div class="nx"><button type="button" class="pri" data-a="retry">다시 불러오기</button></div>' : ''}`; }
+function msg(t, retry) { if (mini) $('.bh-cue').innerHTML = `<p>${E(t)}</p>`; $('.bh-tabs').innerHTML = ''; $('.bh-mode').hidden = true; $('.bh-panel').innerHTML = `<p class="f">${E(t)}</p>${retry ? '<div class="nx"><button type="button" class="pri" data-a="retry">다시 불러오기</button></div>' : ''}`; }
 // 물건 열기. 잠긴 물건은 그림과 이용권 안내만 보여 준다
 let want = null;
 function enter(id, p) {
@@ -307,6 +308,7 @@ function enter(id, p) {
   if (!OBJ[id]) { msg('모델을 불러오는 중'); api.load(s.id).then(() => { if (want && want[0] === id) { if (OBJ[id]) enter(id, p); else api.go(s.id); } }, () => { if (want && want[0] === id) msg('모델을 불러오지 못함. 인터넷 연결 확인 후 다시 시도', true); }); return; }
   const o = OBJ[id]; if (!boot()) { msg('이 브라우저에서는 3D 화면을 그릴 수 없음. 다른 브라우저에서 열기'); return; }
   cur = build(o); St.scene.add(cur.g); tab = 's'; sel = null; step = bad = 0; zoom = 1; pan.set(0, 0, 0); [az, el] = [azT, elT] = o.view; C = null; e = eTo = 0; mode = 'fit'; size(); $('canvas').style.visibility = '';
+  if (mini) return cue();
   setMode(o.start || 'open', 1); if (p && cur.parts[p]) pick(p); else { panel(); hint('이름이나 부품을 누르면 설명'); }
 }
 function crumb() { const l = []; if (cur || OBJ[want[0]]) for (let o = OBJ[want[0]]; o; o = OBJ[o.parent]) l.unshift(o); else l.push(stubOf(want[0])); $('.bh-crumb').innerHTML = l.map((o, i) => (i < l.length - 1 ? `<button type="button" data-o="${o.id}">${E(o.n)}</button><i>›</i>` : `<span>${E(o.n)}</span>`)).join(''); }
@@ -314,7 +316,7 @@ const onBack = () => { if (cur && sel && tab === 's') { sel = null; api.mark('')
 let ht; const hint = (s) => { const h = $('.bh-hint'); h.textContent = s; h.hidden = false; clearTimeout(ht); ht = setTimeout(() => { h.hidden = true; }, 3200); };
 function setMode(m, quiet) { mode = m; eTo = m === 'open' ? 1 : 0; if (calm) e = eTo; const v = cur.o.view; [azT, elT] = m === 'cut' ? [Math.min(v[0], .5), clamp(v[1], .3, .42)] : v; zoom = 1; pan.set(0, 0, 0); if (!quiet) { paint(); goal(); segs(); } else { paint(); goal(); } }
 function sync(top = true) { setFlow(tab === 'r' ? cur.o.run[step][4] : null); zoom = 1; pan.set(0, 0, 0); paint(); goal(); panel(); if (top) $('.bh-panel').scrollTop = 0; }
-function pick(id) { sel = id; seen.add(cur.o.id + '/' + id); saveSeen(); api.mark(id); if (mode === 'fit' && !cur.o.noFit) setMode('open', 1); sync(); }
+function pick(id) { if (mini && mini.cue[0] !== 's') return; sel = id; seen.add(cur.o.id + '/' + id); saveSeen(); api.mark(id); if (mode === 'fit' && !cur.o.noFit) setMode('open', 1); sync(); }
 function segs() { const m = [['fit', '조립'], ['open', '분해'], ['cut', '단면']].filter(([k]) => k !== 'cut' || !cur.o.noCut); $('.bh-mode').hidden = tab !== 's'; $('.bh-mode').innerHTML = m.map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${k === mode}">${n}</button>`).join(''); }
 const modeClick = (ev) => { const m = ev.target.closest('button')?.dataset.m; if (!m) return; if (sel && m === 'fit') sel = null; setMode(m); panel(); };
 const tabClick = (ev) => { const t = ev.target.closest('button')?.dataset.t; if (t) toTab(t); };
@@ -332,6 +334,7 @@ let figV = 0;
 function figHTML(k) { const f = F[k]; if (!f) return ''; figV = f.range ? f.range[2] : f.at || 0; const r = f.d(figV); return `<section class="fig" data-k="${k}"><h3>${E(f.t)}</h3><svg viewBox="0 0 340 192" role="img" aria-label="${E(f.t)} 개념도">${r[0]}</svg><p class="cap">${E(r[1])}</p>${f.range ? `<label class="rg"><span>${f.range[0]}</span><input class="figr" type="range" min="0" max="100" value="${figV}" aria-label="${E(f.t)}"><span>${f.range[1]}</span></label>` : `<div class="seg">${f.seg.map((s, i) => `<button type="button" data-f="${i}" aria-pressed="${i === figV}">${E(s)}</button>`).join('')}</div>`}</section>`; }
 function figSet(v) { const s = $('.fig'), f = F[s.dataset.k], r = f.d(v); s.querySelector('svg').innerHTML = r[0]; s.querySelector('.cap').textContent = r[1]; s.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.f === v)); }
 function panel() {
+  if (mini) return miniPanel();
   const o = cur.o, T = [['s', '구조'], ['r', '작동'], ['b', '고장'], ['q', '면접']]; $('.bh-tabs').innerHTML = T.map(([k, n]) => `<button type="button" data-t="${k}" aria-pressed="${k === tab}">${n}</button>`).join(''); segs(); let h = '';
   if (tab === 's' && sel) {
     const p = cur.parts[sel].p, N = o.parts.length, sub = p.sub && OBJ[p.sub], nx = o.parts[p.i + 1];
@@ -344,6 +347,21 @@ function panel() {
 }
 const panelClick = (ev) => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset; if (d.go) return api.go(d.go); if (d.th) return api.theory(d.th); if (d.lab) return api.lab(d.lab); if (d.p) { tab = 's'; return pick(d.p); } if (d.tab) return toTab(d.tab); if (d.step) return runStep(+d.step); if (d.bad) return badCase(+d.bad); if (d.f) return figSet(+d.f); if (d.a === 'list') { sel = null; api.mark(''); sync(); } if (d.a === 'free') api.go(FREE); if (d.a === 'buy') api.buy(); if (d.a === 'login') api.login(); if (d.a === 'retry') enter(...want); };
 
+// ───────── 글 속 작은 창: 같은 보기 화면을 글 안에 넣어 쓴다. 창은 한 번에 하나만 켜진다.
+// cue = ['s'] 분해해서 부품 누르기 · ['r', 단계] 작동 흐름 · ['b'] 증상별 의심 부품
+let mini = null;
+function cue() { const [k, i] = mini.cue; sel = null; if (k === 'r') { tab = 'r'; runStep(i || 0); } else { tab = k === 'b' ? 'm' : 's'; bad = 0; setMode('open', 1); sync(); } }
+function miniPanel() {
+  const o = cur.o, k = mini.cue[0], box = $('.bh-cue'); let chips = [], on = 0, cap;
+  if (k === 's') { $('.bh-mode').hidden = false; segs(); const p = sel && cur.parts[sel].p; cap = p ? `<b>${E(p.n)}</b> ${E(p.f)}` : '부품이나 이름을 누르면 설명'; }
+  else { $('.bh-mode').hidden = true; if (k === 'r') { chips = o.run.map((r) => r[0]); on = step; cap = E(o.run[step][1]); } else { const C = cases(o), c = C[bad]; chips = C.map((x) => x[0]); on = bad; cap = `<b>의심 부품</b> ${c[1].map((i) => E(cur.parts[i].p.n)).join(' · ')}<br>${E(c[2])}`; } }
+  const x = box.querySelector('.bh-chips')?.scrollLeft || 0;
+  box.innerHTML = (chips.length ? `<div class="bh-chips">${chips.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === on}">${E(t)}</button>`).join('')}</div>` : '') + `<p>${cap}</p>`;
+  if (chips.length) box.querySelector('.bh-chips').scrollLeft = x; dirty = true;
+}
+const cueClick = (ev) => { const b = ev.target.closest('button'); if (!b || !cur || !mini) return; const i = +b.dataset.i; if (mini.cue[0] === 'r') runStep(i); else { bad = i; sync(); } };
+function unmini() { if (!mini) return; mini.holder.classList.remove('on'); mini = null; drop(); want = null; lockS = null; room.classList.remove('bh-mini'); room.setAttribute('role', 'dialog'); room.hidden = true; document.body.appendChild(room); }
+
 // ───────── 손짓
 const ray = new T3.Raycaster(), PV = new T3.Vector2(), ptr = new Map(); let g0 = null;
 const hit = (ev) => { const r = cv.getBoundingClientRect(); PV.set((ev.clientX - r.left) / r.width * 2 - 1, 1 - (ev.clientY - r.top) / r.height * 2); ray.setFromCamera(PV, St.cam); return ray.intersectObject(cur.g, true).find((x) => mode !== 'cut' || x.point.z < cur.o.cz + .02)?.object.userData.pid; };
@@ -351,7 +369,8 @@ const up = (ev) => { if (!ptr.delete(ev.pointerId) || !cur || ptr.size) return; 
 function size() { const s = $('.bh-stage'), w = s.clientWidth, h = s.clientHeight; if (!w || !h || !St) return; St.size(w, h, Math.min(devicePixelRatio || 1, 2) * (full ? 1 : dprK)); dirty = true; }
 let last = 0, slow = 0, on = false; const run = () => { if (!on) { on = true; requestAnimationFrame(frame); } }; const MAXN = lite ? 10 : 72;
 function frame(t) {
-  if (!room || room.hidden) { on = false; return; } requestAnimationFrame(frame); const raw = t - last, dt = Math.min(.05, raw / 1000); last = t; if (!cur || !G || document.hidden) return; let mv = dirty; dirty = false; const k = calm ? 1 : 1 - Math.exp(-dt * 7);
+  if (mini && !room.isConnected) unmini();   // 글을 떠나면 창을 거둔다
+  if (!room || room.hidden) { on = false; return; } requestAnimationFrame(frame); if (mini && !mini.seen) { last = t; return; } /* 화면 밖의 창은 그리지 않는다 */ const raw = t - last, dt = Math.min(.05, raw / 1000); last = t; if (!cur || !G || document.hidden) return; let mv = dirty; dirty = false; const k = calm ? 1 : 1 - Math.exp(-dt * 7);
   if (Math.abs(eTo - e) > .002) { e += (eTo - e) * k; mv = true; place(cur, e); guides(); } else if (e !== eTo) { e = eTo; place(cur, e); guides(); mv = true; } else if (mv) guides();
   if (Math.abs(G.d - C.d) > G.d * .001 || C.c.distanceTo(G.c) > .01) { C.d += (G.d - C.d) * k; C.c.lerp(G.c, k); mv = true; } if (Math.abs(azT - az) + Math.abs(elT - el) > .002) { az += (azT - az) * k; el += (elT - el) * k; mv = true; }
   if (flow || plasma) { if (flow) tick(dt); if (!calm) for (const k in cur.o.spin) cur.parts[k].h.rotation.y += dt * cur.o.spin[k]; if (plasma) { const f = 1 + .05 * Math.sin(t / 130); plasma.children.forEach((m, i) => { m.material.opacity = .13 * Math.sin(PI * (.12 + .76 * i / 13)) * f; }); } if (!calm) mv = true; }
@@ -362,27 +381,32 @@ function frame(t) {
   else if (St.n < MAXN) { const n = raw < 24 ? 2 : 1; for (let i = 0; i < n; i++) St.draw(false); St.show(); }
 }
 // ───────── 사이트와 연결
-const theme = () => { if (!cur || cur.dk === isDark()) return; const s = sel, t = tab, i = step, b = bad, m = mode; enter(cur.o.id); if (!cur) return; if (t === 's') { setMode(m, 1); sel = s; sync(); } else if (t === 'r') { tab = t; runStep(i); } else if (t === 'b') { tab = t; badCase(b); } else toTab(t); };
+const theme = () => { if (!cur || cur.dk === isDark()) return; if (mini) return enter(cur.o.id); const s = sel, t = tab, i = step, b = bad, m = mode; enter(cur.o.id); if (!cur) return; if (t === 's') { setMode(m, 1); sel = s; sync(); } else if (t === 'r') { tab = t; runStep(i); } else if (t === 'b') { tab = t; badCase(b); } else toTab(t); };
 function build1() { // 보는 화면은 처음 열 때 한 번만 만든다
   room = document.createElement('div'); room.className = 'bh bh-room'; room.hidden = true; room.tabIndex = -1; room.setAttribute('role', 'dialog'); room.setAttribute('aria-label', '분해 도감'); room.dataset.noi18n = ''; room.dataset.noicon = '';
-  room.innerHTML = '<div class="bh-bar"><button type="button" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><nav class="bh-crumb" aria-label="분해 단계"></nav></div><div class="bh-stage"><canvas tabindex="0" aria-label="3D 분해도. 화살표 키로 회전, 더하기와 빼기 키로 확대와 축소"></canvas><img class="bh-lock-img" alt="" hidden><svg class="bh-lines" aria-hidden="true"></svg><div class="bh-tags"></div><div class="bh-hint" hidden></div><div class="bh-mode" hidden></div></div><div class="bh-tabs"></div><section class="bh-panel" aria-live="polite"></section>';
+  room.innerHTML = '<div class="bh-bar"><button type="button" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><nav class="bh-crumb" aria-label="분해 단계"></nav></div><div class="bh-stage"><canvas tabindex="0" aria-label="3D 분해도. 화살표 키로 회전, 더하기와 빼기 키로 확대와 축소"></canvas><img class="bh-lock-img" alt="" hidden><svg class="bh-lines" aria-hidden="true"></svg><div class="bh-tags"></div><div class="bh-hint" hidden></div><div class="bh-mode" hidden></div></div><div class="bh-tabs"></div><section class="bh-panel" aria-live="polite"></section><div class="bh-cue"></div>';
   document.body.appendChild(room); cv = $('canvas');
   room.querySelector('.bh-bar > button').onclick = onBack; $('.bh-crumb').onclick = (ev) => { const b = ev.target.closest('button'); if (b) api.go(b.dataset.o); };
-  $('.bh-tags').onclick = (ev) => { const b = ev.target.closest('button'); if (b) { tab = 's'; pick(b.dataset.p); } }; $('.bh-mode').onclick = modeClick; $('.bh-tabs').onclick = tabClick; $('.bh-panel').onclick = panelClick; $('.bh-panel').oninput = (ev) => { if (ev.target.className === 'figr') figSet(+ev.target.value); };
-  room.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); onBack(); } });
+  $('.bh-tags').onclick = (ev) => { const b = ev.target.closest('button'); if (b) { tab = 's'; pick(b.dataset.p); } }; $('.bh-mode').onclick = modeClick; $('.bh-tabs').onclick = tabClick; $('.bh-panel').onclick = panelClick; $('.bh-cue').onclick = cueClick; $('.bh-panel').oninput = (ev) => { if (ev.target.className === 'figr') figSet(+ev.target.value); };
+  room.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !mini) { ev.stopPropagation(); onBack(); } });
   cv.addEventListener('pointerdown', (ev) => { if (!cur) return; cv.setPointerCapture(ev.pointerId); ptr.set(ev.pointerId, [ev.clientX, ev.clientY]); g0 = ptr.size === 1 ? { m: 0 } : { m: 99 }; });
   cv.addEventListener('pointermove', (ev) => { const o = ptr.get(ev.pointerId); if (!o || !cur) return; const dx = ev.clientX - o[0], dy = ev.clientY - o[1]; g0.m += Math.abs(dx) + Math.abs(dy);
     if (ptr.size === 2) { const q = [...ptr].find(([k]) => k !== ev.pointerId)[1], a = Math.hypot(o[0] - q[0], o[1] - q[1]), b = Math.hypot(ev.clientX - q[0], ev.clientY - q[1]); if (a > 10) zoom = clamp(zoom * a / b, .25, 1.6); const k = 2 * Math.tan(St.cam.fov * PI / 360) / cv.clientHeight * C.d * zoom / 2; pan.addScaledVector(V3().setFromMatrixColumn(St.cam.matrixWorld, 0), -dx * k).addScaledVector(V3().setFromMatrixColumn(St.cam.matrixWorld, 1), dy * k); } else if (g0.m > 6) { az -= dx * .009; el = clamp(el + dy * .008, -1.2, 1.4); azT = az; elT = el; } ptr.set(ev.pointerId, [ev.clientX, ev.clientY]); dirty = true; });
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  cv.addEventListener('wheel', (ev) => { ev.preventDefault(); zoom = clamp(zoom * Math.exp(ev.deltaY * .0012), .25, 1.6); dirty = true; }, { passive: false });
+  cv.addEventListener('wheel', (ev) => { if (mini && !ev.ctrlKey) return; ev.preventDefault(); zoom = clamp(zoom * Math.exp(ev.deltaY * .0012), .25, 1.6); dirty = true; }, { passive: false });
   cv.addEventListener('keydown', (ev) => { const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[ev.key]; if (k) { azT = az += k[0]; elT = el = clamp(el + k[1], -1.2, 1.4); } else if ('+='.includes(ev.key)) zoom = clamp(zoom * .9, .25, 1.6); else if (ev.key === '-') zoom = clamp(zoom * 1.1, .25, 1.6); else return; ev.preventDefault(); dirty = true; });
   new ResizeObserver(() => { if (cur) { size(); goal(); } }).observe($('.bh-stage')); new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 }
 window.PARTS = {
   list: STUB, add,
   mount(el, a) { api = a; if (home !== el) { home = el; el.classList.add('bh'); el.onclick = homeClick; } shelf(); },
-  show(id, p) { if (!room) build1(); room.hidden = false; document.body.classList.add('bh-on'); if (cur && cur.o.id === id && !lockS && isOpen(stubOf(id))) { if (p && p !== sel && cur.parts[p]) { tab = 's'; pick(p); } } else enter(id, p); run(); if (!room.contains(document.activeElement)) room.focus({ preventScroll: true }); },
-  hide() { if (room && !room.hidden) { drop(); want = null; lockS = null; room.hidden = true; } document.body.classList.remove('bh-on'); },
+  mini(holder, id, c, a) { api = a; if (!room) build1(); if (mini && mini.holder === holder) return; if (mini) mini.holder.classList.remove('on');
+    const y = holder.getBoundingClientRect().top, m = mini = { holder, cue: c, seen: true }; room.classList.add('bh-mini'); room.setAttribute('role', 'group'); room.hidden = false; document.body.classList.remove('bh-on'); holder.classList.add('on'); holder.insertBefore(room, holder.querySelector('.bh-art-full')); const d = holder.getBoundingClientRect().top - y; if (d) window.scrollBy(0, d);   // 위의 창이 접혀도 누른 자리는 그대로
+    new IntersectionObserver((es, ob) => { if (mini !== m) return ob.disconnect(); m.seen = es[es.length - 1].isIntersecting; if (m.seen) dirty = true; }).observe(holder);
+    if (cur && cur.o.id === id && !lockS) { size(); cue(); } else enter(id); run(); },
+  unmini,
+  show(id, p) { unmini(); if (!room) build1(); room.hidden = false; document.body.classList.add('bh-on'); if (cur && cur.o.id === id && !lockS && isOpen(stubOf(id))) { if (p && p !== sel && cur.parts[p]) { tab = 's'; pick(p); } } else enter(id, p); run(); if (!room.contains(document.activeElement)) room.focus({ preventScroll: true }); },
+  hide() { unmini(); if (room && !room.hidden) { drop(); want = null; lockS = null; room.hidden = true; } document.body.classList.remove('bh-on'); },
   refresh() { shelf(); if (!room || room.hidden || !want) return; const ok = isOpen(stubOf(want[0])); if (lockS ? ok : !ok) enter(...want); else if (lockS) lockCard(); },
 };
 })();

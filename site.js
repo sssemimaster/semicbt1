@@ -1603,7 +1603,7 @@
           ${t0.premium ? `<div id="gqBox" data-id="${escH(t0.id)}"></div>` : ''}
           ${fldK && !locked ? `<div class="adv-cta"><div><b>다음 글로 이어 가기</b><p>${t.subject} 로드맵에서 다음 글을 골라 이어서 읽어 보세요.</p></div><button type="button" onclick="navTo('view-learning',{level:'subject',category:'${ADV_CAT}',subject:'${t.subject}'})">${t.subject} 로드맵 보기 →</button></div>` : ''}
           ${labK && !locked ? `<div class="adv-cta"><div><b>직접 다뤄 보고 싶다면</b><p>${escH(LABS[labK].title)}에서 이 글의 내용을 직접 조작해 볼 수 있어요.</p></div><button type="button" onclick="labOpen('${labK}')">${escH(LABS[labK].title)} 열기 →</button></div>` : ''}`;
-        card.dataset.fxo = fxOn() ? '1' : ''; container.appendChild(card); fxPrepare(); appendTheoryExp(t, card); liveLoad(card); hydrateDiagrams(card, true); advIndex(card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (t0.premium) gqFill(t0.id, locked);
+        card.dataset.fxo = fxOn() ? '1' : ''; container.appendChild(card); fxPrepare(); appendTheoryExp(t, card); liveLoad(card); hydrateDiagrams(card, true); advIndex(card); if (!locked) appendTheoryArt(t, card); if (!locked) linkTheoryTerms(t, card); applyMathRendering(); if (t0.premium) gqFill(t0.id, locked);
       if (locked) container.appendChild(premiumLock(t0.id, 'theory')); return;
       }
       
@@ -4093,14 +4093,15 @@
         .catch(fail);
     }
     // ===== 분해 도감: 화면과 무료 항목은 parts/ 에, 유료 모델·글은 서버(권한 확인 후)에 있다 =====
-    const PARTS_V = 8655139544;
+    const PARTS_V = 3801843379;
     const PARTS_PAID = [['icp', 'ICP 식각 챔버'], ['pecvd', 'PECVD 챔버'], ['ald', 'ALD 챔버'], ['pvd', '스퍼터링(PVD) 챔버'], ['ecp', 'ECP 구리 도금 장비'], ['ion', '이온 주입기'], ['euv', 'EUV 노광기'], ['track', '포토 트랙'], ['furn', '수직 확산로'], ['rtp', 'RTP 급속 열처리'], ['cmp', 'CMP 장비'], ['clean', '매엽 세정기'], ['sem', 'CD-SEM'], ['insp', '광학 결함 검사기'], ['grow', '잉곳 성장로'], ['scrub', '스크러버'], ['dice', '다이싱 장비'], ['tcb', 'TC 본더'], ['turbo', '터보펌프'], ['mfc', 'MFC'], ['probe', '프로브 카드'], ['mask', '포토마스크·펠리클'], ['dry', '드라이 펌프'], ['match', 'RF 매칭 박스'], ['mosfet', '평면 MOSFET'], ['finfet', 'FinFET'], ['gaa', 'GAA 나노시트 트랜지스터'], ['inv', 'CMOS 인버터'], ['beol', '구리 배선층'], ['dram', 'DRAM 셀'], ['nand', '3D NAND'], ['cis', '이미지 센서'], ['sic', 'SiC 전력 MOSFET'], ['wb', '와이어 본딩 패키지'], ['pkg', 'HBM 2.5D 패키지'], ['foup', 'FOUP'], ['oht', 'OHT·로드 포트']];
     let partsLoading = null; const partsLoads = {};
+    function partsCss() { return new Promise((ok, no) => { if (document.getElementById('partsCss')) return ok(); const l = document.createElement('link'); l.id = 'partsCss'; l.rel = 'stylesheet'; l.href = APP_BASE + 'parts/parts.css?v=' + PARTS_V; l.onload = ok; l.onerror = () => { l.remove(); no(new Error('parts.css')); }; document.head.appendChild(l); }); }
     function partsLoad() {
       if (window.PARTS && window.PARTS.ready) return Promise.resolve();
       if (partsLoading) return partsLoading;
       const js = (src) => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + src; sc.async = false; sc.onload = ok; sc.onerror = () => { sc.remove(); no(new Error(src)); }; document.head.appendChild(sc); });
-      const css = new Promise((ok, no) => { if (document.getElementById('partsCss')) return ok(); const l = document.createElement('link'); l.id = 'partsCss'; l.rel = 'stylesheet'; l.href = APP_BASE + 'parts/parts.css?v=' + PARTS_V; l.onload = ok; l.onerror = () => { l.remove(); no(new Error('parts.css')); }; document.head.appendChild(l); });
+      const css = partsCss();
       partsLoading = Promise.all([css, window.THREE ? null : js('vendor/three.min.js'), js('parts/parts.js?v=' + PARTS_V), js('parts/etch.js?v=' + PARTS_V)]).then(() => { window.PARTS.ready = true; }).catch((e) => { partsLoading = null; throw e; });
       return partsLoading;
     }
@@ -4222,6 +4223,21 @@
       const id = t && PARTS_TH[t.id]; if (!id || !card || window.LANG === 'en') return;
       const n = id === 'etch' ? 'CCP 식각 챔버' : (PARTS_PAID.find((x) => x[0] === id) || [])[1]; if (!n) return;
       const box = document.createElement('div'); box.className = 'exp-rel'; box.innerHTML = `<p class="exp-h">3D로 보는 안쪽 구조</p><div class="exp-row">${expGoBtn('bh:' + id, n, id === 'etch' ? '분해 도감 · 무료' : '분해 도감')}</div>`; setTimeout(() => { if (card.isConnected) card.parentElement.appendChild(box); }, 0);   // 잠금 안내보다 아래, 글의 맨 끝
+    }
+    // 유료 장비 글 속 3D 창: 글 → 분해 도감 물건과 [절 번호, 보기, 제목]. 절 번호는 0부터이고, 보기는 parts.js 의 cue 와 같다. 설명은 유료 파일에 있어 이용권이 있어야 열린다.
+    const BH_ART = { 'TH-a9bbdb24': ['pecvd', [[4, ['s'], '챔버를 분해해 부품 보기'], [5, ['r', 0], '가스와 플라즈마의 흐름 보기'], [8, ['r', 4], '챔버 세정 흐름 보기'], [11, ['b'], '증상별로 의심할 부품 보기']]] };
+    function appendTheoryArt(t, card) {
+      const art = t && BH_ART[t.id]; if (!art || !card || window.LANG === 'en' || !PRM.unlocked.has('parts-' + art[0])) return;
+      const gists = card.querySelectorAll('.theory-body .th-gist'); if (!gists.length) return; partsCss().catch(() => {});
+      art[1].forEach(([i, cue, name]) => {
+        const g = gists[i]; if (!g) return;
+        const f = document.createElement('figure'); f.className = 'bh bh-art not-prose';
+        f.innerHTML = `<button type="button" class="bh-art-go"><img alt="" loading="lazy" src="${APP_BASE}parts/img/${art[0]}.webp"><span><b>${name}</b><small>눌러서 3D 켜기</small></span></button><button type="button" class="bh-art-full">분해 도감에서 크게 보기</button>`;
+        const go = f.querySelector('.bh-art-go'), label = go.querySelector('small');
+        go.onclick = () => { label.textContent = '불러오는 중'; partsLoad().then(() => { label.textContent = '눌러서 3D 켜기'; if (!f.isConnected) return; window.PARTS.mini(f, art[0], cue, partsApi); }).catch(() => { label.textContent = '불러오지 못함. 다시 누르기'; }); };
+        f.querySelector('.bh-art-full').onclick = () => partsOpen(art[0]);
+        g.after(f);
+      });
     }
     // 이론 글 아래: 이 이론과 이어진 체험 버튼 묶음
     function appendTheoryExp(t, card) {

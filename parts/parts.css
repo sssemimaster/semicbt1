@@ -55,3 +55,11 @@ body.bh-on{overflow:hidden}.bh-room:focus{outline:none}
 @media(min-width:900px){.bh.bh-room{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 450px}.bh .bh-bar{grid-column:1/-1;border-bottom:1px solid var(--line)}.bh .bh-stage{grid-column:1;grid-row:2/4}.bh .bh-tabs{grid-column:2;grid-row:2}.bh .bh-panel{grid-column:2;grid-row:3;padding:24px 26px 40px}}
 .bh .bh-lock-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px}
 @media(prefers-reduced-motion:reduce){.bh *,.bh ::before,.bh ::after{animation:none!important;transition:none!important}}
+/* 글 속 작은 창 */
+.bh .bh-cue{display:none}
+.bh.bh-room.bh-mini{position:static;display:block;z-index:auto;background:var(--card);word-break:keep-all}
+.bh.bh-mini .bh-bar,.bh.bh-mini .bh-tabs,.bh.bh-mini .bh-panel{display:none}
+.bh.bh-mini .bh-stage{height:320px}.bh.bh-mini .bh-mode button{white-space:nowrap}.bh.bh-mini .bh-stage canvas{touch-action:pan-y}
+.bh.bh-mini .bh-cue{display:block;height:138px;overflow-y:auto;padding:10px 12px;border-top:1px solid var(--line)}
+.bh .bh-cue p{font-size:14px;line-height:1.6;color:var(--sub);margin:0}.bh .bh-cue p b{color:var(--ink)}
+.bh .bh-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:9px}.bh .bh-chips button{flex:none;min-height:40px;padding:0 13px;border-radius:11px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap}.bh .bh-chips button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--accbg)}
