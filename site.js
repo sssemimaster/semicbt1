@@ -1000,7 +1000,7 @@
     function mBarDraw(on) {
       const v = currentViewId, el = document.getElementById(v), t = document.getElementById('mTitle'); if (!el || !t) return;
       const sub = !!el.querySelector(':scope > .back-link') && v !== 'view-lab' && !(v === 'view-learning' && learnState.level === 'home');
-      const fixed = { 'view-quiz': '문제 풀이', 'view-interview': '면접 연습', 'view-exam': '모의고사' }[v];
+      const fixed = v === 'view-formula' && el.querySelector('#fmRoot[data-pg=study] .fp:not(.fp-end)') ? '수식 연습' : { 'view-quiz': '문제 풀이', 'view-interview': '면접 연습', 'view-exam': '모의고사' }[v];
       const titled = sub && (!!fixed || on);
       document.body.classList.toggle('m-sub', sub); document.body.classList.toggle('m-titled', titled);
       if (!titled) return;
@@ -3880,7 +3880,7 @@
       mathLoad().catch(() => {});
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=2210140337'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=6007742119'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
@@ -3909,7 +3909,7 @@
     }
     function fmCtx() {
       return {
-        esc: escH, base: ROOT, pos: fmPos, go: fmGo, back: fmBack, drag: sheetDrag,
+        esc: escH, base: ROOT, pos: fmPos, go: fmGo, back: fmBack, drag: sheetDrag, cheer: () => confetti(), wafer: (rows) => wmHtml(rows), bar: () => mBarSync(true),
         pass: fxOn, premium: () => fmPremium(), buy: () => payOpen(), lock: ico('lock'), price: () => priceLine(),
         set: (pos) => { learnState = { ...learnState, fm: pos }; if (navLog[navIdx]) navLog[navIdx].l = { ...learnState }; },
         theoryId: (title) => { const t = (typeof allTheories !== 'undefined' ? allTheories : []).find((x) => x.title === title); return t ? t.id : ''; },
@@ -5411,7 +5411,7 @@ ${end}</div>`;
         ? `<div class="gm-face card back ${c}${deck}${S.turn ? ' turn' : ''}">${path}${word}<div class="gm-def">${escH(t.d)}</div><div class="gm-more">${more}</div></div>`
         : `<div class="gm-face card ${c}${deck}" role="button" tabindex="0" onclick="gmFlip()">${path}${front}<div class="gm-hint tap">눌러서 정답 보기</div></div>`;
       frame(top, `<div class="gm-dir"><span class="gm-seg"><button type="button" class="${td ? 'on' : ''}" onclick="gmSetDir('td')">용어 → 뜻</button><button type="button" class="${td ? '' : 'on'}" onclick="gmSetDir('dt')">뜻 → 용어</button></span>${starBtn}</div><div id="gmSwipe">${face}</div>`,
-        S.flip ? `<p class="gm-swipehint">카드를 왼쪽으로 밀면 알아요, 오른쪽으로 밀면 헷갈려요</p><div class="gm-btns"><button type="button" class="no" onclick="gmAnswer(false)"><span>헷갈려요</span><small>${gmWhen(i, false)}</small></button><button type="button" class="ok" onclick="gmAnswer(true)"><span>알아요</span><small>${gmWhen(i, true)}</small></button></div>` : `<button type="button" class="gl-btn primary" onclick="gmFlip()">정답 보기</button>`);
+        S.flip ? `<p class="gm-swipehint">카드를 왼쪽으로 밀면 알아요, 오른쪽으로 밀면 헷갈려요</p><div class="gm-btns"><button type="button" class="no" onclick="gmAnswer(false)"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><em>헷갈려요</em></span><small>${gmWhen(i, false)}</small></button><button type="button" class="ok" onclick="gmAnswer(true)"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg><em>알아요</em></span><small>${gmWhen(i, true)}</small></button></div>` : `<button type="button" class="gl-btn primary" onclick="gmFlip()">정답 보기</button>`);
     }
     // 정답을 본 카드는 좌우로 밀어서 채점한다(세로로 움직이면 스크롤)
     (() => {
