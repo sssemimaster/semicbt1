@@ -1456,7 +1456,7 @@ html.dark :is(.gl-ic, .gm-face) { --c:#a5b4fc; }
 .gl-top { display:flex; align-items:baseline; flex-wrap:wrap; gap:.1rem .45rem; border-radius:.4rem; }
 .gl-name { font-weight:800; font-size:.98rem; color:var(--gl-ink); letter-spacing:-.02em; word-break:keep-all; }
 .gl-en { font-size:.7rem; color:var(--gl-mute); font-family:'JetBrains Mono',ui-monospace,monospace; }
-.gl-d { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; margin-top:.15rem; font-size:.82rem; line-height:1.55; color:var(--gl-sub); word-break:break-all; border-radius:.35rem; }
+.gl-d { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:.15rem; font-size:.82rem; line-height:1.55; color:var(--gl-sub); word-break:keep-all; overflow-wrap:anywhere; border-radius:.35rem; }
 .gl-list.hide-d .gl-it:not(.shown) .gl-d { color:transparent; background:var(--gl-soft); user-select:none; }
 .gl-list.hide-t .gl-it:not(.shown) .gl-top { background:var(--gl-soft); user-select:none; } .gl-list.hide-t .gl-it:not(.shown) :is(.gl-name,.gl-en) { color:transparent; }
 .gl-star { flex:none; width:2.6rem; height:2.8rem; font-size:1.2rem; line-height:1; color:var(--gl-mute); } .gl-star[aria-pressed="true"] { color:#f59e0b; }
@@ -1505,7 +1505,7 @@ body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0
 .gm-face.card.back { padding-bottom:1.5rem; }
 .gm-head { position:absolute; left:1rem; right:1rem; top:1rem; display:flex; align-items:center; gap:.6rem; text-align:left; }
 .gm-head .gm-path { display:flex; flex-direction:column; min-width:0; word-break:keep-all; } .gm-head .gm-path b { font-size:.84rem; font-weight:800; color:var(--gl-ink); }
-.gm-state { margin-left:auto; flex:none; padding:.2rem .6rem; border-radius:999px; font-size:.7rem; font-weight:800; color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); }
+.gm-state { flex:none; padding:.2rem .6rem; border-radius:999px; font-size:.7rem; font-weight:800; color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); }
 .gm-face.card:not(.back) .gm-term::after { content:''; display:block; width:2rem; height:.22rem; margin:.55rem auto .1rem; border-radius:999px; background:var(--c); opacity:.8; }
 .gm-face.card .gm-hint.tap { position:absolute; left:0; right:0; bottom:1.2rem; }
 .gm-path { font-size:.7rem; font-weight:700; color:var(--gl-mute); }
@@ -1513,10 +1513,10 @@ body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0
 .gm-def { font-size:1.06rem; font-weight:700; line-height:1.7; color:var(--gl-ink); word-break:keep-all; } .gm-face.back .gm-def { margin-top:.8rem; }
 .gm-more { width:100%; margin-top:.8rem; padding-top:.9rem; border-top:1px solid var(--gl-line); text-align:left; }
 .gm-hint { font-size:.76rem; color:var(--gl-mute); } .gm-hint.tap { margin-top:1.2rem; }
-.gm-ans { flex:none; margin-top:.7rem; padding:1rem; border-radius:1.1rem; background:var(--gl-card); border:1px solid var(--gl-line); } .gm-ans .gl-row:last-child, .gm-more .gl-row:last-child { margin-bottom:0; }
+.gm-ans { flex:none; margin-top:.7rem; padding:1rem; border-radius:1.1rem; background:var(--gl-card); border:1px solid var(--gl-line); } .gm-ans > :last-child, .gm-more > :last-child { margin-bottom:0; }
 .gm-swipehint { margin-bottom:.5rem; text-align:center; font-size:.72rem; color:var(--gl-mute); word-break:keep-all; } @media (hover:hover) { .gm-swipehint { display:none; } }
 .gm-btns { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
-.gm-btns button { display:flex; align-items:center; justify-content:center; gap:.5rem; min-height:3.1rem; border-radius:.9rem; font-weight:800; font-size:.95rem; }
+.gm-btns button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.05rem; line-height:1.25; min-height:3.3rem; border-radius:.9rem; font-weight:800; font-size:.95rem; }
 .gm-btns .no { background:rgba(244,63,94,.12); color:#e11d48; } .gm-btns .ok { background:var(--gl-btn); color:#fff; } html.dark .gm-btns .no { color:#fda4af; }
 .gm-opts { display:grid; flex:none; gap:.45rem; margin-top:.7rem; }
 .gm-opts button { display:flex; align-items:center; gap:.65rem; width:100%; text-align:left; padding:.75rem .85rem; border-radius:.95rem; border:1px solid var(--gl-line); background:var(--gl-card); color:var(--gl-ink); font-weight:800; font-size:.92rem; word-break:keep-all; }
@@ -1544,10 +1544,21 @@ body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0
 @media (prefers-reduced-motion: reduce) { .gm-res.play .gm-ring::before, .gm-res.play .gm-ring::after { display:none; } }
 .gm-miss { margin-top:1rem; } .gm-miss h4 { font-size:.82rem; font-weight:800; color:var(--gl-sub); margin-bottom:.5rem; }
 .gm-miss div { padding:.65rem .85rem; border:1px solid var(--gl-line); border-radius:.9rem; margin-bottom:.4rem; background:var(--gl-card); } .gm-miss b { color:var(--gl-ink); font-size:.9rem; } .gm-miss span { display:block; font-size:.8rem; color:var(--gl-sub); margin-top:.15rem; word-break:keep-all; }
-.gl-row { font-size:.86rem; line-height:1.7; color:var(--gl-sub); margin-bottom:.6rem; word-break:keep-all; }
-.gl-row b { display:inline-block; font-size:.7rem; font-weight:800; color:var(--gl-acc); background:var(--gl-accbg); border-radius:999px; padding:.05rem .55rem; margin-right:.45rem; }
-.gl-rel { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.15rem 0 .75rem; }
-.gl-rel > b { font-size:.7rem; font-weight:800; color:var(--gl-mute); margin-right:.1rem; }
+.gl-block { margin-bottom:.8rem; text-align:left; } .gl-block > b, .gl-rel > b { display:block; margin-bottom:.2rem; font-size:.7rem; font-weight:800; color:var(--gl-acc); }
+.gl-block p { font-size:.89rem; line-height:1.75; color:var(--gl-sub); word-break:keep-all; overflow-wrap:anywhere; }
+.gl-rel { margin:.2rem 0 .8rem; text-align:left; }
+.gl-relit { display:block; width:100%; text-align:left; padding:.5rem 0; border-top:1px solid var(--gl-line); }
+.gl-relit b { display:block; font-size:.85rem; font-weight:800; color:var(--gl-ink); } .gl-relit span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.78rem; line-height:1.55; color:var(--gl-mute); word-break:keep-all; overflow-wrap:anywhere; }
+.gm-dots { display:inline-flex; gap:.16rem; align-self:center; } .gm-dots i { width:.34rem; height:.34rem; border-radius:50%; background:color-mix(in srgb,var(--gl-mute) 28%,transparent); } .gm-dots i.on { background:#0f9f6e; }
+.gm-steps { display:flex; flex:1; gap:2px; height:.35rem; } .gm-steps i { flex:1; min-width:0; border-radius:999px; background:color-mix(in srgb,var(--gl-mute) 20%,transparent); transition:background .25s; } .gm-steps i.ok { background:#10b981; } .gm-steps i.no { background:#f43f5e; } .gm-steps i.now { background:var(--gl-acc); }
+.gm-tags { display:flex; flex-direction:column; align-items:flex-end; gap:.35rem; margin-left:auto; flex:none; }
+.gm-cho { position:relative; z-index:1; margin-top:.7rem; padding:.35rem .85rem; border-radius:999px; border:1px dashed color-mix(in srgb,var(--c) 45%,var(--gl-line)); font-size:.76rem; font-weight:800; color:var(--c); } .gm-cho.open { font-size:1.1rem; letter-spacing:.08em; border-style:solid; }
+.gm-face.card.back { align-items:stretch; justify-content:flex-start; } .gm-face.card.back > :is(.gm-term,.gm-en) { text-align:center; }
+.gm-face.card.back > .gm-def { padding:.85rem .95rem; border-radius:1rem; background:color-mix(in srgb,var(--c) 10%,transparent); text-align:left; }
+.gm-face.card.back.turn { animation:gmTurn .42s cubic-bezier(.25,.8,.3,1) both; } @keyframes gmTurn { from { opacity:.4; transform:perspective(60rem) rotateY(-88deg); } }
+.gm-chosen { margin-bottom:.8rem; padding:.7rem .85rem; border-radius:.9rem; background:rgba(244,63,94,.09); text-align:left; } .gm-chosen small { display:block; font-size:.7rem; font-weight:800; color:#e11d48; } .gm-chosen b { font-size:.9rem; color:var(--gl-ink); } .gm-chosen p { margin-top:.15rem; font-size:.82rem; line-height:1.65; color:var(--gl-sub); word-break:keep-all; }
+html.dark .gm-chosen small { color:#fda4af; }
+.gm-btns button small { display:block; font-size:.7rem; font-weight:700; opacity:.75; }
 .gl-chip { padding:.25rem .65rem; border-radius:999px; border:1px solid var(--gl-line); background:var(--gl-soft); font-size:.78rem; font-weight:700; color:var(--gl-sub); }
 .gl-chip:hover { border-color:var(--gl-acc); color:var(--gl-ink); }
 .gl-th { display:inline-flex; align-items:center; gap:.3rem; padding:.5rem .9rem; border-radius:.7rem; background:var(--gl-accbg); color:var(--gl-acc); font-size:.82rem; font-weight:800; }
@@ -2708,7 +2719,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <li><strong>낮은 온도</strong>: 반응을 열로 일으키지 않으므로 상온 부근에서도 증착할 수 있다.</li>
 <li><strong>재료 교체</strong>: 타깃만 바꾸면 티타늄, 탄탈, 구리, 알루미늄 등을 같은 방식으로 입힌다.</li>
 </ul>
-<p><strong>약점은 하나로 모인다.</strong> 원자가 직진해서 날아오기 때문에, 깊고 좁은 구멍의 바닥과 옆면에는 막이 얇게 쌓인다. 칩이 미세해질수록 이 약점이 커져서, 이 글의 뒷부분은 대부분 "이 약점을 어떻게 다루는가"에 대한 이야기다.</p>
+<p><strong>약점은 하나로 모인다.</strong> 원자가 직진해서 날아오기 때문에, 깊고 좁은 구멍의 바닥과 옆면에는 막이 얇게 쌓인다. 칩이 미세해질수록 이 약점이 커져서, 스퍼터링 기술의 발전은 대부분 "이 약점을 어떻게 다루는가"에 대한 이야기다.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -2743,7 +2754,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tr>
 </tbody>
 </table></div>
-<div class="custom-highlight-box">[읽는 법] 이 글의 수치는 업계에서 흔히 쓰는 범위를 보인 것이다. 실제 값은 장비 제조사, 공정 세대, 소자 구조에 따라 다르고, 현장의 기준은 항상 해당 레시피 문서의 규격이다.</div></div><section class="gq"><h2>면접 대비 질문</h2><ol><li>마그네트론이 스퍼터링 속도를 높이는 원리는?</li><li>홀 바닥까지 막이 닿지 않을 때 바꿀 수 있는 조건은?</li><li>아크가 자주 생기는 원인은?</li></ol><small>본문 내용으로 만든 연습 질문</small></section><div class="paywall gq-pay"><p><b>이 글의 나머지는 이용권으로 열립니다.</b></p><p>30일 4,900원 · 90일 11,900원 · 자동 결제 없음</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-543f9c26/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">플라즈마 식각(RIE) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-48959d30/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">노광(스캐너) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-a9bbdb24/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PECVD(플라즈마 CVD) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-e9cf52fa/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CMP(화학적 기계 연마) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li></ul></nav></div>
+<div class="custom-highlight-box">[수치 기준] 본문의 수치는 업계에서 흔히 쓰는 범위를 보인 것이다. 실제 값은 장비 제조사, 공정 세대, 소자 구조에 따라 다르고, 현장의 기준은 항상 해당 레시피 문서의 규격이다.</div></div><section class="gq"><h2>면접 대비 질문</h2><ol><li>마그네트론이 스퍼터링 속도를 높이는 원리는?</li><li>홀 바닥까지 막이 닿지 않을 때 바꿀 수 있는 조건은?</li><li>아크가 자주 생기는 원인은?</li></ol><small>본문 내용으로 만든 연습 질문</small></section><div class="paywall gq-pay"><p><b>이 글의 나머지는 이용권으로 열립니다.</b></p><p>30일 4,900원 · 90일 11,900원 · 자동 결제 없음</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-543f9c26/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">플라즈마 식각(RIE) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-48959d30/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">노광(스캐너) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-a9bbdb24/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">PECVD(플라즈마 CVD) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li><li><a href="../th-e9cf52fa/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">CMP(화학적 기계 연마) 장비 사용 가이드</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 장비 사용</span></a></li></ul></nav></div>
     </div>
     <!-- 🚨 오류 제보 모달 -->
     <div id="reportModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-black/60 p-4" onclick="if(event.target===this) closeReportModal()">

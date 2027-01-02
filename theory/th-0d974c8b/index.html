@@ -20,7 +20,7 @@
   <!-- 앱 설치 정보. PWABuilder 같은 도구는 스크립트를 실행하지 않고 HTML 에서 찾으므로 여기에 그대로 적는다 -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <meta name="description" content="앞 글에서 칩 안의 계산은 플립플롭에서 출발해 조합 논리를 지나 다음 플립플롭에 도착하는 여행이라고 했다. 이 여행은 클록의 한 박자 안에 끝나야 한다."><link rel="canonical" href="https://semicarve.com/theory/th-0d974c8b/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="클록과 타이밍 기초 정리 — 설계 직무 | 반도체 새김"><meta property="og:description" content="앞 글에서 칩 안의 계산은 플립플롭에서 출발해 조합 논리를 지나 다음 플립플롭에 도착하는 여행이라고 했다. 이 여행은 클록의 한 박자 안에 끝나야 한다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-0d974c8b/">
+  <meta name="description" content="칩 안의 계산은 플립플롭에서 출발해 조합 논리를 지나 다음 플립플롭에 도착하는 여행이다. 이 여행은 클록의 한 박자 안에 끝나야 한다."><link rel="canonical" href="https://semicarve.com/theory/th-0d974c8b/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="클록과 타이밍 기초 정리 — 설계 직무 | 반도체 새김"><meta property="og:description" content="칩 안의 계산은 플립플롭에서 출발해 조합 논리를 지나 다음 플립플롭에 도착하는 여행이다. 이 여행은 클록의 한 박자 안에 끝나야 한다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-0d974c8b/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -1456,7 +1456,7 @@ html.dark :is(.gl-ic, .gm-face) { --c:#a5b4fc; }
 .gl-top { display:flex; align-items:baseline; flex-wrap:wrap; gap:.1rem .45rem; border-radius:.4rem; }
 .gl-name { font-weight:800; font-size:.98rem; color:var(--gl-ink); letter-spacing:-.02em; word-break:keep-all; }
 .gl-en { font-size:.7rem; color:var(--gl-mute); font-family:'JetBrains Mono',ui-monospace,monospace; }
-.gl-d { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; margin-top:.15rem; font-size:.82rem; line-height:1.55; color:var(--gl-sub); word-break:break-all; border-radius:.35rem; }
+.gl-d { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:.15rem; font-size:.82rem; line-height:1.55; color:var(--gl-sub); word-break:keep-all; overflow-wrap:anywhere; border-radius:.35rem; }
 .gl-list.hide-d .gl-it:not(.shown) .gl-d { color:transparent; background:var(--gl-soft); user-select:none; }
 .gl-list.hide-t .gl-it:not(.shown) .gl-top { background:var(--gl-soft); user-select:none; } .gl-list.hide-t .gl-it:not(.shown) :is(.gl-name,.gl-en) { color:transparent; }
 .gl-star { flex:none; width:2.6rem; height:2.8rem; font-size:1.2rem; line-height:1; color:var(--gl-mute); } .gl-star[aria-pressed="true"] { color:#f59e0b; }
@@ -1505,7 +1505,7 @@ body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0
 .gm-face.card.back { padding-bottom:1.5rem; }
 .gm-head { position:absolute; left:1rem; right:1rem; top:1rem; display:flex; align-items:center; gap:.6rem; text-align:left; }
 .gm-head .gm-path { display:flex; flex-direction:column; min-width:0; word-break:keep-all; } .gm-head .gm-path b { font-size:.84rem; font-weight:800; color:var(--gl-ink); }
-.gm-state { margin-left:auto; flex:none; padding:.2rem .6rem; border-radius:999px; font-size:.7rem; font-weight:800; color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); }
+.gm-state { flex:none; padding:.2rem .6rem; border-radius:999px; font-size:.7rem; font-weight:800; color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); }
 .gm-face.card:not(.back) .gm-term::after { content:''; display:block; width:2rem; height:.22rem; margin:.55rem auto .1rem; border-radius:999px; background:var(--c); opacity:.8; }
 .gm-face.card .gm-hint.tap { position:absolute; left:0; right:0; bottom:1.2rem; }
 .gm-path { font-size:.7rem; font-weight:700; color:var(--gl-mute); }
@@ -1513,10 +1513,10 @@ body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0
 .gm-def { font-size:1.06rem; font-weight:700; line-height:1.7; color:var(--gl-ink); word-break:keep-all; } .gm-face.back .gm-def { margin-top:.8rem; }
 .gm-more { width:100%; margin-top:.8rem; padding-top:.9rem; border-top:1px solid var(--gl-line); text-align:left; }
 .gm-hint { font-size:.76rem; color:var(--gl-mute); } .gm-hint.tap { margin-top:1.2rem; }
-.gm-ans { flex:none; margin-top:.7rem; padding:1rem; border-radius:1.1rem; background:var(--gl-card); border:1px solid var(--gl-line); } .gm-ans .gl-row:last-child, .gm-more .gl-row:last-child { margin-bottom:0; }
+.gm-ans { flex:none; margin-top:.7rem; padding:1rem; border-radius:1.1rem; background:var(--gl-card); border:1px solid var(--gl-line); } .gm-ans > :last-child, .gm-more > :last-child { margin-bottom:0; }
 .gm-swipehint { margin-bottom:.5rem; text-align:center; font-size:.72rem; color:var(--gl-mute); word-break:keep-all; } @media (hover:hover) { .gm-swipehint { display:none; } }
 .gm-btns { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
-.gm-btns button { display:flex; align-items:center; justify-content:center; gap:.5rem; min-height:3.1rem; border-radius:.9rem; font-weight:800; font-size:.95rem; }
+.gm-btns button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.05rem; line-height:1.25; min-height:3.3rem; border-radius:.9rem; font-weight:800; font-size:.95rem; }
 .gm-btns .no { background:rgba(244,63,94,.12); color:#e11d48; } .gm-btns .ok { background:var(--gl-btn); color:#fff; } html.dark .gm-btns .no { color:#fda4af; }
 .gm-opts { display:grid; flex:none; gap:.45rem; margin-top:.7rem; }
 .gm-opts button { display:flex; align-items:center; gap:.65rem; width:100%; text-align:left; padding:.75rem .85rem; border-radius:.95rem; border:1px solid var(--gl-line); background:var(--gl-card); color:var(--gl-ink); font-weight:800; font-size:.92rem; word-break:keep-all; }
@@ -1544,10 +1544,21 @@ body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0
 @media (prefers-reduced-motion: reduce) { .gm-res.play .gm-ring::before, .gm-res.play .gm-ring::after { display:none; } }
 .gm-miss { margin-top:1rem; } .gm-miss h4 { font-size:.82rem; font-weight:800; color:var(--gl-sub); margin-bottom:.5rem; }
 .gm-miss div { padding:.65rem .85rem; border:1px solid var(--gl-line); border-radius:.9rem; margin-bottom:.4rem; background:var(--gl-card); } .gm-miss b { color:var(--gl-ink); font-size:.9rem; } .gm-miss span { display:block; font-size:.8rem; color:var(--gl-sub); margin-top:.15rem; word-break:keep-all; }
-.gl-row { font-size:.86rem; line-height:1.7; color:var(--gl-sub); margin-bottom:.6rem; word-break:keep-all; }
-.gl-row b { display:inline-block; font-size:.7rem; font-weight:800; color:var(--gl-acc); background:var(--gl-accbg); border-radius:999px; padding:.05rem .55rem; margin-right:.45rem; }
-.gl-rel { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.15rem 0 .75rem; }
-.gl-rel > b { font-size:.7rem; font-weight:800; color:var(--gl-mute); margin-right:.1rem; }
+.gl-block { margin-bottom:.8rem; text-align:left; } .gl-block > b, .gl-rel > b { display:block; margin-bottom:.2rem; font-size:.7rem; font-weight:800; color:var(--gl-acc); }
+.gl-block p { font-size:.89rem; line-height:1.75; color:var(--gl-sub); word-break:keep-all; overflow-wrap:anywhere; }
+.gl-rel { margin:.2rem 0 .8rem; text-align:left; }
+.gl-relit { display:block; width:100%; text-align:left; padding:.5rem 0; border-top:1px solid var(--gl-line); }
+.gl-relit b { display:block; font-size:.85rem; font-weight:800; color:var(--gl-ink); } .gl-relit span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.78rem; line-height:1.55; color:var(--gl-mute); word-break:keep-all; overflow-wrap:anywhere; }
+.gm-dots { display:inline-flex; gap:.16rem; align-self:center; } .gm-dots i { width:.34rem; height:.34rem; border-radius:50%; background:color-mix(in srgb,var(--gl-mute) 28%,transparent); } .gm-dots i.on { background:#0f9f6e; }
+.gm-steps { display:flex; flex:1; gap:2px; height:.35rem; } .gm-steps i { flex:1; min-width:0; border-radius:999px; background:color-mix(in srgb,var(--gl-mute) 20%,transparent); transition:background .25s; } .gm-steps i.ok { background:#10b981; } .gm-steps i.no { background:#f43f5e; } .gm-steps i.now { background:var(--gl-acc); }
+.gm-tags { display:flex; flex-direction:column; align-items:flex-end; gap:.35rem; margin-left:auto; flex:none; }
+.gm-cho { position:relative; z-index:1; margin-top:.7rem; padding:.35rem .85rem; border-radius:999px; border:1px dashed color-mix(in srgb,var(--c) 45%,var(--gl-line)); font-size:.76rem; font-weight:800; color:var(--c); } .gm-cho.open { font-size:1.1rem; letter-spacing:.08em; border-style:solid; }
+.gm-face.card.back { align-items:stretch; justify-content:flex-start; } .gm-face.card.back > :is(.gm-term,.gm-en) { text-align:center; }
+.gm-face.card.back > .gm-def { padding:.85rem .95rem; border-radius:1rem; background:color-mix(in srgb,var(--c) 10%,transparent); text-align:left; }
+.gm-face.card.back.turn { animation:gmTurn .42s cubic-bezier(.25,.8,.3,1) both; } @keyframes gmTurn { from { opacity:.4; transform:perspective(60rem) rotateY(-88deg); } }
+.gm-chosen { margin-bottom:.8rem; padding:.7rem .85rem; border-radius:.9rem; background:rgba(244,63,94,.09); text-align:left; } .gm-chosen small { display:block; font-size:.7rem; font-weight:800; color:#e11d48; } .gm-chosen b { font-size:.9rem; color:var(--gl-ink); } .gm-chosen p { margin-top:.15rem; font-size:.82rem; line-height:1.65; color:var(--gl-sub); word-break:keep-all; }
+html.dark .gm-chosen small { color:#fda4af; }
+.gm-btns button small { display:block; font-size:.7rem; font-weight:700; opacity:.75; }
 .gl-chip { padding:.25rem .65rem; border-radius:999px; border:1px solid var(--gl-line); background:var(--gl-soft); font-size:.78rem; font-weight:700; color:var(--gl-sub); }
 .gl-chip:hover { border-color:var(--gl-acc); color:var(--gl-ink); }
 .gl-th { display:inline-flex; align-items:center; gap:.3rem; padding:.5rem .9rem; border-radius:.7rem; background:var(--gl-accbg); color:var(--gl-acc); font-size:.82rem; font-weight:800; }
@@ -2060,7 +2071,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "클록과 타이밍 기초", "description": "앞 글에서 칩 안의 계산은 플립플롭에서 출발해 조합 논리를 지나 다음 플립플롭에 도착하는 여행이라고 했다. 이 여행은 클록의 한 박자 안에 끝나야 한다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-0d974c8b/", "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".paywall"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "클록과 타이밍 기초"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "클록과 타이밍 기초", "description": "칩 안의 계산은 플립플롭에서 출발해 조합 논리를 지나 다음 플립플롭에 도착하는 여행이다. 이 여행은 클록의 한 박자 안에 끝나야 한다.", "inLanguage": "ko", "articleSection": "심화 이론", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-0d974c8b/", "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".paywall"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "클록과 타이밍 기초"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2696,10 +2707,10 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 
 <p class="th-gist">계산은 클록의 한 박자 안에 끝나야 한다.</p>
 
-<p>앞 글에서 칩 안의 계산은 <strong>플립플롭에서 출발해 조합 논리를 지나 다음 플립플롭에 도착하는 여행</strong>이라고 했다. 이 여행은 클록의 한 박자 안에 끝나야 한다. 클록이 1 GHz라면 한 박자는 1 ns이고, 이 짧은 시간 안에 수십 개의 게이트와 긴 배선을 지나가야 하는 경로도 있다. 한 경로라도 제때 도착하지 못하면 칩은 틀린 값을 읽는다.</p>
+<p>칩 안의 계산은 <strong>플립플롭에서 출발해 조합 논리를 지나 다음 플립플롭에 도착하는 여행</strong>이다. 이 여행은 클록의 한 박자 안에 끝나야 한다. 클록이 1 GHz라면 한 박자는 1 ns이고, 이 짧은 시간 안에 수십 개의 게이트와 긴 배선을 지나가야 하는 경로도 있다. 한 경로라도 제때 도착하지 못하면 칩은 틀린 값을 읽는다.</p>
 <p>그래서 칩 설계에는 <strong>타이밍</strong>을 따로 다루는 일이 있다. 설계자는 모든 경로가 한 박자 안에 도착하는지 계산으로 확인하고, 모자라는 경로는 고치고, 모든 경로가 통과할 때까지 이것을 반복한다. 이 과정을 <strong>타이밍 클로저</strong>라고 부른다. 합성과 물리설계, 사인오프의 거의 모든 단계에서 타이밍이 기준이 되므로, 설계 직무라면 어느 직무든 한 번은 마주친다.</p>
-<p>이 글은 다음 순서로 따라간다. <strong>클록과 경로, setup과 hold, slack, 클록 skew, 클록 도메인 교차, 그리고 STA 리포트 읽기</strong>다. 마지막에는 위반 경로를 만났을 때의 접근 순서를 정리하고, 가상의 사례 하나를 끝까지 따라가 본다.</p>
-<div class="custom-highlight-box">[읽는 법] 숫자를 외우려고 하지 않아도 된다. 이 글에서 잡아야 할 것은 <strong>"무엇과 무엇을 비교하는가"</strong> 다. 타이밍은 결국 도착 시각과 요구 시각의 비교이고, 그 차이가 slack이다.</div>
+<p><strong>클록과 경로, setup과 hold, slack, 클록 skew, 클록 도메인 교차, 그리고 STA 리포트 읽기</strong>다. 마지막에는 위반 경로를 만났을 때의 접근 순서를 정리하고, 가상의 사례 하나를 끝까지 따라가 본다.</p>
+<div class="custom-highlight-box">[slack의 뜻] 타이밍은 결국 도착 시각과 요구 시각의 비교이고, 그 차이가 slack이다. 숫자를 외우는 것보다 <strong>무엇과 무엇을 비교하는가</strong>를 잡는 것이 먼저다.</div>
 
 <figure class="dg" data-dg="dsn-path" data-cap="출발 플립플롭, 조합 논리, 도착 플립플롭으로 이루어진 타이밍 경로"></figure></div><section class="gq"><h2>면접 대비 질문</h2><ol><li>셋업 시간과 홀드 시간이란?</li><li>클록 스큐가 타이밍에 미치는 영향은?</li><li>위반 경로를 고치는 순서는?</li></ol><small>본문 내용으로 만든 연습 질문</small></section><div class="paywall gq-pay"><p><b>이 글의 나머지는 이용권으로 열립니다.</b></p><p>30일 4,900원 · 90일 11,900원 · 자동 결제 없음</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-728d20cb/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">반도체 설계 직무 한눈에 보기</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-12a1f01a/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">칩 설계 흐름</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-f5a1304f/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">설계 용어 (RTL · Netlist · GDS · PPA)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li><li><a href="../th-71944c8d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">논리회로 복습</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 설계 직무</span></a></li></ul></nav></div>
     </div>
