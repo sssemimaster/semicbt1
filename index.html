@@ -421,9 +421,11 @@
     .th-row { display: flex; flex-direction: column-reverse; }
     .th-note { margin: .1rem 0 1rem .2rem; padding: .05rem 0 .05rem .95rem; border-left: 1.5px solid #c7d0de; font-size: .88rem; line-height: 1.75; color: #5b6b80; } .th-note b { display: block; font-weight: 700; color: #334155; } html.dark .th-note { border-left-color: #3a4c6d; color: #9fb0c6; } html.dark .th-note b { color: #e2e8f0; }
     .lv-fig { min-height: 24rem; } .lv-fig.lf { min-height: 0; }
-    @media (min-width: 1000px) {
-      .theory-body:not(.adv-body) { padding-right: 15.5rem; } .theory-body:not(.adv-body) > figure, .theory-body:not(.adv-body) > .table-wrap, .theory-body:not(.adv-body) > table { clear: both; margin-right: -15.5rem !important; } .theory-body:not(.adv-body) > .custom-badge-heading { clear: both; }
-      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -15.5rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
+    /* 넓은 화면: 본문 상자는 가운데 두고, 옆 주석은 상자 밖 오른쪽 여백에 */
+    @media (min-width: 1200px) {
+      body[data-view="view-learning"][data-lvl="detail"] #view-learning { max-width: min(52rem, calc(100vw - 35rem)); }
+      #learningContainer > :has(.theory-body:not(.adv-body) .th-note) { overflow: visible !important; } #learningContainer > :has(.theory-body:not(.adv-body) .th-note) > .th-foot { border-radius: 0 0 1rem 1rem; }
+      .theory-body:not(.adv-body)::after { content: ''; display: block; clear: both; } .th-row { display: block; } .th-row > .th-note { float: right; clear: right; width: 13.5rem; margin: .25rem -16.75rem 1.4rem 0; font-size: .84rem; line-height: 1.7; }
     }
     .theory-body .custom-highlight-box { font-size: .98rem; line-height: 1.75; border-radius: 16px; border-left-width: 5px; margin: 1.6rem 0; }
     /* ===== 이론 속 용어 풀이 {{term:용어|풀이}} · 접는 설명 {{toggle:제목|내용}} ===== */
@@ -1471,6 +1473,12 @@ body[data-view="view-glossary"] #glDock { display:flex; position:fixed; left:50%
 body[data-view="view-glossary"].gl-hasdock { padding-bottom:5rem; }
 @media (max-width:767px) { body[data-view="view-glossary"] #glDock { bottom:calc(56px + env(safe-area-inset-bottom)); } body[data-view="view-glossary"].gl-hasdock { padding-bottom:calc(60px + 4.4rem + env(safe-area-inset-bottom)); } }
 body[data-view="view-glossary"].gl-lock { overflow:hidden; }
+@media (min-width:1024px) {
+  #view-glossary { max-width:64rem; }
+  .gh-cols { display:grid; grid-template-columns:minmax(0,25rem) minmax(0,1fr); gap:1.4rem; align-items:start; } .gh-cols .gl-label { margin-top:0; }
+  #glBody .gl-group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; background:none; border:0; overflow:visible; }
+  #glBody .gl-group > * { border:1px solid var(--gl-line); border-radius:1rem; background:var(--gl-card); }
+}
 /* 단어 상세: 아래에서 올라오는 창 */
 body[data-view="view-glossary"] #glSheet { display:flex; position:fixed; inset:0; z-index:46; align-items:flex-end; justify-content:center; }
 .gl-dim { position:absolute; inset:0; background:rgba(4,8,18,.55); }
@@ -2749,7 +2757,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   </nav>
 
 
-  <script src="site.js?v=7145361227"></script>
+  <script src="site.js?v=3518112084"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a51db2ca0a14521884dff73fb9acded"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

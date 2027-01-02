@@ -3880,7 +3880,7 @@
       mathLoad().catch(() => {});
       if (window.FM) return Promise.resolve();
       if (fmLoading) return fmLoading;
-      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=6007742119'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
+      fmLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = APP_BASE + 'formula.js?v=8333770798'; sc.onload = ok; sc.onerror = () => no(new Error('formula.js')); document.head.appendChild(sc); }).catch((e) => { fmLoading = null; throw e; });
       return fmLoading;
     }
     const fmPos = () => (learnState && learnState.fm) || { p: 'home' };
@@ -5182,7 +5182,7 @@ ${end}</div>`;
       const due = Math.min(20, all.filter(i => gmIsDue(i, today)).length), fresh = Math.min(10, all.filter(i => !gmSt(i)).length), done = all.filter(glDone).length, pct = glPct(all), A = gmActivity();
       const num = (n, label) => `<div><b>${n}</b><small>${label}</small></div>`;
       const tile = (k, ic, label, n) => `<button type="button" class="gl-tile ${k}" onclick="glGo({ p: 'list', k: '${k}' })"><span>${ic}</span><b>${n}</b><small>${label}</small></button>`;
-      return `<section class="gh">
+      return `<div class="gh-cols"><div><section class="gh">
           <div class="gh-top"><b>오늘의 학습</b><span class="gh-streak">${iconHTML('flame')}<span>${A.streak ? `연속 ${A.streak}일` : '오늘부터 시작'}</span></span></div>
           <div class="gh-nums">${num(due, '복습')}${num(fresh, '새 단어')}${num(A.today, '오늘 학습함')}</div>
           <div class="gh-week" data-noi18n>${A.week.map(w => `<span class="${w.on ? 'on' : ''}${w.now ? ' now' : ''}"><i>${w.on ? '✓' : ''}</i><em>${w.name}</em></span>`).join('')}</div>
@@ -5192,12 +5192,12 @@ ${end}</div>`;
           <div class="gh-prog"><b>전체 진도</b><span>${done} / ${all.length}</span><em>${pct}%</em></div>
           <span class="gm-bar"><i style="width:${pct}%"></i></span>
           <div class="gl-tiles">${tile('star', iconHTML('star'), '즐겨찾기', all.filter(glStarred).length)}${tile('weak', iconHTML('help'), '헷갈린 것', all.filter(gmIsWeak).length)}${tile('done', iconHTML('check'), '외운 것', done)}</div>
-        </section>
+        </section></div><div>
         <h3 class="gl-label">분야</h3>
         <div class="gh-cats">${glData.folders.map((f, n) => {
           const L = all.filter(i => glData.terms[i].f === f.name);
           return `<button type="button" class="gh-cat c${n % 5}" onclick="glGo({ p: 'folder', f: '${jsq(f.name)}' })"><span class="gl-ic c${n % 5}">${escH(f.icon || '📁')}</span><b>${escH(f.name)}</b><small><span>${L.length}개</span> · <span>외움 ${L.filter(glDone).length}</span></small><span class="gm-bar"><i style="width:${glPct(L)}%"></i></span></button>`;
-        }).join('')}</div>`;
+        }).join('')}</div></div></div>`;
     }
     function glFolderHtml(folder) {
       const T = glData.terms, L = glList();

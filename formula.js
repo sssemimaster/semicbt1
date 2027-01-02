@@ -339,7 +339,14 @@ html.dark .fp-exp{background:#0a1020;border-color:rgba(255,255,255,.15)}
 html.dark :is(#fmRoot,.fm-host) .fm-btn:not(.line,.no){background:linear-gradient(90deg,#22d3ee,#818cf8 58%,#e879f9);color:#0a1020}
 :is(#fmRoot,.fm-host) .fm-btn.no{background:var(--fm-card);border:1px solid var(--fm-line);color:#e11d48}html.dark :is(#fmRoot,.fm-host) .fm-btn.no{color:#fda4af}
 body[data-view="view-formula"]:has(#fmRoot[data-pg=study] .fp:not(.fp-end)) #mTabs{display:none}
-@media (min-width:1024px){.fp-q{font-size:1.35rem}#fmRoot .fp .opt:not(:disabled):hover{border-color:var(--fm-acc)}#fmRoot .fp .fm-dock{background:none;border:0;padding:1rem 0 0}}
+/* PC: 왼쪽에 문제·수식·풀이, 오른쪽에 보기 */
+@media (min-width:1024px){#fmRoot[data-pg=study]{max-width:64rem}.fp-q{font-size:1.35rem}#fmRoot .fp .opt:not(:disabled):hover{border-color:var(--fm-acc)}
+.fp-card{padding:2rem}.fp-card .qbar-wrap{margin:-2rem -2rem 1.6rem}
+#fmStep{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:2.25rem;align-items:start}
+#fmStep>.fp-l{grid-column:1;grid-row:1}#fmStep>.fp-r{grid-column:2;grid-row:1 / span 2}#fmStep>#fmFb:not(.fp-r),#fmStep>.fp-after{grid-column:1;grid-row:2}
+#fmStep.fp-solo>.fp-l{grid-column:1 / -1}#fmStep.fp-solo>.fp-r{display:none}#fmStep>.fp-r .fp-exp{margin-top:0}
+#fmRoot .fp .fm-dock{background:none;border:0;padding:1rem 0 0;justify-content:flex-end}#fmRoot .fp .fm-dock>*{max-width:18rem}#fmRoot .fp .fm-hint{text-align:right}
+.fp-end .fp-card{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;align-items:center}.fp-end .fp-card>.eyebrow,.fp-end .fp-card>h2{grid-column:1 / -1}.fp-end .wm{width:100%;max-width:300px}.fp-end .fp-card:not(:has(.wm))>.fp-res{grid-column:1 / -1}.fp-end .fp-pct{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.fp-stage.shake,.fp-exp{animation:none}}
 :is(#fmRoot,.fm-host) :is(.fm-tex,.fm-big,.fm-eq,.fm-strip,.fm-lt,.eq){overflow:hidden}
 :is(#fmRoot,.fm-host) :is(.fm-tex,.fm-big,.fm-eq,.fm-strip,.fm-lt,.eq).fm-wide{overflow-x:auto}
@@ -699,7 +706,7 @@ body[data-view="view-formula"]:has(#fmRoot[data-pg=study] .fp:not(.fp-end)) #mTa
   }
 
   function stLook(s, f, el, dock) {
-    el.innerHTML = '<h2 class="fp-q">' + E(f.name) + '</h2><p class="fp-sub">' + E(f.hook) + '</p>' + plate(f) + legend(f) + '<p class="fm-memline"><b>암기</b>' + E(f.mem) + '</p>';
+    el.innerHTML = '<div class="fp-l"><h2 class="fp-q">' + E(f.name) + '</h2><p class="fp-sub">' + E(f.hook) + '</p>' + plate(f) + '</div><div class="fp-r">' + legend(f) + '</div><div class="fp-after"><p class="fm-memline"><b>암기</b>' + E(f.mem) + '</p></div>';
     dockBtn(dock, '다음', () => next(true));
   }
   function stCloze(s, f, el, dock) {
@@ -707,18 +714,18 @@ body[data-view="view-formula"]:has(#fmRoot[data-pg=study] .fp:not(.fp-end)) #mTa
     let cur = 0, anyWrong = false, hint = false, opts = null;
     const draw = (shake) => {
       const k = ks[cur], pc = f.pieces.find((p) => p.k === k), done = cur >= ks.length;
-      let h = '<h2 class="fp-q">' + (done ? '완성된 식' : '빈칸에 들어갈 조각은?') + (ks.length > 1 && !done ? ' <span class="fp-n">' + (cur + 1) + ' / ' + ks.length + '</span>' : '') + '</h2>';
-      h += '<div class="fp-stage' + (shake ? ' shake' : '') + (done ? ' done' : '') + '">' + plate(f, { gaps: ks, filled, active: done ? '' : k, color: true }) + '</div>';
+      let h = '<div class="fp-l"><h2 class="fp-q">' + (done ? '완성된 식' : '빈칸에 들어갈 조각은?') + (ks.length > 1 && !done ? ' <span class="fp-n">' + (cur + 1) + ' / ' + ks.length + '</span>' : '') + '</h2>';
+      h += '<div class="fp-stage' + (shake ? ' shake' : '') + (done ? ' done' : '') + '">' + plate(f, { gaps: ks, filled, active: done ? '' : k, color: true }) + '</div></div>';
       if (!done) {
         // 보기 순서는 같은 빈칸을 다시 그려도 바뀌지 않는다
         if (!opts) opts = shuffle([{ t: pc.tex, ok: 1 }].concat(pc.decoys.map((d) => ({ t: d, ok: 0 }))));
-        h += (pc.tag ? '<p class="fp-tip">' + (hint ? '<span class="fm-chip k">' + E(pc.tag) + '</span>' : '<button type="button" class="fm-chip" data-hint>힌트</button>') + '</p>' : '');
-        h += '<div class="fp-opts">' + opts.map((o, i) => opt(i, T(o.t), wrongHit[o.t] ? 'opt-wrong' : '')).join('') + '</div>';
+        h += '<div class="fp-r">' + (pc.tag ? '<p class="fp-tip">' + (hint ? '<span class="fm-chip k">' + E(pc.tag) + '</span>' : '<button type="button" class="fm-chip" data-hint>힌트</button>') + '</p>' : '');
+        h += '<div class="fp-opts">' + opts.map((o, i) => opt(i, T(o.t), wrongHit[o.t] ? 'opt-wrong' : '')).join('') + '</div></div>';
         el.innerHTML = h; paint(el);
         const tip = el.querySelector('[data-hint]'); if (tip) tip.onclick = () => { hint = true; draw(); };
         el.querySelectorAll('.fm-opt').forEach((b) => { const o = opts[+b.dataset.i]; b.disabled = !!wrongHit[o.t]; b.onclick = () => { if (o.ok) { filled.push(k); cur++; opts = null; hint = false; draw(); } else { anyWrong = true; wrongHit[o.t] = 1; draw(true); } }; });
       } else {
-        h += '<div id="fmFb">' + verdict(!anyWrong, anyWrong ? '오답 있음' : '정답', note('빈칸 풀이', ks.map((q) => { const p = f.pieces.find((x) => x.k === q); return '<div class="fp-piece"><span class="fm-lt">' + T(p.tex) + '</span><span>' + E(p.role) + '</span></div>'; }).join(''))) + '</div>';
+        h += '<div id="fmFb" class="fp-r">' + verdict(!anyWrong, anyWrong ? '오답 있음' : '정답', note('빈칸 풀이', ks.map((q) => { const p = f.pieces.find((x) => x.k === q); return '<div class="fp-piece"><span class="fm-lt">' + T(p.tex) + '</span><span>' + E(p.role) + '</span></div>'; }).join(''))) + '</div>';
         el.innerHTML = h; paint(el); mark(!anyWrong);
         dock.innerHTML = ''; dockBtn(dock, '다음', () => next(!anyWrong));
       }
@@ -727,33 +734,35 @@ body[data-view="view-formula"]:has(#fmRoot[data-pg=study] .fp:not(.fp-end)) #mTa
   }
   function stTrend(s, f, el, dock) {
     const t = s.t, ch = t.ch || UD, arrow = { '증가': '↑', '감소': '↓', '변화 없음': '–', 'Increases': '↑', 'Decreases': '↓', 'No change': '–' };
-    el.innerHTML = '<h2 class="fp-q">' + E(t.q) + '</h2>' + plate(f) + '<div class="fp-opts">' + ch.map((c, i) => opt(i, (arrow[c] ? '<u>' + arrow[c] + '</u>' : '') + '<span>' + E(c) + '</span>')).join('') + '</div><div id="fmFb"></div>';
+    el.innerHTML = '<div class="fp-l"><h2 class="fp-q">' + E(t.q) + '</h2>' + plate(f) + '</div><div class="fp-r"><div class="fp-opts">' + ch.map((c, i) => opt(i, (arrow[c] ? '<u>' + arrow[c] + '</u>' : '') + '<span>' + E(c) + '</span>')).join('') + '</div></div><div id="fmFb"></div>';
     choose(el, dock, t.a, (ok) => verdict(ok, ok ? '정답' : '오답 (정답: ' + (t.a + 1) + '번)', note('정답 해설', '<p>' + E(t.why) + '</p>')));
   }
   function stScene(s, f, el, dock) {
     const others = shuffle(F().filter((x) => x.id !== f.id && can(x.id))).sort((a, b) => (b.f === f.f) - (a.f === f.f)).slice(0, 3);
     const opts = shuffle([f].concat(others)), a = opts.findIndex((o) => o.id === f.id);
-    el.innerHTML = '<h2 class="fp-q">' + E(s.s) + '</h2><p class="fp-sub">이 상황에서 꺼낼 식</p><div class="fp-opts">' + opts.map((o, i) => opt(i, '<b>' + E(o.name) + '</b>' + T(build(o, { plain: true })))).join('') + '</div><div id="fmFb"></div>';
+    el.innerHTML = '<div class="fp-l"><h2 class="fp-q">' + E(s.s) + '</h2><p class="fp-sub">이 상황에서 꺼낼 식</p></div><div class="fp-r"><div class="fp-opts">' + opts.map((o, i) => opt(i, '<b>' + E(o.name) + '</b>' + T(build(o, { plain: true })))).join('') + '</div></div><div id="fmFb"></div>';
     // 보기에 식 이름이 있으므로 위 배지의 이름은 답하기 전까지 가린다
     const badge = root.querySelector('.fp-badge'), name = badge.textContent; badge.textContent = folder(f.f).name;
     choose(el, dock, a, (ok) => { badge.textContent = name; return verdict(ok, ok ? '정답' : '오답 (정답: ' + (a + 1) + '번)', note('정답 해설', '<p>' + E(f.hook) + '</p><p>' + E(f.when) + '</p>') + plate(f)); });
   }
   function stRecall(s, f, el, dock) {
-    el.innerHTML = '<h2 class="fp-q">식과 각 조각의 의미 떠올리기</h2><p class="fp-sub">' + E(f.hook) + '</p><div class="fp-cover">?</div><div class="fm-vars">' + f.vars.map((v) => '<div class="fm-var">' + T(v[0]) + '<span>' + E(v[1]) + '</span></div>').join('') + '</div>';
+    el.innerHTML = '<div class="fp-l"><h2 class="fp-q">식과 각 조각의 의미 떠올리기</h2><p class="fp-sub">' + E(f.hook) + '</p><div class="fp-cover">?</div></div><div class="fp-r"><div class="fm-vars">' + f.vars.map((v) => '<div class="fm-var">' + T(v[0]) + '<span>' + E(v[1]) + '</span></div>').join('') + '</div></div>';
     dockBtn(dock, '정답 보기', () => {
-      el.querySelector('.fp-cover').outerHTML = plate(f) + legend(f); el.querySelector('.fm-vars').remove();
+      el.querySelector('.fp-cover').outerHTML = plate(f); el.querySelector('.fp-r').innerHTML = legend(f);
       paint(el); dock.innerHTML = '';
       dockBtn(dock, '틀림', () => { mark(false); next(false); }, 'no'); dockBtn(dock, '맞음', () => { mark(true); next(true); });
     });
   }
   function stSay(s, f, el, dock) {
     const q = s.q;
-    el.innerHTML = '<h2 class="fp-q">' + E(q.q) + '</h2><div class="fp-timer" role="timer"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><circle class="run" cx="40" cy="40" r="36" pathLength="100"/></svg><b>30</b></div><p class="fp-ask">30초 안에 소리 내어 답한 뒤 뼈대와 비교</p><div id="fmFb"></div>';
+    el.classList.add('fp-solo');
+    el.innerHTML = '<div class="fp-l"><h2 class="fp-q">' + E(q.q) + '</h2><div class="fp-timer" role="timer"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><circle class="run" cx="40" cy="40" r="36" pathLength="100"/></svg><b>30</b></div><p class="fp-ask">30초 안에 소리 내어 답한 뒤 뼈대와 비교</p></div><div id="fmFb" class="fp-r"></div>';
     const num = el.querySelector('.fp-timer b'), end = Date.now() + 30000;
     const tick = setInterval(() => { if (!num.isConnected) return clearInterval(tick); const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); num.textContent = left; if (!left) clearInterval(tick); }, 250);
     dockBtn(dock, '뼈대 보기', () => {
       clearInterval(tick); el.querySelector('.fp-timer').remove(); el.querySelector('.fp-ask').remove();
-      el.querySelector('#fmFb').innerHTML = '<div class="fp-exp"><div class="fm-sec4">설명 순서</div><ol class="fm-st">' + f.say.map((x) => '<li><span><b>' + E(x[0]) + '</b> · ' + E(x[1]) + '</span></li>').join('') + '</ol><div class="fm-sec4">답변 핵심</div><ul class="fm-pts">' + q.pts.map((x) => '<li>' + E(x) + '</li>').join('') + '</ul>' + (q.follow && q.follow.length ? '<div class="fm-sec4">꼬리질문</div><p class="fm-par">' + q.follow.map(E).join('<br>') + '</p>' : '') + plate(f) + '</div>';
+      el.querySelector('#fmFb').innerHTML = '<div class="fp-exp"><div class="fm-sec4">설명 순서</div><ol class="fm-st">' + f.say.map((x) => '<li><span><b>' + E(x[0]) + '</b> · ' + E(x[1]) + '</span></li>').join('') + '</ol><div class="fm-sec4">답변 핵심</div><ul class="fm-pts">' + q.pts.map((x) => '<li>' + E(x) + '</li>').join('') + '</ul>' + (q.follow && q.follow.length ? '<div class="fm-sec4">꼬리질문</div><p class="fm-par">' + q.follow.map(E).join('<br>') + '</p>' : '') + '</div>';
+      el.insertAdjacentHTML('beforeend', '<div class="fp-after">' + plate(f) + '</div>'); el.classList.remove('fp-solo');
       paint(el); dock.innerHTML = ''; dockBtn(dock, '부족', () => { mark(false); next(false); }, 'no'); dockBtn(dock, '충분', () => { mark(true); next(true); });
     });
   }
@@ -763,9 +772,9 @@ body[data-view="view-formula"]:has(#fmRoot[data-pg=study] .fp:not(.fp-end)) #mTa
     const weak = Object.keys(sess.bad).map(byId).filter(Boolean), again = { kind: sess.kind, arg: sess.arg }, first = !sess.shown; sess.shown = true;
     const rows = sess.steps.map((x, k) => ({ x, ok: sess.res[k] })).filter((r) => r.x.type !== 'look').map((r) => ({ ok: r.ok === true, picked: r.ok === undefined ? -1 : 0 }));
     let h = '<div class="fp fp-end"><div class="fp-card qcard"><p class="eyebrow">RESULT</p><h2>수식 연습 결과</h2>' + (rows.length && ctx.wafer ? ctx.wafer(rows) : '');
-    h += '<p class="fp-pct"><b>' + pct + '</b><i>%</i></p><p class="fp-say">' + (!weak.length ? '모든 문제 정답' : pct >= 70 ? '틀린 식만 다시 보기 권장' : '수식 카드를 다시 읽고 재도전 권장') + '</p>';
+    h += '<div class="fp-res"><p class="fp-pct"><b>' + pct + '</b><i>%</i></p><p class="fp-say">' + (!weak.length ? '모든 문제 정답' : pct >= 70 ? '틀린 식만 다시 보기 권장' : '수식 카드를 다시 읽고 재도전 권장') + '</p>';
     h += '<div class="fp-kv"><div><span>정답</span><b>' + sess.right + '/' + tot + '</b></div><div><span>외운 수식</span><b>' + c.mast + '</b></div><div><span>연속 학습일</span><b>' + streak() + '</b></div></div>';
-    h += '<div class="fp-act">' + (again.kind === 'one' ? '<button class="fm-btn" data-a="one" data-id="' + again.arg + '">다시 풀기</button>' : '<button class="fm-btn" data-a="mode" data-m="' + again.arg + '">한 번 더</button>') + '<button class="fm-btn line" data-a="home">홈으로</button></div></div>';
+    h += '<div class="fp-act">' + (again.kind === 'one' ? '<button class="fm-btn" data-a="one" data-id="' + again.arg + '">다시 풀기</button>' : '<button class="fm-btn" data-a="mode" data-m="' + again.arg + '">한 번 더</button>') + '<button class="fm-btn line" data-a="home">홈으로</button></div></div></div>';
     if (weak.length) h += '<div class="fm-lb">다시 볼 수식</div><div class="fm-list">' + weak.map((f) => '<button class="fm-it" data-a="card" data-id="' + f.id + '"><span class="fm-t"><b>' + E(f.name) + '</b><span class="fm-pv">' + T(build(f, { color: true })) + '</span></span>' + CHEV + '</button>').join('') + '</div>';
     root.innerHTML = h + '</div>';
     if (ctx.bar) ctx.bar();
