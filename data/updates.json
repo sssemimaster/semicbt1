@@ -2,6 +2,7 @@
   {
     "date": "2027-01-02",
     "ko": [
+      "공개 이론 글 끝에 확인 문제 3개 추가(O·X, 고르기, 순서 맞추기)",
       "심화 이론 47편 보강: 장비 사용 가이드·설계·분석·현장 글에 절마다 핵심 문장 추가, 일부 글에 직접 움직여 보는 그림 연결",
       "분석·품질·설계 직무 이론 보강: 9편에 직접 움직여 보는 그림 13개와 핵심 문장 추가",
       "현장 직무 이론 보강: 클린룸·정전기·안전·생산·반송·교대·작업 표준 10편에 직접 움직여 보는 그림 13개와 핵심 문장 추가",
@@ -13,6 +14,7 @@
       "EDS 이론 보강: EDS 테스트·리페어·번인·수율에 직접 움직여 보는 그림 14개와 새 내용 추가"
     ],
     "en": [
+      "Three quick-check questions at the end of each public theory article (true/false, choose, put in order)",
       "47 advanced theory articles improved: a key sentence for each section in equipment, design, analysis and field-work articles, with interactive figures in many of them",
       "Quality and design theory expanded: 13 interactive figures and key sentences across 9 articles",
       "Fab-floor theory expanded: 13 interactive figures and key sentences in 10 articles on cleanroom, ESD, safety, production, transport, shifts and work standards",

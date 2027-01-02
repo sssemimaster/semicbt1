@@ -1115,7 +1115,7 @@
     }
 
     // 일반 이론 로드맵: 폴더(주제)를 읽는 순서의 단계로, 글을 그 안의 노드로 보여 준다. 순서·설명·아이콘은 학습 코스(data/course.json)와 같은 것을 쓴다
-    const genMins = (t) => t.mins || Math.max(1, Math.round(String(t.content).length / MIN_CH));
+    const genMins = (t) => t.mins || Math.max(1, Math.round(readLen(t.content) / MIN_CH));
     function genOrdered(category, sub) {
       const list = allTheories.filter(t => t.category === category && t.subject === sub);
       const u = courseData && courseData.units.find(x => (x.match || []).some(m => m.c === category && m.s === sub));
@@ -1316,7 +1316,7 @@
           const items = st.labs.map(([k, mo, nm]) => {
             const g = byLab[k];
             if (!g) return `<div class="adv-it soon" aria-disabled="true"><span class="adv-mo" aria-hidden="true">${mo}</span><span class="adv-tx"><b>${nm}</b><em>가이드 준비 중</em></span></div>`;
-            const mins = g.mins || Math.max(1, Math.round(String(g.content).length / MIN_CH));
+            const mins = g.mins || Math.max(1, Math.round(readLen(g.content) / MIN_CH));
             return `<button type="button" class="adv-it" onclick="navTo('view-learning',{level:'detail',theoryId:'${g.id}'})"><span class="adv-mo" aria-hidden="true">${mo}</span><span class="adv-tx"><b>${escH(g.title)}${g.premium ? pmLk(g.id) : ''}</b><em>약 ${mins}분 읽기</em></span>${g.premium ? tkMeta(1, true, 3) : ''}<span class="adv-go" aria-hidden="true">→</span></button>`;
           }).join('');
           return `<li class="adv-st${ready ? '' : ' soon'}"><div class="adv-sc"><div class="adv-sc-h"><span class="adv-nd">${pad(no)}</span><div><b>${st.t}</b><em>${st.d}</em></div></div><div class="adv-sc-l">${items}</div></div></li>`;
@@ -1346,7 +1346,7 @@
       const btn = document.createElement('button');
       if (t.category === ADV_CAT) {
         btn.className = 'adv-title-card'; btn.onclick = () => navTo('view-learning', { level: 'detail', theoryId: t.id });
-        btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">${t.lab ? '🔧' : '📘'}</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>${escH(t.equip || 'GUIDE')}${t.premium ? pmLk(t.id) : ''}</span><h3>${escH(t.title)}</h3><p><span>약 ${t.mins || Math.max(1, Math.round(String(t.content).length / MIN_CH))}분 읽기</span>${t.lab && LABS[t.lab] ? ' · <span>연계 체험:</span> <span>' + escH(LABS[t.lab].title) + '</span>' : ''}</p></div><span class="adv-folder-n">읽기 →</span>`;
+        btn.innerHTML = `<span class="adv-folder-ic" aria-hidden="true">${t.lab ? '🔧' : '📘'}</span><div class="min-w-0 flex-1"><span class="adv-tick"><i></i>${escH(t.equip || 'GUIDE')}${t.premium ? pmLk(t.id) : ''}</span><h3>${escH(t.title)}</h3><p><span>약 ${t.mins || Math.max(1, Math.round(readLen(t.content) / MIN_CH))}분 읽기</span>${t.lab && LABS[t.lab] ? ' · <span>연계 체험:</span> <span>' + escH(LABS[t.lab].title) + '</span>' : ''}</p></div><span class="adv-folder-n">읽기 →</span>`;
         container.appendChild(btn); return;
       }
       const rd = !!((pathState && pathState.read) || {})[t.id], lead = theoryLead(t);
@@ -1382,6 +1382,60 @@
     const GIST_RE = /^[ \t]*\{\{\s*gist:([^}\n]+)\}\}[ \t]*$/gm;   // 절의 핵심 문장. 소제목 바로 아래 한 줄로 쓴다  {{gist:핵심 문장}}  → '핵심만' 보기에서는 이 문장과 그림만 보이고 설명은 눌러서 펼친다
     const VAL_RE = /\{\{\s*val:([^|}\n]+)\|([^}\n]+)\}\}/g;   // 글 속 수치·조건: 문장에는 말로만 쓰고 정확한 값은 눌러서 본다  {{val:보이는 말|정확한 값}}
     const TERM_RE = /\{\{\s*term:([^|}\n]+)\|([^}\n]+)\}\}/g, TOGGLE_RE = /^[ \t]*\{\{\s*toggle:([^|}\n]+)\|([^}\n]+)\}\}[ \t]*$/gm;
+    // 글 끝 확인 문제. 한 줄에 하나씩 이어서 적는다.  {{quiz:ox|문장|O|해설}}  {{quiz:pick|질문|정답;오답;오답|해설}}  {{quiz:order|질문|첫째;둘째;셋째|해설}}
+    const QUIZ_RE = /(?:^[ \t]*\{\{\s*quiz:(?:ox|pick|order)\|[^\n]*\}\}[ \t]*(?:\n|$))+/gm;
+    const readLen = (s) => String(s || '').replace(QUIZ_RE, '').length;   // 읽는 시간에는 문제를 세지 않는다
+    // 보기 순서는 글마다 늘 같게 섞는다. 원래 순서(정답 먼저 / 차례대로)로는 나오지 않게 한다
+    function qzMix(seed, n) {
+      let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+      const a = [...Array(n).keys()];
+      for (let i = n - 1; i > 0; i--) { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; const j = (h >>> 8) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+      if (a.every((v, i) => v === i)) a.push(a.shift());
+      return a;
+    }
+    function qzHTML(block) {
+      const en = window.LANG === 'en', md = (v) => safeHtml(marked.parseInline(v.trim()));
+      const items = [...block.matchAll(/\{\{\s*quiz:(ox|pick|order)\|([^|\n]+)\|([^|\n]+)\|([^\n]+?)\}\}[ \t]*(?=\n|$)/g)];
+      const qs = items.map(([, type, q, ans, ex], i) => {
+        let opts;
+        if (type === 'ox') opts = ['O', 'X'].map((v) => `<button type="button" class="qz-o qz-ox" data-ok="${v === ans.trim() ? 1 : 0}">${v}</button>`).join('');
+        else {
+          const list = ans.split(';'), mix = qzMix(q, list.length);
+          opts = mix.map((k) => `<button type="button" class="qz-o" data-ok="${type === 'pick' ? (k ? 0 : 1) : k}">${type === 'order' ? '<i class="qz-n" aria-hidden="true"></i>' : ''}<span>${md(list[k])}</span></button>`).join('');
+        }
+        const kind = type === 'ox' ? 'O·X' : type === 'pick' ? (en ? 'Choose' : '고르기') : (en ? 'Tap in order' : '순서대로 누르기');
+        return `<div class="qz-item" data-type="${type}"><p class="qz-q"><span class="qz-no">${i + 1}</span>${md(q)}<em>${kind}</em></p><div class="qz-opts">${opts}</div><p class="qz-ex" role="status" hidden><b></b> ${md(ex)}</p></div>`;
+      }).join('');
+      return `\n\n<figure class="th-qz"><figcaption class="qz-head"><b>${en ? 'Quick check' : '확인 문제'}</b><span class="qz-score" aria-live="polite"></span><button type="button" class="qz-again" hidden>${en ? 'Try again' : '다시 풀기'}</button></figcaption>${qs}</figure>\n\n`;
+    }
+    function qzTap(b) {
+      const fig = b.closest('.th-qz'), en = window.LANG === 'en';
+      if (b.classList.contains('qz-again')) {
+        fig.querySelectorAll('.qz-item').forEach((it) => { delete it.dataset.done; delete it.dataset.miss; delete it.dataset.step; it.querySelector('.qz-ex').hidden = true; it.querySelectorAll('.qz-o').forEach((o) => { o.className = o.className.replace(/ qz-(yes|no)\b/g, ''); o.disabled = false; const n = o.querySelector('.qz-n'); if (n) n.textContent = ''; }); });
+        b.hidden = true; fig.querySelector('.qz-score').textContent = ''; return;
+      }
+      const it = b.closest('.qz-item'); if (!it || it.dataset.done) return;
+      const order = it.dataset.type === 'order', opts = [...it.querySelectorAll('.qz-o')];
+      if (order) {
+        const step = +it.dataset.step || 0;
+        if (+b.dataset.ok !== step) { it.dataset.miss = '1'; b.classList.remove('qz-no'); void b.offsetWidth; b.classList.add('qz-no'); return; }
+        b.classList.remove('qz-no'); b.classList.add('qz-yes'); b.disabled = true; b.querySelector('.qz-n').textContent = step + 1; it.dataset.step = step + 1;
+        if (step + 1 < opts.length) return;
+      } else {
+        if (b.dataset.ok !== '1') { it.dataset.miss = '1'; b.classList.add('qz-no'); }
+        opts.forEach((o) => { if (o.dataset.ok === '1') o.classList.add('qz-yes'); o.disabled = true; });
+      }
+      it.dataset.done = '1';
+      const ex = it.querySelector('.qz-ex'); ex.hidden = false; ex.classList.toggle('qz-bad', !!it.dataset.miss);
+      ex.querySelector('b').textContent = it.dataset.miss ? (order ? (en ? 'Order completed.' : '순서 완성.') : (en ? 'Not quite.' : '오답.')) : (en ? 'Correct.' : '정답.');
+      const all = [...fig.querySelectorAll('.qz-item')];
+      if (all.every((x) => x.dataset.done)) {
+        const n = all.filter((x) => !x.dataset.miss).length;
+        fig.querySelector('.qz-score').textContent = en ? `${n} of ${all.length} right` : `${all.length}문제 중 ${n}개 정답`;
+        fig.querySelector('.qz-again').hidden = false;
+      }
+    }
+    document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.th-qz button'); if (b) { e.preventDefault(); qzTap(b); } });
     function thTip(btn) {
       let tip = document.getElementById('thTip');
       if (tip && tip._for === btn) return hideThTip();
@@ -1515,6 +1569,7 @@
       rawMarkdown = rawMarkdown.replace(GIST_RE, (m, g) => `\n\n<p class="th-gist">${safeHtml(marked.parseInline(g.trim()))}</p>\n\n`);
       rawMarkdown = rawMarkdown.replace(DG_RE, (m, id, cap) => `\n\n<figure class="dg" data-dg="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
       rawMarkdown = rawMarkdown.replace(LIVE_RE, (m, id) => `\n\n<figure class="lv-fig" data-lv="${id}"></figure>\n\n`);
+      rawMarkdown = rawMarkdown.replace(QUIZ_RE, qzHTML);
       rawMarkdown = rawMarkdown.replace(PR_RE, (m, id, cap) => `\n\n<figure class="dg" data-pr="${id}" data-cap="${escH((cap || '').trim())}"></figure>\n\n`);
       rawMarkdown = rawMarkdown.replace(TRY_RE, (m, k, id, label, desc) => `\n\n<div class="th-try"><button type="button" class="th-go" data-go="${k}:${id}"><span class="th-go-k">${k === 'jx' ? '직무 체험' : '장비 체험'}</span>${escH(label.trim())}</button>${desc ? `<p>${escH(desc.trim())}</p>` : ''}</div>\n\n`);
       if (adv) {   // 장비 사용 가이드 전용 블록: 상황별 대처(case)
@@ -1540,7 +1595,7 @@
             <dl class="adv-meta">
               <div><dt>분류</dt><dd>${escH(t.category)} / ${escH(t.subject)}</dd></div>
               ${fldK ? `<div><dt>등급</dt><dd>${escH(FLD_TIER[fldK].n)} · ${FLD_TIER[fldK].p ? '이용권' : '무료'}</dd></div>` : `<div><dt>대상 장비</dt><dd>${escH(t.equip || '-')}</dd></div>`}
-              <div><dt>읽는 시간</dt><dd>약 ${t0.premium && t0.mins ? t0.mins : Math.max(1, Math.round(String(t.content).length / MIN_CH))}분</dd></div>
+              <div><dt>읽는 시간</dt><dd>약 ${t0.premium && t0.mins ? t0.mins : Math.max(1, Math.round(readLen(t.content) / MIN_CH))}분</dd></div>
               ${fldK ? `<div><dt>눌러 보는 그림</dt><dd>${t0.premium && t0.figs ? t0.figs : (String(t.content).match(/\{\{(?:diagram|live):/g) || []).length}개</dd></div>` : `<div><dt>연계 체험</dt><dd>${labK ? escH(LABS[labK].title) : '준비 중'}</dd></div>`}
             </dl>
           </header>
@@ -1554,7 +1609,7 @@
       
       card.innerHTML = `
         <div class="p-6 md:p-8">
-          <p class="eyebrow mb-2">${escH(t.category)} <span class="opacity-50">/</span> ${escH(t.subject)}${t.content.includes('{{gist:') ? '' : ` <span class="opacity-50">·</span> 약 ${Math.max(1, Math.round(String(t.content).length / MIN_CH))}분 읽기`}</p>
+          <p class="eyebrow mb-2">${escH(t.category)} <span class="opacity-50">/</span> ${escH(t.subject)}${t.content.includes('{{gist:') ? '' : ` <span class="opacity-50">·</span> 약 ${Math.max(1, Math.round(readLen(t.content) / MIN_CH))}분 읽기`}</p>
           <h2 class="page-title text-slate-900 dark:text-white mb-3">${escH(t.title)}</h2>
           <div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10">${(t.tags || []).map(tag => `<span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#${escH(tag)}</span>`).join('')}</div>
           <div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none">
@@ -4846,7 +4901,7 @@ ${end}</div>`;
     }
     // 본문에서 용어가 처음 쓰인 자리에 점선 밑줄을 긋는다. 누르면 그 자리에서 뜻 말풍선이 뜬다. (글 하나에 용어마다 한 번)
     // 제목·표·그림·버튼 안과, 글쓴이가 {{term:}} 으로 이미 풀이를 단 말은 건드리지 않는다.
-    const GL_SKIP = 'button, a, summary, h1, h2, h3, h4, h5, h6, table, figure, nav, svg, code, pre, script, style, dt, .katex, .th-try, .th-fms, .custom-badge-heading, .custom-badge, .adv-nl, .th-note';
+    const GL_SKIP = '.th-qz, button, a, summary, h1, h2, h3, h4, h5, h6, table, figure, nav, svg, code, pre, script, style, dt, .katex, .th-try, .th-fms, .custom-badge-heading, .custom-badge, .adv-nl, .th-note';
     // 한글 이름 뒤에는 끝·공백·기호나 조사·'하다/되다' 꼴만 허용한다 ('이온' 이 '이온화' 안에서 잡히지 않게)
     const GL_TAIL = /^(?:$|[^가-힣A-Za-z0-9]|[은는이가을를의에로와과도만란라다인일입한할하해했함합되된될됨돼됩적들뿐나며고야면랑든씩였여]|으로|부터|까지|처럼|보다|마다)/;
     function linkTheoryTerms(t, card) {
