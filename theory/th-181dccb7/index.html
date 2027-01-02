@@ -1456,7 +1456,7 @@ html.dark :is(.gl-ic, .gm-face) { --c:#a5b4fc; }
 .gl-top { display:flex; align-items:baseline; flex-wrap:wrap; gap:.1rem .45rem; border-radius:.4rem; }
 .gl-name { font-weight:800; font-size:.98rem; color:var(--gl-ink); letter-spacing:-.02em; word-break:keep-all; }
 .gl-en { font-size:.7rem; color:var(--gl-mute); font-family:'JetBrains Mono',ui-monospace,monospace; }
-.gl-d { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; margin-top:.15rem; font-size:.82rem; line-height:1.55; color:var(--gl-sub); word-break:break-all; border-radius:.35rem; }
+.gl-d { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:.15rem; font-size:.82rem; line-height:1.55; color:var(--gl-sub); word-break:keep-all; overflow-wrap:anywhere; border-radius:.35rem; }
 .gl-list.hide-d .gl-it:not(.shown) .gl-d { color:transparent; background:var(--gl-soft); user-select:none; }
 .gl-list.hide-t .gl-it:not(.shown) .gl-top { background:var(--gl-soft); user-select:none; } .gl-list.hide-t .gl-it:not(.shown) :is(.gl-name,.gl-en) { color:transparent; }
 .gl-star { flex:none; width:2.6rem; height:2.8rem; font-size:1.2rem; line-height:1; color:var(--gl-mute); } .gl-star[aria-pressed="true"] { color:#f59e0b; }
@@ -1505,7 +1505,7 @@ body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0
 .gm-face.card.back { padding-bottom:1.5rem; }
 .gm-head { position:absolute; left:1rem; right:1rem; top:1rem; display:flex; align-items:center; gap:.6rem; text-align:left; }
 .gm-head .gm-path { display:flex; flex-direction:column; min-width:0; word-break:keep-all; } .gm-head .gm-path b { font-size:.84rem; font-weight:800; color:var(--gl-ink); }
-.gm-state { margin-left:auto; flex:none; padding:.2rem .6rem; border-radius:999px; font-size:.7rem; font-weight:800; color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); }
+.gm-state { flex:none; padding:.2rem .6rem; border-radius:999px; font-size:.7rem; font-weight:800; color:var(--c); background:color-mix(in srgb,var(--c) 14%,transparent); }
 .gm-face.card:not(.back) .gm-term::after { content:''; display:block; width:2rem; height:.22rem; margin:.55rem auto .1rem; border-radius:999px; background:var(--c); opacity:.8; }
 .gm-face.card .gm-hint.tap { position:absolute; left:0; right:0; bottom:1.2rem; }
 .gm-path { font-size:.7rem; font-weight:700; color:var(--gl-mute); }
@@ -1513,10 +1513,10 @@ body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0
 .gm-def { font-size:1.06rem; font-weight:700; line-height:1.7; color:var(--gl-ink); word-break:keep-all; } .gm-face.back .gm-def { margin-top:.8rem; }
 .gm-more { width:100%; margin-top:.8rem; padding-top:.9rem; border-top:1px solid var(--gl-line); text-align:left; }
 .gm-hint { font-size:.76rem; color:var(--gl-mute); } .gm-hint.tap { margin-top:1.2rem; }
-.gm-ans { flex:none; margin-top:.7rem; padding:1rem; border-radius:1.1rem; background:var(--gl-card); border:1px solid var(--gl-line); } .gm-ans .gl-row:last-child, .gm-more .gl-row:last-child { margin-bottom:0; }
+.gm-ans { flex:none; margin-top:.7rem; padding:1rem; border-radius:1.1rem; background:var(--gl-card); border:1px solid var(--gl-line); } .gm-ans > :last-child, .gm-more > :last-child { margin-bottom:0; }
 .gm-swipehint { margin-bottom:.5rem; text-align:center; font-size:.72rem; color:var(--gl-mute); word-break:keep-all; } @media (hover:hover) { .gm-swipehint { display:none; } }
 .gm-btns { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
-.gm-btns button { display:flex; align-items:center; justify-content:center; gap:.5rem; min-height:3.1rem; border-radius:.9rem; font-weight:800; font-size:.95rem; }
+.gm-btns button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.05rem; line-height:1.25; min-height:3.3rem; border-radius:.9rem; font-weight:800; font-size:.95rem; }
 .gm-btns .no { background:rgba(244,63,94,.12); color:#e11d48; } .gm-btns .ok { background:var(--gl-btn); color:#fff; } html.dark .gm-btns .no { color:#fda4af; }
 .gm-opts { display:grid; flex:none; gap:.45rem; margin-top:.7rem; }
 .gm-opts button { display:flex; align-items:center; gap:.65rem; width:100%; text-align:left; padding:.75rem .85rem; border-radius:.95rem; border:1px solid var(--gl-line); background:var(--gl-card); color:var(--gl-ink); font-weight:800; font-size:.92rem; word-break:keep-all; }
@@ -1544,10 +1544,21 @@ body[data-view="view-glossary"] #glStage { display:flex; position:fixed; inset:0
 @media (prefers-reduced-motion: reduce) { .gm-res.play .gm-ring::before, .gm-res.play .gm-ring::after { display:none; } }
 .gm-miss { margin-top:1rem; } .gm-miss h4 { font-size:.82rem; font-weight:800; color:var(--gl-sub); margin-bottom:.5rem; }
 .gm-miss div { padding:.65rem .85rem; border:1px solid var(--gl-line); border-radius:.9rem; margin-bottom:.4rem; background:var(--gl-card); } .gm-miss b { color:var(--gl-ink); font-size:.9rem; } .gm-miss span { display:block; font-size:.8rem; color:var(--gl-sub); margin-top:.15rem; word-break:keep-all; }
-.gl-row { font-size:.86rem; line-height:1.7; color:var(--gl-sub); margin-bottom:.6rem; word-break:keep-all; }
-.gl-row b { display:inline-block; font-size:.7rem; font-weight:800; color:var(--gl-acc); background:var(--gl-accbg); border-radius:999px; padding:.05rem .55rem; margin-right:.45rem; }
-.gl-rel { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.15rem 0 .75rem; }
-.gl-rel > b { font-size:.7rem; font-weight:800; color:var(--gl-mute); margin-right:.1rem; }
+.gl-block { margin-bottom:.8rem; text-align:left; } .gl-block > b, .gl-rel > b { display:block; margin-bottom:.2rem; font-size:.7rem; font-weight:800; color:var(--gl-acc); }
+.gl-block p { font-size:.89rem; line-height:1.75; color:var(--gl-sub); word-break:keep-all; overflow-wrap:anywhere; }
+.gl-rel { margin:.2rem 0 .8rem; text-align:left; }
+.gl-relit { display:block; width:100%; text-align:left; padding:.5rem 0; border-top:1px solid var(--gl-line); }
+.gl-relit b { display:block; font-size:.85rem; font-weight:800; color:var(--gl-ink); } .gl-relit span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.78rem; line-height:1.55; color:var(--gl-mute); word-break:keep-all; overflow-wrap:anywhere; }
+.gm-dots { display:inline-flex; gap:.16rem; align-self:center; } .gm-dots i { width:.34rem; height:.34rem; border-radius:50%; background:color-mix(in srgb,var(--gl-mute) 28%,transparent); } .gm-dots i.on { background:#0f9f6e; }
+.gm-steps { display:flex; flex:1; gap:2px; height:.35rem; } .gm-steps i { flex:1; min-width:0; border-radius:999px; background:color-mix(in srgb,var(--gl-mute) 20%,transparent); transition:background .25s; } .gm-steps i.ok { background:#10b981; } .gm-steps i.no { background:#f43f5e; } .gm-steps i.now { background:var(--gl-acc); }
+.gm-tags { display:flex; flex-direction:column; align-items:flex-end; gap:.35rem; margin-left:auto; flex:none; }
+.gm-cho { position:relative; z-index:1; margin-top:.7rem; padding:.35rem .85rem; border-radius:999px; border:1px dashed color-mix(in srgb,var(--c) 45%,var(--gl-line)); font-size:.76rem; font-weight:800; color:var(--c); } .gm-cho.open { font-size:1.1rem; letter-spacing:.08em; border-style:solid; }
+.gm-face.card.back { align-items:stretch; justify-content:flex-start; } .gm-face.card.back > :is(.gm-term,.gm-en) { text-align:center; }
+.gm-face.card.back > .gm-def { padding:.85rem .95rem; border-radius:1rem; background:color-mix(in srgb,var(--c) 10%,transparent); text-align:left; }
+.gm-face.card.back.turn { animation:gmTurn .42s cubic-bezier(.25,.8,.3,1) both; } @keyframes gmTurn { from { opacity:.4; transform:perspective(60rem) rotateY(-88deg); } }
+.gm-chosen { margin-bottom:.8rem; padding:.7rem .85rem; border-radius:.9rem; background:rgba(244,63,94,.09); text-align:left; } .gm-chosen small { display:block; font-size:.7rem; font-weight:800; color:#e11d48; } .gm-chosen b { font-size:.9rem; color:var(--gl-ink); } .gm-chosen p { margin-top:.15rem; font-size:.82rem; line-height:1.65; color:var(--gl-sub); word-break:keep-all; }
+html.dark .gm-chosen small { color:#fda4af; }
+.gm-btns button small { display:block; font-size:.7rem; font-weight:700; opacity:.75; }
 .gl-chip { padding:.25rem .65rem; border-radius:999px; border:1px solid var(--gl-line); background:var(--gl-soft); font-size:.78rem; font-weight:700; color:var(--gl-sub); }
 .gl-chip:hover { border-color:var(--gl-acc); color:var(--gl-ink); }
 .gl-th { display:inline-flex; align-items:center; gap:.3rem; padding:.5rem .9rem; border-radius:.7rem; background:var(--gl-accbg); color:var(--gl-acc); font-size:.82rem; font-weight:800; }
@@ -2699,8 +2710,8 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 <p>공장 안에서 난 불량은 우리가 먼저 찾는다. 그런데 어떤 불량은 칩이 고객에게 간 <strong>뒤에</strong> 드러난다. 고객의 라인에서 보드에 얹어 돌려 보다가, 또는 제품에 들어가 쓰이다가 칩 몇 개가 말을 듣지 않는다. 고객은 그 칩을 상자에 담아 돌려보내고 "왜 그런지 알려 달라"고 요구한다. 이 일이 고객 불량 대응이다.</p>
 <p>이때 쓰는 말이 둘 있다. <button type="button" class="th-term" data-def="Return Material Authorization. 고객이 불량이라고 판단한 제품을 돌려보내고 원인 분석과 처리를 요구하는 절차. 건마다 번호를 붙여 관리한다.">RMA</button>는 반품품을 받고 분석하고 처리하는 <strong>절차</strong>이고, <button type="button" class="th-term" data-def="Eight Disciplines. 고객 불만에 대해 임시 조치, 원인, 영구 대책, 재발 방지를 정해진 여덟 단계로 정리해 돌려주는 보고서.">8D 보고서</button>는 그 결과를 고객에게 돌려주는 <strong>문서의 틀</strong>이다.</p>
 <p>공장 안의 이상은 숫자와 이력으로 좁혀 간다. 고객 불량은 여기에 세 가지가 더 붙는다. 첫째, 칩이 <strong>이미 우리 손을 떠났다.</strong> 같은 로트의 다른 칩이 어디에 있는지도 찾아야 한다. 둘째, <strong>받는 사람이 고객</strong>이다. 답은 정확해야 하고 정해진 시간 안에 가야 한다. 셋째, 원인이 우리 쪽에 없을 수도 있다. 고객의 사용이나 실장 방식에서 난 문제일 수 있어서, <strong>어느 쪽 문제인지를 증거로 가려야</strong> 한다.</p>
-<p>이 글은 접수부터 종결까지의 흐름, 돌아온 칩을 확인하는 법, 원인이 어디에 있는지 가르는 법, 출하된 칩을 추적하고 막는 법, 그리고 8D 보고서를 쓰는 법을 차례로 다룬다. 앞 글 5-Why와 불량 보고서의 여섯 칸 보고서를 고객이 읽는 여덟 단계로 바꿔 쓰는 방법도 함께 본다.</p>
-<div class="custom-highlight-box">[읽는 법] 이 글의 시간 약속, 단계 이름, 숫자는 이해를 돕기 위한 예시다. 실제 접수 절차, 회신 기한, 보고서 양식은 고객 계약과 회사 규정이 먼저다.</div>
+<p>5-Why 보고서의 여섯 칸은 고객이 읽는 여덟 단계로 바꿔 쓴다.</p>
+<div class="custom-highlight-box">[예시 기준] 본문의 시간 약속, 단계 이름, 숫자는 이해를 돕기 위한 예시다. 실제 접수 절차, 회신 기한, 보고서 양식은 고객 계약과 회사 규정이 먼저다.</div>
 
 <figure class="dg" data-dg="qa-rma-flow" data-cap="반품 접수에서 종결까지의 여섯 걸음. 접수, 확인, 분석, 추적과 봉쇄, 회신, 종결과 확인"></figure></div><section class="gq"><h2>면접 대비 질문</h2><ol><li>8D 보고서의 여덟 단계는?</li><li>돌려받은 칩을 분석하기 전에 확인할 것은?</li><li>이미 출하된 칩의 범위는 어떻게 찾는가?</li></ol><small>본문 내용으로 만든 연습 질문</small></section><div class="paywall gq-pay"><p><b>이 글의 나머지는 이용권으로 열립니다.</b></p><p>30일 4,900원 · 90일 11,900원 · 자동 결제 없음</p></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-c7188c38/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">FDC와 OCAP</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li><li><a href="../th-ef716684/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">5-Why와 불량 보고서</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li><li><a href="../th-1886d83d/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">측정을 믿는 법 (Gauge R&amp;R)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li><li><a href="../th-7d4000b6/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">Excursion 대응: Hold · 영향 범위 · 처분</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">심화 이론 · 분석·품질 직무</span></a></li></ul></nav></div>
     </div>
