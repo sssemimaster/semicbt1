@@ -20,7 +20,7 @@
   <!-- 앱 설치 정보. PWABuilder 같은 도구는 스크립트를 실행하지 않고 HTML 에서 찾으므로 여기에 그대로 적는다 -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <meta name="description" content="웨이퍼를 만들 때 거울면을 내는 마지막 연마에도 쓰이고, 소자 공정에서는 층을 쌓을 때마다 반복된다. 막을 쌓고 깎을 때마다 표면에는 높낮이 차이가 생긴다. 그대로 두고 다음 층을 올리면 단차가 겹쳐 커진다."><link rel="canonical" href="https://semicarve.com/theory/th-dd4a160d/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="웨이퍼 연마(CMP) 정리 — 1. 웨이퍼 제조 공정 | 반도체 새김"><meta property="og:description" content="웨이퍼를 만들 때 거울면을 내는 마지막 연마에도 쓰이고, 소자 공정에서는 층을 쌓을 때마다 반복된다. 막을 쌓고 깎을 때마다 표면에는 높낮이 차이가 생긴다. 그대로 두고 다음 층을 올리면 단차가 겹쳐 커진다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-dd4a160d/">
+  <meta name="description" content="핵심은 높은 곳이 먼저 깎인다는 데 있다. 패드는 튀어나온 부분에 먼저 닿고, 같은 힘이 좁은 면적에 몰리므로 그곳의 압력이 커진다. 높이 차이가 줄어들수록 압력이 고르게 퍼져 제거 속도도 같아진다."><link rel="canonical" href="https://semicarve.com/theory/th-dd4a160d/"><meta property="og:type" content="article"><meta property="og:site_name" content="반도체 새김"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="웨이퍼 연마(CMP) 정리 — 1. 웨이퍼 제조 공정 | 반도체 새김"><meta property="og:description" content="핵심은 높은 곳이 먼저 깎인다는 데 있다. 패드는 튀어나온 부분에 먼저 닿고, 같은 힘이 좁은 면적에 몰리므로 그곳의 압력이 커진다. 높이 차이가 줄어들수록 압력이 고르게 퍼져 제거 속도도 같아진다."><meta property="og:image" content="https://semicarve.com/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://semicarve.com/theory/th-dd4a160d/">
   
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@500;600;700;800&display=swap">
@@ -2048,7 +2048,7 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
   /* 계정 창 */
   .pay-open{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.7rem;padding:.72rem;border:1px solid #d97706;border-radius:.8rem;background:rgba(245,185,66,.12);color:#92400e;font-weight:800;font-size:13px;transition:.15s} .pay-open:hover{background:rgba(245,185,66,.22)} html.dark .pay-open{color:#f5b942;border-color:rgba(245,185,66,.5)} .pay-open .ic.tk{font-size:1.2rem}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "웨이퍼 연마(CMP)", "description": "웨이퍼를 만들 때 거울면을 내는 마지막 연마에도 쓰이고, 소자 공정에서는 층을 쌓을 때마다 반복된다. 막을 쌓고 깎을 때마다 표면에는 높낮이 차이가 생긴다. 그대로 두고 다음 층을 올리면 단차가 겹쳐 커진다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-dd4a160d/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "웨이퍼 연마(CMP)"}]}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "웨이퍼 연마(CMP)", "description": "핵심은 높은 곳이 먼저 깎인다는 데 있다. 패드는 튀어나온 부분에 먼저 닿고, 같은 힘이 좁은 면적에 몰리므로 그곳의 압력이 커진다. 높이 차이가 줄어들수록 압력이 고르게 퍼져 제거 속도도 같아진다.", "inLanguage": "ko", "articleSection": "반도체 8대 공정", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "반도체 새김"}, "mainEntityOfPage": "https://semicarve.com/theory/th-dd4a160d/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "반도체 새김", "item": "https://semicarve.com/"}, {"@type": "ListItem", "position": 2, "name": "이론 백과사전", "item": "https://semicarve.com/theory/"}, {"@type": "ListItem", "position": 3, "name": "웨이퍼 연마(CMP)"}]}</script></head>
 <body class="bg-slate-50 dark:bg-[#0a1020] text-slate-800 dark:text-slate-200 antialiased min-h-screen flex flex-col relative transition-colors duration-200">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="tkg" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#c2610c"/></linearGradient></defs>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M12 14.2v2.4"/></symbol>
@@ -2680,25 +2680,21 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
       <div class="mb-6"><div class="mb-5"><p class="eyebrow mb-1.5">ENCYCLOPEDIA</p><h2 class="page-title text-slate-900 dark:text-white">이론 백과사전</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">소자부터 공정, 첨단 기술까지 폴더별로 정리했어요.</p></div></div>
       <input type="text" id="theorySearchInput" class="hidden" onkeyup="handleTheorySearch()">
       <div id="breadcrumbContainer" class="bg-indigo-50/70 dark:bg-[#0f2233] rounded-xl border border-indigo-100 dark:border-white/10 px-4 py-3 mb-6 flex flex-wrap items-center gap-y-2 text-sm hidden"></div>
-      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 1. 웨이퍼 제조 공정 <span class="opacity-50">·</span> 약 6분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">웨이퍼 연마(CMP)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#웨이퍼연마(CMP)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>화학적 기계적 연마</div>
+      <div id="learningContainer" class="flex flex-col space-y-4"><div class="bg-white dark:bg-[#0f1729] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 overflow-hidden"><div class="p-6 md:p-8"><p class="eyebrow mb-2">반도체 8대 공정 <span class="opacity-50">/</span> 1. 웨이퍼 제조 공정 <span class="opacity-50">·</span> 약 7분 읽기</p><h1 class="page-title text-slate-900 dark:text-white mb-3">웨이퍼 연마(CMP)</h1><div class="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-slate-100 dark:border-white/10"><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#웨이퍼연마(CMP)</span><span class="bg-indigo-50 dark:bg-white/5 text-indigo-700 dark:text-cyan-300 text-[11px] px-2.5 py-1 rounded-full font-bold">#핵심이론</span></div><div class="custom-table-container theory-body prose prose-slate dark:prose-invert max-w-none"><div class="custom-badge-heading"><span class="custom-badge">정의</span>화학적 기계적 연마</div>
 
 <p class="th-gist">CMP는 화학 반응으로 표면을 무르게 하고 입자와 패드의 마찰로 걷어 내 웨이퍼를 평평하게 만드는 공정이다.</p>
 
-<p><strong>CMP</strong>(Chemical Mechanical Polishing, Planarization)는 웨이퍼를 회전하는 패드에 눌러 대고, 그 사이에 <strong>슬러리</strong>를 흘리며 표면을 갈아 내는 공정이다. 화학만 쓰는 습식 식각은 모든 방향으로 고르게 녹여 평평하게 만들지 못하고, 기계 연마만 하면 긁힌 자국과 결정 손상이 남는다. 두 작용을 함께 써서 손상 없이 빠르게 평탄화한다.</p>
-<p>웨이퍼를 만들 때 거울면을 내는 마지막 연마에도 쓰이고, 소자 공정에서는 층을 쌓을 때마다 반복된다.</p>
+<p><strong>CMP</strong>(Chemical Mechanical Polishing, Planarization)는 웨이퍼를 회전하는 패드에 눌러 대고, 그 사이에 <strong>슬러리</strong>를 흘리며 표면을 갈아 내는 공정이다. 화학만 쓰는 습식 식각은 모든 방향으로 고르게 녹이므로 평평하게 만들지 못하고, 기계 연마만 하면 긁힌 자국과 결정 손상이 남는다. CMP는 화학이 표면에 얇고 무른 층을 만들고 마찰이 그 층만 걷어 내는 일을 되풀이해, 손상을 적게 남기면서 평탄화한다.</p>
+<p>핵심은 <strong>높은 곳이 먼저 깎인다</strong>는 데 있다. 패드는 튀어나온 부분에 먼저 닿고, 같은 힘이 좁은 면적에 몰리므로 그곳의 압력이 커진다. 높이 차이가 줄어들수록 압력이 고르게 퍼져 제거 속도도 같아진다. 웨이퍼를 만들 때 거울면을 내는 마지막 연마에도 같은 원리가 쓰이고, 소자 공정에서는 층을 쌓을 때마다 되풀이된다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">필요성</span>평평해야 하는 이유</div>
 
 <p class="th-gist">노광의 초점이 맞는 깊이가 매우 얕고, 층이 쌓일수록 단차가 누적되기 때문이다.</p>
 
-<p>막을 쌓고 깎을 때마다 표면에는 높낮이 차이가 생긴다. 그대로 두고 다음 층을 올리면 단차가 겹쳐 커진다.</p>
-<ul>
-<li><strong>노광</strong>: 해상도가 높은 노광기일수록 초점이 맞는 깊이가 수십 nm 수준으로 얕다. 표면이 울퉁불퉁하면 일부 패턴이 흐려진다.</li>
-<li><strong>증착과 식각</strong>: 단차의 모서리에서는 막이 얇아지고, 낮은 곳에 남은 재료는 배선을 잇는 단락이 된다.</li>
-<li><strong>매립 구조</strong>: 홈을 파고 재료를 채운 뒤 넘친 부분을 걷어 내는 방식은 CMP가 있어야 성립한다.</li>
-</ul>
+<p>막을 쌓고 깎을 때마다 표면에는 높낮이 차이가 생긴다. 그대로 두고 다음 층을 올리면 단차가 겹쳐 점점 커진다. 가장 먼저 막히는 곳은 <strong>노광</strong>이다. 해상도를 높일수록 초점이 맞는 깊이가 얕아져 첨단 노광에서는 수십 nm 수준이 되므로, 표면이 울퉁불퉁하면 일부 패턴이 흐려진다.</p>
+<p>증착과 식각도 영향을 받는다. 단차의 모서리에서는 막이 얇아지고, 깎아 내야 할 재료가 낮은 곳에 남으면 배선을 잇는 단락이 된다. 또 절연막에 홈을 파고 금속을 채운 뒤 넘친 부분을 걷어 내는 <strong>다마신</strong> 방식은 CMP가 없으면 성립하지 않는다. 구리는 건식 식각으로 패턴을 만들기 어려워 이 방식을 쓴다.</p>
 <figure class="lv-fig" data-lv="cmp-flat"></figure>
 
-<aside class="th-note"><b>국부 평탄화와 전면 평탄화</b>막을 녹이거나 흘려 채우는 방법은 가까운 거리의 굴곡만 완만하게 한다. 웨이퍼 전체를 한 평면으로 만드는 <strong>전면 평탄화</strong>는 CMP의 몫이다.</aside>
+<aside class="th-note"><b>국부 평탄화와 전면 평탄화</b>막을 녹이거나 흘려 채우는 방법은 가까운 거리의 굴곡만 완만하게 한다. 웨이퍼 전체를 한 평면에 가깝게 만드는 <strong>전면 평탄화</strong>는 CMP의 몫이다.</aside>
 
 <div class="custom-badge-heading"><span class="custom-badge">장치</span>패드, 슬러리, 연마 헤드</div>
 
@@ -2736,17 +2732,14 @@ html.dark .mn-av { color: #a5b4fc; } .mn-row[aria-checked="true"] .mn-sw { backg
 </tr>
 </tbody>
 </table></div>
-<p>패드는 쓸수록 표면의 돌기가 눌려 번들거리고 제거율이 떨어진다. 컨디셔닝으로 되살리지만 패드 자체도 얇아지므로 수명을 관리해 교체한다.</p>
+<p>패드 표면의 미세한 돌기는 슬러리 입자를 붙잡아 웨이퍼에 문지르는 손 역할을 한다. 쓸수록 돌기가 눌려 번들거리고 구멍이 막혀 제거율이 떨어지므로, 연마하는 동안이나 사이사이에 <strong>컨디셔닝</strong>으로 되살린다. 그만큼 패드도 조금씩 얇아지고, 홈이 얕아지면 슬러리가 웨이퍼 가운데까지 들어가지 못한다. 패드, 리테이너 링, 컨디셔너 원판은 모두 사용 시간으로 수명을 관리하는 소모품이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">원리</span>화학이 무르게 하고 마찰이 걷어 낸다</div>
 
 <p class="th-gist">깎을 재료마다 표면을 바꾸는 화학이 다르다. 낮은 곳은 보호하고 높은 곳만 계속 벗긴다.</p>
 
-<ul>
-<li><strong>산화막</strong>: 알칼리성 용액에서 물이 SiO₂ 표면에 스며 결합을 약하게 하고, 실리카 입자가 걷어 낸다. 세리아(CeO₂) 입자는 산화막과 화학적으로 결합해 떼어 내며, 질화막보다 산화막을 훨씬 빨리 깎는다.</li>
-<li><strong>구리</strong>: 과산화수소 같은 산화제가 표면을 산화시키고, 착화제가 산화물을 녹인다. <strong>부식 억제제</strong>(BTA 등)가 막을 만들어 낮은 곳을 보호하고, 패드가 닿는 높은 곳만 그 막이 벗겨져 깎인다.</li>
-<li><strong>텅스텐</strong>: 산화제로 얇은 산화텅스텐을 만들고 연마 입자가 걷어 내기를 되풀이한다.</li>
-</ul>
-<p>두 재료를 깎는 속도의 비를 <strong>선택비</strong>라 한다. 멈춰야 하는 막이 있을 때는 선택비가 큰 슬러리를 쓴다.</p>
+<p><strong>산화막</strong>은 알칼리성 슬러리에서 물이 SiO₂ 표면에 스며 Si–O 결합이 약해지고, 실리카 입자가 이 층을 걷어 낸다. <strong>세리아</strong>(CeO₂) 입자는 산화막 표면과 화학 결합을 만들어 뜯어내는 힘이 강해, 적은 압력으로도 빠르고 질화막에 대한 선택비를 높이기 쉽다.</p>
+<p><strong>구리</strong>는 과산화수소 같은 산화제가 표면을 산화시키고 착화제가 산화물을 녹인다. 그대로 두면 낮은 곳도 녹아 평평해지지 않으므로 <strong>부식 억제제</strong>(BTA 등)를 넣는다. 억제제가 표면에 얇은 보호막을 만들고, 패드가 닿는 높은 곳만 그 막이 벗겨져 깎인다. <strong>텅스텐</strong>도 산화제로 얇은 산화텅스텐을 만들고 입자가 걷어 내기를 되풀이한다.</p>
+<p>두 재료를 깎는 속도의 비를 <strong>선택비</strong>라 한다. 특정 막에서 멈춰야 할 때는 선택비가 큰 슬러리를 쓰고, 여러 재료를 한 평면으로 맞춰야 할 때는 선택비가 1에 가까운 슬러리를 쓴다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">식</span>프레스턴 식</div>
 
 <p class="th-gist">제거율은 누르는 압력과 패드에 대한 상대 속도에 비례한다.</p>
@@ -2762,8 +2755,10 @@ $$</p>
 </ul>
 <figure class="lv-fig" data-lv="cmp-preston"></figure>
 
-<p>예를 들어 $K_p=1.5\times10^{-13}$ Pa⁻¹, 압력 3 psi(약 20.7 kPa), 속도 1 m/s이면 제거율은 분당 약 186 nm이다. 압력이나 속도를 두 배로 하면 제거율도 두 배가 된다. 다만 압력이 아주 낮거나 화학 반응이 병목인 조건에서는 비례에서 벗어난다.</p>
-<p>웨이퍼 중심과 가장자리의 상대 속도를 같게 하려면 패드와 헤드를 같은 방향, 비슷한 회전수로 돌린다. 가장자리는 패드가 눌렸다 되튀는 영향으로 압력이 달라지기 쉬워, 구역별 압력과 리테이너 링으로 보정한다.</p>
+<p>예를 들어 $K_p=1.5\times10^{-13}$ Pa⁻¹, 압력 3 psi(약 20.7 kPa), 속도 1 m/s이면 제거율은 분당 약 186 nm이다. 압력이나 속도를 두 배로 하면 제거율도 두 배가 된다. 다만 압력이 아주 낮아 입자가 표면을 제대로 누르지 못하거나, 화학 반응이 느려 병목이 되는 조건에서는 비례에서 벗어난다.</p>
+<p>웨이퍼 안의 모든 점에서 상대 속도를 같게 하려면 패드와 헤드를 같은 방향, 비슷한 회전수로 돌린다. 그래도 가장자리는 패드가 눌렸다 되튀는 영향으로 압력이 달라지기 쉬워, 구역별 압력과 리테이너 링의 압력으로 보정한다.</p>
+<aside class="th-note"><b>압력을 높이는 대가</b>압력을 올리면 빨리 깎이지만 마찰열과 긁힘이 늘고, 다공성 low-k 절연막처럼 약한 막은 벗겨지거나 눌려 무너질 수 있다. 첨단 배선에서는 낮은 압력으로 연마한다.</aside>
+
 <div class="custom-badge-heading"><span class="custom-badge">적용</span>공정별 CMP</div>
 
 <p class="th-gist">소자 분리, 층간 절연막, 텅스텐 플러그, 구리 배선, 금속 게이트에서 쓴다.</p>
@@ -2804,23 +2799,20 @@ $$</p>
 </tr>
 </tbody>
 </table></div>
-<p>구리 배선은 구리를 빠르게 걷는 단계, 남은 구리를 정리하는 단계, 장벽 금속을 제거하는 단계로 슬러리를 바꿔 가며 연마한다.</p>
+<p>구리 배선은 한 가지 슬러리로 끝내지 않는다. 먼저 두꺼운 구리를 빠르게 걷고, 장벽 금속이 드러나기 직전부터 낮은 압력으로 남은 구리를 정리한 뒤, 슬러리를 바꿔 장벽 금속과 절연막 윗부분을 조금 걷어 낸다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">한계</span>디싱과 침식</div>
 
 <p class="th-gist">남는 곳이 없도록 더 갈면 넓은 금속선은 파이고, 선이 빽빽한 구역은 통째로 낮아진다.</p>
 
-<p>웨이퍼 안에서 막 두께와 제거율이 조금씩 다르므로, 어느 곳에도 잔류물이 없게 하려면 목표를 지난 뒤에도 더 연마해야 한다. 이 <strong>과연마</strong>에서 두 결함이 생긴다.</p>
-<ul>
-<li><strong>디싱</strong>: 부드러운 패드가 휘어 넓은 금속선의 가운데를 접시 모양으로 판다. 선이 넓을수록 심하다.</li>
-<li><strong>침식</strong>: 패턴이 빽빽한 곳은 산화막까지 함께 닳아 주변보다 낮아진다.</li>
-</ul>
+<p>웨이퍼 안에서 막 두께와 제거율이 조금씩 다르므로, 어느 곳에도 잔류물이 없게 하려면 목표를 지난 뒤에도 더 연마해야 한다. 이 <strong>과연마</strong>에서 두 결함이 생긴다. <strong>디싱</strong>은 부드러운 패드가 휘어 넓은 금속선의 가운데를 접시 모양으로 파는 것이고, 선이 넓을수록 심하다. <strong>침식</strong>은 가는 선이 빽빽한 구역에서 산화막까지 함께 닳아 구역 전체가 주변보다 낮아지는 것이다.</p>
 <figure class="lv-fig" data-lv="cmp-dish"></figure>
 
-<p>배선이 낮아지면 단면적이 줄어 저항이 커지고, 낮아진 자리는 다음 층에 다시 단차를 남긴다. 설계 단계에서 빈 곳에 <strong>더미 패턴</strong>을 채워 밀도를 고르게 하고, 선택비와 과연마 시간을 조절한다.</p>
+<p>배선이 낮아지면 단면적이 줄어 저항이 커지고, 낮아진 자리는 다음 층에 다시 단차를 남긴다. 그래서 설계 단계에서 빈 곳에 <strong>더미 패턴</strong>을 채워 금속 밀도를 고르게 하고, 공정에서는 선택비와 과연마 시간을 조절한다. 설계 규칙에 금속 밀도의 상한과 하한이 있는 이유이다.</p>
 <div class="custom-badge-heading"><span class="custom-badge">제어</span>끝점 검출</div>
 
 <p class="th-gist">연마 중에 빛, 모터 전류, 와전류를 보고 멈출 시점을 정한다.</p>
 
+<p>제거율은 패드가 닳고 슬러리가 바뀌면서 웨이퍼마다 달라진다. 시간만 정해 연마하면 덜 깎이거나 더 깎이므로, 연마 중인 표면에서 나오는 신호로 멈출 때를 정한다.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -2851,8 +2843,8 @@ $$</p>
 
 <p class="th-gist">연마 입자, 금속 이온, 부식 억제제 찌꺼기를 바로 씻어 내야 한다.</p>
 
-<p>CMP는 웨이퍼에 입자를 일부러 뿌리는 공정이므로 세정이 한 몸처럼 붙는다. 부드러운 스펀지 브러시(PVA)로 문지르고 초음파(메가소닉)와 약액을 써서 입자를 떼어 낸 뒤 말린다. 마르기 전에 씻지 않으면 슬러리가 굳어 떨어지지 않는다.</p>
-<p>연마에서 생기는 대표 결함은 큰 입자나 굳은 슬러리가 만드는 <strong>긁힘</strong>, 남은 입자, 금속 부식이다. 긁힘에 금속이 채워지면 배선 사이가 이어지므로 슬러리의 큰 입자를 걸러 관리한다.</p>
+<p>CMP는 웨이퍼에 입자를 일부러 뿌리는 공정이므로 세정이 한 몸처럼 붙는다. 부드러운 스펀지(PVA) 브러시로 문지르고 초음파(메가소닉)와 약액을 써서 입자를 떼어 낸 뒤 말린다. 약액은 입자와 웨이퍼 표면이 같은 부호의 전하를 띠어 서로 밀어내도록 pH를 맞춘다. 마르기 전에 씻지 않으면 입자가 표면에 굳어 붙는다.</p>
+<p>대표 결함은 큰 입자나 굳은 슬러리가 만드는 <strong>긁힘</strong>, 남은 입자, 금속 부식이다. 긁힌 홈에 금속이 채워지면 배선 사이가 이어지므로, 슬러리의 큰 입자는 필터로 걸러 관리한다.</p>
 <aside class="th-note"><b>웨이퍼 안 균일도의 확인</b>제거율은 평균만 보지 않고 중심에서 가장자리까지의 분포를 함께 본다. 가장자리만 어긋나면 리테이너 링의 마모와 헤드의 구역 압력을 먼저 살핀다.</aside>
 
 <figure class="th-qz"><figcaption class="qz-head"><b>확인 문제</b></figcaption><ol><li><p>CMP는 화학 반응과 기계적 마찰을 함께 써서 표면을 평평하게 만든다.</p><details><summary>정답</summary><p>O · 화학으로 무르게 하고 마찰로 걷어 낸다.</p></details></li><li><p>제거율을 높이는 조건으로 맞는 것은?</p><ul><li>누르는 압력과 상대 속도를 높인다</li><li>슬러리를 끊는다</li><li>압력을 낮춘다</li><li>패드를 멈춘다</li></ul><details><summary>정답</summary><p>누르는 압력과 상대 속도를 높인다 · 제거율은 압력과 상대 속도에 비례한다.</p></details></li><li><p>과하게 연마했을 때 넓은 금속선에서 생기는 불량은?</p><ul><li>디싱(가운데 파임)</li><li>보잉</li><li>언더컷</li><li>채널링</li></ul><details><summary>정답</summary><p>디싱(가운데 파임) · 빽빽한 구역이 통째로 낮아지는 것은 에로전이다.</p></details></li></ol></figure></div></div></div><nav aria-label="같이 보면 좋은 이론" class="mt-2"><p class="text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">같이 보면 좋은 이론</p><ul class="grid gap-2 sm:grid-cols-2"><li><a href="../th-dee783f5/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">웨이퍼 세정 (RCA 세정)</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-3f354574/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">초크랄스키 공정</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-6aca4a19/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">실리콘 잉곳</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li><li><a href="../th-74292fee/" class="block rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1729] px-4 py-3 hover:border-indigo-300 dark:hover:border-cyan-400/40 transition"><span class="font-bold text-sm text-slate-900 dark:text-white">에피택시 성장</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">반도체 8대 공정 · 1. 웨이퍼 제조 공정</span></a></li></ul></nav></div>
